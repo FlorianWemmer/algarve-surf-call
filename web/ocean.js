@@ -8050,6 +8050,7 @@ function makeRider(T,scene,sea,camera,volume) {
   function throwEach(n,c) {
     const key=n*throwCells+c;
     if (thrown.has(key)) return thrown.get(key);
+    S.madeCells=(S.madeCells ?? 0)+1;
     const x=cellAt(c), m=tau*n, [group,bank]=standing(x,m);
     // From the middle outwards, and only while a place farther out could still be the first: none throws before -7 m.
     const height=heightAlong(m);
@@ -8073,7 +8074,7 @@ function makeRider(T,scene,sea,camera,volume) {
   // latest each cell can throw, that included. Most of them hold nobody back.
   const crestLater=c=>{ const x=cellAt(c); return crestPlanAt(sea,x)-direction.x/direction.y*x; };
   function throwLatest(n) {
-    if (!latest.has(n)) {
+    if (!latest.has(n)) { S.madeRows=(S.madeRows ?? 0)+1;
       const m=tau*n, height=heightAlong(m);
       latest.set(n,Array.from({length:throwCells},(_,c)=>{
         const x=cellAt(c), run=Math.max(throwFirst(sea,x,m),throwAlone(x,m,height));
@@ -9029,6 +9030,22 @@ function makeRider(T,scene,sea,camera,volume) {
   // Measurement only, never for main.
   // What of the wave's outline lies at a place ahead of the crest, from above: the lip's top, its underside, the face. In wave heights.
   const layers_=(u,age,P)=>{ const ys=[]; let a=outlineAt_(.17,age,P); for (let s=.18;s<=1;s+=.01) { const b=outlineAt_(s,age,P); if ((a[0]-u)*(b[0]-u)<=0 && a[0]!==b[0]) ys.push(a[1]+(b[1]-a[1])*(u-a[0])/(b[0]-a[0])); a=b; } return ys; };
+  function spreadOver(route,seconds) {
+    const was=sea.clock.value, per=[], rows=[]; noteSea();
+    for (let q=0;q<60*seconds;q++) {
+      const c=was+q/60, a=S.madeCells ?? 0, b=S.madeRows ?? 0; sea.clock.value=c;
+      for (const [i,base] of route.bases.entries()) {
+        if (base.pupil) continue; person=base.who; size=person.size;
+        const trip=base.trip && roundAt(base,c); if (trip && !trip.person) continue;
+        const turn=(!trip || trip.person.sit===1) && route.limit>0 ? turnAt(base.route ?? route,base,c) : null; if (turn && c>=turn.pops && c<turn.back) continue;
+        const m=turn ? visitMotion(base,i,c,{person:paddling(turn,c)},turn,k=>paddling(turn,k)) : trip && trip.person.sit!==1 ? visitMotion(base,i,c,trip,base.trip,k=>roundAt(base,k).person) : waitingMotion(base,i,c);
+        if (m.stand) continue; const kind=boardKinds[person.kind]; divePose(lies() ? 1.25*m.diveTime : m.diveTime,m,kind.hull==='round' ? 1 : person.skill,lies() ? .55 : kind.long);
+      }
+      per.push((S.madeCells ?? 0)-a); rows.push((S.madeRows ?? 0)-b);
+    }
+    sea.clock.value=was; const busy=per.filter(v=>v).sort((a,b)=>a-b), at=p=>busy[Math.min(busy.length-1,Math.floor(p*busy.length))];
+    return {pictures:per.length,withWork:busy.length,cells:per.reduce((a,b)=>a+b,0),median:at(.5),p90:at(.9),most:at(1),rows:rows.reduce((a,b)=>a+b,0),rowsInOne:Math.max(...rows)};
+  }
   function tally(route,seconds) {
     const rides=new Map(), ages=Array(9).fill(0), waitsNear=[];
     const was=sea.clock.value, wrap=v=>Math.atan2(Math.sin(v),Math.cos(v)), count={}, who=new Set(), thrown=new Set(), list=[], step=.1, last=new Map(), jerk={old:[0,0,0,0],lip:[0,0,0,0]};
@@ -9091,7 +9108,7 @@ function makeRider(T,scene,sea,camera,volume) {
       list:[...rides].filter(([,r])=>r.through).map(([k,r])=>[k,r.kind,r.end,r.through,...r.first]).slice(0,40)};
     return {standing,throws:thrown.size,people:who.size,rolls,count,dives,byLip:more,jerk:Object.fromEntries(Object.entries(jerk).map(([k,v])=>[k,v.map(a=>+a.toFixed(3))])),list};
   }
-  return {tally,paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt:()=>felt,through(who) { eyes=who; },throwAt,parts:[[footingPoints,footingView]]};
+  return {spreadOver,tally,paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt:()=>felt,through(who) { eyes=who; },throwAt,parts:[[footingPoints,footingView]]};
 }
 
 // WMO weather codes with a closed sky: overcast (3), fog and all kinds of rain (45 and up).
@@ -10255,7 +10272,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const riders=new T.Group();
   riders.name='surfers';
   reflected.add(riders);
-  const {tally,paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through,throwAt,parts:riderParts} = makeRider(T,riders,uniforms,camera,volume);
+  const {spreadOver,tally,paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through,throwAt,parts:riderParts} = makeRider(T,riders,uniforms,camera,volume);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   camera.layers.enable(1);
   const targetView = new T.WebGLRenderTarget(1,1,{
@@ -11026,7 +11043,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         life.move(lineup,uniforms.clock.value,camera.position,camera.getWorldDirection(ahead));
         paddle(lineup); { const at=location.hash.split('?'), word=new URLSearchParams(at[1]).get('tally'), here=beach?.spot?.id;
       if (word && here && at[0].includes(here) && S.tallied!==here && lineup.bases.length) { S.tallied=here; const out={beach:here,face:+uniforms.face.value.toFixed(2),clock:+uniforms.clock.value.toFixed(1),seats:lineup.bases.filter(b=>!b.pupil).length}, fresh=()=>lineup.bases.forEach(b=>{ b.sectionKept=null; b.met=null; });
-        try { fresh(); const t0=performance.now(); out.after=tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
+        try { fresh(); const t0=performance.now(); out.after=+word<0 ? spreadOver(lineup,-word) : tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
         simplified(true);
         renderer.scope('waves');
         surf.update(beach.spot.id);
@@ -11448,7 +11465,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     rides() {
       paddle(lineup); { const at=location.hash.split('?'), word=new URLSearchParams(at[1]).get('tally'), here=beach?.spot?.id;
       if (word && here && at[0].includes(here) && S.tallied!==here && lineup.bases.length) { S.tallied=here; const out={beach:here,face:+uniforms.face.value.toFixed(2),clock:+uniforms.clock.value.toFixed(1),seats:lineup.bases.filter(b=>!b.pupil).length}, fresh=()=>lineup.bases.forEach(b=>{ b.sectionKept=null; b.met=null; });
-        try { fresh(); const t0=performance.now(); out.after=tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
+        try { fresh(); const t0=performance.now(); out.after=+word<0 ? spreadOver(lineup,-word) : tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
       return ridesOf(lineup,20,900);
     },
     // Of the waves of a quarter of an hour those that throw: the ones asked for and the six tallest others.
@@ -11469,7 +11486,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       uniforms.clock.value=time;
       paddle(lineup); { const at=location.hash.split('?'), word=new URLSearchParams(at[1]).get('tally'), here=beach?.spot?.id;
       if (word && here && at[0].includes(here) && S.tallied!==here && lineup.bases.length) { S.tallied=here; const out={beach:here,face:+uniforms.face.value.toFixed(2),clock:+uniforms.clock.value.toFixed(1),seats:lineup.bases.filter(b=>!b.pupil).length}, fresh=()=>lineup.bases.forEach(b=>{ b.sectionKept=null; b.met=null; });
-        try { fresh(); const t0=performance.now(); out.after=tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
+        try { fresh(); const t0=performance.now(); out.after=+word<0 ? spreadOver(lineup,-word) : tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
       uniforms.clock.value=kept;
       return lineup.people.map(p=>p.ashore ? null : [p.x,riderZ(uniforms,p.x,p.z)]);
     },
@@ -11524,7 +11541,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   function ridden() {
     paddle(lineup); { const at=location.hash.split('?'), word=new URLSearchParams(at[1]).get('tally'), here=beach?.spot?.id;
       if (word && here && at[0].includes(here) && S.tallied!==here && lineup.bases.length) { S.tallied=here; const out={beach:here,face:+uniforms.face.value.toFixed(2),clock:+uniforms.clock.value.toFixed(1),seats:lineup.bases.filter(b=>!b.pupil).length}, fresh=()=>lineup.bases.forEach(b=>{ b.sectionKept=null; b.met=null; });
-        try { fresh(); const t0=performance.now(); out.after=tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
+        try { fresh(); const t0=performance.now(); out.after=+word<0 ? spreadOver(lineup,-word) : tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
     return lineup.riders.some(r=>!r.wipe && r.t>0 && r.ride-r.t>3 && shoulderOf(r).ahead>.5);
   }
   const riding=({wave,right})=>lineup.riders.find(o=>o.wave===wave && o.right===right);
@@ -11542,7 +11559,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       clock.value=time+1;
       paddle(lineup); { const at=location.hash.split('?'), word=new URLSearchParams(at[1]).get('tally'), here=beach?.spot?.id;
       if (word && here && at[0].includes(here) && S.tallied!==here && lineup.bases.length) { S.tallied=here; const out={beach:here,face:+uniforms.face.value.toFixed(2),clock:+uniforms.clock.value.toFixed(1),seats:lineup.bases.filter(b=>!b.pupil).length}, fresh=()=>lineup.bases.forEach(b=>{ b.sectionKept=null; b.met=null; });
-        try { fresh(); const t0=performance.now(); out.after=tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
+        try { fresh(); const t0=performance.now(); out.after=+word<0 ? spreadOver(lineup,-word) : tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
       const riders=lineup.riders.filter(r=>r.t>-1 && r.t<r.ride).map(r=>({...r,zero:clock.value-r.t}));
       offer(3*height-(far ? 0 : .6*i)-20-(riders.length ? 5 : 0)+(throwsAt(uniforms,wave) ? 6*height+(far ? 0 : .6*i) : 0),time+(moving ? rises : peelTime),wave);
       for (const r of riders) {
@@ -11552,7 +11569,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
           clock.value=r.zero+at;
           paddle(lineup); { const at=location.hash.split('?'), word=new URLSearchParams(at[1]).get('tally'), here=beach?.spot?.id;
       if (word && here && at[0].includes(here) && S.tallied!==here && lineup.bases.length) { S.tallied=here; const out={beach:here,face:+uniforms.face.value.toFixed(2),clock:+uniforms.clock.value.toFixed(1),seats:lineup.bases.filter(b=>!b.pupil).length}, fresh=()=>lineup.bases.forEach(b=>{ b.sectionKept=null; b.met=null; });
-        try { fresh(); const t0=performance.now(); out.after=tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
+        try { fresh(); const t0=performance.now(); out.after=+word<0 ? spreadOver(lineup,-word) : tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
           const now=riding(r);
           if (!now) break;
           const {ahead,behind,gone}=shoulderOf(now);
@@ -11611,7 +11628,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       clock.value=d;
       paddle(lineup); { const at=location.hash.split('?'), word=new URLSearchParams(at[1]).get('tally'), here=beach?.spot?.id;
       if (word && here && at[0].includes(here) && S.tallied!==here && lineup.bases.length) { S.tallied=here; const out={beach:here,face:+uniforms.face.value.toFixed(2),clock:+uniforms.clock.value.toFixed(1),seats:lineup.bases.filter(b=>!b.pupil).length}, fresh=()=>lineup.bases.forEach(b=>{ b.sectionKept=null; b.met=null; });
-        try { fresh(); const t0=performance.now(); out.after=tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
+        try { fresh(); const t0=performance.now(); out.after=+word<0 ? spreadOver(lineup,-word) : tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
       if (rider) {
         const now=riding(rider);
         score+=now && !now.wipe && now.t<now.ride && shoulderOf(now).ahead>.5 && seen(now.x,now.z) ? 1 : -1;
@@ -11665,7 +11682,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         clock.value=rider.zero+at;
         paddle(lineup); { const at=location.hash.split('?'), word=new URLSearchParams(at[1]).get('tally'), here=beach?.spot?.id;
       if (word && here && at[0].includes(here) && S.tallied!==here && lineup.bases.length) { S.tallied=here; const out={beach:here,face:+uniforms.face.value.toFixed(2),clock:+uniforms.clock.value.toFixed(1),seats:lineup.bases.filter(b=>!b.pupil).length}, fresh=()=>lineup.bases.forEach(b=>{ b.sectionKept=null; b.met=null; });
-        try { fresh(); const t0=performance.now(); out.after=tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
+        try { fresh(); const t0=performance.now(); out.after=+word<0 ? spreadOver(lineup,-word) : tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
         const now=riding(rider);
         if (!now || now.wipe) continue;
         const way=now.right ? 1 : -1, here=throwAt(now.x,wave,clock.value);
@@ -11860,7 +11877,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       yield;
       paddle(lineup); { const at=location.hash.split('?'), word=new URLSearchParams(at[1]).get('tally'), here=beach?.spot?.id;
       if (word && here && at[0].includes(here) && S.tallied!==here && lineup.bases.length) { S.tallied=here; const out={beach:here,face:+uniforms.face.value.toFixed(2),clock:+uniforms.clock.value.toFixed(1),seats:lineup.bases.filter(b=>!b.pupil).length}, fresh=()=>lineup.bases.forEach(b=>{ b.sectionKept=null; b.met=null; });
-        try { fresh(); const t0=performance.now(); out.after=tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
+        try { fresh(); const t0=performance.now(); out.after=+word<0 ? spreadOver(lineup,-word) : tally(lineup,+word); out.ms=Math.round(performance.now()-t0); fresh(); } catch (e) { out.failed=String(e.stack).slice(0,400); } console.warn('LIPAT '+JSON.stringify(out)); } }
       yield;
       const culled=[];
       coast.traverse(o=>{ culled.push([o,o.frustumCulled]); o.frustumCulled=false; });
