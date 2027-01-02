@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T23:14:16Z",
+ "updated": "2027-01-02T23:14:49Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T23:14:16Z",
+   "beat": "2027-01-02T23:14:49Z",
    "free_gb": 159,
-   "gpu_now": 86,
-   "gpu_10min": 93,
+   "gpu_now": 19,
+   "gpu_10min": 91,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "000-0102-strip-160",
    "since": "2027-01-02T23:14:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 9,
    "large": false,
    "exclusive": false,
