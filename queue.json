@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:07:58Z",
+ "updated": "2027-01-02T22:08:36Z",
  "disk_free_gb": 154,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:07:58Z",
+   "beat": "2027-01-02T22:08:36Z",
    "free_gb": 154,
-   "gpu_now": 79,
-   "gpu_10min": 44,
+   "gpu_now": 41,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
@@ -48,7 +48,7 @@
    "id": "0102-body-reel1",
    "since": "2027-01-02T22:06:31Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 39,
    "total": 39,
    "large": false,
    "exclusive": false,
@@ -57,8 +57,8 @@
   {
    "id": "0102-camera-linecheck",
    "since": "2027-01-02T22:06:38Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -76,14 +76,7 @@
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "0102-strip-143",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T22:07:58Z",
@@ -94,8 +87,9 @@
    "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "d7fae7d3601a1b1a9c2cc44b9138b271960fffdc",
    "id": "0102-strip-143"
   },
   {
