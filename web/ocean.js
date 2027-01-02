@@ -1491,6 +1491,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
         float toe=min(1.,white.y*(1.05+.12*lobes+.5*smoothstep(.5,1.6,lobes)*(.55+.45*sin(.83*x+1.1))));
         crestFoam=max(soft*rollerFoam,gated*max(rolling,soft*fresh)*smoothstep(white.x-.04,white.x,depth)*clamp((1.12*toe-depth)/max(.02,min(.38,.9*toe)),0.,1.));
         if(crestFoam>0. && lipAny>0.) crestFoam*=1.-lipBeside(x,near);
+        crestFoam*=.5;
       }
     }
   }
