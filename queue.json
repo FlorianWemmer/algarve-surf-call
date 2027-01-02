@@ -1,25 +1,45 @@
 {
- "updated": "2027-01-02T20:59:29Z",
- "disk_free_gb": 163,
+ "updated": "2027-01-02T21:00:07Z",
+ "disk_free_gb": 162,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:59:29Z",
-   "free_gb": 163,
-   "gpu_now": 0,
-   "gpu_10min": 45,
+   "beat": "2027-01-02T21:00:07Z",
+   "free_gb": 162,
+   "gpu_now": 43,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-camera-sweep5",
-   "since": "2027-01-02T20:56:22Z",
-   "stage": "shaders",
-   "done": 14,
-   "total": 14,
+   "id": "0102-veil-band4",
+   "since": "2027-01-02T20:59:37Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-clash1",
+   "since": "2027-01-02T20:59:44Z",
+   "stage": "pictures",
+   "done": 15,
+   "total": 48,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-one-n6c-p",
+   "since": "2027-01-02T20:59:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -28,6 +48,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:59:37Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 195,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 24.7 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "fbe4e99a7cfe440f5cd7f94eab9ac816e76bed72",
+   "id": "0102-camera-sweep5"
+  },
   {
    "at": "2027-01-02T20:59:21Z",
    "worker": "mac-metal-ae13",
@@ -570,20 +604,6 @@
    "here": true,
    "commit": "294dbd0ecb20222e67c895a5ce65db3a135b3a37",
    "id": "0102-white-chop"
-  },
-  {
-   "at": "2027-01-02T20:35:28Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 246,
-   "ok": 27,
-   "total": 27,
-   "result": "27/27 ok, JOBS 5, adapter apple/metal-3, render mean 12.9 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "70d1ef0626a4aad7df5160c4bf8d05d9d787edb9",
-   "id": "0102-veil-crest19"
   }
  ]
 }

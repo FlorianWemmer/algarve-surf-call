@@ -2,18 +2,36 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:59:29Z",
- "free_gb": 163,
- "gpu_now": 0,
- "gpu_10min": 45,
+ "beat": "2027-01-02T21:00:07Z",
+ "free_gb": 162,
+ "gpu_now": 43,
+ "gpu_10min": 44,
  "hold": null,
  "running": [
   {
-   "id": "0102-camera-sweep5",
-   "since": "2027-01-02T20:56:22Z",
-   "stage": "shaders",
-   "done": 14,
-   "total": 14,
+   "id": "0102-veil-band4",
+   "since": "2027-01-02T20:59:37Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-clash1",
+   "since": "2027-01-02T20:59:44Z",
+   "stage": "pictures",
+   "done": 15,
+   "total": 48,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-one-n6c-p",
+   "since": "2027-01-02T20:59:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false
   }
