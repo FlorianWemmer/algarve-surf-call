@@ -3603,7 +3603,7 @@ void main(){
   }
 #endif
   float eddy=.7, curls=.5, cover=0.;
-  vec3 bubblesRGB=.95*foamLight(n,sunDir,directSun,foamSun(directSun,shade,0.),1.-hidden);
+  vec3 bubblesRGB=.95*foamLight(rippleBase,sunDir,directSun,foamSun(directSun,shade,0.),1.-hidden);
   float drawnUp=0.;
 #ifndef JET
   drawnUp=wall*(1.-smoothstep(30.,48.,-rest.y))*smoothstep(.8,1.8,H);
@@ -3733,9 +3733,10 @@ void main(){
                 frothAt(film+vec2(0.,apart),sheet,filmX,filmY,amount,young,sizes,rim).height)-f.height;
       rise*=near_/apart;
     }
-    rise/=1.+1.3*length(rise);
-    vec3 foamN=normalize(n-rise.x*vec3(1.,0.,0.)-rise.y*vec3(0.,-n.z,n.y));
-    vec3 toLight=foamN+.65*proud*shade*(normalize(sunDir+vec3(0.,1.3,0.))-n);
+    rise/=1.+5.*length(rise);
+    // Foam lies on the wave, not on the ripples of the water, which run on under it.
+    vec3 foamN=normalize(rippleBase-rise.x*vec3(1.,0.,0.)-rise.y*vec3(0.,-rippleBase.z,rippleBase.y));
+    vec3 toLight=foamN+.65*proud*shade*(normalize(sunDir+vec3(0.,1.3,0.))-rippleBase);
     foamN=dot(toLight,toLight)>1.e-8 ? normalize(toLight) : foamN;
 #ifdef JET
     foamN.y=abs(foamN.y);
@@ -3749,8 +3750,8 @@ void main(){
       float hx=.65*noiseAt(q+vec2(.2,0.))+.35*noiseAt(2.1*(q+vec2(.2,0.))+vec2(37.,11.));
       float hy=.65*noiseAt(q+vec2(0.,.2))+.35*noiseAt(2.1*(q+vec2(0.,.2))+vec2(37.,11.));
       vec2 tilt=billowed*vec2(hx-h0,hy-h0)/.28;
-      tilt/=1.+.8*length(tilt);
-      vec3 billow=foamN-tilt.x*vec3(1.,0.,0.)-tilt.y*vec3(0.,-n.z,n.y);
+      tilt/=1.+4.*length(tilt);
+      vec3 billow=foamN-tilt.x*vec3(1.,0.,0.)-tilt.y*vec3(0.,-rippleBase.z,rippleBase.y);
       foamN=dot(billow,billow)>1.e-8 ? normalize(billow) : foamN;
       open*=1.-.4*(1.-smoothstep(.30,.70,h0))*smoothstep(0.,.2,billowed);
     }
