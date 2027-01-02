@@ -1,0 +1,34 @@
+0102-camera-boards1: run.js rc=1 (results.json written; see logs/)
+
+--- last 80 lines of logs/farm-run.log ---
+[22:57:53] 5 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-boards1
+[22:57:53] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:57:53] start auto-translate-0102-camera-bench-a (translate e67cd03e33bd)
+[22:58:06] auto-translate-0102-camera-bench-a: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:58:07] start before-arrifana (render e67cd03e33bd)
+[22:58:14] not yet: before-arrifana failed, taken again
+[22:58:14] start before-castelejo (render e67cd03e33bd)
+[22:58:18] not yet: before-castelejo failed, taken again
+[22:58:19] start before-zavial-point (render e67cd03e33bd)
+[22:58:22] not yet: before-zavial-point failed, taken again
+[22:58:26] start before-tonel (render e67cd03e33bd)
+[22:58:29] not yet: before-tonel failed, taken again
+[22:58:49] auto-translate-0102-camera-bench-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:58:54] start before-zavial-point (render e67cd03e33bd)
+[22:58:57] start before-arrifana (render e67cd03e33bd)
+[22:58:57] start before-castelejo (render e67cd03e33bd)
+[22:58:59] not yet: before-zavial-point failed, taken again
+[22:58:59] start before-tonel (render e67cd03e33bd)
+[22:59:01] not yet: before-arrifana failed, taken again
+[22:59:01] not yet: before-castelejo failed, taken again
+[22:59:02] not yet: before-tonel failed, taken again
+[22:59:04] done auto-translate-0102-camera-bench-a 69.1s (1/5) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:59:11] start before-castelejo (render e67cd03e33bd)
+[22:59:12] start before-arrifana (render e67cd03e33bd)
+[22:59:14] FAILED before-castelejo 2.8s (2/5) [taken again in a browser of its own: ERR film: {"frames": 3 to 600, "step": ms}]
+[22:59:18] FAILED before-arrifana 2.9s (3/5) [taken again in a browser of its own: ERR film: {"frames": 3 to 600, "step": ms}]
+[22:59:30] start before-zavial-point (render e67cd03e33bd)
+[22:59:30] start before-tonel (render e67cd03e33bd)
+[22:59:32] FAILED before-zavial-point 1.6s (4/5) [taken again in a browser of its own: ERR film: {"frames": 3 to 600, "step": ms}]
+[22:59:33] FAILED before-tonel 1.3s (5/5) [taken again in a browser of its own: ERR film: {"frames": 3 to 600, "step": ms}]
+[22:59:42] 1 of 5 ok in 110 s: /Users/flo/surf-gpu-work/out/0102-camera-boards1/results.json

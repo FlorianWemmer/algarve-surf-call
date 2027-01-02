@@ -1,0 +1,2 @@
+film: {"frames": 3 to 600, "step": ms}
+usage: node scene.js <out.png> [route] [WxH] [YYYY-MM-DDTHH:MM]

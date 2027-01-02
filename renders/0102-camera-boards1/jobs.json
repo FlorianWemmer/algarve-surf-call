@@ -1,0 +1,71 @@
+{
+ "note": "Every board in the water and the lip, an hour at four places",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "keep": true,
+   "name": "auto-translate-0102-camera-bench-a"
+  },
+  {
+   "name": "before-arrifana",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana?h=11&sweep=3600&people=2&check=0&back=0&places=0,5,10",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 700,
+    "step": 40
+   },
+   "out": "s/before-arrifana.png"
+  },
+  {
+   "name": "before-tonel",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?h=11&sweep=3600&people=2&check=0&back=0&places=0,5,10",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 700,
+    "step": 40
+   },
+   "out": "s/before-tonel.png"
+  },
+  {
+   "name": "before-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&sweep=3600&people=2&check=0&back=0&places=0,5,10",
+   "clock": "2026-12-31T15:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 700,
+    "step": 40
+   },
+   "out": "s/before-zavial-point.png"
+  },
+  {
+   "name": "before-castelejo",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "castelejo?h=11&sweep=3600&people=2&check=0&back=0&places=0,5,10",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 700,
+    "step": 40
+   },
+   "out": "s/before-castelejo.png"
+  }
+ ]
+}
