@@ -1,0 +1,77 @@
+{
+ "note": "Crater: the lip's end with the passage between lip and none over 1.0 and 1.5 wave heights",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-crater-meet-w10",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bordeira-76e-w10",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "out": "w10/bordeira-76e.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-meet-w10",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-191-w10",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=15,4,24,15,0.6,0,40",
+   "at": 2.5,
+   "film": {
+    "frames": 40,
+    "step": 110,
+    "keep": true
+   },
+   "out": "w10/arrifana-191.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-meet-w15",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bordeira-76e-w15",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "out": "w15/bordeira-76e.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-meet-w15",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-191-w15",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=15,4,24,15,0.6,0,40",
+   "at": 2.5,
+   "film": {
+    "frames": 40,
+    "step": 110,
+    "keep": true
+   },
+   "out": "w15/arrifana-191.png",
+   "hide": "riders,people"
+  }
+ ]
+}
