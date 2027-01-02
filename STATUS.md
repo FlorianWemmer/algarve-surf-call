@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:33 | 167 GB | 87 %, 28 % | PAUSE: farm.py stop at 2027-01-02T19:31:51Z |
+| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:33 | 167 GB | 95 %, 30 % | PAUSE: farm.py stop at 2027-01-02T19:31:51Z |
 
 ## Running (3)
 
 - **0102-smooth-rim6** 3 of 10, pictures, since 19:31, mac-metal-ae13
 - **0102-crater-sweep1** 33 of 41, pictures, since 19:31, mac-metal-ae13
-- **0102-camera-pass1** 10 of 77 LARGE, pictures, since 19:31, mac-metal-ae13
+- **0102-camera-pass1** 50 of 77 LARGE, pictures, since 19:31, mac-metal-ae13
 
 ## Waiting (5), in order
 

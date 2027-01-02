@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T19:33:19Z",
+ "beat": "2027-01-02T19:33:52Z",
  "free_gb": 167,
- "gpu_now": 87,
- "gpu_10min": 28,
+ "gpu_now": 95,
+ "gpu_10min": 30,
  "hold": "PAUSE: farm.py stop at 2027-01-02T19:31:51Z",
  "running": [
   {
@@ -30,7 +30,7 @@
    "id": "0102-camera-pass1",
    "since": "2027-01-02T19:31:19Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 50,
    "total": 77,
    "large": true,
    "exclusive": false
