@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:50:28Z",
- "disk_free_gb": 176,
+ "updated": "2027-01-02T12:51:05Z",
+ "disk_free_gb": 175,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T12:50:28Z",
-   "free_gb": 176,
-   "gpu_now": 18,
-   "gpu_10min": 40,
+   "beat": "2027-01-02T12:51:05Z",
+   "free_gb": 175,
+   "gpu_now": 24,
+   "gpu_10min": 38,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-farm-crater5",
    "since": "2027-01-02T12:50:00Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 9,
    "total": 20,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-foam-through2",
    "since": "2027-01-02T12:50:00Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -50,16 +50,6 @@
    "stage": "pictures",
    "done": 0,
    "total": 8,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-wedge-eye-q1",
-   "since": "2027-01-02T12:50:00Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -112,12 +102,6 @@
   }
  ],
  "uploading": [
-  {
-   "id": "0102-camera-wave2",
-   "up": 6,
-   "parts": 14,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-foam-edge-gate3",
    "up": 0,
@@ -237,9 +221,27 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-eye-q1",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T12:50:53Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 53,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-wedge-eye-q1"
+  },
   {
    "at": "2027-01-02T12:49:57Z",
    "worker": "mac-metal-ae13",
@@ -489,7 +491,8 @@
    "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 16.9 s",
    "failed": null,
    "parts": 14,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "3d5d6cac7481b4095571476d51d99546e52f5065",
    "id": "0102-camera-wave2"
   },
   {
@@ -725,19 +728,6 @@
    "uploaded": true,
    "commit": "200f614c222e43340708cd18d16be27ce0779363",
    "id": "0102-camera-wave0"
-  },
-  {
-   "at": "2027-01-02T12:18:32Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 114,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-foam-edge ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "4673a7619d7fbdd322c216b9b26593122bff5633",
-   "id": "0102-foam-edge-check3"
   }
  ]
 }
