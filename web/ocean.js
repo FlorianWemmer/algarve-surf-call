@@ -2612,6 +2612,7 @@ vec4 alongCrest(vec2 at,float rate){
       uniform sampler2D foamTile;
       uniform float clock;
       ${lumpShader}
+      uniform float heapLook;
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, fore, heapRunning, foot, pixelAt, above, middle, facing;
       void main(){
@@ -2674,6 +2675,19 @@ vec4 alongCrest(vec2 at,float rate){
         // Shade is the sky's light without the sun's, or it would turn brown.
         c=mix(c,foamLight(lightN,sunDir,directSun,0.,open)*vec3(.92,.98,1.05)*.62,shaded+.4*whole*(1.-shaded)*(1.-foamHides(.55*packed)));
         alpha=mix(alpha,max(alpha,.97),whole);
+        bool isHeap=facing>1.5;
+        if((heapLook>2.5 && heapLook<3.5 || heapLook>4.5 && heapLook<5.5) && !isHeap || heapLook>3.5 && heapLook<4.5 && isHeap) discard;
+        if(heapLook>.5 && heapLook<1.5 || heapLook>4.5 && heapLook<5.5){
+          float band=floor(fore*24.+.5);
+          vec3 tint=band<6. ? vec3(1.,.15,.1) : band<9. ? vec3(1.,.6,0.) : band<12. ? vec3(1.,1.,.1) : band<16. ? vec3(.1,.8,.1) : band<20. ? vec3(.1,.4,1.) : vec3(.7,.1,1.);
+          gl_FragColor=vec4(isHeap ? tint*(mod(band,2.)<.5 ? .55 : .9) : vec3(.5),1.);
+          return;
+        }
+        if(heapLook>1.5 && heapLook<2.5){ gl_FragColor=vec4(isHeap ? vec3(outline,smoothstep(.05,.45,torn),clear) : vec3(.5),1.); return; }
+        vec3 flat_=normalize(cross(dFdx(place),dFdy(place)));
+        if(heapLook>5.5 && heapLook<6.5){ gl_FragColor=vec4(isHeap ? vec3(rim) : vec3(.5,0.,.5),1.); return; }
+        if(heapLook>6.5 && heapLook<7.5){ gl_FragColor=vec4(isHeap ? vec3(abs(dot(flat_,toEye))) : vec3(.5,0.,.5),1.); return; }
+        if(heapLook>7.5 && heapLook<8.5){ gl_FragColor=vec4(isHeap ? vec3(fract(r),fract(.25*r),fore) : vec3(.5),1.); return; }
         if(alpha<.02) discard;
         c+=frothThrough(place,1.-alpha);
         gl_FragColor=vec4(alpha*air(c,place,1.),alpha);
@@ -10219,6 +10233,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   lipMesh.renderOrder=.45;
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
+  uniforms.heapLook={value:+(/heapLook=(\d)/.exec(location.hash)?.[1] ?? 0)};
   const puffs=whitewater(T,renderer,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
   lipMesh.name='lip';
   puffs.name='whitewater';
