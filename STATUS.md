@@ -1,33 +1,30 @@
 # Render farm
 
-Written 2027-01-02 16:32 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:33 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:32 | 163 GB | 55 %, 25 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:33 | 163 GB | 0 %, 24 % | working |
 
 ## Running (6)
 
 - **0102-wedge-one-next3** 15 of 15, commit, since 16:28, mac-metal-ae13
-- **0102-white-flicker1** 27 of 27, pictures, since 16:28, mac-metal-ae13
-- **0102-sealight-meia1** 5 of 5, shaders, since 16:28, mac-metal-ae13
-- **0102-smooth-foot1** 5 of 15, pictures, since 16:31, mac-metal-ae13
-- **0102-one-white-check6** 0 of 1, pictures, since 16:31, mac-metal-ae13
-- **0102-crater-z305b** 3 of 3, pictures, since 16:31, mac-metal-ae13
+- **0102-white-flicker1** 27 of 27, commit, since 16:28, mac-metal-ae13
+- **0102-smooth-foot1** 15 of 15, pictures, since 16:31, mac-metal-ae13
+- **0102-one-white-check6** 1 of 1, checks, since 16:31, mac-metal-ae13
+- **0102-closeout-side-check** 0 of 1, pictures, since 16:33, mac-metal-ae13
+- **0102-crater-next4** 0 of 14, pictures, since 16:33, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (3), in order
 
-1. 0102-closeout-side-check: check
-2. 0102-veil-check9: check
-3. 0102-strip-56: 18 pictures
-4. 0102-crater-next4: 12 pictures
-5. 0102-veil-mp4: 10 pictures
+1. 0102-veil-check9: check
+2. 0102-strip-56: 18 pictures
+3. 0102-veil-mp4: 10 pictures
 
 ## Pictures going up
 
-- 0102-one-white17: 17 of 25 parts
-- 0102-wedge-one-main2: 0 of 109 parts
+- 0102-wedge-one-main2: 3 of 109 parts
 - 0102-sealight-lichen4: 0 of 1 parts
 - 0102-crater-crumble1: 0 of 38 parts
 - 0102-striplip-16: 0 of 13 parts
@@ -128,12 +125,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-veil-mp3: 0 of 1 parts
 - 0102-closeout-side: 0 of 18 parts
 - 0102-crater-after191: 0 of 13 parts
+- 0102-crater-z305b: 0 of 9 parts
+- 0102-sealight-meia1: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-crater-z305b | 01-02 16:33 | 89 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 15.0 s | not yet |
+| 0102-sealight-meia1 | 01-02 16:33 | 4 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 11.0 s | not yet |
 | 0102-crater-after191 | 01-02 16:32 | 3 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.9 s | not yet |
 | 0102-closeout-side | 01-02 16:31 | 3 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 17.1 s | not yet |
 | 0102-veil-mp3 | 01-02 16:29 | 95 s | run.js rc=1 (results.json written; see logs/) | not yet |
@@ -142,5 +143,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 000-0102-lead-pagecheck1 | 01-02 16:28 | 3 min | gate of e25751f68e, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL beginner at 08:00: the start  | yes |
 | 0102-one-white-check5 | 01-02 16:26 | 0 s | withdrawn before it started | not yet |
 | 0102-one-white19 | 01-02 16:23 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 11.6 s | not yet |
-| 0102-wedge-pairs-next3 | 01-02 16:23 | 2 min | 37/37 ok, JOBS 5, adapter apple/metal-3, render mean 5.1 s | not yet |
-| 0102-sealight-n3-law | 01-02 16:23 | 2 min | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | not yet |
