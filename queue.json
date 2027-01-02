@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T21:03:38Z",
- "disk_free_gb": 162,
+ "updated": "2027-01-02T21:04:13Z",
+ "disk_free_gb": 161,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:03:38Z",
-   "free_gb": 162,
-   "gpu_now": 16,
-   "gpu_10min": 46,
+   "beat": "2027-01-02T21:04:13Z",
+   "free_gb": 161,
+   "gpu_now": 23,
+   "gpu_10min": 45,
    "hold": null
   }
  ],
@@ -25,20 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-strip-130",
-   "since": "2027-01-02T21:02:11Z",
-   "stage": "pictures",
-   "done": 14,
-   "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0102-strip-131",
    "since": "2027-01-02T21:02:46Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 4,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -48,7 +38,7 @@
    "id": "0102-white-closes",
    "since": "2027-01-02T21:03:00Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -111,6 +101,20 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T21:03:52Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 101,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "01bb8d135d9399a84833e431c8d72d3cbc38109a",
+   "id": "0102-strip-130"
+  },
   {
    "at": "2027-01-02T21:02:04Z",
    "worker": "mac-metal-ae13",
@@ -650,20 +654,6 @@
    "here": true,
    "commit": "90097b3456050b32f63d815d39b3c49d2feb01b2",
    "id": "0102-crater-tubeband"
-  },
-  {
-   "at": "2027-01-02T20:40:37Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 281,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "76814fac8eb593d60b43e76050a4cfdf88f169cf",
-   "id": "0102-veil-crest20"
   }
  ]
 }
