@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:22:52Z",
+ "updated": "2027-01-02T00:23:29Z",
  "disk_free_gb": 128,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:22:52Z",
+   "beat": "2027-01-02T00:23:29Z",
    "free_gb": 128,
-   "gpu_now": 84,
-   "gpu_10min": 71,
+   "gpu_now": 62,
+   "gpu_10min": 70,
    "hold": null
   }
  ],
@@ -76,6 +76,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0-1-0003-tube-slabdbg2",
+   "kind": "pictures",
+   "total": 1,
+   "pictures": 1,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "000-0-1-0025-field-rhythm",
    "kind": "pictures",
@@ -147,17 +158,6 @@
    "kind": "pictures",
    "total": 12,
    "pictures": 12,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-2327-lcol-shoulder",
-   "kind": "pictures",
-   "total": 58,
-   "pictures": 54,
    "large": false,
    "exclusive": false,
    "needs": [

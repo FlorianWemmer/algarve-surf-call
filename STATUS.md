@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-02 00:22 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:23 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:22 | 128 GB | 84 %, 71 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:23 | 128 GB | 62 %, 70 % | working |
 
 ## Running (6)
 
@@ -18,14 +18,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Waiting (13), in order
 
-1. 000-0-1-0025-field-rhythm: 78 pictures LARGE
-2. 000-0-1-0025-lip-state: 3 pictures
-3. 000-0010-rise-main-gate: 60 pictures
-4. 000-0026-aerial-ship: 84 pictures LARGE
-5. 000-2237-cinema-film-m2235: 21 pictures
-6. 000-2310-barrel-ref-fine: other
-7. 000-2325-aerial-v2-film: 12 pictures
-8. 000-2327-lcol-shoulder: 54 pictures
+1. 000-0-1-0003-tube-slabdbg2: 1 pictures
+2. 000-0-1-0025-field-rhythm: 78 pictures LARGE
+3. 000-0-1-0025-lip-state: 3 pictures
+4. 000-0010-rise-main-gate: 60 pictures
+5. 000-0026-aerial-ship: 84 pictures LARGE
+6. 000-2237-cinema-film-m2235: 21 pictures
+7. 000-2310-barrel-ref-fine: other
+8. 000-2325-aerial-v2-film: 12 pictures
 9. 000-2331-aerial-refs: 16 pictures
 10. 000-2335-peel-sections-gate: 64 pictures LARGE
 11. 000-2338-aerial-v2-gate: 90 pictures LARGE
