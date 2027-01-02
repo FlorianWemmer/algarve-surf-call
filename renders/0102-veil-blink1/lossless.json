@@ -1,0 +1,159 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "next/amado.film/no-surf.png": {
+   "file": "next/amado.film/no-surf.webp",
+   "base": null,
+   "pixels": "612de14d546db9e5",
+   "bytes": 625666,
+   "png": 1614244
+  },
+  "next/amado.film/no-water.png": {
+   "file": "next/amado.film/no-water.webp",
+   "base": null,
+   "pixels": "d1a8494bc42f886b",
+   "bytes": 650080,
+   "png": 1580459
+  },
+  "mine/amado.film/no-surf.png": {
+   "file": "mine/amado.film/no-surf.webp",
+   "base": null,
+   "pixels": "f69f4e1b3a499b16",
+   "bytes": 623026,
+   "png": 1609926
+  },
+  "mine/amado.film/no-water.png": {
+   "file": "mine/amado.film/no-water.webp",
+   "base": null,
+   "pixels": "d1a8494bc42f886b",
+   "bytes": 650080,
+   "png": 1580459
+  },
+  "four/amado.film/no-surf.png": {
+   "file": "four/amado.film/no-surf.webp",
+   "base": null,
+   "pixels": "8916662d0c96a73b",
+   "bytes": 2230288,
+   "png": 5989926
+  },
+  "four/amado.film/no-water.png": {
+   "file": "four/amado.film/no-water.webp",
+   "base": null,
+   "pixels": "0bc5f6916f2de5d3",
+   "bytes": 2539816,
+   "png": 6230668
+  },
+  "next/rocha.film/no-surf.png": {
+   "file": "next/rocha.film/no-surf.webp",
+   "base": null,
+   "pixels": "82a6fd2cc3d308c1",
+   "bytes": 682144,
+   "png": 1637470
+  },
+  "next/rocha.film/no-water.png": {
+   "file": "next/rocha.film/no-water.webp",
+   "base": null,
+   "pixels": "10ffe79ddddd6788",
+   "bytes": 756780,
+   "png": 1676536
+  },
+  "mine/rocha.film/no-surf.png": {
+   "file": "mine/rocha.film/no-surf.webp",
+   "base": null,
+   "pixels": "70b18700693515fc",
+   "bytes": 688360,
+   "png": 1647024
+  },
+  "mine/rocha.film/no-water.png": {
+   "file": "mine/rocha.film/no-water.webp",
+   "base": null,
+   "pixels": "10ffe79ddddd6788",
+   "bytes": 756780,
+   "png": 1676536
+  },
+  "four/rocha.film/no-surf.png": {
+   "file": "four/rocha.film/no-surf.webp",
+   "base": null,
+   "pixels": "afd72d99b1b9c4d7",
+   "bytes": 2506244,
+   "png": 6050501
+  },
+  "four/rocha.film/no-water.png": {
+   "file": "four/rocha.film/no-water.webp",
+   "base": null,
+   "pixels": "6eb45e19496f6dfc",
+   "bytes": 2866564,
+   "png": 6548118
+  },
+  "next/zavial.film/no-surf.png": {
+   "file": "next/zavial.film/no-surf.webp",
+   "base": null,
+   "pixels": "71b2413f5395d669",
+   "bytes": 701554,
+   "png": 1690998
+  },
+  "next/zavial.film/no-water.png": {
+   "file": "next/zavial.film/no-water.webp",
+   "base": null,
+   "pixels": "7d0e7a7441ad43d9",
+   "bytes": 689374,
+   "png": 1680895
+  },
+  "mine/zavial.film/no-surf.png": {
+   "file": "mine/zavial.film/no-surf.webp",
+   "base": null,
+   "pixels": "b8b488b055813010",
+   "bytes": 701450,
+   "png": 1691181
+  },
+  "mine/zavial.film/no-water.png": {
+   "file": "mine/zavial.film/no-water.webp",
+   "base": null,
+   "pixels": "90ead40652b031b6",
+   "bytes": 689468,
+   "png": 1680651
+  },
+  "torn/zavial.film/no-surf.png": {
+   "file": "torn/zavial.film/no-surf.webp",
+   "base": null,
+   "pixels": "f19f3c58f6ba77e2",
+   "bytes": 701592,
+   "png": 1691266
+  },
+  "torn/zavial.film/no-water.png": {
+   "file": "torn/zavial.film/no-water.webp",
+   "base": null,
+   "pixels": "6cee40e5c067489d",
+   "bytes": 688624,
+   "png": 1680999
+  },
+  "fade/zavial.film/no-surf.png": {
+   "file": "fade/zavial.film/no-surf.webp",
+   "base": null,
+   "pixels": "1c4e6fb4e0afd23d",
+   "bytes": 702332,
+   "png": 1691249
+  },
+  "fade/zavial.film/no-water.png": {
+   "file": "fade/zavial.film/no-water.webp",
+   "base": null,
+   "pixels": "5c192508a4adfd90",
+   "bytes": 689590,
+   "png": 1680802
+  },
+  "main/zavial.film/no-surf.png": {
+   "file": "main/zavial.film/no-surf.webp",
+   "base": null,
+   "pixels": "6369cefe881c9ea2",
+   "bytes": 624562,
+   "png": 1647456
+  },
+  "main/zavial.film/no-water.png": {
+   "file": "main/zavial.film/no-water.webp",
+   "base": null,
+   "pixels": "52e49a25af9cae5a",
+   "bytes": 620760,
+   "png": 1567350
+  }
+ }
+}

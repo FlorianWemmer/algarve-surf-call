@@ -1,0 +1,200 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "timeout": 300
+ },
+ "note": "Veil without the heap: flicker against its own ideal at Amado and Rocha, blink at Zavial by change",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "9ecdc974251cc6daba05309f38ec2b2fe4ec9482",
+   "keep": true,
+   "name": "translate-next"
+  },
+  {
+   "type": "translate",
+   "build": "2b9415308e5672773ff50aaa4e1df0e926e5f421",
+   "keep": true,
+   "name": "translate-mine"
+  },
+  {
+   "type": "translate",
+   "build": "052e41b2374562e735707279c4f35a5f996d4a62",
+   "keep": true,
+   "name": "translate-four"
+  },
+  {
+   "type": "translate",
+   "build": "3455e32d3527b03525115cad3c1e90c6492e61dd",
+   "keep": true,
+   "name": "translate-torn"
+  },
+  {
+   "type": "translate",
+   "build": "15d36c5e4302915a5a608ea9ea568eae31849a0c",
+   "keep": true,
+   "name": "translate-fade"
+  },
+  {
+   "type": "translate",
+   "build": "bf5bb05f12e29facd5f64077579ff471d14098a0",
+   "keep": true,
+   "name": "translate-main"
+  },
+  {
+   "name": "next-amado",
+   "build": "9ecdc974251cc6daba05309f38ec2b2fe4ec9482",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "next/amado.png"
+  },
+  {
+   "name": "mine-amado",
+   "build": "2b9415308e5672773ff50aaa4e1df0e926e5f421",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "mine/amado.png"
+  },
+  {
+   "name": "four-amado",
+   "build": "052e41b2374562e735707279c4f35a5f996d4a62",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.74,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "four/amado.png"
+  },
+  {
+   "name": "next-rocha",
+   "build": "9ecdc974251cc6daba05309f38ec2b2fe4ec9482",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "next/rocha.png"
+  },
+  {
+   "name": "mine-rocha",
+   "build": "2b9415308e5672773ff50aaa4e1df0e926e5f421",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "mine/rocha.png"
+  },
+  {
+   "name": "four-rocha",
+   "build": "052e41b2374562e735707279c4f35a5f996d4a62",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.74,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "four/rocha.png"
+  },
+  {
+   "name": "next-zavial",
+   "build": "9ecdc974251cc6daba05309f38ec2b2fe4ec9482",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "dpr": 2,
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "next/zavial.png"
+  },
+  {
+   "name": "mine-zavial",
+   "build": "2b9415308e5672773ff50aaa4e1df0e926e5f421",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "dpr": 2,
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "mine/zavial.png"
+  },
+  {
+   "name": "torn-zavial",
+   "build": "3455e32d3527b03525115cad3c1e90c6492e61dd",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "dpr": 2,
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "torn/zavial.png"
+  },
+  {
+   "name": "fade-zavial",
+   "build": "15d36c5e4302915a5a608ea9ea568eae31849a0c",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "dpr": 2,
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "fade/zavial.png"
+  },
+  {
+   "name": "main-zavial",
+   "build": "bf5bb05f12e29facd5f64077579ff471d14098a0",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "dpr": 2,
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "main/zavial.png"
+  }
+ ]
+}

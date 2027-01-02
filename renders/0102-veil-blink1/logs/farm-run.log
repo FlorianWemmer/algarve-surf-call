@@ -1,0 +1,87 @@
+[19:41:38] 17 job(s), 6 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-blink1
+[19:41:38] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:41:38] start translate-next (translate 9ecdc974251c)
+[19:41:38] start translate-mine (translate 2b9415308e56)
+[19:41:38] start translate-four (translate 052e41b23745)
+[19:41:38] start translate-torn (translate 3455e32d3527)
+[19:41:38] start translate-fade (translate 15d36c5e4302)
+[19:41:38] start translate-main (translate bf5bb05f12e2)
+[19:41:45] build 052e41b23745 (052e41b2374562e735707279c4f35a5f996d4a62): page
+[19:41:45] build 3455e32d3527 (3455e32d3527b03525115cad3c1e90c6492e61dd): page
+[19:41:45] build 15d36c5e4302 (15d36c5e4302915a5a608ea9ea568eae31849a0c): page
+[19:41:52] translate-mine: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:41:52] translate-next: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:42:14] start mine-amado (render 2b9415308e56)
+[19:42:16] translate-torn: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:42:23] translate-mine: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:42:29] start next-amado (render 9ecdc974251c)
+[19:42:29] translate-fade: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:42:29] start next-rocha (render 9ecdc974251c)
+[19:42:29] taken mine-amado 15.3s, counts when the translation has its 45 programs
+[19:42:30] start mine-rocha (render 2b9415308e56)
+[19:42:39] done translate-mine 53.6s (1/17) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:42:39] done mine-amado 15.3s (2/17)
+[19:42:39] 2b9415308e56: 1 pictures of the guess count
+[19:42:39] not yet: next-amado lacks a shader of the guess, taken again
+[19:42:39] start mine-zavial (render 2b9415308e56)
+[19:42:42] taken mine-rocha 11.1s, counts when the translation has its 45 programs
+[19:42:42] done mine-rocha 11.1s (3/17)
+[19:42:42] 2b9415308e56: 1 pictures of the guess count
+[19:42:42] not yet: next-rocha lacks a shader of the guess, taken again
+[19:42:42] start torn-zavial (render 3455e32d3527)
+[19:42:43] start fade-zavial (render 15d36c5e4302)
+[19:42:47] translate-next: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:42:52] done mine-zavial 13s (4/17)
+[19:42:54] start next-zavial (render 9ecdc974251c)
+[19:42:54] not yet: torn-zavial lacks a shader of the guess, taken again
+[19:42:55] start next-amado (render 9ecdc974251c)
+[19:42:55] not yet: fade-zavial lacks a shader of the guess, taken again
+[19:42:55] start next-rocha (render 9ecdc974251c)
+[19:42:56] translate-four: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:42:57] start four-amado (render 052e41b23745)
+[19:43:02] done translate-next 76.9s (5/17) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:43:07] start four-rocha (render 052e41b23745)
+[19:43:08] taken next-amado 13.5s, counts when the translation has its 45 programs
+[19:43:08] done next-amado 13.5s (6/17)
+[19:43:08] 9ecdc974251c: 1 pictures of the guess count
+[19:43:09] taken next-zavial 15s, counts when the translation has its 45 programs
+[19:43:09] done next-zavial 15s (7/17)
+[19:43:09] 9ecdc974251c: 1 pictures of the guess count
+[19:43:09] taken next-rocha 13.9s, counts when the translation has its 45 programs
+[19:43:09] done next-rocha 13.9s (8/17)
+[19:43:09] 9ecdc974251c: 1 pictures of the guess count
+[19:43:11] not yet: four-amado lacks a shader of the guess, taken again
+[19:43:13] translate-main: pictures go on with a guess of 40 programs, each is checked against the translation
+[19:43:13] start main-zavial (render bf5bb05f12e2)
+[19:43:14] translate-four: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:43:21] start four-amado (render 052e41b23745)
+[19:43:27] not yet: main-zavial lacks a shader of the guess, taken again
+[19:43:28] taken four-rocha 20.7s, counts when the translation has its 45 programs
+[19:43:28] translate-fade: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:43:29] start fade-zavial (render 15d36c5e4302)
+[19:43:29] done translate-four 38.5s (9/17) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:43:29] done four-rocha 20.7s (10/17)
+[19:43:29] 052e41b23745: 1 pictures of the guess count
+[19:43:43] taken four-amado 21.8s, counts when the translation has its 45 programs
+[19:43:43] done four-amado 21.8s (11/17)
+[19:43:43] 052e41b23745: 1 pictures of the guess count
+[19:43:44] done translate-fade 81.6s (12/17) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:43:46] taken fade-zavial 16.9s, counts when the translation has its 45 programs
+[19:43:46] done fade-zavial 16.9s (13/17)
+[19:43:46] 15d36c5e4302: 1 pictures of the guess count
+[19:43:46] translate-torn: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:43:46] start torn-zavial (render 3455e32d3527)
+[19:43:55] done translate-torn 102.2s (14/17) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:44:01] taken torn-zavial 14.6s, counts when the translation has its 45 programs
+[19:44:01] done torn-zavial 14.6s (15/17)
+[19:44:01] 3455e32d3527: 1 pictures of the guess count
+[19:44:33] translate-main: pictures go on with a guess of 43 programs, each is checked against the translation
+[19:44:33] start main-zavial (render bf5bb05f12e2)
+[19:44:49] done translate-main 106.6s (16/17)
+[19:44:50] taken main-zavial 17.4s, counts when the translation has its 35 programs
+[19:44:50] done main-zavial 17.4s (17/17)
+[19:44:50] bf5bb05f12e2: 1 pictures of the guess count
+[19:45:01] metrics.js: 11 pictures in 9.46 s: /Users/flo/surf-gpu-work/out/0102-veil-blink1/metrics.json
+[19:45:04] sheet.js: sheets in 2.8 s
+[19:45:20] lossless.js: 22 pictures (0 as differences) 54.5 -> 22.4 MB (41.0 %), pixels checked, in 15.3 s
+[19:45:21] 17 of 17 ok in 223 s: /Users/flo/surf-gpu-work/out/0102-veil-blink1/results.json
