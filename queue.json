@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T20:03:00Z",
- "disk_free_gb": 166,
+ "updated": "2027-01-02T20:03:41Z",
+ "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:03:00Z",
-   "free_gb": 166,
-   "gpu_now": 18,
+   "beat": "2027-01-02T20:03:41Z",
+   "free_gb": 167,
+   "gpu_now": 70,
    "gpu_10min": 30,
    "hold": null
   }
@@ -18,18 +18,8 @@
    "id": "0102-veil-crest5",
    "since": "2027-01-02T20:02:21Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 12,
    "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-sealight-arredge11",
-   "since": "2027-01-02T20:02:33Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 7,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -37,8 +27,8 @@
   {
    "id": "0102-crater-ending",
    "since": "2027-01-02T20:02:51Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -48,6 +38,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:03:36Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 63,
+   "ok": 7,
+   "total": 7,
+   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "b39e2da1a3b9c7a89df5a494787117bdea2bb82e",
+   "id": "000-sealight-arredge11"
+  },
   {
    "at": "2027-01-02T20:02:35Z",
    "worker": "mac-metal-ae13",
@@ -590,20 +594,6 @@
    "here": true,
    "commit": "9749cb8947d49c248ae8e55da399f2773b8468eb",
    "id": "0102-strip-125"
-  },
-  {
-   "at": "2027-01-02T19:42:57Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 125,
-   "ok": 15,
-   "total": 15,
-   "result": "15/15 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "be4d1733d8692db4a04d25cce2dc11237b5e8baf",
-   "id": "0102-lip-edge11"
   }
  ]
 }
