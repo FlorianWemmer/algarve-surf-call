@@ -2,91 +2,31 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:42:09Z",
+ "beat": "2027-01-02T15:42:44Z",
  "free_gb": 174,
- "gpu_now": 38,
- "gpu_10min": 55,
+ "gpu_now": 67,
+ "gpu_10min": 54,
  "hold": null,
  "running": [
   {
-   "id": "0102-sealight-cut1",
-   "since": "2027-01-02T15:39:27Z",
-   "stage": "commit",
-   "done": 18,
-   "total": 18,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-cut2",
-   "since": "2027-01-02T15:39:27Z",
-   "stage": "commit",
-   "done": 11,
-   "total": 11,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-white-end3",
-   "since": "2027-01-02T15:39:56Z",
+   "id": "0102-strip-41",
+   "since": "2027-01-02T15:42:34Z",
    "stage": "pictures",
-   "done": 64,
-   "total": 64,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-smooth-facet1",
-   "since": "2027-01-02T15:40:00Z",
-   "stage": "commit",
-   "done": 4,
+   "done": 2,
    "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-t9",
-   "since": "2027-01-02T15:41:11Z",
-   "stage": "shaders",
-   "done": 26,
-   "total": 26,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-meet4",
-   "since": "2027-01-02T15:42:02Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 3,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-36",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "000-0102-white-endlook2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "000-0102-strip-37",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "000-0102-strip-39",
-   "up": 0,
-   "parts": 1
+   "id": "000-0102-white-end3",
+   "up": 15,
+   "parts": 50
   },
   {
    "id": "0102-smooth-move3",
-   "up": 57,
+   "up": 71,
    "parts": 82
   },
   {
@@ -503,6 +443,31 @@
    "id": "0102-crater-meet3",
    "up": 0,
    "parts": 17
+  },
+  {
+   "id": "0102-smooth-facet1",
+   "up": 0,
+   "parts": 4
+  },
+  {
+   "id": "0102-sealight-cut1",
+   "up": 0,
+   "parts": 2
+  },
+  {
+   "id": "0102-sealight-cut2",
+   "up": 0,
+   "parts": 2
+  },
+  {
+   "id": "0102-veil-t9",
+   "up": 0,
+   "parts": 3
+  },
+  {
+   "id": "0102-crater-meet4",
+   "up": 0,
+   "parts": 9
   },
   {
    "id": "c2-check",

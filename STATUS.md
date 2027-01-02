@@ -5,16 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:42 | 174 GB | 38 %, 55 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:42 | 174 GB | 67 %, 54 % | working |
 
-## Running (6)
+## Running (1)
 
-- **0102-sealight-cut1** 18 of 18, commit, since 15:39, mac-metal-ae13
-- **0102-sealight-cut2** 11 of 11, commit, since 15:39, mac-metal-ae13
-- **000-0102-white-end3** 64 of 64, pictures, since 15:39, mac-metal-ae13
-- **0102-smooth-facet1** 4 of 4, commit, since 15:40, mac-metal-ae13
-- **0102-veil-t9** 26 of 26, shaders, since 15:41, mac-metal-ae13
-- **0102-crater-meet4** 0 of 3, pictures, since 15:42, mac-metal-ae13
+- **0102-strip-41** 2 of 4, pictures, since 15:42, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -22,11 +17,8 @@ Nothing.
 
 ## Pictures going up
 
-- 000-0102-strip-36: 0 of 1 parts
-- 000-0102-white-endlook2: 0 of 1 parts
-- 000-0102-strip-37: 0 of 1 parts
-- 000-0102-strip-39: 0 of 1 parts
-- 0102-smooth-move3: 57 of 82 parts
+- 000-0102-white-end3: 15 of 50 parts
+- 0102-smooth-move3: 71 of 82 parts
 - 0102-striplip-solid: 0 of 2 parts
 - 0102-one-ledge1: 0 of 1 parts
 - 0102-shade-f1: 0 of 18 parts
@@ -110,19 +102,24 @@ Nothing.
 - 0102-veil-real6: 0 of 28 parts
 - 0102-strip-holes8: 0 of 19 parts
 - 0102-crater-meet3: 0 of 17 parts
+- 0102-smooth-facet1: 0 of 4 parts
+- 0102-sealight-cut1: 0 of 2 parts
+- 0102-sealight-cut2: 0 of 2 parts
+- 0102-veil-t9: 0 of 3 parts
+- 0102-crater-meet4: 0 of 9 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-crater-meet4 | 01-02 15:42 | 26 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s | not yet |
+| 000-0102-white-end3 | 01-02 15:42 | 2 min | 64/64 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s | not yet |
+| 0102-veil-t9 | 01-02 15:42 | 66 s | 26/26 ok, JOBS 5, adapter apple/metal-3, render mean 4.9 s | not yet |
+| 0102-sealight-cut1 | 01-02 15:42 | 2 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | not yet |
+| 0102-smooth-facet1 | 01-02 15:42 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 19.1 s | not yet |
+| 0102-sealight-cut2 | 01-02 15:42 | 2 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s | not yet |
 | 0102-crater-meet3 | 01-02 15:41 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s | not yet |
 | 0102-strip-holes8 | 01-02 15:40 | 75 s | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s | not yet |
-| 000-0102-strip-39 | 01-02 15:39 | 23 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 4.2 s | not yet |
+| 000-0102-strip-39 | 01-02 15:39 | 23 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 4.2 s | yes |
 | 0102-veil-real6 | 01-02 15:38 | 37 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 13.9 s | not yet |
-| 0102-veil-check5 | 01-02 15:38 | 39 s | check: gpu/0102-veil-main ok | not yet |
-| 0102-crater-open1 | 01-02 15:38 | 47 s | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s | not yet |
-| 0102-veil-real5 | 01-02 15:38 | 101 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s | not yet |
-| 0102-smooth-bend1 | 01-02 15:38 | 91 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 16.1 s | not yet |
-| 0102-crater-meet2 | 01-02 15:38 | 73 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 14.6 s | not yet |
-| 000-0102-strip-37 | 01-02 15:37 | 46 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | not yet |
