@@ -5,15 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:52 | 13:59 | 203 GB | 55 %, 41 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:52 | 13:59 | 201 GB | 0 %, 39 % | working |
 
-## Running (5)
+## Running (1)
 
-- **0102-sealight-water-gate2** 61 of 61, checks, since 13:55, mac-metal-ae13
-- **0102-closeout-peel2** 23 of 23, commit, since 13:56, mac-metal-ae13
-- **0102-wedge-one-base** 27 of 33, pictures, since 13:57, mac-metal-ae13
-- **0102-white-film2** 6 of 7, pictures, since 13:57, mac-metal-ae13
-- **0102-crater-tally** 12 of 13, pictures, since 13:58, mac-metal-ae13
+- **0102-wedge-one-base** 33 of 33, commit, since 13:57, mac-metal-ae13
 
 ## Waiting (3), in order
 
@@ -71,19 +67,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-veil-check2: 0 of 1 parts
 - 0102-smooth-lanes2: 0 of 2 parts
 - 0102-white-check2: 0 of 1 parts
+- 0102-closeout-peel2: 0 of 122 parts
+- 0102-white-film2: 0 of 52 parts
+- 0102-sealight-water-gate2: 0 of 7 parts
+- 0102-crater-tally: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-closeout-peel2 | 01-02 13:59 | 3 min | 23/23 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
+| 0102-white-film2 | 01-02 13:59 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 13.2 s | not yet |
+| 0102-crater-tally | 01-02 13:59 | 52 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s | not yet |
+| 0102-sealight-water-gate2 | 01-02 13:59 | 4 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.3 s; check: gpu/0102-sealight-water ok | not yet |
 | 0102-white-check2 | 01-02 13:57 | 83 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-ship ok | not yet |
 | 0102-smooth-lanes2 | 01-02 13:57 | 84 s | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 4.2 s | not yet |
 | 0102-veil-check2 | 01-02 13:56 | 85 s | check: gpu/0102-veil-white ok | not yet |
 | 0102-striplip-6 | 01-02 13:56 | 2 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | not yet |
 | 0102-smooth-base2 | 01-02 13:55 | 2 min | 41/41 ok, JOBS 5, adapter apple/metal-3, render mean 5.8 s | not yet |
 | 0102-power-one2 | 01-02 13:55 | 117 s | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-shade-s2 | 01-02 13:55 | 109 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 9.9 s | not yet |
-| 0102-crater-body3 | 01-02 13:55 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 11.0 s | not yet |
-| 0102-closeout-peel2-check | 01-02 13:53 | 60 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout2 ok | not yet |
-| 0102-white-film1 | 01-02 13:53 | 0 s | withdrawn before it started | not yet |
