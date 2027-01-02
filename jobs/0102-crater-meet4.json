@@ -1,0 +1,41 @@
+{
+ "note": "Crater: the lip's end with the limit of the throw looking 32 m along the crest",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-crater-meet-far",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bordeira-76e-far",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "out": "far/bordeira-76e.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-meet-far",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-191-far",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=15,4,24,15,0.6,0,40",
+   "at": 2.5,
+   "film": {
+    "frames": 40,
+    "step": 110,
+    "keep": true
+   },
+   "out": "far/arrifana-191.png",
+   "hide": "riders,people"
+  }
+ ]
+}
