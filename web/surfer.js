@@ -109,7 +109,7 @@ const inSteps=seconds=>rideStep*Math.max(4,Math.round(seconds/rideStep));
 function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,steep=1}) {
   const {skill}=who, lies=who.kind==='body', pop=lies ? slideTime : popTime(skill), high=lies ? .94 : .88, out=[], least=planes[who.kind];
   // On the feet, or nearly, when the foam reaches the place of the takeoff.
-  const start=time-(lies ? .15+.25*skill : .40+.75*skill)*Math.min(1,.4+open/3), at0=crest(peak,start), most=3.6*Math.sqrt(Math.max(.7,at0.height))*steep;
+  const start=time-(lies ? .35+.60*skill : .40+.75*skill)*Math.min(1,.4+open/3), at0=crest(peak,start), most=3.6*Math.sqrt(Math.max(.7,at0.height))*steep;
   const leadAt=lift=>most*(1-.86*lift), size=Math.hypot(most,at0.height)/most;
   const luck=j=>hashed(3.7*who.n+1.31*Math.round(peak)+.17*Math.round(10*time)+j);
   const risk=(.44*(1-skill)**1.2+.07)*(.8+.4*softly(at0.height,.8,2.2))*(lies ? .7 : 1);
