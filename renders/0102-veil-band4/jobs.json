@@ -1,0 +1,79 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 600,
+  "hide": "riders,people"
+ },
+ "note": "Veil: Arrifana's band only where a lip has just landed",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "c7b33cf85565c964e1447f271b536201ddec9bb3",
+   "keep": true,
+   "name": "translate-band3"
+  },
+  {
+   "name": "three-arr",
+   "build": "c7b33cf85565c964e1447f271b536201ddec9bb3",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.8,
+   "film": {
+    "frames": 9,
+    "step": 120,
+    "keep": true
+   },
+   "out": "three/arr.png"
+  },
+  {
+   "name": "three-arr62",
+   "build": "c7b33cf85565c964e1447f271b536201ddec9bb3",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "size": "1440x900",
+   "dpr": 1,
+   "clock": "2026-12-31T11:00",
+   "at": 6.2,
+   "out": "three/arr62.png"
+  },
+  {
+   "name": "three-zav",
+   "build": "c7b33cf85565c964e1447f271b536201ddec9bb3",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.5,
+   "out": "three/zav.png"
+  },
+  {
+   "name": "three-cor3.7",
+   "build": "c7b33cf85565c964e1447f271b536201ddec9bb3",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 3.7,
+   "out": "three/cor3.7.png"
+  },
+  {
+   "name": "three-cor4.15",
+   "build": "c7b33cf85565c964e1447f271b536201ddec9bb3",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.15,
+   "out": "three/cor4.15.png"
+  },
+  {
+   "name": "three-cor4.6",
+   "build": "c7b33cf85565c964e1447f271b536201ddec9bb3",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "out": "three/cor4.6.png"
+  }
+ ]
+}

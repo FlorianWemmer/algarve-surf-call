@@ -1,0 +1,33 @@
+[20:59:42] 7 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-band4
+[20:59:42] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:59:42] start translate-band3 (translate c7b33cf85565)
+[20:59:43] build c7b33cf85565 (c7b33cf85565c964e1447f271b536201ddec9bb3): page
+[20:59:43] translate-band3: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:59:43] start three-arr (render c7b33cf85565)
+[20:59:43] start three-arr62 (render c7b33cf85565)
+[20:59:43] start three-zav (render c7b33cf85565)
+[20:59:43] start three-cor3.7 (render c7b33cf85565)
+[20:59:43] start three-cor4.15 (render c7b33cf85565)
+[20:59:48] not yet: three-arr62 lacks a shader of the guess, taken again
+[20:59:48] not yet: three-cor4.15 lacks a shader of the guess, taken again
+[20:59:48] not yet: three-arr lacks a shader of the guess, taken again
+[20:59:48] not yet: three-zav lacks a shader of the guess, taken again
+[20:59:48] not yet: three-cor3.7 lacks a shader of the guess, taken again
+[20:59:54] translate-band3: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:00:12] done translate-band3 29.3s (1/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:00:21] start three-arr62 (render c7b33cf85565)
+[21:00:22] start three-cor3.7 (render c7b33cf85565)
+[21:00:22] start three-zav (render c7b33cf85565)
+[21:00:22] start three-arr (render c7b33cf85565)
+[21:00:26] done three-arr62 5.2s (2/7)
+[21:00:26] start three-cor4.6 (render c7b33cf85565)
+[21:00:26] start three-cor4.15 (render c7b33cf85565)
+[21:00:27] done three-cor3.7 5.6s (3/7)
+[21:00:28] done three-zav 6s (4/7)
+[21:00:29] done three-cor4.6 2.6s (5/7)
+[21:00:30] done three-arr 7.9s (6/7)
+[21:00:32] done three-cor4.15 5.8s (7/7)
+[21:00:38] metrics.js: 6 pictures in 3.85 s: /Users/flo/surf-gpu-work/out/0102-veil-band4/metrics.json
+[21:00:45] sheet.js: sheets in 4.9 s
+[21:00:45] lossless.js: 2 pictures (0 as differences) 3.0 -> 1.2 MB (38.4 %), pixels checked, in 0.4 s
+[21:00:46] 7 of 7 ok in 64 s: /Users/flo/surf-gpu-work/out/0102-veil-band4/results.json
