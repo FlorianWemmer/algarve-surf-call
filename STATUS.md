@@ -5,11 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:53 | 163 GB | 0 %, 31 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:53 | 162 GB | 15 %, 31 % | working |
 
-## Running (1)
+## Running (3)
 
-- **0102-veil-layer1** 0 of 23, claim, since 20:53, mac-metal-ae13
+- **0102-veil-layer1** 10 of 23, pictures, since 20:53, mac-metal-ae13
+- **0102-camera-sweep4** 0 of 12, pictures, since 20:53, mac-metal-ae13
+- **0102-closeout-heapfilm** 0 of 20, pictures, since 20:53, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -17,13 +19,13 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-veil-check17: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-veil-check17 | 01-02 20:53 | 89 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-band ok | not yet |
+| 0102-veil-check17 | 01-02 20:53 | 89 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-band ok | yes |
 | 0102-camera-sweep3 | 01-02 20:53 | 63 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | numbers, pictures here |
 | 0102-wedge-sure-pass | 01-02 20:53 | 36 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s | numbers, pictures here |
 | 0102-veil-band2 | 01-02 20:52 | 57 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | numbers, pictures here |
