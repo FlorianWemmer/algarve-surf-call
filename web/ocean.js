@@ -12893,10 +12893,10 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       profileHeight.needsUpdate=profileRoller.needsUpdate=true;
       const still=S.mode==='still', wide=S.mode==='full' && !cinema.on && !S.overview && !flying && !flight && anew && !fresh && !changed;
       if ((still || wide) && !manual) {
-        // With the scene in view the picture goes on until the wave is found, and fades over to it.
+        // With the scene in view the picture goes on until the wave is found, and fades over to it. A flight lands on it.
         const later=function*() {
           const start=yield* bestWave();
-          hold(400);
+          if (flight) flight.landing=start; else if (open) hold(400);
           opens=uniforms.clock.value=start;
         };
         if (length===220 && !fresh && !changed && !flight) afterwards=setTimeout(()=>{
@@ -12905,12 +12905,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
           invalidate();
         },450);
         else if (wide || fresh || changed || flight || !ridden()) {
-          if (open && !flying && !flight) search=later();
-          else {
-            const start=yield* bestWave();
-            uniforms.clock.value=start;
-            if (flight) flight.landing=start;
-          }
+          if (open) search=later(); else complete(later());
         } else if (flight) flight.landing=uniforms.clock.value;
       }
       opens=uniforms.clock.value;
