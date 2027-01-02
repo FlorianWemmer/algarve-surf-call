@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 17:15 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:15 | 157 GB | 74 %, 40 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:16 | 157 GB | 39 %, 41 % | working |
 
 ## Running (7)
 
 - **0102-power-strips3** 3 of 3, shaders, since 17:10, mac-metal-ae13
-- **0102-closeout-white2** 9 of 16, pictures, since 17:13, mac-metal-ae13
-- **0102-camera-dive5** 38 of 38, pictures, since 17:14, mac-metal-ae13
-- **0102-sealight-seam2** 0 of 41, pictures, since 17:14, mac-metal-ae13
-- **0102-veil-front1** 2 of 18, pictures, since 17:14, mac-metal-ae13
+- **0102-closeout-white2** 14 of 16, pictures, since 17:13, mac-metal-ae13
+- **0102-camera-dive5** 38 of 38, commit, since 17:14, mac-metal-ae13
+- **0102-sealight-seam2** 9 of 41, pictures, since 17:14, mac-metal-ae13
+- **0102-veil-front1** 4 of 18, pictures, since 17:14, mac-metal-ae13
 - **0102-closeout-white3** 0 of 4, pictures, since 17:14, mac-metal-ae13
 - **000-0102-strip-66** 0 of 4, pictures, since 17:15, mac-metal-ae13
 
@@ -30,7 +30,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0102-white-thin1: 0 of 31 parts
+- 000-0102-white-thin1: 10 of 31 parts
 - 000-0102-white-edge1: 0 of 26 parts
 - 000-sealight-edge: 0 of 1 parts
 - 0102-crater-meet3: 16 of 17 parts
