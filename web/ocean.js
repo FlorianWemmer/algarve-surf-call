@@ -553,6 +553,8 @@ const setShader=`
 uniform vec2 setPlan[11];
 uniform vec4 setHeights[10];
 uniform float uneven;
+uniform float seamed;
+uniform float look;
 uniform vec4 crestSeed;
 float crestLead(float x,float phase){
   vec2 X=vec2(x,0.), b=${crestBands.map(([a,along,wave,start])=>`${a.toFixed(2)}*cos(${along.toFixed(3)}*X${wave ? `+(${wave.toFixed(2)})*phase` : ''}${start ? `+(${start.toFixed(5)})` : ''})`).join('+')};
@@ -730,7 +732,7 @@ function waveUniforms(T) {
   const heights=bakeHeight(), heightMap=smoothMap(T,heights.data,heights.width,heights.height);
   heightMap.type=T.HalfFloatType;
   return {heightMap:{value:heightMap},face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
-          closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},crestSeed:{value:new T.Vector4()},peelGain:{value:.065},sectionBands:{value:1},
+          closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},seamed:{value:+(/seam=(\d+)/.exec(globalThis.location?.hash ?? '')?.[1] ?? 0)},look:{value:+(/look=(\d+)/.exec(globalThis.location?.hash ?? '')?.[1] ?? 0)},crestSeed:{value:new T.Vector4()},peelGain:{value:.065},sectionBands:{value:1},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
           crestBend:{value:Object.assign(smoothMap(T,new Uint16Array(4*barTexels),barTexels,1),{type:T.HalfFloatType,metres:new Float32Array(barTexels),half:T.DataUtils.toHalfFloat})},
           bankLine:{value:Object.assign(smoothMap(T,new Uint8Array(4*barTexels*barWaves).map((_,i)=>[128,255,0,0][i%4]),barTexels,barWaves),{wrapT:T.RepeatWrapping})},
@@ -1008,6 +1010,11 @@ function offshoreShift(data,x,group) {
   if (group<=1) return 0;
   const at=Math.min(4,16*(group-1)), b=Math.min(3,Math.floor(at)), sample=j=>j<0 ? 0 : extraRow(data,x,j);
   return (sample(b-1)*(1-at+b)+sample(b)*(at-b))*outerLimit/255;
+}
+// Twin of easedHeight() in GLSL.
+function easedHeight(data,x,distance,group) {
+  const at=distance/shoreStep, i=Math.floor(at), f=at-i, w=(1-f)**3/6, v=f**3/6, a=w+(4-3*f*f*(2-f))/6;
+  return a*waveProfile(data,x,shoreStep*(i-w/a),group)+(1-a)*waveProfile(data,x,shoreStep*(i+1+v/(1-a)),group);
 }
 function waveProfile(data,x,distance,group) {
   if (group<=1) return profileAt(data,x,distance,group);
@@ -1315,6 +1322,12 @@ float profileBand(sampler2D map,float x,float distance,float group){
   return max(0.,1.-high)*dot(texture2D(map,uv),bandWeights(clamp(4.*group,1.,4.)))
         +dot(texture2D(map,uv+nextPage),bandWeights(high));
 }
+// Height share by metres past the bank for the back of a wave, smoothed over the rows of the table. Read in straight pieces its slope
+// jumps every ${shoreStep} m, and the back gets a dark fold with a hard edge. Twin: easedHeight() in JS.
+float easedHeight(float x,float distance,float group){
+  float at=distance/${shoreStep.toFixed(1)}, i=floor(at), f=at-i, g=1.-f, w=g*g*g/6., v=f*f*f/6., a=w+(4.-3.*f*f*(2.-f))/6.;
+  return mix(profileBand(profileHeight,x,${shoreStep.toFixed(1)}*(i+1.+v/(1.-a)),group),profileBand(profileHeight,x,${shoreStep.toFixed(1)}*(i-w/a),group),a);
+}
 // Point at rest to wave surface. crest: phase, lip, bore white, height in faces. H: metres. frontAge: s.
 // cell: sample spacing in metres, too short waves fade. Also sets lifted, level, seam, spill and rollerFoam.
 vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out float frontAge) {
@@ -1376,6 +1389,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float db = (d-bank)/max(1.,.21*excursion);
   vec4 profile=sampleProfile(x,bank-d,group,offshore);
   float attenuation=profile.x, activeRoller=beach*profile.y;
+  // Not at the crest: smoothed there, a wave would lose height where it breaks.
+  if(off>0.) attenuation=mix(attenuation,1.5*easedHeight(x,bank-d,group),smoothstep(0.,.4,off));
   float plunge=pitching, jetted=0.;
   if(activeRoller>0.){
     float m=carrier(phase), held=phase-m, own=smoothstep(-2.,-1.4,held)*(1.-smoothstep(3.6,4.2,held));
@@ -1411,7 +1426,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float born=lipAgeOf(hard,(off+(bank-clamp(throwing.x,-7.,${lipCarry.toFixed(1)})-d)*rate)/omega,tall);
   // While the lip flies the table holds its top. Here the face below counts, which stays as it stood at the throw until the lip is down:
   // the swept surface joins it and the lip looks for its ground there.
-  born=mix(born,min(born,max(0.,2.25*(born-1.))),smoothstep(0.,.3,lipped));
+  born=mix(born,min(born,max(0.,2.25*(born-1.))),smoothstep(0.,.3,lipped)*(abs(look-1.)<.5 ? 0. : 1.)+(abs(look-2.)<.5 ? 1. : 0.)*(1.-smoothstep(0.,.3,lipped)));
   // Out in deeper water the same wave is longer for its height (solitary wave).
   place/=pow(1.+.0195*max(0.,d-bank)/max(.1,face),1.5);
   float crestHeight=outlineHeight(place,born,hard)*(1.-smoothstep(2.2,3.14,abs(off)));
@@ -1442,6 +1457,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float curl=max(outer,1.-jetted)*breaking*plunge*smoothstep(.5,1.6,face*group)*(.23+.77*lip)
              *smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle));
   curl=max(curl,fresh*again/.8*smoothstep(.2,.6,H)*smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle)));
+  if(abs(look-4.)<.5) curl=0.;
   float drop=smoothstep(-.13,.04,slope)*(1.-smoothstep(.04,.23,slope));
   float localGroup=min(1.,loss/max(1./170.,profile.z));
   float fill=profile.w;
@@ -1463,7 +1479,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
     float approach=smoothstep(-10.,-.75,age)*(1.-developed)*smoothstep(-.85,-.12,peak)
        *smoothstep(.04,.55,activeRoller)*(1.-smoothstep(12.,34.,abs(db)));
     float shape=approach+inside*developed;
-    if(shape>0.){
+    if(shape>0. && abs(look-3.)>.5){
       float orbital=1.-travel*rate*incidence.y;
       float ahead=uneven*(3.2*crestLead(x,phase-slope)+1.6*sin(.113*x+.31*(phase-slope)+1.7));
       ahead/=1.+.6*abs(ahead);
@@ -1609,12 +1625,9 @@ vec3 sweptPoint(Swept w,float s){
              mix(texelFetch(sweptPlaces,i+ivec2(0,1),0),texelFetch(sweptPlaces,i+ivec2(1,1),0),f.x),f.y);
   return vec3(w.C.x,q.xy);
 }
-// The drawn water at a place at rest. Under a lip it is the wall, never the lip itself. passed: 1 there, 0 from the crest on.
+// A place p of the sea laid on the breaking wave w. Under a lip it is the wall, never the lip itself. passed: 1 there, 0 from the crest on.
 float passed=0.;
-vec3 surfaceAt(vec3 base, out vec4 crest) {
-  float impact, H;
-  Swept w=sweptColumn(base.x);
-  vec3 p=receiverAt(unfolded(base,clock,vec2(0.),crest,H),w.C,w.j,crest,impact);
+vec3 laidOn(Swept w,vec3 p) {
   float u=(p.z-w.C.z)/max(.01,w.D*w.lean), on=sweptShare(u)*w.on;
   turned=on; passed=0.;
   if(on<=0.) return p;
@@ -1623,6 +1636,12 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
   vec3 top=sweptPoint(w,mix(s,min(s,sweptPlace(0.)),old)), wall=sweptPoint(w,mix(s,max(s,outlineTip()+.28),old));
   passed=on*old*under;
   return mix(p,mix(top,wall,under),on);
+}
+// The drawn water at a place at rest.
+vec3 surfaceAt(vec3 base, out vec4 crest) {
+  float impact, H;
+  Swept w=sweptColumn(base.x);
+  return laidOn(w,receiverAt(unfolded(base,clock,vec2(0.),crest,H),w.C,w.j,crest,impact));
 }`;
 
 // Pictures of the wave for gpu/surf.js and gpu/lip.js, the throw line, and the foam memory of the bay.
@@ -2342,7 +2361,7 @@ float rowStep(float d,float c){
 }
 void main() {
   findRough();
-  bool own=position.y>.5;
+  bool own=position.y>.5, joins=false;
   int row=int(position.y)-1, here=textureSize(sweptPlaces,0).y/2;
   float stride, u=0., on=0.;
   vec2 grid;
@@ -2381,17 +2400,23 @@ void main() {
   } else {
     base=onCrest(grid);
     wave=sweptColumn(base.x);
+    // Between the last column of the breaking wave and the next both surfaces are drawn. There the sea lies on the breaking wave, or its own
+    // shape shows in front of it, with a dark fold and a hard edge.
+    float side=incidence.x>0. ? -position.x : position.x;
+    joins=wave.on>0. && breaksAt(base.x) && !(breaksAt(laneAt(side-spacing.x).x) && breaksAt(laneAt(side+spacing.x).x));
   }
   stride=clamp(grid.x,.15,4.);
   rest=vec3(base.xz,base.z-(halfWidth>0. ? contour(base.x) : 0.));
   // A loop, so that the wave is compiled once. Normals span the neighbour columns, finer ones show stripes.
   // The sea's rows lie up to 1.5 m apart and smooth out what the closer rows of the breaking wave would show. Where that one still is mostly
   // sea, its slope is taken as wide as the sea smooths it between two rows, .7 steps to each side, or its ends show as darker patches.
-  float keen=own ? smoothstep(.05,.6,crestHere.w*sweptShare(u)) : 1., behindBy=.7*(1.-keen)*grid.y, aheadBy=max(.05,behindBy);
+  float keen=own && abs(seamed-1.)>.5 ? smoothstep(.05,.6,crestHere.w*sweptShare(u)) : 1., behindBy=.7*(1.-keen)*grid.y, aheadBy=max(.05,behindBy);
   vec3 dx, dz, open;
   vec4 j=wave.j;
   float height, rolled=0., crested=0.;
-  for(int i=0;i<4;i++){
+  vec3 before_=vec3(0.);
+  for(int i=0;i<5;i++){
+    if(i==4 && abs(seamed-3.)>.5) break;
     float aside=i==1 ? -stride : i==2 ? stride : 0., share=0.;
     float onward=i==0 ? 0. : i==3 ? aheadBy : -behindBy;
     vec3 from=base+vec3(aside,0.,onward), to;
@@ -2416,10 +2441,12 @@ void main() {
       }
       p=mix(p,to,share);
     }
+    if(joins) p=laidOn(i==0 || i==3 ? wave : sweptColumn(from.x),p);
     if(i==0) world=p;
     else if(i==1) { dx=-p; dz=-.5*p; }
     else if(i==2) { dx+=p; dz-=.5*p; }
-    else dz=(p+mix(dz,-world,keen))*.05/(aheadBy+behindBy*(1.-keen));
+    else if(i==3) { before_=p; dz=abs(seamed-2.)<.5 ? (p-world)*.05/aheadBy : (p+mix(dz,-world,keen))*.05/(aheadBy+behindBy*(1.-keen)); }
+    else dz=(before_-p)*.05/(aheadBy+behindBy);
   }
   // The sea steps aside from the third row of the breaking wave to its third last, by where their water lies at rest: there both draw the
   // same. The breaking wave is drawn first and lies nearer, so of the two layers, both a little see-through, only one shows.
@@ -4032,6 +4059,7 @@ float focusing(vec2 src,vec3 sun,float height){
 uniform vec4 bedFrame;
 uniform float lateral;
 uniform float tide;
+uniform float look;
 float wallHides(float below,float away){
   away+=.5;
   return .45*below*below/(below*below+away*away)*smoothstep(.15,.8,below);
@@ -4940,6 +4968,16 @@ void main(){
   alpha*=smoothstep(parts-partEdge,parts+partEdge,billows);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
+#ifndef JET
+  if(abs(look-5.)<.5) gl_FragColor=vec4(.5+.5*swellNormal,1.);
+  if(abs(look-9.)<.5) gl_FragColor=vec4(fract(.1*rest.x),fract(rest.x),fract(.01*rest.x+.5),1.);
+  if(look>5.5 && look<6.5){ vec3 flat_=normalize(cross(dFdx(world),dFdy(world))); if(flat_.y<0.) flat_=-flat_; gl_FragColor=vec4(.5+.5*flat_,1.); }
+  if(abs(look-7.)<.5) gl_FragColor=vec4(vec3(step(.5,fract(5.*world.y)))*vec3(1.,.6,.2)+vec3(0.,0.,.25*floor(world.y+3.)),1.);
+  if(abs(look-8.)<.5) gl_FragColor=vec4(fract(world.z),fract(.1*world.z),.3,1.);
+  if(abs(look-10.)<.5) gl_FragColor=vec4(fract(crest.x/6.2831853+.5),fract(4.*crest.x),0.,1.);
+  if(abs(look-12.)<.5) gl_FragColor=vec4(follows.y,follows.y>1.e-6 ? .6 : 0.,step(.5,fract(.5*rest.x))*.6,1.);
+  if(abs(look-11.)<.5) gl_FragColor=vec4(vec3(.5)+vec3(swellNormal.z),1.);
+#endif
 #ifndef JET
   // At the horizon the middle of a pixel can lie past the edge of the sea. Its place comes out far too distant or behind the camera.
   float inFront=dot(cameraPosition-world,vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
@@ -9909,7 +9947,8 @@ function makeRider(T,scene,sea,camera,volume) {
     const run=Math.max(0,bank-d+slope/(k*Math.max(.38,direction.y)));
     const spread=.375+.25*Math.max(0,sea.face.value-1.5)*sea.pitching.value;
     const seam=peelDrive(sea,x,peak-slope)+sea.peelGain.value*(run-ownLine(sea,x,group)), peel=smooth(seam,.375-spread,.375+spread), lip=breaking*peel;
-    const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,bank-d,group);
+    const heights=sea.profileHeight.value.image.data, read=waveProfile(heights,x,bank-d,group), behind=smooth(peak-tau*Math.round(peak/tau),0,.4);
+    const gain=1.5*(behind>0 ? lerp(read,easedHeight(heights,x,bank-d,group),behind) : read);
     const shaped=crestDrawn(x,peak,sea.crestSeed.value.w,sea,rise)*grown, toward=smooth(db,0,6);
     const height=incoming*lerp(lerp(Math.max(gain,1),gain,peel),1,toward)*shaped;
     return {height,grown,breaking,lip,bank,roller:active,group,run,peel,seam,x,wave:Math.round(peak/tau)};
