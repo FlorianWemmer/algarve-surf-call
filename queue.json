@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:20:19Z",
+ "updated": "2027-01-02T16:21:03Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:20:19Z",
+   "beat": "2027-01-02T16:21:03Z",
    "free_gb": 159,
-   "gpu_now": 0,
-   "gpu_10min": 28,
+   "gpu_now": 1,
+   "gpu_10min": 26,
    "hold": null
   }
  ],
@@ -26,6 +26,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0102-strip-54",
+   "kind": "pictures",
+   "total": 3,
+   "pictures": 2,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-sealight-n3-law",
    "kind": "pictures",
