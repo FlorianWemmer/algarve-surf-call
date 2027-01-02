@@ -1716,6 +1716,7 @@ function waveMaps(T,renderer,uniforms,fine) {
     }`);
   const swept=inRows(2*sweptRows(fine),`
     uniform highp sampler2D drawnPlaces;
+    uniform float face;
     ${sweptShader}
     // Place at rest of the water drawn u heights ahead of the crest, and how fast it changes with u. Smooth and always rising.
     vec2 restOf(int column,float u){
@@ -1762,7 +1763,8 @@ function waveMaps(T,renderer,uniforms,fine) {
       }
       // No two places throw alike: the lip reaches .06 heights farther or less, and its edge hangs in lobes.
       float x=columnX(float(c),${lipColumns.toFixed(1)}), dx=columnX(float(c)+1.,${lipColumns.toFixed(1)})-x;
-      vec2 far=lipLobes(x,b.w,b.x,b.y,dx);
+      // Spaced by the face of the hour: the height here changes while the lip falls, and the lobes would slide along the edge.
+      vec2 far=lipLobes(x,b.w,b.x,face,dx);
       vec2 width=vec2(.19,.09), apart=clamp((s-more.z)/width,-1.,1.), swing=.5+.5*cos(3.1415927*apart), turn=-1.5707963*sin(3.1415927*apart)/width, from=q.xy-vec2(.1,-.01);
       q1.xy=q1.xy*(1.+dot(far,swing))+from*dot(far,turn);
       q.xy+=from*dot(far,swing);
