@@ -1,0 +1,184 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 900,
+  "hide": "riders,people"
+ },
+ "note": "Veil: final crest, flicker against its own ideal at Amado, Rocha and Meia Praia, blink at Zavial",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "keep": true,
+   "name": "translate-base"
+  },
+  {
+   "type": "translate",
+   "build": "2bebebfa47675d36a5844613889ac8a7bcda28dc",
+   "keep": true,
+   "name": "translate-r3"
+  },
+  {
+   "type": "translate",
+   "build": "c2d96813729f672b5cb2aefacd619cffec475b7c",
+   "keep": true,
+   "name": "translate-r3four"
+  },
+  {
+   "name": "base-famado",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "base/famado.png"
+  },
+  {
+   "name": "r3-famado",
+   "build": "2bebebfa47675d36a5844613889ac8a7bcda28dc",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "r3/famado.png"
+  },
+  {
+   "name": "r3four-famado",
+   "build": "c2d96813729f672b5cb2aefacd619cffec475b7c",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.74,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "r3four/famado.png"
+  },
+  {
+   "name": "base-frocha",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "base/frocha.png"
+  },
+  {
+   "name": "r3-frocha",
+   "build": "2bebebfa47675d36a5844613889ac8a7bcda28dc",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "r3/frocha.png"
+  },
+  {
+   "name": "r3four-frocha",
+   "build": "c2d96813729f672b5cb2aefacd619cffec475b7c",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.74,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "r3four/frocha.png"
+  },
+  {
+   "name": "base-fmeia",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.6,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "base/fmeia.png"
+  },
+  {
+   "name": "r3-fmeia",
+   "build": "2bebebfa47675d36a5844613889ac8a7bcda28dc",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.6,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "r3/fmeia.png"
+  },
+  {
+   "name": "r3four-fmeia",
+   "build": "c2d96813729f672b5cb2aefacd619cffec475b7c",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.6,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "r3four/fmeia.png"
+  },
+  {
+   "name": "base-fzavial",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "dpr": 2,
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "base/fzavial.png"
+  },
+  {
+   "name": "r3-fzavial",
+   "build": "2bebebfa47675d36a5844613889ac8a7bcda28dc",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "dpr": 2,
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "r3/fzavial.png"
+  }
+ ]
+}
