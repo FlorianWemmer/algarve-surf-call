@@ -3154,7 +3154,10 @@ vec3 waterSky(vec3 way){
   float up=max(0.,way.y);
   return mix(mix(horizonLight(way),sceneTint[3],1.-exp(-8.5*up)),sceneTint[4],1.-exp(-16.*up*up));
 }
-vec3 waterDeep(float sun){ return vec3(.144,.216,.255)*mix(vec3(1.14,.95,.99),vec3(1.21,1.14,1.16),sun)*mix(1.,.76,sceneTint[7].y); }
+// Deep water sends back what it scatters over what it loses: the losses of the way to the bed, fine sand that scatters
+// blue a little more (1/wavelength), and the light of a blue sky. Square root, at luminance 1.
+const vec3 waterOwn=vec3(.600,1.071,1.198);
+vec3 waterDeep(float sun){ return waterOwn*mix(.201,.237,sun)*mix(1.,.76,sceneTint[7].y); }
 vec3 waterLevel(vec3 skyward,float cosine,float sun,vec3 fill,float sigma){
   vec3 deep=waterDeep(sun)*fill, sky=waterSky(skyward);
   return mix(deep*deep,sky*sky+.5*aureole(skyward),waterFresnel(cosine,sigma));
@@ -3346,7 +3349,7 @@ void main(){
   fresnel=max(fresnel,mix(mix(fresnel,levelFresnel,calm),.021+.979*pow(1.-clamp(dot(plane,v),0.,1.),5.*exp(-2.69*faceSigma))
     /(1.+22.7*faceSigma*sqrt(faceSigma)),faceShare));
 #endif
-  vec3 body = mix(vec3(.123,.190,.232),vec3(.239,.334,.353),.1768+.21*crest.z);
+  vec3 body = waterOwn*mix(.181,.318,.1768+.21*crest.z);
 #ifndef JET
   // A crest stands in the light on both sides: traced through the water, up to a third more comes out of it than beside it.
   body*=1.+.15*smoothstep(.3,.8,world.y/max(.4,face*crest.w));
@@ -3523,8 +3526,7 @@ void main(){
 #ifdef JET
   body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.y);
 #else
-  body*=min(min(1.-hidden*across,1.-.5*tube.y),min(1.-.28*wall*frontSide*across*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)*across))
-    *mix(vec3(1.),vec3(.68,1.,.98),tube.y);
+  body*=min(min(1.-hidden*across,1.-.5*tube.y),min(1.-.28*wall*frontSide*across*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)*across));
 #endif
   bounce=mix(bounce,vec3(luma(bounce)),.14);
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
@@ -3549,8 +3551,9 @@ void main(){
   float fromBehind=max(0.,-dot(sunDir.xz,onward)), toSun=max(0.,-dot(v,sunDir));
   vec3 looking=-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]);
   float intoSun=lipSun*smoothstep(.8,.95,max(toSun,dot(looking,sunDir)));
-#endif
+#else
   inner+=.10*tube.y*lipBack*sunLight*vec3(.55,.75,.70);
+#endif
 #ifndef JET
   // Light that crosses the crest to the eye, in and out again, by the loss on the way to the bed: most under the crest, none at the foot.
   // The sky's is scattered on its way and has the water's own colour, the sun's comes straight and greener.
