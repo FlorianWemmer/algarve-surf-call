@@ -1,0 +1,31 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "clock": "2026-12-31T11:00",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "name": "m-survey",
+   "build": "origin/gpu/0102-closeout-mbase",
+   "route": "arrifana?film=1&log=1&survey=24",
+   "film": {
+    "frames": 26,
+    "step": 100
+   },
+   "out": "main/survey.png"
+  },
+  {
+   "name": "survey",
+   "build": "origin/gpu/0102-closeout-meas",
+   "route": "arrifana?film=1&log=1&survey=24",
+   "film": {
+    "frames": 26,
+    "step": 100
+   },
+   "out": "new/survey.png"
+  }
+ ]
+}

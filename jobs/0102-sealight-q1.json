@@ -1,0 +1,73 @@
+{
+ "note": "Quick look: thin crest mixed by the transmission, Vale Figueira 040",
+ "defaults": {
+  "build": "origin/gpu/0102-sealight-t11-new",
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t11-cam",
+   "keep": true
+  },
+  {
+   "name": "cam-vale-t120",
+   "build": "origin/gpu/0102-sealight-t11-cam",
+   "route": "vale-figueira?film=1&log=1&ride=1&trial=120",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "cam-vale/t120.png"
+  },
+  {
+   "name": "cam-vale-t122",
+   "build": "origin/gpu/0102-sealight-t11-cam",
+   "route": "vale-figueira?film=1&log=1&ride=1&trial=122",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "cam-vale/t122.png"
+  },
+  {
+   "name": "cam-vale-t123",
+   "build": "origin/gpu/0102-sealight-t11-cam",
+   "route": "vale-figueira?film=1&log=1&ride=1&trial=123",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "cam-vale/t123.png"
+  },
+  {
+   "name": "cam-vale-t124",
+   "build": "origin/gpu/0102-sealight-t11-cam",
+   "route": "vale-figueira?film=1&log=1&ride=1&trial=124",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "cam-vale/t124.png"
+  }
+ ]
+}
