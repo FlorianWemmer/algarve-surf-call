@@ -2390,17 +2390,18 @@ function finish(T,renderer,fine) {
         camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
       }
       if (frame.width!==drawn.x || frame.height!==drawn.y || films[0].width!==size.x || films[0].height!==size.y) {
+        // Past pictures have the size of the screen. They stay when only the scene changes its size, or the sea flashes sharp.
+        exposed&&=films[0].width===size.x && films[0].height===size.y;
         frame.setSize(drawn.x,drawn.y);
         glare.setSize(Math.max(1,size.x>>2),Math.max(1,size.y>>2));
         for (const f of films) f.setSize(size.x,size.y);
         for (const f of history) f.setSize(size.x,size.y);
         resolve.uniforms.texel.value.set(1/drawn.x,1/drawn.y);
         resolve.uniforms.share.value=drawn.y/size.y;
-        rested=Math.min(rested,1);
+        if (!exposed) rested=Math.min(rested,1);
         for (const f of hollow) f.setSize(Math.ceil(drawn.x/2),Math.ceil(drawn.y/2));
         occlude.uniforms.texel.value.set(1/drawn.x,1/drawn.y);
         smoothen.uniforms.step.value.set(1/hollow[0].width,1/hollow[0].height);
-        exposed=false;
         bright.uniforms.texel.value.set(1/size.x,1/size.y);
       }
       age=fine || !still || !exposed || !hollowed || age>=2 ? 0 : age+1;
