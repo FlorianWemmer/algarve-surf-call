@@ -1,0 +1,25 @@
+0102-crater-hook8: run.js rc=1 (results.json written; see logs/)
+
+--- last 80 lines of logs/farm-run.log ---
+[22:58:43] 3 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-hook8
+[22:58:43] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:58:43] start auto-translate-b278c841f878 (translate b278c841f878)
+[22:58:54] build b278c841f878 (b278c841f8784a285308e662b0cf38639bd74118): page
+[22:59:03] auto-translate-b278c841f878: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:59:04] start ton-at (render b278c841f878)
+[22:59:14] not yet: ton-at failed, taken again
+[22:59:15] start ton-plain (render b278c841f878)
+[22:59:29] not yet: ton-plain lacks a shader of the guess, taken again
+[22:59:54] auto-translate-b278c841f878: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:59:54] start ton-plain (render b278c841f878)
+[22:59:54] start ton-at (render b278c841f878)
+[23:00:04] taken ton-plain 10.8s, counts when the translation has its 50 programs
+[23:00:05] not yet: ton-at failed, taken again
+[23:00:07] done auto-translate-b278c841f878 71.8s (1/3) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:00:07] done ton-plain 10.8s (2/3)
+[23:00:07] b278c841f878: 1 pictures of the guess count
+[23:00:07] start ton-at (render b278c841f878)
+[23:00:19] FAILED ton-at 11.9s (3/3)
+[23:00:29] metrics.js: 2 pictures in 0.36 s: /Users/flo/surf-gpu-work/out/0102-crater-hook8/metrics.json
+[23:00:36] sheet.js: sheets in 5.3 s
+[23:00:41] 2 of 3 ok in 120 s: /Users/flo/surf-gpu-work/out/0102-crater-hook8/results.json
