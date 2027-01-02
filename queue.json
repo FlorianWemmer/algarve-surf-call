@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T01:18:37Z",
- "disk_free_gb": 125,
+ "updated": "2027-01-02T01:19:19Z",
+ "disk_free_gb": 126,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:18:37Z",
-   "free_gb": 125,
-   "gpu_now": 35,
+   "beat": "2027-01-02T01:19:19Z",
+   "free_gb": 126,
+   "gpu_now": 37,
    "gpu_10min": 7,
    "hold": null
   }
@@ -28,7 +28,7 @@
    "id": "000-0119-rise-early2",
    "since": "2027-01-02T01:18:00Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 14,
    "total": 21,
    "large": false,
    "exclusive": false,
