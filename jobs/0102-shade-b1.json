@@ -1,0 +1,173 @@
+{
+ "note": "Soft shade of the white, second version",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "keep": true,
+   "name": "translate"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "mine-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.5,
+   "film": {
+    "frames": 3,
+    "step": 60,
+    "keep": true
+   },
+   "out": "mine/rocha.png"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "mine-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.8,
+   "film": {
+    "frames": 3,
+    "step": 60,
+    "keep": true
+   },
+   "out": "mine/amado.png"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "mine-tonel",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.8,
+   "film": {
+    "frames": 3,
+    "step": 60,
+    "keep": true
+   },
+   "out": "mine/tonel.png"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "mine-beliche",
+   "route": "beliche?h=12&life=1&eye=front",
+   "clock": "2026-12-31T12:00",
+   "at": 1.0,
+   "film": {
+    "frames": 3,
+    "step": 60,
+    "keep": true
+   },
+   "out": "mine/beliche.png"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "mine-zavial",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.05,
+   "film": {
+    "frames": 5,
+    "step": 250,
+    "keep": true
+   },
+   "out": "mine/zavial.png"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "mine-arrifana",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.05,
+   "film": {
+    "frames": 5,
+    "step": 250,
+    "keep": true
+   },
+   "out": "mine/arrifana.png"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "mine-cordoama",
+   "route": "cordoama?h=9&life=1&eye=front",
+   "clock": "2026-12-31T09:00",
+   "at": 0.05,
+   "film": {
+    "frames": 5,
+    "step": 250,
+    "keep": true
+   },
+   "out": "mine/cordoama.png"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "mine-vale",
+   "route": "vale-figueira?h=15&life=1&eye=front",
+   "clock": "2026-12-31T15:00",
+   "at": 0.05,
+   "film": {
+    "frames": 5,
+    "step": 250,
+    "keep": true
+   },
+   "out": "mine/vale.png"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "noao-zavial",
+   "route": "zavial-point?h=15&life=1&eye=side&noao=1",
+   "clock": "2027-01-01T15:00",
+   "at": 0.05,
+   "film": {
+    "frames": 5,
+    "step": 250,
+    "keep": true
+   },
+   "out": "noao/zavial.png"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "noao-arrifana",
+   "route": "arrifana?h=11&life=1&eye=side&noao=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0.05,
+   "film": {
+    "frames": 5,
+    "step": 250,
+    "keep": true
+   },
+   "out": "noao/arrifana.png"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "noao-cordoama",
+   "route": "cordoama?h=9&life=1&eye=front&noao=1",
+   "clock": "2026-12-31T09:00",
+   "at": 0.05,
+   "film": {
+    "frames": 5,
+    "step": 250,
+    "keep": true
+   },
+   "out": "noao/cordoama.png"
+  },
+  {
+   "build": "15eb1919a2465ae329bda5c406969f14d71391b6",
+   "name": "noao-vale",
+   "route": "vale-figueira?h=15&life=1&eye=front&noao=1",
+   "clock": "2026-12-31T15:00",
+   "at": 0.05,
+   "film": {
+    "frames": 5,
+    "step": 250,
+    "keep": true
+   },
+   "out": "noao/vale.png"
+  }
+ ]
+}
