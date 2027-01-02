@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:48:55Z",
- "free_gb": 131,
- "gpu_now": 79,
+ "beat": "2027-01-02T00:49:33Z",
+ "free_gb": 130,
+ "gpu_now": 56,
  "gpu_10min": 53,
  "hold": null,
  "running": [
@@ -30,7 +30,7 @@
    "id": "000-0-1-0042-early-gd",
    "since": "2027-01-02T00:47:31Z",
    "stage": "pictures",
-   "done": 22,
+   "done": 71,
    "total": 92,
    "large": true,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "000-0-1-0042-lip-young-end",
    "since": "2027-01-02T00:47:37Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 18,
    "total": 43,
    "large": false,
    "exclusive": false
@@ -63,12 +63,6 @@
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-0045-aerial-split",
-   "up": 0,
-   "parts": 6
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
