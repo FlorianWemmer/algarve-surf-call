@@ -1605,6 +1605,30 @@ function waveMaps(T,renderer,uniforms,fine) {
         q+=share[l]*old[y]*along[x]*texelFetch(outlineNet,ivec2(int(i)+x,2+int((j+float(l))*(head.y+2.)+k)+y),0);
       gl_FragColor=upper>.5 ? b.y*vec4(q.y,q.x*e.z,q.zw) : vec4(a.x+b.y*q.y,a.y+b.y*e.z*q.x,b.y*q.zw);
     }`);
+  // What lip and wall do to the light of each place, in the plane of its column: share of the sky they hide, the angle over the
+  // horizon ahead where they begin, metres of water under it to the other side of the sheet (9: none).
+  const shaded=inRows(sweptRows(fine),`
+    uniform highp sampler2D crestColumns, sweptPlaces;
+    float across(vec2 a,vec2 b){ return a.x*b.y-a.y*b.x; }
+    float seenOf(float lo,float hi,float f){ return max(0.,sin(hi-f)-sin(lo-f)); }
+    void main(){
+      const int rows=${sweptRows(fine)}, parts=48;
+      ivec2 at=ivec2(gl_FragCoord.xy);
+      gl_FragColor=vec4(0.,3.1415927,9.,0.);
+      if(texelFetch(crestColumns,ivec2(at.x,2),0).w<=0.) return;
+      float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, top=3.1415927, thick=9.;
+      vec2 P=texelFetch(sweptPlaces,at,0).yx, T=normalize(texelFetch(sweptPlaces,at+ivec2(0,rows),0).yx+vec2(1.e-5,0.)), N=vec2(-T.y,T.x), last=vec2(0.);
+      for(int i=0;i<parts;i++){
+        int row=i*(rows-1)/(parts-1);
+        vec2 q=texelFetch(sweptPlaces,ivec2(at.x,row),0).yx, a=last-P, b=q-P, e=q-last;
+        last=q;
+        if(row<at.y && dot(b,N)>.004*D) top=min(top,max(0.,atan(b.y,b.x)));
+        float den=across(-N,e), t=across(a,e)/(abs(den)<1.e-5 ? 1.e-5 : den), k=across(a,-N)/(abs(den)<1.e-5 ? 1.e-5 : den);
+        if(i>0 && abs(row-at.y)>4 && k>=0. && k<=1. && t>.002*D) thick=min(thick,t);
+      }
+      float f=atan(N.y,N.x), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
+      gl_FragColor=vec4(1.-seenOf(lo,min(hi,top),f)/max(.05,seenOf(lo,hi,f)),top,thick,0.);
+    }`);
   const flat=new T.Camera();
   const line=new T.WebGLRenderTarget(throwCells,2,{type:T.HalfFloatType,depthBuffer:false});
   const spread=new T.Mesh(quad.geometry,new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,vertexShader:quad.material.vertexShader,
@@ -1680,7 +1704,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       uniforms.clock.value=now;
     },
     since:()=>kept===null ? null : uniforms.clock.value-kept};
-  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,crestColumns:evened[1].texture,sweptPlaces:swept[1].texture,parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,swept,[recall,remembered[0]]],draw(throwing) {
+  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,crestColumns:evened[1].texture,sweptPlaces:swept[1].texture,sweptLight:shaded[1].texture,parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,swept,shaded,[recall,remembered[0]]],draw(throwing) {
     renderer.setRenderTarget(line);
     renderer.render(spread,flat);
     renderer.setRenderTarget(waves_);
@@ -1689,7 +1713,7 @@ function waveMaps(T,renderer,uniforms,fine) {
     if (throwing) {
       renderer.setRenderTarget(lip);
       renderer.render(quad,flat);
-      for (const [mesh,into] of [thrown,evened,swept]) { renderer.setRenderTarget(into); renderer.render(mesh,flat); }
+      for (const [mesh,into] of [thrown,evened,swept,shaded]) { renderer.setRenderTarget(into); renderer.render(mesh,flat); }
     }
     renderer.setRenderTarget(null);
   }};
@@ -1761,10 +1785,9 @@ varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam,frontAge,section;
 varying vec3 spilled;
-// Under a lip: hood, sky hidden, sun shadow allowed, lip mirrored. lipCurve: arc of the lip for lipMet().
-varying vec4 tube, lipCurve;
-uniform vec3 sunDir;
-float seenOf(float lo,float hi,float f){ return max(0.,sin(hi-f)-sin(lo-f)); }
+// In the breaking wave: share of the sky it hides, share of the mirror it fills, metres of water under this place.
+varying vec3 tube;
+uniform highp sampler2D sweptLight;
 // Phase the shelf adds beyond 65 m. Must follow the same path as unfolded().
 float shelfPhase(float x,float d,float bow){
   if(d<=65.) return 0.;
@@ -1865,40 +1888,18 @@ void main() {
     // Over the lip and its tube the chop is that of the crest: both sides of the sheet move together.
     open.z=mix(open.z,wave.chop,on*ease5(-.3,.1,u)*(1.-ease5(.8,1.7,u)));
   }
-  // Where the tube has shut, its points lie together.
-  if(own) dz.z+=1.e-5;
-  swellNormal = normalize(cross(dz,dx));
-  float lipHood=0.;
-  tube=vec4(0.);
-  lipCurve=vec4(0.,1.,0.,0.);
-  vec3 C=wave.C;
-  if(j.x>0. && j.w>0. && (!own || position.y>${sweptTip}*float(here.y))){
-    float under=(world.z-C.z)/max(.01,j.x*j.w);
-    lipHood=smoothstep(0.,.25,j.w)*smoothstep(.12,.40,j.z)*(1.-smoothstep(1.,1.35,j.z))
-      *smoothstep(-.10,.15,under)*(1.-smoothstep(j.z-.10,j.z+.20,under))*smoothstep(.04,.30,(C.y-world.y)/max(.3,j.x));
-    float P=plungeFrom(j), flight=.74*lipTimeOf(P), rise=(.5*flight*flight-lipDropOf(P))/lipSpanOf(P);
-    float w=min(j.w,1.), L=max(.3,j.x*w), bend=(j.y*w+rise*L)/(L*L), reach=L*clamp((j.z-1.)/(.74*sqrt(w))+1.,0.,1.);
-    vec2 q=vec2(world.z-C.z,world.y-C.y);
-    float fade=smoothstep(0.,.25,j.w)*(1.-smoothstep(${(1+.75*lipThrow.shut).toFixed(3)},${(1+1.1*lipThrow.shut).toFixed(3)},j.z))*smoothstep(.02,.08,reach/L);
-    float unit=max(reach,.02*L);
-    lipCurve=vec4(q/unit,rise,bend*unit);
-    if(fade>0. && q.y<0. && q.x>-L && q.x<2.5*L){
-      fade*=smoothstep(-L,-.4*L,q.x)*mix(smoothstep(-.3,0.,swellNormal.z),1.,smoothstep(-.4*L,0.,q.x))
-        *smoothstep(0.,.1*L,-q.y)*(1.-smoothstep(1.5*L,2.5*L,q.x));
-      float f=atan(swellNormal.y,swellNormal.z), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
-      float root=atan(-q.y,-q.x), tip=atan(rise*reach-bend*reach*reach-q.y,reach-q.x);
-      float first=clamp(min(root,tip),lo,hi), last=clamp(max(root,tip),lo,hi);
-      tube.y=fade*seenOf(first,last,f)/max(.05,seenOf(lo,hi,f));
-      tube.z=fade;
-      vec3 mirrored=reflect(normalize(world-cameraPosition),swellNormal);
-      float seenAngle=atan(mirrored.y,mirrored.z), xc=clamp(q.x,0.,reach), gap=length(q-vec2(xc,rise*xc-bend*xc*xc));
-      seenAngle+=seenAngle<-1.5707963 ? 6.2831853 : 0.;
-      float nearLip=(1.-smoothstep(.1*L,L,gap))*(1.-smoothstep(reach,reach+.5*L,q.x));
-      float lipFrom=min(root,tip), lipTo=max(root,tip);
-      tube.w=.8*fade*nearLip*smoothstep(lipFrom-.45,lipFrom+.45,seenAngle)*(1.-smoothstep(lipTo-.45,lipTo+.45,seenAngle));
-    }
+  // Where the tube has shut, its points lie together and have no slope of their own.
+  vec3 upright=cross(dz,dx);
+  float steepness=dot(upright,upright);
+  swellNormal = steepness>1.e-16 ? upright*inversesqrt(steepness) : vec3(0.,1.,0.);
+  tube=vec3(0.,0.,9.);
+  if(own){
+    vec4 shadow=texelFetch(sweptLight,cell,0);
+    vec3 mirrored=reflect(normalize(world-cameraPosition),swellNormal);
+    float seen=atan(mirrored.y,mirrored.z);
+    if(seen<-1.5707963) seen+=6.2831853;
+    tube=vec3(on*shadow.x,on*smoothstep(-.25,.25,seen-shadow.y)*smoothstep(3.1,2.6,shadow.y),shadow.z);
   }
-  tube.x=lipHood;
   world.y+=open.z;
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
   float ragged=.04*height*smoothstep(.72,.97,cos(crest.x))*smoothstep(.6,1.4,height)
@@ -3160,20 +3161,11 @@ uniform mat4 projectionMatrix;
 #ifndef JET
 // rest.xy: x and z before the wave moves them. rest.z: z without the bend of the bank. Open sea is at -z.
 varying vec3 rest, swellNormal, follows;
-// tube: x under the lip, y share of the sky it hides, z its shadow, w share of the mirror it fills.
-varying vec4 tube, lipCurve;
+// tube: x share of the sky that lip and wall hide, y share of the mirror they fill, z metres of water under this place.
+varying vec3 tube;
 #else
 varying vec3 jetNormal;
-const vec4 tube=vec4(0.);
-#endif
-#ifndef JET
-// Where a ray from q along d meets the lip y = rise z - bend z^2: 0 at the crest, 1 at the tip, or -1000.
-float lipMet(vec2 q,vec2 d,float rise,float bend){
-  float a=bend*d.x*d.x, b=d.y-rise*d.x+2.*bend*q.x*d.x, c=q.y-rise*q.x+bend*q.x*q.x;
-  if(c>=0.) return -1.e3;
-  float t=a>1.e-5 ? (-b+sqrt(max(0.,b*b-4.*a*c)))/(2.*a) : b>0. ? -c/b : -1.e3;
-  return t>0. ? q.x+t*d.x : -1.e3;
-}
+const vec3 tube=vec3(0.,0.,9.);
 #endif
 varying vec3 world;
 varying vec4 crest;
@@ -3293,7 +3285,6 @@ void main(){
   vec3 v = normalize(cameraPosition-world);
   float r = length(cameraPosition-world);
   vec2 p = world.xz;
-  float lipHood=tube.x;
   vec2 local = p+vec2(lateral,bedFrame.z);
   vec2 uv = .5 + mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*local*bedFrame.w;
   float edge = max(abs(uv.x-.5),abs(uv.y-.5));
@@ -3398,7 +3389,7 @@ void main(){
     }
   }
 #endif
-  perturb*=1.-.6*lipHood;
+  perturb*=1.-.6*tube.x;
 #ifndef JET
   perturb*=1.+3.*wallSlope;
 #endif
@@ -3528,11 +3519,6 @@ void main(){
 #endif
   float H=face*crest.w;
   float wall=wallSlope*(1.-unresolved)*smoothstep(.12,.55,H);
-#ifndef JET
-  float sunAt=lipMet(lipCurve.xy,sunDir.zy,lipCurve.z,lipCurve.w), sunEdge=clamp(fwidth(sunAt),.03,.25);
-  shade=max(shade,.65*tube.z*smoothstep(-sunEdge,sunEdge,sunAt)*(1.-smoothstep(1.-sunEdge,1.+sunEdge,sunAt))
-    *(1.-.45*smoothstep(.6,1.,sunAt)));
-#endif
   float lipSun=directSun*(1.-shade), backlight=lipSun*smoothstep(.03,.9,-dot(v,sunDir));
   if (directSun>0. && r<260.) shade=max(shade,swellShade(world+vec3(0.,.34,0.)+.22*n));
   float through=exp(-4.6*max(0.,.586*H-world.y)/max(.6,H));
@@ -3628,16 +3614,19 @@ void main(){
     }
   }
   float lipBack=directSun*smoothstep(-.1,.8,-sunDir.z);
-  bounce=mix(bounce,sceneTint[6]*vec3(.30,.47,.46)+lipBack*sceneTint[5]*vec3(.10,.30,.25),tube.w);
+  bounce=mix(bounce,sceneTint[6]*vec3(.30,.47,.46)+lipBack*sceneTint[5]*vec3(.10,.30,.25),.8*tube.y);
   float diffuseShade=directSun*shade*clamp(sunDir.y/.20,0.,1.);
   vec3 fillLight=sceneTint[6], sunLight=sceneTint[5];
   body*=mix(1.,.76,sceneTint[7].y);
   float ahead=mod(-crest.x,6.2831853)/k, hidden=wallHides(max(0.,.62*H-world.y),ahead);
+#ifndef JET
+  hidden*=1.-follows.y;
+#endif
 #ifdef JET
-  body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.y);
+  body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.x);
 #else
-  body*=min(min(1.-hidden*across,1.-.5*tube.y),min(1.-.28*wall*frontSide*across*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)*across))
-    *mix(vec3(1.),vec3(.68,1.,.98),tube.y);
+  body*=min(min(1.-hidden*across,1.-.5*tube.x),min(1.-.28*wall*frontSide*across*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)*across))
+    *mix(vec3(1.),vec3(.68,1.,.98),tube.x);
 #endif
   bounce=mix(bounce,vec3(luma(bounce)),.14);
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
@@ -3663,7 +3652,7 @@ void main(){
   vec3 looking=-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]);
   float intoSun=lipSun*smoothstep(.8,.95,max(toSun,dot(looking,sunDir)));
 #endif
-  inner+=.10*tube.y*lipBack*sunLight*vec3(.55,.75,.70);
+  inner+=.10*tube.x*lipBack*sunLight*vec3(.55,.75,.70);
 #ifndef JET
   // Light that crosses the crest to the eye, in and out again, by the loss on the way to the bed: most under the crest, none at the foot.
   // The sky's is scattered on its way and has the water's own colour, the sun's comes straight and greener.
@@ -9031,7 +9020,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     }
   }
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
-  Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},thrownColumns:{value:null},outlineNet:{value:outline?.net}});
+  Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},sweptLight:{value:null},thrownColumns:{value:null},outlineNet:{value:outline?.net}});
   uniforms.throws={value:null};
   const lipMesh=breaker(T,sea.material,outline,volume);
   waterGroup.add(lipMesh);
@@ -9211,6 +9200,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   uniforms.thrownColumns.value=maps.columnsThrown;
   uniforms.crestColumns.value=maps.crestColumns;
   uniforms.sweptPlaces.value=maps.sweptPlaces;
+  uniforms.sweptLight.value=maps.sweptLight;
   waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();
   const ashore=beachgoers(T,waterGroup,uniforms), life=streetLife(T,waterGroup,uniforms), ahead=new T.Vector3(), feet=new T.Vector3();

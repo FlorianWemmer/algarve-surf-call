@@ -17,7 +17,7 @@ from replay import ROOT, archived_page
 
 HERE = Path(__file__).resolve().parent
 # Textures read cell by cell, depth and full floats. WebGPU cannot filter them.
-DEPTHS = {"shoreDepth", "depths", "lipPlaces", "lipNormals", "lipWaters", "lipAbove", "footing", "thrownColumns", "crestColumns", "sweptPlaces"}
+DEPTHS = {"shoreDepth", "depths", "lipPlaces", "lipNormals", "lipWaters", "lipAbove", "footing", "thrownColumns", "crestColumns", "sweptPlaces", "sweptLight"}
 # What three.js declares for every material, here only if the shader uses it.
 BUILTIN = {"modelMatrix": "mat4", "modelViewMatrix": "mat4", "projectionMatrix": "mat4", "viewMatrix": "mat4", "normalMatrix": "mat3", "cameraPosition": "vec3"}
 ATTRIBUTES = {"position": "vec3", "normal": "vec3", "uv": "vec2", "color": "vec3", "instanceMatrix": "mat4", "instanceColor": "vec3"}
