@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T19:21:50Z",
+ "beat": "2027-01-02T19:22:25Z",
  "free_gb": 168,
- "gpu_now": 9,
+ "gpu_now": 63,
  "gpu_10min": 40,
  "hold": null,
  "running": [
@@ -12,21 +12,18 @@
    "id": "0102-lip-read8",
    "since": "2027-01-02T19:21:36Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-sealight-arch",
-   "since": "2027-01-02T19:21:50Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 7,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-sealight-arch",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
