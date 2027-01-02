@@ -5,26 +5,28 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:52 | 159 GB | 34 %, 31 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:52 | 159 GB | 43 %, 32 % | working |
 
-## Running (5)
+## Running (6)
 
-- **0102-veil-gate10** 26 of 66 LARGE, pictures, since 16:48, mac-metal-ae13
+- **0102-veil-gate10** 63 of 66 LARGE, pictures, since 16:48, mac-metal-ae13
 - **0102-power-strips1** 13 of 13, shaders, since 16:48, mac-metal-ae13
-- **0102-strip-holes12** 20 of 21, pictures, since 16:50, mac-metal-ae13
-- **0102-white-flicker3** 5 of 21, pictures, since 16:51, mac-metal-ae13
-- **0102-wedge-foam4** 1 of 16, pictures, since 16:51, mac-metal-ae13
+- **0102-strip-holes12** 21 of 21, pictures, since 16:50, mac-metal-ae13
+- **0102-white-flicker3** 7 of 21, pictures, since 16:51, mac-metal-ae13
+- **0102-wedge-foam4** 4 of 16, pictures, since 16:51, mac-metal-ae13
+- **000-0102-strip-62** 0 of 5, pictures, since 16:52, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (5), in order
 
 1. 0102-crater-fold1: 1 pictures
 2. 0102-smooth-foot2: 6 pictures
 3. 0102-veil-last10: 8 pictures
 4. 0102-crater-trystrip2: 6 pictures
+5. 0102-white-big2: 8 pictures
 
 ## Pictures going up
 
-- 0102-veil-real: 38 of 57 parts
+- 0102-veil-real: 51 of 57 parts
 - 0102-striplip-18: 0 of 17 parts
 - 0102-veil-check4: 0 of 1 parts
 - 0102-crater-eyes2: 0 of 1 parts
