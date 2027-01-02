@@ -5,19 +5,21 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:35 | 18:44 | 168 GB | 0 %, 44 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 18:35 | 18:44 | 168 GB | 0 %, 41 % | PAUSE: update of farm.py, about two minutes |
 
 ## Running (0)
 
 Nothing.
 
-## Waiting (5), in order
+## Waiting (7), in order
 
 1. 000-0102-strip-107: 2 pictures
-2. 0102-strip-99: 6 pictures
-3. 0102-crater-dark1: 6 pictures
-4. 0102-camera-under13: 5 pictures
-5. 0102-lip-edge3: 16 pictures
+2. 000-sealight-shade2: 15 pictures
+3. 000-0102-white-weld1: 8 pictures
+4. 0102-strip-99: 6 pictures
+5. 0102-crater-dark1: 6 pictures
+6. 0102-camera-under13: 5 pictures
+7. 0102-lip-edge3: 16 pictures
 
 ## Pictures going up
 
