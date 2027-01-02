@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T20:56:29Z",
+ "updated": "2027-01-02T20:57:09Z",
  "disk_free_gb": 162,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:56:29Z",
+   "beat": "2027-01-02T20:57:09Z",
    "free_gb": 162,
-   "gpu_now": 0,
-   "gpu_10min": 39,
+   "gpu_now": 47,
+   "gpu_10min": 41,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-lip-edge23",
-   "since": "2027-01-02T20:55:37Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-camera-sweep5",
    "since": "2027-01-02T20:56:22Z",
@@ -33,11 +23,55 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-one-n6b-p",
+   "since": "2027-01-02T20:56:29Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-pass3",
+   "since": "2027-01-02T20:56:29Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 9,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-layer2",
+   "since": "2027-01-02T20:56:57Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 13,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:56:36Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 59,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 8.5 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "70f23598b66af78d8df80b464c7ad4c2be4dbdd4",
+   "id": "0102-lip-edge23"
+  },
   {
    "at": "2027-01-02T20:56:15Z",
    "worker": "mac-metal-ae13",
@@ -580,20 +614,6 @@
    "here": true,
    "commit": "0e68d44c1f08254a91d3d7335cac2f1fc7dc3a1f",
    "id": "0102-white-gap22"
-  },
-  {
-   "at": "2027-01-02T20:32:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 146,
-   "ok": 22,
-   "total": 22,
-   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 8.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "ecb47847d984fa9e2b95983c0fc4c4ac782dba69",
-   "id": "0102-lip-edge19"
   }
  ]
 }
