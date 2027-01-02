@@ -1,0 +1,54 @@
+{
+ "note": "Strip: single pixels at the ends, seen from above",
+ "defaults": {
+  "raw": "only",
+  "timeout": 900,
+  "hide": "sky,land,heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "name": "tonel-above",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "tonel?h=16&life=1&eye=above&near=0.02",
+   "clock": "2026-12-31T16:00",
+   "at": -1.2,
+   "size": "1400x700",
+   "dpr": 1,
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/tonel-above.png"
+  },
+  {
+   "name": "arrifana-above",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "arrifana?h=11&life=1&eye=above",
+   "clock": "2026-12-31T11:00",
+   "at": -1.2,
+   "size": "1400x700",
+   "dpr": 1,
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/arrifana-above.png"
+  },
+  {
+   "name": "bordeira-gap",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "bordeira?h=11&life=1&hold=22,1&cam=25,3.2,10,25,0.6,-8,50",
+   "at": 4.3,
+   "out": "bordeira-gap.png",
+   "hide": "sky,land,heap,spray,riders,people"
+  }
+ ]
+}
