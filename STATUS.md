@@ -5,25 +5,25 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:05 | 185 GB | 0 %, 18 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:05 | 184 GB | 0 %, 16 % | working |
 
-## Running (1)
+## Running (4)
 
-- **0102-white-gate3** 37 of 73 LARGE, pictures, since 14:56, mac-metal-ae13
+- **000-0102-strip-25** 0 of 5, pictures, since 15:05, mac-metal-ae13
+- **0102-sealight-dark4** 0 of 9, pictures, since 15:05, mac-metal-ae13
+- **0102-striplip-15** 0 of 22, pictures, since 15:05, mac-metal-ae13
+- **0102-shade-base1** 0 of 9, pictures, since 15:05, mac-metal-ae13
 
-## Waiting (11), in order
+## Waiting (8), in order
 
-1. 0102-sealight-dark4: 8 pictures
-2. 0102-striplip-15: 21 pictures
-3. 0102-shade-base1: 8 pictures
-4. 0102-crater-body8: 13 pictures
-5. 0102-strip-holes4: 9 pictures
-6. 0102-power-fin2: 18 pictures
-7. 0102-smooth-step2: 5 pictures
-8. 0102-veil-big2: 8 pictures
-9. 0102-crater-crumble1: 8 pictures
-10. 0102-sealight-lichen-gate: 60 pictures
-11. 0102-white-film4: 2 pictures
+1. 0102-crater-body8: 13 pictures
+2. 0102-strip-holes4: 9 pictures
+3. 0102-power-fin2: 18 pictures
+4. 0102-smooth-step2: 5 pictures
+5. 0102-veil-big2: 8 pictures
+6. 0102-white-film4: 2 pictures
+7. 0102-crater-crumble1: 8 pictures
+8. 0102-sealight-lichen-gate: 60 pictures
 
 ## Pictures going up
 
@@ -101,12 +101,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-white-film3: 0 of 23 parts
 - 0102-white-check3: 0 of 1 parts
 - 0102-smooth-step1: 0 of 7 parts
+- 0102-white-gate3: 0 of 5 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-white-gate3 | 01-02 15:05 | 9 min | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-smooth-step1 | 01-02 15:01 | 87 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | not yet |
 | 000-0102-main-fix | 01-02 15:01 | 0 s | withdrawn before it started | not yet |
 | 0102-white-check3 | 01-02 15:00 | 4 min | run.js rc=1 (results.json written; see logs/); check of origin/gpu/0102-white-ship: the translation failed | not yet |
@@ -116,4 +118,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 000-0102-strip-23 | 01-02 14:58 | 73 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | yes |
 | 0102-shade-film2 | 01-02 14:57 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 17.1 s | not yet |
 | 0102-striplip-14 | 01-02 14:57 | 54 s | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 4.4 s | not yet |
-| 0102-strip-holes3 | 01-02 14:56 | 31 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | not yet |
