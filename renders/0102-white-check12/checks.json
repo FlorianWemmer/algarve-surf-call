@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-white-rope",
+   "commit": "972bd0123c65f38dc5e083026825355f94fa2f68",
+   "translated": true,
+   "shaders_commit": "fad7d0a4b28337288ebdbfbb7c1d00781229e547",
+   "programs": 66,
+   "compile_check": {
+    "ok": true,
+    "seconds": 4.9,
+    "log": "logs/compile_check-0102-white-rope.log",
+    "said": "All 7 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 62.6,
+    "log": "logs/ocean_check-0102-white-rope.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}

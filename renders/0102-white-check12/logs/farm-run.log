@@ -1,0 +1,4 @@
+[23:14:14] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-check12
+[23:14:14] start auto-translate-0102-white-rope (translate 972bd0123c65)
+[23:15:42] done auto-translate-0102-white-rope 86.9s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[23:15:42] 1 of 1 ok in 88 s: /Users/flo/surf-gpu-work/out/0102-white-check12/results.json
