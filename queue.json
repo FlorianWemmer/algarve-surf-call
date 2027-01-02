@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:40:02Z",
- "disk_free_gb": 108,
+ "updated": "2027-01-02T10:40:36Z",
+ "disk_free_gb": 109,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:40:02Z",
-   "free_gb": 108,
-   "gpu_now": 7,
-   "gpu_10min": 37,
+   "beat": "2027-01-02T10:40:36Z",
+   "free_gb": 109,
+   "gpu_now": 90,
+   "gpu_10min": 38,
    "hold": null
   }
  ],
@@ -27,7 +27,7 @@
   {
    "id": "0102-wedge-labs2",
    "since": "2027-01-02T10:28:03Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 51,
    "total": 51,
    "large": false,
@@ -35,48 +35,27 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-sealight-diag1",
-   "since": "2027-01-02T10:28:50Z",
-   "stage": "pictures",
-   "done": 103,
-   "total": 103,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-tools-films",
    "since": "2027-01-02T10:30:25Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 3,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-base-film",
-   "since": "2027-01-02T10:34:14Z",
    "stage": "commit",
    "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-wavecheck-base",
+   "since": "2027-01-02T10:40:11Z",
+   "stage": "wavecheck",
+   "done": 0,
+   "total": 0,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-closeout-wavecheck-base",
-   "kind": "wavecheck",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-crater-base2",
    "kind": "pictures",
@@ -133,8 +112,45 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-closeout-base-film",
+   "up": 4,
+   "parts": 23,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-diag1",
+   "up": 0,
+   "parts": 10,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T10:40:10Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 680,
+   "ok": 103,
+   "total": 103,
+   "result": "103/103 ok, JOBS 6, adapter apple/metal-3, render mean 10.0 s",
+   "failed": null,
+   "parts": 10,
+   "uploaded": false,
+   "id": "0102-sealight-diag1"
+  },
+  {
+   "at": "2027-01-02T10:40:08Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 354,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 6, adapter apple/metal-3, render mean 25.1 s",
+   "failed": null,
+   "parts": 23,
+   "uploaded": false,
+   "id": "0102-closeout-base-film"
+  },
   {
    "at": "2027-01-02T10:38:10Z",
    "worker": "mac-metal-ae13",
@@ -628,32 +644,6 @@
    "uploaded": true,
    "commit": "4a8918af17e60f4c5f004e94e805b3b58b5e95c1",
    "id": "000-2345-rise-f2"
-  },
-  {
-   "at": "2027-01-02T00:45:38Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 895,
-   "ok": 21,
-   "total": 21,
-   "result": "21/21 ok, JOBS 6, adapter apple/metal-3, render mean 54.1 s",
-   "failed": null,
-   "parts": 78,
-   "uploaded": true,
-   "commit": "11bc258696a4d02bf3ea8c7631cfa64bb2f0f791",
-   "id": "000-2237-cinema-film-m2235"
-  },
-  {
-   "at": "2027-01-02T00:41:01Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 164,
-   "ok": 90,
-   "total": 90,
-   "result": "90/90 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s",
-   "failed": null,
-   "parts": 9,
-   "uploaded": true,
-   "commit": "c4a8f58d25cffb8e17699a01bde8124a7727e91d",
-   "id": "000-2338-aerial-v2-gate"
   }
  ]
 }
