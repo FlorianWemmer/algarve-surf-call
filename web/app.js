@@ -1610,7 +1610,9 @@ function start() {
   document.querySelector('.brand').innerHTML = icon('wave', 24) + esc(D.title);
   for (const [id, name, size, text] of [['back', 'chevron-left', 22, 'All beaches'], ['mate', 'user-plus', 20, 'Add a friend'], ['share', 'share', 20, 'Share'], ['find', 'search', 20, 'Find a beach'], ['findMap', 'search', 20], ['findIcon', 'search', 20], ['findClose', 'close', 20], ['film', 'film', 22], ['closeScene', 'close', 22]])
     $(id).innerHTML = icon(name, size) + (text ? `<span>${text}</span>` : '');
+  S.shoot=new URLSearchParams(location.hash.split('?')[1]).get('shoot')?.split(',').map(Number);
   profileChanged(); drawFoot(); route();
+  if (S.shoot) openScene(false);
   addEventListener('hashchange', route);
   document.addEventListener('touchstart', () => {}, {passive: true});      // Safari shows :active only on pages that listen for touches
   wideScreen.addEventListener('change', () => { if (S.mode !== 'full') route(); });
