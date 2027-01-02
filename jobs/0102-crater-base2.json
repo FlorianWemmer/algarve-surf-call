@@ -1,0 +1,215 @@
+{
+ "note": "Crater baseline again on the fixed lab: main's cuts and close stills round the throw",
+ "defaults": {
+  "size": "1280x720"
+ },
+ "jobs": [
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "lab-main-arr-6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "-6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "lab-main-arr+0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "0",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "lab-main-arr+6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "close-main-arr-3.5",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -3.5,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/arr-3.5.png"
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "close-main-arr-3.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -3.0,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/arr-3.0.png"
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "close-main-arr-2.7",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -2.7,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/arr-2.7.png"
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "close-main-arr-2.4",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -2.4,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/arr-2.4.png"
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "close-main-arr-2.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -2.0,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/arr-2.0.png"
+  },
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "lab-main-ama-6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "-6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "lab-main-ama+0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "0",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "lab-main-ama+6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "close-main-ama-4.6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -4.6,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/ama-4.6.png"
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "close-main-ama-4.1",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -4.1,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/ama-4.1.png"
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "close-main-ama-3.8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -3.8,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/ama-3.8.png"
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "close-main-ama-3.1",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -3.1,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/ama-3.1.png"
+  }
+ ]
+}
