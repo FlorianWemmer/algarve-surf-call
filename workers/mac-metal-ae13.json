@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:21:41Z",
+ "beat": "2027-01-02T10:22:15Z",
  "free_gb": 121,
- "gpu_now": 66,
+ "gpu_now": 9,
  "gpu_10min": 20,
  "hold": null,
- "running": [
-  {
-   "id": "0102-base-gate",
-   "since": "2027-01-02T10:21:12Z",
-   "stage": "pictures",
-   "done": 21,
-   "total": 30,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [],
  "upload_trouble": null
 }
