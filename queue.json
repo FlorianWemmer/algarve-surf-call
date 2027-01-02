@@ -1,25 +1,55 @@
 {
- "updated": "2027-01-02T13:26:41Z",
+ "updated": "2027-01-02T13:27:16Z",
  "disk_free_gb": 212,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:26:41Z",
+   "beat": "2027-01-02T13:27:16Z",
    "free_gb": 212,
-   "gpu_now": 47,
-   "gpu_10min": 37,
+   "gpu_now": 0,
+   "gpu_10min": 36,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-shade-c1",
-   "since": "2027-01-02T13:25:58Z",
-   "stage": "pictures",
-   "done": 22,
-   "total": 41,
+   "id": "0102-foam-slow1",
+   "since": "2027-01-02T13:27:14Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-q10",
+   "since": "2027-01-02T13:27:14Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-t4",
+   "since": "2027-01-02T13:27:14Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 24,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-q9",
+   "since": "2027-01-02T13:27:14Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -28,20 +58,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "0102-one-sheet-cut2",
-   "up": 2,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-lumps1",
-   "up": 0,
-   "parts": 10,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-foam-through-film",
-   "up": 0,
+   "up": 15,
    "parts": 67,
    "worker": "mac-metal-ae13"
   },
@@ -248,9 +266,27 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-shade-c1",
+   "up": 0,
+   "parts": 28,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:27:14Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 76,
+   "ok": 41,
+   "total": 41,
+   "result": "41/41 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s",
+   "failed": null,
+   "parts": 28,
+   "uploaded": false,
+   "id": "0102-shade-c1"
+  },
   {
    "at": "2027-01-02T13:26:28Z",
    "worker": "mac-metal-ae13",
@@ -723,18 +759,6 @@
    "parts": 6,
    "uploaded": false,
    "id": "0102-foam-through-trace"
-  },
-  {
-   "at": "2027-01-02T13:04:46Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 248,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-foam-through NOT ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-foam-through-check"
   }
  ]
 }
