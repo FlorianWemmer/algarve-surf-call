@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:19:31Z",
- "disk_free_gb": 175,
+ "updated": "2027-01-02T13:20:05Z",
+ "disk_free_gb": 176,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:19:31Z",
-   "free_gb": 175,
-   "gpu_now": 56,
-   "gpu_10min": 43,
+   "beat": "2027-01-02T13:20:05Z",
+   "free_gb": 176,
+   "gpu_now": 38,
+   "gpu_10min": 41,
    "hold": null
   }
  ],
@@ -35,20 +35,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-foam-through-film2",
-   "since": "2027-01-02T13:15:56Z",
-   "stage": "commit",
-   "done": 9,
-   "total": 9,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-one-today-fp",
    "since": "2027-01-02T13:17:20Z",
-   "stage": "pictures",
-   "done": 15,
+   "stage": "commit",
+   "done": 17,
    "total": 17,
    "large": false,
    "exclusive": false,
@@ -73,22 +63,93 @@
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-mA",
+   "since": "2027-01-02T13:19:45Z",
+   "stage": "pictures",
+   "done": 4,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-t3A",
+   "since": "2027-01-02T13:19:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-shade-a2",
+   "since": "2027-01-02T13:19:47Z",
+   "stage": "pictures",
+   "done": 6,
+   "total": 16,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-q5",
+   "since": "2027-01-02T13:19:47Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-q6",
+   "since": "2027-01-02T13:19:47Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-w2",
+   "since": "2027-01-02T13:19:47Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "000-0102-strip-4",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-foam-lumps3",
+   "kind": "pictures",
+   "total": 17,
+   "pictures": 16,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
-  {
-   "id": "0102-one-sheet-cut1",
-   "up": 6,
-   "parts": 10,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-veil-base",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-wedge-eye-try",
    "up": 0,
@@ -214,9 +275,27 @@
    "up": 0,
    "parts": 11,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-through-film2",
+   "up": 0,
+   "parts": 67,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:19:40Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 223,
+   "ok": 9,
+   "total": 9,
+   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 15.3 s",
+   "failed": null,
+   "parts": 67,
+   "uploaded": false,
+   "id": "0102-foam-through-film2"
+  },
   {
    "at": "2027-01-02T13:17:28Z",
    "worker": "mac-metal-ae13",
@@ -528,7 +607,8 @@
    "result": "18/18 ok, JOBS 5, adapter apple/metal-3, render mean 6.1 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "282cedddc053f970a2352a8bc57502023852ec6f",
    "id": "0102-veil-base"
   },
   {
@@ -540,7 +620,8 @@
    "result": "19/19 ok, JOBS 5, adapter apple/metal-3",
    "failed": null,
    "parts": 10,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "ec5f238c01dff12ec7c9c626c87c999779892bcd",
    "id": "0102-one-sheet-cut1"
   },
   {
@@ -698,19 +779,6 @@
    "uploaded": true,
    "commit": "09f871228413346b22988c1a6b3e9f3df262d00d",
    "id": "0102-foam-edge-trace"
-  },
-  {
-   "at": "2027-01-02T12:44:54Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 301,
-   "ok": 17,
-   "total": 17,
-   "result": "17/17 ok, JOBS 5, adapter apple/metal-3, render mean 16.2 s",
-   "failed": null,
-   "parts": 74,
-   "uploaded": true,
-   "commit": "626d08041918776e8a1445978374b40ff49ce222",
-   "id": "0102-critic-home"
   }
  ]
 }

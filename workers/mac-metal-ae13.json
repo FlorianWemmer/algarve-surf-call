@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:19:31Z",
- "free_gb": 175,
- "gpu_now": 56,
- "gpu_10min": 43,
+ "beat": "2027-01-02T13:20:05Z",
+ "free_gb": 176,
+ "gpu_now": 38,
+ "gpu_10min": 41,
  "hold": null,
  "running": [
   {
@@ -27,19 +27,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-foam-through-film2",
-   "since": "2027-01-02T13:15:56Z",
-   "stage": "commit",
-   "done": 9,
-   "total": 9,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-wedge-one-today-fp",
    "since": "2027-01-02T13:17:20Z",
-   "stage": "pictures",
-   "done": 15,
+   "stage": "commit",
+   "done": 17,
    "total": 17,
    "large": false,
    "exclusive": false
@@ -61,19 +52,63 @@
    "total": 73,
    "large": true,
    "exclusive": false
+  },
+  {
+   "id": "0102-veil-mA",
+   "since": "2027-01-02T13:19:45Z",
+   "stage": "pictures",
+   "done": 4,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-t3A",
+   "since": "2027-01-02T13:19:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-shade-a2",
+   "since": "2027-01-02T13:19:47Z",
+   "stage": "pictures",
+   "done": 6,
+   "total": 16,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-q5",
+   "since": "2027-01-02T13:19:47Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-q6",
+   "since": "2027-01-02T13:19:47Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-w2",
+   "since": "2027-01-02T13:19:47Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "0102-one-sheet-cut1",
-   "up": 6,
-   "parts": 10
-  },
-  {
-   "id": "0102-veil-base",
-   "up": 0,
-   "parts": 2
-  },
   {
    "id": "0102-wedge-eye-try",
    "up": 0,
@@ -178,6 +213,11 @@
    "id": "0102-one-sheet-cut3",
    "up": 0,
    "parts": 11
+  },
+  {
+   "id": "0102-foam-through-film2",
+   "up": 0,
+   "parts": 67
   }
  ],
  "upload_trouble": null
