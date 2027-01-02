@@ -2426,7 +2426,7 @@ void main() {
     bool behind=float(row)<=floor(${sweptTip}*float(here));
     int end=behind ? 0 : here-1;
     vec2 label=placeHere.zw-placeAcross(end,weightAcross).zw;
-    follows=vec3(-4.-max(-2.5,wave.age),on,rest.z-base.z-crestHere.z+placeAcross(end+here,weightAcross).z+wave.lean*(behind ? label.x : label.y));
+    follows=vec3(-104.-max(-2.5,wave.age),on,rest.z-base.z-crestHere.z+placeAcross(end+here,weightAcross).z+wave.lean*(behind ? label.x : label.y));
     float green=on*wave.nose*(1.-smoothstep(1.2,2.2,wave.age));
     crest.yz*=1.-green; frontAge*=1.-green; rolled*=1.-green;
     // Over the lip, its tube and where it lands, 1.2 to 1.3 heights ahead, the chop is that of the crest: the lip meets the water at the
@@ -4927,6 +4927,9 @@ void main(){
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
 #ifndef JET
+  gl_FragColor=vec4(gl_FrontFacing ? (follows.x<-50. ? vec3(.1,.6,.3) : vec3(.35))*(.5+.5*normalize(swellNormal).y) : vec3(1.,1.,0.),1.);
+  // the underside of a tube that is shut: front of the surface, seen from below, older than 2.35 and nearer to the lip's edge than 2.5 heights
+  { vec3 flat_=cross(dFdx(world),dFdy(world)); flat_*=sign(dot(flat_,cameraPosition-world)); if(gl_FrontFacing && follows.x<-106.35 && follows.x>-150. && tube.w<0. && tube.w>-2.5*max(.5,face*crest.w) && flat_.y<-.05*length(flat_)) gl_FragColor=vec4(0.,0.,1.,1.); }
   // At the horizon the middle of a pixel can lie past the edge of the sea. Its place comes out far too distant or behind the camera.
   float inFront=dot(cameraPosition-world,vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
   if(inFront<0. || inFront>5.e4) gl_FragColor=vec4(farLight(inFront<0. ? v : -v)*sceneTint[0],1.);
@@ -12812,7 +12815,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       const overhead=smoothstep(view.pitch,.75,1.2)*smoothstep(view.r,6000,14000);
       uniforms.sceneTint.value.forEach((c,i)=>c.copy(mapTint[i]).lerp(localTint[i],1-overhead));
       const tint=uniforms.sceneTint.value[0];
-      scene.background.setRGB(.025*tint.x,.16*tint.y,.218*tint.z);
+      scene.background.setRGB(1,0,1);
       overview.detail.value=near;
       waterGroup.visible=near>0;
       conceal(w,h,!volume && near===1 && !take && S.mode==='full');
@@ -12825,7 +12828,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       preview=active;
       sky.visible=view.pitch<.75;
       const az = view.yaw+bearing, lift=view.pitch, reach=view.r*Math.cos(lift);
-      camera.near = Math.max(.16,view.r*.001);
+      camera.near = +(new URLSearchParams(location.hash.split('?')[1]).get('near') ?? Math.max(.16,view.r*.001)); if (!(globalThis.nearSaid?.[0]===camera.near)) { globalThis.nearSaid=[camera.near]; if (/slow=1/.test(location.hash) && seaGrid.dense) seaGrid.lighten(); console.warn('GRID sea',sea.geometry.columns,'wave',Math.round(2/lipMesh.geometry.attributes.spacing.array[0])); console.warn('NEAR',camera.near,'r',view.r,'eye',...camera.position.toArray().map(v=>v.toFixed(2))); }
       camera.fov=lens(view.r);
       camera.setViewOffset(w,h,0,(.5-(view.shift??.5))*h,w,h);
       camera.updateProjectionMatrix();
@@ -12880,6 +12883,11 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         simplified(true);
         renderer.scope('waves');
         surf.update(beach.spot.id);
+        if (S.life && open && /ends=1/.test(location.hash)) { const all=S.ends ??= {}, done=()=>{ if (all.said) return; if (!all.e||!all.s||!all.d) return; const [e,er]=all.e, [q,qr]=all.s, [t,tr]=all.d, R=maps.parts[8][1].height/2, said=all.said=true, f=v=>+(+v).toFixed(2);
+            console.warn('ENDS eye '+camera.position.toArray().map(f));
+            let line=[]; for (let c=0;c<maps.columns;c++) { const E=(r,k)=>e[er*r+4*c+k], Q=(r,k)=>q[qr*r+4*c+k]; if (!(E(2,3)>0)) { line.push('-'); if (line.length>=7) { console.warn('ENDS '+String(c).padStart(4,'0')+' '+line.join(' | ')); line=[]; } continue; }
+              const v=2*c/(maps.columns-1)-1, gap=Math.hypot(Q(Math.floor(R*.4),0)-Q(Math.floor(R*.62),0),Q(Math.floor(R*.4),1)-Q(Math.floor(R*.62),1)); line.push([f(110*v*(.5+.5*v*v)),'on',f(E(0,3)),'t',f(E(3,0)),'age',f(E(1,0)),'w',f(E(3,2)),'P',f(E(1,2)),'D',f(E(1,1)),'n',f(E(1,3))].join(' ')); if (line.length>=7) { console.warn('ENDS '+String(c).padStart(4,'0')+' '+line.join(' | ')); line=[]; } } };
+          for (const [k,i] of [['e',4],['s',8],['d',5]].filter(([k])=>!all[k]).slice(0,1)) renderer.read(maps.parts[i][1],maps.columns,(d,row)=>{ all[k]=[Float32Array.from(d),row]; done(); }); }
         windSea.update();
         stand(renderer);
         renderer.scope('shadows');
