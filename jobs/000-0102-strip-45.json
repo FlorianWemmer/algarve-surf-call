@@ -1,0 +1,54 @@
+{
+ "note": "Strip: seam over the crest gone; whether main shows the same sand in front at Zavial",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "dpr": 2,
+  "size": "390x844",
+  "clock": "2026-12-31T12:00",
+  "hide": "riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tj",
+   "build": "origin/gpu/0102-one-strip-joint3-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tm",
+   "build": "origin/gpu/0102-one-strip-main-meas",
+   "keep": true
+  },
+  {
+   "name": "day",
+   "build": "origin/gpu/0102-one-strip-joint3-meas",
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=line&n=92",
+   "at": 0.7,
+   "out": "day.png"
+  },
+  {
+   "name": "day-early",
+   "build": "origin/gpu/0102-one-strip-joint3-meas",
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=line&n=92",
+   "at": -0.3,
+   "out": "day-early.png"
+  },
+  {
+   "name": "main-198",
+   "build": "origin/gpu/0102-one-strip-main-meas",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.98,
+   "out": "main-198.png"
+  },
+  {
+   "name": "main-zav",
+   "build": "origin/gpu/0102-one-strip-main-meas",
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=close&edge=1",
+   "at": 0.5,
+   "out": "main-zav.png"
+  }
+ ]
+}
