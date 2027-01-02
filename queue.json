@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:09:55Z",
+ "updated": "2027-01-02T13:10:27Z",
  "disk_free_gb": 178,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:09:55Z",
+   "beat": "2027-01-02T13:10:27Z",
    "free_gb": 178,
-   "gpu_now": 59,
-   "gpu_10min": 37,
+   "gpu_now": 86,
+   "gpu_10min": 38,
    "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 19,
    "total": 25,
    "large": false,
    "exclusive": true,
@@ -172,26 +172,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-critic-home",
-   "up": 55,
-   "parts": 74,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-edge-trace",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-survey5",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-sealight-q1",
-   "up": 0,
+   "up": 2,
    "parts": 3,
    "worker": "mac-metal-ae13"
   },
@@ -614,7 +596,8 @@
    "result": "3/3 ok, JOBS 5, adapter apple/metal-3, render mean 21.8 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "4dc19756f7b0a5604cd1e4a79ae6cfe681a35749",
    "id": "0102-closeout-survey5"
   },
   {
@@ -626,7 +609,8 @@
    "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 3.0 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "09f871228413346b22988c1a6b3e9f3df262d00d",
    "id": "0102-foam-edge-trace"
   },
   {
@@ -638,7 +622,8 @@
    "result": "17/17 ok, JOBS 5, adapter apple/metal-3, render mean 16.2 s",
    "failed": null,
    "parts": 74,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "626d08041918776e8a1445978374b40ff49ce222",
    "id": "0102-critic-home"
   },
   {
