@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:48:28Z",
+ "beat": "2027-01-02T17:49:05Z",
  "free_gb": 159,
- "gpu_now": 23,
- "gpu_10min": 43,
+ "gpu_now": 44,
+ "gpu_10min": 40,
  "hold": null,
  "running": [
   {
    "id": "0102-veil-joint4",
    "since": "2027-01-02T17:46:50Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 11,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -21,17 +21,8 @@
    "id": "0102-veil-near12",
    "since": "2027-01-02T17:47:06Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 12,
    "total": 15,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-81",
-   "since": "2027-01-02T17:47:16Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 6,
    "large": false,
    "exclusive": false
   },
@@ -48,7 +39,7 @@
    "id": "0102-camera-under5",
    "since": "2027-01-02T17:48:19Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 2,
    "large": false,
    "exclusive": false
@@ -56,8 +47,13 @@
  ],
  "uploading": [
   {
+   "id": "000-0102-strip-81",
+   "up": 0,
+   "parts": 1
+  },
+  {
    "id": "0102-wedge-one-next3",
-   "up": 24,
+   "up": 38,
    "parts": 108
   },
   {
