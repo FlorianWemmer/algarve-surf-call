@@ -8603,6 +8603,10 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
   };
 }
 
+// A value kept from visit to visit, where the browser allows it.
+function stored(key,value) {
+  try { return value===undefined ? localStorage.getItem(key) : localStorage.setItem(key,value); } catch {}
+}
 const landFilter=typeof matchMedia==='function' && matchMedia('(pointer:coarse)').matches ? 6 : 16;
 // Metres out to sea of each grid row, negative on land. Even through the break, wider to both sides.
 function seaRows(shore,surf,sea) {
@@ -8620,6 +8624,65 @@ function seaRows(shore,surf,sea) {
       : j<=shore+surf ? near+(j-shore)*pitch : near+wide+1139.68*Math.expm1((j-shore-surf)*out)/Math.expm1(sea*out));
   }
   return Object.assign(rows,{pitch,growth:out});
+}
+// How large the scene is drawn, in pixels, and the least ms from one picture to the next (beat): 10.5 for full motion,
+// 32 for every other picture. It gets smaller only when pictures come late and the card is what takes so long, at once
+// by as much as it needs. It grows when the card has time to spare, or for a try after a long calm, and waits for a
+// quiet moment to do so. After a try that fails the next one is a long time off. What holds is kept for the next visit.
+// A smaller size that wins no time is taken back: the browser may show 30 pictures a second to save the battery.
+function pacer({most,least,phone},kept,keep) {
+  const enough=12, first=30000, clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+  let pixels=kept>0 ? clamp(kept,least,most) : most, beat=10.5, cost=enough, costs=[], seen=0, late=0, span=0, mean=0, slow=0, skip=0, calm=0, patience=first, before=null, larger=null, helps=true;
+  function set(to,every) {
+    pixels=Math.max(least,to);
+    beat=every;
+    skip=12;
+    seen=late=span=slow=calm=0;
+    costs=[];
+  }
+  return {
+    get pixels() { return pixels; },
+    get beat() { return beat; },
+    get cost() { return cost; },
+    took(ms) { if (!skip) costs.push(ms); },
+    pause() { seen=late=span=0; },
+    // dt: ms since the last picture. whole: pixels of the full size. quiet: whether a change would go unseen now.
+    step(dt,whole,quiet) {
+      if (skip) { skip--; return; }
+      seen++;
+      calm+=dt;
+      span+=dt;
+      if (dt>(beat<20 ? 21.5 : 42)) late++;
+      if (seen>=45 || late>=12) {
+        const share=late/seen;
+        cost=costs.sort((a,b)=>a-b)[costs.length>>1] ?? cost;
+        mean=span/seen;
+        seen=late=span=0;
+        costs=[];
+        if (share>.02) calm=0;
+        if (share<=.12 && beat<20) { helps=true; larger=null; }
+        slow=share>.4 ? 3 : share>.12 ? slow+1 : 0;
+      }
+      const size=Math.min(pixels,whole);
+      if (slow>=3) {
+        slow=0;
+        if (before && (cost>enough || before[1]>beat)) { patience*=4; set(...before); before=null; }
+        else if (larger && mean>.9*larger.mean) { helps=false; set(larger.pixels,beat); larger=null; }
+        else if (helps && cost>enough && size>least) { larger={pixels,mean}; set(size*clamp(.92*enough/cost,.35,.8),beat); }
+        else if (beat<20 && (phone || cost>enough)) set(pixels,32);
+        return;
+      }
+      if (calm>6000) {
+        before=null;
+        if (pixels!==kept) keep(kept=pixels);
+      }
+      const spare=beat<20 && cost<.75*enough && patience===first;
+      if (before || beat<20 && (size>=whole || cost>1.06*enough) || calm<(spare ? 4000 : patience) || calm<patience+20000 && !quiet()) return;
+      before=[pixels,beat];
+      const next=beat>20 ? pixels : size*clamp(.92*enough/cost,1.25,2);
+      set(next>.9*whole ? most : next,10.5);
+    }
+  };
 }
 // Columns, [shore, surf, sea] rows, metres to each side with dense columns. Close-up grid first.
 const seaGrids={fine:[[760,[52,192,108],74],[420,[44,96,84],74]],phone:[[360,[52,96,108],66],[232,[44,72,66],66]],slow:[170,[40,60,46],66]};
@@ -9378,54 +9441,19 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true, blending = false, preview=false, handover = 0;
-  // Budgets in pixels. beat: least ms between two frames, 10.5 for full motion, 32 for every other one.
-  const most=volume ? 8300000 : 2600000, least=560000, fair=950000;
-  let pixelBudget=volume ? 2800000 : 1250000, ceiling=most, beat=10.5;
+  const most=volume ? 8300000 : 2600000;
+  const tempo=pacer({most,least:560000,phone:!volume},+stored('surf-pixels'),pixels=>stored('surf-pixels',Math.round(pixels)));
   let crisp=1;
   const shot={time:0,eye:new T.Vector3(),turn:new T.Quaternion()};
-  let work_=0, looked=0, timed=0;
-  function clockCard() {
-    if (++looked%12) return;
-    const from=performance.now();
-    renderer.done().then(()=>{ const ms=performance.now()-from; work_=work_ ? work_+(ms-work_)*.35 : ms; timed++; });
-  }
-  let judged=0, settling=0, held=0, stalled=0, seen=0, late=0, calm=0, steady=0, retries=2, patience=8, probing=false;
-  // Late frames cost pixels and the fine sea mesh, then every other frame. Steady ones win pixels back.
-  function tuneResolution(dt) {
-    if (!moving || flight || overview.detail.value<1 || !previous || dt>500 || previous<calm) { seen=late=0; return; }
-    if (pixelBudget!==judged) { judged=pixelBudget; settling=30; held=0; }
-    if (settling>0) { settling--; seen=late=0; return; }
-    seen++;
-    if (dt>(beat<20 ? 21.5 : 42)) late++;
-    if (late<8 && seen<60) return;
-    const share=late/seen;
-    seen=late=0;
-    if (share<=.05) stalled=0;
-    if (share>.05) {
-      steady=0;
-      if (!volume && beat<20 && dt>30 && timed>2 && work_<10) { beat=32; return; }
-      if (volume && timed>2 && work_<(performance.now()<calm+6000 ? 20 : 8)) return;
-      if (volume && held>=5) {
-        stalled||=performance.now();
-        if (performance.now()-stalled<3200) return;
-      }
-      if (volume && seaGrid.dense && pixelBudget<3200000) { seaGrid.lighten(); settling=30; return; }
-      if (probing) { patience*=2; probing=false; }
-      if (pixelBudget>fair) {
-        ceiling=Math.max(fair,pixelBudget*.86);
-        pixelBudget=volume ? ceiling : Math.max(fair,pixelBudget*.74);
-      } else if (seaGrid.dense) seaGrid.lighten();
-      else if (beat<20) beat=32;
-      else if (pixelBudget>least) pixelBudget=ceiling=Math.max(least,pixelBudget*.75);
-    } else if (share<.02) {
-      steady++;
-      held++;
-      const spare=volume && beat<20 && timed>2 && work_<9 && patience===8;
-      if (steady%(spare ? 2 : patience)===0 && ceiling<most) { ceiling=Math.min(most,ceiling*(volume && patience>8 ? 1.1 : 1.35)); probing=true; }
-      if (beat>20 && retries) {
-        if (steady>=8) { retries--; steady=0; beat=10.5; }
-      } else pixelBudget=Math.min(ceiling,pixelBudget*1.2);
-    }
+  const fullScale=()=>Math.min(devicePixelRatio,2.1);
+  let calm=0, filmed=null;
+  function tuneResolution(dt,shot) {
+    const cut=shot!==filmed;
+    filmed=shot;
+    if (!moving || flight || overview.detail.value<1 || !previous || dt>500 || previous<calm) return tempo.pause();
+    renderer.time(tempo.took);
+    tempo.step(dt,canvas.clientWidth*canvas.clientHeight*fullScale()**2,()=>shot ? cut : veil.left===veil.length || !ridden());
+    if (seaGrid.dense && tempo.pixels<(volume ? 1600000 : 950000)) seaGrid.lighten();
   }
   function floorAt(x,z) {
     if (beach && overview.detail.value>0) {
@@ -9528,15 +9556,15 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     if (canvas.style.visibility === 'hidden' || !visible || document.hidden || !canvas.clientWidth) return;
     if (!open && !ready(ms)) { if (compiled && !compiled.done) return; frame=requestAnimationFrame(render); return; }
     const idle=preview && !dirty && !flight && !blending && view.r===target;
-    if (dirty || ms-previous >= (idle ? 64 : flight ? 10.5 : beat)) {
+    if (dirty || ms-previous >= (idle ? 64 : flight ? 10.5 : tempo.beat)) {
       if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);
       // The first wave breaks when the picture has faded in.
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
-      tuneResolution(ms-previous);
       animate(dt);
       const take=cinema.on ? cinema.step(dt) : null;
       if (take) view=seenBy(take);
+      tuneResolution(ms-previous,take?.shot);
       previous = ms;
       dirty = false;
       const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -9552,9 +9580,9 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       if (!near) handover=0;
       else while (chores.length) complete(chores.shift());
       blending=overview.blendUplands(ms,reduce.matches) || near!==(wantsDetail ? 1 : 0);
-      const budget=moving && (near>0 || flight) ? pixelBudget : most;
+      const budget=moving && (near>0 || flight) ? tempo.pixels : most;
       // Computers enlarge the drawn picture to the canvas in finish(). On phones the canvas is the size drawn.
-      const native=Math.min(devicePixelRatio,2.1), sharpness=Math.min(native,Math.sqrt(budget/(w*h)));
+      const native=fullScale(), sharpness=Math.min(native,Math.sqrt(budget/(w*h)));
       const scale=volume ? Math.min(native,2*sharpness,Math.sqrt(most/(w*h))) : sharpness;
       const share=sharpness>.97*scale ? 1 : sharpness/scale;
       if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
@@ -9671,7 +9699,6 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       }
       };
       paint();
-      if (moving && open) clockCard();
       if (!S.overview && (ms-told>400 || Math.abs(uniforms.clock.value-toldAt)>2)) { told=ms; toldAt=uniforms.clock.value; tellSet(); }
       if (!open && (!awaiting.size || ms-born>6000)) { reveal(); return; }
       if (coming || chores.length) work(4);

@@ -89,7 +89,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   function recording() {
     if (!encoder) {
       encoder=device.createCommandEncoder();
-      queueMicrotask(()=>{ if (presents) present(); flush(); });
+      queueMicrotask(()=>{ const shows=presents; if (shows) present(); flush(); if (shows && timing) timed(); });
     }
     return encoder;
   }
@@ -115,6 +115,30 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     recording().copyBufferToBuffer(ring,at,buffer,0,size);
   }
   function destroy(gpu) { if (gpu) { flush(); gpu.destroy(); } }
+
+  // ---- time ----
+  // What the card needs for a picture: by its own clock from time() to the copy to the canvas, or else from handing
+  // the work over until it is done. One picture at a time.
+  let clock=device.features.has('timestamp-query') && {querySet:device.createQuerySet({type:'timestamp',count:2}),
+    ticks:device.createBuffer({size:16,usage:BUFFER.QUERY_RESOLVE|BUFFER.COPY_SRC}),copy:device.createBuffer({size:16,usage:BUFFER.COPY_DST|BUFFER.MAP_READ})};
+  let timing=null, reads=false;
+  function time(then) {
+    if (timing || reads) return;
+    timing=then;
+    if (clock) recording().beginComputePass({timestampWrites:{querySet:clock.querySet,beginningOfPassWriteIndex:0}}).end();
+  }
+  function timed() {
+    const then=timing, from=performance.now(), tell=ms=>{ reads=false; then(ms); };
+    timing=null;
+    reads=true;
+    if (!clock) return queue.onSubmittedWorkDone().then(()=>tell(performance.now()-from));
+    clock.copy.mapAsync(GPUMapMode.READ).then(()=>{
+      const [a,b]=new BigInt64Array(clock.copy.getMappedRange()), ms=Number(b-a)/1e6;
+      clock.copy.unmap();
+      if (ms>0 && ms<2000) tell(ms);
+      else clock=reads=false;
+    },()=>{});
+  }
 
   // ---- pipelines ----
   // Made in the background. Whoever needs one before it is there makes it at once.
@@ -163,9 +187,9 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     if (!blits.has(key)) blits.set(key,made('Render',{layout:only(blitLayout),vertex:{module:blitModule,entryPoint:'v'},fragment:{module:blitModule,entryPoint,targets:[{format}]}}));
     return blits.get(key);
   }
-  function blit(entry,from,to,format) {
+  function blit(entry,from,to,format,timestampWrites) {
     if (!sources.has(from)) sources.set(from,group(blitLayout,from,soft));
-    const pass=recording().beginRenderPass({colorAttachments:[{view:to,loadOp:'clear',storeOp:'store'}]});
+    const pass=recording().beginRenderPass({colorAttachments:[{view:to,loadOp:'clear',storeOp:'store'}],timestampWrites});
     pass.setPipeline(blitPipeline(entry,format).gpu);
     pass.setBindGroup(0,sources.get(from));
     pass.draw(3);
@@ -642,7 +666,11 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   function show() { presents=true; recording(); }
   function present() {
     presents=false;
-    blit('turn',(finished ?? surface(null)).view,context.getCurrentTexture().createView(),shown);
+    const ends=timing && clock;
+    blit('turn',(finished ?? surface(null)).view,context.getCurrentTexture().createView(),shown,ends ? {querySet:clock.querySet,endOfPassWriteIndex:1} : undefined);
+    if (!ends) return;
+    encoder.resolveQuerySet(clock.querySet,0,2,clock.ticks,0);
+    encoder.copyBufferToBuffer(clock.ticks,0,clock.copy,0,16);
   }
   // Build what a picture needs without waiting for it: the main one, that of a render target, or the screen (null).
   // The renderer's own pipelines and those of the simulations are waited for with every call.
@@ -675,7 +703,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     keepsDepth:true,
     capabilities:{maxTextureSize:device.limits.maxTextureDimension2D},
     render,compile,pour,picture,initTexture:picture,setSize:resize,
-    recording,flush,send,made,layout,group,only,shader,compute,
+    recording,flush,send,time,made,layout,group,only,shader,compute,
     // Show the picture of a render target that is as large as the canvas.
     show(t) { finished=picture(t); show(); },
     // A picture that a compute pass fills, as a texture for the shaders of the scene.

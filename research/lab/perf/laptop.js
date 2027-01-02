@@ -51,10 +51,10 @@ function timing() {            // in the page: every render and compute pass tim
 const hook=body=>{
   const a='  function render(ms) {';
   if (body.split(a).length!==2) throw new Error('render() not found once in ocean.js');
-  const b='      const budget=moving && (near>0 || flight) ? pixelBudget : most;';   // BUDGET=<pixels> holds the size there
+  const b='      const budget=moving && (near>0 || flight) ? tempo.pixels : most;';   // BUDGET=<pixels> holds the size there
   if (body.split(b).length!==2) throw new Error('the budget line not found once in ocean.js');
-  return body.replace(b,'      const budget=window.__perfBudget ?? (moving && (near>0 || flight) ? pixelBudget : most);')
-    .replace(a,'  window.__perf={get main(){try{const m=renderer.main;return m&&[m.width,m.height]}catch(_){return null}},get budget(){try{return pixelBudget}catch(_){return null}},get canvas(){return [canvas.width,canvas.height]},get work(){try{return work_}catch(_){return null}},get timed(){try{return timed}catch(_){return null}},get beat(){try{return beat}catch(_){return null}},get dense(){try{return seaGrid.dense}catch(_){return null}}};\n'+a);
+  return body.replace(b,'      const budget=window.__perfBudget ?? (moving && (near>0 || flight) ? tempo.pixels : most);')
+    .replace(a,'  window.__perf={get main(){try{const m=renderer.main;return m&&[m.width,m.height]}catch(_){return null}},get budget(){try{return tempo.pixels}catch(_){return null}},get canvas(){return [canvas.width,canvas.height]},get work(){try{return tempo.cost}catch(_){return null}},get beat(){try{return tempo.beat}catch(_){return null}},get dense(){try{return seaGrid.dense}catch(_){return null}}};\n'+a);
 };
 const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s.length/2)] : null; };
 
