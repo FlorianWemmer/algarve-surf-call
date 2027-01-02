@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T20:20:50Z",
+ "updated": "2027-01-02T20:21:26Z",
  "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:20:50Z",
+   "beat": "2027-01-02T20:21:26Z",
    "free_gb": 165,
-   "gpu_now": 18,
+   "gpu_now": 0,
    "gpu_10min": 22,
    "hold": null
   }
@@ -20,16 +20,6 @@
    "stage": "checks",
    "done": 1,
    "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-veil-crest13",
-   "since": "2027-01-02T20:20:11Z",
-   "stage": "pictures",
-   "done": 14,
-   "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,8 +38,18 @@
    "id": "0102-power-wait6",
    "since": "2027-01-02T20:20:35Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-paint1",
+   "since": "2027-01-02T20:21:05Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -58,6 +58,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:21:06Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 55,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "1700dc3577add299688eb9c0589462f68ae555c8",
+   "id": "0102-veil-crest13"
+  },
   {
    "at": "2027-01-02T20:20:15Z",
    "worker": "mac-metal-ae13",
@@ -599,20 +613,6 @@
    "here": true,
    "commit": "14c21589c9bf243b832a56d5021534c9dee9c7af",
    "id": "0102-strip-128"
-  },
-  {
-   "at": "2027-01-02T19:58:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 149,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 7.4 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "6e5afef525aaea4753a1bdc652c2be158f155f53",
-   "id": "0102-veil-crest4"
   }
  ]
 }
