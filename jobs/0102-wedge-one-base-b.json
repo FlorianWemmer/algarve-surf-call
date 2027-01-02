@@ -1,0 +1,71 @@
+{
+ "note": "One-body score, base f9021609: nine films at real speed, 15 cuts, six pictures, parts barrel",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "f90216097a9b3f51d2072b6cafd79243c68b9135",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-eye",
+   "build": "42d8b30fabf5e0abcf4e2de468c4fc6b9779d16e",
+   "keep": true
+  },
+  {
+   "build": "42d8b30fabf5e0abcf4e2de468c4fc6b9779d16e",
+   "name": "barrel-side",
+   "route": "zavial-point?h=15&life=1&hold=237&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/base/barrel-side.png"
+  },
+  {
+   "build": "42d8b30fabf5e0abcf4e2de468c4fc6b9779d16e",
+   "name": "barrel-front",
+   "route": "zavial-point?h=15&life=1&hold=237&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/base/barrel-front.png"
+  },
+  {
+   "build": "42d8b30fabf5e0abcf4e2de468c4fc6b9779d16e",
+   "name": "barrel-beach",
+   "route": "zavial-point?h=15&life=1&hold=237&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/base/barrel-beach.png"
+  }
+ ]
+}
