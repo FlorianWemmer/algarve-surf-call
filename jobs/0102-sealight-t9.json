@@ -1,0 +1,267 @@
+{
+ "note": "Light through the crest on crater's surface: one weight for light and darkening; Beliche 110, Vale Figueira 040, turn 37",
+ "defaults": {
+  "build": "origin/gpu/0102-sealight-t9-new",
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t9-base",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t9-new",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t9-cam",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t9-z37",
+   "keep": true
+  },
+  {
+   "name": "arrD-old",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "arrD/old.png",
+   "build": "origin/gpu/0102-sealight-t9-base"
+  },
+  {
+   "name": "arrD-new",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "arrD/new.png",
+   "build": "origin/gpu/0102-sealight-t9-new"
+  },
+  {
+   "name": "arrD-r20",
+   "route": "arrifana?h=11&trial=20&raws=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "arrD/r20.png",
+   "build": "origin/gpu/0102-sealight-t9-new",
+   "hide": "lip,heap,spray,riders,people"
+  },
+  {
+   "name": "belD-old",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "belD/old.png",
+   "build": "origin/gpu/0102-sealight-t9-base"
+  },
+  {
+   "name": "belD-new",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "belD/new.png",
+   "build": "origin/gpu/0102-sealight-t9-new"
+  },
+  {
+   "name": "belD-r20",
+   "route": "beliche?trial=20&raws=1",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "belD/r20.png",
+   "build": "origin/gpu/0102-sealight-t9-new",
+   "hide": "lip,heap,spray,riders,people"
+  },
+  {
+   "name": "zavC-old",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "zavC/old.png",
+   "build": "origin/gpu/0102-sealight-t9-base"
+  },
+  {
+   "name": "zavC-new",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "zavC/new.png",
+   "build": "origin/gpu/0102-sealight-t9-new"
+  },
+  {
+   "name": "zavC-r20",
+   "route": "zavial-point?h=15&trial=20&raws=1",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "zavC/r20.png",
+   "build": "origin/gpu/0102-sealight-t9-new",
+   "hide": "lip,heap,spray,riders,people"
+  },
+  {
+   "name": "amaC-old",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "amaC/old.png",
+   "build": "origin/gpu/0102-sealight-t9-base"
+  },
+  {
+   "name": "amaC-new",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "amaC/new.png",
+   "build": "origin/gpu/0102-sealight-t9-new"
+  },
+  {
+   "name": "amaC-r20",
+   "route": "amado?h=16&trial=20&raws=1",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "amaC/r20.png",
+   "build": "origin/gpu/0102-sealight-t9-new",
+   "hide": "lip,heap,spray,riders,people"
+  },
+  {
+   "name": "zav83-old",
+   "route": "zavial-point?h=15&pose=1.45,1.6",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -2,
+   "out": "zav83/old.png",
+   "build": "origin/gpu/0102-sealight-t9-base"
+  },
+  {
+   "name": "zav83-new",
+   "route": "zavial-point?h=15&pose=1.45,1.6",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -2,
+   "out": "zav83/new.png",
+   "build": "origin/gpu/0102-sealight-t9-new"
+  },
+  {
+   "name": "zav83-r20",
+   "route": "zavial-point?h=15&pose=1.45,1.6&trial=20&raws=1",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -2,
+   "out": "zav83/r20.png",
+   "build": "origin/gpu/0102-sealight-t9-new",
+   "hide": "lip,heap,spray,riders,people"
+  },
+  {
+   "name": "bel54-old",
+   "route": "beliche?pose=.94,1.3",
+   "clock": "2026-12-31T12:00",
+   "size": "1280x720",
+   "at": -2,
+   "out": "bel54/old.png",
+   "build": "origin/gpu/0102-sealight-t9-base"
+  },
+  {
+   "name": "bel54-new",
+   "route": "beliche?pose=.94,1.3",
+   "clock": "2026-12-31T12:00",
+   "size": "1280x720",
+   "at": -2,
+   "out": "bel54/new.png",
+   "build": "origin/gpu/0102-sealight-t9-new"
+  },
+  {
+   "name": "bel54-r20",
+   "route": "beliche?pose=.94,1.3&trial=20&raws=1",
+   "clock": "2026-12-31T12:00",
+   "size": "1280x720",
+   "at": -2,
+   "out": "bel54/r20.png",
+   "build": "origin/gpu/0102-sealight-t9-new",
+   "hide": "lip,heap,spray,riders,people"
+  },
+  {
+   "name": "arrC10-old",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "at": -1,
+   "out": "arrC10/old.png",
+   "zoom": "540,312,1,0",
+   "build": "origin/gpu/0102-sealight-t9-base"
+  },
+  {
+   "name": "arrC10-new",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "at": -1,
+   "out": "arrC10/new.png",
+   "zoom": "540,312,1,0",
+   "build": "origin/gpu/0102-sealight-t9-new"
+  },
+  {
+   "name": "arrC10-r20",
+   "route": "arrifana?h=11&trial=20&raws=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "at": -1,
+   "out": "arrC10/r20.png",
+   "zoom": "540,312,1,0",
+   "build": "origin/gpu/0102-sealight-t9-new",
+   "hide": "lip,heap,spray,riders,people"
+  },
+  {
+   "name": "z37-new",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "film": {
+    "frames": 92,
+    "step": 35
+   },
+   "out": "z37/new.png",
+   "build": "origin/gpu/0102-sealight-t9-z37"
+  },
+  {
+   "name": "cam-beliche",
+   "build": "origin/gpu/0102-sealight-t9-cam",
+   "route": "beliche?film=1&log=1&ride=1",
+   "film": {
+    "frames": 111,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "cam/beliche.png"
+  },
+  {
+   "name": "cam-vale",
+   "build": "origin/gpu/0102-sealight-t9-cam",
+   "route": "vale-figueira?film=1&log=1&ride=1",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "cam/vale.png"
+  }
+ ]
+}
