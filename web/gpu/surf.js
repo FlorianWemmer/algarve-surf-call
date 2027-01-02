@@ -420,9 +420,12 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   let eye=(sea.view*vec4f(d.at,1.)).xyz;
   if(eye.z>-.6){return v;}
   let mist=d.size<0.;
-  // Drawn out along its way it covers more and hides less: drops into fine streaks (a twenty-fifth
-  // of a second, more than the shutter), mist further, along the way the wind takes it.
-  let moved=(sea.view*vec4f(d.speed,0.)).xyz*select(max(sea.size.w,.04),.15,mist);
+  // Drawn out along its way it covers more and hides less: mist far, along the way the wind takes it, drops only
+  // the fastest, and short. Every drop drawn out over a twenty-fifth of a second, the spray of a landing stood as
+  // straight needles 15 to 20 times as long as wide (cinema critic, phone-05, 1 Jan 2027), where it is clumps and
+  // sheets coming apart into drops, streaked only where a drop flies fast.
+  let fast=smoothstep(5.,11.,length(d.speed));
+  let moved=(sea.view*vec4f(d.speed,0.)).xyz*select(max(sea.size.w,.04)*mix(.35,1.,fast),.15,mist);
   let pace=moved.xy-eye.xy*moved.z/eye.z;
   let long=length(pace);
   let way=select(vec2f(0.,1.),pace/max(long,1e-5),long>1e-5);
@@ -441,16 +444,18 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   let wide=radius*metre; let least=.62;
   let thin=min(1.,wide/least);
   radius=max(radius,least/metre);
+  // A drop's streak is at most six times as long as it is wide.
+  let streak=select(min(long,6.*radius),long,mist);
   // In the shadow of the wave or of the lip a drop is a clear bead of water: it shows what lies behind
   // it more than light of its own. So it fades there instead of turning dark: never a black speck in
   // front of sunlit foam, never a white one in the dark of a tube. Mist is a cloud and stays.
   let q=shadeVP*vec4f(d.at,1.); let s=q.xyz*.5+.5;
   let lit=select(1.,textureSampleCompareLevel(shade,compare,s.xy,s.z-.0002),all(s.xy>vec2f(0.)) && all(s.xy<vec2f(1.)));
   let near=smoothstep(1.2,5.,-eye.z)*select(mix(.15,1.,lit),1.,mist);
-  let cover=select(thin*thin*hides,.05*smoothstep(0.,.25,d.left)/(grown*grown),mist)*min(1.,2.*radius/(2.*radius+long)+.25)*near;
+  let cover=select(thin*thin*hides,.05*smoothstep(0.,.25,d.left)/(grown*grown),mist)*min(1.,2.*radius/(2.*radius+streak)+.25)*near;
   // What would not show is not drawn.
   if(cover<.004){return v;}
-  let half=vec2f(radius,radius+.5*long)*select(vec2f(1.),vec2f(.6,1.),mist);
+  let half=vec2f(radius,radius+.5*streak)*select(vec2f(1.),vec2f(.6,1.),mist);
   let offset=way.yx*vec2f(1.,-1.)*c.x*half.x+way*c.y*half.y;
   v.at=sea.projection*vec4f(eye+vec3f(offset,0.),1.);
   v.at=vec4f(v.at.x,-v.at.y,.5*(v.at.z+v.at.w),v.at.w);

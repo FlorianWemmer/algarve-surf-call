@@ -1642,6 +1642,9 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   }
   // Without wind it would stay within about a metre of the splash.
   assert.ok(mistReach(0,0)<1.5);
+  // Drops draw out only when fast, and never longer than six widths: no needles of spray (cinema critic, phone-05).
+  assert.ok(text.includes('let fast=smoothstep(5.,11.,length(d.speed));') && text.includes('select(max(sea.size.w,.04)*mix(.35,1.,fast),.15,mist)')
+    && text.includes('let streak=select(min(long,6.*radius),long,mist);') && text.includes('vec2f(radius,radius+.5*streak)'));
   // The veil the wind blows off the crest (critic, 1 Jan 2027: in 50 of 62 barrel photos of these beaches, .2 to
   // .5 of the face above the crest, up to about the whole face in a strong offshore wind). None in a calm, nor
   // onshore: no air blows against the face then.
