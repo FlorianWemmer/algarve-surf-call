@@ -2,36 +2,26 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:52:42Z",
- "beat": "2027-01-02T13:59:55Z",
- "free_gb": 201,
+ "beat": "2027-01-02T14:00:31Z",
+ "free_gb": 206,
  "gpu_now": 0,
- "gpu_10min": 39,
+ "gpu_10min": 36,
  "hold": null,
  "running": [
   {
-   "id": "0102-wedge-one-base",
-   "since": "2027-01-02T13:57:10Z",
-   "stage": "commit",
-   "done": 33,
-   "total": 33,
+   "id": "000-0102-white-time",
+   "since": "2027-01-02T14:00:27Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 38,
    "large": false,
-   "exclusive": false
+   "exclusive": true
   }
  ],
  "uploading": [
   {
-   "id": "0102-shade-e1",
-   "up": 1,
-   "parts": 21
-  },
-  {
-   "id": "0102-wedge-sand2",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-crater-close2",
-   "up": 0,
+   "up": 3,
    "parts": 36
   },
   {
@@ -278,6 +268,11 @@
    "id": "0102-crater-tally",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-wedge-one-base",
+   "up": 0,
+   "parts": 84
   },
   {
    "id": "c2-check",
