@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:30:51Z",
- "disk_free_gb": 139,
+ "updated": "2027-01-02T00:31:26Z",
+ "disk_free_gb": 137,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:30:51Z",
-   "free_gb": 139,
-   "gpu_now": 35,
-   "gpu_10min": 55,
+   "beat": "2027-01-02T00:31:26Z",
+   "free_gb": 137,
+   "gpu_now": 87,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-0-1-0004-tube-slabdbg3",
    "since": "2027-01-02T00:30:09Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 2,
    "large": false,
    "exclusive": false,
@@ -63,20 +63,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2310-barrel-ref-fine",
+   "since": "2027-01-02T00:30:51Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-2310-barrel-ref-fine",
-   "kind": "other",
-   "total": 11,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-2325-aerial-v2-film",
    "kind": "pictures",
@@ -147,7 +146,7 @@
  "uploading": [
   {
    "id": "000-2236-cinema-barrels-m2235",
-   "up": 43,
+   "up": 58,
    "parts": 79,
    "worker": "mac-metal-ae13"
   },
