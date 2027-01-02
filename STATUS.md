@@ -1,34 +1,32 @@
 # Render farm
 
-Written 2027-01-02 15:14 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:15 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:14 | 185 GB | 50 %, 36 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:15 | 185 GB | 35 %, 38 % | working |
 
-## Running (5)
+## Running (7)
 
-- **0102-closeout-meet** 11 of 11, pictures, since 15:11, mac-metal-ae13
-- **0102-wedge-one-main2** 17 of 21, pictures, since 15:11, mac-metal-ae13
-- **0102-one-white17** 6 of 7, pictures, since 15:13, mac-metal-ae13
-- **0102-sealight-dark5** 6 of 8, pictures, since 15:13, mac-metal-ae13
-- **000-0102-strip-29** 0 of 7, pictures, since 15:14, mac-metal-ae13
+- **0102-closeout-meet** 11 of 11, commit, since 15:11, mac-metal-ae13
+- **0102-wedge-one-main2** 21 of 21, commit, since 15:11, mac-metal-ae13
+- **0102-one-white17** 7 of 7, commit, since 15:13, mac-metal-ae13
+- **0102-crater-crumble1** 0 of 9, pictures, since 15:14, mac-metal-ae13
+- **0102-striplip-16** 0 of 16, pictures, since 15:14, mac-metal-ae13
+- **0102-sealight-lichen4** 0 of 4, pictures, since 15:15, mac-metal-ae13
+- **0102-smooth-band1** 0 of 6, prepare, since 15:15, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (3), in order
 
-1. 0102-crater-crumble1: 8 pictures
-2. 0102-striplip-16: 15 pictures
-3. 0102-smooth-band1: 5 pictures
-4. 0102-crater-check9: check
-5. 0102-wedge-one-white2: 16 pictures
+1. 0102-crater-check9: check
+2. 0102-wedge-one-white2: 16 pictures
+3. 0102-sealight-lichen-gate2: 60 pictures
 
 ## Pictures going up
 
-- 0102-smooth-move1: 15 of 40 parts
-- 0102-crater-band2: 0 of 1 parts
-- 0102-crater-tally6: 0 of 1 parts
-- 0102-one-white11: 0 of 13 parts
+- 000-0102-strip-29: 0 of 1 parts
+- 0102-one-white11: 5 of 13 parts
 - 0102-power-body3: 0 of 2 parts
 - 0102-crater-gap2: 0 of 3 parts
 - 0102-sealight-dark2: 0 of 1 parts
@@ -96,12 +94,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-crater-body8: 0 of 70 parts
 - 0102-power-fin3: 0 of 3 parts
 - 0102-white-gate4: 0 of 4 parts
+- 0102-sealight-dark5: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-strip-29 | 01-02 15:15 | 37 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
+| 0102-sealight-dark5 | 01-02 15:14 | 86 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | not yet |
 | 0102-crater-body8 | 01-02 15:14 | 6 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 17.1 s; check: gpu/0102-one-body NOT ok | not yet |
 | 0102-veil-big2 | 01-02 15:13 | 3 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 13.8 s | not yet |
 | 0102-white-gate4 | 01-02 15:13 | 104 s | 37/37 ok, JOBS 5, adapter apple/metal-3, render mean 3.6 s | not yet |
@@ -110,5 +111,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 000-0102-white-gate5 | 01-02 15:12 | 0 s | withdrawn before it started | not yet |
 | 000-0102-strip-27 | 01-02 15:11 | 23 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | yes |
 | 0102-sealight-lichen-gate | 01-02 15:11 | 3 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 5.4 s; check: gpu/0102-sealight-lichen72 ok | not yet |
-| 0102-smooth-step2 | 01-02 15:11 | 3 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 16.3 s | not yet |
-| 000-0102-strip-26 | 01-02 15:10 | 119 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 11.4 s | yes |
