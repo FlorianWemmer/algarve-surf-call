@@ -1,18 +1,18 @@
 # Render farm
 
-Written 2027-01-02 12:19 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 12:20 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:19 | 193 GB | 52 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:20 | 193 GB | 63 %, 39 % | working |
 
 ## Running (5)
 
-- **0102-closeout-above4** 10 of 11, pictures, since 12:18, mac-metal-ae13
-- **0102-closeout-check4** 1 of 1, checks, since 12:18, mac-metal-ae13
-- **0102-closeout-gate4** 11 of 61, pictures, since 12:18, mac-metal-ae13
-- **0102-crater-ridge2** 3 of 6, pictures, since 12:18, mac-metal-ae13
+- **0102-closeout-above4** 11 of 11, commit, since 12:18, mac-metal-ae13
+- **0102-closeout-check4** 1 of 1, commit, since 12:18, mac-metal-ae13
+- **0102-closeout-gate4** 51 of 61, pictures, since 12:18, mac-metal-ae13
+- **0102-crater-ridge2** 4 of 6, pictures, since 12:18, mac-metal-ae13
 - **0102-critic-probe** 0 of 4, pictures, since 12:18, mac-metal-ae13
 
 ## Waiting (8), in order
@@ -28,13 +28,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-camera-wave0: 0 of 9 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-camera-wave0 | 01-02 12:19 | 86 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | not yet |
+| 0102-camera-wave0 | 01-02 12:19 | 86 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | yes |
 | 0102-foam-edge-check3 | 01-02 12:18 | 114 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-foam-edge ok | yes |
 | 0102-sealight-t10 | 01-02 12:18 | 2 min | 23/23 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | yes |
 | 0102-foam-edge-gate2 | 01-02 12:18 | 2 min | 78/78 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | yes |
