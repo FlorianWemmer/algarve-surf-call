@@ -3086,9 +3086,11 @@ uniform highp sampler2D shoreDepth;
 uniform vec2 shoreRange;
 uniform mat4 shoreMatrix;
 uniform float shoreWeight, riderWeight;
+// Box of all surfers in the mirror picture and seen through the water: left, bottom, right, top, from -1 to 1.
+uniform vec4 mirroredIn, sunkIn;
+bool within(vec2 p,vec4 box){ return p.x>box.x && p.y>box.y && p.x<box.z && p.y<box.w; }
 #ifndef JET
 uniform sampler2D sunkView;
-uniform float sunkWeight;
 // Boards and legs under water. Alpha of sunkView is 1 / view depth, below 0 for what is not under water.
 vec4 sunkAt(vec2 place,float surface,float stretch,float lower,float toCrest,inout vec3 light){
   ivec2 size=textureSize(sunkView,0);
@@ -3262,13 +3264,15 @@ void main(){
   vec2 u=unfoldedRest, ux=unfoldedX, uy=unfoldedY;
   vec3 spanned=cross(pixelX,pixelY);
   drawn*=1.-smoothstep(1.6,2.4,sqrt(dot(spanned,spanned))/max(1.e-8,abs(ux.x*uy.y-ux.y*uy.x)));
-  float sway=2.6*(noiseAt(vec2(u.x*.13,u.y*.10))-.5), patchy=.35+1.1*noiseAt(vec2(u.x*.21+7.,u.y*.16));
-  vec2 ribs=windLayer(vec2(u.y*.11,u.x*.31+.04*u.y+.8*sway),
-    vec2(ux.y*.11,ux.x*.31+.04*ux.y),vec2(uy.y*.11,uy.x*.31+.04*uy.y));
-  vec2 fineRibs=windLayer(vec2(.55*u.x-.05*u.y-sway,.27*u.y),
-    vec2(.55*ux.x-.05*ux.y,.27*ux.y),vec2(.55*uy.x-.05*uy.y,.27*uy.y));
-  perturb+=.7*drawn*patchy*vec2(.06*ribs.y+.05*fineRibs.x,.045*ribs.x+.06*fineRibs.y);
-  drawnFace=clamp(.6*ribs.y+.5*fineRibs.x+.3*fineRibs.y,-1.,1.)*drawn*patchy;
+  if(drawn>0.){
+    float sway=2.6*(noiseAt(vec2(u.x*.13,u.y*.10))-.5), patchy=.35+1.1*noiseAt(vec2(u.x*.21+7.,u.y*.16));
+    vec2 ribs=windLayer(vec2(u.y*.11,u.x*.31+.04*u.y+.8*sway),
+      vec2(ux.y*.11,ux.x*.31+.04*ux.y),vec2(uy.y*.11,uy.x*.31+.04*uy.y));
+    vec2 fineRibs=windLayer(vec2(.55*u.x-.05*u.y-sway,.27*u.y),
+      vec2(.55*ux.x-.05*ux.y,.27*ux.y),vec2(.55*uy.x-.05*uy.y,.27*uy.y));
+    perturb+=.7*drawn*patchy*vec2(.06*ribs.y+.05*fineRibs.x,.045*ribs.x+.06*fineRibs.y);
+    drawnFace=clamp(.6*ribs.y+.5*fineRibs.x+.3*fineRibs.y,-1.,1.)*drawn*patchy;
+  }
 #endif
   float contactShade=0.;
 #ifdef BOARD_CONTACT
@@ -3503,6 +3507,7 @@ void main(){
       vec3 riderRay=reflect(-v,normalize(mix(plane,n,.4)));
       rider=shoreMatrix*vec4(world+riderRay*(.46/max(.04,riderRay.y)),1.);
       uvR=rider.xy/max(.05,rider.w);
+      if(within(uvR,mirroredIn)){
       vec3 spreadRay=normalize(riderRay+vec3(0.,1.41*sqrt(slopeVariance),0.));
       vec4 riderUp=shoreMatrix*vec4(world+spreadRay*(.46/max(.04,spreadRay.y)),1.);
       riderLod=log2(max(1.,length(riderUp.xy/max(.05,riderUp.w)-uvR)*float(textureSize(riderView,0).y)));
@@ -3518,6 +3523,9 @@ void main(){
       presence*=1.-beyond*(1.-smoothstep(.8,2.,world.y+ray.y*toCrest-.7*face*crest.w));
       visibility*=1.-presence*figure.a;
       bounce=bounce*(1.-presence*figure.a)+presence*figure.rgg;
+#ifndef JET
+      }
+#endif
     }
   }
   float lipBack=directSun*smoothstep(-.1,.8,-sunDir.z);
@@ -3534,8 +3542,8 @@ void main(){
   bounce=mix(bounce,vec3(luma(bounce)),.14);
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
 #ifndef JET
-  if (sunkWeight>0. && r<60.) {
-    vec4 at=projectionMatrix*viewMatrix*vec4(world,1.);
+  vec4 at=projectionMatrix*viewMatrix*vec4(world,1.);
+  if (r<60. && within(at.xy/at.w,sunkIn)) {
     vec2 here=.5+.5*at.xy/at.w;
     float stretch=length(cameraPosition-world)/at.w, lower=skyLeg*max(0.,-refract(-v,n,.75).y);
     float straight=textureLod(sunkView,here,0.).a;
@@ -3547,7 +3555,7 @@ void main(){
     vec4 first=sunkAt(.5+.5*bent.xy/bent.w,at.w,stretch,lower,eyeToCrest,under);
     vec3 under0=vec3(0.);
     if (first.a>0.) { vec4 second=sunkAt(here,at.w,stretch,lower,eyeToCrest,under0); first.rgb+=first.a*second.rgb; under+=first.a*under0; }
-    float gain=.8*sunkWeight*(1.-smoothstep(45.,60.,r));
+    float gain=.8*(1.-smoothstep(45.,60.,r));
     inner=sqrt(inner*inner*(1.-gain*first.rgb)+gain*under);
   }
   vec2 onward=plane.xz*inversesqrt(max(dot(plane.xz,plane.xz),1.e-4));
@@ -9009,11 +9017,25 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   uniforms.shoreWeight={value:0};
   uniforms.riderWeight={value:0};
   const sunkView=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType}), sunkSize=new T.Vector2();
-  Object.assign(uniforms,{sunkView:{value:sunkView.texture},sunkWeight:{value:0},sinking:{value:0}});
+  Object.assign(uniforms,{sunkView:{value:sunkView.texture},sunkIn:{value:new T.Vector4()},mirroredIn:{value:new T.Vector4()},sinking:{value:0}});
+  // Box of the surfers up to so many metres away in the picture of a camera, with room for a wave and what sways. False without any.
+  const body=new T.Vector3();
+  function surround(box,view,metres) {
+    const {elements:P}=view.projectionMatrix, radius=3+.7*uniforms.face.value;
+    box.set(1,1,-1,-1);
+    for (const p of lineup.people ?? []) {
+      body.set(p.x,0,riderZ(uniforms,p.x,p.z));
+      if (p.ashore || body.distanceTo(view.position)>metres+radius) continue;
+      const away=-body.applyMatrix4(view.matrixWorldInverse).z;
+      if (away<-radius) continue;
+      if (away<2*radius) { box.set(-1,-1,1,1); break; }
+      const x=(P[0]*body.x-P[8]*away)/away, y=(P[5]*body.y-P[9]*away)/away, wide=Math.abs(P[0])*radius/(away-radius), high=Math.abs(P[5])*radius/(away-radius);
+      box.set(Math.min(box.x,x-wide),Math.min(box.y,y-high),Math.max(box.z,x+wide),Math.max(box.w,y+high));
+    }
+    return box.x<box.z;
+  }
   function lookUnder(share) {
-    const eye=camera.position, close=lineup.people?.some(p=>!p.ashore && Math.hypot(p.x-eye.x,riderZ(uniforms,p.x,p.z)-eye.z)<62);
-    uniforms.sunkWeight.value=close ? 1 : 0;
-    if (!close) return;
+    if (!surround(uniforms.sunkIn.value,camera,62)) return;
     // Never more than 900 rows: seen through moving water.
     renderer.getDrawingBufferSize(sunkSize).multiplyScalar(volume ? share : .5*share);
     sunkSize.multiplyScalar(Math.min(1,900/sunkSize.y));
@@ -9066,6 +9088,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       renderer.setRenderTarget(null);
       return;
     }
+    if (!surround(uniforms.mirroredIn.value,mirror,Infinity)) return renderer.setRenderTarget(null);
     riderView.setSize(targetView.width*2,targetView.height*2);
     renderer.setRenderTarget(riderView);
     renderer.render(riders,mirror);
