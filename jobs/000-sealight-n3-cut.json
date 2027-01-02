@@ -1,0 +1,66 @@
+{
+ "note": "The new wave with the law and half the cut of dark tones",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-n3-cut",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n3-cut",
+   "name": "ton-cut-0",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "cut/ton-0.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n3-cut",
+   "name": "ton-cut-0.5",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "cut/ton-0.5.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n3-cut",
+   "name": "arr-cut-0.5",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "cut/arr-0.5.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n3-cut",
+   "name": "zavtube-cut-0.5",
+   "route": "zavial-point?h=15&life=1&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "at": 1.3,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "cut/zavtube-0.5.png",
+   "size": "390x844",
+   "dpr": 2
+  }
+ ]
+}

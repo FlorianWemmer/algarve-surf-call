@@ -1,0 +1,142 @@
+{
+ "defaults": {
+  "build": [
+   "e25751f68eccf99c3c3ab200361dea6be5d3db38",
+   "origin/gpu/0102-sealight-face"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "note": "The foot of Arrifana's face with the hidden sky for every eye; the mirror's share at Meia Praia",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t41",
+   "keep": true
+  },
+  {
+   "name": "phone3-tonel-t0",
+   "route": "tonel?h=16&trial=0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "foot/tonel-t0.png",
+   "build": "origin/gpu/0102-sealight-t41"
+  },
+  {
+   "name": "phone3-tonel-t210",
+   "route": "tonel?h=16&trial=210",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "foot/tonel-t210.png",
+   "build": "origin/gpu/0102-sealight-t41"
+  },
+  {
+   "name": "arr3-at-1.0-t0",
+   "route": "arrifana?h=11&trial=0",
+   "clock": "2026-12-31T11:00",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "foot/arrifana-at-1.0-t0.png",
+   "build": "origin/gpu/0102-sealight-t41"
+  },
+  {
+   "name": "arr3-at-1.0-t210",
+   "route": "arrifana?h=11&trial=210",
+   "clock": "2026-12-31T11:00",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "foot/arrifana-at-1.0-t210.png",
+   "build": "origin/gpu/0102-sealight-t41"
+  },
+  {
+   "name": "arr3-at0.0-t0",
+   "route": "arrifana?h=11&trial=0",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "foot/arrifana-at0.0-t0.png",
+   "build": "origin/gpu/0102-sealight-t41"
+  },
+  {
+   "name": "arr3-at0.0-t210",
+   "route": "arrifana?h=11&trial=210",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "foot/arrifana-at0.0-t210.png",
+   "build": "origin/gpu/0102-sealight-t41"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t41",
+   "name": "meia-t204",
+   "route": "meia-praia?d=2027-01-03&h=12&trial=204",
+   "clock": "2027-01-03T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "meia/t204.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t41",
+   "name": "meia-t205",
+   "route": "meia-praia?d=2027-01-03&h=12&trial=205",
+   "clock": "2027-01-03T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "meia/t205.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t41",
+   "name": "meia-t206",
+   "route": "meia-praia?d=2027-01-03&h=12&trial=206",
+   "clock": "2027-01-03T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "meia/t206.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t41",
+   "name": "meia-t207",
+   "route": "meia-praia?d=2027-01-03&h=12&trial=207",
+   "clock": "2027-01-03T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "meia/t207.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t41",
+   "name": "meia-t208",
+   "route": "meia-praia?d=2027-01-03&h=12&trial=208",
+   "clock": "2027-01-03T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "meia/t208.png"
+  }
+ ]
+}
