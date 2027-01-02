@@ -1,0 +1,61 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "row/ama-with.film/no-surf.png": {
+   "file": "row/ama-with.film/no-surf.webp",
+   "base": null,
+   "pixels": "dfdb2fbedd4147e4",
+   "bytes": 171426,
+   "png": 429191
+  },
+  "row/ama-with.film/no-water.png": {
+   "file": "row/ama-with.film/no-water.webp",
+   "base": null,
+   "pixels": "b159378bf9b45939",
+   "bytes": 72556,
+   "png": 234682
+  },
+  "row/ama2-with.film/no-surf.png": {
+   "file": "row/ama2-with.film/no-surf.webp",
+   "base": null,
+   "pixels": "959b61742dd61caf",
+   "bytes": 634838,
+   "png": 1631757
+  },
+  "row/ama2-with.film/no-water.png": {
+   "file": "row/ama2-with.film/no-water.webp",
+   "base": null,
+   "pixels": "48e631267cfc3bdf",
+   "bytes": 256116,
+   "png": 863622
+  },
+  "row/ama-without.film/no-surf.png": {
+   "file": "row/ama-without.film/no-surf.webp",
+   "base": null,
+   "pixels": "ddc10c746937790c",
+   "bytes": 171320,
+   "png": 429306
+  },
+  "row/ama-without.film/no-water.png": {
+   "file": "row/ama-without.film/no-water.webp",
+   "base": null,
+   "pixels": "29c149ec2ac2f137",
+   "bytes": 71882,
+   "png": 233548
+  },
+  "row/ama2-without.film/no-surf.png": {
+   "file": "row/ama2-without.film/no-surf.webp",
+   "base": null,
+   "pixels": "5d6e649e9164126d",
+   "bytes": 634842,
+   "png": 1631776
+  },
+  "row/ama2-without.film/no-water.png": {
+   "file": "row/ama2-without.film/no-water.webp",
+   "base": null,
+   "pixels": "509fae3912ff90e5",
+   "bytes": 256146,
+   "png": 864220
+  }
+ }
+}
