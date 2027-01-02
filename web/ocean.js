@@ -9181,7 +9181,8 @@ function makeRider(T,scene,sea,camera,volume) {
         // Head vertex colours are data: x light that gets in, y blood under the skin, z distance from the hairline.
         tint=instanceColor; baked=color;
 #else
-        tint=instanceColor*color; baked=vec3(1.);
+        // baked: the most that tint can be.
+        tint=instanceColor*color; baked=instanceColor;
 #endif
         materialNormal=vec4(n,duck.z);
         toEye=cameraPosition-p;
@@ -9205,7 +9206,12 @@ function makeRider(T,scene,sea,camera,volume) {
         }
         vec3 n=normalize(materialNormal.xyz), v=normalize(toEye);
         float gloss=materialNormal.w, range=length(toEye);
+#ifdef FACE
         vec3 paint=tint;
+#else
+        // A drop of spray is smaller than a pixel, whose middle then lies beside it. What the corners give runs on below 0 there: black dots.
+        vec3 paint=clamp(tint,vec3(0.),max(baked,0.));
+#endif
         float moist=0., relief=0.;
 #ifdef JACKET
         vec3 cut=.001*local;
