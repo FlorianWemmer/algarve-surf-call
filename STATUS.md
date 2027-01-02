@@ -1,24 +1,26 @@
 # Render farm
 
-Written 2027-01-02 19:11 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 19:12 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:11 | 167 GB | 28 %, 26 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:12 | 167 GB | 55 %, 27 % | working |
 
 ## Running (5)
 
-- **000-sealight-cut6** 1 of 35, pictures, since 19:11, mac-metal-ae13
-- **0102-lip-read7** 0 of 8, pictures, since 19:11, mac-metal-ae13
-- **0102-smooth-rim3** 0 of 7, pictures, since 19:11, mac-metal-ae13
+- **000-sealight-cut6** 26 of 35, pictures, since 19:11, mac-metal-ae13
+- **0102-lip-read7** 4 of 8, pictures, since 19:11, mac-metal-ae13
+- **0102-smooth-rim3** 1 of 7, pictures, since 19:11, mac-metal-ae13
 - **0102-camera-body2** 0 of 7, pictures, since 19:11, mac-metal-ae13
 - **0102-white-weld11** 0 of 5, pictures, since 19:11, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (4), in order
 
 1. 0102-crater-check-0a24559e: check
-2. 0102-lip-risk7: 12 pictures
+2. 0102-veil-ends5: 12 pictures
+3. 0102-lip-risk7: 12 pictures
+4. 0102-camera-time1: 6 pictures, exclusive
 
 ## Pictures going up
 

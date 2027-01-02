@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T19:11:34Z",
+ "updated": "2027-01-02T19:12:12Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:11:34Z",
+   "beat": "2027-01-02T19:12:12Z",
    "free_gb": 167,
-   "gpu_now": 28,
-   "gpu_10min": 26,
+   "gpu_now": 55,
+   "gpu_10min": 27,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "000-sealight-cut6",
    "since": "2027-01-02T19:11:01Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 26,
    "total": 35,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-lip-read7",
    "since": "2027-01-02T19:11:01Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-smooth-rim3",
    "since": "2027-01-02T19:11:08Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 7,
    "large": false,
    "exclusive": false,
@@ -78,12 +78,34 @@
    ]
   },
   {
+   "id": "0102-veil-ends5",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-lip-risk7",
    "kind": "pictures",
    "total": 12,
    "pictures": 12,
    "large": false,
    "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-camera-time1",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
+   "large": false,
+   "exclusive": true,
    "needs": [
     "metal"
    ]
