@@ -2663,6 +2663,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
       ${lumpShader}
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, heapRunning, foot, pixelAt, middle, facing;
+      varying vec3 painted;
       void main(){
         if(body<.06) discard;
         float r=length(cameraPosition-place);
@@ -2720,7 +2721,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
         alpha=mix(alpha,max(alpha,.97),whole);
         if(alpha<.02) discard;
         c+=frothThrough(place,1.-alpha);
-        gl_FragColor=vec4(alpha*air(c,place,1.),alpha);
+        gl_FragColor=vec4(painted,1.);
       }`
   });
   // White water that the lip throws up where it lands, in five thin pieces on the breaking wave's columns: a layer on the water across
@@ -2814,6 +2815,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
       uniform highp sampler2D sweptLight;`+acrossShader+`
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, heapRunning, foot, pixelAt, middle, facing;
+      varying vec3 painted;
       uniform float pixelHeight;
       ${onSwept}
       void main(){
@@ -2821,7 +2823,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
         body=0.;
         foot=0.;
         middle=0.;
-        facing=1.;
+        facing=1.; painted=vec3(1.);
         vec3 lane=laneAt(position.x);
         float wide=max(.05,lane.y*${(2/(rows>30 ? seaGrids.fine : seaGrids.phone)[0][0]).toFixed(7)}), sheet=position.z, way=0., nearer=.35, least=.05, found=0.;
         if(face<=1. || lipAny<=0. || acrossAt(lane.x)<0.) return;
@@ -2902,6 +2904,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
             to=vec3(x,at.x+e.y,at.y)+D*vec3(.25*uneven1(x,2.*face,59.*f.w+17.*sheet,wide)*far,climbs,far*cos(turn)+.20*q*far+.07*lean*min(1.,4.*t));
           }
           if(i==0){
+            painted=vec3(climb,white,crest.w);
             place=to; way=thick*white*D*mix(.3,1.,climb); if(sheet<.5) middle=smoothstep(.35,.70,edge)*min(1.,2.*white); body=edge*min(1.,8.*white)*mix(sheet<.5 && q<.3 ? .2 : .5,1.,climb); tall=min(1.7,D);
             heapPlace=vec3(heapAt(x,wave,far*D+5.*sheet),heapShift(x,wave+sheet));
             // Light comes from above: deep in the splash it is in the shade of its own white.
