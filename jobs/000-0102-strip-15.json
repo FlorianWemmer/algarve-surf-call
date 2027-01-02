@@ -1,0 +1,50 @@
+{
+ "note": "Strip: soft light across the contact line, columns that follow the camera; the marked moments without painted white, and Zavial's lower end of the lip",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "name": "bare-70",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side&white=0",
+   "clock": "2026-12-31T11:00",
+   "at": 1.25,
+   "out": "bare-70.png"
+  },
+  {
+   "name": "bare-84",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side&white=0",
+   "clock": "2026-12-31T11:00",
+   "at": 1.74,
+   "out": "bare-84.png"
+  },
+  {
+   "name": "bare-91",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side&white=0",
+   "clock": "2026-12-31T11:00",
+   "at": 1.985,
+   "out": "bare-91.png"
+  },
+  {
+   "name": "zavial",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&eye=side&white=0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.8,
+   "out": "zavial.png"
+  }
+ ]
+}
