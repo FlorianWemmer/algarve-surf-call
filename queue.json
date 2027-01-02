@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:28:41Z",
- "disk_free_gb": 139,
+ "updated": "2027-01-02T00:29:20Z",
+ "disk_free_gb": 140,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:28:41Z",
-   "free_gb": 139,
-   "gpu_now": 0,
-   "gpu_10min": 59,
+   "beat": "2027-01-02T00:29:20Z",
+   "free_gb": 140,
+   "gpu_now": 11,
+   "gpu_10min": 58,
    "hold": null
   }
  ],
@@ -68,7 +68,7 @@
    "id": "000-0026-aerial-ship",
    "since": "2027-01-02T00:28:33Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 30,
    "total": 87,
    "large": true,
    "exclusive": false,
@@ -168,7 +168,7 @@
  "uploading": [
   {
    "id": "000-2236-cinema-barrels-m2235",
-   "up": 7,
+   "up": 15,
    "parts": 79,
    "worker": "mac-metal-ae13"
   }

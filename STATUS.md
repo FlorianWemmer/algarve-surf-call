@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-02 00:28 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:29 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:28 | 139 GB | 0 %, 59 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:29 | 140 GB | 11 %, 58 % | working |
 
 ## Running (6)
 
@@ -14,7 +14,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-1-0025-lip-state** 4 of 4, shaders, since 00:25, mac-metal-ae13
 - **000-0010-rise-main-gate** 61 of 61, shaders, since 00:26, mac-metal-ae13
 - **000-0-0-002620-xl-reform-zm** 1 of 1, shaders, since 00:26, mac-metal-ae13
-- **000-0026-aerial-ship** 0 of 87 LARGE, pictures, since 00:28, mac-metal-ae13
+- **000-0026-aerial-ship** 30 of 87 LARGE, pictures, since 00:28, mac-metal-ae13
 
 ## Waiting (8), in order
 
@@ -29,7 +29,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-2236-cinema-barrels-m2235: 7 of 79 parts
+- 000-2236-cinema-barrels-m2235: 15 of 79 parts
 
 ## Last 10 finished
 
