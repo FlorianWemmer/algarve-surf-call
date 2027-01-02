@@ -1,0 +1,50 @@
+{
+ "note": "Strip: whether the hole at the lens is the near limit of view",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "hide": "sky,land,heap,spray,riders,people",
+  "dpr": 1,
+  "size": "390x844"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "name": "arrifana-near",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "arrifana?h=11&life=1&eye=side&near=0.02",
+   "clock": "2026-12-31T11:00",
+   "at": -0.75,
+   "out": "arrifana-near.png"
+  },
+  {
+   "name": "arrifana-without",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "arrifana?h=11&life=1&eye=side&strip=0",
+   "clock": "2026-12-31T11:00",
+   "at": -0.75,
+   "out": "arrifana-without.png"
+  },
+  {
+   "name": "tonel-near",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "tonel?h=16&life=1&eye=side&near=0.02",
+   "clock": "2026-12-31T16:00",
+   "at": -0.28,
+   "out": "tonel-near.png"
+  },
+  {
+   "name": "tonel-same",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.28,
+   "out": "tonel-same.png"
+  }
+ ]
+}
