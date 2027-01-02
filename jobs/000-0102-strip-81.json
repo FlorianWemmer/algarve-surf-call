@@ -1,0 +1,62 @@
+{
+ "note": "Strip: what the dots ahead of Zavial's landing are",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-one-strip-joint11-meas",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.02,
+   "name": "rows",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "hide": "riders,people,heap,spray",
+   "out": "rows.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.02,
+   "name": "gap",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "gap.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.02,
+   "name": "bare",
+   "build": "origin/gpu/0102-one-strip-joint11-meas",
+   "hide": "riders,people,heap,spray",
+   "out": "bare.png"
+  }
+ ]
+}
