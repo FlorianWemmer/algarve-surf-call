@@ -1,0 +1,60 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 900,
+  "hide": "riders,people"
+ },
+ "note": "Veil: control for that, crest at half strength",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "49ea10f6776d765bb8d10ef0055fdb797d28ad52",
+   "keep": true,
+   "name": "translate-off"
+  },
+  {
+   "name": "off-meia1",
+   "build": "49ea10f6776d765bb8d10ef0055fdb797d28ad52",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.0,
+   "out": "off/meia1.png"
+  },
+  {
+   "name": "off-luz2",
+   "build": "49ea10f6776d765bb8d10ef0055fdb797d28ad52",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "off/luz2.png"
+  },
+  {
+   "name": "off-salema05",
+   "build": "49ea10f6776d765bb8d10ef0055fdb797d28ad52",
+   "route": "salema?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.5,
+   "out": "off/salema05.png"
+  },
+  {
+   "name": "off-mos2",
+   "build": "49ea10f6776d765bb8d10ef0055fdb797d28ad52",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "off/mos2.png"
+  },
+  {
+   "name": "off-cor3.7",
+   "build": "49ea10f6776d765bb8d10ef0055fdb797d28ad52",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 3.7,
+   "out": "off/cor3.7.png"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+[22:44:46] 6 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-edge3
+[22:44:46] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:44:46] start translate-off (translate 49ea10f6776d)
+[22:44:47] build 49ea10f6776d (49ea10f6776d765bb8d10ef0055fdb797d28ad52): page
+[22:44:49] translate-off: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:45:11] start off-luz2 (render 49ea10f6776d)
+[22:45:11] start off-meia1 (render 49ea10f6776d)
+[22:45:29] not yet: off-luz2 lacks a shader of the guess, taken again
+[22:45:31] not yet: off-meia1 lacks a shader of the guess, taken again
+[22:45:37] translate-off: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:45:41] done translate-off 54.4s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:45:47] start off-salema05 (render 49ea10f6776d)
+[22:46:04] done off-salema05 17.1s (2/6)
+[22:46:05] start off-mos2 (render 49ea10f6776d)
+[22:46:14] start off-cor3.7 (render 49ea10f6776d)
+[22:46:15] start off-luz2 (render 49ea10f6776d)
+[22:46:18] done off-mos2 12.7s (3/6)
+[22:46:21] start off-meia1 (render 49ea10f6776d)
+[22:46:29] done off-cor3.7 15s (4/6)
+[22:46:30] done off-luz2 15.5s (5/6)
+[22:46:37] done off-meia1 15.9s (6/6)
+[22:46:39] metrics.js: 5 pictures in 0.74 s: /Users/flo/surf-gpu-work/out/0102-veil-edge3/metrics.json
+[22:46:44] sheet.js: sheets in 4.0 s
+[22:46:44] 6 of 6 ok in 118 s: /Users/flo/surf-gpu-work/out/0102-veil-edge3/results.json
