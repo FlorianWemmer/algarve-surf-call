@@ -9,6 +9,9 @@ things are exchanged:
 - the walk itself, when the page differs from one already walked only inside its pieces of GLSL: the programs are then the
   same compositions with the new pieces (collect.py), kept in SLANG_CACHE/walks. TRANSLATE_WALK=1 walks all the same;
 - the page of the stored forecast, which is the same for every commit with the same engine, data and page scripts: SLANG_CACHE/pages;
+- with env ROUGH=<file>, a page that must be walked gets a guess first (guess() in collect.py), written there and announced with the
+  line "ROUGH <programs>" on stdout, while the walk goes on, and a second one with what the walk has seen at its first beaches. A page asks for a program by a key over its whole text: with a guess it
+  finds the right one or none ("No WGSL for ..."), never a wrong one. run.js takes pictures with it and repeats those that missed one;
 - slangc for the same source, flags and compiler is not run a second time: its output is kept in SLANG_CACHE
   (default: ~/.cache/surf-wgsl). Only good runs are kept.
 Exit codes, for run.js, which runs the branch's own wgsl.py after every failure but 4:
@@ -17,13 +20,15 @@ Exit codes, for run.js, which runs the branch's own wgsl.py after every failure 
    run this with --check on that branch; if both walks agree, add the new number to KNOWN, or every translation takes 4 minutes again
 On 1 Jan 2027 the result was byte for byte the committed shaders.json of every branch tried (research/lab/render/README.md).
 """
-import ast, hashlib, json, os, re, subprocess, sys, tempfile, time, types
+import ast, contextlib, copy, hashlib, json, os, queue, re, shutil, subprocess, sys, tempfile, threading, time, types
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
 KNOWN = {"c7674c2f83", "4d4da9e79a", "a0c3503c4e"}        # sha1 of wgsl.py from "BLIND = " to its end
 
 
+WALKS = 2          # walks at once on this machine: each keeps four pages busy
 CACHE = Path(os.environ.get("SLANG_CACHE") or Path.home() / ".cache/surf-wgsl")
 
 
@@ -66,6 +71,34 @@ def inputs(root, *paths, but=()):
     return sha(json.dumps(sorted(x for x in held.items() if x[0] not in but)))
 
 
+@contextlib.contextmanager
+def turn(name, n=1):
+    """One of n turns over all translations of this machine. A process that ends, however, gives its turn back."""
+    try:
+        import fcntl
+        (CACHE / "turns").mkdir(parents=True, exist_ok=True)
+        files = [open(CACHE / "turns" / f"{name}-{i}", "w") for i in range(n)]
+    except (ImportError, OSError):
+        yield
+        return
+    try:
+        have = None
+        while have is None:
+            for f in files:
+                try:
+                    fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    have = f
+                    break
+                except OSError:
+                    pass
+            else:
+                time.sleep(.05)
+        yield
+    finally:
+        for f in files:
+            f.close()
+
+
 def old_slang(days=10):
     """Once a day: what slangc made goes when nobody asked for it in `days`."""
     mark = CACHE / "cleaned"
@@ -74,7 +107,7 @@ def old_slang(days=10):
             return
         mark.parent.mkdir(parents=True, exist_ok=True)
         mark.touch()
-        for f in CACHE.glob("[0-9a-f][0-9a-f]/*"):
+        for f in [*CACHE.glob("[0-9a-f][0-9a-f]/*"), *CACHE.glob("turns/*")]:
             if time.time() - f.stat().st_mtime > days * 86400:
                 f.unlink(missing_ok=True)
     except OSError:
@@ -103,7 +136,8 @@ def slang_cache(slangc):
                     os.utime(k)
             count["kept"] += 1
             return subprocess.CompletedProcess(cmd, 0, "", "")
-        done = subprocess.run(cmd, **options)
+        with turn("slangc", os.cpu_count() or 8):
+            done = subprocess.run(cmd, **options)
         count["made"] += 1
         if done.returncode == 0:
             try:
@@ -117,6 +151,28 @@ def slang_cache(slangc):
         return done
 
     return types.SimpleNamespace(run=run, count=count)
+
+
+class Walker:
+    """The walk in a thread of its own. What it has to say comes in `news`: ("early", programs), then ("end", None)."""
+    def __init__(self, walk):
+        self.found = self.wrong = None
+        self.news = queue.SimpleQueue()
+        self.thread = threading.Thread(target=self.go, args=(walk,), daemon=True)
+        self.thread.start()
+
+    def go(self, walk):
+        try:
+            self.found = walk(lambda programs: self.news.put(("early", programs)))
+        except BaseException as e:
+            self.wrong = e
+        self.news.put(("end", None))
+
+    def end(self):
+        self.thread.join()
+        if self.wrong:
+            raise self.wrong
+        return self.found
 
 
 def main(checkout, three, slangc, check=False):
@@ -171,14 +227,65 @@ def main(checkout, three, slangc, check=False):
             return archived_page()
         name = "pages/" + inputs(root, "engine", "data", "shared", "web", "research/lab/replay.py", but={f"web/{m}" for m in collect.MODULES} | {"web/gpu/shaders.json", "web/survey.json", "web/index.html"}) + ".json"
         have = json.loads(kept(name) or "null")
-        if have:
-            if not survey.is_file() or survey.read_text(encoding="utf-8") != have["survey"]:
-                survey.write_text(have["survey"], encoding="utf-8")
-            return have["page"]
-        made = archived_page()
-        if survey.is_file():
-            kept(name, json.dumps({"page": made, "survey": survey.read_text(encoding="utf-8")}), 12)
-        return made
+        if not have:
+            with turn(name[6:22]):                  # several builds of one main at once: the first makes the page, the others take it
+                have = json.loads(kept(name) or "null")
+                if not have:
+                    made = archived_page()
+                    if survey.is_file():
+                        kept(name, json.dumps({"page": made, "survey": survey.read_text(encoding="utf-8")}), 12)
+                    return made
+        if not survey.is_file() or survey.read_text(encoding="utf-8") != have["survey"]:
+            survey.write_text(have["survey"], encoding="utf-8")
+        return have["page"]
+
+    def guessed():
+        walks = []
+        for f in sorted((CACHE / "guess").glob("*.json"), key=lambda x: -x.stat().st_mtime):
+            try:
+                walks.append(json.loads(f.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                pass
+        return collect.keys(wgsl, made) if (made := collect.guess(walks, apart[1])) else None
+
+    def guesses(walker):
+        """Writes one guess after the other until the walk is through; then what it found."""
+        made, folder = {}, tempfile.mkdtemp()
+
+        def translated(item):
+            try:
+                return wgsl.translate(item, slangc, folder)
+            except (Exception, SystemExit):               # a program that was guessed wrong, or one for the end to complain about
+                return item[0], None
+
+        def rough(programs):
+            new = {k: p for k, p in programs.items() if k not in made}
+            if not new:
+                return
+            with ThreadPoolExecutor(8) as pool:
+                made.update(pool.map(translated, new.items()))
+            good = {k: p for k, p in made.items() if p}
+            wgsl.write(copy.deepcopy(good))           # it takes them apart
+            shutil.copyfile(web / "gpu/shaders.json", os.environ["ROUGH"] + ".part")
+            os.replace(os.environ["ROUGH"] + ".part", os.environ["ROUGH"])
+            print(f"ROUGH {len(good)}", flush=True)
+            print(f"translate: a guess of {len(good)} programs after {time.time() - start:.1f} s, the walk goes on", file=sys.stderr)
+
+        def attempt(make):
+            try:
+                rough(make() or {})
+            except (Exception, SystemExit) as e:
+                print(f"translate: no guess: {type(e).__name__}: {str(e)[:300]}", file=sys.stderr)
+
+        attempt(guessed)
+        while True:
+            what, programs = walker.news.get()
+            if what == "end":
+                shutil.rmtree(folder, ignore_errors=True)
+                found = walker.end()
+                print(f"translate: {len(found.keys() - {k for k, p in made.items() if p})} of the programs were in no guess", file=sys.stderr)
+                return found
+            attempt(lambda: collect.keys(wgsl, [(v, f, d) for v, f, d in programs]))
 
     def fast(module):
         nonlocal apart
@@ -196,7 +303,21 @@ def main(checkout, three, slangc, check=False):
             found = collect.keys(wgsl, collect.composed(have, apart[1]))
             print("translate: the page differs from one walked before only in the text of its GLSL", file=sys.stderr)
         else:
-            found = collect.collect(wgsl, module, html, apart=apart, keep=lambda made: kept(name, json.dumps(made), 300))
+            def keep(made):
+                kept(name, json.dumps(made), 300)
+                kept("guess/" + name.rpartition("/")[2], json.dumps({"texts": apart[1], "made": made}), 16)
+            def walk(early=None):
+                with turn(name[6:22]) if name else contextlib.nullcontext():      # the same page in another translation: its walk serves both
+                    made = name and not os.environ.get("TRANSLATE_WALK") and json.loads(kept(name) or "null")
+                    if made:
+                        return collect.keys(wgsl, collect.composed(made, apart[1]))
+                    with turn("walk", WALKS):
+                        return collect.collect(wgsl, module, html, apart=apart, keep=keep, early=early)
+            if apart and os.environ.get("ROUGH") and not check:
+                walker = Walker(walk)
+                found = guesses(walker)
+            else:
+                found = walk()
         print(f"translate: {len(found)} programs collected in {time.time() - start:.1f} s", file=sys.stderr)
         if check:
             old = slow(module)

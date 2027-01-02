@@ -15,7 +15,7 @@ warm, and a close frame of the breaking wave (1280x720, six drawn frames) takes 
 | `scene.js` | one picture of a served page (the harness); `run.js` calls it, it also runs alone |
 | `slots.js` | slots shared by all runs on a machine: browsers, translations, one process per build checkout |
 | `font.js` | the page's web font, the same in every picture |
-| `translate.py`, `../gpu/collect.py` | the branch's own `wgsl.py` without its fixed waits. Only the text of GLSL edited: put together from the last walk, no browser, 1 to 5 s plus slangc for the changed stages |
+| `translate.py`, `../gpu/collect.py` | the branch's own `wgsl.py` without its fixed waits. Only the text of GLSL edited: put together from the last walk, no browser, 1 to 5 s plus slangc for the changed stages. JavaScript edited: the walk, about 20 s on a calm Mac, 50 s on a busy one; the pictures begin before that, with a guess |
 | `film.js` | measures a film's frames in the page while it runs and packs the ones that stay; `metrics.js` takes its sums |
 | `checkout.js` | a new checkout as an APFS clone of its neighbour: a few MB instead of 64 to 90 |
 | `../farm/farm.py` | the Mac's queue. `farm.py submit jobs.json --wait` starts a file on that machine within a second |
@@ -122,7 +122,10 @@ GPU=1 node run.js jobs/round2.json
 Other types: `{"type": "translate", "build": "...", "keep": false}` translates the GLSL of that commit to
 `web/gpu/shaders.json` with `translate.py`, copies it to OUT and reports its sha256 against the committed one
 (`same_as_commit`), the program count, and how many programs were added or removed. With `keep: true` the pictures of
-that build in the same run use the new file. Translations of a build always run before its pictures.
+that build in the same run use the new file. Pictures of a build wait for its translation, or begin
+with a guess of its programs (after 1 to 5 s from earlier walks, then with what the walk has seen at its first beaches). A page looks a
+program up by its whole text, so a guess can lack one, never give a wrong one. Every such picture notes the programs it asked for and
+counts only when the finished `shaders.json` has them all; otherwise it is taken again. `"guess": true` in `results.json`. `GUESS=0` waits.
 `translate.py` runs the branch's own `wgsl.py` (its DEPTHS, its digest), but collects the shaders with
 `research/lab/gpu/collect.py`, which waits for the page's signals and not 4.5 s per beach and device: about 20 to 45 s
 in all, not 257. Compared byte for byte with the committed `shaders.json` of 25 branches on 1 Jan 2027, which cover

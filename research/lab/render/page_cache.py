@@ -9,7 +9,7 @@ audit hook watches every file that is opened), the checkout had no changed or ne
 says. Otherwise, and for the old form of the page, for NOW=real, RUN=keep and WARNINGS=keep, everything is built as before.
 PAGE_CACHE=0 switches it off, another value is the folder (default ~/.cache/surf-pages).
 """
-import hashlib, json, os, re, shutil, subprocess, sys, tempfile
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 KEEP = 60                                                       # newest pages kept, 2 MB each
@@ -49,6 +49,21 @@ class Page:
             pass
 
     def put(self):
+        """The kept page, also one that another run is making at this moment. False: this run has to build it."""
+        if not self.key:
+            return False
+        if self.take():
+            return True
+        try:
+            import fcntl
+            self.folder.mkdir(parents=True, exist_ok=True)
+            self.lock = open(self.folder / f"{self.key}.lock", "w")      # until this process ends
+            fcntl.flock(self.lock, fcntl.LOCK_EX)
+        except (ImportError, OSError):
+            return False
+        return self.take()
+
+    def take(self):
         """Writes the kept page for this commit's 3D files. False: there is none."""
         try:
             at, web = self.folder / self.key, self.root / "web"
@@ -97,6 +112,9 @@ class Page:
                 os.replace(new, self.folder / self.key)
             except OSError:                                     # somebody else kept the same page
                 shutil.rmtree(new, ignore_errors=True)
+            for old in self.folder.glob("*.lock"):
+                if time.time() - old.stat().st_mtime > 86400:
+                    old.unlink(missing_ok=True)
             for old in sorted((p for p in self.folder.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime)[:-KEEP]:
                 shutil.rmtree(old, ignore_errors=True)
         except (OSError, subprocess.CalledProcessError) as e:

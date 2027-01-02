@@ -28,7 +28,7 @@
 //      FETCH=0 never git fetch (default: fetch once when a job names a branch, or a commit that is not here; the code
 //              branches only, never claude/mac-renders with its gigabytes of pictures)
 //      SLOTS   a folder shared by all runs on this machine (slots.js): GPU_SLOTS pictures at once among them (default JOBS),
-//              TRANSLATIONS quick ones (default 2), AFTER_SLOTS steps after the pictures (default 2, WORKERS threads each, default 4), PRIO says whose turn is first (lower first, default 5)
+//              TRANSLATIONS quick ones (default 6), GUESS=0 no pictures before the translation is through, AFTER_SLOTS steps after the pictures (default 2, WORKERS threads each, default 4), PRIO says whose turn is first (lower first, default 5)
 //      SHARED=0  a browser for every picture (default with GPU=1: a browser takes up to 24 of them, one after another)
 //      TRANSLATE=old  every translation with the branch's own wgsl.py alone, waits and all (4 minutes more)
 //      WRAP    a command put before every browser run, e.g. "flock /path/to/lock" on a machine shared with others
@@ -84,7 +84,7 @@ const builds=new Map();       // sha -> state
 // uncommitted changes included, page rebuilt every run).
 function buildState(sha,name,local) {
   const key=local ? 'dir:'+local : sha, tag=local ? 'dir-'+sha256(local).slice(0,8) : sha.slice(0,12);
-  if (!builds.has(key)) builds.set(key,{key,sha,local,tag,names:new Set(),dir:local||path.join(CACHE,'wt',tag),translating:false,translatesLeft:0,gate:null,gateDone:false,
+  if (!builds.has(key)) builds.set(key,{key,sha,local,tag,names:new Set(),dir:local||path.join(CACHE,'wt',tag),translating:false,translatesLeft:0,guess:null,missed:false,held:[],gate:null,gateDone:false,
     warm:env.WARM||path.join(CACHE,'warm',tag+'-'+C.MODE)});
   const s=builds.get(key); s.names.add(name); return s;
 }
@@ -101,7 +101,7 @@ function run(cmd,args,opts,logFile,killAfter,wrap=false) {
     const ch=spawn(full[0],full.slice(1),{...opts,detached:true,stdio:['ignore','pipe','pipe']}); children.add(ch); ch.on('close',()=>children.delete(ch)); if (opts.behind || args.some(a=>/scene\.js$/.test(a)) && !opts.env?.TRACE && !opts.env?.DRAWS) behind(ch);
     let out='', timer=null, killed=false;
     const log=logFile ? fs.createWriteStream(logFile) : null;
-    ch.stdout.on('data',d=>{ out+=d; log?.write(d); });
+    ch.stdout.on('data',d=>{ out+=d; log?.write(d); opts.heard?.(out); });
     ch.stderr.on('data',d=>{ log?.write(d); });
     if (killAfter) timer=setTimeout(()=>{ killed=true; try { process.kill(-ch.pid,'SIGKILL'); } catch(_) {} },killAfter*1000);
     ch.on('error',e=>{ clearTimeout(timer); log?.end(); res({code:-1,out,error:e.message,seconds:(Date.now()-start)/1000}); });
@@ -260,7 +260,7 @@ const browsers=new Set();
 // Stopped from outside (the farm's time limit, Ctrl-C): no browser and no slot stays behind.
 process.on('exit',()=>{ for (const b of browsers) if (!b.ended) b.kill(); for (const c of children) try { process.kill(-c.pid,'SIGKILL'); } catch(_) {} });
 for (const x of ['SIGTERM','SIGINT','SIGHUP']) process.on(x,()=>{ say('stopped by '+x); process.exit(143); });
-async function render(j,s,b) {
+async function render(j,s,b,guess) {
   const base=j.base||env.BASE||await page(s);
   const png=path.join(OUT,j.out), stem=png.replace(/\.png$/,''), raw=stem+'.raw.png', only=j.raw==='only' || !!j.film && !j.raw, log=path.join(OUT,'logs',j.name.replace(/\//g,'_')+'.log'); fs.mkdirSync(path.dirname(png),{recursive:true});
   if (j.film?.frames && !j.timeout && !env.TIMEOUT && C.GPU) j.timeout=C.DEFAULTS.timeout+j.film.frames;      // a film of 600 frames took 50 s, and over 180 s beside eight others
@@ -269,11 +269,11 @@ async function render(j,s,b) {
   if (b) {
     const start=Date.now(), shot=Object.fromEntries(SHOT.filter(k=>j[k]!=null && j[k]!==false && j[k]!=='').map(k=>[k,j[k]===true ? 1 : j[k]]));
     if (env.TIMEOUT && !j.timeout) shot.timeout=+env.TIMEOUT;
-    scene=await b.take({id:j.i,out:png,route:j.route,size:j.size,when:j.clock,base,...shot},limit);
+    scene=await b.take({id:j.i,out:png,route:j.route,size:j.size,when:j.clock,base,...shot,...guess ? {asked:1} : {}},limit);
     fs.writeFileSync(log,JSON.stringify(scene)+'\n'+b.tail);
     r={seconds:+((Date.now()-start)/1000).toFixed(1),code:scene.built ? 0 : 3,killed:!!scene.killed};
     // Anything wrong in a shared browser: once more in one of its own, which has the last word. A page that gave up on its 3D view would do so again.
-    if (!scene.built && !/^GAVE UP (?!the page crashed)|^PATCH/.test(scene.errors?.[0]||'') || scene.built && scene.steady===false) {
+    if (!guess && !scene.built && !/^GAVE UP (?!the page crashed)|^PATCH/.test(scene.errors?.[0]||'') || !guess && scene.built && scene.steady===false) {
       warnings.push(`taken again in a browser of its own: ${(scene.error||scene.errors?.[0]||'not steady').slice(0,160)}`); scene=null; }
   }
   if (!scene) {
@@ -290,18 +290,26 @@ async function render(j,s,b) {
   return {ok:!!scene.built && files.includes(path.relative(OUT,only ? raw : png)),seconds:r.seconds,exit:r.code,files,warnings,scene};
 }
 // translate.py first: the same wgsl.py, without its fixed waits. If it can not collect the shaders, the branch's own
-// wgsl.py runs as before 1 Jan 2027, and the result says so. TRANSLATIONS quick ones at once on the machine (default 2):
-// the first third of each is a page build on one core, then it keeps all cores busy.
-const QUICK=Math.max(1,+(env.TRANSLATIONS||2)), quick=new Set(); let pump=()=>{};
+// wgsl.py runs as before 1 Jan 2027, and the result says so. TRANSLATIONS quick ones at once on the machine (default 6); what
+// keeps all cores busy, the walks and slangc, takes turns in translate.py.
+//
+// The guess. A commit that changed the JavaScript of the scene needs a walk through all beaches, 20 s. Its programs are nearly always
+// known after 3 s (guess() in collect.py), so its pictures begin with those. A page finds a program by a key over the whole text of its
+// shaders, so a guess can lack one, never give a wrong one. Each such picture writes down which programs it asked for and waits for the
+// translation (s.held): it counts when every one is in the finished shaders.json, and is taken again when one is not. One that lacks a program is taken again with the next guess.
+const QUICK=Math.max(1,+(env.TRANSLATIONS||6)), quick=new Set(); let pump=()=>{};
 const walksQuick=j=>j.walk!=='old' && env.TRANSLATE!=='old';
-async function wgsl(j,dir,three,restore) {
+async function wgsl(j,s,dir,three,restore) {
   const logs=path.join(OUT,'logs',j.name.replace(/\//g,'_')), own=()=>run(PYTHON,['research/lab/gpu/wgsl.py',three,SLANGC],{cwd:dir,env},logs+(walksQuick(j) ? '-old' : '')+'.log',+(j.timeout||3600),true);
   if (!walksQuick(j)) return {...await own(),walk:'old'};
   const turn=await S.take('translate',QUICK,PRIO);
-  const r=await run(PYTHON,[path.join(KIT,'translate.py'),dir,three,SLANGC],{cwd:dir,env},logs+'.log',300,true).finally(turn);
+  const rough=logs+'-guess.json', wanted=j.keep && !s.local && s.pictures && env.GUESS!=='0';
+  let guesses=0; const heard=out=>{ const n=(out.match(/^ROUGH \d+\n/gm)||[]).length; if (n===guesses) return; guesses=n;
+    try { const b=fs.readFileSync(rough), f=JSON.parse(b); if (!f.programs || !f.parts) return; s.guess=s.shaders=b; s.missed=false; say(`${j.name}: pictures go on with a guess of ${Object.keys(f.programs).length} programs, each is checked against the translation`); pump(); } catch(e) { say(`${j.name}: no guess: ${e.message}`); } };
+  const r=await run(PYTHON,[path.join(KIT,'translate.py'),dir,three,SLANGC],{cwd:dir,env:wanted ? {...env,ROUGH:rough} : env,...wanted ? {heard} : {}},logs+'.log',600,true).finally(()=>{ turn(); fs.rmSync(rough,{force:true}); });
   quick.delete(j);
   if (r.code===0 || r.code===4) return {...r,walk:'quick'};
-  const why=r.code===5 ? 'this branch has a walk of its own in wgsl.py' : `translate.py ${r.killed ? 'took over 300 s' : 'failed (exit '+r.code+')'}, see its log`;
+  const why=r.code===5 ? 'this branch has a walk of its own in wgsl.py' : `translate.py ${r.killed ? 'took over 600 s' : 'failed (exit '+r.code+')'}, see its log`;
   say(`${j.name}: ${why}; now the branch's own wgsl.py`); restore(true); pump();
   const o=await own(); return {...o,seconds:+(r.seconds+o.seconds).toFixed(1),walk:'old',why};
 }
@@ -310,6 +318,7 @@ async function translate(j,s) {
   if (!three) throw new Error('translate needs three.module.min.js r160: env THREE or cache/three.module.min.js (README)');
   if (!exists(SLANGC)) throw new Error('translate needs slangc 2026.24.2: env SLANGC or cache/slang/bin/slangc (README)');
   const dir=await checkout(s);
+  if (j.keep && !s.local && s.pictures) await page(s).catch(()=>{});      // pictures that begin with the guess need it, and both take the checkout for themselves
   return s.local ? translateIn(j,s,dir,three) : alone(s,()=>translateIn(j,s,dir,three));
 }
 async function translateIn(j,s,dir,three) {
@@ -317,7 +326,7 @@ async function translateIn(j,s,dir,three) {
   if (!s.local && before) fs.writeFileSync(file,before);           // whatever a run that was stopped left there
   // keep: in a folder of somebody's the file stays; of a cached checkout only this run's server gives out the new one.
   const restore=always=>{ if (always || !j.keep || !s.local) before ? fs.writeFileSync(file,before) : fs.rmSync(file,{force:true}); };
-  const r=await wgsl(j,dir,three,restore);
+  const r=await wgsl(j,s,dir,three,restore);
   const was=committed(s);
   if (r.code!==0) { restore();
     return {ok:false,seconds:r.seconds,exit:r.code,walk:r.walk,warnings:['wgsl.py failed, see the log',r.why].filter(Boolean),tail:r.out.trim().split('\n').slice(-5)}; }
@@ -373,15 +382,23 @@ function thin() {
   if (n) say(`films: every tenth frame kept, ${n} removed`);
 }
 // What comes after the pictures (numbers, sheets, packing) shares the machine: AFTER_SLOTS of these steps at once over all runs,
-// WORKERS threads each, behind everything else. On 2 Jan 2027 three runs at once took 8 cores each and the load was 200.
+// WORKERS threads each; packing behind everything else, numbers and sheets not: somebody waits for them. On 2 Jan 2027 three runs at once took 8 cores each and the load was 200.
 const AFTER_SLOTS=Math.max(1,+(env.AFTER_SLOTS||2)), AFTER={...env,WORKERS:env.WORKERS||String(Math.max(1,Math.min(4,Math.floor(os.cpus().length/AFTER_SLOTS))))};
-async function afterwards(name,args,log,limit) {
+async function afterwards(name,args,log,limit,behind=true) {
   const release=await S.take('after',AFTER_SLOTS,PRIO);
-  try { return await run('node',[path.join(KIT,name),...args],{cwd:ROOT,env:AFTER,behind:true},path.join(OUT,'logs',log),limit); } finally { release(); }
+  try { return await run('node',[path.join(KIT,name),...args],{cwd:ROOT,env:AFTER,behind},path.join(OUT,'logs',log),limit); } finally { release(); }
 }
+// A raw picture is packed as soon as it counts, beside the next ones; lossless.js takes what is listed in ahead.json and still the same file.
+const ahead=[]; let packer=null;
+function packAhead(r) {
+  if (env.PACK!=='whole' || DRY || !r.ok || r.film || r.type==='translate') return;
+  for (const f of r.files||[]) if (f.endsWith('.raw.png')) { const png=path.join(OUT,f), st=fs.statSync(png); packer ??= require('./metrics.js').pool(2,path.join(KIT,'lossless.js'));
+    ahead.push(packer.run('pack',{png,base:null,delta:false}).then(p=>p.error ? null : [f,{...p,file:path.relative(OUT,p.file),size:st.size,time:st.mtimeMs}])); }
+}
+async function packedAhead() { const l=(await Promise.all(ahead)).filter(Boolean); if (packer) await packer.close(); if (l.length) fs.writeFileSync(path.join(OUT,'ahead.json'),JSON.stringify(Object.fromEntries(l))); }
 async function numbers() {
   const made=results.jobs.filter(r=>r.type==='render' && r.ok); if (!made.length || DRY || env.METRICS==='0') return;
-  const step=async(name,...args)=>{ const r=await afterwards(name,args,name.replace('.js','.log'),limit);
+  const step=async(name,...args)=>{ const r=await afterwards(name,args,name.replace('.js','.log'),limit,false);
     say(`${name}: ${r.code===0 ? r.out.trim().split('\n').pop() : 'FAILED, see logs/'+name.replace('.js','.log')}`); results.after[name]={ok:r.code===0,seconds:r.seconds}; return r.code===0; };
   // 4800 frames of 780x1288 took 163 s on the busy Mac (1 Jan 2027); until then every run had 300.
   const limit=300+Math.ceil(made.reduce((a,r)=>a+(r.film?.frames||0),0)/4); results.after={};
@@ -432,7 +449,7 @@ async function main() {
       j.sha=revParse('HEAD',d); s=buildState(j.sha,d,d); }
     else { j.sha=resolve(String(j.build)); s=buildState(j.sha,String(j.build)); }
     j.key=s.key;
-    if (j.type==='translate') s.translatesLeft++;
+    if (j.type==='translate') s.translatesLeft++; else if (j.type==='render') s.pictures=true;
   }
   for (const s of builds.values()) s.warmState=seedWarm(s);
   say(`${jobs.length} job(s), ${builds.size} build(s), ${JOBS} at once, ${C.MODE}${DRY ? ', DRY: builds and servers only' : ''}; results in ${OUT}`);
@@ -454,18 +471,40 @@ async function main() {
     if (j.type==='translate') return !s.translating && !(quick.size>=QUICK && walksQuick(j));
     if (still || alone(j) && active) return false;
     if (!s) return true;
-    if (s.translatesLeft>0) return false;                         // its pictures are of the translated build
+    if (s.translatesLeft>0 && !(s.guess && !s.missed && j.type==='render' && fits(j) && !alone(j))) return false;      // its pictures are of the translated build
     if (j.type==='render' && !C.GPU && s.warmState==='cold' && !s.gateDone) return !s.gate;   // a cold build: first picture alone
     return true;
   };
   const exec=async(j,b)=>{
-    const s=j.key && builds.get(j.key), start=Date.now(); let r;
+    const s=j.key && builds.get(j.key), start=Date.now(), guess=j.type==='render' && b && s?.translatesLeft>0 ? s.guess : null; let r;
+    if (guess) guessing++;
     say(`start ${j.name} (${j.type}${s ? ' '+s.tag : ''})`);
-    try { r=DRY ? await dry(j,s) : j.type==='translate' ? await translate(j,s) : j.type==='lab' ? await lab(j,s) : j.type==='probe' ? {ok:true,probe:await C.probe()} : await render(j,s,b); }
+    try { r=DRY ? await dry(j,s) : j.type==='translate' ? await translate(j,s) : j.type==='lab' ? await lab(j,s) : j.type==='probe' ? {ok:true,probe:await C.probe()} : await render(j,s,b,guess); }
     catch(e) { r={ok:false,error:e.message.slice(0,500)}; }
+    const wall=(Date.now()-start)/1000;
+    if (guess) {
+      const asked=r.scene?.asked||[]; delete r.scene?.asked; r.guess=true;
+      if (!r.ok || r.scene.steady===false || r.scene.nowgsl?.length || !asked.length) {
+        guessing--; if (guess===s.guess) s.missed=true;            // the next ones would lack it too: they wait for a better guess or the translation
+        say(`not yet: ${j.name} ${r.scene?.nowgsl?.length ? 'lacks a shader of the guess' : r.error||'failed'}, taken again`); queue.unshift(j); return changed();
+      }
+      s.held.push({j,asked,count:()=>record(j,r,start,wall)}); say(`taken ${j.name} ${r.seconds}s, counts when the translation has its ${asked.length} programs`); return settle(s);
+    }
+    record(j,r,start,wall);
+  };
+  // After the translation: a picture counts, or goes back into the queue. Also when it failed: then the committed shaders are the ones.
+  let guessing=0;
+  const settle=s=>{
+    if (s.translatesLeft>0 || !s.held.length) return;
+    let known=new Set(); try { known=new Set(Object.keys(JSON.parse(s.shaders ??= committed(s)).programs||{})); } catch(_) {}
+    const held=s.held.splice(0), again=held.filter(h=>!h.asked.every(k=>known.has(k))); guessing-=held.length;
+    for (const h of held) if (again.includes(h)) queue.unshift(h.j); else h.count();
+    say(`${s.tag}: ${held.length-again.length} pictures of the guess count${again.length ? ', taken again: '+again.map(h=>h.j.name).join(', ').slice(0,200) : ''}`); changed();
+  };
+  const record=(j,r,start,wall)=>{
     const {i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,film,out}=j;
-    results.jobs.push({i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,film,out,...r,wall_s:+((Date.now()-start)/1000).toFixed(1),waited_s:+((start-t0)/1000).toFixed(1)});
-    done++;
+    results.jobs.push({i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,film,out,...r,wall_s:+wall.toFixed(1),waited_s:+((start-t0)/1000).toFixed(1)});
+    done++; packAhead(r);
     say(`${r.ok ? 'done' : 'FAILED'} ${j.name} ${r.seconds ?? ''}s (${done}/${jobs.length})${r.error ? ': '+r.error : ''}${r.warnings?.length ? ' ['+r.warnings.join('; ')+']' : ''}`);
     save();
   };
@@ -480,7 +519,7 @@ async function main() {
     let b=null; const close=()=>{ if (b) b.close(); b=null; };
     for (;;) {
       const j=take(renders,b && (j=>fits(j) && kind(j)===b.kind));
-      if (!j) { if (!queue.some(renders)) break; close(); await change; continue; }
+      if (!j) { if (!queue.some(renders) && !guessing) break; close(); await change; continue; }
       const s=j.key && builds.get(j.key); active++; if (alone(j)) still++;
       if (!there(j)) { close(); await page(s).catch(()=>{}); }      // no slot and no browser while the page is made; exec() reports a failure
       if (j.type==='render' && !C.GPU && s?.warmState==='cold' && !s.gateDone && !s.gate) s.gate=j;
@@ -501,14 +540,14 @@ async function main() {
       const j=take(j=>j.type==='translate');
       if (!j) { if (!queue.some(j=>j.type==='translate')) break; await change; continue; }
       const s=builds.get(j.key); s.translating=true; if (walksQuick(j)) quick.add(j);
-      const p=exec(j).finally(()=>{ quick.delete(j); s.translating=false; s.translatesLeft--; open.delete(p); changed(); }); open.add(p);
+      const p=exec(j).finally(()=>{ quick.delete(j); s.translating=false; if (!--s.translatesLeft) { if (s.guess && s.shaders===s.guess) s.shaders=null; settle(s); } open.delete(p); changed(); }); open.add(p);
     }
     await Promise.all(open);
   };
   pump=changed;
   await Promise.all([translations(),...Array.from({length:Math.min(JOBS,Math.max(1,jobs.filter(renders).length))},lane)]);
   await Promise.all([...browsers].map(b=>b.gone));                 // their warm cache goes back first
-  save(); await after();
+  save(); await after(); await packedAhead();
   results.finished=new Date().toISOString(); save();
   // pack renames the raw pictures in results.json; png writes what stays PNG again, smaller, under the same name.
   if (!DRY && results.jobs.some(r=>r.type==='render' && r.ok)) for (const [what,...more] of [PACK && ['pack',...PACK==='delta' ? ['--delta'] : []],env.SHRINK!=='0' && ['png']].filter(Boolean)) {

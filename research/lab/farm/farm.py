@@ -425,7 +425,8 @@ def choose(waiting, running, files, others_first=False, now=0.0, spare=0):
     """The waiting files to start now. Name order; an exclusive file waits until nothing runs, and nothing that comes after it
     starts meanwhile, so it gets its turn. After an exclusive file the others of its lane (same first three characters: 000
     are ship candidates, 007 sweeps) get one round before the next exclusive one. An exclusive file that has waited PATIENCE
-    goes to the head of its lane, whatever arrives with an earlier name. Small files may take `spare` places beyond `files`."""
+    goes to the head of its lane, whatever arrives with an earlier name. Small files may take `spare` places beyond `files`.
+    A running file whose pictures are done ("shown": checks, commit) needs no place any more; an exclusive one still waits for it."""
     if not waiting or any(r["exclusive"] for r in running): return []
     lane = lambda w: w["id"][:3]
     order = sorted(waiting, key=lambda w: (lane(w), not (w["exclusive"] and now - w.get("since", now) > PATIENCE), w["id"]))
@@ -434,7 +435,7 @@ def choose(waiting, running, files, others_first=False, now=0.0, spare=0):
         if w["exclusive"]:
             if others_first and any(not x["exclusive"] and lane(x) == lane(w) for x in order): continue
             return start if running or start else [w]
-        n = len(running) + len(start)
+        n = sum(not r.get("shown") for r in running) + len(start)
         if n >= files + spare: break
         if n < files or w.get("small"): start.append(w)
     return start
@@ -651,25 +652,36 @@ class Uploads:
         """The repository in which results become commits: what waits, and soon the tip of claude/mac-renders without its pictures
         (3 MB). The clone kept every picture ever sent, 28 GB by 2 Jan 2027. This one is made again when it has grown over UP_GB,
         so they are gone with it. What waits comes along; a commit that is lost all the same is made again from out/<id>."""
-        new, old = UP.with_name("up.new.git"), UP if (UP / "HEAD").exists() else C; shutil.rmtree(new, ignore_errors=True); t = time.monotonic()
-        with lock("up"):
+        missing = not (UP / "HEAD").exists()
+        with lock("renew"):
+            if missing and (UP / "HEAD").exists(): return          # somebody else just made it
+            new, old = UP.with_name("up.new.git"), UP if (UP / "HEAD").exists() else C; shutil.rmtree(new, ignore_errors=True); t = time.monotonic()
+            def bring_waiting():
+                with inside(new):
+                    wait = git("for-each-ref", "--format=%(refname)", "refs/farm/out/", cwd=old).decode().split()
+                    if wait: git("fetch", "-q", "--no-tags", "--no-write-fetch-head", old, "+refs/farm/out/*:refs/farm/out/*", timeout=900)
+                    return wait
             new.parent.mkdir(parents=True, exist_ok=True); subprocess.run(["git", "init", "-q", "--bare", str(new)], check=True, env=GIT_ENV, stdout=subprocess.DEVNULL)
             keys = [l.split("\n", 1) for l in (git("config", "-z", "--get-regexp", r"^(user|http|credential|url)\.|^core\.sshcommand$", cwd=C, check=False) or b"").decode().split("\0") if "\n" in l]
             for k, v in [*keys, ("remote.origin.url", git("config", "remote.origin.url", cwd=old).decode().strip()), ("remote.origin.fetch", f"+refs/heads/{RENDERS}:refs/remotes/origin/{RENDERS}"), ("remote.origin.promisor", "true"), ("remote.origin.partialclonefilter", "blob:none"), ("pack.window", "0")]: git("config", "--add", k, v, cwd=new)
-            with inside(new):
-                wait = git("for-each-ref", "--format=%(refname)", "refs/farm/out/", cwd=old).decode().split()
-                if wait: git("fetch", "-q", "--no-tags", "--no-write-fetch-head", old, "+refs/farm/out/*:refs/farm/out/*", timeout=900)
-            if old == UP: shutil.rmtree(UP)
-            new.rename(UP)
-            if old == C and wait: git("update-ref", "--stdin", input="".join(f"delete {r}\n" for r in wait).encode(), cwd=C, check=False)
-        log(f"pusher: a fresh repository for the pictures in {time.monotonic() - t:.0f} s, {len(wait)} waiting commits taken along")
+            bring_waiting()                                # gigabytes, a minute or two: results are committed meanwhile, until 2 Jan 2027 they waited, each in its place
+            with lock("up"):
+                wait = bring_waiting()                     # only what came since
+                if old == UP: shutil.rmtree(UP)
+                new.rename(UP)
+                if old == C and wait: git("update-ref", "--stdin", input="".join(f"delete {r}\n" for r in wait).encode(), cwd=C, check=False)
+            log(f"pusher: a fresh repository for the pictures in {time.monotonic() - t:.0f} s, {len(wait)} waiting commits taken along")
 
     def bring(self, ids):
         """Files that are in the clone only, for commits of the old farm."""
         pack = git("pack-objects", "--stdout", "-q", input="".join(f"{i}\n" for i in ids).encode(), cwd=C)
         if ids: git("index-pack", "--stdin", input=pack, cwd=UP)
 
-    def grown(self): return not (UP / "HEAD").exists() or disk(UP) > UP_GB * 2**30 and not any("files" in m for m, _ in self.waiting()) and not (S / "pushing.json").exists()
+    def grown(self):
+        """Time for renew(): over UP_GB of it was sent and can go. What still waits does not count, or a long queue would be copied again and again."""
+        with lock("up"):                                # a commit and its note belong together
+            left = sum(sum(m["bytes"][m["up"]:]) if "bytes" in m else CHUNK * (len(m["parts"]) - m["up"]) for m, _ in self.waiting())
+            return not (UP / "HEAD").exists() or disk(UP) - left > UP_GB * 2**30 and not any("files" in m for m, _ in self.waiting()) and not (S / "pushing.json").exists()
 
     def order(self):
         """What goes up first: the ids in the file ORDER of this machine (~/surf-gpu-tools), then those in ORDER on claude/gpu-jobs,
@@ -686,10 +698,10 @@ class Uploads:
 
     def add(self, id, out, run=None):
         what, where = summary(out), "the Mac's GPU" if self.farm.kind == "metal" else f"{self.farm.worker} ({self.farm.kind})"
-        parts, size = [[]], 0
+        parts, weights, size = [[]], [0], 0
         for _, rel, n in our_files(out):
-            if size >= CHUNK: parts.append([]); size = 0
-            parts[-1].append(rel); size += n
+            if size >= CHUNK: parts.append([]); weights.append(0); size = 0
+            parts[-1].append(rel); size += n; weights[-1] += n
         if not parts[0]: raise JobFault("nothing to publish")
         name = lambda i: f", last part ({what})" if i == len(parts) else f", part {i} ({what})"
         text = [f"Renders: {id} on {where}{name(i) if len(parts) > 1 else f' ({what})'}\n\n{CO}\n" for i in range(1, len(parts) + 1)]
@@ -701,7 +713,7 @@ class Uploads:
             with self.mu:
                 ups = read_json(S / "uploaded.json", {})
                 if ups.pop(id, None): write(S / "uploaded.json", json.dumps(ups, indent=0))      # an earlier run of this file
-                write(S / "spool" / f"{id}.json", json.dumps({"id": id, "run": run, "at": at, "up": 0, "parts": made, "text": text, "what": what}))
+                write(S / "spool" / f"{id}.json", json.dumps({"id": id, "run": run, "at": at, "up": 0, "parts": made, "bytes": weights, "text": text, "what": what}))
         return len(parts)
 
     def adopt(self):
@@ -1276,7 +1288,7 @@ class Farm:
                 if not (self.holding or "").startswith("kit"): log(f"kit not updated: {e}")
                 self.holding = f"kit not updated: {brief(e, 120)}"; return
         shares = "GPU_SLOTS" in (read(R / "run.js") or ""); files = setting("FILES") if shares else 1
-        busy = [r.q for r in running] + ([{"id": "git", "exclusive": False}] if self.repacking else [])        # nothing exclusive beside a repack
+        busy = [{**r.q, "shown": r.stage in ("shaders", "commit")} for r in running] + ([{"id": "git", "exclusive": False}] if self.repacking else [])        # nothing exclusive beside a repack
         for q in choose(self.waiting(), busy, files + self.repacking, self.others_first, time.monotonic(), setting("SPARE") if shares else 0):
             r = Run(self.known()[q["id"]])
             with self.mu: self.running[r.id] = r; self.others_first = self.others_first and r.q["exclusive"]

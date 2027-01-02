@@ -68,6 +68,9 @@ async function picture(ctx,o,warm) {
  fs.mkdirSync(path.dirname(path.resolve(out)),{recursive:true});
  const p=await ctx.newPage(); await p.setViewportSize({width:w,height:h});
  const log=[], nowgsl=[];let lipat=null, patchError=null;
+ // Shaders that are only a guess so far (run.js): every program the page asks for, found or not, is written down.
+ if (o.asked) await p.addInitScript(()=>{ const json=Response.prototype.json; window.__asked=new Set();
+   Response.prototype.json=async function() { const r=await json.call(this); if (/\/shaders\.json/.test(this.url) && r?.programs) r.programs=new Proxy(r.programs,{get(t,k) { if (typeof k==='string') window.__asked.add(k); return t[k]; }}); return r; }; });
  // A page that gave up on its 3D view (a build that does not parse, a shader that fails) never takes a picture:
  // stop at once instead of waiting the whole timeout.
  let gaveUp=null, onGiveUp; const givenUp=new Promise(r=>onGiveUp=r);
@@ -146,10 +149,11 @@ async function picture(ctx,o,warm) {
    try { if (on(o.full)) await p.screenshot({...opts,fullPage:true}); else { const el=await p.$('#ocean'); await (el&&built?el.screenshot(opts):p.screenshot(opts)); } }
    catch(e) { log.push('SCREENSHOT '+e.message.slice(0,200)); }
  }
+ const asked=o.asked ? await p.evaluate(()=>[...window.__asked]).catch(()=>[]) : undefined;
  const errors=log.filter(l=>!/favicon|windy|webcam/.test(l));
  const r={id:o.id,out,route:o.route,size:`${w}x${h}`,when,mode:C.MODE,built,warm,build_s:+first.toFixed(1),frame_ms:+(+ms).toFixed(C.GPU?2:0),
    total_s:+((Date.now()-t0)/1000).toFixed(1),adapter,software:adapter ? C.software(adapter) : null,chrome,three:from.three||null,at,zoom:o.zoom ? o.zoom.join(',') : null,hide:hide||null,
-   film:o.film ? {...o.film,masks,...await p.evaluate(()=>window.__filmed||null).catch(()=>null)} : undefined,frames:o.frames,font,steady:o.steady && !held?.late,nowgsl,lipat,errors:errors.slice(0,on(o.debug)?12:6)};
+   film:o.film ? {...o.film,masks,...await p.evaluate(()=>window.__filmed||null).catch(()=>null)} : undefined,frames:o.frames,font,steady:o.steady && !held?.late,asked,nowgsl,lipat,errors:errors.slice(0,on(o.debug)?12:6)};
  await Promise.race([p.close().catch(()=>{}),new Promise(r=>setTimeout(r,1000*C.DEFAULTS.close))]);
  return {r,crashed};
 }

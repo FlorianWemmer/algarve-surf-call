@@ -16,7 +16,7 @@ runs or reads is part of the name it is kept under.
 A beach that never reports, a page that gives up on its 3D view, or a beach that was not visited is an error, never a
 shorter list. `check` compares with the old walk: python research/lab/gpu/collect.py THREE_MODULE (about 5 minutes).
 """
-import asyncio, json, os, re, subprocess, sys, threading, time
+import asyncio, collections, difflib, json, os, re, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mimetypes import guess_type
 from pathlib import Path
@@ -40,6 +40,8 @@ LOADS = b"\n;globalThis.__awaiting=()=>awaiting.size;\n"
 LIMIT = 120000
 # The moment to open on is searched wave by wave, a seventh of a walk. It is a time of the clock and makes no material.
 MOMENT = b"function bestWave() {"
+# Pages side by side as a computer and as a phone, and the flight with the map in beaches of such a page.
+PAGES, FLIGHT = (2, 2), (4, 14)
 MODULES = ("ocean.js", "shore.js", "surfer.js", "cinema.js")
 # A piece of GLSL carries its number from the source to the material. OPEN number MID text END; these letters are in no source.
 OPEN, MID, END = "\ue000", "\ue001", "\ue002"
@@ -124,6 +126,27 @@ def composed(compositions, texts):
     return [[full(v), full(f), d] for v, f, d in compositions]
 
 
+def guess(walks, texts):
+    """The programs this commit probably has, from walks of others: [{"texts", "made"}]. The walk with the most pieces in common is
+    taken, its pieces are matched with the new ones in their order, and a composition with a piece that has no counterpart is left out.
+    Only a guess: what the JavaScript puts between the pieces may have changed. Whoever uses it must ask for a program by its key."""
+    have = collections.Counter(texts)
+    best = max(walks, key=lambda w: sum((have & collections.Counter(w["texts"])).values()), default=None)
+    if best is None: return []
+    to = {}
+    for kind, a, b, c, d in difflib.SequenceMatcher(None, best["texts"], texts, autojunk=False).get_opcodes():
+        if kind == "equal" or kind == "replace" and b - a == d - c:
+            to.update(zip(range(a, b), range(c, d)))
+        elif kind == "replace":                    # some are new or gone: each goes with the one it has most lines in common with
+            for i in range(a, b):
+                lines = best["texts"][i].split("\n")
+                close, k = max((difflib.SequenceMatcher(None, lines, texts[k].split("\n"), autojunk=False).ratio(), -k) for k in range(c, d))
+                if close > .3:
+                    to[i] = -k
+    used = re.compile(f"{OPEN}(\\d+){MID}")
+    return composed([m for m in best["made"] if all(int(n) in to for s in m[:2] for n in used.findall(s))], {n: texts[k] for n, k in to.items()})
+
+
 def keys(wgsl, programs):
     """{key: program}. key() of wgsl.py goes through a source letter by letter, 2 of 3 s here. shaderKey() in the page's renderer.js,
     which looks the programs up, is the same function: node asks that one, and two programs are compared with key()."""
@@ -181,7 +204,7 @@ def server(html, web, scripts=None, served=None):
     return s
 
 
-async def walk(browser, origin, module, phone, beaches, fly):
+async def walk(browser, origin, module, phone, beaches, fly, early):
     """One page through its beaches; `fly`: then with a flight to that beach, and to the map. Returns its shaders and the places that reported."""
     context = await browser.new_context(viewport={"width": 390 if phone else 1000, "height": 700}, has_touch=phone, is_mobile=phone)
     page = await context.new_page()
@@ -208,6 +231,8 @@ async def walk(browser, origin, module, phone, beaches, fly):
     await page.goto(f"{origin}#/{beaches[0]}")
     await until(f"{beaches[0]} ({device})", f"window.__opened&&window.__shown?.has('{beaches[0]}')")
     lap(beaches[0])
+    if early:
+        early(await page.evaluate(SEEN))
     await page.emulate_media(reduced_motion="reduce")
     for beach in beaches[1:]:
         await page.evaluate("id=>{location.hash='#/'+id}", beach)
@@ -233,18 +258,35 @@ async def walk(browser, origin, module, phone, beaches, fly):
     return shaders, shown, looked
 
 
-async def gather(html, web, three, beaches, pages, scripts=None, served=None):
+def shares(beaches, n, flight):
+    """The beaches of n pages. The first page also flies and opens the map, which takes it as long as `flight` beaches."""
+    n = min(n, len(beaches))
+    first = len(beaches) if n == 1 else max(1, min(len(beaches) - n + 1, round((len(beaches) + flight) / n - flight)))
+    mine = [beaches[i * len(beaches) // first] for i in range(first)]
+    rest = [b for b in beaches if b not in mine]
+    return [mine, *(rest[i::n - 1] for i in range(n - 1))]
+
+
+async def gather(html, web, three, beaches, pages, scripts=None, served=None, early=None):
     from playwright.async_api import async_playwright
     files, module = server(html, web, scripts, served), Path(three).read_bytes()
     origin = f"http://localhost:{files.server_port}/"
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(channel="chrome", args=["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] if sys.platform == "win32" else [])
         jobs = []
-        for phone in (False, True):
-            jobs += [(phone, beaches[i::pages], i == 0 and (beaches[-1] if beaches[-1] != beaches[0::pages][-1] else beaches[0])) for i in range(min(pages, len(beaches)))]
+        for phone, n in zip((False, True), pages):
+            for i, share in enumerate(shares(beaches, n, FLIGHT[phone])):
+                jobs.append((phone, share, i == 0 and (beaches[-1] if beaches[-1] != share[-1] else beaches[0])))
+
+        first = []
+
+        def opened(shaders):                     # by all pages: what they have seen of their first beaches
+            first.append(shaders)
+            if len(first) == len(jobs):
+                early([x for shaders in first for x in shaders])
 
         async def one(phone, share, fly):
-            return phone, await walk(browser, origin, module, phone, share, fly)
+            return phone, await walk(browser, origin, module, phone, share, fly, early and opened)
 
         done = await asyncio.gather(*(one(*job) for job in jobs))
         await browser.close()
@@ -260,16 +302,17 @@ async def gather(html, web, three, beaches, pages, scripts=None, served=None):
     return found, [x for _, (_, _, looked) in done for x in looked]
 
 
-def collect(wgsl, three, html=None, pages=None, apart=None, keep=None):
+def collect(wgsl, three, html=None, pages=None, apart=None, keep=None, early=None):
     """What wgsl.collect() returned: {key: (vertex, fragment, defines)}. `wgsl` is that module, of any branch.
-    With `apart` (taken_apart()) the pieces carry their numbers, and keep(compositions) gets what can be put together again."""
+    With `apart` (taken_apart()) the pieces carry their numbers, and keep(compositions) gets what can be put together again.
+    early(programs) is called once, when every page stands at its first beach: nearly all there are, in a third of the time."""
     html = html or wgsl.archived_page()
     assert html.count(GATE) == 1 and html.count(MARK) == 1
     html = html.replace(GATE, ".js'), () => __blind])").replace("<head>", "<head><script>" + wgsl.BLIND + NOTE + "</script>" + (GUARD if apart else ""), 1).replace(MARK, "__noted(oceanScene,()=>S.overview,()=>(window.__awaiting||(()=>awaiting.size))())(three,")
     web = (wgsl.ROOT / "web").resolve()
     beaches = sorted(p.stem for p in (web / "land").glob("*.webp"))
-    pages, served = pages or int(os.environ.get("COLLECT_PAGES") or 2), set()
-    found, looked = asyncio.run(gather(html.encode("utf-8"), web, three, beaches, pages, apart and apart[0], served))
+    pages, served = pages or [int(n) for n in os.environ.get("COLLECT_PAGES", "").split(",") if n] or PAGES, set()
+    found, looked = asyncio.run(gather(html.encode("utf-8"), web, three, beaches, pages, apart and apart[0], served, early and (lambda found: early([(whole(v), whole(f), d) for v, f, d in found]))))
     once = {(v, f, json.dumps(d)): (v, f, d) for v, f, d in found}
     if apart:
         made = [(hollow(v), hollow(f), d) for v, f, d in once.values()]

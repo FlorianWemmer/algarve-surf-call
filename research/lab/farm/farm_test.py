@@ -165,6 +165,8 @@ def case_choose():
     q = lambda i, x=False, since=0: {"id": i, "exclusive": x, "since": since}; ids = lambda l: [w["id"] for w in l]
     assert ids(farm.choose([q("007b"), q("0001-ship"), q("007a")], [], 2)) == ["0001-ship", "007a"]
     assert ids(farm.choose([q("007a")], [q("x"), q("y")], 2)) == []
+    shown = {**q("x"), "shown": True}; assert ids(farm.choose([q("007a"), q("007b")], [shown, q("y")], 2)) == ["007a"], "pictures done: its place is free"
+    assert ids(farm.choose([q("007a", True)], [shown], 2)) == [], "but nothing exclusive beside its checks"
     assert ids(farm.choose([q("007a", True), q("007b")], [], 4)) == ["007a"], "alone"
     assert ids(farm.choose([q("007a", True), q("007b")], [q("006")], 4)) == [], "what comes after it waits too"
     assert ids(farm.choose([q("007a"), q("007b", True), q("007c")], [], 4)) == ["007a"], "only what comes before it"
@@ -388,6 +390,14 @@ def case_uporder():
     b.jobs(**{"0001-ship": 2, "007a": 2, "007b": 2, "007c": 1}); w.start(); until("all rendered", lambda: {"0001-ship", "007a", "007b", "007c"} <= set(w.done()))
     b.put(farm.QUEUE, {"ORDER": "# what matters now\n007c.json\nnot-there\n007b  # then this\n"}); time.sleep(1.5); stop.unlink(); until("all up", lambda: b.up("0001-ship", "007a", "007b", "007c"))
     b.complete("0001-ship", "007a", "007b", "007c"); o = list(dict.fromkeys(re.search(r"Renders: (\S+)", m)[1] for m in b.log() if "Renders" in m)); assert o == ["007c", "007b", "0001-ship", "007a"], o
+
+def case_backlog():
+    """A long queue for the line: what waits is not copied into a fresh repository again and again; what was sent makes room."""
+    b = Bed("backlog", CHUNK=300000, UP_GB=.001); w = b.worker(); hook = b.remote / "hooks/pre-receive"; stop = b.dir / "stop"; stop.write_text("")
+    hook.write_text(f'#!/bin/bash\nread a b ref; [ "$ref" = refs/heads/{farm.RENDERS} ] && [ -e "{stop}" ] && exit 1; exit 0\n'); hook.chmod(0o755); fresh = lambda: w.log().count("a fresh repository")
+    big = {"jobs": [{"name": f"p{i}", "bytes": 250000} for i in range(6)]}; b.jobs(**{"007a": big, "007b": big, "007c": big}); w.start(); until("all rendered", lambda: {"007a", "007b", "007c"} <= set(w.done()))
+    assert sum(f.stat().st_size for f in (w.tools / "farm/up.git").rglob("*") if f.is_file()) > 4e6; time.sleep(3); assert fresh() == 1, w.log()[-800:]
+    stop.unlink(); until("all up", lambda: b.up("007a", "007b", "007c")); b.complete("007a", "007b", "007c"); b.jobs(**{"007d": big}); until("d up", lambda: b.up("007d")); until("made again", lambda: fresh() > 1); b.complete("007d")
 
 def case_weak():
     """A line too weak for a whole part: it goes up in pieces, complete, and "last part" is said only at the end."""
