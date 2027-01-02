@@ -4418,6 +4418,7 @@ void main(){
   // The lip's inner side hardly sees the sky. Its light comes in on the outer side and through the water between, the less the thicker it is.
   float inLip=follows.y*(1.-frontSide)*(1.-lipThin)*smoothstep(0.,.25,-tube.w);
   vec3 outerLight=follows.y>0. ? .24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight : vec3(0.);
+  inLip*=1.-smoothstep(.1,.5,fwidth(tube.w)/max(.3,lipDepth));
   inner=sqrt(inner*inner+inLip*exp(-vec3(.82,.37,.46)*(1.1+1.2*max(0.,lipDepth)))*outerLight);
   if(lipThin>0.){
     // Little water scatters little light and lets through what lies behind it: the dark tube, or the sky over its roof.
