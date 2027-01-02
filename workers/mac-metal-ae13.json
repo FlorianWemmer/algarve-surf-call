@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:22:51Z",
- "free_gb": 156,
- "gpu_now": 44,
- "gpu_10min": 22,
+ "beat": "2027-01-02T16:23:25Z",
+ "free_gb": 159,
+ "gpu_now": 75,
+ "gpu_10min": 23,
  "hold": null,
  "running": [
   {
    "id": "0102-sealight-n3-law",
    "since": "2027-01-02T16:21:27Z",
-   "stage": "pictures",
-   "done": 3,
+   "stage": "shaders",
+   "done": 10,
    "total": 10,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-wedge-pairs-next3",
    "since": "2027-01-02T16:21:27Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 35,
    "total": 37,
    "large": false,
    "exclusive": false
@@ -29,8 +29,8 @@
   {
    "id": "0102-one-white19",
    "since": "2027-01-02T16:21:27Z",
-   "stage": "pictures",
-   "done": 5,
+   "stage": "commit",
+   "done": 7,
    "total": 7,
    "large": false,
    "exclusive": false

@@ -1,25 +1,26 @@
 # Render farm
 
-Written 2027-01-02 16:22 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:23 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:22 | 156 GB | 44 %, 22 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:23 | 159 GB | 75 %, 23 % | working |
 
 ## Running (3)
 
-- **0102-sealight-n3-law** 3 of 10, pictures, since 16:21, mac-metal-ae13
-- **0102-wedge-pairs-next3** 8 of 37, pictures, since 16:21, mac-metal-ae13
-- **0102-one-white19** 5 of 7, pictures, since 16:21, mac-metal-ae13
+- **0102-sealight-n3-law** 10 of 10, shaders, since 16:21, mac-metal-ae13
+- **0102-wedge-pairs-next3** 35 of 37, pictures, since 16:21, mac-metal-ae13
+- **0102-one-white19** 7 of 7, commit, since 16:21, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (6), in order
 
 1. 000-0102-lead-pagecheck1: gate, exclusive
 2. 0102-white-flicker1: 18 pictures
-3. 0102-sealight-n3-old: 9 pictures
-4. 0102-wedge-one-next3: 13 pictures
-5. 0102-one-white-check5: check
+3. 0102-veil-mp3: 8 pictures
+4. 0102-sealight-n3-old: 9 pictures
+5. 0102-wedge-one-next3: 13 pictures
+6. 0102-one-white-check5: check
 
 ## Pictures going up
 
