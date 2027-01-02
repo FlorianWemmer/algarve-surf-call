@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:36:25Z",
+ "beat": "2027-01-02T20:37:00Z",
  "free_gb": 164,
- "gpu_now": 13,
- "gpu_10min": 26,
+ "gpu_now": 79,
+ "gpu_10min": 28,
  "hold": null,
  "running": [
   {
@@ -21,17 +21,8 @@
    "id": "0102-crater-people",
    "since": "2027-01-02T20:35:20Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 9,
    "total": 10,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-lip-edge20",
-   "since": "2027-01-02T20:35:20Z",
-   "stage": "pictures",
-   "done": 15,
-   "total": 22,
    "large": false,
    "exclusive": false
   },
@@ -39,7 +30,7 @@
    "id": "0102-power-tally-now",
    "since": "2027-01-02T20:35:34Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 95,
    "large": true,
    "exclusive": false
@@ -48,12 +39,27 @@
    "id": "0102-veil-crest20",
    "since": "2027-01-02T20:35:56Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 14,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-who2",
+   "since": "2027-01-02T20:36:46Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-lip-edge20",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
