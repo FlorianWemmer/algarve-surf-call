@@ -1,0 +1,89 @@
+{
+ "note": "Strip: Castelejo in the page itself, before and after the repair",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tb",
+   "build": "origin/gpu/0102-one-strip-pan-b",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "name": "caste-b",
+   "build": "origin/gpu/0102-one-strip-pan-b",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste-b.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "name": "far-b",
+   "build": "origin/gpu/0102-one-strip-pan-b",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": -0.75,
+   "film": {
+    "frames": 5,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/far-b.png"
+  },
+  {
+   "type": "translate",
+   "name": "ta",
+   "build": "origin/gpu/0102-one-strip-pan-a",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "name": "caste-a",
+   "build": "origin/gpu/0102-one-strip-pan-a",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "name": "far-a",
+   "build": "origin/gpu/0102-one-strip-pan-a",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": -0.75,
+   "film": {
+    "frames": 5,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/far-a.png"
+  }
+ ]
+}
