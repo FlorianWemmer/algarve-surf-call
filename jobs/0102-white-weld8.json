@@ -1,0 +1,109 @@
+{
+ "note": "Landing white on the lip's corner: Zavial side and front, Arrifana front, Tonel",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "9f1efd29ad422ad357de04a23afb2714eea82187",
+   "keep": true,
+   "name": "translate-weld8"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "9f1efd29ad422ad357de04a23afb2714eea82187",
+   "name": "weld8-zside",
+   "out": "weld8/zside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "film": {
+    "frames": 24,
+    "step": 40,
+    "keep": true
+   },
+   "build": "9f1efd29ad422ad357de04a23afb2714eea82187",
+   "name": "weld8-lobe",
+   "out": "weld8/lobe.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "9f1efd29ad422ad357de04a23afb2714eea82187",
+   "name": "weld8-afront",
+   "out": "weld8/afront.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "build": "9f1efd29ad422ad357de04a23afb2714eea82187",
+   "name": "weld8-tside",
+   "out": "weld8/tside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "6d7083534423ddc1ec2d92b2f66b95daf73fdc60",
+   "name": "base7-afront",
+   "out": "base7/afront.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "6d7083534423ddc1ec2d92b2f66b95daf73fdc60",
+   "name": "base7-zside",
+   "out": "base7/zside.png"
+  }
+ ]
+}
