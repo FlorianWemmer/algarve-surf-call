@@ -1,0 +1,257 @@
+{
+ "note": "Steady peel against main, the same wave held: the whole beach over 12 s from above and from the sand, Tonel close",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-new",
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-old",
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "keep": true
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "arrifana-top-old",
+   "route": "arrifana?h=11&life=1&hold=93,1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/arrifana-top-old.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "arrifana-sand-old",
+   "route": "arrifana?h=11&life=1&hold=93,1&cam=6,3,6,0,1,-45,40,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/arrifana-sand-old.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "tonel-top-old",
+   "route": "tonel?h=11&life=1&hold=91,1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/tonel-top-old.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "tonel-sand-old",
+   "route": "tonel?h=11&life=1&hold=91,1&cam=6,3,6,0,1,-45,40,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/tonel-sand-old.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "zavialb-top-old",
+   "route": "zavial-beach?h=11&life=1&hold=231,-1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/zavialb-top-old.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "zavialb-sand-old",
+   "route": "zavial-beach?h=11&life=1&hold=231,-1&cam=6,3,6,0,1,-45,40,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/zavialb-sand-old.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "tonel-side-old",
+   "route": "tonel?h=11&life=1&hold=91,1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "hide": "riders,people",
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/tonel-side-old.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "arrifana-top-new",
+   "route": "arrifana?h=11&life=1&hold=93,1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/arrifana-top-new.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "arrifana-sand-new",
+   "route": "arrifana?h=11&life=1&hold=93,1&cam=6,3,6,0,1,-45,40,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/arrifana-sand-new.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "tonel-top-new",
+   "route": "tonel?h=11&life=1&hold=91,1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/tonel-top-new.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "tonel-sand-new",
+   "route": "tonel?h=11&life=1&hold=91,1&cam=6,3,6,0,1,-45,40,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/tonel-sand-new.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "zavialb-top-new",
+   "route": "zavial-beach?h=11&life=1&hold=231,-1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/zavialb-top-new.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "zavialb-sand-new",
+   "route": "zavial-beach?h=11&life=1&hold=231,-1&cam=6,3,6,0,1,-45,40,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 300,
+    "keep": true
+   },
+   "out": "film/zavialb-sand-new.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "tonel-side-new",
+   "route": "tonel?h=11&life=1&hold=91,1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "hide": "riders,people",
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/tonel-side-new.png"
+  }
+ ]
+}
