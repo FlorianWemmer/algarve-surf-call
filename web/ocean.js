@@ -4604,12 +4604,19 @@ void main(){
 #ifndef JET
     steepOff=smoothstep(.15,.45,length(swellNormal.xz))*smoothstep(.12,.55,H);
     newest=mix(newest,left_.r,simulated); lace=mix(lace,left_.g,simulated); age=mix(age,left_.b,simulated);
-    float strand=1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.);
-    lace*=mix(1.,.55+.9*smoothstep(.45,.98,strand),smoothstep(2.5,14.,age)*(1.-smoothstep(.035,.13,pixel)));
+    float strands=smoothstep(2.5,14.,age)*(1.-smoothstep(.035,.13,pixel));
+    if(strands>0.) lace*=mix(1.,.55+.9*smoothstep(.45,.98,1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.)),strands);
 #endif
     // It lies in rafts of 3 to 15 m with nearly clear water between them, the more the older it is.
     float rafts=eddy-.7, patches=min(2.2,mix(.9*exp(2.*rafts),.65*exp(5.*rafts),smoothstep(.5,4.,age))), drained=newest*min(1.2,patches);
     float lies=.95*pow(drained,1.25)+.25*(1.-steepOff)*lace*patches;
+    // White that is being born this moment means the wave still rolls here: decimetres of bubbles, closed. The bubbles below tell how
+    // long it has been turning, so it is torn at the foot and closed above. Behind the roller it drains to the net.
+    float rolls=smoothstep(.12,.9,newest+.55*(curls-.5)+.3*(eddy-.7))*smoothstep(.3,.6,newest)*(1.-smoothstep(0.,.5,age));
+#ifndef JET
+    rolls*=smoothstep(-.02,.075,cloud+.13*(curls-.5)+.05*(eddy-.7));
+#endif
+    lies=mix(lies,max(lies,1.6*newest),rolls);
     float swashed=.93*smoothstep(.17,.80,runup)*gate;
     lies=max(lies,.5*swashed*swashed);
     lies=max(lies,.09*drawnUp*smoothstep(.55,1.05,eddy)*gate*smoothstep(.02,.25,max(left_.r+left_.g,older)));
@@ -4656,9 +4663,11 @@ void main(){
     float slack=3.*lies/max(1.e-5,amount*amount*amount), above=edgeWidth*log(1.+exp(f.over/edgeWidth));
     float each=foamTop(lies)*foamHides(slack*above*above*(.35+1.3*f.grain));
     cover=mix(foamMean(lies,amount),each,resolves*(1.-smoothstep(.25,1.,feather)));
+    // Where it rolls it bulges: light on the domes, a soft shade with the sky in it between them.
+    float domes=smoothstep(.72,.9,f.lump);
 #ifndef JET
     // Fresh foam stands some centimetres high: the flatter one looks across it, the less one sees down its holes.
-    cover=1.-(1.-cover)*exp(-.08*young*max(0.,1./slant-2.5));
+    cover=1.-(1.-cover)*exp(-.08*young*max(0.,1./slant-2.5)-rolls*rolls*(1.+2.4*domes));
 #endif
     float near_=(1.-smoothstep(.10,.42,pixel))*(1.-wall), rise=0., shaded=0.;
     vec2 sunward=sunDir.xz*inversesqrt(max(dot(sunDir.xz,sunDir.xz),1.e-4));
@@ -4699,7 +4708,7 @@ void main(){
 #else
     float litFoam=foamSun(directSun,shade,proud);
 #endif
-    bubblesRGB=foamLight(foamN,sunDir,directSun,litFoam,open)*(.90+.10*f.grain);
+    bubblesRGB=foamLight(foamN,sunDir,directSun,litFoam,open)*(.90+.10*f.grain)*(1.-rolls*(1.-domes)*vec3(.19,.17,.14));
 #ifdef JET
     bubblesRGB*=.7+.4*smoothstep(.2,.8,jetClumps);
     float frothThrough=1./(1.+jetWater.z*(.3+1.4*f.lump)*(.6+.8*jetClumps)/.02);
