@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-02 01:05 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 01:06 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 01:05 | 127 GB | 0 %, 53 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 01:06 | 127 GB | 0 %, 51 % | working |
 
 ## Running (1)
 
@@ -17,13 +17,13 @@ Nothing.
 
 ## Pictures going up
 
-- 000-0053-aerial-foot: 15 of 23 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0053-aerial-foot | 01-02 01:05 | 9 min | 120/120 ok, JOBS 6, adapter apple/metal-3, render mean 3.1 s | not yet |
+| 000-0053-aerial-foot | 01-02 01:05 | 9 min | 120/120 ok, JOBS 6, adapter apple/metal-3, render mean 3.1 s | yes |
 | 000-0-1-0050-field-rhythm2 | 01-02 01:02 | 14 min | 87/87 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s | yes |
 | 000-0-1-0056-lip-clock | 01-02 01:01 | 5 min | 40/40 ok, JOBS 6, adapter apple/metal-3, render mean 2.8 s | yes |
 | 000-0-1-0058-tube-slabcav | 01-02 01:01 | 2 min | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 27.6 s | yes |

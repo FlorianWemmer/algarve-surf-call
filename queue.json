@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T01:05:41Z",
+ "updated": "2027-01-02T01:06:13Z",
  "disk_free_gb": 127,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:05:41Z",
+   "beat": "2027-01-02T01:06:13Z",
    "free_gb": 127,
    "gpu_now": 0,
-   "gpu_10min": 53,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
@@ -26,14 +26,7 @@
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "000-0053-aerial-foot",
-   "up": 15,
-   "parts": 23,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T01:05:22Z",
@@ -44,7 +37,8 @@
    "result": "120/120 ok, JOBS 6, adapter apple/metal-3, render mean 3.1 s",
    "failed": null,
    "parts": 23,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b63f8cd3d7a26216f4b88ece967ab08a362db5fd",
    "id": "000-0053-aerial-foot"
   },
   {
