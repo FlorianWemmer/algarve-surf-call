@@ -5,31 +5,30 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:28 | 166 GB | 0 %, 17 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:28 | 165 GB | 24 %, 16 % | working |
 
-## Running (1)
+## Running (6)
 
-- **000-0102-lead-pagecheck1** gate, since 16:24, mac-metal-ae13, exclusive
+- **0102-sealight-n3-old** 0 of 10, pictures, since 16:28, mac-metal-ae13
+- **0102-wedge-one-next3** 0 of 15, pictures, since 16:28, mac-metal-ae13
+- **0102-white-flicker1** 0 of 27, pictures, since 16:28, mac-metal-ae13
+- **0102-veil-mp3** 2 of 10, pictures, since 16:28, mac-metal-ae13
+- **0102-closeout-side** 0 of 5, pictures, since 16:28, mac-metal-ae13
+- **0102-sealight-meia1** 0 of 5, pictures, since 16:28, mac-metal-ae13
 
-## Waiting (13), in order
+## Waiting (7), in order
 
-1. 0102-sealight-n3-old: 9 pictures
-2. 0102-wedge-one-next3: 13 pictures
-3. 0102-white-flicker1: 18 pictures
-4. 0102-veil-mp3: 8 pictures
-5. 0102-strip-55: 6 pictures
-6. 0102-crater-next4: 12 pictures
-7. 0102-smooth-foot1: 12 pictures
-8. 0102-one-white-check6: check
-9. 0102-closeout-side: 4 pictures
-10. 0102-sealight-meia1: 4 pictures
-11. 0102-closeout-side-check: check
-12. 0102-veil-check9: check
-13. 0102-crater-after191: 4 pictures
+1. 0102-crater-next4: 12 pictures
+2. 0102-smooth-foot1: 12 pictures
+3. 0102-one-white-check6: check
+4. 0102-strip-56: 18 pictures
+5. 0102-closeout-side-check: check
+6. 0102-veil-check9: check
+7. 0102-crater-after191: 4 pictures
 
 ## Pictures going up
 
-- 0102-crater-body8: 52 of 70 parts
+- 0102-crater-body8: 60 of 70 parts
 - 0102-power-fin3: 0 of 3 parts
 - 0102-white-gate4: 0 of 4 parts
 - 0102-sealight-dark5: 0 of 1 parts
@@ -138,6 +137,8 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-strip-55 | 01-02 16:28 | 0 s | withdrawn before it started | not yet |
+| 000-0102-lead-pagecheck1 | 01-02 16:28 | 3 min | gate of e25751f68e, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL beginner at 08:00: the start  | yes |
 | 0102-one-white-check5 | 01-02 16:26 | 0 s | withdrawn before it started | not yet |
 | 0102-one-white19 | 01-02 16:23 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 11.6 s | not yet |
 | 0102-wedge-pairs-next3 | 01-02 16:23 | 2 min | 37/37 ok, JOBS 5, adapter apple/metal-3, render mean 5.1 s | not yet |
@@ -146,5 +147,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-veil-mp2 | 01-02 16:22 | 54 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | not yet |
 | 000-0102-strip-54 | 01-02 16:22 | 38 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | yes |
 | 000-gate-d5a801db59-2 | 01-02 16:21 | 71 s | gate of d5a801db59, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL advanced, every good beach cl | yes |
-| 0102-strip-holes10 | 01-02 16:20 | 2 min | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | not yet |
-| 0102-veil-mp1 | 01-02 16:20 | 116 s | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 6.0 s | not yet |

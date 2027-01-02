@@ -1,86 +1,81 @@
 {
- "updated": "2027-01-02T16:28:06Z",
- "disk_free_gb": 166,
+ "updated": "2027-01-02T16:28:39Z",
+ "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:28:06Z",
-   "free_gb": 166,
-   "gpu_now": 0,
-   "gpu_10min": 17,
+   "beat": "2027-01-02T16:28:39Z",
+   "free_gb": 165,
+   "gpu_now": 24,
+   "gpu_10min": 16,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-0102-lead-pagecheck1",
-   "since": "2027-01-02T16:24:48Z",
-   "stage": "gate",
+   "id": "0102-sealight-n3-old",
+   "since": "2027-01-02T16:28:12Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 0,
+   "total": 10,
    "large": false,
-   "exclusive": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-one-next3",
+   "since": "2027-01-02T16:28:12Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 15,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-white-flicker1",
+   "since": "2027-01-02T16:28:12Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 27,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-mp3",
+   "since": "2027-01-02T16:28:12Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 10,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-side",
+   "since": "2027-01-02T16:28:12Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-meia1",
+   "since": "2027-01-02T16:28:12Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-sealight-n3-old",
-   "kind": "pictures",
-   "total": 10,
-   "pictures": 9,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-wedge-one-next3",
-   "kind": "pictures",
-   "total": 15,
-   "pictures": 13,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-white-flicker1",
-   "kind": "pictures",
-   "total": 27,
-   "pictures": 18,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-veil-mp3",
-   "kind": "pictures",
-   "total": 8,
-   "pictures": 8,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-strip-55",
-   "kind": "pictures",
-   "total": 9,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-crater-next4",
    "kind": "pictures",
@@ -115,21 +110,10 @@
    ]
   },
   {
-   "id": "0102-closeout-side",
+   "id": "0102-strip-56",
    "kind": "pictures",
-   "total": 4,
-   "pictures": 4,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-sealight-meia1",
-   "kind": "pictures",
-   "total": 5,
-   "pictures": 4,
+   "total": 21,
+   "pictures": 18,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -173,7 +157,7 @@
  "uploading": [
   {
    "id": "0102-crater-body8",
-   "up": 52,
+   "up": 60,
    "parts": 70,
    "worker": "mac-metal-ae13"
   },
@@ -798,6 +782,31 @@
  ],
  "done": [
   {
+   "at": "2027-01-02T16:28:24Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 0,
+   "ok": 0,
+   "total": 9,
+   "result": "withdrawn",
+   "failed": "withdrawn before it started",
+   "parts": 0,
+   "uploaded": false,
+   "id": "0102-strip-55"
+  },
+  {
+   "at": "2027-01-02T16:28:12Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 203,
+   "ok": 0,
+   "total": 0,
+   "result": "gate: 4372fcabbfd3 ok, e25751f68ecc NOT ok, d5a801db591e ok",
+   "failed": "gate of e25751f68e, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL beginner at 08:00: the start page: not within 30 s the page is broken for beginner at 08:00: 32 cases in 53.7 s",
+   "parts": 1,
+   "uploaded": true,
+   "commit": "ac277e5300a9b5393c4b36070cda8313a511107c",
+   "id": "000-0102-lead-pagecheck1"
+  },
+  {
    "at": "2027-01-02T16:26:34Z",
    "worker": "mac-metal-ae13",
    "seconds": 0,
@@ -1265,30 +1274,6 @@
    "uploaded": true,
    "commit": "56a34e7b6dc7c112f1b306418528a0d7b32b9dc4",
    "id": "000-sealight-blink3"
-  },
-  {
-   "at": "2027-01-02T15:59:24Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 77,
-   "ok": 61,
-   "total": 61,
-   "result": "61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.0 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": false,
-   "id": "0102-veil-gate8"
-  },
-  {
-   "at": "2027-01-02T15:58:14Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 48,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-main ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-veil-check7"
   }
  ]
 }
