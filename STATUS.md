@@ -5,22 +5,22 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:35 | 18:47 | 168 GB | 23 %, 35 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 18:35 | 18:47 | 168 GB | 43 %, 33 % | PAUSE: update of farm.py, about two minutes |
 
-## Running (4)
+## Running (2)
 
-- **000-sealight-shade2** 12 of 16, pictures, since 18:45, mac-metal-ae13
-- **000-0102-white-weld1** 6 of 11, pictures, since 18:45, mac-metal-ae13
-- **0102-strip-99** 0 of 7, pictures, since 18:45, mac-metal-ae13
-- **0102-white-rim2** 0 of 5, pictures, since 18:46, mac-metal-ae13
+- **0102-strip-99** 7 of 7, pictures, since 18:45, mac-metal-ae13
+- **0102-white-rim2** 5 of 5, pictures, since 18:46, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (7), in order
 
 1. 0102-crater-dark1: 6 pictures
 2. 0102-camera-under13: 5 pictures
 3. 0102-lip-edge3: 16 pictures
 4. 0102-veil-ends1: 16 pictures
 5. 0102-curve-foot1: 9 pictures
+6. 0102-strip-108: 8 pictures
+7. 0102-strip-holes16: 23 pictures
 
 ## Pictures going up
 
@@ -30,6 +30,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-white-weld1 | 01-02 18:47 | 118 s | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 11.0 s | numbers, pictures here |
+| 000-sealight-shade2 | 01-02 18:47 | 110 s | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 8.9 s | numbers, pictures here |
 | 000-0102-strip-107 | 01-02 18:47 | 79 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 17.2 s | numbers, pictures here |
 | 000-sealight-shade | 01-02 18:43 | 2 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s | numbers, pictures here |
 | 0102-white-rim1 | 01-02 18:43 | 3 min | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 16.4 s | numbers, pictures here |
@@ -38,5 +40,3 @@ All up.
 | 0102-lip-read2 | 01-02 18:43 | 3 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 15.9 s | numbers, pictures here |
 | 0102-strip-101 | 01-02 18:41 | 89 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | numbers, pictures here |
 | 0102-closeout-block | 01-02 18:40 | 27 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | numbers, pictures here |
-| 0102-white-inner1 | 01-02 18:40 | 4 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 13.6 s | numbers, pictures here |
-| 000-0102-strip-104 | 01-02 18:40 | 75 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | numbers, pictures here |
