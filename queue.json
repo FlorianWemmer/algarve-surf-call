@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:36:32Z",
- "disk_free_gb": 109,
+ "updated": "2027-01-02T10:37:08Z",
+ "disk_free_gb": 108,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:36:32Z",
-   "free_gb": 109,
-   "gpu_now": 5,
-   "gpu_10min": 44,
+   "beat": "2027-01-02T10:37:08Z",
+   "free_gb": 108,
+   "gpu_now": 35,
+   "gpu_10min": 41,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-wedge-labs2",
    "since": "2027-01-02T10:28:03Z",
    "stage": "pictures",
-   "done": 36,
+   "done": 41,
    "total": 51,
    "large": false,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "0102-closeout-base-film",
    "since": "2027-01-02T10:34:14Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false,
