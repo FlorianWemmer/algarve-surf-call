@@ -1,25 +1,25 @@
 {
- "updated": "2027-01-02T22:51:42Z",
- "disk_free_gb": 150,
+ "updated": "2027-01-02T22:52:15Z",
+ "disk_free_gb": 149,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:51:42Z",
-   "free_gb": 150,
-   "gpu_now": 8,
-   "gpu_10min": 33,
+   "beat": "2027-01-02T22:52:15Z",
+   "free_gb": 149,
+   "gpu_now": 21,
+   "gpu_10min": 30,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-check-2d32f52e",
-   "since": "2027-01-02T22:49:44Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
+   "id": "0102-smooth-fold12",
+   "since": "2027-01-02T22:52:03Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 20,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -28,6 +28,33 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T22:52:08Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 22,
+   "ok": 18,
+   "total": 18,
+   "result": "18/18 ok, JOBS 5, adapter apple/metal-3, render mean 4.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "4d4b1a7c6398b9617d3375ad6e4c39194db6782c",
+   "id": "0102-body-one2"
+  },
+  {
+   "at": "2027-01-02T22:51:54Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 130,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-2d32f52e ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "aeb5a8689eae26b233e21839341c71642b0de293",
+   "id": "0102-crater-check-2d32f52e"
+  },
   {
    "at": "2027-01-02T22:51:36Z",
    "worker": "mac-metal-ae13",
@@ -554,33 +581,6 @@
    "here": true,
    "commit": "51a5aba1f8f035d20677a51da95084d7233d2ea0",
    "id": "0102-body-reel2"
-  },
-  {
-   "at": "2027-01-02T22:25:21Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 346,
-   "ok": 24,
-   "total": 24,
-   "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "1ed671cdac8e2e539268e3ea215d8a9b650b688d",
-   "id": "0102-body-page2"
-  },
-  {
-   "at": "2027-01-02T22:25:20Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 247,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crestfix ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "3297496d614417fa3f066e05ef950ac115ff3c45",
-   "id": "0102-veil-check25"
   }
  ]
 }
