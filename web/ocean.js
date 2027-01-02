@@ -9334,7 +9334,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   veil.mesh.frustumCulled=false;
   let paint=null;
   function hold(length) {
-    if (!paint || !visible || document.hidden || canvas.style.visibility==='hidden') return;
+    // Behind the film's closed curtain nobody sees the change, and the old beach would shine through when it opens.
+    if (!paint || !visible || document.hidden || canvas.style.visibility==='hidden' || $('cinema').classList.contains('shut')) return;
     const {picture}=veil.mesh.material.uniforms, old=picture.value;
     paint();
     if (old?.image.width!==canvas.width || old.image.height!==canvas.height) {
