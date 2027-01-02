@@ -1,0 +1,17 @@
+{
+ "date": "2027-01-02",
+ "from": "12:57",
+ "to": "12:59",
+ "spot": "meia-praia",
+ "face_m": 0.4,
+ "approx": true,
+ "dumps": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "notes": "Blind reader, camera panning. By a group of four at the waterline, face 0.4 +-0.2 m. Nearly flat bay with a small shore break; three waves dumped along the beach within 1.5-2 s. Fairly smooth inside the bay, light wind.",
+ "by": "Florian",
+ "predicted_m": 0.53,
+ "model_m": 0.57
+}

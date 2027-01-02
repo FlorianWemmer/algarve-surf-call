@@ -1,0 +1,17 @@
+{
+ "date": "2027-01-02",
+ "from": "12:54",
+ "to": "12:57",
+ "spot": "luz-beach",
+ "face_m": 0.7,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "short": "Live 12:55, mid tide falling: about 0.7 m shore break, nobody in, textured.",
+ "notes": "Blind reader, camera panning. By two people standing at the waterline (about 15 px for 1.7 m), face 0.7 +-0.3 m, in between 0.3-0.4. Two small waves peeled right to left 3 s or more (open), two short dumps of 20-35 m onto the sand, two unclear. Textured near shore, whitecaps far out, showers around. 2.5 h after high tide (10:20): a mid-tide reading against people at the waterline.",
+ "by": "Florian",
+ "predicted_m": 0.7,
+ "model_m": 0.79
+}

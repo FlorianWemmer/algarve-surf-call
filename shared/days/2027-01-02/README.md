@@ -27,3 +27,9 @@ Tide: low 04:05 (1.4 m), high 10:20 (2.6 m), low 16:40 (1.4 m), high 22:55 (2.7 
 ## What we saw
 
 Nothing logged yet.
+
+## What the webcams showed
+
+- **Arrifana** 12:50–12:52: size not noted; 9 surfers. Blind reader; the stream stalled after 76 s and then returned 404 (not reloaded). No count or size logged: 5 waves seen, 1 closing (a set, lip down along a fifth of the picture in 2-3 s), 4 unclear; geometry only 1.8 +-0.5 m. Grey, textured, three or four lines of foam, an outer bar breaking and reforming inside. Most surfers in the inside foam on the south half, one or two further out. watch.js on 76 s: 14 s (weak).
+- **Luz** 12:54–12:57: 0.7 m seen, 0.7 m forecast (estimated); 0 surfers. Blind reader, camera panning. By two people standing at the waterline (about 15 px for 1.7 m), face 0.7 +-0.3 m, in between 0.3-0.4. Two small waves peeled right to left 3 s or more (open), two short dumps of 20-35 m onto the sand, two unclear. Textured near shore, whitecaps far out, showers around. 2.5 h after high tide (10:20): a mid-tide reading against people at the waterline.
+- **Meia Praia** 12:57–12:59: 0.4 m seen, 0.5 m forecast (estimated); 0 surfers. Blind reader, camera panning. By a group of four at the waterline, face 0.4 +-0.2 m. Nearly flat bay with a small shore break; three waves dumped along the beach within 1.5-2 s. Fairly smooth inside the bay, light wind.

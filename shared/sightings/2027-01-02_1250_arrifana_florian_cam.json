@@ -1,0 +1,14 @@
+{
+ "date": "2027-01-02",
+ "from": "12:50",
+ "to": "12:52",
+ "spot": "arrifana",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 9,
+ "notes": "Blind reader; the stream stalled after 76 s and then returned 404 (not reloaded). No count or size logged: 5 waves seen, 1 closing (a set, lip down along a fifth of the picture in 2-3 s), 4 unclear; geometry only 1.8 +-0.5 m. Grey, textured, three or four lines of foam, an outer bar breaking and reforming inside. Most surfers in the inside foam on the south half, one or two further out. watch.js on 76 s: 14 s (weak).",
+ "by": "Florian",
+ "predicted_m": 2.11,
+ "model_m": 2.23
+}
