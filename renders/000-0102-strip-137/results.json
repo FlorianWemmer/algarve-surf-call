@@ -1,0 +1,214 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T21:26:22.916Z",
+ "finished": "2027-01-02T21:27:09.560Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "714c35b5038bf198e45f6397e9159011067c41e0": {
+   "sha": "714c35b5038bf198e45f6397e9159011067c41e0",
+   "names": [
+    "origin/gpu/0102-one-strip-show11"
+   ],
+   "dir": "research/lab/render/cache/wt/714c35b5038b",
+   "base": "http://127.0.0.1:49153",
+   "build_s": 0.5,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "ts",
+   "type": "translate",
+   "build": "origin/gpu/0102-one-strip-show11",
+   "sha": "714c35b5038bf198e45f6397e9159011067c41e0",
+   "out": "ts.json",
+   "ok": true,
+   "seconds": 28.8,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "ts.json"
+   ],
+   "sha256": "e07d4a18b643057037b8172a72ac0b378ec849c6899639ab6236ac7ec280d764",
+   "committed_sha256": "1929221ffaa8bd0858448e494d79e81b73adb7e395edaeb3a744c874a63df38a",
+   "same_as_commit": false,
+   "source": "0149c098b3add86d",
+   "committed_source": "4b56f93ffa8d0c80",
+   "programs": 61,
+   "added": 41,
+   "removed": 39,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 66",
+    "61 programs, 1120 parts, 1002 KB"
+   ],
+   "wall_s": 32.1,
+   "waited_s": 0.1
+  },
+  {
+   "i": 1,
+   "name": "eye",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-show11",
+   "sha": "714c35b5038bf198e45f6397e9159011067c41e0",
+   "route": "carrapateira-left?h=9&show=6",
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": 1.75,
+   "hide": "heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 14,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/eye.png",
+   "ok": true,
+   "seconds": 9.8,
+   "exit": 0,
+   "files": [
+    "film/eye.raw.webp",
+    "film/eye.film/000.webp",
+    "film/eye.film/001.webp",
+    "film/eye.film/002.webp",
+    "film/eye.film/003.webp",
+    "film/eye.film/004.webp",
+    "film/eye.film/005.webp",
+    "film/eye.film/006.webp",
+    "film/eye.film/007.webp",
+    "film/eye.film/008.webp",
+    "film/eye.film/009.webp",
+    "film/eye.film/010.webp",
+    "film/eye.film/011.webp",
+    "film/eye.film/012.webp",
+    "film/eye.film/013.webp",
+    "film/eye.film/no-surf.webp",
+    "film/eye.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 1,
+    "out": "/Users/flo/surf-gpu-work/out/000-0102-strip-137/film/eye.png",
+    "route": "carrapateira-left?h=9&show=6",
+    "size": "390x844",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 5.9,
+    "frame_ms": 9.58,
+    "total_s": 6,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 1.75,
+    "zoom": null,
+    "hide": "heap,spray,riders,people",
+    "film": {
+     "frames": 14,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "wave": 92,
+     "group": 1.226,
+     "shift": 20,
+     "c": 6.26,
+     "T": 1.023,
+     "face": 3.2,
+     "pitching": 1,
+     "half": -3.86
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@5s: jjjEYE -49.028 7.645 -8.162 0.904 -0.148 -0.402 3.687 2.233 gather 0.31 pitch 0.56 growth 0.110,0.080",
+     "warning@5s: jjjCREST -106.6/-3.5/2.0/-0.9/0.0 -87.8/-5.1/3.3/-0.3/0.0 -65.9/-6.6/4.0/1.0/1.0 -52.9/-8.9/3.5/2.5/0.0 -42.3/-10.4/3.8/2.5/0.0 -32.8/-12.2/4.6/2.5/0.0 -24.6/-13.0/4.4/2.5/0.1 -17.6/-12.7/3.8/2.5/0.3 ",
+     "warning@5s: kkkEYE -49.028 7.645 -8.162 0.904 -0.148 -0.402 3.687 2.233 gather 0.31 pitch 0.56 growth 0.110,0.080",
+     "warning@5s: kkkCREST -106.6/-3.2/2.0/-0.8/0.0 -88.8/-4.9/3.3/-0.3/0.1 -67.5/-6.2/4.0/0.8/1.0 -54.9/-8.1/3.6/2.5/0.0 -43.5/-10.0/3.7/2.5/0.0 -30.4/-12.3/4.6/2.5/0.0 -23.0/-12.6/4.3/2.5/0.1 -16.6/-12.4/3.7/2.5/0.3 ",
+     "warning@5s: lllEYE -49.028 7.645 -8.162 0.904 -0.148 -0.402 3.687 2.233 gather 0.31 pitch 0.56 growth 0.110,0.080"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 9.8,
+   "waited_s": 31.2
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 0.8
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 4.4
+  }
+ }
+}

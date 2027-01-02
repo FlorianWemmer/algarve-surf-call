@@ -1,0 +1,2 @@
+18 pictures (10 MB) are on the machine that made them, in out/000-0102-strip-137, and not on this branch: GitHub's size quota.
+`farm.py send 000-0102-strip-137` there sends them up, as does "upload": true in a job file.
