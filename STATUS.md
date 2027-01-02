@@ -1,23 +1,27 @@
 # Render farm
 
-Written 2027-01-02 11:33 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 11:34 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:28 | 11:33 | 201 GB | 52 %, 54 % | idle |
+| mac-metal-ae13 | metal | 2027-01-02 11:28 | 11:34 | 201 GB | 25 %, 51 % | working |
 
-## Running (0)
+## Running (4)
 
-Nothing.
+- **0102-foam-edge-check** 0 of 1, pictures, since 11:34, mac-metal-ae13
+- **0102-foam-edge-gate** 5 of 73 LARGE, pictures, since 11:34, mac-metal-ae13
+- **0102-lip-slab4** 0 of 40, pictures, since 11:34, mac-metal-ae13
+- **0102-closeout-above** 0 of 6, pictures, since 11:34, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (2), in order
 
-Nothing.
+1. 0102-closeout-wavecheck1: wavecheck
+2. 0102-crater-shots: 9 pictures
 
 ## Pictures going up
 
-- 0102-camera-try4: 14 of 58 parts
+- 0102-camera-try4: 37 of 58 parts
 - 0102-crater-switch: 0 of 15 parts
 - 0102-sealight-through-gate: 0 of 6 parts
 - 0102-sealight-through-meas: 0 of 2 parts

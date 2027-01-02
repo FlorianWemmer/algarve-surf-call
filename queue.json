@@ -1,24 +1,88 @@
 {
- "updated": "2027-01-02T11:33:53Z",
+ "updated": "2027-01-02T11:34:26Z",
  "disk_free_gb": 201,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:28:04Z",
-   "beat": "2027-01-02T11:33:53Z",
+   "beat": "2027-01-02T11:34:26Z",
    "free_gb": 201,
-   "gpu_now": 52,
-   "gpu_10min": 54,
+   "gpu_now": 25,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
- "running": [],
- "waiting": [],
+ "running": [
+  {
+   "id": "0102-foam-edge-check",
+   "since": "2027-01-02T11:34:07Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-edge-gate",
+   "since": "2027-01-02T11:34:07Z",
+   "stage": "pictures",
+   "done": 5,
+   "total": 73,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-slab4",
+   "since": "2027-01-02T11:34:08Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 40,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-above",
+   "since": "2027-01-02T11:34:09Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
+  {
+   "id": "0102-closeout-wavecheck1",
+   "kind": "wavecheck",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-crater-shots",
+   "kind": "pictures",
+   "total": 11,
+   "pictures": 9,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "0102-camera-try4",
-   "up": 14,
+   "up": 37,
    "parts": 58,
    "worker": "mac-metal-ae13"
   },
