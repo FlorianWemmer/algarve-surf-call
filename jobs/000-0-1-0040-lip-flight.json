@@ -1,0 +1,56 @@
+{
+ "note": "Lip builder, the square end at the breaking point: did the pane's front columns leave together? gpu/lip-flight-ids aeac472f = gpu/lip-state-ids + each column's tip flight time in the part-ID blue (.2 per second). Translated here first. F2 Arrifana close, the lip alone, AT -1, -.5, 0. Measurement only. Raw only.",
+ "defaults": {
+  "size": "1280x720",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate-lip-flight-ids",
+   "build": "origin/gpu/lip-flight-ids",
+   "keep": true
+  },
+  {
+   "name": "flight-lip-at-1.0",
+   "build": [
+    "origin/gpu/lip-flight-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "flight/lip/arrifana-at-1.0.png"
+  },
+  {
+   "name": "flight-lip-at-0.5",
+   "build": [
+    "origin/gpu/lip-flight-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "flight/lip/arrifana-at-0.5.png"
+  },
+  {
+   "name": "flight-lip-at0.0",
+   "build": [
+    "origin/gpu/lip-flight-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "flight/lip/arrifana-at0.0.png"
+  }
+ ]
+}
