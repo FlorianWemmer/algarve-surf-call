@@ -7,5 +7,6 @@
  "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-rope ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "5f24af4a869ec7697b287a7e18702356cf1099e1"
 }
