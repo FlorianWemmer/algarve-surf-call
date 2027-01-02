@@ -97,16 +97,14 @@ fn launch(id:u32)->Drop{
       let dx=lipDX(f32(i%COLUMNS)); let share=dx/DX;
       if(kind<.20){
         // Where the sheet tears, its water flies on as drops: a flying lip sheds them only at its tip, or they would hang as
-        // specks in the dark of the tube. What splashes up again comes apart into drops all the way.
-        if(n.state!=1. && n.state!=3.){return d;}
-        if(n.state==1. && (i/COLUMNS!=ROWS-1 || n.speed.y>0.)){return d;}
-        let torn=1.-n.whole; let tip=select(0.,1.,i/COLUMNS==ROWS-1);
-        let tears=select(smoothstep(1.5,9.,-sea.wind.y),1.,n.state==3.);
+        // specks in the dark of the tube.
+        if(n.state!=1. || i/COLUMNS!=ROWS-1 || n.speed.y>0.){return d;}
+        let torn=1.-n.whole; let tears=smoothstep(1.5,9.,-sea.wind.y);
         // In the last .6 H of its fall the tip tears into fingers (those of lip.js), which come apart as it hits the water.
-        let landing=select(1.-smoothstep(.05*H,.6*H,n.at.y-textureSampleLevel(waves,soft,uvOf(n.at.xz),0.).x),0.,n.state==3.);
+        let landing=1.-smoothstep(.05*H,.6*H,n.at.y-textureSampleLevel(waves,soft,uvOf(n.at.xz),0.).x);
         let finger=lattice(vec2f(lipX(f32(i%COLUMNS))/max(.45,2.2*dx)+13.,n.wave*17.3*1.3));
         let fingers=90.*landing*(.15+.85*smoothstep(.45,.75,finger));
-        let rest=tears*(7.*tip+30.*torn*smoothstep(0.,.06,n.whole)+5.*torn);
+        let rest=tears*(7.+30.*torn*smoothstep(0.,.06,n.whole)+5.*torn);
         if(rnd()>share*dt*(fingers+rest)){return d;}
         let mix_=vec3f(rnd()-.5,rnd()-.5,rnd()-.5);
         if(rnd()*(fingers+rest)<fingers){
@@ -453,11 +451,11 @@ struct V{@builtin(position) at:vec4f,@location(0) world:vec3f,@location(1) light
 // Spray comes only off water that has come apart: the torn share of the lip's sheet, while the tube stays open behind
 // it, and the crest itself as it stands up to throw or breaks on a shoulder, only in a strong offshore wind and in tufts.
 // An untorn lip throws none, or a bright line runs along it.
-// From show() in lip.js: w of sheetTurn how whole the sheet is, w of sheetWater its state or twice how far it has whitened.
+// From show() in lip.js: w of sheetTurn how whole the sheet is, w of sheetWater 1 once it has left the crest.
 @group(0) @binding(4) var sheetTurn:texture_2d<f32>;
 @group(0) @binding(5) var sheetWater:texture_2d<f32>;
 // The share of a column's sheet that has come apart, over six rows from root to tip: 0 while it flies whole, 1 where it has
-// landed and whitened. Its limits are about those at which the lip's shader draws it torn white.
+// landed and come apart. Its limits are about those at which the lip's shader draws it torn white.
 fn tornShare(c:i32)->f32{
   let rows=i32(textureDimensions(sheetWater).y);
   var sum=0.;

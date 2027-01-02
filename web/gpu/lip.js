@@ -6,8 +6,8 @@
 // An even sheet without wind lands where the wave's plunge says (lipSpan() and lipDrop() in web/ocean.js). The water
 // behind the jet still pushes, so it falls at .8 g and gains .12 g forward (Erinin et al. 2023, table 2).
 
-// state: 0 still in the crest, 1 flying, 2 landed, 3 splashing up again. whole: 1 untorn. water: per metre of crest.
-// wave: its number. since: seconds in this state. least: the thinnest it gets, once landed the seconds it sinks.
+// state: 0 still in the crest, 1 flying, 2 landed. whole: 1 untorn. water: per metre of crest.
+// wave: its number. since: seconds in this state. least: the thinnest it gets.
 export const NODE=`
 struct Node{at:vec3f,state:f32,speed:vec3f,whole:f32,water:f32,wave:f32,since:f32,thick:f32,least:f32};`;
 
@@ -25,8 +25,8 @@ struct Slice{dt:f32,lag:f32};
 // it sinks. The shaders fade the sheet out just over the face, where the depth would cut it in a raster edge.
 @group(0) @binding(9) var<storage,read_write> aboves:array<f32>;
 const G=9.81; const PUSH=.12;
-// A landed sheet holds as the tube's front wall for HOLD of the throw's time, then sinks over SINK seconds.
-const HOLD=1.45; const SINK=.6;
+// A landed row sinks into the wave's foam over SINK seconds.
+const SINK=.25;
 // When a row leaves after the tip, in units of the time to impact. The rows lie closer near the tip, where it bends most.
 fn leaves(row:i32)->f32{
   let q=1.-f32(row)/f32(ROWS-1);
@@ -81,7 +81,7 @@ fn streaks(x:f32,w:f32,H:f32,column:f32)->f32{return 1.+.12*clamp(wander(x,w*.37
   var n=old[i];
   // A landed sheet sinks till it is down, even when the throw ends first, or a row would leave the nose again.
   let down=n.state==2. && abs(n.wave-form.y)<.5;
-  let ended=(throws<.05 || t<.1 || t>select(2.4,2.75,n.state>=2.)) && (!down || n.since>HOLD*T+n.least);
+  let ended=(throws<.05 || t<.1 || t>2.4) && (!down || n.since>SINK);
   if(ended || (n.state>0. && abs(n.wave-form.y)>.5)){
     nodes[i]=Node(root,0.,pace,1.,0.,form.y,0.,0.,0.);
     return;
@@ -129,13 +129,11 @@ fn streaks(x:f32,w:f32,H:f32,column:f32)->f32{return 1.+.12*clamp(wander(x,w*.37
   }
   n.since+=dt;
   if(n.state==2.){
-    // It has joined the wave and holds as the tube's front wall. It breaks up into white at once, unevenly along the crest,
-    // then sinks over the seconds its least now keeps.
-    let sinking=n.since>HOLD*T; let under=clamp((n.since-HOLD*T)/max(n.least,.05),0.,1.);
-    n.whole=max(0.,n.whole-dt*(1.+1.5*lattice(vec2f(root.x/max(1.11,3.*lipDX(f32(column))),n.wave*7.))));
-    n.at+=vec3f(0.,select(0.,-.9*dt,sinking),pace.z*dt);
-    if(sinking){n.thick*=exp(-dt/(.25*n.least)); n.whole*=exp(-dt/(.17*n.least));}
-    aboves[i]=select(0.,-under,sinking);
+    // It has joined the wave: it breaks up into white at once, unevenly along the crest, and sinks.
+    n.whole=max(0.,n.whole-dt*(1.+1.5*lattice(vec2f(root.x/max(1.11,3.*lipDX(f32(column))),n.wave*7.))))*exp(-dt/(.17*SINK));
+    n.thick*=exp(-dt/(.25*SINK));
+    n.at+=vec3f(0.,-.9*dt,pace.z*dt);
+    aboves[i]=-min(1.,n.since/SINK);
     nodes[i]=n;
     return;
   }
@@ -157,7 +155,7 @@ fn streaks(x:f32,w:f32,H:f32,column:f32)->f32{return 1.+.12*clamp(wander(x,w*.37
   if(size>1e-5){n.thick+=(1.-exp(-30.*dt))*(clamp(n.water*lost*abs(across.x)/size,least,1.56*least)-n.thick);}
   let normal=select(vec3f(0.,1.,0.),turned/max(1e-6,size),size>1e-5);
   // What is left of its speed without the fall: that is what neighbours share.
-  let fall=select(vec3f(0.,G,0.),-jet,n.state==1.); let own=n.speed+fall*(n.since-dt);
+  let fall=-jet; let own=n.speed+fall*(n.since-dt);
   let hold=(1.-exp(-3.5*dt))*n.whole;
   n.speed+=hold*(.35*l.whole*(l.speed+fall*l.since-own)+.35*r.whole*(r.speed+fall*r.since-own)+.15*(front.speed+fall*front.since-own));
   // Water that catches up with the water ahead of it pushes it on. It cannot pass through.
@@ -182,10 +180,7 @@ fn streaks(x:f32,w:f32,H:f32,column:f32)->f32{return 1.+.12*clamp(wander(x,w*.37
   let rim=smoothstep(.88,1.,f32(row)/f32(ROWS-1));
   let feather=smoothstep(1.,6.,-sea.wind.y)*smoothstep(.5,1.,f32(row)/f32(ROWS-1));
   let torn=max(max(1.-l.whole,1.-r.whole),max(1.-front.whole,select(0.,1.-back.whole,back.state==n.state)));
-  // What splashes up again is torn water and air from the start, and comes apart on the way.
-  let splashing=select(0.,1.,n.state==3.);
-  n.whole=max(0.,n.whole-dt*(5.5*thin*(.25+1.5*grain)+2.6*torn*torn*thin+rim*(.3+2.4*grain)+feather*(.2+1.6*grain)
-    +splashing*(1.2+2.4*grain)));
+  n.whole=max(0.,n.whole-dt*(5.5*thin*(.25+1.5*grain)+2.6*torn*torn*thin+rim*(.3+2.4*grain)+feather*(.2+1.6*grain)));
   n.at+=n.speed*dt-.5*fall*dt*dt;
   // A thick sheet does not fold sharply.
   if(any(l.at!=was.at) && any(r.at!=was.at)){
@@ -201,26 +196,13 @@ fn streaks(x:f32,w:f32,H:f32,column:f32)->f32{return 1.+.12*clamp(wander(x,w*.37
     // own landing gives 2.5 times what its mass alone would, for it drives air into the water.
     let cells=vec2i(sea.size.xy); let cell=vec2i(place*sea.size.xy);
     if(all(cell>=vec2i(1)) && all(cell<cells-1)){
-      let blow=min(1.,.09*n.water*dx*length(n.speed-pace)*sea.size.x*sea.size.y/(sea.frame.z*sea.frame.w))*select(1.,2.5,n.state==1.);
+      let blow=min(1.,.09*n.water*dx*length(n.speed-pace)*sea.size.x*sea.size.y/(sea.frame.z*sea.frame.w))*2.5;
       for(var k=0;k<9;k++){
         let o=vec2i(k%3-1,k/3-1);
         atomicAdd(&landed[(cell.y+o.y)*cells.x+cell.x+o.x],u32(1024.*blow*select(.5,1.,k==4)));
       }
     }
-    // The jet drives the water it lands on up again, as a sheet of torn water from the landing line, nearly upright
-    // (Brucker et al. 2010), to about .6 H over still water. Its front runs ahead at 1.25 to 1.37 times the crest's speed
-    // (Erinin et al. 2023, table 3). What comes down from the splash joins the wave.
-    let reach=f32(row)/f32(ROWS-1);
-    let rise=(dropOf(P)-.2)*H*mix(.8,1.05,grain)*smoothstep(.3,.6,P)*smoothstep(.3,.7,reach)*smoothstep(.8,1.4,H);
-    if(n.state==1. && rise>.1){
-      n.state=3.; n.since=0.; n.at.y=ground; aboves[i]=0.;
-      n.speed=vec3f(.3*n.speed.x,sqrt(2.*G*rise),pace.z*(1.25+.12*grain));
-      n.whole=min(n.whole,.3);
-    } else {
-      // What splashed up goes into the wave in .2 s.
-      n.least=select(SINK,.2,n.state==3.); n.since=select(0.,HOLD*T,n.state==3.);
-      n.state=2.; n.at.y=ground; aboves[i]=0.;
-    }
+    n.state=2.; n.since=0.; n.at.y=ground; aboves[i]=0.;
   }
   nodes[i]=n;
 }`;
@@ -280,19 +262,11 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
   let out=vec3f(0.,.707,.707);
   turned+=out*(max(.12,dot(turned,out))-dot(turned,out));
   let reach=f32(cell.y)/f32(ROWS-1);
-  // Once its tip is down, the curtain turns white from the landing line up, unevenly along the crest: the lower .4 in .3 s,
-  // the rest stays clear while the tube stands and is white a second after the landing.
   let down=at(cell.x,ROWS-1);
-  let rise=select(-1.,down.since/.75,down.state>=2.);
-  let jitter=.24*(lattice(vec2f(lipX(f32(cell.x))/max(1.43,3.*lipDX(f32(cell.x))),n.wave*3.1))-.5);
-  let climb=min(rise,.4)+1.5*max(0.,rise-.8)+jitter;
-  let aerated=1.-smoothstep(climb-.18,climb,1.-reach);
   // The tip is a round bead, a little thinner.
   let thick=n.thick*(1.-.05*smoothstep(.9,1.,reach));
   textureStore(places,cell,vec4f(n.at,thick));
-  // Its end at the crest turns white only as the white climbs to it: a tear grows from white next to it.
-  let whole=n.whole*(1.-aerated);
-  textureStore(normals,cell,vec4f(normalize(turned),whole));
+  textureStore(normals,cell,vec4f(normalize(turned),n.whole));
   let flies=down.state>0.;
   // Metres along the crest to where the sheet ends, two at most: the shaders fade its last half metre, so no section ends in
   // a cut, and none hangs between two waves.
@@ -309,14 +283,11 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
   // Metres along the sheet from its tip, for the froth on it, which so rides with the water.
   var fromTip=0.;
   for(var k=ROWS-1;k>cell.y;k--){fromTip+=distance(at(cell.x,k).at,at(cell.x,k-1).at);}
-  // Where the white has climbed, the shaders draw it as landed water: white froth, never a hole.
-  textureStore(waters,cell,vec4f(lipX(f32(cell.x)),fromTip,end,max(n.state,2.*aerated)));
-  // Its height over the face it lands on, and the seconds since this row began to turn white or landed, whichever came
-  // first, below zero before: the shaders break the whitened curtain up with it into froth and spray.
-  let level=1.-reach-jitter; let passed=select(.8+(level-.4)/1.5,level,level<=.4);
-  let whitened=.75*(rise-passed);
-  let age=max(whitened,select(-1.,n.since,n.state==2.));
-  textureStore(above,cell,vec4f(aboves[cell.y*COLUMNS+cell.x],age,0.,0.));
+  // Landed rows are not painted: a flag that jumps from row to row draws a comb. The sheet fades out at the face, where
+  // the foam it made takes over.
+  textureStore(waters,cell,vec4f(lipX(f32(cell.x)),fromTip,end,min(n.state,1.)));
+  // Its height over the face it lands on, and the seconds since it landed, below zero before.
+  textureStore(above,cell,vec4f(aboves[cell.y*COLUMNS+cell.x],select(-1.,n.since,n.state==2.),0.,0.));
 }`;
 
 export function createLip(T,renderer,{common,sea,maps,landed,soft}) {
