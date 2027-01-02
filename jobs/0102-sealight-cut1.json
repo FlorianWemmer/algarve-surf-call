@@ -1,0 +1,181 @@
+{
+ "note": "Half the sun part of the grading, towards the sun",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "arr-main",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/main.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "arr-cut1",
+   "route": "arrifana?h=11&life=1&eye=side&cut=1",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/cut1.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "arr-cut0.5",
+   "route": "arrifana?h=11&life=1&eye=side&cut=0.5",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/cut0.5.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "arr-cut0.25",
+   "route": "arrifana?h=11&life=1&eye=side&cut=0.25",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/cut0.25.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "arr-cut0",
+   "route": "arrifana?h=11&life=1&eye=side&cut=0",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/cut0.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "ton-main",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/main.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "ton-cut1",
+   "route": "tonel?h=16&life=1&eye=front&cut=1",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/cut1.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "ton-cut0.5",
+   "route": "tonel?h=16&life=1&eye=front&cut=0.5",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/cut0.5.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "ton-cut0.25",
+   "route": "tonel?h=16&life=1&eye=front&cut=0.25",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/cut0.25.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "ton-cut0",
+   "route": "tonel?h=16&life=1&eye=front&cut=0",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/cut0.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "bel16-main",
+   "route": "beliche?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "bel16/main.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "bel16-cut1",
+   "route": "beliche?h=16&cut=1",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "bel16/cut1.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "bel16-cut0.5",
+   "route": "beliche?h=16&cut=0.5",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "bel16/cut0.5.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "cliff-main",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "out": "cliff/main.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "cliff-cut1",
+   "route": "zavial-point?h=15&cut=1",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "out": "cliff/cut1.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "cliff-cut0.5",
+   "route": "zavial-point?h=15&cut=0.5",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "out": "cliff/cut0.5.png",
+   "size": "1440x900",
+   "dpr": 1
+  }
+ ]
+}
