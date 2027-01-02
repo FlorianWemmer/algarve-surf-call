@@ -1,0 +1,93 @@
+[21:22:36] 33 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-limit1
+[21:22:36] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:22:36] start translate-base (translate f5dd40e8fafb)
+[21:22:36] start translate-r4n (translate f82fe7c95eec)
+[21:22:36] start translate-r5 (translate 7db458146a7f)
+[21:22:38] build f5dd40e8fafb (f5dd40e8fafb0a958e523fdc56d896d26502c7b7): page
+[21:22:38] build f82fe7c95eec (f82fe7c95eec6b9e1545a1962979f9c93f4431c3): page
+[21:22:38] build 7db458146a7f (7db458146a7f61deff732b8f8d61914edc2bf143): page
+[21:22:51] translate-r5: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:22:52] translate-r4n: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:22:53] translate-base: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:23:23] translate-r4n: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:23:37] done translate-r4n 57.7s (1/33) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:23:52] translate-base: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:23:54] start r5-meia1 (render 7db458146a7f)
+[21:24:07] done translate-base 85.6s (2/33) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:24:08] not yet: r5-meia1 lacks a shader of the guess, taken again
+[21:24:11] start r5-meia2 (render 7db458146a7f)
+[21:24:13] start r5-meia4 (render 7db458146a7f)
+[21:24:14] start r4n-meia1 (render f82fe7c95eec)
+[21:24:25] not yet: r5-meia2 lacks a shader of the guess, taken again
+[21:24:25] start r5-luz2 (render 7db458146a7f)
+[21:24:26] not yet: r5-meia4 lacks a shader of the guess, taken again
+[21:24:26] start r5-luz4 (render 7db458146a7f)
+[21:24:28] done r4n-meia1 13.4s (3/33)
+[21:24:30] start r4n-meia4 (render f82fe7c95eec)
+[21:24:37] not yet: r5-luz2 lacks a shader of the guess, taken again
+[21:24:37] start r4n-meia2 (render f82fe7c95eec)
+[21:24:38] not yet: r5-luz4 lacks a shader of the guess, taken again
+[21:24:39] translate-r5: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:24:40] start r4n-luz4 (render f82fe7c95eec)
+[21:24:41] done r4n-meia4 10.9s (4/33)
+[21:24:41] start r5-luz4 (render 7db458146a7f)
+[21:24:43] done translate-r5 124s (5/33) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:24:44] done r4n-meia2 6.5s (6/33)
+[21:24:45] start r4n-salema05 (render f82fe7c95eec)
+[21:24:48] start r4n-luz2 (render f82fe7c95eec)
+[21:24:49] done r4n-luz4 8.6s (7/33)
+[21:24:50] start r5-meia4 (render 7db458146a7f)
+[21:24:50] taken r5-luz4 9.2s, counts when the translation has its 49 programs
+[21:24:50] done r5-luz4 9.2s (8/33)
+[21:24:50] 7db458146a7f: 1 pictures of the guess count
+[21:24:50] start r5-meia2 (render 7db458146a7f)
+[21:24:52] done r5-meia2 1.8s (9/33)
+[21:24:52] start r5-meia1 (render 7db458146a7f)
+[21:24:54] done r5-meia1 1.8s (10/33)
+[21:24:54] start r5-salema05 (render 7db458146a7f)
+[21:24:54] done r4n-salema05 9.2s (11/33)
+[21:24:54] start r4n-mos2 (render f82fe7c95eec)
+[21:24:56] done r5-salema05 2s (12/33)
+[21:24:56] start r5-mos2 (render 7db458146a7f)
+[21:24:56] done r4n-luz2 7.5s (13/33)
+[21:24:56] start base-bordeira4 (render f5dd40e8fafb)
+[21:24:56] done r4n-mos2 2.4s (14/33)
+[21:24:56] start r5-bordeira4 (render 7db458146a7f)
+[21:24:59] done r5-mos2 3.1s (15/33)
+[21:24:59] start base-arr9 (render f5dd40e8fafb)
+[21:25:00] done base-bordeira4 3.7s (16/33)
+[21:25:00] start r5-arr9 (render 7db458146a7f)
+[21:25:00] start r5-luz2 (render 7db458146a7f)
+[21:25:01] done r5-bordeira4 5.2s (17/33)
+[21:25:01] start base-arrp10 (render f5dd40e8fafb)
+[21:25:04] done r5-meia4 14.5s (18/33)
+[21:25:04] start r5-arrp10 (render 7db458146a7f)
+[21:25:05] done base-arr9 5.9s (19/33)
+[21:25:05] start base-cab16 (render f5dd40e8fafb)
+[21:25:06] done base-arrp10 5s (20/33)
+[21:25:06] start r5-cab16 (render 7db458146a7f)
+[21:25:08] done r5-arrp10 3.8s (21/33)
+[21:25:08] start base-arr11 (render f5dd40e8fafb)
+[21:25:08] done r5-arr9 8.5s (22/33)
+[21:25:08] start r5-arr11 (render 7db458146a7f)
+[21:25:09] done base-cab16 3.9s (23/33)
+[21:25:09] start base-cor3.7 (render f5dd40e8fafb)
+[21:25:12] done r5-cab16 5.5s (24/33)
+[21:25:12] start r5-cor3.7 (render 7db458146a7f)
+[21:25:12] done base-arr11 4.4s (25/33)
+[21:25:12] start base-cor4.15 (render f5dd40e8fafb)
+[21:25:13] done r5-arr11 4.6s (26/33)
+[21:25:13] start r5-cor4.15 (render 7db458146a7f)
+[21:25:13] done r5-luz2 13.3s (27/33)
+[21:25:13] start base-cor4.6 (render f5dd40e8fafb)
+[21:25:18] done base-cor4.15 6s (28/33)
+[21:25:18] start r5-cor4.6 (render 7db458146a7f)
+[21:25:19] done base-cor3.7 10.9s (29/33)
+[21:25:22] done base-cor4.6 9.4s (30/33)
+[21:25:23] done r5-cor3.7 10.7s (31/33)
+[21:25:23] done r5-cor4.15 9.9s (32/33)
+[21:25:24] done r5-cor4.6 5.3s (33/33)
+[21:25:32] metrics.js: 30 pictures in 7.5 s: /Users/flo/surf-gpu-work/out/0102-veil-limit1/metrics.json
+[21:25:44] sheet.js: sheets in 11.6 s
+[21:25:49] lossless.js: 16 pictures (0 as differences) 21.2 -> 7.7 MB (36.1 %), pixels checked, in 4.0 s
+[21:25:49] 33 of 33 ok in 194 s: /Users/flo/surf-gpu-work/out/0102-veil-limit1/results.json
