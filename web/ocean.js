@@ -1879,7 +1879,8 @@ function waveMaps(T,renderer,uniforms,fine) {
       ivec2 at=ivec2(gl_FragCoord.xy);
       gl_FragColor=vec4(0.,3.1415927,9.,0.);
       if(texelFetch(crestColumns,ivec2(at.x,2),0).w<=0.) return;
-      float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, top=3.1415927, thick=9., next=9., into=0.;
+      vec2 old=texelFetch(crestColumns,ivec2(at.x,1),0).xy;
+      float D=old.y, top=3.1415927, thick=9., next=9., into=0., leaves=0., enters=0.;
       vec2 P=texelFetch(tracedPlaces,at,0).yx, T=normalize(texelFetch(sweptPlaces,at+ivec2(0,rows),0).yx+vec2(1.e-5,0.)), N=vec2(-T.y,T.x), last=vec2(0.);
       vec4 sunk=texelFetch(metPlaces,ivec2(at.x,2),0), end=texelFetch(metPlaces,ivec2(at.x,3),0);
       for(int i=0;i<parts;i++){
@@ -1892,7 +1893,8 @@ function waveMaps(T,renderer,uniforms,fine) {
         if(row<at.y && dot(b,N)>.004*D && (b.x>0. || b.y>0.)) top=min(top,max(0.,atan(b.y,b.x)));
         float den=across(-N,e), t=across(a,e)/(abs(den)<1.e-5 ? 1.e-5 : den), k=across(a,-N)/(abs(den)<1.e-5 ? 1.e-5 : den);
         if(i>0 && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D){
-          if(t<thick){ next=thick; thick=t; into=within ? 1. : 0.; } else next=min(next,t);
+          float there=n-(1.-k)*float(row-(i-1)*(rows-1)/(parts-1));
+          if(t<thick){ next=thick; enters=leaves; thick=t; leaves=there; into=within ? 1. : 0.; } else if(t<next){ next=t; enters=there; }
         }
       }
       // Light passes the landed curtain as long as there is air behind it. Towards the end of the tube, and where it is hardly open,
@@ -1900,9 +1902,12 @@ function waveMaps(T,renderer,uniforms,fine) {
       vec2 tip=texelFetch(tracedPlaces,ivec2(at.x,edge),0).xy;
       float deep=distance(texelFetch(metPlaces,ivec2(at.x,0),0).xy,tip);
       float solid=end.w*smoothstep(0.,.5*D,deep)*max(max(into,1.-smoothstep(0.,.5*D,distance(P-thick*N,end.yx))),1.-smoothstep(.03*D,.15*D,end.z));
-      // So it does towards the back of the tube, where ever less air follows before the next water. Behind it there is none at all.
-      float close=(1.-smoothstep(0.,.5*D,next-thick))*smoothstep(.2*D,.6*D,distance(P,tip.yx));
-      thick=min(9.,thick+D*max(3.*solid*solid,.4*close));
+      // So it does towards the back of the tube, where ever less air follows before the next water. Behind it there is none at all. The back
+      // is where the wall between the two is short, however small the tube. Once the lip has landed it is away from the lip's edge.
+      float back=mix(1.-smoothstep(.12,.3,abs(enters-leaves)/float(rows)),smoothstep(.2*D,.6*D,distance(P,tip.yx)),smoothstep(.9,1.05,old.x));
+      float close=(1.-smoothstep(0.,.5*D,next-thick))*back;
+      // And where the wave gives way to the sea beside it, its lip folds open.
+      thick=min(9.,thick+D*max(max(3.*solid*solid,.4*close),1.-texelFetch(crestColumns,ivec2(at.x,0),0).w));
       float f=atan(N.y,N.x), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
       // Last: how far the water over this place stands out of its plane. 0 on a face that hides nothing, so that nothing starts at once.
       float shut=texelFetch(metPlaces,ivec2(at.x,1),0).w;
@@ -11459,13 +11464,13 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     let best=null;
     for (const [top,n] of S.life.hold ? all.filter(q=>q[1]===S.life.hold[0]) : all.slice(0,6)) {
       const throwing=throwsAt(u,n), first={}; if (S.life.crumbles && throwing) continue;
-      for (let x=-36;x<=36;x+=2) for (let t=n*P+2-14;t<n*P+2+8;t+=.1) {
+      for (let x=(S.life.hold?.[2] ?? 0)-36;x<=(S.life.hold?.[2] ?? 0)+36;x+=2) for (let t=n*P+2-14;t<n*P+2+8;t+=.1) {
         const l=throwing ? throwAt(x,n,t) : null, c=throwing ? null : crestAt(x,t,n);
         if (throwing ? l && l.w>.5 && l.t>=.26 && l.t<.6 : c.white>.5 && c.steep>.2) { first[x]={t,H:throwing ? l.H : c.steep,P:l?.P}; break; }
       }
       const xs=Object.keys(first).map(Number).sort((a,b)=>a-b); if (!xs.length) continue;
       // the earliest place not too far from the middle; the shoulder is the side where the break comes later
-      const x0=xs.reduce((a,b)=>first[b].t+.02*Math.abs(b)<first[a].t+.02*Math.abs(a) ? b : a), late=w=>[4,8,12,16].reduce((q,d)=>q+Math.min(4,(first[x0+w*d]?.t ?? first[x0].t+4)-first[x0].t),0);
+      const x0=S.life.hold?.[2] ?? xs.reduce((a,b)=>first[b].t+.02*Math.abs(b)<first[a].t+.02*Math.abs(a) ? b : a), late=w=>[4,8,12,16].reduce((q,d)=>q+Math.min(4,(first[x0+w*d]?.t ?? first[x0].t+4)-first[x0].t),0);
       const way=S.life.hold?.[1] ?? (late(1)>=late(-1) ? 1 : -1), score=(throwing ? 3 : 0)+first[x0].H;
       if (!best || score>best.score) best={score,n,top,x0,way,throwing,t0:first[x0].t,H:first[x0].H,P:first[x0].P,at:first[x0].t-n*P-2,late:[late(1),late(-1)],first:xs.map(x=>[x,+(first[x].t-first[x0].t).toFixed(1)])};
     }
