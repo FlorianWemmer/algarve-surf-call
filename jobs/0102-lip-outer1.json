@@ -1,0 +1,59 @@
+{
+ "note": "The lip's outer end: the finished sheet column by column",
+ "jobs": [
+  {
+   "name": "zavial",
+   "build": "a576d77fda4b6ce3d74c33682c29ab5ebb410349",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "zavial.png",
+   "film": {
+    "frames": 16,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "tonel",
+   "build": "a576d77fda4b6ce3d74c33682c29ab5ebb410349",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "tonel.png",
+   "film": {
+    "frames": 16,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "amado",
+   "build": "a576d77fda4b6ce3d74c33682c29ab5ebb410349",
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "amado.png",
+   "film": {
+    "frames": 16,
+    "step": 80,
+    "keep": true
+   }
+  }
+ ]
+}
