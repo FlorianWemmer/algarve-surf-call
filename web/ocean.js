@@ -1762,7 +1762,7 @@ void main() {
 
 // Metres per heapTile, and the largest slope in its ba channels. r: billows, g: small lobes.
 const heapRepeat=22, heapSteep=2;
-const lobeLift=.30, heapRelief=3;
+const lobeLift=.30, heapRelief=1.5;
 const lumpShader=`
 uniform sampler2D heapTile;
 vec4 heapFroth(vec2 q){ return texture2D(heapTile,q*${(1/heapRepeat).toFixed(6)}); }
@@ -2079,18 +2079,12 @@ vec4 alongCrest(vec2 at,float rate){
         open*=1.-.10*smoothstep(.45,.85,fore);
         open*=1.-.16*foot;
         vec3 lightN=normalize(n+.65*(normalize(sunDir+vec3(0.,1.3,0.))-across)+vec3(0.,1.e-4,0.));
-        vec3 c=frothColourAt(lightN,place,heapBase,open,relit)*(.84+.30*mix(.5,.4*d.g+.6*g.g,1.-smoothstep(12.,30.,r)));
-        vec3 skyHue=sceneTint[6]/max(.001,dot(sceneTint[6],vec3(.2126,.7152,.0722)));
-        c*=mix(vec3(1.),vec3(.93,.92,.91)/skyHue,directSun*(1.-smoothstep(-.90,-.45,dot(across,sunDir))));
+        vec3 c=frothColourAt(lightN,place,heapBase,open,relit)*(.756+.27*mix(.5,.4*d.g+.6*g.g,1.-smoothstep(12.,30.,r)));
         vec2 fronts=vec2(heapPlace.x,place.y+.6*clock), tops=heapPlace.xy;
         float topness=smoothstep(.45,.85,abs(normalAt.y)), w1=1.-smoothstep(.20,.45,px), w2=1.-smoothstep(.07,.16,px);
         float clumps=.6*w1*(mix(frothNoise(fronts/.45),frothNoise(tops/.45+7.3),topness)-.5)
           +.4*w2*(mix(frothNoise(fronts/.16+3.1),frothNoise(tops/.16+5.9),topness)-.5);
         float lumped=smoothstep(-.12,.12,clumps);
-        c*=.66+.48*lumped;
-        float deep=1.-smoothstep(-1.9,-.3,(here.r-heapMean.r)/.066);
-        c=mix(c,vec3(dot(c,vec3(.2126,.7152,.0722))),.8*deep);
-        c*=1.-.50*deep*(1.-smoothstep(.60,2.,px));
         float gap=(1.-smoothstep(.15,.65,.38*jet.r+.22*b.r+.40*here.r))*(1.-smoothstep(60.,200.,r));
         alpha*=1.-(1.-smoothstep(.12,.50,body))*(.40+.35*gap);
         alpha*=mix(1.,.5+.5*lumped,1.-smoothstep(.15,.60,body));
