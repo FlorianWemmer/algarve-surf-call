@@ -1,0 +1,26 @@
+{
+ "note": "Does main itself translate",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-maincheck"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-maincheck",
+   "keep": true
+  },
+  {
+   "name": "amado-new",
+   "route": "amado?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "amado/new.png"
+  }
+ ]
+}
