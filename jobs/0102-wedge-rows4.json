@@ -1,0 +1,83 @@
+{
+ "note": "Trial: does the jump of the older wave at Zavial go when the throw map keeps four waves?",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "9f203b19d8bfddc20f3ac7b91d6583ce54807c19",
+   "keep": true
+  },
+  {
+   "build": "9f203b19d8bfddc20f3ac7b91d6583ce54807c19",
+   "name": "beach-early",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 12,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "rows4/beach-early.png"
+  },
+  {
+   "build": "9f203b19d8bfddc20f3ac7b91d6583ce54807c19",
+   "name": "beach-late",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": 2.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 8,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "rows4/beach-late.png"
+  },
+  {
+   "build": "9f203b19d8bfddc20f3ac7b91d6583ce54807c19",
+   "name": "front-early",
+   "route": "zavial-point?h=15&life=1&hold=22,1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 12,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "rows4/front-early.png"
+  },
+  {
+   "build": "9f203b19d8bfddc20f3ac7b91d6583ce54807c19",
+   "name": "front-late",
+   "route": "zavial-point?h=15&life=1&hold=22,1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 2.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 8,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "rows4/front-late.png"
+  }
+ ]
+}
