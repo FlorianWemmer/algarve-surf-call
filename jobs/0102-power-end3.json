@@ -1,0 +1,115 @@
+{
+ "note": "power: the lip's end along the crest, the nose grows over the whole passage",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-power-one-meas",
+   "keep": true
+  },
+  {
+   "name": "zav-c",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.5,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=close&edge=1",
+   "clock": "2026-12-31T12:00",
+   "out": "zav-c.png"
+  },
+  {
+   "name": "zav-f",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.5,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=face&edge=1",
+   "clock": "2026-12-31T12:00",
+   "out": "zav-f.png"
+  },
+  {
+   "name": "zav-f2",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.8,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=face&edge=1",
+   "clock": "2026-12-31T12:00",
+   "out": "zav-f2.png"
+  },
+  {
+   "name": "edge-f",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.6,
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=front&edge=1",
+   "clock": "2026-12-31T12:00",
+   "out": "edge-f.png"
+  },
+  {
+   "name": "edge-l",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.6,
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=line&edge=1",
+   "clock": "2026-12-31T12:00",
+   "out": "edge-l.png"
+  },
+  {
+   "name": "edge-c",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.4,
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=close&edge=1",
+   "clock": "2026-12-31T12:00",
+   "out": "edge-c.png"
+  },
+  {
+   "name": "edge-c2",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 1.0,
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=close&edge=1",
+   "clock": "2026-12-31T12:00",
+   "out": "edge-c2.png"
+  },
+  {
+   "name": "zav-308",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.7,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=line&n=308&x=-4&way=-1",
+   "clock": "2026-12-31T12:00",
+   "out": "zav-308.png"
+  }
+ ]
+}
