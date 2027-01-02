@@ -1,0 +1,255 @@
+{
+ "note": "Smooth: mesh and normals",
+ "defaults": {
+  "raw": "only",
+  "timeout": 400,
+  "hide": "riders,people"
+ },
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-smooth-bend-next",
+   "name": "check-next"
+  },
+  {
+   "type": "translate",
+   "name": "tr-next0",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "keep": true
+  },
+  {
+   "name": "next0-ar-side",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "route": "arrifana?h=11&life=1&eye=flank",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next0/ar-side.png"
+  },
+  {
+   "name": "next0-ar-lip",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "route": "arrifana?h=11&life=1&eye=flank",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next0/ar-lip.png"
+  },
+  {
+   "name": "next0-to-side",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "route": "tonel?h=16&life=1&eye=flank",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next0/to-side.png"
+  },
+  {
+   "name": "next0-to-lip",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "route": "tonel?h=16&life=1&eye=flank",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next0/to-lip.png"
+  },
+  {
+   "name": "next0-zp-front",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next0/zp-front.png"
+  },
+  {
+   "type": "translate",
+   "name": "tr-next",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "keep": true
+  },
+  {
+   "name": "next-ar-side",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "route": "arrifana?h=11&life=1&eye=flank",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next/ar-side.png"
+  },
+  {
+   "name": "next-ar-lip",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "route": "arrifana?h=11&life=1&eye=flank",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next/ar-lip.png"
+  },
+  {
+   "name": "next-to-side",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "route": "tonel?h=16&life=1&eye=flank",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next/to-side.png"
+  },
+  {
+   "name": "next-to-lip",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "route": "tonel?h=16&life=1&eye=flank",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next/to-lip.png"
+  },
+  {
+   "name": "next-zp-front",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next/zp-front.png"
+  },
+  {
+   "name": "next0-ar-side-code",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "route": "arrifana?h=11&life=1&eye=flank&bare=code",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next0c/ar-side.png"
+  },
+  {
+   "name": "next0-ar-lip-code",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "route": "arrifana?h=11&life=1&eye=flank&bare=code",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next0c/ar-lip.png"
+  },
+  {
+   "name": "next0-to-side-code",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "route": "tonel?h=16&life=1&eye=flank&bare=code",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next0c/to-side.png"
+  },
+  {
+   "name": "next0-to-lip-code",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "route": "tonel?h=16&life=1&eye=flank&bare=code",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next0c/to-lip.png"
+  },
+  {
+   "name": "next0-zp-front-code",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "route": "zavial-point?h=15&life=1&eye=front&bare=code",
+   "clock": "2027-01-01T15:00",
+   "at": 0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next0c/zp-front.png"
+  },
+  {
+   "name": "next-ar-side-code",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "route": "arrifana?h=11&life=1&eye=flank&bare=code",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "nextc/ar-side.png"
+  },
+  {
+   "name": "next-ar-lip-code",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "route": "arrifana?h=11&life=1&eye=flank&bare=code",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "nextc/ar-lip.png"
+  },
+  {
+   "name": "next-to-side-code",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "route": "tonel?h=16&life=1&eye=flank&bare=code",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "nextc/to-side.png"
+  },
+  {
+   "name": "next-to-lip-code",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "route": "tonel?h=16&life=1&eye=flank&bare=code",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "nextc/to-lip.png"
+  },
+  {
+   "name": "next-zp-front-code",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "route": "zavial-point?h=15&life=1&eye=front&bare=code",
+   "clock": "2027-01-01T15:00",
+   "at": 0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "nextc/zp-front.png"
+  },
+  {
+   "name": "next0-zb-film",
+   "build": "origin/gpu/0102-smooth-next0-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next0/zb-film.png",
+   "film": {
+    "frames": 90,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "next-zb-film",
+   "build": "origin/gpu/0102-smooth-next-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next/zb-film.png",
+   "film": {
+    "frames": 90,
+    "step": 33.333,
+    "keep": true
+   }
+  }
+ ]
+}
