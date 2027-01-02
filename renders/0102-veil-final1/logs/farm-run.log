@@ -1,0 +1,90 @@
+[21:13:33] 28 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-final1
+[21:13:38] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:13:38] start translate-base (translate 09918f6eddf4)
+[21:13:38] start translate-r4 (translate 9d9213656bb6)
+[21:13:38] start translate-r4four (translate 70c8b625e63d)
+[21:13:42] build 9d9213656bb6 (9d9213656bb67e40d268566a75e75aa6cbec28ec): page
+[21:13:42] build 70c8b625e63d (70c8b625e63db3054cfb6025135f543e074064ec): page
+[21:13:46] translate-base: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:13:49] translate-r4: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:13:50] translate-r4four: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:14:12] start base-famado (render 09918f6eddf4)
+[21:14:28] not yet: base-famado lacks a shader of the guess, taken again
+[21:14:30] start base-frocha (render 09918f6eddf4)
+[21:14:30] start base-fzavial (render 09918f6eddf4)
+[21:14:31] start r4-meia1 (render 9d9213656bb6)
+[21:14:32] translate-r4four: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:14:37] done translate-r4four 52.6s (1/28) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:14:37] not yet: base-frocha lacks a shader of the guess, taken again
+[21:14:37] not yet: base-fzavial lacks a shader of the guess, taken again
+[21:14:38] start r4-meia2 (render 9d9213656bb6)
+[21:14:38] not yet: r4-meia1 lacks a shader of the guess, taken again
+[21:14:45] start r4-meia4 (render 9d9213656bb6)
+[21:14:48] not yet: r4-meia2 lacks a shader of the guess, taken again
+[21:14:48] start r4four-frocha (render 70c8b625e63d)
+[21:14:49] translate-base: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:14:50] start r4four-famado (render 70c8b625e63d)
+[21:14:56] not yet: r4-meia4 lacks a shader of the guess, taken again
+[21:14:56] start base-fzavial (render 09918f6eddf4)
+[21:15:01] done translate-base 79.3s (2/28) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:15:03] done r4four-frocha 15.4s (3/28)
+[21:15:03] start r4four-kmeia (render 70c8b625e63d)
+[21:15:05] start r4-luz2 (render 9d9213656bb6)
+[21:15:08] taken base-fzavial 12.2s, counts when the translation has its 45 programs
+[21:15:08] done base-fzavial 12.2s (4/28)
+[21:15:08] 09918f6eddf4: 1 pictures of the guess count
+[21:15:08] start base-frocha (render 09918f6eddf4)
+[21:15:12] done r4four-famado 22.3s (5/28)
+[21:15:13] translate-r4: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:15:14] done base-frocha 6.3s (6/28)
+[21:15:15] start base-kmeia (render 09918f6eddf4)
+[21:15:17] done r4four-kmeia 13.6s (7/28)
+[21:15:19] taken r4-luz2 14s, counts when the translation has its 45 programs
+[21:15:22] start r4-meia2 (render 9d9213656bb6)
+[21:15:27] start r4-meia1 (render 9d9213656bb6)
+[21:15:28] done translate-r4 103.2s (8/28) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:15:28] done r4-luz2 14s (9/28)
+[21:15:28] 9d9213656bb6: 1 pictures of the guess count
+[21:15:29] done base-kmeia 13.9s (10/28)
+[21:15:32] taken r4-meia2 10.4s, counts when the translation has its 45 programs
+[21:15:32] done r4-meia2 10.4s (11/28)
+[21:15:32] 9d9213656bb6: 1 pictures of the guess count
+[21:15:33] start r4-salema05 (render 9d9213656bb6)
+[21:15:38] taken r4-meia1 10.8s, counts when the translation has its 45 programs
+[21:15:38] done r4-meia1 10.8s (12/28)
+[21:15:38] 9d9213656bb6: 1 pictures of the guess count
+[21:15:47] done r4-salema05 13.5s (13/28)
+[21:15:47] start r4-bordeira4 (render 9d9213656bb6)
+[21:15:48] start base-famado (render 09918f6eddf4)
+[21:15:49] done r4-bordeira4 2.3s (14/28)
+[21:15:49] start r4-salema15 (render 9d9213656bb6)
+[21:15:51] done r4-salema15 2.3s (15/28)
+[21:15:51] start r4-fmeia (render 9d9213656bb6)
+[21:15:57] start r4-luz4 (render 9d9213656bb6)
+[21:15:58] start r4-mos2 (render 9d9213656bb6)
+[21:15:58] done r4-fmeia 7.3s (16/28)
+[21:15:58] start r4-fmos (render 9d9213656bb6)
+[21:16:04] done base-famado 15.3s (17/28)
+[21:16:04] start r4-famado (render 9d9213656bb6)
+[21:16:04] start r4-meia4 (render 9d9213656bb6)
+[21:16:08] done r4-fmos 9.3s (18/28)
+[21:16:08] start r4-frocha (render 9d9213656bb6)
+[21:16:09] done r4-luz4 12.7s (19/28)
+[21:16:09] start r4-kmeia (render 9d9213656bb6)
+[21:16:11] done r4-famado 7.5s (20/28)
+[21:16:11] start r4-fzavial (render 9d9213656bb6)
+[21:16:11] done r4-mos2 13.7s (21/28)
+[21:16:11] start r4-cor3.7 (render 9d9213656bb6)
+[21:16:13] done r4-frocha 5.5s (22/28)
+[21:16:15] done r4-kmeia 5.9s (23/28)
+[21:16:16] start r4-cor4.6 (render 9d9213656bb6)
+[21:16:16] done r4-meia4 12.3s (24/28)
+[21:16:17] done r4-fzavial 6.2s (25/28)
+[21:16:18] start r4-cor4.15 (render 9d9213656bb6)
+[21:16:19] done r4-cor3.7 7.8s (26/28)
+[21:16:23] done r4-cor4.6 7.1s (27/28)
+[21:16:25] done r4-cor4.15 7.4s (28/28)
+[21:16:32] metrics.js: 25 pictures in 6.55 s: /Users/flo/surf-gpu-work/out/0102-veil-final1/metrics.json
+[21:16:35] sheet.js: sheets in 2.1 s
+[21:16:55] lossless.js: 26 pictures (0 as differences) 69.4 -> 28.4 MB (40.8 %), pixels checked, in 20.0 s
+[21:16:55] 28 of 28 ok in 204 s: /Users/flo/surf-gpu-work/out/0102-veil-final1/results.json
