@@ -2,21 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:52:42Z",
- "beat": "2027-01-02T14:29:24Z",
+ "beat": "2027-01-02T14:29:36Z",
  "free_gb": 198,
  "gpu_now": 0,
- "gpu_10min": 26,
- "hold": "PAUSE: update of farm.py, about two minutes",
+ "gpu_10min": 25,
+ "hold": "stopped",
  "running": [],
  "uploading": [
   {
-   "id": "0102-one-white4",
-   "up": 9,
-   "parts": 13
-  },
-  {
    "id": "0102-shade-s1",
-   "up": 0,
+   "up": 11,
    "parts": 16
   },
   {
