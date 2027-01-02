@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:04:15Z",
+ "updated": "2027-01-02T11:04:51Z",
  "disk_free_gb": 108,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T11:04:15Z",
+   "beat": "2027-01-02T11:04:51Z",
    "free_gb": 108,
-   "gpu_now": 68,
-   "gpu_10min": 54,
+   "gpu_now": 69,
+   "gpu_10min": 53,
    "hold": null
   }
  ],
@@ -18,19 +18,9 @@
    "id": "0102-sealight-try2",
    "since": "2027-01-02T11:01:53Z",
    "stage": "pictures",
-   "done": 48,
+   "done": 62,
    "total": 66,
    "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-try3",
-   "since": "2027-01-02T11:02:06Z",
-   "stage": "commit",
-   "done": 27,
-   "total": 27,
-   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
@@ -38,7 +28,7 @@
    "id": "0102-sealight-back-gate",
    "since": "2027-01-02T11:03:14Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 27,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -48,6 +38,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T11:04:21Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 135,
+   "ok": 27,
+   "total": 27,
+   "result": "27/27 ok, JOBS 6, adapter apple/metal-3, render mean 5.2 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": true,
+   "commit": "d3987c8c922ac5047d40a92f357e3ed9638b953e",
+   "id": "0102-foam-try3"
+  },
   {
    "at": "2027-01-02T11:03:16Z",
    "worker": "mac-metal-ae13",
@@ -554,19 +557,6 @@
    "uploaded": true,
    "commit": "647d2cd922c8eddd9927b20c877f66ffa1234e05",
    "id": "000-0-0-012404-xl-early-g-main"
-  },
-  {
-   "at": "2027-01-02T01:21:27Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 199,
-   "ok": 21,
-   "total": 21,
-   "result": "21/21 ok, JOBS 6, adapter apple/metal-3",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "c5d72692d752bc7461dbc9d569a6fb204a445b4f",
-   "id": "000-0-1-0001-rise-early2"
   }
  ]
 }
