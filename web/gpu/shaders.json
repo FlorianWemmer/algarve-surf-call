@@ -1,4 +1,4 @@
-{"source":"cbfb1008541c2e64",
+{"source":"9e6f222300e9505b",
 "parts":[
 "struct Froth_g0\n{\nover_0:f32,\nthick_0:f32,\nheight_0:f32,\nlump_0:f32,\ngrain_0:f32,\n};",
 "struct GlobalParams_std140_g8\n{\n@align(16)finerMoving_0:vec2<f32>,\n@align(16)viewMatrix_0:_MatrixStorage_float4x4std140_g0,\n@align(16)cameraPosition_0:vec3<f32>,\n@align(16)sceneTint_0:_Array_std140_vectorx3Cfloatx2C3x3E13_g0,\n@align(16)groundVP_0:_Array_std140_matrixx3Cfloatx2C4x2C4x3E2_g0,\n@align(16)swellVP_0:_MatrixStorage_float4x4std140_g0,\n@align(16)swellCast_0:f32,\n@align(16)sunDir_0:vec3<f32>,\n@align(4)directSun_0:f32,\n@align(16)clock_0:f32,\n};",
