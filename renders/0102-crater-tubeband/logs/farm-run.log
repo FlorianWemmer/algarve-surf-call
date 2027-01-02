@@ -1,0 +1,60 @@
+[20:40:48] 13 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-tubeband
+[20:40:48] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:40:48] start auto-translate-1024ffa8cd6c (translate 1024ffa8cd6c)
+[20:40:48] start auto-translate-61f18ff3a2c7 (translate 61f18ff3a2c7)
+[20:40:48] start auto-translate-d81339f2147e (translate d81339f2147e)
+[20:40:52] auto-translate-d81339f2147e: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:40:52] auto-translate-61f18ff3a2c7: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:40:52] auto-translate-1024ffa8cd6c: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:40:55] start wait-105 (render 1024ffa8cd6c)
+[20:40:55] start light-105 (render d81339f2147e)
+[20:40:56] start strip-105 (render 61f18ff3a2c7)
+[20:40:56] start strip-95 (render 61f18ff3a2c7)
+[20:41:06] auto-translate-1024ffa8cd6c: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:41:08] not yet: wait-105 lacks a shader of the guess, taken again
+[20:41:08] start wait-105 (render 1024ffa8cd6c)
+[20:41:09] not yet: strip-105 lacks a shader of the guess, taken again
+[20:41:09] start wait-110 (render 1024ffa8cd6c)
+[20:41:10] auto-translate-61f18ff3a2c7: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:41:11] not yet: light-105 lacks a shader of the guess, taken again
+[20:41:11] start strip-105 (render 61f18ff3a2c7)
+[20:41:11] not yet: strip-95 lacks a shader of the guess, taken again
+[20:41:11] start strip-95 (render 61f18ff3a2c7)
+[20:41:16] start strip-100 (render 61f18ff3a2c7)
+[20:41:16] taken wait-105 8.2s, counts when the translation has its 45 programs
+[20:41:16] start wait-115 (render 1024ffa8cd6c)
+[20:41:18] taken wait-110 8.6s, counts when the translation has its 45 programs
+[20:41:18] start wait-120 (render 1024ffa8cd6c)
+[20:41:18] taken wait-115 2.2s, counts when the translation has its 45 programs
+[20:41:18] start wait-125 (render 1024ffa8cd6c)
+[20:41:18] taken strip-95 7.6s, counts when the translation has its 44 programs
+[20:41:18] start wait-130 (render 1024ffa8cd6c)
+[20:41:19] taken strip-105 8.1s, counts when the translation has its 44 programs
+[20:41:20] taken wait-120 2.2s, counts when the translation has its 45 programs
+[20:41:21] taken wait-125 2.3s, counts when the translation has its 45 programs
+[20:41:21] done auto-translate-1024ffa8cd6c 32s (1/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:41:21] done wait-105 8.2s (2/13)
+[20:41:21] done wait-110 8.6s (3/13)
+[20:41:21] done wait-115 2.2s (4/13)
+[20:41:21] done wait-120 2.2s (5/13)
+[20:41:21] done wait-125 2.3s (6/13)
+[20:41:21] 1024ffa8cd6c: 5 pictures of the guess count
+[20:41:21] taken wait-130 2.5s, counts when the translation has its 45 programs
+[20:41:21] done wait-130 2.5s (7/13)
+[20:41:21] 1024ffa8cd6c: 1 pictures of the guess count
+[20:41:22] done auto-translate-61f18ff3a2c7 32.8s (8/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:41:22] done strip-95 7.6s (9/13)
+[20:41:22] done strip-105 8.1s (10/13)
+[20:41:22] 61f18ff3a2c7: 2 pictures of the guess count
+[20:41:24] taken strip-100 7.7s, counts when the translation has its 44 programs
+[20:41:24] done strip-100 7.7s (11/13)
+[20:41:24] 61f18ff3a2c7: 1 pictures of the guess count
+[20:41:33] auto-translate-d81339f2147e: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:41:38] start light-105 (render d81339f2147e)
+[20:41:44] done auto-translate-d81339f2147e 54.9s (12/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:41:46] taken light-105 7.4s, counts when the translation has its 44 programs
+[20:41:46] done light-105 7.4s (13/13)
+[20:41:46] d81339f2147e: 1 pictures of the guess count
+[20:41:48] metrics.js: 10 pictures in 1.21 s: /Users/flo/surf-gpu-work/out/0102-crater-tubeband/metrics.json
+[20:41:52] sheet.js: sheets in 3.6 s
+[20:41:52] 13 of 13 ok in 64 s: /Users/flo/surf-gpu-work/out/0102-crater-tubeband/results.json
