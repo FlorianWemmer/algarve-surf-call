@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:39:17Z",
+ "updated": "2027-01-02T14:39:52Z",
  "disk_free_gb": 195,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:39:17Z",
+   "beat": "2027-01-02T14:39:52Z",
    "free_gb": 195,
-   "gpu_now": 13,
-   "gpu_10min": 27,
+   "gpu_now": 55,
+   "gpu_10min": 28,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-striplip-11",
    "since": "2027-01-02T14:38:24Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 14,
    "total": 17,
    "large": false,
    "exclusive": false,
@@ -38,18 +38,8 @@
    "id": "0102-shade-wide1",
    "since": "2027-01-02T14:38:27Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 11,
    "total": 31,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0102-strip-18",
-   "since": "2027-01-02T14:38:51Z",
-   "stage": "pictures",
-   "done": 1,
-   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -58,7 +48,7 @@
    "id": "0102-one-white12",
    "since": "2027-01-02T14:39:03Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -80,14 +70,14 @@
  ],
  "uploading": [
   {
-   "id": "0102-closeout-peel2",
-   "up": 113,
-   "parts": 122,
+   "id": "000-0102-strip-18",
+   "up": 0,
+   "parts": 1,
    "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-white-film2",
-   "up": 0,
+   "up": 5,
    "parts": 52,
    "worker": "mac-metal-ae13"
   },
@@ -411,6 +401,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T14:39:39Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 48,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0102-strip-18"
+  },
   {
    "at": "2027-01-02T14:38:31Z",
    "worker": "mac-metal-ae13",
@@ -882,18 +884,6 @@
    "parts": 91,
    "uploaded": false,
    "id": "0102-white-four1"
-  },
-  {
-   "at": "2027-01-02T14:22:13Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 256,
-   "ok": 2,
-   "total": 8,
-   "result": "2/8 ok, JOBS 5, adapter apple/metal-3, render mean 20.7 s; check: gpu/0102-one-body NOT ok",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 30,
-   "uploaded": false,
-   "id": "0102-crater-body4"
   }
  ]
 }
