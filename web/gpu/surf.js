@@ -373,29 +373,28 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   let eye=(sea.view*vec4f(d.at,1.)).xyz;
   if(eye.z>-.6){return v;}
   let mist=d.size<0.;
-  // Drawn out along its way it covers more and hides less: mist far, along the way the wind takes it, drops only
-  // the fastest, and short. Every drop drawn out over a twenty-fifth of a second, the spray of a landing stood as
-  // straight needles 15 to 20 times as long as wide (cinema critic, phone-05, 1 Jan 2027), where it is clumps and
-  // sheets coming apart into drops, streaked only where a drop flies fast.
-  let fast=smoothstep(5.,11.,length(d.speed));
-  let moved=(sea.view*vec4f(d.speed,0.)).xyz*select(max(sea.size.w,.04)*mix(.35,1.,fast),.15,mist);
+  // Drawn out along its way it covers more and hides less: mist far, along the way the wind takes it, drops by the shutter.
+  let moved=(sea.view*vec4f(d.speed,0.)).xyz*select(sea.size.w,.15,mist);
   let pace=moved.xy-eye.xy*moved.z/eye.z;
   let long=length(pace);
   let way=select(vec2f(0.,1.),pace/max(long,1e-5),long>1e-5);
   let metre=.5*sea.lip.z*sea.projection[1][1]/-eye.z;
   // Mist spreads as it dilutes: its cover falls with the area it takes.
   let grown=select(1.,1.+.9*(1.-clamp(d.left/max(.1,sea.sky.w),0.,1.)),mist);
-  // A parcel of water breaks up into drops of at most 1.2 cm, finer the longer they fly. It is drawn as a streak as wide as
-  // its water at first and twice that after a second. Its cover is what its drops hide of it.
+  // A parcel of water breaks up into drops of at most 1.2 cm, finer the longer they fly, which spread to three times its width
+  // in a second. Its cover is what its drops hide of it.
   let flown=DROP_LIFE-d.left; let parted=min(1.,flown);
   let fine=min(d.size,.012)*mix(.45,1.,exp(-1.5*flown));
-  var radius=select(.62*d.size*(1.+parted),abs(d.size)*grown,mist);
-  let hides=min(1.,d.size/max(fine,1e-4)/((1.+parted)*(1.+parted)));
+  let spread=1.+2.*parted;
+  var radius=select(.62*d.size*spread,abs(d.size)*grown,mist);
+  let hides=min(1.,d.size/max(fine,1e-4)/(spread*spread));
   let wide=radius*metre; let least=.62;
   let thin=min(1.,wide/least);
   radius=max(radius,least/metre);
-  // A drop's streak is at most six times as long as it is wide.
-  let streak=select(min(long,6.*radius),long,mist);
+  // Drops stay nearly round.
+  let streak=select(min(long,radius),long,mist);
+  // Seen close, a parcel is this many drops across its half, 2 cm and at least 1.5 pixels apart.
+  let parts=select(min(radius/.02,wide/1.5),0.,mist);
   // In the shadow of the wave or of the lip a drop is a clear bead of water: it shows what lies behind
   // it, so it fades there: no black speck on sunlit foam, no white one in the dark of a tube. Mist is a cloud and stays.
   let q=sea.shade*vec4f(d.at,1.); let s=q.xyz*.5+.5;
@@ -414,25 +413,30 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   v.above=(d.at.y-ground+dot(sea.view[1].xyz,vec3f(offset,0.)))/max(radius,.02);
   let away=length(eye);
   let sun=sea.sun.w*mix(.5,1.,lit);
-  v.look=vec4f(cover,select(.45*parted,1.,mist),f32(hash(i)&1023u)/1023.,1.-exp(-away*sea.haze.w));
+  v.look=vec4f(cover,parts,f32(hash(i)&1023u)/1023.,1.-exp(-away*sea.haze.w));
   let look=normalize(transpose(mat3x3f(sea.view[0].xyz,sea.view[1].xyz,sea.view[2].xyz))*eye);
   // Its top and its rim are bright.
   let open=mix(.72,1.,smoothstep(-.1,.5*max(.6,sea.wind.z),d.at.y-ground))*(.86+.28*f32(hash(i+77u)&255u)/255.);
-  v.light=vec4f(scattered(look,sun)*open*select(1.12,1.,mist),smoothstep(1.5,5.,wide));
+  v.light=vec4f(scattered(look,sun)*open*select(1.12,1.,mist),half.y/half.x);
   return v;
 }
 @fragment fn fragment(v:V)->@location(0) vec4f{
   let r=dot(v.p,v.p);
   if(r>1.){discard;}
-  // Water just thrown is ragged and full of holes. As its drops part, and in mist, it comes apart in filaments along its
-  // way (v.p.y), not in round puffs.
-  let mist=v.look.y>.5; let parted=select(min(1.,v.look.y/.45),1.,mist);
-  let q=v.p*mix(vec2f(2.3),vec2f(6.,1.),parted)+v.look.z*vec2f(61.,37.);
-  let torn=mix(lattice(q)*.62+lattice(q*2.7+9.)*.38,lattice(q),.75*parted);
-  let drop=1.-smoothstep(.35,1.,r+1.1*v.light.a*(torn-.42));
-  let wisp=(1.-r)*smoothstep(.25,.75,torn);
-  let soft=mix(drop,wisp,parted);
-  let a=min(1.,v.look.x*soft)*smoothstep(-.15,.55,v.above);
+  var a=v.look.x;
+  if(v.look.y==0.){
+    // Mist comes apart in filaments along its way (v.p.y), not in round puffs.
+    a*=(1.-r)*smoothstep(.25,.75,lattice(v.p*vec2f(6.,1.)+v.look.z*vec2f(61.,37.)));
+  }else if(v.look.y<1.){
+    a*=1.-smoothstep(.35,1.,r);
+  }else{
+    // Round drops, at most one in each cell, each of its own size and place, fewer where the parcel hides less.
+    let q=v.p*v.look.y*vec2f(1.,v.light.a)+v.look.z*vec2f(61.,37.); let cell=vec2u(vec2i(floor(q))+vec2i(4000));
+    let h=vec4f(unpack4x8unorm(hash(cell.x+hash(cell.y)))); let size=.18+.24*h.z*h.z;
+    let off=fract(q)-.5-(.5-size)*(2.*h.xy-1.);
+    a=step(h.w,a)*(1.-smoothstep(.6*size,size,length(off)));
+  }
+  a*=smoothstep(-.15,.55,v.above);
   let c=mix(v.light.rgb,sea.haze.rgb,v.look.w);
   return vec4f(c*a,a);
 }`;
