@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:57:01Z",
- "free_gb": 158,
- "gpu_now": 28,
+ "beat": "2027-01-02T17:57:40Z",
+ "free_gb": 157,
+ "gpu_now": 36,
  "gpu_10min": 51,
  "hold": null,
  "running": [
@@ -18,19 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-veil-check14",
-   "since": "2027-01-02T17:55:26Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-smooth-cells1",
    "since": "2027-01-02T17:56:31Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 13,
    "total": 29,
    "large": false,
    "exclusive": false
@@ -38,8 +29,8 @@
   {
    "id": "0102-crater-next6b",
    "since": "2027-01-02T17:56:34Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
@@ -48,9 +39,18 @@
    "id": "0102-veil-gate14",
    "since": "2027-01-02T17:56:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 10,
    "total": 67,
    "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-outer2",
+   "since": "2027-01-02T17:57:02Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
    "exclusive": false
   }
  ],
@@ -579,6 +579,11 @@
    "id": "0102-lip-outer1",
    "up": 0,
    "parts": 6
+  },
+  {
+   "id": "0102-veil-check14",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
