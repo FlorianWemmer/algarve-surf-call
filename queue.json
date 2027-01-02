@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:02:18Z",
+ "updated": "2027-01-02T00:02:51Z",
  "disk_free_gb": 148,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:02:18Z",
+   "beat": "2027-01-02T00:02:51Z",
    "free_gb": 148,
-   "gpu_now": 50,
-   "gpu_10min": 54,
+   "gpu_now": 89,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
@@ -48,7 +48,7 @@
    "id": "000-0-1-2355-early-approach",
    "since": "2027-01-01T23:58:43Z",
    "stage": "pictures",
-   "done": 88,
+   "done": 90,
    "total": 90,
    "large": true,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-1-2357-cinema-eyes5",
    "since": "2027-01-02T00:01:55Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -76,6 +76,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0-1-0005-lip-arc2",
+   "kind": "pictures",
+   "total": 41,
+   "pictures": 41,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "000-0-2300-shoulder-cuts2",
    "kind": "other",
@@ -266,30 +277,6 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-2335-tube-open",
-   "up": 22,
-   "parts": 26,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-0-233720-xl-ride-grade-m",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-2339-translate-film-ride4",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-2340-ride-films-before",
-   "up": 0,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-0-234753-xl-lip-cav2",
    "up": 0,
    "parts": 1,
@@ -455,7 +442,8 @@
    "result": "5/5 ok, JOBS 6, adapter apple/metal-3, render mean 23.9 s",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b85bb6368c2b3ae2a188a2376f57f22ae74609eb",
    "id": "000-0-1-2340-ride-films-before"
   },
   {
@@ -467,7 +455,8 @@
    "result": "52/52 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s",
    "failed": null,
    "parts": 26,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "f23bf97981301b9efb336a43854af7265a7227c8",
    "id": "000-0-1-2335-tube-open"
   },
   {
@@ -505,7 +494,8 @@
    "result": "1/1 ok, JOBS 6, adapter ?/?",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "4b8b46ab9a31c75e49d2e015a03fc084045b9cc0",
    "id": "000-0-1-2339-translate-film-ride4"
   },
   {
@@ -530,7 +520,8 @@
    "result": "1/1 ok, JOBS 6, adapter ?/?",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "528959b74fc97b1d69b885138c561cd8afd82af7",
    "id": "000-0-0-233720-xl-ride-grade-m"
   },
   {
