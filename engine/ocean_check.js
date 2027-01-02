@@ -36,6 +36,14 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
       assert.ok([...eye,...look,lens].every(Number.isFinite) && lens>5 && lens<100 && Math.hypot(...eye.map((v,i)=>v-look[i]))>.5,`${shot.name} at ${u}: ${eye} to ${look}`);
     }
   }
+  // Who falls is seen from his own head until .3 s before it, never in it; a film never cuts to a shot under 1.5 s.
+  for (let turn=0;turn<40;turn++) for (let time=2;time<=15;time+=.25) for (const end of ['fall','off','kick']) {
+    const shots=reelAt({...set,rides:[ride(time,end)]},turn), falls=end!=='kick';
+    for (const s of shots) {
+      assert.ok(s.length>=1.5,`turn ${turn}, a ride of ${time} s (${end}): ${s.name} lasts ${s.length.toFixed(2)} s`);
+      if (falls && (s.name==='eyes' || s.name==='nose')) assert.ok(s.start+s.length*s.pace<=time-.29,`turn ${turn}, a fall after ${time} s: ${s.name} until ${(s.start+s.length*s.pace).toFixed(2)} s`);
+    }
+  }
   // A round without a single shot (here: no view works anywhere, and only Tonel has a wave) goes on to the next beach
   // instead of cutting to no shot, which stopped the drawing loop (1 Jan 2027); with no shot anywhere the curtain stays
   // closed, after one look round the coast.
