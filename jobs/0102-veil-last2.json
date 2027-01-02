@@ -1,0 +1,38 @@
+{
+ "note": "Veil: the calm ideal of the version that ships",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "name": "ideal-late",
+   "build": "origin/gpu/0102-veil-cam-four",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "ideal/late.png"
+  },
+  {
+   "name": "ideal-early",
+   "build": "origin/gpu/0102-veil-cam-four",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "ideal/early.png"
+  }
+ ]
+}
