@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:42:58Z",
+ "beat": "2027-01-02T00:43:45Z",
  "free_gb": 132,
- "gpu_now": 79,
- "gpu_10min": 65,
+ "gpu_now": 61,
+ "gpu_10min": 63,
  "hold": null,
  "running": [
   {
@@ -48,7 +48,7 @@
    "id": "007dn-holes-proof",
    "since": "2027-01-02T00:40:06Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 21,
    "total": 43,
    "large": false,
    "exclusive": false
@@ -57,7 +57,7 @@
    "id": "000-0045-aerial-split",
    "since": "2027-01-02T00:41:55Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 23,
    "total": 49,
    "large": false,
    "exclusive": false
