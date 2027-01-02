@@ -2,46 +2,58 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T19:11:00Z",
- "free_gb": 168,
- "gpu_now": 25,
- "gpu_10min": 28,
+ "beat": "2027-01-02T19:11:34Z",
+ "free_gb": 167,
+ "gpu_now": 28,
+ "gpu_10min": 26,
  "hold": null,
  "running": [
   {
-   "id": "0102-veil-ends4",
-   "since": "2027-01-02T19:08:34Z",
-   "stage": "shaders",
-   "done": 14,
-   "total": 14,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-mapcheck1",
-   "since": "2027-01-02T19:08:56Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-strip-114",
-   "since": "2027-01-02T19:10:12Z",
+   "id": "000-sealight-cut6",
+   "since": "2027-01-02T19:11:01Z",
    "stage": "pictures",
-   "done": 2,
-   "total": 6,
+   "done": 1,
+   "total": 35,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-read7",
+   "since": "2027-01-02T19:11:01Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-smooth-rim3",
+   "since": "2027-01-02T19:11:08Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-body2",
+   "since": "2027-01-02T19:11:08Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-weld11",
+   "since": "2027-01-02T19:11:23Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "0102-lip-edge7",
-   "up": 0,
-   "parts": 1
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
