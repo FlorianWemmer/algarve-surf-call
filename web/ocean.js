@@ -3373,7 +3373,7 @@ function finish(T,renderer,fine) {
         meters.reverse();
       }
       metered=now;
-      develop.uniforms.occlusion.value=view ? .70 : 0;
+      develop.uniforms.occlusion.value=view && !/[?&]flat=1/.test(location.hash) ? .70 : 0;
       hollowed=!!view;
       if (view && !age) {
         const u=occlude.uniforms, m=view.matrixWorld.elements;
