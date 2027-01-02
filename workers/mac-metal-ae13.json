@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:04:28Z",
+ "beat": "2027-01-02T18:05:08Z",
  "free_gb": 157,
- "gpu_now": 55,
- "gpu_10min": 38,
+ "gpu_now": 5,
+ "gpu_10min": 35,
  "hold": null,
  "running": [
   {
@@ -18,19 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "000-0102-strip-88",
-   "since": "2027-01-02T18:02:53Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-white-line2",
    "since": "2027-01-02T18:03:42Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "commit",
+   "done": 7,
    "total": 7,
    "large": false,
    "exclusive": false
@@ -38,32 +29,40 @@
   {
    "id": "0102-crater-tip2",
    "since": "2027-01-02T18:03:44Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "commit",
+   "done": 6,
    "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-smooth-cells2",
+   "since": "2027-01-02T18:04:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 22,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-under10",
+   "since": "2027-01-02T18:05:03Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 9,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-closeout-next4-meet",
-   "up": 6,
-   "parts": 13
-  },
-  {
-   "id": "0102-veil-check10",
+   "id": "000-0102-strip-88",
    "up": 0,
    "parts": 1
   },
   {
-   "id": "0102-camera-dive2",
-   "up": 0,
-   "parts": 4
-  },
-  {
    "id": "0102-strip-60",
-   "up": 0,
+   "up": 3,
    "parts": 23
   },
   {

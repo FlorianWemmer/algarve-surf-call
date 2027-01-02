@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T18:04:28Z",
+ "updated": "2027-01-02T18:05:08Z",
  "disk_free_gb": 157,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T18:04:28Z",
+   "beat": "2027-01-02T18:05:08Z",
    "free_gb": 157,
-   "gpu_now": 55,
-   "gpu_10min": 38,
+   "gpu_now": 5,
+   "gpu_10min": 35,
    "hold": null
   }
  ],
@@ -25,20 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0102-strip-88",
-   "since": "2027-01-02T18:02:53Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-white-line2",
    "since": "2027-01-02T18:03:42Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "commit",
+   "done": 7,
    "total": 7,
    "large": false,
    "exclusive": false,
@@ -47,26 +37,35 @@
   {
    "id": "0102-crater-tip2",
    "since": "2027-01-02T18:03:44Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "commit",
+   "done": 6,
    "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-smooth-cells2",
+   "since": "2027-01-02T18:04:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 22,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-under10",
+   "since": "2027-01-02T18:05:03Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 9,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-smooth-cells2",
-   "kind": "pictures",
-   "total": 21,
-   "pictures": 21,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-white-heap8",
    "kind": "pictures",
@@ -92,26 +91,14 @@
  ],
  "uploading": [
   {
-   "id": "0102-closeout-next4-meet",
-   "up": 6,
-   "parts": 13,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-veil-check10",
+   "id": "000-0102-strip-88",
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-camera-dive2",
-   "up": 0,
-   "parts": 4,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-strip-60",
-   "up": 0,
+   "up": 3,
    "parts": 23,
    "worker": "mac-metal-ae13"
   },
@@ -700,6 +687,18 @@
  ],
  "done": [
   {
+   "at": "2027-01-02T18:04:44Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 111,
+   "ok": 2,
+   "total": 5,
+   "result": "2/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0102-strip-88"
+  },
+  {
    "at": "2027-01-02T18:04:13Z",
    "worker": "mac-metal-ae13",
    "seconds": 108,
@@ -1175,18 +1174,6 @@
    "uploaded": true,
    "commit": "aad386ba15417932ba7ecd79e715c2a82bd3a118",
    "id": "000-0102-strip-78"
-  },
-  {
-   "at": "2027-01-02T17:43:12Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 204,
-   "ok": 0,
-   "total": 0,
-   "result": "check: gpu/0102-smooth-stay ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-smooth-stay4"
   }
  ]
 }
