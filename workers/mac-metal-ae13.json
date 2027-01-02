@@ -2,44 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:47:27Z",
+ "beat": "2027-01-02T16:48:08Z",
  "free_gb": 159,
- "gpu_now": 29,
- "gpu_10min": 31,
+ "gpu_now": 35,
+ "gpu_10min": 32,
  "hold": null,
  "running": [
-  {
-   "id": "0102-veil-check10",
-   "since": "2027-01-02T16:45:34Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-next4-above",
-   "since": "2027-01-02T16:45:34Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-next4-meet",
-   "since": "2027-01-02T16:45:34Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-white-ribbon1",
    "since": "2027-01-02T16:46:22Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 7,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -48,7 +21,7 @@
    "id": "0102-strip-60",
    "since": "2027-01-02T16:47:05Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -57,8 +30,17 @@
    "id": "0102-camera-dive2",
    "since": "2027-01-02T16:47:05Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 28,
    "total": 37,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-closeout-early",
+   "since": "2027-01-02T16:47:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false
   }
@@ -66,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-striplip-17",
-   "up": 7,
+   "up": 15,
    "parts": 17
   },
   {
@@ -633,6 +615,21 @@
    "id": "0102-wedge-net1",
    "up": 0,
    "parts": 3
+  },
+  {
+   "id": "0102-closeout-next4-above",
+   "up": 0,
+   "parts": 14
+  },
+  {
+   "id": "0102-closeout-next4-meet",
+   "up": 0,
+   "parts": 13
+  },
+  {
+   "id": "0102-veil-check10",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
