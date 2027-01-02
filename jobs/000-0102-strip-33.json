@@ -1,0 +1,56 @@
+{
+ "defaults": {
+  "raw": "only",
+  "timeout": 900,
+  "hide": "sky,land,heap,spray,riders,people"
+ },
+ "note": "Strip: the slit at Bordeira and Cordoama, in loud colour",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "name": "bordeira-1",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "size": "1440x900",
+   "dpr": 1,
+   "clock": "2026-12-31T11:00",
+   "route": "bordeira?h=11&life=1&hold=22,1&cam=0,75,50,0,0,-45,56",
+   "at": 1.5,
+   "out": "bordeira-1.png"
+  },
+  {
+   "name": "bordeira-6",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "size": "1440x900",
+   "dpr": 1,
+   "clock": "2026-12-31T11:00",
+   "route": "bordeira?h=11&life=1&hold=22,1&cam=0,75,50,0,0,-45,56",
+   "at": 6.5,
+   "out": "bordeira-6.png"
+  },
+  {
+   "name": "cordoama-4",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "size": "1440x900",
+   "dpr": 1,
+   "clock": "2026-12-31T11:00",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=0,75,50,0,0,-45,56",
+   "at": 4,
+   "out": "cordoama-4.png"
+  },
+  {
+   "name": "bordeira-front",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "size": "1440x900",
+   "dpr": 1,
+   "clock": "2026-12-31T11:00",
+   "route": "bordeira?h=11&life=1&hold=22,1&cam=25,3.2,10,25,0.6,-8,50",
+   "at": 4.3,
+   "out": "bordeira-front.png"
+  }
+ ]
+}
