@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:04:48Z",
+ "beat": "2027-01-02T21:05:25Z",
  "free_gb": 161,
- "gpu_now": 18,
- "gpu_10min": 42,
+ "gpu_now": 46,
+ "gpu_10min": 41,
  "hold": null,
  "running": [
   {
@@ -21,17 +21,8 @@
    "id": "000-0102-strip-131",
    "since": "2027-01-02T21:02:46Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 8,
    "total": 13,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-closes",
-   "since": "2027-01-02T21:03:00Z",
-   "stage": "pictures",
-   "done": 7,
-   "total": 8,
    "large": false,
    "exclusive": false
   },
@@ -39,7 +30,7 @@
    "id": "0102-white-closes2",
    "since": "2027-01-02T21:03:00Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -48,21 +39,18 @@
    "id": "0102-white-closes3",
    "since": "2027-01-02T21:03:18Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 2,
    "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-bandsum",
-   "since": "2027-01-02T21:03:30Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-white-closes",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
