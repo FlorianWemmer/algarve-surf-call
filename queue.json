@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T14:19:34Z",
+ "updated": "2027-01-02T14:20:11Z",
  "disk_free_gb": 202,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:52:42Z",
-   "beat": "2027-01-02T14:19:34Z",
+   "beat": "2027-01-02T14:20:11Z",
    "free_gb": 202,
-   "gpu_now": 40,
+   "gpu_now": 14,
    "gpu_10min": 45,
    "hold": null
   }
@@ -35,20 +35,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-veil-t7",
-   "since": "2027-01-02T14:17:50Z",
-   "stage": "commit",
-   "done": 25,
-   "total": 25,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-body4",
    "since": "2027-01-02T14:17:57Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 7,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "0102-shade-still1",
    "since": "2027-01-02T14:18:34Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 56,
    "large": false,
    "exclusive": false,
@@ -99,18 +89,6 @@
   }
  ],
  "uploading": [
-  {
-   "id": "0102-one-white1",
-   "up": 7,
-   "parts": 13,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-shade-e4",
-   "up": 0,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-wedge-one-now-r",
    "up": 0,
@@ -400,6 +378,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-veil-t7",
+   "up": 0,
+   "parts": 3,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -407,6 +391,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T14:19:46Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 116,
+   "ok": 25,
+   "total": 25,
+   "result": "25/25 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "0102-veil-t7"
+  },
   {
    "at": "2027-01-02T14:18:41Z",
    "worker": "mac-metal-ae13",
@@ -878,18 +874,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-veil-pack"
-  },
-  {
-   "at": "2027-01-02T13:49:17Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 140,
-   "ok": 9,
-   "total": 9,
-   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 13.7 s",
-   "failed": null,
-   "parts": 37,
-   "uploaded": false,
-   "id": "0102-crater-body2"
   }
  ]
 }
