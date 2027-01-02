@@ -9952,8 +9952,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       shots.set(key,shot={look:found.look,...found.shot});
     }
     const x=shot.x+lateral, z=shot.z+29-offset, c=Math.cos(bearing), s=Math.sin(bearing);
-    return {x:place.x+c*x-s*z,z:place.z+s*x+c*z,r:Math.hypot(shot.axis,shot.height),yaw:shot.look.turn-bearing,
-            pitch:Math.atan2(shot.height,shot.axis),shift:S.mode==='still' ? shot.shift : .5,key,home:true};
+    return {x:place.x+c*x-s*z,z:place.z+s*x+c*z,r:Math.hypot(shot.axis,shot.height)*(S.pose?.[1] ?? 1),yaw:shot.look.turn-bearing,
+            pitch:S.pose?.[0] ?? Math.atan2(shot.height,shot.axis),shift:S.mode==='still' ? shot.shift : .5,key,home:true};
   }
   $('toCoast').onclick = () => { if (S.overview) resetCamera(); else showRegion(); };
   function resetCamera() {
@@ -9991,6 +9991,62 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const at={x:beach.x+c*x-s*z,z:beach.z+s*x+c*z}, run=Math.max(.5,flat*reach), up=eye[1]-Math.max(0,floorAt(at.x,at.z));
     return {...at,r:Math.max(2,Math.hypot(run,up)),yaw:Math.atan2(-d[0],-d[2])-bearing,pitch:clamp(Math.atan2(up,run),0,Math.PI/2-.001),shift:.5};
   }
+  // Measurement only, never for main: log=1 tells per picture of the film where the camera is and what it sees, survey=N the rides of N rounds.
+  const filmWord=name=>new URLSearchParams(location.hash.split('?')[1]).get(name), notes={frames:[],sets:[]};
+  const r2=v=>v==null ? null : Math.round(100*v)/100;
+  function filmNote() {
+    if (!filmWord('log')) return;
+    camera.updateMatrixWorld(true);
+    const f=cinema.last, m=camera.matrixWorldInverse.elements, e=camera.position;
+    if (!f) return;
+    const see=p=>{ const q=new T.Vector3(...p).applyMatrix4(camera.matrixWorldInverse), d=-q.z; if (d<camera.near) return null; q.applyMatrix4(camera.projectionMatrix); return [q.x,q.y,d]; };
+    const inside=q=>q && Math.abs(q[0])<1 && Math.abs(q[1])<1;
+    const s=f.surfer, out={n:f.name,t:r2(f.t),c:r2(uniforms.clock.value),u:r2(f.u),e:e.toArray().map(r2),l:f.look.map(r2),w:r2(f.water),h:r2(f.hidden),fov:r2(camera.fov),tilt:r2(Math.atan2(m[4],m[5])*180/Math.PI),pitch:r2(Math.asin(Math.max(-1,Math.min(1,-m[6])))*180/Math.PI)};
+    if (s?.on && s.y!=null) {
+      const body=[[0,.1,0],[0,.5*s.stands+.3,0],[0,1.45*s.stands+.35,0]].map(a=>see(s.on(...a)));
+      out.body=body.map(q=>+!!inside(q)).join(''); out.at=body[1]?.map(r2);
+      // the board's outline on the picture, as a share of it
+      const B=boardKinds[f.who?.kind] ?? {long:1,wide:1}, poly=[];
+      for (let i=0;i<24;i++) { const a=i/24*2*Math.PI, z=.92*B.long*Math.cos(a), x=.25*B.wide*Math.sin(a)*Math.sqrt(Math.abs(Math.sin(a)))**.5; poly.push(s.on(x,.05,z)); }
+      const V=poly.map(p=>new T.Vector3(...p).applyMatrix4(camera.matrixWorldInverse)), cut=[];
+      V.forEach((a,i)=>{ const b=V[(i+1)%24], n=-.1; if (a.z<n) cut.push(a.clone()); if ((a.z<n)!==(b.z<n)) cut.push(a.clone().lerp(b,(n-a.z)/(b.z-a.z))); });
+      let P=cut.map(v=>{ v.applyMatrix4(camera.projectionMatrix); return [v.x,v.y]; });
+      for (const [k,sign] of [[0,1],[0,-1],[1,1],[1,-1]]) { const o=[]; P.forEach((a,i)=>{ const b=P[(i+1)%P.length], A=sign*a[k]<=1, C=sign*b[k]<=1; if (A) o.push(a); if (A!==C) { const t=(sign-a[k])/(b[k]-a[k]); o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]); } }); P=o; }
+      out.board=r2(100*Math.abs(P.reduce((sum,a,i)=>{ const b=P[(i+1)%P.length]; return sum+a[0]*b[1]-b[0]*a[1]; },0))/2/4);
+      const lips=[]; for (let g=-3;g<=14;g+=1) { const l=throwAt(s.x-s.way*g,f.wave,uniforms.clock.value); if (l && l.w>.4 && l.t>.26 && l.t<1.4) { const q=see([s.x-s.way*g,1.4,s.z]); lips.push([g,r2(l.t),+!!inside(q)]); } }
+      out.lips=lips;
+    }
+    else if (f.wave!=null) { const lips=[]; for (let x=-9;x<=9;x+=1.5) { const X=f.look[0]+x, l=throwAt(X,f.wave,uniforms.clock.value); if (l && l.w>.4 && l.t>.26 && l.t<1.4) { const q=see([X,.5*l.H,riderZ(uniforms,X,-crestAt(X,uniforms.clock.value,f.wave).d)+.8]); lips.push([x,r2(l.t),+!!inside(q)]); } } out.lips=lips; }
+    // everybody else: how many in the picture, sizes from .5 % of its height on, and the nearest of them
+    let near=99, seen=0, big=0; for (const p of lineup.people ?? []) if (!p.ashore) { const z=riderZ(uniforms,p.x,p.z); if (s && Math.hypot(p.x-s.x,z-s.z)<1.2) continue; const d=Math.hypot(p.x-e.x,z-e.z); if (d<near) near=d; const q=see([p.x,.5,z]); if (inside(q)) { seen++; if (.9/q[2]/Math.tan(camera.fov*Math.PI/360)>.02) big++; } }
+    Object.assign(out,{near:r2(near),seen,big});
+    // the largest breaking wave in the picture as a share of its height (any, and with the lip in the air), and a breaking crest within 3 m of a low camera
+    { const now=uniforms.clock.value, period=2*Math.PI/uniforms.omega.value, W=Math.floor((now-2)/period); let brk=0, lipped=0, hit=0;
+      for (let n=W-2;n<=W+1;n++) { const throwing=throwsAt(uniforms,n);
+        for (let x=-90;x<=90;x+=3) { const c=crestAt(x,now,n); if (!(c.steep>.5)) continue;
+          const l=throwing ? throwAt(x,n,now) : null, air=!!(l && l.w>.4 && l.t>.26 && l.t<1.4), z=riderZ(uniforms,x,-c.d);
+          if (e.y<4 && Math.hypot(x-e.x,z-e.z)<3 && (air || c.white>.3)) hit=1;
+          if (!air && !(c.white>=.5 && crestAt(x,now-3,n).white<.5)) continue;
+          if (e.y-.5*c.steep+.7*(e.z-z)<0) continue;
+          const foot=see([x,0,z+1.5*c.steep]), top=see([x,c.steep,z]), mid=see([x,.5*c.steep,z+.7*c.steep]); if (!foot || !top || !inside(mid)) continue;
+          const size=50*Math.abs(top[1]-foot[1]); brk=Math.max(brk,size); if (air) lipped=Math.max(lipped,size); } }
+      Object.assign(out,{brk:r2(brk),lipped:r2(lipped),hit,set:notes.sets.length}); }
+    notes.frames.push(out);
+    if (notes.frames.length%25===0) console.log('LIPAT '+JSON.stringify(notes));
+  }
+  // What a set has to offer: each ride with the lip behind the rider, and the waves that throw without one.
+  function setNote(name,set) {
+    const all=ridesOf(lineup,20,900), kept=uniforms.clock.value, period=tau1/uniforms.omega.value;
+    const list=all.map(r=>{
+      const {wave,line}=r.turn, hits=[]; let P=null;
+      for (let t=-1;t<r.time+.5;t+=.1) { const s=aboard(r,t); let best=null; for (let g=1;g<=14;g+=.5) { const l=throwAt(s.x-r.way*g,wave,r.pops+t); if (l && l.w>.5 && l.t>.3 && l.t<1.2) { P=l; if (best==null) best=g; } } if (best!=null) hits.push([r2(t),best]); }
+      return {wave,throws:+throwsAt(uniforms,wave),P:r2(P?.P),H:r2(line.height),pops:r2(r.pops),time:r2(r.time),pop:r2(line.pop),end:r.end,way:r.way,kind:r.who.kind,skill:r2(r.who.skill),score:r2(r.score),face:Array.from({length:Math.ceil(r.time/.5)+1},(_,i)=>{ const s=aboard(r,.5*i), c=crestAt(s.x+3*r.way,r.pops+.5*i,wave); return r2(c.steep*(c.white>.5 ? -1 : 1)); }),lip:hits.length/10,first:hits[0],mid:hits[hits.length>>1],last:hits.at(-1)};
+    });
+    const waves=[]; for (let n=Math.ceil(18/period);n*period<900;n++) { let w=0,H=0,c=0; if (throwsAt(uniforms,n)) for (let x=-60;x<=60;x+=4) for (let dt=-10;dt<=6;dt+=.5) { const l=throwAt(x,n,n*period+2+dt); if (l && l.t>.3 && l.t<1.1 && l.w>w) { w=l.w; H=l.H; } } waves.push([n,+throwsAt(uniforms,n),r2(w),r2(H),list.some(r=>r.wave===n) ? 1 : 0]); }
+    uniforms.clock.value=kept;
+    return {name,period:r2(period),face:r2(uniforms.face.value),rides:list,waves};
+  }
+  const tau1=2*Math.PI;
   function aimAt({eye,look,lens,roll,pan,tilt,close,blind}) {
     through(blind);
     camera.position.set(...eye);
@@ -10000,6 +10056,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     if (close) camera.near=.09;
     sky.visible=true;
     camera.updateProjectionMatrix();
+    filmNote();
   }
   function answer([x,z,yaw]) {
     asks.push([x,z,yaw]);
@@ -10059,8 +10116,10 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     announce(name) { const title=$('filmed'); title.textContent=name; title.getAnimations().forEach(a=>{ a.cancel(); a.play(); }); },
     nextWave:()=>nextSet()+setApproach,
     water:waterOver,
+    note(what) { notes.sets.at(-1).plan=what; }, step(x) { (notes.sets.at(-1).asides??=[]).push(x); }, rides2:()=>ridesOf(lineup,20,900),
     // paddle() tells the rides the ground and the peaks of the beach the film has just come to.
     rides() {
+      paddle(lineup); if (filmWord('log') || filmWord('survey')) { notes.sets.push(setNote(beach.spot.id,null)); console.log('LIPAT '+JSON.stringify(notes)); }
       paddle(lineup);
       return ridesOf(lineup,20,900);
     },
@@ -10115,7 +10174,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       S.overview=false;
       moving=true;
       steer();
-      cinema.start(latest.spot.id,reduce.matches);
+      cinema.start(latest.spot.id,reduce.matches || !!filmWord('still'));
     } else {
       cinema.stop();
       probe([]);
