@@ -1,0 +1,106 @@
+{
+ "note": "Landed lip gives way to the see-through heap: today, slower, faster",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 24,
+   "step": 60,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "70de2f602b9f5b4a460771ce8494ef859af61e32",
+   "keep": true,
+   "name": "translate-now"
+  },
+  {
+   "type": "translate",
+   "build": "6fe3d7dbebfb5ab38ab3eee7d8676c26cdac2250",
+   "keep": true,
+   "name": "translate-fade"
+  },
+  {
+   "type": "translate",
+   "build": "7ddaaa27eb9444714780005e923d9de941560965",
+   "keep": true,
+   "name": "translate-fast"
+  },
+  {
+   "build": "70de2f602b9f5b4a460771ce8494ef859af61e32",
+   "name": "now-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 1.2,
+   "out": "now/amado.png"
+  },
+  {
+   "build": "6fe3d7dbebfb5ab38ab3eee7d8676c26cdac2250",
+   "name": "fade-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 1.2,
+   "out": "fade/amado.png"
+  },
+  {
+   "build": "7ddaaa27eb9444714780005e923d9de941560965",
+   "name": "fast-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 1.2,
+   "out": "fast/amado.png"
+  },
+  {
+   "build": "70de2f602b9f5b4a460771ce8494ef859af61e32",
+   "name": "now-tonel",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "out": "now/tonel.png"
+  },
+  {
+   "build": "6fe3d7dbebfb5ab38ab3eee7d8676c26cdac2250",
+   "name": "fade-tonel",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "out": "fade/tonel.png"
+  },
+  {
+   "build": "7ddaaa27eb9444714780005e923d9de941560965",
+   "name": "fast-tonel",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "out": "fast/tonel.png"
+  },
+  {
+   "build": "70de2f602b9f5b4a460771ce8494ef859af61e32",
+   "name": "now-arrifana",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "out": "now/arrifana.png"
+  },
+  {
+   "build": "6fe3d7dbebfb5ab38ab3eee7d8676c26cdac2250",
+   "name": "fade-arrifana",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "out": "fade/arrifana.png"
+  },
+  {
+   "build": "7ddaaa27eb9444714780005e923d9de941560965",
+   "name": "fast-arrifana",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "out": "fast/arrifana.png"
+  }
+ ]
+}
