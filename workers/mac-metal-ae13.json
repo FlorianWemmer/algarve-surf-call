@@ -1,13 +1,50 @@
 {
  "name": "mac-metal-ae13",
  "kind": "metal",
- "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T19:34:46Z",
+ "since": "2027-01-02T19:35:12Z",
+ "beat": "2027-01-02T19:35:14Z",
  "free_gb": 170,
- "gpu_now": 0,
- "gpu_10min": 32,
- "hold": "stopped",
- "running": [],
+ "gpu_now": null,
+ "gpu_10min": null,
+ "hold": null,
+ "running": [
+  {
+   "id": "000-0102-strip-124",
+   "since": "2027-01-02T19:35:14Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-facecheck",
+   "since": "2027-01-02T19:35:14Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 0,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-closeout-heapsoft",
+   "since": "2027-01-02T19:35:14Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-weld15",
+   "since": "2027-01-02T19:35:14Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false
+  }
+ ],
  "uploading": [],
  "upload_trouble": null
 }
