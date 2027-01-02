@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:35:58Z",
- "beat": "2027-01-02T18:38:15Z",
+ "beat": "2027-01-02T18:38:52Z",
  "free_gb": 153,
- "gpu_now": 49,
- "gpu_10min": 53,
+ "gpu_now": 81,
+ "gpu_10min": 59,
  "hold": null,
  "running": [
   {
    "id": "0102-camera-under12",
    "since": "2027-01-02T18:35:59Z",
    "stage": "pictures",
-   "done": 20,
+   "done": 39,
    "total": 47,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-crater-pair",
    "since": "2027-01-02T18:35:59Z",
    "stage": "pictures",
-   "done": 11,
+   "done": 14,
    "total": 16,
    "large": false,
    "exclusive": false
@@ -30,17 +30,17 @@
    "id": "0102-white-inner1",
    "since": "2027-01-02T18:35:59Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 5,
    "total": 6,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "000-0102-strip-103",
-   "since": "2027-01-02T18:37:45Z",
+   "id": "0102-lip-edge2",
+   "since": "2027-01-02T18:38:32Z",
    "stage": "pictures",
-   "done": 2,
-   "total": 3,
+   "done": 0,
+   "total": 20,
    "large": false,
    "exclusive": false
   }
@@ -82,134 +82,9 @@
    "parts": 1
   },
   {
-   "id": "0102-crater-tip",
-   "up": 0,
-   "parts": 13
-  },
-  {
-   "id": "0102-smooth-cells1",
-   "up": 0,
-   "parts": 45
-  },
-  {
-   "id": "0102-veil-gate14",
-   "up": 0,
-   "parts": 7
-  },
-  {
-   "id": "0102-crater-next6b",
+   "id": "000-0102-strip-103",
    "up": 0,
    "parts": 1
-  },
-  {
-   "id": "0102-camera-under9",
-   "up": 0,
-   "parts": 23
-  },
-  {
-   "id": "0102-white-line1",
-   "up": 0,
-   "parts": 15
-  },
-  {
-   "id": "0102-veil-joint6",
-   "up": 0,
-   "parts": 2
-  },
-  {
-   "id": "0102-veil-near14",
-   "up": 0,
-   "parts": 2
-  },
-  {
-   "id": "0102-crater-tip2",
-   "up": 0,
-   "parts": 23
-  },
-  {
-   "id": "0102-white-line2",
-   "up": 0,
-   "parts": 10
-  },
-  {
-   "id": "0102-lip-streaks6-check",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under10",
-   "up": 0,
-   "parts": 32
-  },
-  {
-   "id": "0102-smooth-cells2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-tip3",
-   "up": 0,
-   "parts": 11
-  },
-  {
-   "id": "0102-lip-streaks3",
-   "up": 0,
-   "parts": 2
-  },
-  {
-   "id": "0102-white-heap8",
-   "up": 0,
-   "parts": 23
-  },
-  {
-   "id": "0102-crater-tip4",
-   "up": 0,
-   "parts": 11
-  },
-  {
-   "id": "0102-veil-last12",
-   "up": 0,
-   "parts": 17
-  },
-  {
-   "id": "0102-veil-num14",
-   "up": 0,
-   "parts": 2
-  },
-  {
-   "id": "0102-white-heap10",
-   "up": 0,
-   "parts": 28
-  },
-  {
-   "id": "0102-smooth-cells3",
-   "up": 0,
-   "parts": 14
-  },
-  {
-   "id": "0102-strip-holes15",
-   "up": 0,
-   "parts": 29
-  },
-  {
-   "id": "0102-veil-real14",
-   "up": 0,
-   "parts": 48
-  },
-  {
-   "id": "0102-veil-map6",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-check7",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-cells4",
-   "up": 0,
-   "parts": 30
   },
   {
    "id": "0102-white-flick6",
@@ -598,6 +473,136 @@
   },
   {
    "id": "0102-lip-outer2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-crater-tip",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-smooth-cells1",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-veil-gate14",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-camera-under9",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-crater-next6b",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-white-line1",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-veil-joint6",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-crater-tip2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-veil-near14",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-white-line2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-lip-streaks6-check",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-camera-under10",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-smooth-cells2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-crater-tip3",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-lip-streaks3",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-white-heap8",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-crater-tip4",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-veil-last12",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-veil-num14",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-white-heap10",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-smooth-cells3",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-strip-holes15",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-veil-real14",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-veil-map6",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-white-check7",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-smooth-cells4",
    "up": 0,
    "parts": 1
   },
