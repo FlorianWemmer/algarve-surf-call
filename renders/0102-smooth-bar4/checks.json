@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-smooth-bars",
+   "commit": "25aadf039aa8c971bd699870be56f425368acf86",
+   "translated": true,
+   "shaders_commit": "a14791ea18f319a4384935c23e5001872efcbc19",
+   "programs": 59,
+   "compile_check": {
+    "ok": true,
+    "seconds": 45.5,
+    "log": "logs/compile_check-0102-smooth-bars.log",
+    "said": "All 5 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 146.1,
+    "log": "logs/ocean_check-0102-smooth-bars.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}

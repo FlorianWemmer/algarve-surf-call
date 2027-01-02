@@ -1,0 +1,33 @@
+[19:48:48] 7 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-bar4
+[19:48:48] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:48:48] start auto-translate-0102-smooth-bars (translate 25aadf039aa8)
+[19:48:48] start auto-translate-0102-smooth-bar2-meas (translate e2e914657fdf)
+[19:48:48] start auto-translate-0102-smooth-bar3-meas (translate c0ffe7c53ccd)
+[19:48:53] auto-translate-0102-smooth-bar3-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:48:54] auto-translate-0102-smooth-bar2-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:49:00] start new-amado (render e2e914657fdf)
+[19:49:00] start new-bordeira (render e2e914657fdf)
+[19:49:02] start old-bordeira (render c0ffe7c53ccd)
+[19:49:02] start old-amado (render c0ffe7c53ccd)
+[19:49:10] auto-translate-0102-smooth-bar3-meas: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:49:18] taken old-bordeira 16.4s, counts when the translation has its 44 programs
+[19:49:19] not yet: new-bordeira lacks a shader of the guess, taken again
+[19:49:19] taken old-amado 17.3s, counts when the translation has its 45 programs
+[19:49:23] done auto-translate-0102-smooth-bars 32.7s (1/7) [shaders.json of this commit is not what its GLSL translates to]
+[19:49:25] not yet: new-amado lacks a shader of the guess, taken again
+[19:49:29] done auto-translate-0102-smooth-bar3-meas 38.3s (2/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:49:29] done old-bordeira 16.4s (3/7)
+[19:49:29] done old-amado 17.3s (4/7)
+[19:49:29] c0ffe7c53ccd: 2 pictures of the guess count
+[19:49:41] auto-translate-0102-smooth-bar2-meas: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:49:41] start new-amado (render e2e914657fdf)
+[19:49:41] start new-bordeira (render e2e914657fdf)
+[19:49:49] taken new-bordeira 8.4s, counts when the translation has its 44 programs
+[19:49:51] taken new-amado 10.3s, counts when the translation has its 45 programs
+[19:49:54] done auto-translate-0102-smooth-bar2-meas 63s (5/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:49:54] done new-bordeira 8.4s (6/7)
+[19:49:54] done new-amado 10.3s (7/7)
+[19:49:54] e2e914657fdf: 2 pictures of the guess count
+[19:49:54] metrics.js: 4 pictures in 0.29 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar4/metrics.json
+[19:49:58] sheet.js: sheets in 3.4 s
+[19:49:58] 7 of 7 ok in 70 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar4/results.json
