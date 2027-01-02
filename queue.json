@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:16:21Z",
+ "updated": "2027-01-02T11:16:59Z",
  "disk_free_gb": 122,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:11:21Z",
-   "beat": "2027-01-02T11:16:21Z",
+   "beat": "2027-01-02T11:16:59Z",
    "free_gb": 122,
-   "gpu_now": 66,
-   "gpu_10min": 59,
+   "gpu_now": 27,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "0102-camera-try2",
    "since": "2027-01-02T11:15:07Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 9,
    "total": 9,
    "large": false,
@@ -38,18 +38,8 @@
    "id": "0102-crater-onset",
    "since": "2027-01-02T11:15:10Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 18,
    "total": 34,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-wedge-check-crater-z37",
-   "since": "2027-01-02T11:15:10Z",
-   "stage": "commit",
-   "done": 2,
-   "total": 2,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -58,25 +48,25 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "0102-sealight-try3",
-   "up": 11,
-   "parts": 12,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-lip-slab2",
+   "id": "0102-wedge-check-crater-z37",
    "up": 0,
-   "parts": 5,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-ship-a-gate",
-   "up": 0,
-   "parts": 14,
+   "parts": 3,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T11:16:23Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 72,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 20.6 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "0102-wedge-check-crater-z37"
+  },
   {
    "at": "2027-01-02T11:15:09Z",
    "worker": "mac-metal-ae13",
@@ -86,7 +76,8 @@
    "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 7.6 s",
    "failed": null,
    "parts": 14,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "3a34620baa50bb1a18944a681dd2af7932fa6dc7",
    "id": "0102-ship-a-gate"
   },
   {
@@ -98,7 +89,8 @@
    "result": "31/31 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
    "failed": null,
    "parts": 5,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "ecf8901f852159452c06d8858dd07430118fdc09",
    "id": "0102-lip-slab2"
   },
   {
@@ -110,7 +102,8 @@
    "result": "63/63 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s",
    "failed": null,
    "parts": 12,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "81ee75817b317b198a324840abe38843bccf54d3",
    "id": "0102-sealight-try3"
   },
   {
@@ -580,19 +573,6 @@
    "uploaded": true,
    "commit": "8f1ab7ba8dbeb78792d67d11da7a7fbce843113f",
    "id": "0102-lip-base-lab"
-  },
-  {
-   "at": "2027-01-02T10:28:19Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 258,
-   "ok": 23,
-   "total": 31,
-   "result": "23/31 ok, JOBS 6, adapter apple/metal-3",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 2,
-   "uploaded": true,
-   "commit": "e8e47acc44b79e4c3044771310a9e95c583acc31",
-   "id": "0102-wedge-labs"
   }
  ]
 }
