@@ -1,0 +1,42 @@
+[21:03:24] 8 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-closes3
+[21:03:24] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:03:24] start translate-off (translate e6a3d26353a0)
+[21:03:24] start translate-on (translate 38b5982cf43d)
+[21:03:24] start translate-now9 (translate 34a466e3a605)
+[21:03:24] start translate-closes (translate 83336fbd7eee)
+[21:03:56] translate-off: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:03:57] start off-carr (render e6a3d26353a0)
+[21:04:09] not yet: off-carr lacks a shader of the guess, taken again
+[21:04:21] translate-off: pictures go on with a guess of 64 programs, each is checked against the translation
+[21:04:36] done translate-off 46s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:04:37] start off-carr (render e6a3d26353a0)
+[21:04:53] done off-carr 16.3s (2/8)
+[21:04:54] translate-on: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:04:55] start on-carr (render 38b5982cf43d)
+[21:05:08] not yet: on-carr lacks a shader of the guess, taken again
+[21:05:08] translate-closes: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:05:11] start closes-carr (render 83336fbd7eee)
+[21:05:12] translate-on: pictures go on with a guess of 65 programs, each is checked against the translation
+[21:05:24] not yet: closes-carr lacks a shader of the guess, taken again
+[21:05:24] start on-carr (render 38b5982cf43d)
+[21:05:27] translate-closes: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:05:28] done translate-on 40.6s (3/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:05:29] start closes-carr (render 83336fbd7eee)
+[21:05:41] taken on-carr 17.1s, counts when the translation has its 44 programs
+[21:05:41] done on-carr 17.1s (4/8)
+[21:05:41] 38b5982cf43d: 1 pictures of the guess count
+[21:05:41] done translate-closes 38.7s (5/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:05:44] taken closes-carr 15.6s, counts when the translation has its 45 programs
+[21:05:44] done closes-carr 15.6s (6/8)
+[21:05:44] 83336fbd7eee: 1 pictures of the guess count
+[21:05:55] translate-now9: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:06:03] start now9-carr (render 34a466e3a605)
+[21:06:09] translate-now9: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:06:22] taken now9-carr 19.2s, counts when the translation has its 45 programs
+[21:06:28] done translate-now9 36.6s (7/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:06:28] done now9-carr 19.2s (8/8)
+[21:06:28] 34a466e3a605: 1 pictures of the guess count
+[21:06:39] metrics.js: 4 pictures in 9.99 s: /Users/flo/surf-gpu-work/out/0102-white-closes3/metrics.json
+[21:06:43] sheet.js: sheets in 3.0 s
+[21:06:47] lossless.js: 8 pictures (0 as differences) 10.8 -> 4.0 MB (37.4 %), pixels checked, in 2.2 s
+[21:06:48] 8 of 8 ok in 204 s: /Users/flo/surf-gpu-work/out/0102-white-closes3/results.json
