@@ -5,28 +5,28 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:49 | 207 GB | 0 %, 37 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:49 | 207 GB | 0 %, 34 % | PAUSE: update of farm.py, about two minutes |
 
-## Running (5)
+## Running (1)
 
 - **0102-smooth-lanes** 0 of 21, pictures, since 13:46, mac-metal-ae13
-- **0102-crater-body2** 9 of 9, commit, since 13:46, mac-metal-ae13
-- **0102-shade-s1** 21 of 21, pictures, since 13:47, mac-metal-ae13
-- **0102-veil-pack** 5 of 5, shaders, since 13:47, mac-metal-ae13
-- **0102-one-white4** 4 of 4, commit, since 13:48, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (10), in order
 
 1. 000-0102-strip-11: 6 pictures
-2. 0102-white-check1: check
-3. 0102-sealight-water-dusk: 4 pictures
-4. 0102-veil-check2: check
-5. 0102-white-film1: 6 pictures
-6. 0102-white-gate1: 72 pictures LARGE
+2. 0102-veil-check2: check
+3. 0102-white-check1: check
+4. 0102-sealight-water-dusk: 4 pictures
+5. 0102-power-one2: 8 pictures
+6. 0102-shade-s2: 10 pictures
+7. 0102-white-film1: 6 pictures
+8. 0102-smooth-base2: 40 pictures
+9. 0102-white-gate1: 72 pictures LARGE
+10. 0102-smooth-lanes2: 20 pictures
 
 ## Pictures going up
 
-- 0102-foam-through-film3: 12 of 67 parts
+- 0102-foam-through-film3: 41 of 67 parts
 - 0102-foam-through-gate3: 0 of 8 parts
 - 0102-shade-b1: 0 of 11 parts
 - 0102-wedge-tall-riders: 0 of 29 parts
@@ -85,19 +85,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-power-one1: 0 of 2 parts
 - 0102-sheet-band2: 0 of 1 parts
 - 0102-sealight-water-cloud: 0 of 1 parts
+- 0102-crater-body2: 0 of 37 parts
+- 0102-one-white4: 0 of 13 parts
+- 0102-shade-s1: 0 of 16 parts
+- 0102-veil-pack: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-pack | 01-02 13:49 | 100 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s | not yet |
+| 0102-crater-body2 | 01-02 13:49 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 13.7 s | not yet |
+| 0102-shade-s1 | 01-02 13:49 | 2 min | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
+| 0102-one-white4 | 01-02 13:49 | 32 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | not yet |
 | 0102-sealight-water-cloud | 01-02 13:48 | 64 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | not yet |
 | 0102-sheet-band2 | 01-02 13:48 | 74 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 10.6 s | not yet |
 | 0102-power-one1 | 01-02 13:47 | 84 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 6.3 s | not yet |
 | 0102-striplip-5 | 01-02 13:47 | 61 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s | not yet |
 | 0102-crater-body1 | 01-02 13:47 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 13.7 s | not yet |
 | 0102-one-white3 | 01-02 13:46 | 64 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.7 s | not yet |
-| 0102-power-check | 01-02 13:46 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-power ok | not yet |
-| 0102-sealight-water-gate | 01-02 13:46 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s; check: gpu/0102-sealight-water ok | not yet |
-| 000-0102-strip-10 | 01-02 13:46 | 61 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | yes |
-| 0102-sheet-band | 01-02 13:45 | 79 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 6.2 s | not yet |
