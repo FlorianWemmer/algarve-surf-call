@@ -4610,10 +4610,11 @@ void main(){
     // It lies in rafts of 3 to 15 m with nearly clear water between them, the more the older it is.
     float rafts=eddy-.7, patches=min(2.2,mix(.9*exp(2.*rafts),.65*exp(5.*rafts),smoothstep(.5,4.,age))), drained=newest*min(1.2,patches);
     float lies=.95*pow(drained,1.25)+.25*(1.-steepOff)*lace*patches;
-    // White that is being born this moment means the wave still rolls here: decimetres of bubbles, closed. The bubbles below tell how
-    // long it has been turning, so it is torn at the foot and closed above. Behind the roller it drains to the net.
-    float rolls=smoothstep(.12,.9,newest+.55*(curls-.5)+.3*(eddy-.7))*smoothstep(.3,.6,newest)*(1.-smoothstep(0.,.5,age));
+    // Fresh white on the front of a wave means that it still rolls there: decimetres of bubbles, closed. The bubbles below tell how
+    // long it has been turning, so it is torn at the foot and closed above. Behind the crest it drains to the net.
+    float rolls=0.;
 #ifndef JET
+    rolls=smoothstep(.12,.9,newest+.55*(curls-.5)+.3*(eddy-.7))*smoothstep(.3,.6,newest)*smoothstep(.03,.16,swellNormal.z);
     rolls*=smoothstep(-.02,.075,cloud+.13*(curls-.5)+.05*(eddy-.7));
 #endif
     lies=mix(lies,max(lies,1.6*newest),rolls);
