@@ -1,0 +1,40 @@
+[22:26:21] 15 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-body-page3
+[22:26:21] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:26:21] start auto-translate-0102-body-sweep-f (translate 9aee14b4d631)
+[22:26:22] build ecf34dc2d2ab (origin/gpu/0102-body-sweep-a): page
+[22:26:23] start few-arrifana-1090 (render ecf34dc2d2ab)
+[22:26:29] done few-arrifana-1090 6s (1/15)
+[22:26:30] start few-zavial-beach-940 (render ecf34dc2d2ab)
+[22:26:31] start few-zavial-beach-1172 (render ecf34dc2d2ab)
+[22:26:32] start few-castelejo-1110 (render ecf34dc2d2ab)
+[22:26:32] start few-bordeira-880 (render ecf34dc2d2ab)
+[22:26:36] done few-zavial-beach-940 6.5s (2/15)
+[22:26:36] start few-bordeira-1100 (render ecf34dc2d2ab)
+[22:26:37] start few-castelejo-2214 (render ecf34dc2d2ab)
+[22:26:37] done few-zavial-beach-1172 6.2s (3/15)
+[22:26:39] done few-bordeira-1100 2.6s (4/15)
+[22:26:40] done few-castelejo-1110 8.4s (5/15)
+[22:26:40] done few-bordeira-880 8.1s (6/15)
+[22:26:49] done few-castelejo-2214 12.3s (7/15)
+[22:28:12] auto-translate-0102-body-sweep-f: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:28:19] start even-arrifana-1090 (render 9aee14b4d631)
+[22:28:27] auto-translate-0102-body-sweep-f: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:28:36] taken even-arrifana-1090 17.2s, counts when the translation has its 49 programs
+[22:28:54] done auto-translate-0102-body-sweep-f 46.2s (8/15) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:28:54] done even-arrifana-1090 17.2s (9/15)
+[22:28:54] 9aee14b4d631: 1 pictures of the guess count
+[22:29:13] start even-zavial-beach-940 (render 9aee14b4d631)
+[22:29:14] start even-zavial-beach-1172 (render 9aee14b4d631)
+[22:29:14] start even-castelejo-1110 (render 9aee14b4d631)
+[22:29:22] done even-zavial-beach-940 8.9s (10/15)
+[22:29:22] start even-bordeira-1100 (render 9aee14b4d631)
+[22:29:22] done even-zavial-beach-1172 7.7s (11/15)
+[22:29:22] done even-castelejo-1110 7.9s (12/15)
+[22:29:24] done even-bordeira-1100 2.3s (13/15)
+[22:30:04] start even-castelejo-2214 (render 9aee14b4d631)
+[22:30:16] done even-castelejo-2214 11.7s (14/15)
+[22:30:40] start even-bordeira-880 (render 9aee14b4d631)
+[22:30:52] done even-bordeira-880 12s (15/15)
+[22:30:57] metrics.js: 14 pictures in 3.5 s: /Users/flo/surf-gpu-work/out/0102-body-page3/metrics.json
+[22:31:09] sheet.js: sheets in 9.7 s
+[22:31:09] 15 of 15 ok in 288 s: /Users/flo/surf-gpu-work/out/0102-body-page3/results.json
