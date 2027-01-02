@@ -1,39 +1,31 @@
 # Render farm
 
-Written 2027-01-02 17:17 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:18 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:17 | 157 GB | 65 %, 43 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:18 | 156 GB | 32 %, 42 % | working |
 
-## Running (6)
+## Running (5)
 
-- **0102-power-strips3** 3 of 3, shaders, since 17:10, mac-metal-ae13
-- **0102-closeout-white2** 16 of 16, pictures, since 17:13, mac-metal-ae13
-- **0102-sealight-seam2** 37 of 41, pictures, since 17:14, mac-metal-ae13
-- **0102-veil-front1** 15 of 18, pictures, since 17:14, mac-metal-ae13
-- **0102-closeout-white3** 4 of 4, shaders, since 17:14, mac-metal-ae13
-- **000-0102-strip-66** 4 of 4, shaders, since 17:15, mac-metal-ae13
+- **0102-closeout-white2** 16 of 16, commit, since 17:13, mac-metal-ae13
+- **0102-crater-next5** 0 of 4, pictures, since 17:17, mac-metal-ae13
+- **0102-power-strips2** 10 of 20, pictures, since 17:17, mac-metal-ae13
+- **0102-smooth-foot3** 0 of 1, pictures, since 17:17, mac-metal-ae13
+- **000-sealight-edge2** 0 of 19, pictures, since 17:17, mac-metal-ae13
 
-## Waiting (8), in order
+## Waiting (5), in order
 
-1. 0102-crater-next5: 2 pictures
-2. 0102-smooth-foot3: check
-3. 0102-white-closed1: 10 pictures
-4. 0102-camera-dive6: 30 pictures
-5. 0102-veil-front2: 12 pictures
-6. 0102-power-strips2: 20 pictures
-7. 0102-white-five1: 16 pictures
-8. 0102-camera-dive7: 38 pictures
+1. 0102-veil-front2: 12 pictures
+2. 0102-white-closed1: 10 pictures
+3. 0102-camera-dive6: 30 pictures
+4. 0102-white-five1: 16 pictures
+5. 0102-camera-dive7: 38 pictures
 
 ## Pictures going up
 
-- 000-0102-white-edge1: 6 of 26 parts
-- 000-sealight-edge: 0 of 1 parts
-- 0102-crater-meet3: 16 of 17 parts
-- 0102-smooth-facet1: 0 of 4 parts
-- 0102-sealight-cut1: 0 of 2 parts
+- 000-0102-strip-66: 0 of 1 parts
 - 0102-sealight-cut2: 0 of 2 parts
 - 0102-veil-t9: 0 of 3 parts
 - 0102-crater-meet4: 0 of 9 parts
@@ -140,19 +132,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-strip-holes13: 0 of 33 parts
 - 0102-camera-dive4: 0 of 1 parts
 - 0102-camera-dive5: 0 of 12 parts
+- 0102-power-strips3: 0 of 9 parts
+- 0102-closeout-white3: 0 of 9 parts
+- 0102-sealight-seam2: 0 of 3 parts
+- 0102-veil-front1: 0 of 2 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-front1 | 01-02 17:17 | 3 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
+| 0102-sealight-seam2 | 01-02 17:17 | 3 min | 41/41 ok, JOBS 5, adapter apple/metal-3, render mean 5.8 s | not yet |
+| 0102-closeout-white3 | 01-02 17:17 | 3 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 16.8 s | not yet |
+| 0102-power-strips3 | 01-02 17:17 | 6 min | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 13.7 s | not yet |
+| 000-0102-strip-66 | 01-02 17:17 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.1 s | not yet |
 | 0102-camera-dive5 | 01-02 17:16 | 2 min | 38/38 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | not yet |
-| 000-0102-white-edge1 | 01-02 17:15 | 5 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 12.8 s | not yet |
+| 000-0102-white-edge1 | 01-02 17:15 | 5 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 12.8 s | yes |
 | 000-0102-white-thin1 | 01-02 17:15 | 4 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 13.6 s | yes |
-| 000-sealight-edge | 01-02 17:14 | 76 s | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | not yet |
+| 000-sealight-edge | 01-02 17:14 | 76 s | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | yes |
 | 0102-camera-dive4 | 01-02 17:14 | 3 min | 30/30 ok, JOBS 5, adapter apple/metal-3, render mean 11.8 s | not yet |
-| 000-0102-white-thin3 | 01-02 17:13 | 3 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s | yes |
-| 0102-closeout-white1 | 01-02 17:11 | 5 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 18.2 s | not yet |
-| 0102-strip-holes13 | 01-02 17:10 | 4 min | 28/28 ok, JOBS 5, adapter apple/metal-3, render mean 13.3 s | not yet |
-| 000-0102-strip-65 | 01-02 17:10 | 119 s | run.js rc=1 (results.json written; see logs/) | yes |
-| 000-sealight-tip | 01-02 17:10 | 3 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s | yes |
