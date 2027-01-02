@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:41:47Z",
+ "beat": "2027-01-02T21:42:21Z",
  "free_gb": 156,
- "gpu_now": 50,
- "gpu_10min": 54,
+ "gpu_now": 49,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
-  {
-   "id": "0102-camera-film1",
-   "since": "2027-01-02T21:36:34Z",
-   "stage": "pictures",
-   "done": 25,
-   "total": 25,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-longest2",
    "since": "2027-01-02T21:37:47Z",
@@ -30,7 +21,7 @@
    "id": "0102-strip-140",
    "since": "2027-01-02T21:39:46Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 7,
    "total": 22,
    "large": false,
    "exclusive": false
@@ -39,8 +30,26 @@
    "id": "0102-body-census3",
    "since": "2027-01-02T21:39:46Z",
    "stage": "pictures",
-   "done": 29,
+   "done": 45,
    "total": 45,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-body-page1",
+   "since": "2027-01-02T21:42:11Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 24,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-body-poses1",
+   "since": "2027-01-02T21:42:11Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 34,
    "large": false,
    "exclusive": false
   }
