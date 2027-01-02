@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T20:38:16Z",
+ "updated": "2027-01-02T20:38:52Z",
  "disk_free_gb": 164,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:38:16Z",
+   "beat": "2027-01-02T20:38:52Z",
    "free_gb": 164,
-   "gpu_now": 10,
+   "gpu_now": 15,
    "gpu_10min": 30,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-power-tally-now",
    "since": "2027-01-02T20:35:34Z",
    "stage": "pictures",
-   "done": 46,
+   "done": 84,
    "total": 95,
    "large": true,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-power-tally-wait",
    "since": "2027-01-02T20:37:28Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 5,
    "total": 95,
    "large": true,
    "exclusive": false,
@@ -47,7 +47,7 @@
   {
    "id": "0102-white-foot",
    "since": "2027-01-02T20:38:09Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 17,
    "large": false,
