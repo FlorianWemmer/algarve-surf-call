@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T18:46:43Z",
+ "updated": "2027-01-02T18:47:21Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:35:58Z",
-   "beat": "2027-01-02T18:46:43Z",
+   "beat": "2027-01-02T18:47:21Z",
    "free_gb": 168,
-   "gpu_now": 44,
-   "gpu_10min": 37,
+   "gpu_now": 23,
+   "gpu_10min": 35,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-0102-strip-107",
-   "since": "2027-01-02T18:45:56Z",
-   "stage": "pictures",
-   "done": 2,
-   "total": 3,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-sealight-shade2",
    "since": "2027-01-02T18:45:56Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 12,
    "total": 16,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "000-0102-white-weld1",
    "since": "2027-01-02T18:45:56Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -109,10 +99,35 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-curve-foot1",
+   "kind": "pictures",
+   "total": 11,
+   "pictures": 9,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T18:47:15Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 79,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 5, adapter apple/metal-3, render mean 17.2 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "870bb379672faf9505f2b6cbc7f9e7aa35d33bd9",
+   "id": "000-0102-strip-107"
+  },
   {
    "at": "2027-01-02T18:43:48Z",
    "worker": "mac-metal-ae13",
@@ -634,19 +649,6 @@
    "uploaded": true,
    "commit": "a89ceec8643428728bfc318680420af9836f1ee0",
    "id": "0102-white-heap8"
-  },
-  {
-   "at": "2027-01-02T18:08:35Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 90,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 18.6 s",
-   "failed": null,
-   "parts": 11,
-   "uploaded": true,
-   "commit": "83b02bec31117db7d7ba47a67df229b92c80527f",
-   "id": "0102-crater-tip4"
   }
  ]
 }
