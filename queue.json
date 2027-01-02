@@ -1,33 +1,35 @@
 {
- "updated": "2027-01-02T01:41:56Z",
+ "updated": "2027-01-02T01:42:28Z",
  "disk_free_gb": 125,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:41:56Z",
+   "beat": "2027-01-02T01:42:28Z",
    "free_gb": 125,
    "gpu_now": 0,
    "gpu_10min": 8,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "000-0-0-014114-xl-shoulder-rise-main",
-   "since": "2027-01-02T01:41:23Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T01:42:24Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 61,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "aed4f32ff4ba1688ac4c55dbf378b8e8e45c91a2",
+   "id": "000-0-0-014114-xl-shoulder-rise-main"
+  },
   {
    "at": "2027-01-02T01:34:46Z",
    "worker": "mac-metal-ae13",
@@ -534,19 +536,6 @@
    "uploaded": true,
    "commit": "57ccdf4fd890f53510a521e91abdcecfebba7276",
    "id": "000-0010-rise-main-gate"
-  },
-  {
-   "at": "2027-01-02T00:30:35Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 223,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "1043e308e6dcd902494d20e3593f6c52eea05abf",
-   "id": "000-0-0-002620-xl-reform-zm"
   }
  ]
 }

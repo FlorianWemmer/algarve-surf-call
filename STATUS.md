@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-02 01:41 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 01:42 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 01:41 | 125 GB | 0 %, 8 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 01:42 | 125 GB | 0 %, 8 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **000-0-0-014114-xl-shoulder-rise-main** 1 of 1, shaders, since 01:41, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -23,6 +23,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0-0-014114-xl-shoulder-rise-main | 01-02 01:42 | 61 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-1-0140-critic-final | 01-02 01:34 | 82 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 42.6 s | yes |
 | 000-0-0-012404-xl-early-g-main | 01-02 01:25 | 58 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-1-0001-rise-early2 | 01-02 01:21 | 3 min | 21/21 ok, JOBS 6, adapter apple/metal-3 | yes |
@@ -32,4 +33,3 @@ All up.
 | 000-0110-translate-aerial-foot | 01-02 01:10 | 59 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-1-0107-foamlook-lead-partid | 01-02 01:09 | 52 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 13.8 s | yes |
 | 000-0107-foamlook-lead-partid | 01-02 01:08 | 37 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 13.6 s | yes |
-| 000-0-0-010616-xl-foamlook-r2 | 01-02 01:07 | 58 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
