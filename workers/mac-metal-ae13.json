@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:51:37Z",
- "free_gb": 158,
- "gpu_now": 26,
+ "beat": "2027-01-02T17:52:11Z",
+ "free_gb": 159,
+ "gpu_now": 0,
  "gpu_10min": 44,
  "hold": null,
  "running": [
@@ -20,7 +20,7 @@
   {
    "id": "0102-white-heap6",
    "since": "2027-01-02T17:49:39Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 13,
    "total": 13,
    "large": false,
@@ -38,8 +38,8 @@
   {
    "id": "0102-closeout-uneven",
    "since": "2027-01-02T17:50:44Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 9,
    "total": 9,
    "large": false,
    "exclusive": false
@@ -48,21 +48,34 @@
    "id": "000-0102-strip-83",
    "since": "2027-01-02T17:51:07Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-under7",
+   "since": "2027-01-02T17:52:05Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 47,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-closeout-uneven-check",
+   "since": "2027-01-02T17:52:11Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 0,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-wedge-one-next3",
-   "up": 102,
-   "parts": 108
-  },
-  {
    "id": "0102-crater-after191",
-   "up": 0,
+   "up": 10,
    "parts": 13
   },
   {

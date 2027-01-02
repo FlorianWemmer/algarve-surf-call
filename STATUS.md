@@ -1,30 +1,29 @@
 # Render farm
 
-Written 2027-01-02 17:51 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:52 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:51 | 158 GB | 26 %, 44 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:52 | 159 GB | 0 %, 44 % | working |
 
-## Running (5)
+## Running (7)
 
 - **0102-crater-next6** 8 of 8, checks, since 17:47, mac-metal-ae13
-- **0102-white-heap6** 13 of 13, pictures, since 17:49, mac-metal-ae13
+- **0102-white-heap6** 13 of 13, commit, since 17:49, mac-metal-ae13
 - **0102-veil-gate13** 27 of 27, shaders, since 17:49, mac-metal-ae13
-- **0102-closeout-uneven** 0 of 9, pictures, since 17:50, mac-metal-ae13
-- **000-0102-strip-83** 0 of 6, pictures, since 17:51, mac-metal-ae13
+- **0102-closeout-uneven** 9 of 9, commit, since 17:50, mac-metal-ae13
+- **000-0102-strip-83** 6 of 6, pictures, since 17:51, mac-metal-ae13
+- **0102-camera-under7** 0 of 47, pictures, since 17:52, mac-metal-ae13
+- **0102-closeout-uneven-check** prepare, since 17:52, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (1), in order
 
-1. 0102-camera-under7: 46 pictures
-2. 0102-closeout-uneven-check: check
-3. 0102-camera-under8: 46 pictures
+1. 0102-camera-under8: 46 pictures
 
 ## Pictures going up
 
-- 0102-wedge-one-next3: 102 of 108 parts
-- 0102-crater-after191: 0 of 13 parts
+- 0102-crater-after191: 10 of 13 parts
 - 0102-crater-z305b: 0 of 9 parts
 - 0102-sealight-meia1: 0 of 1 parts
 - 0102-white-flicker1: 0 of 81 parts
