@@ -1504,7 +1504,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
         crestFoam=gated*max(soft*max(spilling,fresh)*smoothstep(rolls.x-.04,rolls.x,depth)*clamp(.5+(rolls.y-.01-depth)/clamp(.8*rolls.y,.06,.3),-8.,1.),
                             max(rolling,soft*fresh)*smoothstep(white.x-.04,white.x,depth)*clamp((1.12*toe-depth)/tears,-8.,1.));
         if(!front) crestFoam*=smoothstep(-.4,-.15,place);
-        if(crestFoam!=0. && lipAny>0.) crestFoam*=1.-lipBeside(x,near);
+        crestFoam=.02+.06*min(16.,depth<.5 ? turned : along);
       }
     }
   }
@@ -4837,6 +4837,7 @@ void main(){
     c=mix(c,bubblesRGB,cover);
 #ifndef JET
     c=mix(c,crestRGB,crestHides);
+    if(spilled.w>.01) { float q=(spilled.w-.02)/.06, e=fwidth(q); c=mix(vec3(0.,0.,.6),vec3(1.,.9,0.),clamp(q/8.,0.,1.))*smoothstep(.0,1.5*e+.01,abs(fract(q+.5)-.5)); if(q>3.5 && q<4.5) c.g*=.4; }
 #endif
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
