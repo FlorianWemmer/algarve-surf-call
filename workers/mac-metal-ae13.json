@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:30:33Z",
+ "beat": "2027-01-02T10:31:05Z",
  "free_gb": 112,
- "gpu_now": 33,
- "gpu_10min": 50,
+ "gpu_now": 55,
+ "gpu_10min": 52,
  "hold": null,
  "running": [
   {
@@ -20,7 +20,7 @@
   {
    "id": "0102-tools-hooks",
    "since": "2027-01-02T10:25:06Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 10,
    "total": 10,
    "large": false,
@@ -30,7 +30,7 @@
    "id": "0102-wedge-labs2",
    "since": "2027-01-02T10:28:03Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 25,
    "total": 51,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-sealight-diag1",
    "since": "2027-01-02T10:28:50Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 103,
    "large": true,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "0102-foam-try1",
    "since": "2027-01-02T10:29:52Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 8,
    "total": 100,
    "large": true,
    "exclusive": false
