@@ -1,0 +1,43 @@
+[22:47:30] 7 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-wedge-one-n7try-r-try
+[22:47:30] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:47:30] start tr (translate 0396cfdd9a36)
+[22:47:30] start tr-eye (translate 570aed59181a)
+[22:47:30] build 570aed59181a (570aed59181a9197f9ca72f3062de80052454fbf): page
+[22:47:41] tr-eye: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:47:41] start ride-castelejo (render 570aed59181a)
+[22:47:41] start ride-tube (render 570aed59181a)
+[22:47:41] start ride-turtle (render 570aed59181a)
+[22:47:41] start ride-two (render 570aed59181a)
+[22:47:41] start ride-body (render 570aed59181a)
+[22:47:47] not yet: ride-two lacks a shader of the guess, taken again
+[22:47:47] not yet: ride-body lacks a shader of the guess, taken again
+[22:47:47] not yet: ride-turtle lacks a shader of the guess, taken again
+[22:47:47] not yet: ride-tube lacks a shader of the guess, taken again
+[22:47:47] not yet: ride-castelejo lacks a shader of the guess, taken again
+[22:47:48] done tr 17s (1/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:47:54] tr-eye: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:47:54] start ride-castelejo (render 570aed59181a)
+[22:47:54] start ride-tube (render 570aed59181a)
+[22:47:54] start ride-turtle (render 570aed59181a)
+[22:47:54] start ride-body (render 570aed59181a)
+[22:47:54] start ride-two (render 570aed59181a)
+[22:48:06] done tr-eye 25.9s (2/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:48:09] taken ride-castelejo 14.9s, counts when the translation has its 50 programs
+[22:48:09] done ride-castelejo 14.9s (3/7)
+[22:48:09] 570aed59181a: 1 pictures of the guess count
+[22:48:09] taken ride-body 15.1s, counts when the translation has its 50 programs
+[22:48:09] done ride-body 15.1s (4/7)
+[22:48:09] 570aed59181a: 1 pictures of the guess count
+[22:48:09] taken ride-two 15.1s, counts when the translation has its 50 programs
+[22:48:09] done ride-two 15.1s (5/7)
+[22:48:09] 570aed59181a: 1 pictures of the guess count
+[22:48:10] taken ride-turtle 15.3s, counts when the translation has its 50 programs
+[22:48:10] done ride-turtle 15.3s (6/7)
+[22:48:10] 570aed59181a: 1 pictures of the guess count
+[22:48:10] taken ride-tube 15.7s, counts when the translation has its 50 programs
+[22:48:10] done ride-tube 15.7s (7/7)
+[22:48:10] 570aed59181a: 1 pictures of the guess count
+[22:48:12] metrics.js: 5 pictures in 1.03 s: /Users/flo/surf-gpu-work/out/0102-wedge-one-n7try-r-try/metrics.json
+[22:48:13] sheet.js: sheets in 1.5 s
+[22:48:15] lossless.js: 10 pictures (0 as differences) 13.4 -> 4.7 MB (35.3 %), pixels checked, in 1.2 s
+[22:48:15] 7 of 7 ok in 46 s: /Users/flo/surf-gpu-work/out/0102-wedge-one-n7try-r-try/results.json

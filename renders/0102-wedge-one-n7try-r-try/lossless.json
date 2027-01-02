@@ -1,0 +1,75 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "film/n7try/ride-castelejo.film/no-surf.png": {
+   "file": "film/n7try/ride-castelejo.film/no-surf.webp",
+   "base": null,
+   "pixels": "b106152c32ff6f2a",
+   "bytes": 638914,
+   "png": 1751192
+  },
+  "film/n7try/ride-castelejo.film/no-water.png": {
+   "file": "film/n7try/ride-castelejo.film/no-water.webp",
+   "base": null,
+   "pixels": "8db24d51a5ce5854",
+   "bytes": 257222,
+   "png": 952712
+  },
+  "film/n7try/ride-tube.film/no-surf.png": {
+   "file": "film/n7try/ride-tube.film/no-surf.webp",
+   "base": null,
+   "pixels": "fcd1cc3ae940c8f5",
+   "bytes": 664298,
+   "png": 1683786
+  },
+  "film/n7try/ride-tube.film/no-water.png": {
+   "file": "film/n7try/ride-tube.film/no-water.webp",
+   "base": null,
+   "pixels": "8869a6c6b7ecc0ee",
+   "bytes": 382050,
+   "png": 1117647
+  },
+  "film/n7try/ride-turtle.film/no-surf.png": {
+   "file": "film/n7try/ride-turtle.film/no-surf.webp",
+   "base": null,
+   "pixels": "a8306bfe93897a56",
+   "bytes": 696378,
+   "png": 1764166
+  },
+  "film/n7try/ride-turtle.film/no-water.png": {
+   "file": "film/n7try/ride-turtle.film/no-water.webp",
+   "base": null,
+   "pixels": "0dc52ee590f93ff9",
+   "bytes": 376262,
+   "png": 1123998
+  },
+  "film/n7try/ride-two.film/no-surf.png": {
+   "file": "film/n7try/ride-two.film/no-surf.webp",
+   "base": null,
+   "pixels": "3b358313bd36f9b1",
+   "bytes": 488970,
+   "png": 1398301
+  },
+  "film/n7try/ride-two.film/no-water.png": {
+   "file": "film/n7try/ride-two.film/no-water.webp",
+   "base": null,
+   "pixels": "b53214734e81da71",
+   "bytes": 414276,
+   "png": 1147709
+  },
+  "film/n7try/ride-body.film/no-surf.png": {
+   "file": "film/n7try/ride-body.film/no-surf.webp",
+   "base": null,
+   "pixels": "d5537fd6980c2e63",
+   "bytes": 500506,
+   "png": 1366948
+  },
+  "film/n7try/ride-body.film/no-water.png": {
+   "file": "film/n7try/ride-body.film/no-water.webp",
+   "base": null,
+   "pixels": "b976d0b1fa6fc657",
+   "bytes": 314684,
+   "png": 1087191
+  }
+ }
+}

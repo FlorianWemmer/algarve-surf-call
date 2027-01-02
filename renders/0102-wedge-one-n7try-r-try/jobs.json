@@ -1,0 +1,102 @@
+{
+ "note": "One-body score, n7try 0396cfdd: nine films at real speed, 15 cuts, six pictures, parts ride",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-eye",
+   "build": "570aed59181a9197f9ca72f3062de80052454fbf",
+   "keep": true
+  },
+  {
+   "build": "570aed59181a9197f9ca72f3062de80052454fbf",
+   "name": "ride-castelejo",
+   "route": "castelejo?h=11&life=1&log=1&hold=364,1,2&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": -0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 60,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/n7try/ride-castelejo.png"
+  },
+  {
+   "build": "570aed59181a9197f9ca72f3062de80052454fbf",
+   "name": "ride-tube",
+   "route": "zavial-point?h=15&life=1&log=1&hold=100,1,-2&eye=front",
+   "clock": "2026-12-31T15:00",
+   "at": -0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 60,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/n7try/ride-tube.png"
+  },
+  {
+   "build": "570aed59181a9197f9ca72f3062de80052454fbf",
+   "name": "ride-turtle",
+   "route": "arrifana?h=11&life=1&log=1&hold=376,1,0&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 60,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/n7try/ride-turtle.png"
+  },
+  {
+   "build": "570aed59181a9197f9ca72f3062de80052454fbf",
+   "name": "ride-two",
+   "route": "tonel?h=11&life=1&log=1&hold=197,1,19&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": -0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 60,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/n7try/ride-two.png"
+  },
+  {
+   "build": "570aed59181a9197f9ca72f3062de80052454fbf",
+   "name": "ride-body",
+   "route": "zavial-point?h=11&life=1&log=1&hold=286,1,-4&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 60,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/n7try/ride-body.png"
+  }
+ ]
+}
