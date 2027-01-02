@@ -1717,21 +1717,6 @@ function breaker(T,material,outline,fine) {
   return mesh;
 }
 
-// Mesh for the sheet of gpu/lip.js. position holds column, row and side: 0 upper, 1 lower.
-function lipSheet(T,{columns,rows}) {
-  const corners=new Float32Array(6*columns*rows), index=[], lower=columns*rows;
-  for (let side=0;side<2;side++) for (let r=0;r<rows;r++) for (let c=0;c<columns;c++) corners.set([c,r,side],3*(side*lower+r*columns+c));
-  const quad=(a,b,c,d)=>index.push(a,b,c,b,d,c);
-  for (let c=0;c<columns-1;c++) {
-    for (let r=0;r<rows-1;r++) for (const side of [0,lower]) { const a=side+r*columns+c; quad(a,a+1,a+columns,a+columns+1); }
-    const tip=(rows-1)*columns+c;
-    quad(tip,tip+1,lower+tip,lower+tip+1);
-  }
-  const shape=new T.BufferGeometry();
-  shape.setAttribute('position',new T.BufferAttribute(corners,3));
-  shape.setIndex(new T.BufferAttribute(new Uint32Array(index),1));
-  return shape;
-}
 const roughShader=`
 uniform sampler2DArray seaSlope;
 varying float rough;
@@ -1739,17 +1724,6 @@ void findRough(){
   rough=1.e-6;
   for(int i=0;i<4;i++) rough+=textureLod(seaSlope,vec3(.5,.5,float(i)),12.).z;
 }`;
-const lipVertex=`
-uniform highp sampler2D lipPlaces, lipNormals, lipWaters, lipAbove;
-vec3 lipPoint(out vec3 normal,out vec4 water,out float whole){
-  ivec2 cell=ivec2(position.xy);
-  vec4 place=texelFetch(lipPlaces,cell,0), faces=texelFetch(lipNormals,cell,0);
-  water=texelFetch(lipWaters,cell,0);
-  whole=faces.w;
-  normal=position.z>.5 ? -faces.xyz : faces.xyz;
-  return place.xyz-position.z*place.w*faces.xyz;
-}`;
-
 const surfRows={near:6,wide:40.32};
 const overturnRows={at:.25,spread:.5,gain:.75};
 // Uneven crest top, only drawn: boards follow the smooth surface. x: height, y: its slope along x.
@@ -9025,7 +8999,6 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   sea.material.blendSrc=T.SrcAlphaFactor;
   sea.material.blendDst=T.OneMinusSrcAlphaFactor;
   sea.renderOrder=.5;
-  sea.add(breaker(T,sea.material,outline,volume));
   // Same mesh as sea. Cells over deep water come first and hide the ground, which is costly to shade.
   const deepSea=new T.Mesh(sea.geometry,sea.material);
   deepSea.frustumCulled=false;
@@ -9059,47 +9032,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
   Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},thrownColumns:{value:null},outlineNet:{value:outline?.net}});
-  Object.assign(uniforms,{lipPlaces:{value:null},lipNormals:{value:null},lipWaters:{value:null},lipAbove:{value:null},throws:{value:null}});
-  const lipShape=lipSheet(T,maps);
-  const lipMain=lipVertex+roughShader+`
-    uniform float pixelHeight;
-    varying vec4 jetWater, crest;
-    varying float jetU, jetHere, sourceFoam, frontAge, section;
-    varying vec2 jetAbove;
-    varying vec3 world, jetNormal, spilled;
-    void main(){
-      vec4 water;
-      float whole;
-      findRough();
-      world=lipPoint(jetNormal,water,whole);
-      jetU=position.y/${(maps.rows-1).toFixed(1)};
-      float thick=texelFetch(lipPlaces,ivec2(position.xy),0).w;
-      vec4 eye=viewMatrix*vec4(world,1.);
-      float pixel=2.*max(.1,-eye.z)/(max(1.,pixelHeight)*projectionMatrix[1][1]);
-      world+=position.z*max(0.,1.5*pixel-thick)*smoothstep(.8,1.,jetU)*smoothstep(0.,.02,thick)*jetNormal;
-      jetWater=vec4(water.x,water.y,thick,whole);
-      crest=vec4(0.,.08+.50*smoothstep(.90,1.,jetU)+.55*(1.-smoothstep(.35,.98,whole))+.22*(1.-smoothstep(.003,.008,thick))*smoothstep(.2,.8,jetU),0.,1.);
-      sourceFoam=0.; frontAge=0.; section=0.; spilled=vec3(0.);
-      jetHere=water.z;
-      float own=texelFetch(lipAbove,ivec2(position.xy),0).x, aboveNear=9., ageNear=-9.;
-      for(int k=-2;k<=2;k++){
-        ivec2 c=ivec2(clamp(int(position.x)+k,0,${maps.columns-1}),int(position.y));
-        vec2 a=texelFetch(lipAbove,c,0).xy;
-        float d=abs(texelFetch(lipWaters,c,0).x-water.x);
-        a.y=max(a.y,texelFetch(lipAbove,ivec2(c.x,${maps.rows-1}),0).y-.6*max(a.x,0.));
-        aboveNear=min(aboveNear,clamp(a.x,min(own,0.),1.5)+.25*d);
-        ageNear=max(ageNear,a.y-d/3.);
-      }
-      jetAbove=vec2(aboveNear,ageNear);
-      gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
-    }`;
-  const lipMesh=new T.Mesh(lipShape,new T.ShaderMaterial({
-    uniforms,side:T.DoubleSide,
-    transparent:true,depthWrite:false,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:lipMain}));
-  lipMesh.frustumCulled=false;
-  // After the far coast (2, 3) and before drops and spray (4). It writes no depth: the shade that finish() draws in
-  // hollows would line its edge in black.
-  lipMesh.renderOrder=3.5;
+  uniforms.throws={value:null};
+  const lipMesh=breaker(T,sea.material,outline,volume);
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
   const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
@@ -9256,20 +9190,19 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       }`,
     fragmentShader:'void main(){gl_FragColor=vec4(1.);}'}));
   swellCaster.frustumCulled=false;
-  const lipCaster=new T.Mesh(lipShape,new T.ShaderMaterial({
+  // The lip's own shadow: of the breaking wave only what does not lie on the sea.
+  const lipCaster=new T.Mesh(lipMesh.geometry,new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,colorWrite:false,polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:3,
-    vertexShader:lipVertex+`
-      varying float whole, here;
+    vertexShader:sweptShader+`
       void main(){
-        vec3 normal;
-        vec4 water;
-        vec3 p=lipPoint(normal,water,whole);
-        here=water.z;
-        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+        ivec2 cell=ivec2(position.xy);
+        vec4 crest=texelFetch(crestColumns,ivec2(cell.x,0),0);
+        gl_Position=vec4(0.);
+        if(crest.w*sweptShare(position.z)<.99) return;
+        vec4 place=texelFetch(sweptPlaces,cell,0);
+        gl_Position=projectionMatrix*viewMatrix*vec4(columnX(position.x,float(textureSize(crestColumns,0).x)),place.x+texelFetch(crestColumns,ivec2(cell.x,2),0).y,place.y,1.);
       }`,
-    fragmentShader:`
-      varying float whole, here;
-      void main(){ if(whole<.45 || here<.999) discard; gl_FragColor=vec4(1.); }`}));
+    fragmentShader:'void main(){gl_FragColor=vec4(1.);}'}));
   lipCaster.frustumCulled=false;
   swellCaster.add(lipCaster);
   const surf=renderer.simulate(T,renderer,{uniforms,maps,fine:volume,shade:{vp:()=>uniforms.swellVP.value,depth:()=>uniforms.swellDepth.value}});
@@ -9278,7 +9211,6 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   uniforms.thrownColumns.value=maps.columnsThrown;
   uniforms.crestColumns.value=maps.crestColumns;
   uniforms.sweptPlaces.value=maps.sweptPlaces;
-  ['lipPlaces','lipNormals','lipWaters','lipAbove'].forEach((name,i)=>uniforms[name].value=surf.sheet[i]);
   waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();
   const ashore=beachgoers(T,waterGroup,uniforms), life=streetLife(T,waterGroup,uniforms), ahead=new T.Vector3(), feet=new T.Vector3();
