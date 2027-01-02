@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T20:16:04Z",
- "disk_free_gb": 165,
+ "updated": "2027-01-02T20:16:38Z",
+ "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:16:04Z",
-   "free_gb": 165,
-   "gpu_now": 73,
+   "beat": "2027-01-02T20:16:38Z",
+   "free_gb": 166,
+   "gpu_now": 68,
    "gpu_10min": 30,
    "hold": null
   }
@@ -25,18 +25,18 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-lip-edgefilm15",
-   "since": "2027-01-02T20:14:08Z",
+   "id": "0102-veil-crest11",
+   "since": "2027-01-02T20:15:55Z",
    "stage": "pictures",
-   "done": 6,
-   "total": 6,
+   "done": 14,
+   "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-veil-crest11",
-   "since": "2027-01-02T20:15:55Z",
+   "id": "0102-power-wait3",
+   "since": "2027-01-02T20:16:23Z",
    "stage": "pictures",
    "done": 0,
    "total": 14,
@@ -46,15 +46,22 @@
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "0102-lip-edge15",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:16:15Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 128,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 15.9 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "c9c59aa236d432ae659d1680e8f767042f527af1",
+   "id": "0102-lip-edgefilm15"
+  },
   {
    "at": "2027-01-02T20:16:01Z",
    "worker": "mac-metal-ae13",
@@ -64,8 +71,9 @@
    "result": "27/27 ok, JOBS 5, adapter apple/metal-3, render mean 8.3 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "7c749fb7a639c55f520913deda6148e4404c48bf",
    "id": "0102-lip-edge15"
   },
   {
@@ -597,20 +605,6 @@
    "here": true,
    "commit": "3a2ddefd27093c5bbde4029f1020fbac1e4f12c5",
    "id": "000-sealight-side3"
-  },
-  {
-   "at": "2027-01-02T19:52:52Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 57,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 4.9 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "d8b4e59b3272b12e393ba72cb9641a58ac9a12af",
-   "id": "0102-lip-rimlog1"
   }
  ]
 }
