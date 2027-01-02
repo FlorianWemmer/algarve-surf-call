@@ -2,34 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:01:35Z",
- "free_gb": 150,
- "gpu_now": 42,
- "gpu_10min": 57,
+ "beat": "2027-01-02T00:02:18Z",
+ "free_gb": 148,
+ "gpu_now": 50,
+ "gpu_10min": 54,
  "hold": null,
  "running": [
   {
    "id": "000-0-1-2346-reform-zavial",
    "since": "2027-01-01T23:51:24Z",
-   "stage": "shaders",
-   "done": 37,
-   "total": 37,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-1-2350-sand3",
-   "since": "2027-01-01T23:52:36Z",
-   "stage": "shaders",
-   "done": 20,
-   "total": 20,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-1-0000-tube-under",
-   "since": "2027-01-01T23:53:10Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 37,
    "total": 37,
    "large": false,
@@ -57,16 +39,34 @@
    "id": "000-0-1-2355-early-approach",
    "since": "2027-01-01T23:58:43Z",
    "stage": "pictures",
-   "done": 86,
+   "done": 88,
    "total": 90,
    "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2357-cinema-eyes5",
+   "since": "2027-01-02T00:01:55Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 10,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2358-early-gather",
+   "since": "2027-01-02T00:01:55Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 9,
+   "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
    "id": "000-0-1-2335-tube-open",
-   "up": 10,
+   "up": 22,
    "parts": 26
   },
   {
