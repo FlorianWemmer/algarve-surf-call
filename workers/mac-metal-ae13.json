@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:16:44Z",
- "free_gb": 136,
- "gpu_now": 88,
- "gpu_10min": 70,
+ "beat": "2027-01-02T00:17:32Z",
+ "free_gb": 134,
+ "gpu_now": 76,
+ "gpu_10min": 72,
  "hold": null,
  "running": [
   {
@@ -18,19 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "000-2221-lcol-g",
-   "since": "2027-01-02T00:05:09Z",
-   "stage": "shaders",
-   "done": 94,
-   "total": 94,
-   "large": true,
-   "exclusive": false
-  },
-  {
    "id": "000-2227-foamlook-8",
    "since": "2027-01-02T00:08:24Z",
    "stage": "pictures",
-   "done": 35,
+   "done": 49,
    "total": 135,
    "large": true,
    "exclusive": false
@@ -39,30 +30,45 @@
    "id": "000-2236-cinema-barrels-m2235",
    "since": "2027-01-02T00:08:30Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 7,
    "total": 12,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "000-0-1-0010-sand4",
-   "since": "2027-01-02T00:11:27Z",
-   "stage": "shaders",
-   "done": 14,
-   "total": 14,
+   "id": "000-0-0-001533-xl-peel-c-ship",
+   "since": "2027-01-02T00:17:00Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "000-0-1-0015-ride-films-hold",
-   "since": "2027-01-02T00:15:08Z",
+   "id": "000-0-1-0002-tube-slabdbg",
+   "since": "2027-01-02T00:17:05Z",
    "stage": "pictures",
-   "done": 5,
-   "total": 5,
+   "done": 0,
+   "total": 2,
    "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-0018-early-g",
+   "since": "2027-01-02T00:17:12Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 78,
+   "large": true,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-2221-lcol-g",
+   "up": 0,
+   "parts": 10
+  }
+ ],
  "upload_trouble": null
 }
