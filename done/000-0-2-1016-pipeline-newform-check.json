@@ -7,5 +7,6 @@
  "result": "check: gpu/pipeline-newform ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "962fe55ef5965832e2d526d3176da899e7b3795d"
 }
