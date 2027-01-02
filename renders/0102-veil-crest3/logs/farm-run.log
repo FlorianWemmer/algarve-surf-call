@@ -1,0 +1,36 @@
+[19:50:57] 9 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest3
+[19:50:57] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:50:57] start translate-c (translate c528572376c1)
+[19:50:58] build c528572376c1 (c528572376c1442b8fb2b8da1f4afaa00c3bd658): page
+[19:50:59] translate-c: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:50:59] start c-meia1 (render c528572376c1)
+[19:50:59] start c-meia2 (render c528572376c1)
+[19:50:59] start c-meia4 (render c528572376c1)
+[19:50:59] start c-luz2 (render c528572376c1)
+[19:50:59] start c-luz4 (render c528572376c1)
+[19:51:08] not yet: c-meia4 lacks a shader of the guess, taken again
+[19:51:08] not yet: c-meia1 lacks a shader of the guess, taken again
+[19:51:08] not yet: c-luz4 lacks a shader of the guess, taken again
+[19:51:09] not yet: c-meia2 lacks a shader of the guess, taken again
+[19:51:10] not yet: c-luz2 lacks a shader of the guess, taken again
+[19:51:13] translate-c: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:51:22] done translate-c 24s (1/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:51:33] start c-meia4 (render c528572376c1)
+[19:51:34] start c-meia1 (render c528572376c1)
+[19:51:34] start c-luz2 (render c528572376c1)
+[19:51:47] done c-meia4 14.2s (2/9)
+[19:51:48] done c-meia1 14.8s (3/9)
+[19:51:49] done c-luz2 14.8s (4/9)
+[19:51:49] start c-salema05 (render c528572376c1)
+[19:51:50] start c-luz4 (render c528572376c1)
+[19:51:51] start c-bordeira4 (render c528572376c1)
+[19:52:00] done c-salema05 11s (5/9)
+[19:52:00] done c-luz4 10.3s (6/9)
+[19:52:03] done c-bordeira4 12.6s (7/9)
+[19:52:04] start c-mos2 (render c528572376c1)
+[19:52:20] start c-meia2 (render c528572376c1)
+[19:52:21] done c-mos2 17s (8/9)
+[19:52:30] done c-meia2 10.2s (9/9)
+[19:52:33] metrics.js: 8 pictures in 0.4 s: /Users/flo/surf-gpu-work/out/0102-veil-crest3/metrics.json
+[19:52:35] sheet.js: sheets in 1.8 s
+[19:52:35] 9 of 9 ok in 98 s: /Users/flo/surf-gpu-work/out/0102-veil-crest3/results.json
