@@ -2195,6 +2195,7 @@ uniform highp sampler2D sweptLight;` + acrossShader + breaksShader + `
 attribute vec2 spacing;
 // Metres from the steep part of a wave at which its rows lie 1.4 times as far apart as in its middle.
 uniform float gather, rowPitch;
+uniform vec2 rowGrowth;
 // x: above 0 the sea steps aside for the breaking wave, in the breaking wave -4 less its age, -2.5 or later. y: how far this place follows it. z: label along its curve in metres.
 varying vec3 follows;
 varying vec3 rest;
@@ -2237,12 +2238,13 @@ vec3 onCrest(out vec2 cell){
   cell.y*=mix(1.,.5*w*a*(e+1./e),held);
   return p;
 }
-// Step between the sea's rows at a place d beside a crest at rest at c, as onCrest() lays them.
+// Step between the sea's rows that onCrest() lays at the place d, beside a crest at rest at c: even through the break, growing evenly to
+// both sides of it. Short waves fade by it, so with a step of its own the breaking wave would be steeper than the sea beside it.
 float rowStep(float d,float c){
-  float reach=min(${rowReach.toFixed(1)},2.6/(k*incidence.y)), w=min(gather,.5*reach), a=reach/w, q=min(abs(d-c+${rowMiddle.toFixed(2)}*face),reach);
+  float reach=min(${rowReach.toFixed(1)},2.6/(k*incidence.y)), w=min(gather,.5*reach), a=reach/w, q=abs(d-c+${rowMiddle.toFixed(2)}*face);
   a=log(a+sqrt(a*a+1.))/reach;
-  float e=exp(a*q);
-  return rowPitch*.5*w*a*(e+1./e);
+  float held=q<reach ? smoothstep(0.,12.,c)*(1.-smoothstep(170.,210.,c)) : 0.;
+  return (rowPitch+rowGrowth.x*max(0.,${surfRows.near.toFixed(1)}-d)+rowGrowth.y*max(0.,d-${(surfRows.near+surfRows.wide).toFixed(2)}))*mix(1.,a*sqrt(w*w+q*q),held);
 }
 void main() {
   findRough();
@@ -2278,22 +2280,21 @@ void main() {
   stride=clamp(grid.x,.15,4.);
   rest=vec3(base.xz,base.z-(halfWidth>0. ? contour(base.x) : 0.));
   // A loop, so that the wave is compiled once. Normals span the neighbour columns, finer ones show stripes.
+  // The sea's rows lie up to 1.5 m apart and smooth out what the closer rows of the breaking wave would show. Where that one still is mostly
+  // sea, its slope is taken as wide as the sea smooths it between two rows, .7 steps to each side, or its ends show as darker patches.
+  float keen=own ? smoothstep(.05,.6,crestHere.w*sweptShare(u)) : 1., behindBy=.7*(1.-keen)*grid.y, aheadBy=max(.05,behindBy);
   vec3 dx, dz, open;
   vec4 j=wave.j;
   float height, rolled=0.;
   for(int i=0;i<4;i++){
     float aside=i==1 ? -stride : i==2 ? stride : 0., share=0.;
-    vec3 from=base+vec3(aside,0.,i==3 ? .05 : 0.), to;
+    float onward=i==0 ? 0. : i==3 ? aheadBy : -behindBy;
+    vec3 from=base+vec3(aside,0.,onward), to;
     if(own){
-      // The same row beside this column, and for the last one a step along the curve.
-      float ahead=u;
-      to=vec3(from.x,placeHere.xy+aside*placeSlope.xy);
+      // The same row beside this column, and a step along the curve.
+      float ds=onward/max(.01,max(restHere.w,(1.-keen)*length(restHere.xy))), ahead=u+ds/spacing.y;
+      to=vec3(from.x,placeHere.xy+aside*placeSlope.xy+restHere.xy*ds);
       from.z+=aside*(restSlope.z-crestSlope.z);
-      if(i==3){
-        float ds=.05/max(.01,restHere.w);
-        ahead+=ds/spacing.y;
-        to+=vec3(0.,restHere.xy*ds);
-      }
       share=(crestHere.w+aside*crestSlope.w)*sweptShare(ahead);
     }
     vec4 bent;
@@ -2310,9 +2311,9 @@ void main() {
       p=mix(p,to,share);
     }
     if(i==0) world=p;
-    else if(i==1) dx=-p;
-    else if(i==2) dx+=p;
-    else dz=p-world;
+    else if(i==1) { dx=-p; dz=-.5*p; }
+    else if(i==2) { dx+=p; dz-=.5*p; }
+    else dz=(p+mix(dz,-world,keen))*.05/(aheadBy+behindBy*(1.-keen));
   }
   // The sea steps aside from the third row of the breaking wave to its third last, by where their water lies at rest: there both draw the
   // same. The breaking wave is drawn first and lies nearer, so of the two layers, both a little see-through, only one shows.
@@ -9857,7 +9858,7 @@ function seaRows(shore,surf,sea) {
     rows.push(j<shore ? near-504*Math.expm1((shore-j)*back)/Math.expm1(shore*back)-900*(1-u*u*(3-2*u))
       : j<=shore+surf ? near+(j-shore)*pitch : near+wide+1139.68*Math.expm1((j-shore-surf)*out)/Math.expm1(sea*out));
   }
-  return Object.assign(rows,{pitch,growth:out});
+  return Object.assign(rows,{pitch,growth:[back,out].map(Math.expm1)});
 }
 // Where the columns of the sea stand for a camera. A column is as wide as `edge` pixels where the wave nearest to the eye shows it,
 // whatever the distance, and grows by at most a seventh of the way to the next: the place of each of the `knots` in order, with the slope.
@@ -9978,6 +9979,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   uniforms.lanes={value:Array.from({length:laneKnots/2+1},()=>new T.Vector4())};
   uniforms.gather={value:10};
   uniforms.rowPitch={value:.4};
+  uniforms.rowGrowth={value:new T.Vector2()};
   uniforms.fray={value:volume ? 0 : 1};
   uniforms.cloudSteps={value:5};
   uniforms.cloudBias={value:0};
@@ -10069,7 +10071,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   complete(meshInCells(T,grid,40,26,-1));
   grid.nearFirst=true;
   for (const cell of grid.cells) cell.rest=cell.box.clone();
-  Object.assign(grid,{columns,pitch:lines.pitch,breaker:breaker(T,columns,outline,volume)});
+  Object.assign(grid,{columns,pitch:lines.pitch,growth:lines.growth,breaker:breaker(T,columns,outline,volume)});
   return grid;
   }
   // Moves a box of the grid at rest to hold all that the shader makes of it: columns, rows, bay, orbit, height and the mirror in onCrest().
@@ -10185,6 +10187,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const a=Math.asinh(reach/gather.value)/reach, c=1/(gather.value*a);
     rowShift=Math.acosh(c)/a-gather.value*Math.sqrt(c*c-1);
     uniforms.rowPitch.value=sea.geometry.pitch;
+    uniforms.rowGrowth.value.set(...sea.geometry.growth);
   }
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
   Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},sweptLight:{value:null},thrownColumns:{value:null},drawnPlaces:{value:null},tracedPlaces:{value:null},metPlaces:{value:null},outlineNet:{value:outline?.net}});
