@@ -2,35 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:22:34Z",
- "free_gb": 215,
- "gpu_now": 21,
+ "beat": "2027-01-02T13:23:08Z",
+ "free_gb": 214,
+ "gpu_now": 35,
  "gpu_10min": 35,
  "hold": null,
  "running": [
   {
-   "id": "0102-foam-lumps3",
-   "since": "2027-01-02T13:20:53Z",
-   "stage": "commit",
-   "done": 17,
-   "total": 17,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-one-sheet-eye4",
-   "since": "2027-01-02T13:21:40Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-shade-b1",
    "since": "2027-01-02T13:22:18Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 13,
    "large": false,
    "exclusive": false
@@ -48,7 +30,7 @@
    "id": "0102-foam-through-film3",
    "since": "2027-01-02T13:22:18Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 9,
    "large": false,
    "exclusive": false
@@ -57,23 +39,13 @@
    "id": "0102-foam-through-gate3",
    "since": "2027-01-02T13:22:18Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 12,
    "total": 73,
    "large": true,
    "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "000-0102-strip-4",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-wedge-eye-try",
-   "up": 6,
-   "parts": 14
-  },
   {
    "id": "0102-sealight-t11",
    "up": 0,
@@ -226,6 +198,16 @@
   },
   {
    "id": "0102-sealight-w2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-foam-lumps3",
+   "up": 0,
+   "parts": 8
+  },
+  {
+   "id": "0102-one-sheet-eye4",
    "up": 0,
    "parts": 1
   }

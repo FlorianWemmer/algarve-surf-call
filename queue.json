@@ -1,44 +1,24 @@
 {
- "updated": "2027-01-02T13:22:34Z",
- "disk_free_gb": 215,
+ "updated": "2027-01-02T13:23:08Z",
+ "disk_free_gb": 214,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:22:34Z",
-   "free_gb": 215,
-   "gpu_now": 21,
+   "beat": "2027-01-02T13:23:08Z",
+   "free_gb": 214,
+   "gpu_now": 35,
    "gpu_10min": 35,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-foam-lumps3",
-   "since": "2027-01-02T13:20:53Z",
-   "stage": "commit",
-   "done": 17,
-   "total": 17,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-one-sheet-eye4",
-   "since": "2027-01-02T13:21:40Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-shade-b1",
    "since": "2027-01-02T13:22:18Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -58,7 +38,7 @@
    "id": "0102-foam-through-film3",
    "since": "2027-01-02T13:22:18Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -68,27 +48,27 @@
    "id": "0102-foam-through-gate3",
    "since": "2027-01-02T13:22:18Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 12,
    "total": 73,
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "000-0102-strip-cut2",
+   "kind": "other",
+   "total": 4,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
-  {
-   "id": "000-0102-strip-4",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-wedge-eye-try",
-   "up": 6,
-   "parts": 14,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-sealight-t11",
    "up": 0,
@@ -274,9 +254,45 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-lumps3",
+   "up": 0,
+   "parts": 8,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-one-sheet-eye4",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:22:38Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 58,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-one-sheet-eye4"
+  },
+  {
+   "at": "2027-01-02T13:22:36Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 103,
+   "ok": 17,
+   "total": 17,
+   "result": "17/17 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s",
+   "failed": null,
+   "parts": 8,
+   "uploaded": false,
+   "id": "0102-foam-lumps3"
+  },
   {
    "at": "2027-01-02T13:22:24Z",
    "worker": "mac-metal-ae13",
@@ -286,7 +302,8 @@
    "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.7 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "d426174d4d14f2f127f9e5c0a8d8e21a99fe25ef",
    "id": "000-0102-strip-4"
   },
   {
@@ -733,34 +750,9 @@
    "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s",
    "failed": null,
    "parts": 14,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "0ab620d9d527554824010c57ee00336cf065e954",
    "id": "0102-wedge-eye-try"
-  },
-  {
-   "at": "2027-01-02T12:58:33Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 292,
-   "ok": 18,
-   "total": 18,
-   "result": "18/18 ok, JOBS 5, adapter apple/metal-3, render mean 6.1 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "282cedddc053f970a2352a8bc57502023852ec6f",
-   "id": "0102-veil-base"
-  },
-  {
-   "at": "2027-01-02T12:58:32Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 316,
-   "ok": 19,
-   "total": 19,
-   "result": "19/19 ok, JOBS 5, adapter apple/metal-3",
-   "failed": null,
-   "parts": 10,
-   "uploaded": true,
-   "commit": "ec5f238c01dff12ec7c9c626c87c999779892bcd",
-   "id": "0102-one-sheet-cut1"
   }
  ]
 }
