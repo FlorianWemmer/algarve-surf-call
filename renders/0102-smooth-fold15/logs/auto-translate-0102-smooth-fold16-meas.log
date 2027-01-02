@@ -1,0 +1,14 @@
+65 programs, 1118 parts, 1001 KB
+ROUGH 65
+translate: a guess of 65 programs after 2.4 s, page and walk go on; 1 did not translate, the first: SystemExit: 185738aa4520b9 vertex: error[E20001]: unexpected token
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp5aads8m9/185738aa4520b9.vertex.glsl:869:95
+   
+66 programs, 1239 parts, 1157 KB
+ROUGH 66
+translate: a guess of 66 programs after 38.4 s, page and walk go on; 1 did not translate, the first: SystemExit: 185738aa4520b9 vertex: error[E20001]: unexpected token
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp5aads8m9/185738aa4520b9.vertex.glsl:869:95
+   
+translate: 0 of the programs were in no guess
+translate: 66 programs collected in 39.2 s
+translate: 3 stages through slangc, 262 kept from before, 49.1 s in all
+66 programs, 1239 parts, 1157 KB

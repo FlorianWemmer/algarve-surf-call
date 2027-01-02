@@ -1,0 +1,43 @@
+[23:17:00] 14 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-fold15
+[23:17:00] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[23:17:00] start auto-translate-0102-smooth-fold15-meas (translate 8157d2ebaaeb)
+[23:17:00] start auto-translate-0102-smooth-fold16-meas (translate 1f0c58aee10c)
+[23:17:01] build 8157d2ebaaeb (origin/gpu/0102-smooth-fold15-meas): page
+[23:17:01] build 1f0c58aee10c (origin/gpu/0102-smooth-fold16-meas): page
+[23:17:04] auto-translate-0102-smooth-fold16-meas: pictures go on with a guess of 65 programs, each is checked against the translation
+[23:17:06] auto-translate-0102-smooth-fold15-meas: pictures go on with a guess of 66 programs, each is checked against the translation
+[23:17:30] start 16-0-2.3 (render 1f0c58aee10c)
+[23:17:31] start 16-0-2.0 (render 1f0c58aee10c)
+[23:17:40] auto-translate-0102-smooth-fold16-meas: pictures go on with a guess of 66 programs, each is checked against the translation
+[23:17:51] done auto-translate-0102-smooth-fold15-meas 49.8s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:17:51] done auto-translate-0102-smooth-fold16-meas 49.9s (2/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:17:52] taken 16-0-2.0 21.1s, counts when the translation has its 49 programs
+[23:17:52] done 16-0-2.0 21.1s (3/14)
+[23:17:52] 1f0c58aee10c: 1 pictures of the guess count
+[23:17:52] taken 16-0-2.3 21.8s, counts when the translation has its 49 programs
+[23:17:52] done 16-0-2.3 21.8s (4/14)
+[23:17:52] 1f0c58aee10c: 1 pictures of the guess count
+[23:18:03] start 16-11-2.3 (render 1f0c58aee10c)
+[23:18:05] start 16-11-2.0 (render 1f0c58aee10c)
+[23:18:16] done 16-11-2.3 13.3s (5/14)
+[23:18:20] start 16-12-2.3 (render 1f0c58aee10c)
+[23:18:27] done 16-11-2.0 22.8s (6/14)
+[23:18:53] done 16-12-2.3 33.3s (7/14)
+[23:19:22] start 15-12-2.3 (render 8157d2ebaaeb)
+[23:19:38] done 15-12-2.3 16.3s (8/14)
+[23:19:51] start 15-9-2.3 (render 8157d2ebaaeb)
+[23:19:54] start 15-12-2.0 (render 8157d2ebaaeb)
+[23:19:55] start 15-9-2.0 (render 8157d2ebaaeb)
+[23:19:57] start 15-7-2.3 (render 8157d2ebaaeb)
+[23:19:59] start 15-7-2.0 (render 8157d2ebaaeb)
+[23:20:02] done 15-9-2.3 10.5s (9/14)
+[23:20:04] done 15-12-2.0 10s (10/14)
+[23:20:05] start 16-12-2.0 (render 1f0c58aee10c)
+[23:20:05] done 15-9-2.0 9.8s (11/14)
+[23:20:06] done 15-7-2.3 9.3s (12/14)
+[23:20:08] done 15-7-2.0 8.7s (13/14)
+[23:20:14] done 16-12-2.0 9.6s (14/14)
+[23:20:35] metrics.js: 12 pictures in 19.08 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold15/metrics.json
+[23:20:43] sheet.js: sheets in 6.9 s
+[23:20:47] lossless.js: 24 pictures (0 as differences) 25.6 -> 8.4 MB (32.8 %), pixels checked, in 4.0 s
+[23:20:48] 14 of 14 ok in 228 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold15/results.json
