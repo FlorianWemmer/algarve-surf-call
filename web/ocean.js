@@ -2778,7 +2778,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
           // Measured on the face of the hour: on the height of the moment the pattern would slide along as the wave grows lower.
           // No two places along the line throw alike, but all throw: bursts about as wide as they are high, and single fingers in them.
           float uneven=1.+.25*uneven1(x,1.3*face,41.*f.w+7.*sheet,wide)+.25*uneven1(x,.4*face,43.*f.w+7.*sheet,wide);
-          float burst=.5+.5*uneven1(x,.9*face,47.*f.w+11.*sheet,wide), finger=.5+.5*uneven1(x,.28*face,53.*f.w+13.*sheet,wide), lean=uneven1(x,.55*face,59.*f.w+17.*sheet,wide);
+          float burst=.5, finger=.5, lean=uneven1(x,.55*face,59.*f.w+17.*sheet,wide);
           // Low and torn at the lip's corner, it climbs evenly to its full height over .65 wave heights, whiteClimb in gpu/surf.js.
           float climb=max(clamp(behind/.65+.25*lean*min(1.,4.*max(0.,behind)),0.,1.),corner.w<0. ? old : smoothstep(.9,1.8,t));
           // It is there from the moment the lip touches, low and thin, and grows from then on.
