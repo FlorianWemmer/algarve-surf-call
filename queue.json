@@ -1,50 +1,19 @@
 {
- "updated": "2027-01-02T16:23:25Z",
- "disk_free_gb": 159,
+ "updated": "2027-01-02T16:24:00Z",
+ "disk_free_gb": 156,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:23:25Z",
-   "free_gb": 159,
-   "gpu_now": 75,
-   "gpu_10min": 23,
+   "beat": "2027-01-02T16:24:00Z",
+   "free_gb": 156,
+   "gpu_now": 0,
+   "gpu_10min": 22,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "0102-sealight-n3-law",
-   "since": "2027-01-02T16:21:27Z",
-   "stage": "shaders",
-   "done": 10,
-   "total": 10,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-wedge-pairs-next3",
-   "since": "2027-01-02T16:21:27Z",
-   "stage": "pictures",
-   "done": 35,
-   "total": 37,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-one-white19",
-   "since": "2027-01-02T16:21:27Z",
-   "stage": "commit",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [
   {
    "id": "000-0102-lead-pagecheck1",
@@ -53,28 +22,6 @@
    "pictures": 0,
    "large": false,
    "exclusive": true,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-white-flicker1",
-   "kind": "pictures",
-   "total": 27,
-   "pictures": 18,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-veil-mp3",
-   "kind": "pictures",
-   "total": 8,
-   "pictures": 8,
-   "large": false,
-   "exclusive": false,
    "needs": [
     "metal"
    ]
@@ -110,6 +57,50 @@
    "exclusive": false,
    "needs": [
     "cpu"
+   ]
+  },
+  {
+   "id": "0102-white-flicker1",
+   "kind": "pictures",
+   "total": 27,
+   "pictures": 18,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-veil-mp3",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-strip-55",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-meia1",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
    ]
   }
  ],
@@ -727,6 +718,24 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-one-white19",
+   "up": 0,
+   "parts": 25,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-n3-law",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-pairs-next3",
+   "up": 0,
+   "parts": 4,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -734,6 +743,42 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T16:23:31Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 124,
+   "ok": 7,
+   "total": 7,
+   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 11.6 s",
+   "failed": null,
+   "parts": 25,
+   "uploaded": false,
+   "id": "0102-one-white19"
+  },
+  {
+   "at": "2027-01-02T16:23:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 123,
+   "ok": 37,
+   "total": 37,
+   "result": "37/37 ok, JOBS 5, adapter apple/metal-3, render mean 5.1 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "0102-wedge-pairs-next3"
+  },
+  {
+   "at": "2027-01-02T16:23:28Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 121,
+   "ok": 10,
+   "total": 10,
+   "result": "10/10 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-sealight-n3-law"
+  },
   {
    "at": "2027-01-02T16:22:25Z",
    "worker": "mac-metal-ae13",
@@ -1188,45 +1233,6 @@
    "parts": 7,
    "uploaded": false,
    "id": "0102-sealight-cut-gate"
-  },
-  {
-   "at": "2027-01-02T15:57:17Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 71,
-   "ok": 37,
-   "total": 37,
-   "result": "37/37 ok, JOBS 5, adapter apple/metal-3, render mean 3.4 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "cc695cb423dc74a8c1b866ef1070b8f9dd5b9e11",
-   "id": "000-0102-white-gate8"
-  },
-  {
-   "at": "2027-01-02T15:57:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 96,
-   "ok": 10,
-   "total": 10,
-   "result": "10/10 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s",
-   "failed": null,
-   "parts": 23,
-   "uploaded": true,
-   "commit": "ddfa71d1a2427f1aa7d7ca556fa7931635cbe41e",
-   "id": "000-0102-white-film7"
-  },
-  {
-   "at": "2027-01-02T15:56:12Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 71,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "2e3f8456b62a4921beed51aa9065897369d7eebd",
-   "id": "000-0102-strip-44"
   }
  ]
 }
