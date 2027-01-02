@@ -2,35 +2,26 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:16:18Z",
+ "beat": "2027-01-02T16:16:52Z",
  "free_gb": 159,
- "gpu_now": 46,
- "gpu_10min": 34,
+ "gpu_now": 0,
+ "gpu_10min": 31,
  "hold": null,
  "running": [
   {
-   "id": "0102-crater-crumble3",
-   "since": "2027-01-02T16:10:25Z",
-   "stage": "checks",
-   "done": 17,
-   "total": 17,
+   "id": "000-gate-d5a801db59",
+   "since": "2027-01-02T16:16:42Z",
+   "stage": "gate",
+   "done": 0,
+   "total": 0,
    "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-strip-51",
-   "since": "2027-01-02T16:15:40Z",
-   "stage": "pictures",
-   "done": 14,
-   "total": 14,
-   "large": false,
-   "exclusive": false
+   "exclusive": true
   }
  ],
  "uploading": [
   {
    "id": "0102-veil-big2",
-   "up": 12,
+   "up": 37,
    "parts": 42
   },
   {
@@ -492,6 +483,16 @@
    "id": "0102-crater-crumble4",
    "up": 0,
    "parts": 25
+  },
+  {
+   "id": "0102-crater-crumble3",
+   "up": 0,
+   "parts": 59
+  },
+  {
+   "id": "0102-strip-51",
+   "up": 0,
+   "parts": 17
   },
   {
    "id": "c2-check",
