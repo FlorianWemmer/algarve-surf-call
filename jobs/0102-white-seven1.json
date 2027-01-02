@@ -1,0 +1,160 @@
+{
+ "note": "Edge, weld and the tube's white one on another, on the newest joint version",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "cf31ad326a8d531b9d77ff9c2a8c8b1848e719bd",
+   "keep": true,
+   "name": "translate-edge7"
+  },
+  {
+   "type": "translate",
+   "build": "9e1685ae65e1e96973e8d7d4e420d7cac155f8bd",
+   "keep": true,
+   "name": "translate-weld7"
+  },
+  {
+   "type": "translate",
+   "build": "98cbf12ccbb4a24fad0d8b3e09430470c80e48df",
+   "keep": true,
+   "name": "translate-inner7"
+  },
+  {
+   "type": "translate",
+   "build": "3ab071504c33a400a1233547f8bd34cb3c97290d",
+   "keep": true,
+   "name": "translate-sides7"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "edge7-amado-front",
+   "build": "cf31ad326a8d531b9d77ff9c2a8c8b1848e719bd",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "edge7/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "edge7-arrifana-beach",
+   "build": "cf31ad326a8d531b9d77ff9c2a8c8b1848e719bd",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "edge7/arrifana-beach.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "sides7-amado-front",
+   "build": "3ab071504c33a400a1233547f8bd34cb3c97290d",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "sides7/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "9e1685ae65e1e96973e8d7d4e420d7cac155f8bd",
+   "name": "weld7-zside",
+   "out": "weld7/zside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "film": {
+    "frames": 24,
+    "step": 40,
+    "keep": true
+   },
+   "build": "9e1685ae65e1e96973e8d7d4e420d7cac155f8bd",
+   "name": "weld7-lobe",
+   "out": "weld7/lobe.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "98cbf12ccbb4a24fad0d8b3e09430470c80e48df",
+   "name": "inner7-zside",
+   "out": "inner7/zside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "98cbf12ccbb4a24fad0d8b3e09430470c80e48df",
+   "name": "inner7-afront",
+   "out": "inner7/afront.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "inner7-tonel-side",
+   "build": "98cbf12ccbb4a24fad0d8b3e09430470c80e48df",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "out": "inner7/tonel-side.png"
+  }
+ ]
+}
