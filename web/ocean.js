@@ -2329,7 +2329,7 @@ void main() {
       breaksAt(ends);
     }
     crestHere=crestAcross(0,weightAcross); crestSlope=crestAcross(0,slopeAcross);
-    if(last) crestHere.w=0.;
+    if(last) { crestHere.w=0.; crestSlope.w=0.; }
     placeHere=placeAcross(row,weightAcross); placeSlope=placeAcross(row,slopeAcross);
     restHere=placeAcross(row+here,weightAcross); restSlope=placeAcross(row+here,slopeAcross);
     wave=sweptColumn(lane.x);
