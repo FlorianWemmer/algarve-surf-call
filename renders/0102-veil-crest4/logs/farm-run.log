@@ -1,0 +1,47 @@
+[19:55:51] 14 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest4
+[19:55:51] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:55:51] start translate-d (translate 0da4a05f3f67)
+[19:55:53] build 0da4a05f3f67 (0da4a05f3f6754977a1ba1b400d8f66726de90b5): page
+[19:56:01] translate-d: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:56:03] start d-meia1 (render 0da4a05f3f67)
+[19:56:17] not yet: d-meia1 lacks a shader of the guess, taken again
+[19:56:18] start d-meia4 (render 0da4a05f3f67)
+[19:56:20] start d-luz2 (render 0da4a05f3f67)
+[19:56:30] not yet: d-meia4 lacks a shader of the guess, taken again
+[19:56:30] start d-luz4 (render 0da4a05f3f67)
+[19:56:30] start d-meia2 (render 0da4a05f3f67)
+[19:56:32] not yet: d-luz2 lacks a shader of the guess, taken again
+[19:56:40] not yet: d-luz4 lacks a shader of the guess, taken again
+[19:56:42] not yet: d-meia2 lacks a shader of the guess, taken again
+[19:56:56] translate-d: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:57:03] done translate-d 69.8s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:57:18] start d-luz2 (render 0da4a05f3f67)
+[19:57:20] start d-meia4 (render 0da4a05f3f67)
+[19:57:25] start d-luz4 (render 0da4a05f3f67)
+[19:57:26] done d-luz2 8.3s (2/14)
+[19:57:26] start d-salema05 (render 0da4a05f3f67)
+[19:57:28] done d-salema05 2.2s (3/14)
+[19:57:28] start d-mos2 (render 0da4a05f3f67)
+[19:57:30] done d-mos2 1.9s (4/14)
+[19:57:30] start d-bordeira4 (render 0da4a05f3f67)
+[19:57:30] done d-meia4 10.5s (5/14)
+[19:57:30] start d-arr (render 0da4a05f3f67)
+[19:57:30] start d-meia1 (render 0da4a05f3f67)
+[19:57:33] done d-bordeira4 2.7s (6/14)
+[19:57:33] start d-salema15 (render 0da4a05f3f67)
+[19:57:35] done d-salema15 2.4s (7/14)
+[19:57:35] start d-cor3.7 (render 0da4a05f3f67)
+[19:57:36] done d-arr 6s (8/14)
+[19:57:36] start d-cor4.15 (render 0da4a05f3f67)
+[19:57:39] done d-luz4 14.7s (9/14)
+[19:57:43] done d-meia1 12.8s (10/14)
+[19:57:44] start d-cor4.6 (render 0da4a05f3f67)
+[19:57:46] done d-cor4.15 9.5s (11/14)
+[19:57:47] done d-cor3.7 11.7s (12/14)
+[19:57:47] start d-meia2 (render 0da4a05f3f67)
+[19:57:51] done d-cor4.6 7.1s (13/14)
+[19:57:53] done d-meia2 6s (14/14)
+[19:57:57] metrics.js: 13 pictures in 2.12 s: /Users/flo/surf-gpu-work/out/0102-veil-crest4/metrics.json
+[19:58:06] sheet.js: sheets in 7.9 s
+[19:58:08] lossless.js: 2 pictures (0 as differences) 3.0 -> 1.2 MB (38.5 %), pixels checked, in 1.1 s
+[19:58:09] 14 of 14 ok in 138 s: /Users/flo/surf-gpu-work/out/0102-veil-crest4/results.json
