@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:12:21Z",
+ "updated": "2027-01-02T00:12:53Z",
  "disk_free_gb": 146,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:12:21Z",
+   "beat": "2027-01-02T00:12:53Z",
    "free_gb": 146,
-   "gpu_now": 78,
-   "gpu_10min": 55,
+   "gpu_now": 84,
+   "gpu_10min": 54,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "000-2221-lcol-g",
    "since": "2027-01-02T00:05:09Z",
    "stage": "pictures",
-   "done": 84,
+   "done": 91,
    "total": 94,
    "large": true,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "000-2226-grey-meas",
    "since": "2027-01-02T00:05:57Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 3,
    "total": 30,
    "large": false,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "000-0-1-0010-sand4",
    "since": "2027-01-02T00:11:27Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 12,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -76,6 +76,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0-1-0015-ride-films-hold",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "000-0-1-0020-lip-hang-early",
    "kind": "pictures",
