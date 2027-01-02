@@ -2345,7 +2345,7 @@ function finish(T,renderer,fine) {
       rich=mix(rich,1.-(1.-min(rich,1.))*(1.-min(rich,1.)),.05);
       rich=clamp(mix(rich,rich*rich*(3.-2.*rich),.12)*1.03,0.,1.);
       float y=luma(rich);
-      rich*=1.-(.55+.27*facing)*exp(-pow(max(y,0.)/(.25+.11*facing),2.83));
+      rich*=1.-(.55+.135*facing)*exp(-pow(max(y,0.)/(.25+.055*facing),2.83));
       float top=max(rich.r,max(rich.g,rich.b));
       if(top>.62) rich*=(.62+.55*(top-.62)+.036*(1.-exp((.62-top)/.08)))/top;
       // Glare inside the lens, added in linear light. step is a uniform here, so clamp() picks the sRGB branch.
