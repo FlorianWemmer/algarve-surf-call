@@ -1,0 +1,63 @@
+{
+ "note": "Strip: where the hole at Arrifana lies, the rim on the landed lip, the line behind the crest",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "dpr": 2,
+  "size": "390x844",
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tm",
+   "build": "origin/gpu/0102-one-strip-metres",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-one-strip-rim-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "ts",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "name": "metres",
+   "build": "origin/gpu/0102-one-strip-metres",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.75,
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "metres.png"
+  },
+  {
+   "name": "rim",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&eye=side&white=0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.8,
+   "out": "rim.png"
+  },
+  {
+   "name": "norim",
+   "build": "origin/gpu/0102-one-strip-rim-meas",
+   "route": "zavial-point?h=15&life=1&eye=side&white=0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.8,
+   "out": "norim.png"
+  },
+  {
+   "name": "back",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&eye=back&white=0",
+   "clock": "2027-01-01T15:00",
+   "at": 2.4,
+   "out": "back.png"
+  }
+ ]
+}
