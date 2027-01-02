@@ -1,0 +1,55 @@
+{
+ "note": "Foam edge: the heap alone",
+ "jobs": [
+  {
+   "build": "41e873180bba2f5dcc13dc1ee1cb3a51802aa44e",
+   "name": "pbase-seq3-amado+1",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "size": "390x844",
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "pbase/seq3/amado+1.png",
+   "dpr": 3,
+   "at": 1
+  },
+  {
+   "build": "41e873180bba2f5dcc13dc1ee1cb3a51802aa44e",
+   "name": "pbase-phone3-tonel",
+   "route": "tonel?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "size": "390x844",
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "pbase/phone3/tonel.png",
+   "dpr": 3
+  },
+  {
+   "build": "7d1094c3b30c0df07654fd0a61feef70ab53d9dc",
+   "name": "pcand-seq3-amado+1",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "size": "390x844",
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "pcand/seq3/amado+1.png",
+   "dpr": 3,
+   "at": 1
+  },
+  {
+   "build": "7d1094c3b30c0df07654fd0a61feef70ab53d9dc",
+   "name": "pcand-phone3-tonel",
+   "route": "tonel?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "size": "390x844",
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "out": "pcand/phone3/tonel.png",
+   "dpr": 3
+  }
+ ]
+}
