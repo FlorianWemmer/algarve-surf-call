@@ -1,0 +1,124 @@
+{
+ "note": "Crater: the one face, close cameras again, with the ground under the lip repaired",
+ "jobs": [
+  {
+   "name": "one-arrifana-side",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/arrifana-side.png"
+  },
+  {
+   "name": "one-zavial-side",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/zavial-side.png"
+  },
+  {
+   "name": "one-zavial-front",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/zavial-front.png"
+  },
+  {
+   "name": "one-meia-front",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "meia-praia?d=2027-01-09&h=8&life=1&eye=front",
+   "clock": "2027-01-09T08:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/meia-front.png"
+  },
+  {
+   "name": "one-meia-side",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "meia-praia?d=2027-01-09&h=8&life=1&eye=side",
+   "clock": "2027-01-09T08:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/meia-side.png"
+  },
+  {
+   "name": "one-rocha-front",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "praia-da-rocha?d=2026-12-28&h=9&life=1&eye=front",
+   "clock": "2026-12-28T09:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/rocha-front.png"
+  },
+  {
+   "name": "one-amado-side",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/amado-side.png"
+  }
+ ]
+}
