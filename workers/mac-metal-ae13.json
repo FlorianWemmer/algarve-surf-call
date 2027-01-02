@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:28:03Z",
- "free_gb": 140,
- "gpu_now": 43,
- "gpu_10min": 62,
+ "beat": "2027-01-02T00:28:41Z",
+ "free_gb": 139,
+ "gpu_now": 0,
+ "gpu_10min": 59,
  "hold": null,
  "running": [
-  {
-   "id": "000-2236-cinema-barrels-m2235",
-   "since": "2027-01-02T00:08:30Z",
-   "stage": "commit",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "000-0-1-0022-foamlook-t37diag",
    "since": "2027-01-02T00:22:36Z",
@@ -47,8 +38,8 @@
   {
    "id": "000-0010-rise-main-gate",
    "since": "2027-01-02T00:26:17Z",
-   "stage": "pictures",
-   "done": 59,
+   "stage": "shaders",
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -56,18 +47,27 @@
   {
    "id": "000-0-0-002620-xl-reform-zm",
    "since": "2027-01-02T00:26:52Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0026-aerial-ship",
+   "since": "2027-01-02T00:28:33Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 87,
+   "large": true,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0-1-0018-early-g",
-   "up": 15,
-   "parts": 28
+   "id": "000-2236-cinema-barrels-m2235",
+   "up": 7,
+   "parts": 79
   }
  ],
  "upload_trouble": null

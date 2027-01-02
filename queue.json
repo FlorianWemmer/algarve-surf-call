@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T00:28:03Z",
- "disk_free_gb": 140,
+ "updated": "2027-01-02T00:28:41Z",
+ "disk_free_gb": 139,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:28:03Z",
-   "free_gb": 140,
-   "gpu_now": 43,
-   "gpu_10min": 62,
+   "beat": "2027-01-02T00:28:41Z",
+   "free_gb": 139,
+   "gpu_now": 0,
+   "gpu_10min": 59,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-2236-cinema-barrels-m2235",
-   "since": "2027-01-02T00:08:30Z",
-   "stage": "commit",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "000-0-1-0022-foamlook-t37diag",
    "since": "2027-01-02T00:22:36Z",
@@ -57,8 +47,8 @@
   {
    "id": "000-0010-rise-main-gate",
    "since": "2027-01-02T00:26:17Z",
-   "stage": "pictures",
-   "done": 59,
+   "stage": "shaders",
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -67,26 +57,25 @@
   {
    "id": "000-0-0-002620-xl-reform-zm",
    "since": "2027-01-02T00:26:52Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0026-aerial-ship",
+   "since": "2027-01-02T00:28:33Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 87,
+   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0026-aerial-ship",
-   "kind": "pictures",
-   "total": 87,
-   "pictures": 84,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-2237-cinema-film-m2235",
    "kind": "pictures",
@@ -178,13 +167,25 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-0018-early-g",
-   "up": 15,
-   "parts": 28,
+   "id": "000-2236-cinema-barrels-m2235",
+   "up": 7,
+   "parts": 79,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T00:28:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 1200,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 6, adapter apple/metal-3, render mean 77.4 s",
+   "failed": null,
+   "parts": 79,
+   "uploaded": false,
+   "id": "000-2236-cinema-barrels-m2235"
+  },
   {
    "at": "2027-01-02T00:26:52Z",
    "worker": "mac-metal-ae13",
@@ -194,7 +195,8 @@
    "result": "78/78 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
    "failed": null,
    "parts": 28,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "ec7fc50521139f5018e37268487225a26752d6a9",
    "id": "000-0-1-0018-early-g"
   },
   {
@@ -690,19 +692,6 @@
    "uploaded": true,
    "commit": "1d8fd82ec9465c72bba1194ad89b9d44e73472b6",
    "id": "000-0-1-2318-peel-c-gate"
-  },
-  {
-   "at": "2027-01-01T23:42:43Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 500,
-   "ok": 35,
-   "total": 35,
-   "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 6.8 s",
-   "failed": null,
-   "parts": 36,
-   "uploaded": true,
-   "commit": "f1dab736734c1ca988aaa30d75ba989485201ced",
-   "id": "000-0-1-2331-reform-split"
   }
  ]
 }
