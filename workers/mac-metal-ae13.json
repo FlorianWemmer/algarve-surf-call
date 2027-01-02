@@ -2,26 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:56:56Z",
+ "beat": "2027-01-02T16:57:28Z",
  "free_gb": 158,
  "gpu_now": 0,
- "gpu_10min": 35,
+ "gpu_10min": 33,
  "hold": "PAUSE: update of farm.py, about two minutes",
  "running": [],
  "uploading": [
   {
-   "id": "0102-crater-meet1",
-   "up": 6,
-   "parts": 8
-  },
-  {
-   "id": "0102-strip-holes7",
-   "up": 0,
-   "parts": 19
-  },
-  {
    "id": "0102-smooth-proof1",
-   "up": 0,
+   "up": 11,
    "parts": 45
   },
   {
