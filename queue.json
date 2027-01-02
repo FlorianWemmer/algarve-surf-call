@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T15:23:23Z",
- "disk_free_gb": 180,
+ "updated": "2027-01-02T15:23:58Z",
+ "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:23:23Z",
-   "free_gb": 180,
-   "gpu_now": 51,
+   "beat": "2027-01-02T15:23:58Z",
+   "free_gb": 179,
+   "gpu_now": 63,
    "gpu_10min": 38,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-0102-white-order2",
-   "since": "2027-01-02T15:19:06Z",
-   "stage": "commit",
-   "done": 35,
-   "total": 35,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-wedge-one-white2",
    "since": "2027-01-02T15:19:06Z",
@@ -48,7 +38,7 @@
    "id": "0102-veil-gate3",
    "since": "2027-01-02T15:22:54Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 29,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -57,7 +47,7 @@
   {
    "id": "0102-strip-holes5",
    "since": "2027-01-02T15:22:54Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 12,
    "total": 12,
    "large": false,
@@ -68,7 +58,7 @@
    "id": "0102-veil-real",
    "since": "2027-01-02T15:23:04Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -78,14 +68,14 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "0102-striplip-12",
-   "up": 2,
-   "parts": 13,
+   "id": "000-0102-white-order2",
+   "up": 0,
+   "parts": 95,
    "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-crater-body7",
-   "up": 0,
+   "up": 5,
    "parts": 32,
    "worker": "mac-metal-ae13"
   },
@@ -487,6 +477,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T15:23:41Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 275,
+   "ok": 35,
+   "total": 35,
+   "result": "35/35 ok, JOBS 5, adapter apple/metal-3, render mean 8.6 s",
+   "failed": null,
+   "parts": 95,
+   "uploaded": false,
+   "id": "000-0102-white-order2"
+  },
   {
    "at": "2027-01-02T15:23:16Z",
    "worker": "mac-metal-ae13",
@@ -965,18 +967,6 @@
    "parts": 0,
    "uploaded": false,
    "id": "0102-white-film4"
-  },
-  {
-   "at": "2027-01-02T15:06:34Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 0,
-   "ok": 0,
-   "total": 19,
-   "result": "withdrawn",
-   "failed": "withdrawn before it started",
-   "parts": 0,
-   "uploaded": false,
-   "id": "0102-power-fin2"
   }
  ]
 }

@@ -5,16 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:23 | 180 GB | 51 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:23 | 179 GB | 63 %, 38 % | working |
 
-## Running (6)
+## Running (5)
 
-- **000-0102-white-order2** 35 of 35, commit, since 15:19, mac-metal-ae13
 - **0102-wedge-one-white2** 18 of 18, commit, since 15:19, mac-metal-ae13
 - **0102-sealight-lichen-final** 3 of 3, checks, since 15:21, mac-metal-ae13
-- **0102-veil-gate3** 1 of 61, pictures, since 15:22, mac-metal-ae13
-- **0102-strip-holes5** 12 of 12, pictures, since 15:22, mac-metal-ae13
-- **0102-veil-real** 0 of 5, pictures, since 15:23, mac-metal-ae13
+- **0102-veil-gate3** 29 of 61, pictures, since 15:22, mac-metal-ae13
+- **0102-strip-holes5** 12 of 12, shaders, since 15:22, mac-metal-ae13
+- **0102-veil-real** 2 of 5, pictures, since 15:23, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -22,8 +21,8 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-striplip-12: 2 of 13 parts
-- 0102-crater-body7: 0 of 32 parts
+- 000-0102-white-order2: 0 of 95 parts
+- 0102-crater-body7: 5 of 32 parts
 - 0102-sealight-lichen1: 0 of 1 parts
 - 0102-one-white14: 0 of 21 parts
 - 0102-power-end2: 0 of 2 parts
@@ -95,6 +94,7 @@ Nothing.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-white-order2 | 01-02 15:23 | 4 min | 35/35 ok, JOBS 5, adapter apple/metal-3, render mean 8.6 s | not yet |
 | 0102-striplip-17 | 01-02 15:23 | 76 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | not yet |
 | 0102-power-bed | 01-02 15:23 | 52 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s | not yet |
 | 0102-crater-eyes1 | 01-02 15:22 | 56 s | run.js rc=1 (results.json written; see logs/) | not yet |
@@ -104,4 +104,3 @@ Nothing.
 | 0102-veil-check3 | 01-02 15:21 | 0 s | withdrawn before it started | not yet |
 | 000-0102-white-gate6 | 01-02 15:20 | 94 s | 37/37 ok, JOBS 5, adapter apple/metal-3, render mean 4.3 s | yes |
 | 000-0102-strip-30 | 01-02 15:19 | 50 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | yes |
-| 000-gate-c04e922ccc | 01-02 15:19 | 74 s | gate: c04e922ccc37 ok | yes |

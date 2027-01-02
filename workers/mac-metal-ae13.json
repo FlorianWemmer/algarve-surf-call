@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:23:23Z",
- "free_gb": 180,
- "gpu_now": 51,
+ "beat": "2027-01-02T15:23:58Z",
+ "free_gb": 179,
+ "gpu_now": 63,
  "gpu_10min": 38,
  "hold": null,
  "running": [
-  {
-   "id": "000-0102-white-order2",
-   "since": "2027-01-02T15:19:06Z",
-   "stage": "commit",
-   "done": 35,
-   "total": 35,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-wedge-one-white2",
    "since": "2027-01-02T15:19:06Z",
@@ -39,7 +30,7 @@
    "id": "0102-veil-gate3",
    "since": "2027-01-02T15:22:54Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 29,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -47,7 +38,7 @@
   {
    "id": "0102-strip-holes5",
    "since": "2027-01-02T15:22:54Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 12,
    "total": 12,
    "large": false,
@@ -57,7 +48,7 @@
    "id": "0102-veil-real",
    "since": "2027-01-02T15:23:04Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -65,13 +56,13 @@
  ],
  "uploading": [
   {
-   "id": "0102-striplip-12",
-   "up": 2,
-   "parts": 13
+   "id": "000-0102-white-order2",
+   "up": 0,
+   "parts": 95
   },
   {
    "id": "0102-crater-body7",
-   "up": 0,
+   "up": 5,
    "parts": 32
   },
   {
