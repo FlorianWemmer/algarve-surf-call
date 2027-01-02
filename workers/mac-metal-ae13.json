@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:21:02Z",
+ "beat": "2027-01-02T15:21:37Z",
  "free_gb": 181,
- "gpu_now": 52,
- "gpu_10min": 35,
+ "gpu_now": 40,
+ "gpu_10min": 38,
  "hold": null,
  "running": [
   {
    "id": "000-0102-white-order2",
    "since": "2027-01-02T15:19:06Z",
    "stage": "pictures",
-   "done": 32,
+   "done": 35,
    "total": 35,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-wedge-one-white2",
    "since": "2027-01-02T15:19:06Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 7,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -39,21 +39,25 @@
    "id": "0102-closeout-meet-still",
    "since": "2027-01-02T15:20:31Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 19,
    "total": 19,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-31",
+   "since": "2027-01-02T15:21:09Z",
+   "stage": "pictures",
+   "done": 4,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-white-gate6",
-   "up": 3,
-   "parts": 4
-  },
-  {
    "id": "0102-one-white13",
-   "up": 0,
+   "up": 8,
    "parts": 21
   },
   {

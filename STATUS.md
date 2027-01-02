@@ -5,14 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:21 | 181 GB | 52 %, 35 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:21 | 181 GB | 40 %, 38 % | working |
 
-## Running (4)
+## Running (5)
 
-- **000-0102-white-order2** 32 of 35, pictures, since 15:19, mac-metal-ae13
-- **0102-wedge-one-white2** 5 of 18, pictures, since 15:19, mac-metal-ae13
+- **000-0102-white-order2** 35 of 35, pictures, since 15:19, mac-metal-ae13
+- **0102-wedge-one-white2** 7 of 18, pictures, since 15:19, mac-metal-ae13
 - **0102-smooth-band2** 2 of 4, pictures, since 15:19, mac-metal-ae13
-- **0102-closeout-meet-still** 0 of 19, pictures, since 15:20, mac-metal-ae13
+- **0102-closeout-meet-still** 19 of 19, pictures, since 15:20, mac-metal-ae13
+- **000-0102-strip-31** 4 of 5, pictures, since 15:21, mac-metal-ae13
 
 ## Waiting (6), in order
 
@@ -25,8 +26,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0102-white-gate6: 3 of 4 parts
-- 0102-one-white13: 0 of 21 parts
+- 0102-one-white13: 8 of 21 parts
 - 0102-wedge-one-base-bt: 0 of 9 parts
 - 0102-shade-wide2: 0 of 14 parts
 - 0102-smooth-move2: 0 of 27 parts
@@ -100,7 +100,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 0102-veil-check3 | 01-02 15:21 | 0 s | withdrawn before it started | not yet |
-| 000-0102-white-gate6 | 01-02 15:20 | 94 s | 37/37 ok, JOBS 5, adapter apple/metal-3, render mean 4.3 s | not yet |
+| 000-0102-white-gate6 | 01-02 15:20 | 94 s | 37/37 ok, JOBS 5, adapter apple/metal-3, render mean 4.3 s | yes |
 | 000-0102-strip-30 | 01-02 15:19 | 50 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | yes |
 | 000-gate-c04e922ccc | 01-02 15:19 | 74 s | gate: c04e922ccc37 ok | yes |
 | 0102-sealight-lichen-gate2 | 01-02 15:17 | 78 s | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.2 s; check: gpu/0102-sealight-lichen72 ok | not yet |
