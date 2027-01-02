@@ -1,0 +1,12 @@
+{
+ "at": "2027-01-02T21:21:52Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 131,
+ "ok": 1,
+ "total": 1,
+ "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-bursts ok",
+ "failed": null,
+ "parts": 1,
+ "uploaded": true,
+ "commit": "2059e0feabe2854e63359db4b7d4289c83c504e3"
+}
