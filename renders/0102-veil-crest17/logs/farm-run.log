@@ -1,0 +1,63 @@
+[20:27:41] 14 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest17
+[20:27:41] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:27:41] start translate-r (translate 048fee8bc9a4)
+[20:27:43] build 048fee8bc9a4 (048fee8bc9a450cbe609962e417db58017587326): page
+[20:27:43] translate-r: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:27:43] start r-meia1 (render 048fee8bc9a4)
+[20:27:43] start r-meia2 (render 048fee8bc9a4)
+[20:27:43] start r-meia4 (render 048fee8bc9a4)
+[20:27:43] start r-luz2 (render 048fee8bc9a4)
+[20:27:43] start r-luz4 (render 048fee8bc9a4)
+[20:27:52] not yet: r-luz4 lacks a shader of the guess, taken again
+[20:27:52] not yet: r-meia1 lacks a shader of the guess, taken again
+[20:27:53] not yet: r-meia4 lacks a shader of the guess, taken again
+[20:27:53] not yet: r-luz2 lacks a shader of the guess, taken again
+[20:27:53] not yet: r-meia2 lacks a shader of the guess, taken again
+[20:27:56] translate-r: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:27:56] start r-meia2 (render 048fee8bc9a4)
+[20:27:56] start r-luz2 (render 048fee8bc9a4)
+[20:27:56] start r-meia4 (render 048fee8bc9a4)
+[20:27:56] start r-meia1 (render 048fee8bc9a4)
+[20:27:56] start r-luz4 (render 048fee8bc9a4)
+[20:28:07] taken r-meia1 11.3s, counts when the translation has its 44 programs
+[20:28:07] start r-salema05 (render 048fee8bc9a4)
+[20:28:07] taken r-meia4 11.6s, counts when the translation has its 44 programs
+[20:28:07] start r-mos2 (render 048fee8bc9a4)
+[20:28:07] taken r-luz2 11.7s, counts when the translation has its 44 programs
+[20:28:07] start r-bordeira4 (render 048fee8bc9a4)
+[20:28:07] taken r-meia2 11.9s, counts when the translation has its 44 programs
+[20:28:07] start r-arr (render 048fee8bc9a4)
+[20:28:08] taken r-luz4 12.2s, counts when the translation has its 44 programs
+[20:28:08] start r-salema15 (render 048fee8bc9a4)
+[20:28:10] taken r-salema05 3.5s, counts when the translation has its 44 programs
+[20:28:10] taken r-bordeira4 3.2s, counts when the translation has its 43 programs
+[20:28:11] taken r-mos2 3.6s, counts when the translation has its 44 programs
+[20:28:12] taken r-salema15 4.1s, counts when the translation has its 44 programs
+[20:28:12] start r-cor3.7 (render 048fee8bc9a4)
+[20:28:13] start r-cor4.15 (render 048fee8bc9a4)
+[20:28:13] done translate-r 30s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:28:13] done r-meia1 11.3s (2/14)
+[20:28:13] done r-meia4 11.6s (3/14)
+[20:28:13] done r-luz2 11.7s (4/14)
+[20:28:13] done r-meia2 11.9s (5/14)
+[20:28:13] done r-luz4 12.2s (6/14)
+[20:28:13] done r-salema05 3.5s (7/14)
+[20:28:13] done r-bordeira4 3.2s (8/14)
+[20:28:13] done r-mos2 3.6s (9/14)
+[20:28:13] done r-salema15 4.1s (10/14)
+[20:28:13] 048fee8bc9a4: 9 pictures of the guess count
+[20:28:13] taken r-arr 5.8s, counts when the translation has its 44 programs
+[20:28:13] done r-arr 5.8s (11/14)
+[20:28:13] 048fee8bc9a4: 1 pictures of the guess count
+[20:28:24] taken r-cor3.7 12.4s, counts when the translation has its 45 programs
+[20:28:24] done r-cor3.7 12.4s (12/14)
+[20:28:24] 048fee8bc9a4: 1 pictures of the guess count
+[20:28:26] taken r-cor4.15 13.1s, counts when the translation has its 45 programs
+[20:28:26] done r-cor4.15 13.1s (13/14)
+[20:28:26] 048fee8bc9a4: 1 pictures of the guess count
+[20:28:26] start r-cor4.6 (render 048fee8bc9a4)
+[20:28:35] done r-cor4.6 8.7s (14/14)
+[20:28:37] metrics.js: 13 pictures in 0.73 s: /Users/flo/surf-gpu-work/out/0102-veil-crest17/metrics.json
+[20:28:39] sheet.js: sheets in 1.4 s
+[20:28:40] lossless.js: 2 pictures (0 as differences) 3.0 -> 1.2 MB (38.4 %), pixels checked, in 0.4 s
+[20:28:40] 14 of 14 ok in 60 s: /Users/flo/surf-gpu-work/out/0102-veil-crest17/results.json
