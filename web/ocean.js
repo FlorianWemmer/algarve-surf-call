@@ -1,4 +1,4 @@
-import {carKinds, carStands, gradeRoads, hashed, metresAfter, pavedRoads, planTrips, roadRows, stays, streetLife, strideTime, trackWay, tripAt, turnTo} from './shore.js';
+import {carKinds, carStands, isDescent, gradeRoads, hashed, metresAfter, pavedRoads, planTrips, roadRows, stays, streetLife, strideTime, trackWay, tripAt, turnTo} from './shore.js';
 import {
   apartAt, apartOf, between2, boardKinds, body, bodyOf, closeout, cordOf, diving, fetchPose, flipped, foamFront, hangPose, inner3, kickPose, kneeDive,
   leapPose, leashOf, leastWave, lessonOf, lessonTime, lieDown, lineAt, lineSpeed, longboardWave, losesBoard, losing, mix3, mixed, mountTime, moveAt, offsetPose,
@@ -5371,13 +5371,38 @@ function shingleMap(spot,reserved,data) {
     const east=(col-159.5)*5,north=(159.5-row)*5;
     const y=groundAt(spot,east,north);
     if(y<1.25 || y>7 || reserved(c*east-s*north,-s*east-c*north-29)) continue;
-    // Smaller fragments spread about eight metres farther out than
-    // boulders. Keep this outer skirt lighter than the source at the foot.
+    // Smaller stones reach farther across the sand than the boulders.
+    // Blend two distances so the outer fringe thins gradually.
     const toe=cliffStrength(spot,east,north,y);
-    const skirt=cliffStrength(spot,east,north,y,1.5);
-    const strength=.25*toe+.75*skirt;
+    const skirt=cliffStrength(spot,east,north,y,1.75);
+    // Fade before the cliff rises, independently of the higher road verge.
+    const strength=(.25*toe+.75*skirt)*Math.min(1,(7-y)/2.2);
     data[2*(row*320+col)+1]=Math.round(255*strength);
   }
+}
+
+// The approach crosses the coarse road exclusion used for solid rocks.
+// Paint its shoulders in metres. The shader cuts out the actual paving.
+function accessGravel(spot,streets,data) {
+  const angle=spot.facing*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
+  function stamp({x,z},radius) {
+    const u=159.5+(c*x-s*(z+29))/5,v=159.5+(s*x+c*(z+29))/5;
+    const reach=radius/5;
+    for(let row=Math.max(1,Math.ceil(v-reach));row<=Math.min(318,v+reach);row++) {
+      for(let col=Math.max(1,Math.ceil(u-reach));col<=Math.min(318,u+reach);col++) {
+        const d=Math.hypot(col-u,row-v)/reach;
+        if(d>=1) continue;
+        const y=groundAt(spot,(col-159.5)*5,(159.5-row)*5);
+        if(y<1.25 || y>=22) continue;
+        const i=2*(row*320+col)+1;
+        data[i]=Math.max(data[i],Math.round(195*(1-d*d)*Math.min(1,(22-y)/5)));
+      }
+    }
+  }
+  for(const road of streets.descent ?? []) if(isDescent(road)) {
+    for(const row of road.rows) if(row.ok) stamp(row,road.half+6);
+  }
+  for(const point of streets.open) if(point.room===2.4) stamp(point,6);
 }
 
 // Water-worn cobbles have broad shoulders and a low crown. Follow the
@@ -8018,7 +8043,10 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   const soil=yield* indexHeights(geometry,step/(fine ? 6 : 3));
   Object.assign(geometry.userData,{soil,ground:soil,height:soil});
   const mask=new Uint8Array(320*320*(arrifana ? 2 : 1));
-  if(arrifana) shingleMap(spot,reserved,mask);
+  if(arrifana) {
+    shingleMap(spot,reserved,mask);
+    if(streets) accessGravel(spot,streets,mask);
+  }
   const sandMap=smoothMap(T,mask,320,320,arrifana ? T.RGFormat : T.RedFormat);
   geometry.addEventListener('dispose',()=>sandMap.dispose());
   const scrubSteps=fine ? 12 : 7;
@@ -8155,8 +8183,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float rim=1.-smoothstep(.68,1.04,nearest);
         float relief=sqrt(max(0.,1.-nearest*nearest));
         float value=.62+.47*relief+.4*dot(local,lightDir)*directSun;
-        vec3 stone=mix(vec3(.235,.226,.223),vec3(.61,.56,.51),tone)*value;
-        vec3 surface=mix(under*(1.-.42*rim),stone,1.-smoothstep(.73,.98,nearest));
+        vec3 stone=mix(vec3(.36,.348,.335),vec3(.73,.69,.626),tone)*value;
+        vec3 surface=mix(under*(1.-.32*rim),stone,1.-smoothstep(.73,.98,nearest));
         return mix(under,surface,1.-smoothstep(.12,.48,pixel));
       }
       float hollow(vec2 q){
@@ -8617,17 +8645,27 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         colour=mix(colour,mix(dust,moss*(.58+.79*gritColour),herbs),drySoil*mix(.48,.94,loose));
         colour*=1.+sand*loose*.13*(gritColour-vec3(.68,.605,.495));
         colour=mix(colour,mineral,.89*exposure);
-        // Arrifana's band of shingle remains darker than the sand at
-        // offshore distances. Only its individual stones need to fade.
+        #ifdef LOCAL_ROADS
+          vec3 mask=texture2D(roadMask,clamp(.5+bed.xz/1600.,.0,1.)).rgb;
+          float extent=max(abs(bed.x),abs(bed.z));
+          float groundPlane=smoothstep(.46,.86,abs(flatN.y));
+          float yard=groundPlane*mask.b*(1.-stone)*(1.-sand)*smoothstep(2.,4.,bed.y);
+        #endif
+        // Use the road and yard footprints here. The town photograph
+        // also contains the beach and must not erase its gravel.
+        float coverStones=0.;
         if(arrifana>.5 && strandMask.g>.001 && stone<.5){
-          float extent=strandMask.g+.29*(ledge.g-.5)+.16*(chips.b-.5)+.14*(macro.r-.5);
-          float coverStones=smoothstep(.07,.57,extent)*smoothstep(1.35,2.15,bed.y)
-                           *(1.-smoothstep(4.8,6.4,bed.y))*smoothstep(.82,.965,up)*(1.-stone);
+          float fringe=strandMask.g+.29*(ledge.g-.5)+.16*(chips.b-.5)+.14*(macro.r-.5);
+          coverStones=smoothstep(.055,.52,fringe)*smoothstep(1.25,2.05,bed.y)
+                     *(1.-smoothstep(18.,22.,bed.y))*smoothstep(.63,.92,up)*(1.-stone);
           #ifdef LOCAL_ROADS
-            coverStones*=1.-lot.a;
+            coverStones*=(1.-smoothstep(.03,.55,mask.r))*(1.-smoothstep(.04,.56,yard));
           #endif
-          vec3 gravelBed=mix(vec3(.29,.269,.246),vec3(.555,.505,.445),smoothstep(.22,.77,.52*chips.r+.48*ledge.b));
-          gravelBed*=.74+.52*grit.g;
+          // Cool grey shingle contrasts with warm sand offshore. Keep
+          // patches of lighter stone visible after the fine grains fade.
+          float flecks=smoothstep(.27,.73,.38*chips.r+.42*ledge.b+.2*macro.r);
+          vec3 gravelBed=mix(vec3(.425,.413,.395),vec3(.72,.687,.63),flecks);
+          gravelBed*=.81+.38*grit.g;
           if(covers<.16){
             mat2 turn=mat2(.8,.6,-.6,.8);
             vec2 q=bed.xz+.32*(chips.rg-.5)+.048*(grit.rg-.5);
@@ -8637,8 +8675,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           colour=mix(colour,gravelBed,coverStones);
         }
         float levelness=smoothstep(.45,.9,up);
-        colour*=1.-.16*schist*(1.-sand)*levelness*(1.-arrifana*stone);
-        colour*=mix(mix(mix(.86,1.,slate),.80,levelness),.92,sand);
+        colour*=1.-.16*schist*(1.-sand)*levelness*(1.-arrifana*stone)*(1.-coverStones);
+        colour*=mix(mix(mix(.86,1.,slate),.80,levelness),.92,max(sand,coverStones));
         colour*=daylight((vec3(.49,.53,.59)+.24*up)*sceneTint[6]*mix(1.,.70+.14*up,sceneTint[8].x),vec3(.76,.65,.52),direct,n.y,mix(mix(.40,.25,cliff),.12,plants),dot(n,sunDir));
         float glossy=wet*max(cliff,stone)*(1.-sand);
         if(glossy>.02 && !inMirror()){
@@ -8717,10 +8755,6 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec3 hot=max(colour-.79,vec3(0.));
         colour-=exposed*(hot-hot/(1.+4.76*hot));
         #ifdef LOCAL_ROADS
-          vec3 mask=texture2D(roadMask,clamp(.5+bed.xz/1600.,.0,1.)).rgb;
-          float extent=max(abs(bed.x),abs(bed.z));
-          float groundPlane=smoothstep(.46,.86,abs(flatN.y));
-          float yard=groundPlane*mask.b*(1.-stone)*(1.-sand)*smoothstep(2.,4.,bed.y);
           vec3 cleared=mix(vec3(.55,.50,.43),vec3(.66,.64,.60),smoothstep(.45,.75,chips.g))*(.86+.28*grit.r);
           cleared=mix(cleared,vec3(.24,.27,.16)*(.8+.4*grit.g),smoothstep(.62,.80,chips.r)*(1.-smoothstep(.55,.8,mask.b)));
           // Small limestone blocks near the walls. Vary course offsets,

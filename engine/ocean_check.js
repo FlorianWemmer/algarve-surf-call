@@ -615,8 +615,25 @@ survey.beaches={test:Array.from({length:81*81},(_,i)=>-20*(Math.floor(i/81)-39))
   assert.ok(shingle(155,156)>shingle(155,157) && shingle(155,157)>0);
   assert.ok(shingle(63,156)>0); // 482.5 m west, beyond the individual stones
   assert.equal(shingle(164,156),0); // reserved
-  assert.equal(shingle(155,160),0); // open sand
+  assert.ok(shingle(155,157)>shingle(155,160) && shingle(155,160)>0); // lighter fringe
+  assert.equal(shingle(155,162),0); // open sand
   assert.equal(shingle(155,150),0); // cliff top
+  for(let i=0;i<data.length;i+=2) assert.equal(data[i],i%256);
+
+  // The lower descent and walking route can carry gravel through the
+  // reservation. The upper road, parking pads and other streets stay clear.
+  const point=(u,v)=>({x:5*(v-159.5),z:-29-5*(u-159.5)});
+  const road=(u,half,top)=>({half,rows:[
+    {...point(u,140),y:top,ok:true},
+    {...point(u,168),y:3,ok:true}
+  ]});
+  const descent=[road(180,2.25,50),road(200,2.25,32),road(220,3,50)];
+  const open=[{...point(240,168),room:2.4},{...point(240,140),room:2.4},{...point(260,168),room:9}];
+  data[2*(168*320+181)+1]=255;
+  page.accessGravel({id:'arrifana',facing:90},{descent,open},data);
+  assert.ok(shingle(180,168)>0 && shingle(240,168)>0);
+  assert.equal(shingle(181,168),255);
+  for(const [u,v] of [[180,140],[200,168],[220,168],[240,140],[260,168]]) assert.equal(shingle(u,v),0);
   for(let i=0;i<data.length;i+=2) assert.equal(data[i],i%256);
   delete survey.beaches.arrifana;
 }

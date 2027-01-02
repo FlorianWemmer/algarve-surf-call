@@ -468,12 +468,15 @@ const landShader=main=>atmosphere+landLight+`
 `+main;
 // The surveyed stalls at Arrifana cover the plateau. The long switchback
 // down to the beach has parallel parking on one side and a single clear lane.
+function isDescent({half,rows}) {
+  return half>=2.2 && half<=2.5 && Math.abs(rows[0].y-rows.at(-1).y)>35;
+}
 function descentParking(roads,full) {
   const bays=[];
-  for(const {half,rows} of roads) {
-    const drop=rows[0].y-rows.at(-1).y;
-    if(!(Math.abs(drop)>35 && half>=2.2 && half<=2.5)) continue;
-    const downhill=drop>0 ? 1 : -1;
+  for(const road of roads) {
+    if(!isDescent(road)) continue;
+    const {half,rows}=road;
+    const downhill=rows[0].y>rows.at(-1).y ? 1 : -1;
     for(let i=4;i<rows.length-4;i+=3) {
       const r=rows[i],near=rows.slice(i-2,i+3);
       if(near.some(q=>!q.ok || q.free<5 || Math.abs(turnTo(r.yaw,q.yaw))>.15)) continue;
@@ -1024,10 +1027,11 @@ function* gradeRoads(vertices,indices,roads,size) {
     vertices[3*i+1]=under ? under.dug ? under.deck : Math.min(y,under.deck) : Math.min(Math.max(y,low),high);
   }
 }
-function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,foamTile}) {
+function* pavedRoads(T,{roads,town,size,open=[],descent},height,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,foamTile}) {
   const light={tide,sunDir,directSun,groundDepth,groundVP,sceneTint}, xyz=[], road=[], verge=[], faces=[], asphalt=[];
   for (const [n,{half,rows}] of roads.entries()) {
     if (n%5===0) yield;
+    const gravel=descent && isDescent(roads[n]) ? 1 : 0;
     let last=-1;
     for (const {x,z,s,c,t,y,free,edge,steep,ok} of rows) {
       if (!ok) { last=-1; continue; }
@@ -1041,7 +1045,7 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         return [[out,Math.max(y-4,Math.min(y,height(x+out*c,z-out*t)))-.25],[u,y+.05-.04*steep+rise],
           [side*(half+inner),y+.05+rise],[side*half,y+.05]];
       };
-      for (const [u,h] of [...foot(-1),[0,y+.07],...foot(1).reverse()]) { xyz.push(x+u*c,h,z-u*t); road.push(u,s,half,free); verge.push(edge); }
+      for (const [u,h] of [...foot(-1),[0,y+.07],...foot(1).reverse()]) { xyz.push(x+u*c,h,z-u*t); road.push(u,s,half,free); verge.push(edge,gravel); }
       if (last>=0) for (let j=0;j<8;j++) {
         const two=[last+j,from+j,last+j+1,last+j+1,from+j,from+j+1];
         faces.push(...two);
@@ -1051,7 +1055,7 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
     }
   }
   if (!faces.length) return null;
-  const g=geometryOf(T,{position:[xyz,3],road:[road,4],verge:[verge,1]},faces);
+  const g=geometryOf(T,{position:[xyz,3],road:[road,4],verge:[verge,2]},faces);
   g.computeVertexNormals();
   g.userData.asphalt=asphalt;
   const paved=new T.Mesh(g,new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,
@@ -1059,12 +1063,12 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
     vertexShader:`
       uniform float tide;
       attribute vec4 road;
-      attribute float verge;
+      attribute vec2 verge;
       varying vec3 point,axis;
       varying vec4 lane;
-      varying float rim,altitude;
+      varying float rim,altitude,gravel;
       void main(){
-        axis=normal;lane=road;rim=verge;altitude=position.y;
+        axis=normal;lane=road;rim=verge.x;gravel=verge.y;altitude=position.y;
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
@@ -1072,7 +1076,7 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
       uniform sampler2D foamTile;
       varying vec3 axis;
       varying vec4 lane;
-      varying float rim,altitude;
+      varying float rim,altitude,gravel;
       float speck(vec2 p){
         vec2 i=floor(p), f=fract(p); f*=f*(3.-2.*f);
         vec4 h=fract(sin(vec4(0.,1.,57.,58.)+mod(i.x,509.)+57.*mod(i.y,509.))*43758.5453);
@@ -1152,6 +1156,14 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         }
         vec3 dust=mix(vec3(.42,.38,.31),vec3(.52,.47,.38),worn.g)*(.85+.25*grit.g);
         dust=mix(dust,vec3(.27,.29,.15)*(.7+.6*grit.r),mix(.13,smoothstep(.56,.74,speck(point.xz*.9)*.7+.3*grit.b),1.-smoothstep(.12,.45,grain))*smoothstep(.12,.5,off));
+        // The road mesh covers the terrain at the shoulder. Continue
+        // the loose aggregate here, stopping at the kerb and travel lane.
+        if(gravel>.5 && off>0. && altitude<22.){
+          float loose=smoothstep(.0,.16,off)*(1.-smoothstep(17.,22.,altitude));
+          float chips=.58*grit.r+.42*grit.b;
+          vec3 shoulder=mix(vec3(.41,.39,.355),vec3(.74,.705,.645),smoothstep(.24,.78,chips));
+          dust=mix(dust,shoulder*(.8+.4*grit.g),loose);
+        }
         // Calçada: staggered limestone setts with uneven joints and a dark basalt border.
         vec2 paver=vec2(off,lane.y)*10.+.23*(grit.rb-.5);
         paver.y+=.5*mod(floor(paver.x),2.);
@@ -1248,4 +1260,4 @@ function guardRails(T,{roads,size,open},height,uniforms) {
         gl_FragColor=vec4(air(steel,point,1.),whole);
       }`)}));
 }
-export {carKinds, carStands, gradeRoads, hashed, metresAfter, pavedRoads, planTrips, roadRows, stays, streetLife, strideTime, trackWay, tripAt, turnTo};
+export {carKinds, carStands, isDescent, gradeRoads, hashed, metresAfter, pavedRoads, planTrips, roadRows, stays, streetLife, strideTime, trackWay, tripAt, turnTo};
