@@ -2485,9 +2485,13 @@ const frothDay=`
 float foamHides(float thick){ return 1.-exp(-3.*thick); }
 // White under sun and sky, nothing else. It shows about half their hue, as to an eye used to the light of the hour.
 vec3 foamLight(vec3 n,vec3 sun,float direct,float lit,float open){
-  float facing=dot(n,sun), up=dot(n,normalize(sun+vec3(0.,1.2,0.)));
-  vec3 sky=mix(1.16,.98,direct)*mix(.43,.71,smoothstep(-.3,1.,up))*mix(.52,1.,open)*${foamSky}*sceneTint[6];
-  vec3 c=daylit(sceneTint[11],sky,vec3(${foamTone})*mix(.35,1.,open),lit*max(0.,(facing+${foamWrap})/(1.+${foamWrap})),n.y,.06,facing);
+  float facing=dot(n,sun), up=dot(n,normalize(sun+vec3(0.,1.2,0.))), sunny=lit*max(0.,(facing+${foamWrap})/(1.+${foamWrap}));
+  // The sky is brighter towards the sun, but a front turned away from it still has its share of sky. Where no sun reaches it that is
+  // the blue of the high sky.
+  float shaded=direct*(1.-smoothstep(0.,.25,sunny));
+  vec3 fill=mix(sceneTint[6],sceneTint[4]*luma(sceneTint[6])/max(.01,luma(sceneTint[4])),shaded);
+  vec3 sky=mix(1.16,.98,direct)*mix(.43,.71,max(smoothstep(-.3,1.,up),.5+.5*n.y))*mix(.52,1.,open)*${foamSky}*fill;
+  vec3 c=daylit(sceneTint[11],sky,vec3(${foamTone})*mix(.35,1.,open),sunny,n.y,.06,facing);
   return mix(vec3(luma(c)),c,${foamHue});
 }
 // Light wanders sideways through thick foam: a shadow takes a fifth of it.
@@ -2649,7 +2653,7 @@ vec4 alongCrest(vec2 at,float rate){
         float under=(twoPhase(heapFrothAt(over.xy,soft),heapFrothAt(over.zw,soft),phase,heapMean).r-twoPhase(heapFrothAt(wide.xy,soft),heapFrothAt(wide.zw,soft),phase,heapMean).r)/.055;
         float shaded=smoothstep(0.,.3,middle)*mix(.4,1.,smoothstep(.05,.6,-above))*.8*smoothstep(-.8,1.5,under);
         // Shade is the sky's light without the sun's, or it would turn brown.
-        c=mix(c,foamLight(lightN,sunDir,directSun,0.,open)*vec3(.92,.98,1.05)*.62,shaded+.4*whole*(1.-shaded)*(1.-foamHides(.55*packed)));
+        c=mix(c,foamLight(lightN,sunDir,directSun,0.,open)*.62,shaded+.4*whole*(1.-shaded)*(1.-foamHides(.55*packed)));
         alpha=mix(alpha,max(alpha,.97),whole);
         if(alpha<.02) discard;
         c+=frothThrough(place,1.-alpha);
