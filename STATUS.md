@@ -1,15 +1,16 @@
 # Render farm
 
-Written 2027-01-02 15:38 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:39 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:38 | 169 GB | 0 %, 49 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:39 | 166 GB | 1 %, 46 % | working |
 
-## Running (1)
+## Running (2)
 
-- **0102-veil-real6** 2 of 2, commit, since 15:37, mac-metal-ae13
+- **000-0102-strip-39** 4 of 4, pictures, since 15:38, mac-metal-ae13
+- **0102-strip-holes8** 1 of 16, pictures, since 15:38, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -101,12 +102,14 @@ Nothing.
 - 0102-smooth-bend1: 0 of 15 parts
 - 0102-crater-open1: 0 of 1 parts
 - 0102-veil-check5: 0 of 1 parts
+- 0102-veil-real6: 0 of 28 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-real6 | 01-02 15:38 | 37 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 13.9 s | not yet |
 | 0102-veil-check5 | 01-02 15:38 | 39 s | check: gpu/0102-veil-main ok | not yet |
 | 0102-crater-open1 | 01-02 15:38 | 47 s | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s | not yet |
 | 0102-veil-real5 | 01-02 15:38 | 101 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s | not yet |
@@ -116,4 +119,3 @@ Nothing.
 | 000-0102-white-endlook2 | 01-02 15:37 | 53 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.5 s | not yet |
 | 000-0102-strip-36 | 01-02 15:36 | 2 s | run.js rc=2, no results.json: run.js: unknown build: origin/gpu/0102-one-strip-rows | not yet |
 | 0102-crater-eyes4 | 01-02 15:36 | 4 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 28.5 s | not yet |
-| 0102-crater-crumble2 | 01-02 15:36 | 3 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s | not yet |

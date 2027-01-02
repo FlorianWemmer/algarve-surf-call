@@ -1,25 +1,35 @@
 {
- "updated": "2027-01-02T15:38:34Z",
- "disk_free_gb": 169,
+ "updated": "2027-01-02T15:39:07Z",
+ "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:38:34Z",
-   "free_gb": 169,
-   "gpu_now": 0,
-   "gpu_10min": 49,
+   "beat": "2027-01-02T15:39:07Z",
+   "free_gb": 166,
+   "gpu_now": 1,
+   "gpu_10min": 46,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-veil-real6",
-   "since": "2027-01-02T15:37:57Z",
-   "stage": "commit",
-   "done": 2,
-   "total": 2,
+   "id": "000-0102-strip-39",
+   "since": "2027-01-02T15:38:57Z",
+   "stage": "pictures",
+   "done": 4,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-strip-holes8",
+   "since": "2027-01-02T15:38:57Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 16,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -532,6 +542,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-veil-real6",
+   "up": 0,
+   "parts": 28,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -539,6 +555,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T15:38:34Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 37,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 13.9 s",
+   "failed": null,
+   "parts": 28,
+   "uploaded": false,
+   "id": "0102-veil-real6"
+  },
   {
    "at": "2027-01-02T15:38:28Z",
    "worker": "mac-metal-ae13",
@@ -1013,18 +1041,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-crater-eyes1"
-  },
-  {
-   "at": "2027-01-02T15:22:00Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 174,
-   "ok": 3,
-   "total": 4,
-   "result": "3/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 4,
-   "uploaded": false,
-   "id": "0102-smooth-band2"
   }
  ]
 }
