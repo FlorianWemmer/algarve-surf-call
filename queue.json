@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T15:59:18Z",
+ "updated": "2027-01-02T15:59:53Z",
  "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:59:18Z",
+   "beat": "2027-01-02T15:59:53Z",
    "free_gb": 166,
-   "gpu_now": 56,
+   "gpu_now": 57,
    "gpu_10min": 34,
    "hold": null
   }
@@ -35,20 +35,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-veil-gate8",
-   "since": "2027-01-02T15:58:06Z",
-   "stage": "shaders",
-   "done": 61,
-   "total": 61,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0102-white-film8",
    "since": "2027-01-02T15:58:36Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "commit",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -57,26 +47,25 @@
   {
    "id": "000-sealight-blink3",
    "since": "2027-01-02T15:58:44Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 6,
    "total": 6,
    "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-white-gate9",
+   "since": "2027-01-02T15:59:26Z",
+   "stage": "pictures",
+   "done": 12,
+   "total": 73,
+   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0102-white-gate9",
-   "kind": "pictures",
-   "total": 73,
-   "pictures": 72,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0102-white-time2",
    "kind": "pictures",
@@ -109,12 +98,23 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-wedge-one-main3-fr",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 10,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-white-film3",
-   "up": 2,
+   "up": 21,
    "parts": 23,
    "worker": "mac-metal-ae13"
   },
@@ -653,6 +653,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-veil-gate8",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -660,6 +666,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T15:59:24Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 77,
+   "ok": 61,
+   "total": 61,
+   "result": "61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.0 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "0102-veil-gate8"
+  },
   {
    "at": "2027-01-02T15:58:14Z",
    "worker": "mac-metal-ae13",
@@ -1136,18 +1154,6 @@
    "parts": 2,
    "uploaded": false,
    "id": "0102-sealight-cut1"
-  },
-  {
-   "at": "2027-01-02T15:42:13Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 133,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 19.1 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": false,
-   "id": "0102-smooth-facet1"
   }
  ]
 }
