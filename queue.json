@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:47:59Z",
+ "updated": "2027-01-02T10:48:34Z",
  "disk_free_gb": 112,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:47:59Z",
+   "beat": "2027-01-02T10:48:34Z",
    "free_gb": 112,
-   "gpu_now": 44,
-   "gpu_10min": 52,
+   "gpu_now": 47,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-foam-try2",
    "since": "2027-01-02T10:46:08Z",
    "stage": "pictures",
-   "done": 40,
+   "done": 41,
    "total": 41,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-lip-end1",
    "since": "2027-01-02T10:46:16Z",
    "stage": "pictures",
-   "done": 40,
+   "done": 58,
    "total": 78,
    "large": true,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-wedge-labs3",
    "since": "2027-01-02T10:46:16Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 9,
    "total": 110,
    "large": false,
    "exclusive": false,
@@ -68,14 +68,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "0102-crater-film",
-   "up": 12,
-   "parts": 26,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T10:45:57Z",
@@ -86,7 +79,8 @@
    "result": "5/5 ok, JOBS 6, adapter apple/metal-3, render mean 76.0 s",
    "failed": null,
    "parts": 26,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c04415e6ac2718af418b797549b3518e48b21c35",
    "id": "0102-crater-film"
   },
   {
