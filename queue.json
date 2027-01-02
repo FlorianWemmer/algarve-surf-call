@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:46:53Z",
- "disk_free_gb": 180,
+ "updated": "2027-01-02T12:47:28Z",
+ "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:46:53Z",
-   "free_gb": 180,
-   "gpu_now": 33,
-   "gpu_10min": 52,
+   "beat": "2027-01-02T12:47:28Z",
+   "free_gb": 179,
+   "gpu_now": 38,
+   "gpu_10min": 50,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "0102-closeout-survey5",
    "since": "2027-01-02T12:46:18Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 3,
    "total": 3,
    "large": false,
@@ -28,7 +28,7 @@
    "id": "0102-foam-now-films",
    "since": "2027-01-02T12:46:18Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-foam-now-stills",
    "since": "2027-01-02T12:46:18Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-foam-through1",
    "since": "2027-01-02T12:46:18Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -57,7 +57,7 @@
   {
    "id": "0102-sealight-q1",
    "since": "2027-01-02T12:46:18Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 5,
    "total": 5,
    "large": false,
@@ -73,6 +73,17 @@
    "pictures": 4,
    "large": false,
    "exclusive": true,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-lip-slabclose",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
    "needs": [
     "metal"
    ]
