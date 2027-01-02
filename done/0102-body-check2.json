@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T23:23:24Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 136,
+ "ok": 0,
+ "total": 0,
+ "result": "check: gpu/0102-bodyboarders ok",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}
