@@ -27,6 +27,27 @@ export function shaderKey(vertex,fragment,defines) {
 
 // The WGSL of a stage, from the parts that share() in wgsl.py made. Each part counts its own names from 0, here all
 // are counted through: no name may mean two things.
+const BARE=/[?&]bare=(\w+)/.exec(globalThis.location?.hash ?? '')?.[1];
+const bareLook={
+  code:`let f=(atan2(n.y,n.z)+1.5707963)/4.712389; o=vec3<f32>(.1+.85*f,fract(27.*f),clamp(.1+.85*log2(r)/12.,0.,1.));`,
+  yaw:`let f=atan2(n.x,length(n.yz))/3.1415927+.5; o=vec3<f32>(.1+.85*f,fract(18.*f),abs(fract(IN.rest_0.x/32.)*2.-1.));`,
+  clay:`let h=reflect(-v,n); o=vec3<f32>(.06+.62*max(0.,dot(n,normalize(vec3<f32>(.55,.55,.62))))+.22*smoothstep(-.2,.9,h.y)); o=pow(o,vec3<f32>(.75));`,
+  zebra:`let h=reflect(-v,n); let s=sin(38.*h.y+10.*h.x); o=vec3<f32>(.5+.42*s/sqrt(.06+s*s));`,
+  place:`o=vec3<f32>(select(.3,.8,IN.follows_0.x<-3.5),fract(IN.rest_0.x),clamp(.5+IN.rest_0.x/64.,.02,1.));`,
+  rows:`o=vec3<f32>(fract(IN.rest_0.y),fract(IN.rest_0.y/10.),clamp(.5+.5*n.y,.02,1.));`,
+  ahead:`o=vec3<f32>(fract(IN.rest_0.x),clamp(.5+IN.rest_0.x/40.,.02,1.),clamp(.5+.5*n.y,.02,1.));`,
+  facet:`let g=normalize(cross(dpdx(w),dpdy(w))); let u=g*sign(g.y); o=vec3<f32>(.06+.7*max(0.,dot(u,normalize(vec3<f32>(.55,.55,.62))))+.2*fract(37.*(u.x+u.z)));`};
+function bared(code,{fragmentShader:f,defines}) {
+  if (!/varying vec3 [^;]*swellNormal/.test(f) || defines?.JET) return !f.includes('sceneTint') ? code :
+    code.replace(/=(\w+)\((\w+)\);\s*return (\w+);\s*}\s*$/,(_,out,c,name)=>`=${out}(vec4<f32>(0.,0.,0.,${c}.w));\nreturn ${name};\n}`);
+  const input=/@fragment\s*fn main\(\s*(?:@\w+(?:\([^)]*\))?\s*)*(\w+)\s*:/.exec(code)[1];
+  return code.replace(/var (\w+):(\w+)=(\w+)\((\w+)\);\s*return (\w+);\s*}\s*$/,(_,a,type)=>
+    `let w=IN.world_0; let n=normalize(IN.swellNormal_0); let e=globalParams_0.cameraPosition_0-w; let r=length(e); let v=e/r; var o:vec3<f32>;
+${bareLook[BARE]}
+var ${a}:${type}=${type}(vec4<f32>(o,1.));
+return ${a};
+}`.replaceAll('IN.',input+'.'));
+}
 export function wgsl(parts,stage) {
   const next={_S:0}, shared={};
   return stage.parts.map(i=>{
@@ -477,7 +498,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
       const stages=[source.vertex,source.fragment].map((stage,i)=>stage && {...stage,
         // wgsl.py gives bools, as ints, a name of their own.
         uniforms:stage.uniforms.map(([name,offset,kind,count])=>({name:name.replace(/_b$/,''),given:given[name],offset:offset>>2,kind,count})),
-        module:shader('diagnostic(off,derivative_uniformity);\n'+(stage.code ?? wgsl(parts,stage))),
+        module:shader('diagnostic(off,derivative_uniformity);\n'+(i && BARE && !stage.code ? bared(wgsl(parts,stage),material) : stage.code ?? wgsl(parts,stage))),
         layout:device.createBindGroupLayout({entries:[
           ...stage.at<0 ? [] : [{binding:stage.at,visibility:VISIBLE[i],buffer:{type:'uniform',hasDynamicOffset:true,minBindingSize:stage.size}}],
           ...stage.textures.flatMap(([,binding,sampler,kind])=>[
@@ -613,6 +634,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
       walls[4*i+3]+=constant;
     });
     const hidden=({min,max})=>{
+      if (/[?&]cull=0/.test(globalThis.location?.hash ?? '')) return false;
       for (let i=0;i<24;i+=4) {
         const x=walls[i], y=walls[i+1], z=walls[i+2];
         if (x*(x>0 ? max.x : min.x)+y*(y>0 ? max.y : min.y)+z*(z>0 ? max.z : min.z)+walls[i+3]<0) return true;
@@ -629,6 +651,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
       if (last && last.start+last.count===cell.start) { last.count+=cell.count; last.away=Math.min(last.away,away); }
       else cells.push({start:cell.start,count:cell.count,away});
     }
+    if (g.cells.length>1000 && /[?&]cam=|[?&]life=/.test(globalThis.location?.hash ?? '') && (globalThis.__seen=(globalThis.__seen ?? 0)+1)%7===1) console.warn('LIPAT '+JSON.stringify({deep:object.deep,cells:g.cells.length,draws:cells.length,share:+(cells.reduce((s,c)=>s+c.count,0)/g.index.count).toFixed(3)}));
     return g.nearFirst ? cells.sort((a,b)=>a.away-b.away) : cells;
   }
   // What a draw reads, brought to the graphics card before the pass begins.
@@ -679,6 +702,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     else pass.draw(Math.min(corners-start,most),count,start);
   }
   function render(root,camera) {
+    if (BARE && !target) return;
     const s=surface(target), {continues,keepsDepth,region}=api;
     turn++;
     if (!target) {
@@ -776,7 +800,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     render,compile,pour,picture,initTexture:picture,setSize:resize,
     recording,computing,shrink,flush,send,time,made,layout,group,only,shader,compute,
     // Show the picture of a render target that is as large as the canvas.
-    show(t) { finished=picture(t); show(); },
+    show(t) { finished=picture(BARE ? api.main.texture : t); show(); },
     // A picture that a compute pass fills, as a texture for the shaders of the scene.
     adopt(gpu,settings,dimension) {
       const t=Object.assign(new T.Texture(),{isSimulated:true},settings);
@@ -788,6 +812,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     setClearColor(colour,alpha) { const {r,g,b}=new T.Color(colour); Object.assign(clearColour,{r,g,b,a:alpha}); },
     clearDepth() { clearsDepth=true; },
     copyFramebufferToTexture(t) {
+      if (BARE) return;
       const size=[canvas.width,canvas.height], entry=store(t,...size,'rgba8unorm',1);
       recording().copyTextureToTexture({texture:finished?.gpu ?? surface(null).colour},{texture:entry.gpu},size);
     },

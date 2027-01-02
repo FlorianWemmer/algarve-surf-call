@@ -175,6 +175,7 @@ const reelFrames=[['arrive','waiting'],['along','shore'],['cliff','waiting'],['a
 // The order of the shots at one beach: the place, a wave, its people or the place again, and on to the next beach after
 // half a minute. Every round along the coast has other shots, other light and another wave.
 const reelRound=turn=>turn+Math.floor(turn/reelPlaces.length);
+const reelWord=name=>new URLSearchParams(globalThis.location?.hash.split('?')[1]).get(name);
 function reelAt(set,turn) {
   turn=reelRound(turn);
   const side=turn%2 ? 1 : -1, [before,after]=reelFrames[turn%5].map(name=>({name,length:name==='shore' ? 4.5 : 8,fade:1100,at:reelViews[name](set,side)})).map(shot=>shot.at ? [shot] : []);
@@ -185,6 +186,7 @@ function reelAt(set,turn) {
   const ridden=ride ? reelRide(ride,turn) : [], other=set.rides.find(r=>r!==ride);
   // A short ride is followed by the other one, if that lasts. The camera on the arm comes once.
   if (ride && ridden.reduce((sum,s)=>sum+s.length,0)<8 && (other?.worth ?? 0)>3.5) ridden.push(...reelRide(other,turn+1,!ridden.some(s=>s.name==='nose')));
+  if (ridden.length && reelWord('ride')) return ridden;
   return [...before,...empty,...ridden,...after];
 }
 // From a second and a half before the lip first falls until it has run for three.
@@ -331,7 +333,7 @@ function direct(stage) {
     get pace() { return dark<0 ? 0 : 1; },
     start(id,quiet) {
       const known=reelPlaces.findIndex(p=>p[0]===id);
-      on=true; still=quiet; turn=Math.max(0,known); dark=curtain; shot=null;
+      on=true; still=quiet; turn=+(reelWord('turn') ?? Math.max(0,known)); dark=curtain; shot=null;
       stage.curtain(true);
     },
     stop() { on=false; shot=null; set=null; stage.curtain(false); stage.announce(''); },
