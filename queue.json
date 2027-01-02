@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:05:18Z",
- "disk_free_gb": 147,
+ "updated": "2027-01-02T00:05:52Z",
+ "disk_free_gb": 148,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:05:18Z",
-   "free_gb": 147,
-   "gpu_now": 32,
-   "gpu_10min": 53,
+   "beat": "2027-01-02T00:05:52Z",
+   "free_gb": 148,
+   "gpu_now": 33,
+   "gpu_10min": 50,
    "hold": null
   }
  ],
@@ -37,7 +37,7 @@
   {
    "id": "000-0-1-0005-lip-arc2",
    "since": "2027-01-02T00:03:15Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 41,
    "total": 41,
    "large": false,
@@ -58,7 +58,7 @@
    "id": "000-0005-barrel-ref-main00",
    "since": "2027-01-02T00:04:11Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 16,
    "total": 20,
    "large": false,
    "exclusive": false,
@@ -234,7 +234,7 @@
  "uploading": [
   {
    "id": "000-0-1-2350-shoulder-rise",
-   "up": 0,
+   "up": 12,
    "parts": 24,
    "worker": "mac-metal-ae13"
   },

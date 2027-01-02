@@ -5,15 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:05 | 147 GB | 32 %, 53 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:05 | 148 GB | 33 %, 50 % | working |
 
 ## Running (6)
 
 - **000-0-1-2355-early-approach** 90 of 90 LARGE, shaders, since 23:58, mac-metal-ae13
 - **000-0-1-2358-early-gather** 9 of 9, shaders, since 00:01, mac-metal-ae13
-- **000-0-1-0005-lip-arc2** 41 of 41, pictures, since 00:03, mac-metal-ae13
+- **000-0-1-0005-lip-arc2** 41 of 41, commit, since 00:03, mac-metal-ae13
 - **000-0-2300-shoulder-cuts2** 9 of 31, pictures, since 00:03, mac-metal-ae13
-- **000-0005-barrel-ref-main00** 15 of 20, pictures, since 00:04, mac-metal-ae13
+- **000-0005-barrel-ref-main00** 16 of 20, pictures, since 00:04, mac-metal-ae13
 - **000-2221-lcol-g** 0 of 94 LARGE, pictures, since 00:05, mac-metal-ae13
 
 ## Waiting (14), in order
@@ -35,7 +35,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2350-shoulder-rise: 0 of 24 parts
+- 000-0-1-2350-shoulder-rise: 12 of 24 parts
 - 000-0-1-2351-ride-films-after: 1 of 5 parts
 - 000-0-0-235600-xl-lip-colour-m: 0 of 1 parts
 - 000-0-1-2357-cinema-eyes5: 0 of 10 parts
