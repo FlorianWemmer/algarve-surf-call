@@ -1,32 +1,29 @@
 # Render farm
 
-Written 2027-01-02 15:59 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:00 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:59 | 166 GB | 57 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:00 | 166 GB | 0 %, 35 % | working |
 
-## Running (5)
+## Running (1)
 
-- **0102-smooth-next1** 25 of 25, checks, since 15:54, mac-metal-ae13
-- **000-0102-strip-45** 3 of 6, pictures, since 15:57, mac-metal-ae13
-- **000-0102-white-film8** 5 of 5, commit, since 15:58, mac-metal-ae13
-- **000-sealight-blink3** 6 of 6, commit, since 15:58, mac-metal-ae13
-- **000-0102-white-gate9** 12 of 73 LARGE, pictures, since 15:59, mac-metal-ae13
+- **000-0102-white-time2** 0 of 25, claim, since 16:00, mac-metal-ae13, exclusive
 
-## Waiting (4), in order
+## Waiting (3), in order
 
-1. 000-0102-white-time2: 24 pictures, exclusive
-2. 0102-sealight-face-final: 10 pictures
-3. 0102-wedge-one-white3-fr: 10 pictures
-4. 0102-wedge-one-main3-fr: 10 pictures
+1. 0102-sealight-face-final: 10 pictures
+2. 0102-wedge-one-white3-fr: 10 pictures
+3. 0102-wedge-one-main3-fr: 10 pictures
 
 ## Pictures going up
 
-- 0102-white-film3: 21 of 23 parts
-- 0102-white-check3: 0 of 1 parts
-- 0102-smooth-step1: 0 of 7 parts
+- 000-0102-white-film8: 5 of 46 parts
+- 000-sealight-blink3: 5 of 7 parts
+- 000-0102-strip-45: 0 of 1 parts
+- 000-0102-white-gate9: 0 of 8 parts
+- 0102-smooth-step1: 4 of 7 parts
 - 0102-white-gate3: 0 of 5 parts
 - 0102-sealight-dark4: 0 of 1 parts
 - 0102-shade-base1: 0 of 39 parts
@@ -115,19 +112,20 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-sealight-cut-gate: 0 of 7 parts
 - 0102-veil-check7: 0 of 1 parts
 - 0102-veil-gate8: 0 of 7 parts
+- 0102-smooth-next1: 0 of 21 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-white-gate9 | 01-02 16:00 | 62 s | 73/73 ok, JOBS 5, adapter apple/metal-3, render mean 3.4 s | not yet |
+| 0102-smooth-next1 | 01-02 16:00 | 6 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s; check: gpu/0102-smooth-bend-next ok | not yet |
+| 000-0102-strip-45 | 01-02 16:00 | 3 min | run.js rc=1 (results.json written; see logs/) | not yet |
+| 000-0102-white-film8 | 01-02 16:00 | 107 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 23.9 s | not yet |
+| 000-sealight-blink3 | 01-02 15:59 | 74 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.7 s | not yet |
 | 0102-veil-gate8 | 01-02 15:59 | 77 s | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.0 s | not yet |
 | 0102-veil-check7 | 01-02 15:58 | 48 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-main ok | not yet |
 | 0102-sealight-cut-gate | 01-02 15:58 | 3 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s; check: gpu/0102-sealight-cut ok | not yet |
 | 000-0102-white-gate8 | 01-02 15:57 | 71 s | 37/37 ok, JOBS 5, adapter apple/metal-3, render mean 3.4 s | yes |
 | 000-0102-white-film7 | 01-02 15:57 | 96 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | yes |
-| 000-0102-strip-44 | 01-02 15:56 | 71 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s | yes |
-| 0102-sealight-blink2 | 01-02 15:55 | 67 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.8 s | not yet |
-| 0102-sealight-face-gate2 | 01-02 15:53 | 103 s | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.1 s; check: gpu/0102-sealight-face ok | not yet |
-| 000-0102-strip-43 | 01-02 15:53 | 51 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | yes |
-| 0102-one-white-check3 | 01-02 15:53 | 105 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-one-white ok | not yet |
