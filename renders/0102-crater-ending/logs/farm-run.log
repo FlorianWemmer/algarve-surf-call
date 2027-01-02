@@ -1,0 +1,50 @@
+[20:02:56] 12 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-ending
+[20:02:56] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:02:56] start auto-translate-0102-one-body-meas6 (translate 61f18ff3a2c7)
+[20:02:59] build 61f18ff3a2c7 (origin/gpu/0102-one-body-meas6): page
+[20:03:05] auto-translate-0102-one-body-meas6: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:03:05] start arr16-5 (render 61f18ff3a2c7)
+[20:03:05] start arr16-7 (render 61f18ff3a2c7)
+[20:03:12] start arr16-9 (render 61f18ff3a2c7)
+[20:03:16] auto-translate-0102-one-body-meas6: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:03:16] not yet: arr16-5 lacks a shader of the guess, taken again
+[20:03:16] start arr16-5 (render 61f18ff3a2c7)
+[20:03:16] not yet: arr16-7 lacks a shader of the guess, taken again
+[20:03:16] start arr16-7 (render 61f18ff3a2c7)
+[20:03:21] taken arr16-9 8.7s, counts when the translation has its 44 programs
+[20:03:21] start arr11s-5 (render 61f18ff3a2c7)
+[20:03:22] taken arr16-5 6.6s, counts when the translation has its 44 programs
+[20:03:22] start arr11s-9 (render 61f18ff3a2c7)
+[20:03:22] taken arr16-7 6.2s, counts when the translation has its 44 programs
+[20:03:22] start zavial-6 (render 61f18ff3a2c7)
+[20:03:24] taken arr11s-5 3s, counts when the translation has its 44 programs
+[20:03:24] start zavial-10 (render 61f18ff3a2c7)
+[20:03:24] start arr11-5 (render 61f18ff3a2c7)
+[20:03:25] taken zavial-6 2.5s, counts when the translation has its 44 programs
+[20:03:25] start tonel-6 (render 61f18ff3a2c7)
+[20:03:25] taken arr11s-9 2.7s, counts when the translation has its 44 programs
+[20:03:25] start tonel-10 (render 61f18ff3a2c7)
+[20:03:26] start arr11-9 (render 61f18ff3a2c7)
+[20:03:26] taken zavial-10 2.1s, counts when the translation has its 44 programs
+[20:03:27] taken tonel-6 1.9s, counts when the translation has its 44 programs
+[20:03:27] taken tonel-10 2s, counts when the translation has its 44 programs
+[20:03:27] done auto-translate-0102-one-body-meas6 26.1s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:03:27] done arr16-9 8.7s (2/12)
+[20:03:27] done arr16-5 6.6s (3/12)
+[20:03:27] done arr16-7 6.2s (4/12)
+[20:03:27] done arr11s-5 3s (5/12)
+[20:03:27] done zavial-6 2.5s (6/12)
+[20:03:27] done arr11s-9 2.7s (7/12)
+[20:03:27] done zavial-10 2.1s (8/12)
+[20:03:27] done tonel-6 1.9s (9/12)
+[20:03:27] done tonel-10 2s (10/12)
+[20:03:27] 61f18ff3a2c7: 9 pictures of the guess count
+[20:03:31] taken arr11-5 6.7s, counts when the translation has its 44 programs
+[20:03:31] done arr11-5 6.7s (11/12)
+[20:03:31] 61f18ff3a2c7: 1 pictures of the guess count
+[20:03:31] taken arr11-9 5.3s, counts when the translation has its 44 programs
+[20:03:31] done arr11-9 5.3s (12/12)
+[20:03:31] 61f18ff3a2c7: 1 pictures of the guess count
+[20:03:34] metrics.js: 11 pictures in 1.65 s: /Users/flo/surf-gpu-work/out/0102-crater-ending/metrics.json
+[20:03:39] sheet.js: sheets in 4.7 s
+[20:03:39] 12 of 12 ok in 44 s: /Users/flo/surf-gpu-work/out/0102-crater-ending/results.json
