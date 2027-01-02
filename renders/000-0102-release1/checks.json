@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-release1",
+   "commit": "3f1096a927ac583ec977a633f6a6ef7f34fa8691",
+   "translated": false,
+   "shaders_commit": null,
+   "programs": 66,
+   "compile_check": {
+    "ok": true,
+    "seconds": 1.5,
+    "log": "logs/compile_check-0102-release1.log",
+    "said": "All 7 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 198.2,
+    "log": "logs/ocean_check-0102-release1.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}
