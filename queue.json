@@ -1,33 +1,41 @@
 {
- "updated": "2027-01-02T10:14:48Z",
+ "updated": "2027-01-02T10:15:31Z",
  "disk_free_gb": 125,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:14:48Z",
+   "beat": "2027-01-02T10:15:31Z",
    "free_gb": 125,
-   "gpu_now": 55,
-   "gpu_10min": 36,
+   "gpu_now": 53,
+   "gpu_10min": 40,
    "hold": null
   }
  ],
- "running": [
+ "running": [],
+ "waiting": [],
+ "uploading": [
   {
    "id": "000-0-2-1017-pipeline-newform-wc",
-   "since": "2027-01-02T10:13:35Z",
-   "stage": "wavecheck",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false,
+   "up": 0,
+   "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T10:15:31Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 116,
+   "ok": 0,
+   "total": 0,
+   "result": "wavecheck, 7 cases",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-2-1017-pipeline-newform-wc"
+  },
   {
    "at": "2027-01-02T10:14:28Z",
    "worker": "mac-metal-ae13",
@@ -534,19 +542,6 @@
    "uploaded": true,
    "commit": "b184006f2deec2f59c497dae9e2a8d0c07c35ff3",
    "id": "000-0-1-0037-early-pre"
-  },
-  {
-   "at": "2027-01-02T00:33:16Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 163,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 33.9 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "6720576a610c1435ea2568e5a5d988008abc56dd",
-   "id": "000-0-1-0005-tube-slabdbg4"
   }
  ]
 }

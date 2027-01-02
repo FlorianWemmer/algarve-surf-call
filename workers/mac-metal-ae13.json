@@ -2,22 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:14:48Z",
+ "beat": "2027-01-02T10:15:31Z",
  "free_gb": 125,
- "gpu_now": 55,
- "gpu_10min": 36,
+ "gpu_now": 53,
+ "gpu_10min": 40,
  "hold": null,
- "running": [
+ "running": [],
+ "uploading": [
   {
    "id": "000-0-2-1017-pipeline-newform-wc",
-   "since": "2027-01-02T10:13:35Z",
-   "stage": "wavecheck",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false
+   "up": 0,
+   "parts": 1
   }
  ],
- "uploading": [],
  "upload_trouble": null
 }
