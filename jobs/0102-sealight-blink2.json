@@ -1,0 +1,83 @@
+{
+ "note": "Do lighter faces flicker more than on main",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "arr-main",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "main/arr.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "ton-main",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "main/ton.png"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-face-c",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "arr-new",
+   "route": "arrifana?h=11&life=1&eye=side&cut=.5",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "new/arr.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "ton-new",
+   "route": "tonel?h=16&life=1&eye=front&cut=.5",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "new/ton.png"
+  }
+ ]
+}
