@@ -2,23 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:35:58Z",
- "beat": "2027-01-02T18:43:50Z",
+ "beat": "2027-01-02T18:44:23Z",
  "free_gb": 168,
  "gpu_now": 0,
- "gpu_10min": 47,
+ "gpu_10min": 44,
  "hold": "PAUSE: update of farm.py, about two minutes",
  "running": [],
- "uploading": [
-  {
-   "id": "000-sealight-shade",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-rim1",
-   "up": 0,
-   "parts": 1
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }

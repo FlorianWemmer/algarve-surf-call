@@ -1,20 +1,31 @@
 {
- "updated": "2027-01-02T18:43:50Z",
+ "updated": "2027-01-02T18:44:23Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:35:58Z",
-   "beat": "2027-01-02T18:43:50Z",
+   "beat": "2027-01-02T18:44:23Z",
    "free_gb": 168,
    "gpu_now": 0,
-   "gpu_10min": 47,
+   "gpu_10min": 44,
    "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
  "running": [],
  "waiting": [
+  {
+   "id": "000-0102-strip-107",
+   "kind": "pictures",
+   "total": 3,
+   "pictures": 2,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-strip-99",
    "kind": "pictures",
@@ -60,20 +71,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-sealight-shade",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-white-rim1",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T18:43:48Z",
@@ -84,8 +82,9 @@
    "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "79ff8e935dfafbe84630ec295f1587074ef3829f",
    "id": "000-sealight-shade"
   },
   {
@@ -97,8 +96,9 @@
    "result": "19/19 ok, JOBS 5, adapter apple/metal-3, render mean 16.4 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "77b6e7dea8b2f48ae1018b50909b3c628e1008f2",
    "id": "0102-white-rim1"
   },
   {
