@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-02 13:35 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:36 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:35 | 214 GB | 33 %, 26 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:36 | 213 GB | 59 %, 26 % | working |
 
 ## Running (6)
 
 - **0102-crater-close** 16 of 16, commit, since 13:32, mac-metal-ae13
-- **000-0102-strip-film1** 5 of 5, pictures, since 13:35, mac-metal-ae13
-- **0102-sealight-water-judge** 0 of 4, pictures, since 13:35, mac-metal-ae13
-- **0102-veil-t6** 0 of 38, pictures, since 13:35, mac-metal-ae13
-- **0102-crater-close2** 0 of 8, pictures, since 13:35, mac-metal-ae13
-- **0102-wedge-sand2** 1 of 1, pictures, since 13:35, mac-metal-ae13
+- **000-0102-strip-film1** 5 of 5, commit, since 13:35, mac-metal-ae13
+- **0102-sealight-water-judge** 1 of 4, pictures, since 13:35, mac-metal-ae13
+- **0102-veil-t6** 5 of 38, pictures, since 13:35, mac-metal-ae13
+- **0102-crater-close2** 6 of 8, pictures, since 13:35, mac-metal-ae13
+- **0102-striplip-3** 2 of 6, pictures, since 13:35, mac-metal-ae13
 
 ## Waiting (1), in order
 
@@ -22,8 +22,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0102-strip-7: 0 of 1 parts
-- 0102-wedge-one-main-fp: 31 of 96 parts
+- 0102-wedge-one-main-fp: 43 of 96 parts
 - 0102-foam-through-check2: 0 of 1 parts
 - 0102-foam-through-gate2: 0 of 8 parts
 - 0102-wedge-one-today-fp: 0 of 95 parts
@@ -64,13 +63,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-striplip-2: 0 of 1 parts
 - 0102-wedge-sand: 0 of 1 parts
 - 0102-shade-e1: 0 of 21 parts
+- 0102-wedge-sand2: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-wedge-sand2 | 01-02 13:36 | 25 s | 1/1 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | not yet |
 | 0102-shade-e1 | 01-02 13:35 | 3 min | 31/31 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | not yet |
-| 000-0102-strip-7 | 01-02 13:35 | 18 s | 3/3 ok, JOBS 5, adapter apple/metal-3 | not yet |
+| 000-0102-strip-7 | 01-02 13:35 | 18 s | 3/3 ok, JOBS 5, adapter apple/metal-3 | yes |
 | 0102-striplip-2 | 01-02 13:35 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | not yet |
 | 0102-wedge-sand | 01-02 13:35 | 15 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s | not yet |
 | 0102-crater-ground | 01-02 13:35 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | not yet |
@@ -78,4 +79,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-smooth-probe | 01-02 13:35 | 92 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | not yet |
 | 0102-sealight-water-side | 01-02 13:35 | 43 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s | not yet |
 | 000-0102-strip-6 | 01-02 13:34 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.0 s | yes |
-| 0102-veil-film2 | 01-02 13:33 | 4 s | run.js rc=2, no results.json: run.js: two jobs write the same out: arrifana-close.png, amado-above.png | not yet |
