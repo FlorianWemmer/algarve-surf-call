@@ -1,0 +1,58 @@
+[22:52:36] 19 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-158
+[22:52:36] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:52:36] start tm (translate edfa019b1847)
+[22:52:36] start t0 (translate 0f0c28f9b35d)
+[22:52:36] start t1 (translate 3fd5954639e7)
+[22:52:36] start tL (translate ce01e8024ef7)
+[22:52:43] build edfa019b1847 (origin/gpu/0102-one-body-meas7): page
+[22:52:43] build 0f0c28f9b35d (origin/gpu/0102-one-strip-fix0): page
+[22:52:43] build 3fd5954639e7 (origin/gpu/0102-one-strip-fix1): page
+[22:52:43] build ce01e8024ef7 (origin/gpu/0102-one-strip-layers): page
+[22:52:54] t0: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:52:54] t1: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:52:54] tm: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:52:54] tL: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:53:11] t0: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:53:21] start far-0 (render 0f0c28f9b35d)
+[22:53:23] done t0 37.9s (1/19) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:53:27] start amado-0 (render 0f0c28f9b35d)
+[22:53:45] taken far-0 23.6s, counts when the translation has its 50 programs
+[22:53:45] done far-0 23.6s (2/19)
+[22:53:45] 0f0c28f9b35d: 1 pictures of the guess count
+[22:53:46] t1: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:53:52] done amado-0 25.7s (3/19)
+[22:54:01] done t1 74.6s (4/19) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:54:16] tL: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:54:23] tm: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:54:31] done tL 99.9s (5/19) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:54:38] done tm 109.8s (6/19) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:56:34] start caste-1 (render 3fd5954639e7)
+[22:56:37] start carra-1 (render 3fd5954639e7)
+[22:56:37] start caste-m (render edfa019b1847)
+[22:56:45] done caste-1 11.3s (7/19)
+[22:56:45] start far-m (render edfa019b1847)
+[22:56:48] done caste-m 10.5s (8/19)
+[22:56:48] start amado-m (render edfa019b1847)
+[22:56:49] done carra-1 12.2s (9/19)
+[22:56:49] start arr-show3 (render ce01e8024ef7)
+[22:56:51] done far-m 5.3s (10/19)
+[22:56:51] start caste-show3 (render ce01e8024ef7)
+[22:56:51] start arr-m (render edfa019b1847)
+[22:56:53] done amado-m 5.4s (11/19)
+[22:56:53] start arr-show4 (render ce01e8024ef7)
+[22:56:55] start arr-1 (render 3fd5954639e7)
+[22:56:57] done arr-show3 7.9s (12/19)
+[22:56:57] start caste-show4 (render ce01e8024ef7)
+[22:56:58] done caste-show3 6.9s (13/19)
+[22:56:58] start arr-show6 (render ce01e8024ef7)
+[22:57:01] done arr-show4 7.5s (14/19)
+[22:57:01] start caste-show6 (render ce01e8024ef7)
+[22:57:02] done arr-m 10.5s (15/19)
+[22:57:02] done caste-show4 4.9s (16/19)
+[22:57:03] done arr-show6 5.1s (17/19)
+[22:57:05] done caste-show6 4.5s (18/19)
+[22:57:06] done arr-1 11.4s (19/19)
+[22:57:11] metrics.js: 15 pictures in 3.84 s: /Users/flo/surf-gpu-work/out/0102-strip-158/metrics.json
+[22:57:20] sheet.js: sheets in 8.9 s
+[22:57:27] lossless.js: 30 pictures (0 as differences) 38.8 -> 14.1 MB (36.4 %), pixels checked, in 7.2 s
+[22:57:28] 19 of 19 ok in 293 s: /Users/flo/surf-gpu-work/out/0102-strip-158/results.json
