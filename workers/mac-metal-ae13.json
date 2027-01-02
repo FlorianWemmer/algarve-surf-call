@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T13:11:00Z",
+ "beat": "2027-01-02T13:11:32Z",
  "free_gb": 178,
- "gpu_now": 0,
+ "gpu_now": 19,
  "gpu_10min": 40,
  "hold": "PAUSE: update of farm.py, about two minutes",
  "running": [
@@ -12,7 +12,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 21,
+   "done": 23,
    "total": 25,
    "large": false,
    "exclusive": true
@@ -20,28 +20,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-foam-now-films",
-   "up": 27,
-   "parts": 38
-  },
-  {
-   "id": "0102-foam-now-stills",
-   "up": 0,
-   "parts": 2
-  },
-  {
-   "id": "0102-codemap-passes",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-wedge-eye-q1",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-farm-crater5",
-   "up": 0,
+   "up": 17,
    "parts": 21
   },
   {

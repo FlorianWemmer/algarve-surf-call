@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T13:11:00Z",
+ "updated": "2027-01-02T13:11:32Z",
  "disk_free_gb": 178,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:11:00Z",
+   "beat": "2027-01-02T13:11:32Z",
    "free_gb": 178,
-   "gpu_now": 0,
+   "gpu_now": 19,
    "gpu_10min": 40,
    "hold": "PAUSE: update of farm.py, about two minutes"
   }
@@ -18,7 +18,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 21,
+   "done": 23,
    "total": 25,
    "large": false,
    "exclusive": true,
@@ -179,36 +179,23 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-wedge-one-today-fp",
+   "kind": "pictures",
+   "total": 17,
+   "pictures": 15,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
-   "id": "0102-foam-now-films",
-   "up": 27,
-   "parts": 38,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-now-stills",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-codemap-passes",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-wedge-eye-q1",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-farm-crater5",
-   "up": 0,
+   "up": 17,
    "parts": 21,
    "worker": "mac-metal-ae13"
   },
@@ -523,7 +510,8 @@
    "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.4 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "7ef34558a164fcc0d95086d336111c2d43af2f24",
    "id": "0102-wedge-eye-q1"
   },
   {
@@ -535,7 +523,8 @@
    "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 9.6 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "e98d0904db7ade72da77e21b4c41c7f7faf7e475",
    "id": "0102-codemap-passes"
   },
   {
@@ -547,7 +536,8 @@
    "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 13.9 s",
    "failed": null,
    "parts": 38,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "dec2162e742bd8f3ce5064cc60c48df870fac732",
    "id": "0102-foam-now-films"
   },
   {
@@ -559,7 +549,8 @@
    "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "a7784108a221bb8c41ee8a2cec187c04bcf10f32",
    "id": "0102-foam-now-stills"
   },
   {

@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:11 | 178 GB | 0 %, 40 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:11 | 178 GB | 19 %, 40 % | PAUSE: update of farm.py, about two minutes |
 
 ## Running (1)
 
-- **0102-foam-through-trace** 21 of 25, pictures, since 13:04, mac-metal-ae13, exclusive
+- **0102-foam-through-trace** 23 of 25, pictures, since 13:04, mac-metal-ae13, exclusive
 
-## Waiting (14), in order
+## Waiting (15), in order
 
 1. 0102-crater-one1: 4 pictures
 2. 0102-foam-lumps2: 20 pictures
@@ -27,14 +27,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 12. 0102-strip-second: 3 pictures
 13. 0102-veil-t2: 20 pictures
 14. 0102-wedge-one-main-fp: 15 pictures
+15. 0102-wedge-one-today-fp: 15 pictures
 
 ## Pictures going up
 
-- 0102-foam-now-films: 27 of 38 parts
-- 0102-foam-now-stills: 0 of 2 parts
-- 0102-codemap-passes: 0 of 1 parts
-- 0102-wedge-eye-q1: 0 of 1 parts
-- 0102-farm-crater5: 0 of 21 parts
+- 0102-farm-crater5: 17 of 21 parts
 - 0102-closeout-check6: 0 of 1 parts
 - 0102-lip-slabclose: 0 of 38 parts
 - 0102-foam-through2: 0 of 141 parts
