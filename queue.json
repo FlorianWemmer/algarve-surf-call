@@ -1,45 +1,25 @@
 {
- "updated": "2027-01-02T16:36:27Z",
+ "updated": "2027-01-02T16:37:08Z",
  "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:36:27Z",
+   "beat": "2027-01-02T16:37:08Z",
    "free_gb": 160,
-   "gpu_now": 27,
-   "gpu_10min": 30,
+   "gpu_now": 26,
+   "gpu_10min": 32,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-smooth-foot1",
-   "since": "2027-01-02T16:31:31Z",
-   "stage": "commit",
-   "done": 15,
-   "total": 15,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-next4",
    "since": "2027-01-02T16:33:27Z",
-   "stage": "checks",
+   "stage": "commit",
    "done": 14,
    "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0102-strip-57",
-   "since": "2027-01-02T16:35:30Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,7 +28,7 @@
    "id": "0102-strip-56",
    "since": "2027-01-02T16:35:40Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -57,8 +37,8 @@
   {
    "id": "0102-crater-bars1",
    "since": "2027-01-02T16:35:40Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -68,25 +48,24 @@
    "id": "0102-crater-bars2",
    "since": "2027-01-02T16:35:40Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-mp4",
+   "since": "2027-01-02T16:37:00Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 10,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-veil-mp4",
-   "kind": "pictures",
-   "total": 10,
-   "pictures": 10,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-sealight-t41",
    "kind": "pictures",
@@ -97,23 +76,33 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-white-flicker2",
+   "kind": "pictures",
+   "total": 31,
+   "pictures": 21,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-camera-dive1",
+   "kind": "pictures",
+   "total": 30,
+   "pictures": 30,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
-   "id": "000-sealight-n3-cut",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-wedge-one-main2",
-   "up": 103,
-   "parts": 109,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-lichen4",
+   "id": "000-0102-strip-57",
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
@@ -755,6 +744,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-smooth-foot1",
+   "up": 0,
+   "parts": 26,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -762,6 +757,30 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T16:36:58Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 87,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0102-strip-57"
+  },
+  {
+   "at": "2027-01-02T16:36:33Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 302,
+   "ok": 15,
+   "total": 15,
+   "result": "15/15 ok, JOBS 5, adapter apple/metal-3, render mean 14.4 s; check: gpu/0102-smooth-foot ok",
+   "failed": null,
+   "parts": 26,
+   "uploaded": false,
+   "id": "0102-smooth-foot1"
+  },
   {
    "at": "2027-01-02T16:36:17Z",
    "worker": "mac-metal-ae13",
@@ -771,7 +790,8 @@
    "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "17440fa616b7c5c382bb413598cf2579d17de151",
    "id": "000-sealight-n3-cut"
   },
   {
@@ -1222,31 +1242,6 @@
    "parts": 82,
    "uploaded": false,
    "id": "0102-wedge-one-white3-fr"
-  },
-  {
-   "at": "2027-01-02T16:13:30Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 340,
-   "ok": 12,
-   "total": 12,
-   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 18.2 s",
-   "failed": null,
-   "parts": 82,
-   "uploaded": false,
-   "id": "0102-wedge-one-main3-fr"
-  },
-  {
-   "at": "2027-01-02T16:13:04Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 96,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "f2f2ee4a8ca458f63f35835c464082e07010a65a",
-   "id": "000-0102-strip-49"
   }
  ]
 }
