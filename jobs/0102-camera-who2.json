@@ -1,0 +1,53 @@
+{
+ "note": "Arrifana: the same picture without single people",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-camera-bench-b",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "name": "all",
+   "route": "arrifana?h=11&life=1&eye=side&fix=93,0,1,1133.3,1.66&feet=1",
+   "out": "h/all.png"
+  },
+  {
+   "build": "origin/gpu/0102-camera-bench-b",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "name": "no5",
+   "route": "arrifana?h=11&life=1&eye=side&fix=93,0,1,1133.3,1.66&feet=1&hide=5",
+   "out": "h/no5.png"
+  },
+  {
+   "build": "origin/gpu/0102-camera-bench-b",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "name": "no0",
+   "route": "arrifana?h=11&life=1&eye=side&fix=93,0,1,1133.3,1.66&feet=1&hide=0",
+   "out": "h/no0.png"
+  },
+  {
+   "build": "origin/gpu/0102-camera-bench-b",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "name": "no05",
+   "route": "arrifana?h=11&life=1&eye=side&fix=93,0,1,1133.3,1.66&feet=1&hide=0.5",
+   "out": "h/no05.png"
+  }
+ ]
+}
