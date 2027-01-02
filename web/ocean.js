@@ -1853,26 +1853,23 @@ float pocket(vec2 p){
 }
 uniform float fray;
 float risen=1.;
-bool sameColumn=false;
-vec3 columnC=vec3(0.);
-vec4 columnJet=vec4(0.);
-// Point down metres ahead of the crest. Sets risen. sameColumn reuses the throw of the last call.
+// Point down metres ahead of the crest. Sets risen.
 vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
-  vec4 c;
+  vec4 c, j=vec4(0.);
+  vec3 C=vec3(x,0.,-29.);
   float impact=0., landed=1., d=-1.e4, rolled=0.;
   bool lip=line.z<4.28 && abs(x)<${lipHalf.toFixed(1)} && lipAny>0. && face>1.;
-  if(lip && !sameColumn){ columnJet=jetSection(x,line.x,clock,d); columnC=vec3(x,0.,-29.); }
+  if(lip) j=jetSection(x,line.x,clock,d);
   vec3 p;
   for(int i=0;i<2;i++){
     if(i==1 && d<-1.e3) break;
     vec4 seen; float tall;
     vec3 q=unfolded(vec3(x,0.,i==0 ? -line.y+down : -d),clock,vec2(0.),seen,tall);
-    if(i==0){ p=q; c=seen; H=tall; rolled=rollerFoam; } else columnC=q;
+    if(i==0){ p=q; c=seen; H=tall; rolled=rollerFoam; } else C=q;
   }
   if(lip){
-    vec4 j=columnJet;
-    p=receiverAt(p,columnC,j,c,impact);
-    float tube=1.-smoothstep(.7,.95,(p.z-columnC.z)/max(.01,j.x*max(abs(j.w),.35)));
+    p=receiverAt(p,C,j,c,impact);
+    float tube=1.-smoothstep(.7,.95,(p.z-C.z)/max(.01,j.x*max(abs(j.w),.35)));
     float seed=6.2831853*waveRow(line.x,1).b;
     float since=j.z-1.+.09*sin(1.9*x+2.1*down+seed)+.05*sin(4.3*x-1.7*down+2.*seed);
     landed=mix(1.,smoothstep(.15,1.05,since)*mix(1.,smoothstep(${(lipThrow.shut-.15).toFixed(2)},${(lipThrow.shut+.85).toFixed(2)},since),tube),max(smoothstep(.02,.07,abs(j.w)),step(.001,abs(j.z))));
@@ -1969,8 +1966,30 @@ void main(){
   gl_FragColor=vec4(air(c,place,1.),min(1.,opacity*streak));
 }`;
 // The tumbling heap in front of broken crests, the drops it throws, and the spray off the boards.
-function whitewater(T,uniforms,{columns,rows,clumps}) {
+function whitewater(T,renderer,uniforms,{columns,rows,clumps}) {
   const group=new T.Group();
+  // The roller is worked out once for every corner of the heap, the corners look it up. Column u from -1 to 1 lies at
+  // x=u*(46+66*u*u) metres, the rows run from .55 behind the crest to 1.08 ahead, in lengths of the roller, and one on.
+  // Four blocks of rows: height, place, strength and wave height of order 0 and 1, then the share of the heap of both.
+  const block=rows+2, map=new T.WebGLRenderTarget(columns+1,4*block,{type:T.HalfFloatType,depthBuffer:false}), flat=new T.Camera();
+  uniforms.rollerMap={value:null};
+  const roller=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,
+    vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader:waves+rollerShader+`
+    void main(){
+      vec2 cell=floor(gl_FragCoord.xy);
+      float u=2.*cell.x/${columns.toFixed(1)}-1., x=u*(46.+66.*u*u), kind=floor(cell.y/${block.toFixed(1)}), strength, H;
+      float down=(1.63*(cell.y-${block.toFixed(1)}*kind)/${rows.toFixed(1)}-.55)*rollerLength();
+      vec3 line=crestLine(x,mod(kind,2.)), p=onRoller(x,line,down,strength,H);
+      gl_FragColor=kind>1.5 ? vec4(risen) : vec4(p.y,p.z+line.y-down,strength,H);
+    }`}));
+  roller.frustumCulled=false;
+  const rolledShader=`
+uniform sampler2D rollerMap;
+vec4 rolledAt(float x,float kind,float down){
+  vec2 at=vec2(${(columns/2).toFixed(1)}*(1.+.963996*sinh(asinh(.0676529*x)/3.)),${rows.toFixed(1)}*(down/rollerLength()+.55)/1.63);
+  return textureLod(rollerMap,(clamp(at,vec2(0.),vec2(${columns.toFixed(1)},${(rows+1).toFixed(1)}))+vec2(.5,.5+${block.toFixed(1)}*kind))/vec2(${(columns+1).toFixed(1)},${(4*block).toFixed(1)}),0.);
+}`;
   // apart: metres between columns. Tiles are read blurred to twice that, or single columns show as streaks.
   const liftLod=`
 attribute float apart;
@@ -1999,7 +2018,7 @@ vec4 alongCrest(vec2 at,float rate){
   shell.setIndex(indices);
   group.add(new T.Mesh(shell,new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,alphaToCoverage:true,
-    vertexShader:waves+rollerShader+liftLod+`
+    vertexShader:waves+rollerShader+rolledShader+liftLod+`
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, fore, heapRunning, foot;
       void main(){
@@ -2008,33 +2027,21 @@ vec4 alongCrest(vec2 at,float rate){
         foot=0.;
         if(incidence.y<.38 || face<=.35) return;
         float x=position.x, reach=rollerLength(), down=mix(-.55,1.08,position.y)*reach;
-        vec3 line, p, q, left=vec3(-1.,0.,0.), right=vec3(1.,0.,0.);
-        float strength=0., H=0., heap=1., taper=0., ends=1.;
-        for(int i=0;i<4;i++){
-          if(i>1 && heap*strength<=0.) break;
-          float aside=i==2 ? -taper : i==3 ? taper : 0., here, tallness;
-          sameColumn=i==1;
-          vec3 mark=crestLine(x+aside,position.z);
-          vec3 found=onRoller(x+aside,mark,down+(i==1 ? .12 : 0.),here,tallness);
-          if(i==0){
-            line=mark; p=found; strength=here; H=tallness; heap=risen;
-            taper=(.7+5.2*position.y)*mix(.30,1.7,texture2D(foamTile,vec2(down*.16+line.x,x*.013+.05*clock)).b);
-          } else if(i==1) q=found;
-          else { ends*=smoothstep(.0,.6,here); if(i==2) left=found; else right=found; }
-        }
+        float order=position.z, pitch=reach*${(1.63/rows).toFixed(6)};
+        vec3 line=crestLine(x,order);
+        vec4 found=rolledAt(x,order,down), next=rolledAt(x,order,down+pitch), top=rolledAt(x,order,0.);
+        float strength=found.z, H=found.w, heap=rolledAt(x,order+2.,down).x;
+        vec3 p=vec3(x,found.x,found.y+down-line.y), q=p+vec3(0.,next.x-found.x,next.y-found.y+pitch)*.12/pitch, crest=vec3(x,top.x,top.y-line.y);
+        float taper=(.7+5.2*position.y)*mix(.30,1.7,texture2D(foamTile,vec2(down*.16+line.x,x*.013+.05*clock)).b);
+        vec4 l=rolledAt(x-taper,order,down), r=rolledAt(x+taper,order,down);
+        vec3 left=vec3(x-taper,l.x,l.y+down-crestLine(x-taper,order).y), right=vec3(x+taper,r.x,r.y+down-crestLine(x+taper,order).y);
+        float ends=smoothstep(0.,.6,l.z)*smoothstep(0.,.6,r.z);
         strength*=ends;
         float sections=.5+.26*sin(6.2832*x/22.+.37*clock)+.16*sin(6.2832*x/9.3-.61*clock+1.7)+.08*sin(6.2832*x/37.+.23*clock+4.1);
         strength*=.35+.65*smoothstep(.30,.70,sections);
         vec3 along=normalize(vec3(0.,q.y-p.y,max(.02,q.z-p.z)));
         normalAt=vec3(0.,along.z,-along.y);
-        float metres=down*length(q-p)/.12;
-        vec3 crest=p;
-        if(heap*strength>0.){
-          vec4 crested;
-          float crestH;
-          crest=unfolded(vec3(x,0.,-line.y),clock,vec2(0.),crested,crestH);
-          metres=sign(down)*length(p-crest);
-        }
+        float metres=sign(down)*length(p-crest);
         heapPlace=vec3(heapAt(x,line.x,metres),heapShift(x,line.x));
         heapRunning=heapRun();
         float phase;
@@ -2155,7 +2162,7 @@ vec4 alongCrest(vec2 at,float rate){
   loose.setAttribute('apart',new T.BufferAttribute(Float32Array.from({length:drops},(_,i)=>apartAt(seeds[3*i])),1));
   group.add(new T.Points(loose,new T.ShaderMaterial({
     uniforms,alphaToCoverage:true,
-    vertexShader:waves+rollerShader+liftLod+`
+    vertexShader:waves+rollerShader+rolledShader+liftLod+`
       uniform float pixelHeight;
       varying vec2 patchUV;
       varying vec3 place;
@@ -2168,12 +2175,14 @@ vec4 alongCrest(vec2 at,float rate){
         float turn=clock/span+position.y, u=fract(turn);
         vec3 h=fract(sin(vec3(127.1,269.5,419.2)*(floor(mod(turn,512.))*.137+position.z))*43758.5453);
         float x=position.x+1.6*(h.x-.5), reach=rollerLength();
-        vec3 line=crestLine(x,step(.5,fract(position.z*53.)));
+        float order=step(.5,fract(position.z*53.));
+        vec3 line=crestLine(x,order);
         bool ahead=h.y>.72;
         float from=ahead ? .62 : -.20+.42*h.y, down=(from+(ahead ? .34 : .30)*u)*reach;
-        float strength,H;
-        vec3 p=onRoller(x,line,down,strength,H);
+        vec4 found=rolledAt(x,order,down);
+        float strength=found.z, H=found.w;
         if(strength<.1) return;
+        vec3 p=vec3(x,found.x,found.y+down-line.y);
         float size=min(.09,min(1.5,H)*(.022+.085*h.z*h.z*h.z))*strength*smoothstep(0.,.1,u);
         float rise=ahead ? .16 : .10+.66*h.x*h.x*h.x*h.x;
         float was;
@@ -2243,7 +2252,12 @@ vec4 alongCrest(vec2 at,float rate){
     part.renderOrder=part.material.transparent ? 4 : .6;
     part.frustumCulled=false;
   }
-  return group;
+  return Object.assign(group,{part:[roller,map],roll() {
+    renderer.setRenderTarget(map);
+    renderer.render(roller,flat);
+    renderer.setRenderTarget(null);
+    uniforms.rollerMap.value=map.texture;
+  }});
 }
 
 // Post passes: glare, exposure, ambient occlusion, grading, and temporal anti-aliasing if fine (computers).
@@ -9188,7 +9202,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   lipMesh.renderOrder=3.5;
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
-  const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
+  const puffs=whitewater(T,renderer,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
   lipMesh.name='lip';
   puffs.name='whitewater';
   sea.name='sea';
@@ -9971,6 +9985,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         renderer.scope('waves');
         surf.update(beach.spot.id);
         windSea.update();
+        if (puffs.visible) puffs.roll();
         stand(renderer);
         renderer.scope('shadows');
         followGround(focus,floor);
@@ -10822,7 +10837,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   scenery.cinema=screening;
   scenery.flying=()=>!!flight && visible && !document.hidden;
   // Passes with the target each draws into. Linked early, or the first picture has to wait for them.
-  const offscreen=[[veil.mesh,null],...film.passes,...maps.parts,...riderParts,[casters,groundShadow.target],[swellCaster,swellShadow.target],[riders,riderShadow.target],[riders,riderView]];
+  const offscreen=[[veil.mesh,null],...film.passes,...maps.parts,puffs.part,...riderParts,[casters,groundShadow.target],[swellCaster,swellShadow.target],[riders,riderShadow.target],[riders,riderView]];
   linked([scene,sky,...offscreen],()=>{});
   return scenery;
 }
