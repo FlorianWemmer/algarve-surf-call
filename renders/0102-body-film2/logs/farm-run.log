@@ -1,0 +1,34 @@
+[22:37:46] 14 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-body-film2
+[22:37:46] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:37:46] start low-01 (render 7207910ee1f5)
+[22:37:46] start low-02 (render 7207910ee1f5)
+[22:37:46] start low-06 (render 7207910ee1f5)
+[22:37:46] start low-08 (render 7207910ee1f5)
+[22:37:46] start low-12 (render 7207910ee1f5)
+[22:37:56] done low-08 10.6s (1/14)
+[22:37:56] start low-16 (render 7207910ee1f5)
+[22:37:56] done low-06 10.7s (2/14)
+[22:37:56] start low-17 (render 7207910ee1f5)
+[22:37:57] done low-02 10.9s (3/14)
+[22:37:57] start low-19 (render 7207910ee1f5)
+[22:37:57] done low-01 11s (4/14)
+[22:37:57] start low-20 (render 7207910ee1f5)
+[22:37:57] done low-12 11.2s (5/14)
+[22:37:57] start low-21 (render 7207910ee1f5)
+[22:38:04] done low-19 7.8s (6/14)
+[22:38:04] start low-22 (render 7207910ee1f5)
+[22:38:04] done low-16 8.1s (7/14)
+[22:38:04] start wide-01 (render 7207910ee1f5)
+[22:38:05] done low-17 8.2s (8/14)
+[22:38:05] start wide-08 (render 7207910ee1f5)
+[22:38:05] done low-20 8.7s (9/14)
+[22:38:05] start wide-19 (render 7207910ee1f5)
+[22:38:06] done low-21 9.1s (10/14)
+[22:38:12] done low-22 8s (11/14)
+[22:38:19] done wide-19 13.7s (12/14)
+[22:38:19] done wide-01 15s (13/14)
+[22:38:19] done wide-08 14.9s (14/14)
+[22:38:24] metrics.js: 14 pictures in 3.49 s: /Users/flo/surf-gpu-work/out/0102-body-film2/metrics.json
+[22:38:43] sheet.js: sheets in 18.3 s
+[22:38:48] lossless.js: 28 pictures (0 as differences) 14.2 -> 5.4 MB (37.9 %), pixels checked, in 4.4 s
+[22:38:49] 14 of 14 ok in 64 s: /Users/flo/surf-gpu-work/out/0102-body-film2/results.json

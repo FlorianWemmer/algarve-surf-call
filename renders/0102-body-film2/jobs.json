@@ -1,0 +1,229 @@
+{
+ "note": "Lying riders in the film: two low shots of each ride, eleven rides",
+ "jobs": [
+  {
+   "name": "low-01",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "l/01.png"
+  },
+  {
+   "name": "low-02",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=2",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "l/02.png"
+  },
+  {
+   "name": "low-06",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=6",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "l/06.png"
+  },
+  {
+   "name": "low-08",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=8",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "l/08.png"
+  },
+  {
+   "name": "low-12",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=12",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "l/12.png"
+  },
+  {
+   "name": "low-16",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=16",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "l/16.png"
+  },
+  {
+   "name": "low-17",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=17",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "l/17.png"
+  },
+  {
+   "name": "low-19",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=19",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "l/19.png"
+  },
+  {
+   "name": "low-20",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=20",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "l/20.png"
+  },
+  {
+   "name": "low-21",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=21",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "l/21.png"
+  },
+  {
+   "name": "low-22",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=22",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "l/22.png"
+  },
+  {
+   "name": "wide-01",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "960x540",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "w/01.png"
+  },
+  {
+   "name": "wide-08",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=8",
+   "clock": "2026-12-31T11:00",
+   "size": "960x540",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "w/08.png"
+  },
+  {
+   "name": "wide-19",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "route": "arrifana?film=1&ride=1&lying=1&turn=19",
+   "clock": "2026-12-31T11:00",
+   "size": "960x540",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 84,
+    "step": 100,
+    "keep": true
+   },
+   "out": "w/19.png"
+  }
+ ]
+}
