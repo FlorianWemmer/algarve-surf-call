@@ -1150,6 +1150,8 @@ vec4 waveRow(float m,int row){
   return texelFetch(plunges,ivec2(int(mod(floor(m/6.2831853+.5),${plungeWaves.toFixed(1)})),row),0);
 }
 float rollerFoam=0.;
+// The dense white of a crest without a lip: 1 closed, less where it opens towards its lower edge.
+float crestFoam=0.;
 // The small lip of a spilling crest lands spillDepth() below the crest after spillLands(), in H and sqrt(H/g).
 // No branches: SwiftShader compiles them very slowly.
 float spillDepth(float I){ return mix(.2+.85*I-.2*I*I,1.15*I*tan(radians(62.+13.*(1.-I/.15))),1.-step(.15,I)); }
@@ -1305,7 +1307,7 @@ float profileBand(sampler2D map,float x,float distance,float group){
 // Point at rest to wave surface. crest: phase, lip, bore white, height in faces. H: metres. frontAge: s.
 // cell: sample spacing in metres, too short waves fade. Also sets lifted, level, seam, spill and rollerFoam.
 vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out float frontAge) {
-  frontAge=0.; rollerFoam=level=0.;
+  frontAge=0.; rollerFoam=crestFoam=level=0.;
   float stepAngle=k*dot(abs(incidence.xy),cell);
   float x = base.x, d = -base.z;
   float bank = bankAt(x);
@@ -1460,7 +1462,12 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       frontAge=developed*min(3.14159265,min(.5*run,2.91*H)*rate/orbital)/omega*smoothstep(.2,.3,H);
       // Then the bore takes over. A weak roller is smaller, not fainter.
       float spilling=crumbles*smoothstep(.02,.25,activeRoller)*smoothstep(.3,.45,seam)*(1.-smoothstep(3.5,6.,along));
-      if(max(spilling,fresh)>0. && abs(place-1.1)<1.1){
+      // On top of it the crest turns dense as long as the wave rolls, and before a section breaks in places. It comes down in seconds, in
+      // tongues of which none is as wide as the next. On a small wave it stays in the upper half.
+      float lobes=sin(1.9*x+2.3*sin(.43*x+phase-slope))+.7*sin(3.7*x+1.7*sin(.9*x)+1.);
+      float rolling=crumbles*smoothstep(.02,.12,activeRoller)*mix(.55*smoothstep(-.4,.8,lobes),1.,smoothstep(.3,.45,seam));
+      float comes=min(min(along,1.1*max(0.,(toBank-ownLine(x,group))*rate/omega+.2)),mix(1.,4.,smoothstep(.6,1.4,H)));
+      if(max(max(spilling,rolling),fresh)>0. && abs(place-1.1)<1.1){
         float depth=1.-crestHeight, I=.8*plunge;
         float inner=smoothstep(.3,.7,fresh/(fresh+spilling+1.e-4));
         float late=mix(min(since-lands,6.*activeRoller),3.*fresh,inner); along=mix(along,9.,inner); I=mix(I,again,inner);
@@ -1468,6 +1475,9 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
         roll.y*=1.-developed*(1.-inner);
         y+=pass.z*H*roll.y;
         rollerFoam=roll.x*gated;
+        vec3 white=spillWhite(I,late,mix(comes,9.,inner));
+        float toe=min(1.,white.y*(1.05+.12*lobes+.5*smoothstep(.5,1.6,lobes)*(.55+.45*sin(.83*x+1.1))));
+        crestFoam=gated*max(rolling,fresh)*smoothstep(white.x-.04,white.x,depth)*clamp((1.12*toe-depth)/max(.02,min(.38,.9*toe)),0.,1.);
       }
     }
   }
@@ -2358,7 +2368,7 @@ void main() {
       p=unfolded(from,clock,grid,bent,tall,age);
       p.y-=lifted;
       if(i==0){
-        section=crestSeam; open=vec3(spill,lifted); rolled=rollerFoam; on=share;
+        section=crestSeam; open=vec3(spill,lifted); rolled=max(rollerFoam,crestFoam); on=share;
         p=receiverAt(p,wave.C,j,bent,landed);
         crest=bent; height=tall; frontAge=age; impactFoam=landed;
       }
@@ -4651,9 +4661,15 @@ void main(){
     filmX*=1.5; filmY*=1.5;
     pixel=max(pixel,max(sqrt(length(filmX)*length(filmY)),.125*max(length(filmX),length(filmY))));
 #endif
-    float amount=foamSpread(lies), steep=max(coarse,fwidth(amount)*(1.-smoothstep(.8,.99,simulated)));
+    // The crest of a wave without a lip lies on top of that, see below.
+    float tumbles=0.;
+#ifndef JET
+    tumbles=simulated*clamp(-crest.y,0.,1.);
+#endif
+    float amount=max(foamSpread(lies),.004*step(1.e-3,tumbles)), steep=max(coarse,fwidth(amount)*(1.-smoothstep(.8,.99,simulated)));
     // All pixels of a 2 x 2 block must enter the branch below, or its derivatives mean nothing.
-    float someOf=fwidth(step(.003,amount));
+    float someOf=fwidth(step(.003,amount)), crestHides=0.;
+    vec3 crestRGB=c;
     float young=max(mix(smoothstep(.1,.8,froth),smoothstep(.10,.75,left_.r),simulated),smoothstep(.2,.8,impactFoam));
     if(amount>.003 || someOf>0.){
     float fresher=max(max(young,smoothstep(.1,.6,washYoung)),smoothstep(.17,.8,runup));
@@ -4725,9 +4741,26 @@ void main(){
 #endif
     // The lace floats on the water and throws a faint soft shade beside itself, as the sun comes in from the side. Not on a face
     // turned away from the sun.
+#ifndef JET
+    if(tumbles>.001){
+      // Dense white from the same web: closed on top, where its holes are only a faint shade, and towards its lower edge it opens as foam
+      // does, in holes, threads and single streaks that run on into the thin white.
+      float area=.985*smoothstep(.02,.85,tumbles+.55*(1.-tumbles)*(curls-.5)), thick=pow(-log(1.-area)/2.8,1.54), woven=f.over+1.-amount;
+      float past=edgeWidth*log(1.+exp((woven+area-1.)/edgeWidth));
+      crestHides=mix(foamMean(thick,area),foamTop(thick)*foamHides(3.*thick/max(1.e-5,area*area*area)*past*past*(.35+1.3*f.grain)),resolves*(1.-smoothstep(.25,1.,feather)));
+      crestHides=1.-(1.-crestHides)*exp(-2.5*smoothstep(.5,1.,tumbles));
+      // Its light and shade come from the relief of the bubbles, its brightness from the sky above a round crest.
+      vec3 stands=normalize(mix(rippleBase,foamN,.6)+vec3(0.,mix(.3,.75,smoothstep(.2,.9,tumbles)),0.));
+      crestRGB=foamLight(stands,sunDir,directSun,foamSun(directSun,shade,.55),1.-.5*hidden)*(.84+.16*f.grain)
+        *(1.-((1.-smoothstep(.15,.85,woven))*.65+.35*(1.-smoothstep(.35,.75,f.lump)))*vec3(.19,.165,.135));
+    }
+#endif
     c*=1.-.20*shaded*directSun*(1.-shade)*(1.-cover)*smoothstep(0.,.2,dot(rippleBase,sunDir));
     }
     c=mix(c,bubblesRGB,cover);
+#ifndef JET
+    c=mix(c,crestRGB,crestHides);
+#endif
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
 #endif
