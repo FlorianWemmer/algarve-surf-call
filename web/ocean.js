@@ -4261,13 +4261,14 @@ void main(){
 #endif
   // Foam field of gpu/surf.js: r fresh white, g lace, b age in seconds, a bubbles under the surface.
   vec4 left_=simulated>0. ? textureLod(foamField,place,0.) : vec4(0.);
-  left_.rga*=1.+min(0.,impactFoam);
 #ifndef JET
   if(simulated>0.){
     vec2 r=.5/foamFrame.zw;
     left_.r=(2.*left_.r+textureLod(foamField,place+vec2(r.x,0.),0.).r+textureLod(foamField,place-vec2(r.x,0.),0.).r
       +textureLod(foamField,place+vec2(0.,r.y),0.).r+textureLod(foamField,place-vec2(0.,r.y),0.).r)/6.;
   }
+  // After the smoothing, which reads the neighbours as they are.
+  left_.rga*=1.+min(0.,impactFoam);
 #endif
   float older=0.;
   vec4 kept_=vec4(0.);
