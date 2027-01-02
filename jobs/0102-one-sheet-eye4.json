@@ -1,0 +1,55 @@
+{
+ "note": "Version sheet beside version strip: the same views of Tonel, and the same with heap, spray and people",
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "name": "tonel-side",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "out": "tonel-side.png",
+   "build": "ab39fd709c5c99888ebf006dcd390051b063942b"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "name": "tonel-front",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "out": "tonel-front.png",
+   "build": "ab39fd709c5c99888ebf006dcd390051b063942b"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "at": 0.6,
+   "name": "full-side",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "out": "full-side.png",
+   "build": "ab39fd709c5c99888ebf006dcd390051b063942b"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "at": 0.6,
+   "name": "full-front",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "out": "full-front.png",
+   "build": "ab39fd709c5c99888ebf006dcd390051b063942b"
+  }
+ ]
+}
