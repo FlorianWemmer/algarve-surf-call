@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T12:08:07Z",
+ "updated": "2027-01-02T12:08:43Z",
  "disk_free_gb": 195,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:08:07Z",
+   "beat": "2027-01-02T12:08:43Z",
    "free_gb": 195,
-   "gpu_now": 77,
-   "gpu_10min": 51,
+   "gpu_now": 47,
+   "gpu_10min": 52,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-lip-slab-check",
-   "since": "2027-01-02T12:06:45Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-lip-slab-gate",
    "since": "2027-01-02T12:07:41Z",
    "stage": "pictures",
-   "done": 25,
+   "done": 85,
    "total": 85,
    "large": true,
    "exclusive": false,
@@ -48,7 +38,7 @@
    "id": "0102-sealight-through-gate2",
    "since": "2027-01-02T12:07:59Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -59,7 +49,7 @@
  "uploading": [
   {
    "id": "0102-camera-try8",
-   "up": 20,
+   "up": 33,
    "parts": 73,
    "worker": "mac-metal-ae13"
   },
@@ -92,9 +82,27 @@
    "up": 0,
    "parts": 21,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-slab-check",
+   "up": 0,
+   "parts": 4,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T12:08:15Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 90,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s; check: gpu/0102-lip-slab ok",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "0102-lip-slab-check"
+  },
   {
    "at": "2027-01-02T12:07:52Z",
    "worker": "mac-metal-ae13",
@@ -595,19 +603,6 @@
    "uploaded": true,
    "commit": "5f586832030c25bd644fc36a66656c0d962f0f5a",
    "id": "0102-camera-gate1"
-  },
-  {
-   "at": "2027-01-02T11:36:45Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 156,
-   "ok": 40,
-   "total": 40,
-   "result": "40/40 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s",
-   "failed": null,
-   "parts": 8,
-   "uploaded": true,
-   "commit": "f0d6319c4d4c8bd5724e1564fae0d03a0d8c6974",
-   "id": "0102-lip-slab4"
   }
  ]
 }

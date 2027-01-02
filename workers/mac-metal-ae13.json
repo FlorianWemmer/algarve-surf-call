@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:08:07Z",
+ "beat": "2027-01-02T12:08:43Z",
  "free_gb": 195,
- "gpu_now": 77,
- "gpu_10min": 51,
+ "gpu_now": 47,
+ "gpu_10min": 52,
  "hold": null,
  "running": [
-  {
-   "id": "0102-lip-slab-check",
-   "since": "2027-01-02T12:06:45Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-lip-slab-gate",
    "since": "2027-01-02T12:07:41Z",
    "stage": "pictures",
-   "done": 25,
+   "done": 85,
    "total": 85,
    "large": true,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-sealight-through-gate2",
    "since": "2027-01-02T12:07:59Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -48,7 +39,7 @@
  "uploading": [
   {
    "id": "0102-camera-try8",
-   "up": 20,
+   "up": 33,
    "parts": 73
   },
   {
@@ -75,6 +66,11 @@
    "id": "0102-crater-back",
    "up": 0,
    "parts": 21
+  },
+  {
+   "id": "0102-lip-slab-check",
+   "up": 0,
+   "parts": 4
   }
  ],
  "upload_trouble": null
