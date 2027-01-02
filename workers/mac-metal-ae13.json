@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T19:05:59Z",
+ "beat": "2027-01-02T19:06:37Z",
  "free_gb": 167,
- "gpu_now": 21,
+ "gpu_now": 83,
  "gpu_10min": 31,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "0102-lip-edge6",
    "since": "2027-01-02T19:04:37Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 16,
    "total": 20,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-white-weld8",
    "since": "2027-01-02T19:05:01Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 8,
    "total": 8,
    "large": false,
    "exclusive": false
