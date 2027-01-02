@@ -106,8 +106,6 @@ const reelFrames=[['arrive','waiting'],['along','shore'],['cliff','waiting'],['a
 // Cuts within one ride: the shot and until which share of it. Every ride takes the next list, a short one without its middle.
 const reelCuts=[[['lead',.36],['eyes',.68],['chase',1]],[['water',.42],['nose',.72],['over',1]],[['chase',.34],['nose',.60],['lead',1]],[['pass',.55],['eyes',1]],[['over',.34],['water',.70],['eyes',1]]];
 
-// Waves run slower than they do, as in every surf film.
-const reelPace=.58;
 
 // The order of the shots at one beach: the place, a wave, its people or the place again, and on to the next beach after
 // half a minute. Every round along the coast has other shots, other light and another wave.
@@ -124,12 +122,12 @@ function reelRide(ride,turn) {
   // Nobody films a fall from the head of who falls: the surfer's own view ends .3 s before it. Where that would leave it
   // under a second and a half the camera that leads him films the fall instead.
   const close=['eyes','nose'].includes(cuts.at(-1)[0]), from=-2.2, before=ride.time-.3;
-  const keep=falls && close && (1-cuts.at(-2)[1])*(before-from)/reelPace>=1.5, to=keep ? before : ridden+(falls ? 1.4 : close ? .15 : .9);
+  const keep=falls && close && (1-cuts.at(-2)[1])*(before-from)>=1.5, to=keep ? before : ridden+(falls ? 1.4 : close ? .15 : .9);
   let last=0;
   return cuts.map(([name,until])=>{
     const seen=falls && until===1 && close && !keep ? 'lead' : name, start=reelMix(from,to,last), end=reelMix(from,to,until), fade=last ? 0 : 700;
     last=until;
-    return {name:seen,ride,start,length:(end-start)/reelPace,pace:reelPace,fade,shot:reelRides[seen]};
+    return {name:seen,ride,start,length:end-start,fade,shot:reelRides[seen]};
   });
 }
 
@@ -203,7 +201,7 @@ function direct(stage) {
   return {
     get on() { return on; },
     // Behind the closed curtain the water waits for the first shot.
-    get pace() { return dark<0 ? 0 : shot?.pace ?? 1; },
+    get pace() { return dark<0 ? 0 : 1; },
     start(id,quiet) {
       const known=reelPlaces.findIndex(p=>p[0]===id);
       on=true; still=quiet; turn=Math.max(0,known); dark=curtain; shot=null;

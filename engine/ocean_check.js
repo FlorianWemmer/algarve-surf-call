@@ -41,7 +41,7 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
     const shots=reelAt({...set,rides:[ride(time,end)]},turn), falls=end!=='kick';
     for (const s of shots) {
       assert.ok(s.length>=1.5,`turn ${turn}, a ride of ${time} s (${end}): ${s.name} lasts ${s.length.toFixed(2)} s`);
-      if (falls && (s.name==='eyes' || s.name==='nose')) assert.ok(s.start+s.length*s.pace<=time-.29,`turn ${turn}, a fall after ${time} s: ${s.name} until ${(s.start+s.length*s.pace).toFixed(2)} s`);
+      if (falls && (s.name==='eyes' || s.name==='nose')) assert.ok(s.start+s.length<=time-.29,`turn ${turn}, a fall after ${time} s: ${s.name} until ${(s.start+s.length*s.pace).toFixed(2)} s`);
     }
   }
   // A round without a single shot
