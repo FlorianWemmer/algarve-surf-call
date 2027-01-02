@@ -636,7 +636,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
   const all=[...shells,pines,palms,lamps,gates,shades];
   for (const mesh of all) {
     if (mesh!==shades) mesh.setColorAt(0,new T.Color(1,1,1));
-    mesh.frustumCulled=false;
+    mesh.frustumCulled=mesh.matrixAutoUpdate=false;
     mesh.count=0;
     group.add(mesh);
   }

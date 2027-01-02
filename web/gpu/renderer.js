@@ -352,19 +352,23 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     const parts=own.flatMap(s=>{ const at=stride; stride+=s.stride; return s.parts.map(w=>({...w,offset:w.offset+at})); });
     return [...list.filter(s=>!own.includes(s)),{pack:own.map(s=>s.attribute),owner:object.geometry,stride,instanced:true,parts}];
   }
-  function pack({pack:list,owner,stride}) {
-    const version=list.map(a=>a.version).join(), n=stride/4, count=Math.min(...list.map(a=>a.count));
+  function pack({pack:list,owner,stride},count) {
+    const n=stride/4;
     let b=packed.get(owner);
-    if (b?.version===version) return b;
+    if (b && b.count>=count && list.every((a,i)=>a.version===b.versions[i])) return b;
     if (b?.batch===batch) flush();
-    if (!b) packed.set(owner,b={gpu:device.createBuffer({size:stride*count,usage:BUFFER.VERTEX|BUFFER.COPY_DST}),data:new Float32Array(n*count)});
+    if (!b) {
+      const most=Math.min(...list.map(a=>a.count));
+      packed.set(owner,b={gpu:device.createBuffer({size:stride*most,usage:BUFFER.VERTEX|BUFFER.COPY_DST}),data:new Float32Array(n*most)});
+    }
     let base=0;
     for (const {array,itemSize} of list) {
       for (let i=0;i<count;i++) for (let j=0;j<itemSize;j++) b.data[n*i+base+j]=array[itemSize*i+j];
       base+=itemSize;
     }
-    queue.writeBuffer(b.gpu,0,b.data);
-    b.version=version;
+    queue.writeBuffer(b.gpu,0,b.data,0,n*count);
+    b.versions=list.map(a=>a.version);
+    b.count=count;
     return b;
   }
   const nothing={gpu:device.createBuffer({size:16,usage:BUFFER.VERTEX|BUFFER.COPY_DST})};
@@ -394,16 +398,21 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
           ...stage.textures.flatMap(([,binding,sampler,kind])=>[
             {binding,visibility:VISIBLE[i],texture:{sampleType:SAMPLE[kind],viewDimension:kind===3 ? '2d-array' : '2d'}},
             {binding:sampler,visibility:VISIBLE[i],sampler:{type:SAMPLER[kind]}}])]}),
-        groups:new Map(),bound:[],last:null});
+        groups:new Map(),bound:[],last:null,asked:{},wrote:{}});
       p={id:++serial,points:source.points,stages,layout:device.createPipelineLayout({bindGroupLayouts:stages.filter(Boolean).map(s=>s.layout)})};
       compiled.set(key,p);
     }
     programOf.set(material,{p,version:material.version});
     return p;
   }
+  // Counts the calls of render(). Within one the values of a material stay as they are.
+  let turn=0;
   // The bind group for the textures of this material. Mostly they are those of the last draw.
   function texturesOf(stage,m) {
-    const {textures,bound}=stage;
+    const {textures,bound,asked}=stage;
+    if (asked.m===m && asked.turn===turn) return stage.last;
+    asked.m=m;
+    asked.turn=turn;
     let same=!!stage.last;
     for (let k=0;k<textures.length;k++) {
       const [name,,,kind]=textures[k];
@@ -443,15 +452,19 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     });
   }
   // The last answers for each object: naming the pipeline of a draw takes longer than the draw.
-  const answers=new WeakMap(), asked=[];
+  const answers=new WeakMap();
   function pipelineOf(p,object,m,side,s) {
-    asked.length=0;
-    asked.push(p,m,m.version,object.geometry,side,object.matrixWorld.determinant()<0,s.format,s.samples,s.depthFormat,m.transparent,m.blending,m.depthTest,m.depthWrite,object.instanceMatrix);
-    for (const input of p.stages[0].inputs) asked.push(fed(object,input[0]));
+    const {inputs}=p.stages[0], {geometry,instanceMatrix}=object, {version,transparent,blending,depthTest,depthWrite}=m, mirrored=object.matrixWorld.determinant()<0;
     let list=answers.get(object);
     if (!list) answers.set(object,list=[]);
-    for (const a of list) if (a.asked.length===asked.length && a.asked.every((x,i)=>x===asked[i])) return a;
-    const answer={asked:asked.slice(),...pipeline(p,object,m,side,s,false)};
+    search: for (const a of list) {
+      if (a.p!==p || a.m!==m || a.side!==side || a.format!==s.format || a.samples!==s.samples || a.depthFormat!==s.depthFormat || a.version!==version || a.mirrored!==mirrored || a.geometry!==geometry
+        || a.transparent!==transparent || a.blending!==blending || a.depthTest!==depthTest || a.depthWrite!==depthWrite || a.instanceMatrix!==instanceMatrix) continue;
+      for (let i=0;i<inputs.length;i++) if (a.fed[i]!==fed(object,inputs[i][0])) continue search;
+      return a;
+    }
+    const answer={p,m,side,format:s.format,samples:s.samples,depthFormat:s.depthFormat,version,mirrored,geometry,transparent,blending,depthTest,depthWrite,instanceMatrix,
+      fed:inputs.map(([name])=>fed(object,name)),...pipeline(p,object,m,side,s,false)};
     if (list.length>7) list.shift();
     list.push(answer);
     return answer;
@@ -504,18 +517,30 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   // A large mesh can say which part of it lies where: g.cells=[{start,count,box}], in triangles' corners or in
   // instances. Only what the camera can see is drawn. g.shifted moves a box to where the shader puts its corners.
   // With g.nearFirst they come in that order: less is shaded and then painted over.
-  const box=new T.Box3();
+  const box=new T.Box3(), walls=new Float64Array(24);
   function seen(g,object) {
-    const cells=[];
+    const cells=[], e=object.matrixWorld.elements;
+    // The planes of the view in the metres of the object, so that its boxes can stay as they are.
+    frustum.planes.forEach(({normal:{x,y,z},constant},i)=>{
+      for (let k=0;k<4;k++) walls[4*i+k]=e[4*k]*x+e[4*k+1]*y+e[4*k+2]*z;
+      walls[4*i+3]+=constant;
+    });
+    const hidden=({min,max})=>{
+      for (let i=0;i<24;i+=4) {
+        const x=walls[i], y=walls[i+1], z=walls[i+2];
+        if (x*(x>0 ? max.x : min.x)+y*(y>0 ? max.y : min.y)+z*(z>0 ? max.z : min.z)+walls[i+3]<0) return true;
+      }
+      return false;
+    };
     for (const cell of g.cells) {
       // Two objects can share a mesh and each take the cells that are marked as its own.
       if (object.deep!==undefined && object.deep!==!!cell.deep) continue;
       box.copy(cell.box);
       g.shifted?.(box);
-      if (!frustum.intersectsBox(box.applyMatrix4(object.matrixWorld))) continue;
+      if (hidden(box)) continue;
       const last=cells[cells.length-1];
       if (!g.nearFirst && last && last.start+last.count===cell.start) last.count+=cell.count;
-      else cells.push({start:cell.start,count:cell.count,away:g.nearFirst ? box.distanceToPoint(eye) : 0});
+      else cells.push({start:cell.start,count:cell.count,away:g.nearFirst ? box.applyMatrix4(object.matrixWorld).distanceToPoint(eye) : 0});
     }
     return g.nearFirst ? cells.sort((a,b)=>a.away-b.away) : cells;
   }
@@ -527,16 +552,32 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     watch(g);
     const p=program(m), {wires,found}=pipelineOf(p,object,m,side,s);
     return {object,m,p,g,count,parts,pipeline:found.gpu,groups:p.stages.map(stage=>stage && texturesOf(stage,m)),index:index && upload(index,true),
-      vertices:wires.map(({pack:list,attribute:a,instanced},i)=>list ? pack(wires[i]) : a ? upload(a,false,instanced ? Math.min(a.count,p.points ? range.start+range.count : count) : a.count) : nothing)};
+      vertices:wires.map(({pack:list,attribute:a,instanced},i)=>list ? pack(wires[i],count) : a ? upload(a,false,instanced ? Math.min(a.count,p.points ? range.start+range.count : count) : a.count) : nothing)};
   }
-  function draw(pass,{object,m,p,g,count,parts,groups,vertices,index},camera) {
+  // held: the bind groups and offsets that the pass has already.
+  function draw(pass,held,{object,m,p,g,count,parts,groups,vertices,index},camera) {
+    const bind=(i,offset)=>{
+      if (held[2*i]===groups[i] && held[2*i+1]===offset) return;
+      held[2*i]=groups[i];
+      held[2*i+1]=offset;
+      if (offset) pass.setBindGroup(i,groups[i],offset);
+      else pass.setBindGroup(i,groups[i]);
+    };
     modelView.multiplyMatrices(camera.matrixWorldInverse,object.matrixWorld);
     p.stages.forEach((stage,i)=>{
       if (!stage) return;
-      if (stage.at<0) return pass.setBindGroup(i,groups[i]);
-      const offset=room(stage.size);
-      for (const u of stage.uniforms) write((offset>>2)+u.offset,u.kind,u.count,u.given ? u.given(object,camera) : m.uniforms[u.name]?.value);
-      pass.setBindGroup(i,groups[i],[offset]);
+      if (stage.at<0) return bind(i);
+      // Many draws differ only in their mesh: the parts of all surfers, for one. They read the same uniforms.
+      const {wrote}=stage;
+      if (wrote.turn!==turn || wrote.m!==m || !wrote.place.equals(object.matrixWorld)) {
+        const offset=room(stage.size);
+        for (const u of stage.uniforms) write((offset>>2)+u.offset,u.kind,u.count,u.given ? u.given(object,camera) : m.uniforms[u.name]?.value);
+        wrote.turn=turn;
+        wrote.m=m;
+        (wrote.place??=new T.Matrix4()).copy(object.matrixWorld);
+        wrote.offset=[offset];
+      }
+      bind(i,wrote.offset);
     });
     vertices.forEach((b,i)=>{ b.batch=batch; pass.setVertexBuffer(i,b.gpu); });
     if (index) { index.batch=batch; pass.setIndexBuffer(index.gpu,index.format); }
@@ -552,6 +593,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   }
   function render(root,camera) {
     const s=surface(target), {continues,keepsDepth,region}=api;
+    turn++;
     if (!target) {
       if (finished) {
         recording().copyTextureToTexture({texture:finished.gpu},{texture:s.colour},[s.width,s.height]);
@@ -585,12 +627,12 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     if (region) { pass.setViewport(...region,0,1); pass.setScissorRect(...region); }
     clearsDepth=false;
     s.drawn=true;
-    let last=null;
+    let last=null, held=[];
     for (const one of draws) {
       // Drawn by a simulation from its own buffers.
-      if (one.native) { one.native(pass,{camera,surface:s}); last=null; continue; }
+      if (one.native) { one.native(pass,{camera,surface:s}); last=null; held=[]; continue; }
       if (one.pipeline!==last) pass.setPipeline(last=one.pipeline);
-      draw(pass,one,camera);
+      draw(pass,held,one,camera);
     }
     pass.end();
     if (continues) return;

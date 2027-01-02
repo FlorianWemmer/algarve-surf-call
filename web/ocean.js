@@ -6424,6 +6424,7 @@ function makeRider(T,scene,sea,camera,volume) {
       }`
   });
   const model = new T.Group();
+  model.matrixAutoUpdate=false;
   scene.add(model);
   // Footings: the GPU finds the water under each board once, one column per place and heading.
   // Rows: bow, tail, middle (w: bend of the bay), then x, z and yaw. w elsewhere: how far the face overturns.
@@ -6493,6 +6494,7 @@ function makeRider(T,scene,sea,camera,volume) {
     mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3);
     mesh.count = 0;
     mesh.frustumCulled = false;
+    mesh.matrixAutoUpdate=false;
     model.add(mesh);
     return mesh;
   }
@@ -8616,6 +8618,7 @@ const seaGrids={fine:[[760,[52,192,108],74],[420,[44,96,84],74]],phone:[[360,[52
 function oceanScene(T, canvas, opened, createRenderer, page) {
   ({$, D, S, at, day, TOWNS, drawMarks, selectBeach, showRegion, swellMap, survey} = page);
   const renderer=createRenderer(T,canvas);
+  // What never moves does without updates of its matrix, which every pass would make again.
   const scene = new T.Scene(), waterGroup = new T.Group(), camera = new T.PerspectiveCamera(38, 1, .2, 500000);
   const random=seeded(14), texels=new Uint8Array(256*256*4).map(()=>256*random());
   const grain=patterned(T,texels,256,4), load=pictures(T), rockMap=()=>smoothMap(T,new Uint8Array(512*512),512,512,T.RedFormat);
@@ -8691,6 +8694,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }));
   sky.renderOrder = 1;
   scene.background = new T.Color();
+  scene.matrixAutoUpdate=waterGroup.matrixAutoUpdate=false;
   scene.add(waterGroup);
   sky.frustumCulled=false;
   scene.add(sky);
