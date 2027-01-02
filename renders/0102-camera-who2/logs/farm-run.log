@@ -1,0 +1,27 @@
+[20:36:51] 5 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-who2
+[20:36:51] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:36:51] start auto-translate-0102-camera-bench-b (translate 2de22cac28b4)
+[20:36:53] build 2de22cac28b4 (origin/gpu/0102-camera-bench-b): page
+[20:36:56] auto-translate-0102-camera-bench-b: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:36:57] start all (render 2de22cac28b4)
+[20:36:58] start no5 (render 2de22cac28b4)
+[20:37:04] start no0 (render 2de22cac28b4)
+[20:37:07] start no05 (render 2de22cac28b4)
+[20:37:07] auto-translate-0102-camera-bench-b: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:37:07] not yet: all lacks a shader of the guess, taken again
+[20:37:07] start all (render 2de22cac28b4)
+[20:37:08] not yet: no5 lacks a shader of the guess, taken again
+[20:37:08] start no5 (render 2de22cac28b4)
+[20:37:14] taken all 7.2s, counts when the translation has its 45 programs
+[20:37:16] taken no0 11.6s, counts when the translation has its 45 programs
+[20:37:16] taken no5 8.2s, counts when the translation has its 45 programs
+[20:37:17] taken no05 10.7s, counts when the translation has its 45 programs
+[20:37:18] done auto-translate-0102-camera-bench-b 24.3s (1/5) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:37:18] done all 7.2s (2/5)
+[20:37:18] done no0 11.6s (3/5)
+[20:37:18] done no5 8.2s (4/5)
+[20:37:18] done no05 10.7s (5/5)
+[20:37:18] 2de22cac28b4: 4 pictures of the guess count
+[20:37:19] metrics.js: 4 pictures in 0.68 s: /Users/flo/surf-gpu-work/out/0102-camera-who2/metrics.json
+[20:37:23] sheet.js: sheets in 4.1 s
+[20:37:23] 5 of 5 ok in 32 s: /Users/flo/surf-gpu-work/out/0102-camera-who2/results.json
