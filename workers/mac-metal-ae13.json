@@ -2,41 +2,14 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:14:44Z",
+ "beat": "2027-01-02T13:15:20Z",
  "free_gb": 178,
- "gpu_now": 36,
+ "gpu_now": 37,
  "gpu_10min": 34,
  "hold": null,
  "running": [
   {
-   "id": "000-0102-strip-second",
-   "since": "2027-01-02T13:13:34Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-crater-one1",
-   "since": "2027-01-02T13:13:34Z",
-   "stage": "pictures",
-   "done": 2,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-foam-lumps2",
-   "since": "2027-01-02T13:13:34Z",
-   "stage": "pictures",
-   "done": 14,
-   "total": 21,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-q4",
    "since": "2027-01-02T13:13:34Z",
    "stage": "shaders",
    "done": 5,
@@ -45,11 +18,11 @@
    "exclusive": false
   },
   {
-   "id": "0102-strip-second",
-   "since": "2027-01-02T13:14:13Z",
+   "id": "0102-foam-lumps2",
+   "since": "2027-01-02T13:13:34Z",
    "stage": "pictures",
-   "done": 3,
-   "total": 4,
+   "done": 21,
+   "total": 21,
    "large": false,
    "exclusive": false
   },
@@ -57,21 +30,39 @@
    "id": "0102-sealight-w1",
    "since": "2027-01-02T13:14:13Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-one-sheet-cut3",
+   "since": "2027-01-02T13:15:01Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 19,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-shade-a1",
+   "since": "2027-01-02T13:15:20Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 16,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-cut1",
+   "id": "000-0102-strip-second",
    "up": 0,
    "parts": 1
   },
   {
    "id": "0102-foam-through2",
-   "up": 76,
+   "up": 89,
    "parts": 141
   },
   {
@@ -148,6 +139,16 @@
    "id": "0102-sealight-q3",
    "up": 0,
    "parts": 3
+  },
+  {
+   "id": "0102-sealight-q4",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-strip-second",
+   "up": 0,
+   "parts": 1
   }
  ],
  "upload_trouble": null
