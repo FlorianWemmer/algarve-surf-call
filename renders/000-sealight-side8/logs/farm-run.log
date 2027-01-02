@@ -1,0 +1,47 @@
+[20:12:27] 11 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-sealight-side8
+[20:12:27] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:12:27] start shaders-origin-gpu-0102-sealight-m7-slant (translate a2393e6b6e3c)
+[20:12:29] build a2393e6b6e3c (origin/gpu/0102-sealight-m7-slant): page
+[20:12:31] shaders-origin-gpu-0102-sealight-m7-slant: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:12:31] start zs2-slant (render a2393e6b6e3c)
+[20:12:31] start zt2-slant (render a2393e6b6e3c)
+[20:12:34] start ztm-slant (render a2393e6b6e3c)
+[20:12:35] start ton-slant (render a2393e6b6e3c)
+[20:12:37] start tons-slant (render a2393e6b6e3c)
+[20:12:37] not yet: zs2-slant lacks a shader of the guess, taken again
+[20:12:39] not yet: zt2-slant lacks a shader of the guess, taken again
+[20:12:41] shaders-origin-gpu-0102-sealight-m7-slant: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:12:41] start zt2-slant (render a2393e6b6e3c)
+[20:12:41] start zs2-slant (render a2393e6b6e3c)
+[20:12:44] taken ton-slant 9.3s, counts when the translation has its 44 programs
+[20:12:44] start arr-slant (render a2393e6b6e3c)
+[20:12:44] taken ztm-slant 9.8s, counts when the translation has its 44 programs
+[20:12:44] start cloud-slant (render a2393e6b6e3c)
+[20:12:46] taken tons-slant 9.4s, counts when the translation has its 44 programs
+[20:12:46] start zs1.5-slant (render a2393e6b6e3c)
+[20:12:46] taken cloud-slant 2s, counts when the translation has its 44 programs
+[20:12:46] start zs1.8-slant (render a2393e6b6e3c)
+[20:12:46] taken arr-slant 2.1s, counts when the translation has its 44 programs
+[20:12:46] start zs2.4-slant (render a2393e6b6e3c)
+[20:12:48] taken zs2.4-slant 1.9s, counts when the translation has its 44 programs
+[20:12:48] taken zs1.8-slant 2.2s, counts when the translation has its 44 programs
+[20:12:48] taken zs1.5-slant 2.3s, counts when the translation has its 44 programs
+[20:12:50] done shaders-origin-gpu-0102-sealight-m7-slant 20.4s (1/11) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:12:50] done ton-slant 9.3s (2/11)
+[20:12:50] done ztm-slant 9.8s (3/11)
+[20:12:50] done tons-slant 9.4s (4/11)
+[20:12:50] done cloud-slant 2s (5/11)
+[20:12:50] done arr-slant 2.1s (6/11)
+[20:12:50] done zs2.4-slant 1.9s (7/11)
+[20:12:50] done zs1.8-slant 2.2s (8/11)
+[20:12:50] done zs1.5-slant 2.3s (9/11)
+[20:12:50] a2393e6b6e3c: 8 pictures of the guess count
+[20:12:51] taken zs2-slant 9.5s, counts when the translation has its 44 programs
+[20:12:51] done zs2-slant 9.5s (10/11)
+[20:12:51] a2393e6b6e3c: 1 pictures of the guess count
+[20:12:51] taken zt2-slant 9.6s, counts when the translation has its 44 programs
+[20:12:51] done zt2-slant 9.6s (11/11)
+[20:12:51] a2393e6b6e3c: 1 pictures of the guess count
+[20:12:52] metrics.js: 10 pictures in 0.31 s: /Users/flo/surf-gpu-work/out/000-sealight-side8/metrics.json
+[20:12:52] sheet.js: sheets in 0.8 s
+[20:12:52] 11 of 11 ok in 25 s: /Users/flo/surf-gpu-work/out/000-sealight-side8/results.json

@@ -1,0 +1,17 @@
+evalmachine.<anonymous>:178
+const reelWord=name=>new URLSearchParams(globalThis.location?.hash.split('?')[1]).get(name);
+                                                                                  ^
+
+ReferenceError: URLSearchParams is not defined
+    at reelWord (evalmachine.<anonymous>:178:83)
+    at reelAt (evalmachine.<anonymous>:189:7)
+    at Object.<anonymous> (/Users/flo/surf-gpu-work/wt/0102-sealight-m7-slant/engine/ocean_check.js:41:17)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
