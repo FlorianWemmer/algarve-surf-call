@@ -5,18 +5,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:12 | 205 GB | 40 %, 52 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:12 | 205 GB | 65 %, 53 % | working |
 
 ## Running (6)
 
-- **000-0102-strip-13** 0 of 6, pictures, since 14:11, mac-metal-ae13
-- **0102-white-gate2** 6 of 73 LARGE, pictures, since 14:11, mac-metal-ae13
-- **0102-wedge-one-shade-f** 1 of 4, pictures, since 14:11, mac-metal-ae13
-- **0102-shade-s3** 6 of 27, pictures, since 14:11, mac-metal-ae13
-- **0102-sealight-w5** 0 of 5, pictures, since 14:11, mac-metal-ae13
-- **0102-sealight-w6** 0 of 5, pictures, since 14:11, mac-metal-ae13
+- **000-0102-strip-13** 2 of 6, pictures, since 14:11, mac-metal-ae13
+- **0102-white-gate2** 9 of 73 LARGE, pictures, since 14:11, mac-metal-ae13
+- **0102-wedge-one-shade-f** 4 of 4, pictures, since 14:11, mac-metal-ae13
+- **0102-shade-s3** 9 of 27, pictures, since 14:11, mac-metal-ae13
+- **0102-sealight-w5** 5 of 5, pictures, since 14:11, mac-metal-ae13
+- **0102-sealight-w6** 3 of 5, pictures, since 14:11, mac-metal-ae13
 
-## Waiting (13), in order
+## Waiting (14), in order
 
 1. 0102-crater-tally2: 12 pictures
 2. 0102-power-body1: 8 pictures
@@ -25,16 +25,17 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 5. 0102-striplip-8: 14 pictures
 6. 0102-smooth-body1: 36 pictures
 7. 0102-veil-t7: 24 pictures
-8. 0102-wedge-one-white: 16 pictures
-9. 0102-smooth-lip1: 4 pictures
-10. 0102-veil-worm: 4 pictures
-11. 0102-crater-body4: 6 pictures
-12. 0102-shade-still1: 54 pictures
-13. 0102-white-four1: 8 pictures
+8. 0102-one-white6: 3 pictures
+9. 0102-wedge-one-white: 16 pictures
+10. 0102-smooth-lip1: 4 pictures
+11. 0102-veil-worm: 4 pictures
+12. 0102-crater-body4: 6 pictures
+13. 0102-shade-still1: 54 pictures
+14. 0102-white-four1: 8 pictures
 
 ## Pictures going up
 
-- 0102-crater-close2: 21 of 36 parts
+- 0102-crater-close2: 35 of 36 parts
 - 0102-striplip-3: 0 of 1 parts
 - 0102-shade-e2: 0 of 1 parts
 - 0102-veil-t6: 0 of 5 parts
