@@ -1,0 +1,84 @@
+[19:38:16] 27 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest1
+[19:38:16] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:38:16] start translate-base (translate 2b9415308e56)
+[19:38:16] start translate-a (translate 7e4842e4a552)
+[19:38:16] start translate-see (translate 73aa12d9462b)
+[19:38:18] build 2b9415308e56 (2b9415308e5672773ff50aaa4e1df0e926e5f421): page
+[19:38:18] build 7e4842e4a552 (7e4842e4a55232fe9d71b25767530d7f1db273e6): page
+[19:38:18] build 73aa12d9462b (73aa12d9462bc24e0fcfca9ec1bd10cfcce8036e): page
+[19:38:23] translate-a: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:38:25] translate-see: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:38:32] start a-meia1 (render 7e4842e4a552)
+[19:38:32] start a-meia2 (render 7e4842e4a552)
+[19:38:42] not yet: a-meia1 lacks a shader of the guess, taken again
+[19:38:42] start a-meia4 (render 7e4842e4a552)
+[19:38:44] not yet: a-meia2 lacks a shader of the guess, taken again
+[19:38:44] start a-luz2 (render 7e4842e4a552)
+[19:38:55] not yet: a-luz2 lacks a shader of the guess, taken again
+[19:38:56] not yet: a-meia4 lacks a shader of the guess, taken again
+[19:39:08] translate-a: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:39:12] done translate-a 53.4s (1/27) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:39:17] translate-base: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:39:21] start a-luz4 (render 7e4842e4a552)
+[19:39:30] start see-meia1 (render 73aa12d9462b)
+[19:39:32] translate-see: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:39:36] done a-luz4 14.7s (2/27)
+[19:39:36] start see-meia4 (render 73aa12d9462b)
+[19:39:39] taken see-meia1 9.2s, counts when the translation has its 45 programs
+[19:39:42] done translate-see 83s (3/27) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:39:42] done see-meia1 9.2s (4/27)
+[19:39:42] 73aa12d9462b: 1 pictures of the guess count
+[19:39:50] taken see-meia4 13.3s, counts when the translation has its 45 programs
+[19:39:50] done see-meia4 13.3s (5/27)
+[19:39:50] 73aa12d9462b: 1 pictures of the guess count
+[19:39:50] start a-meia2 (render 7e4842e4a552)
+[19:39:56] done a-meia2 6.5s (6/27)
+[19:39:57] start see-luz2 (render 73aa12d9462b)
+[19:40:07] start a-luz2 (render 7e4842e4a552)
+[19:40:09] done see-luz2 12.1s (7/27)
+[19:40:16] start base-meia1 (render 2b9415308e56)
+[19:40:17] start a-meia4 (render 7e4842e4a552)
+[19:40:18] done a-luz2 10.7s (8/27)
+[19:40:27] translate-base: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:40:29] taken base-meia1 13.5s, counts when the translation has its 45 programs
+[19:40:30] done a-meia4 13.4s (9/27)
+[19:40:32] start see-meia2 (render 73aa12d9462b)
+[19:40:35] start a-meia1 (render 7e4842e4a552)
+[19:40:38] start base-meia2 (render 2b9415308e56)
+[19:40:42] done translate-base 91.7s (10/27) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:40:42] done base-meia1 13.5s (11/27)
+[19:40:42] 2b9415308e56: 1 pictures of the guess count
+[19:40:42] start base-luz2 (render 2b9415308e56)
+[19:40:43] done see-meia2 11.6s (12/27)
+[19:40:43] start base-luz4 (render 2b9415308e56)
+[19:40:45] done a-meia1 10s (13/27)
+[19:40:45] start see-luz4 (render 73aa12d9462b)
+[19:40:46] done base-luz4 2.8s (14/27)
+[19:40:46] start base-salema2 (render 2b9415308e56)
+[19:40:48] taken base-meia2 10.6s, counts when the translation has its 45 programs
+[19:40:48] done base-meia2 10.6s (15/27)
+[19:40:48] 2b9415308e56: 1 pictures of the guess count
+[19:40:48] start a-salema2 (render 7e4842e4a552)
+[19:40:49] done see-luz4 3.8s (16/27)
+[19:40:49] start see-salema2 (render 73aa12d9462b)
+[19:40:50] done base-salema2 3.8s (17/27)
+[19:40:50] start base-mos2 (render 2b9415308e56)
+[19:40:53] done a-salema2 4.4s (18/27)
+[19:40:53] start a-mos2 (render 7e4842e4a552)
+[19:40:53] done see-salema2 3.6s (19/27)
+[19:40:53] start see-mos2 (render 73aa12d9462b)
+[19:40:53] done base-mos2 3.7s (20/27)
+[19:40:53] start base-bordeira4 (render 2b9415308e56)
+[19:40:55] done see-mos2 2.8s (21/27)
+[19:40:55] start a-bordeira4 (render 7e4842e4a552)
+[19:40:56] done a-mos2 3s (22/27)
+[19:40:56] start see-bordeira4 (render 73aa12d9462b)
+[19:40:56] done base-bordeira4 2.6s (23/27)
+[19:40:58] done base-luz2 15.6s (24/27)
+[19:40:59] done a-bordeira4 3.5s (25/27)
+[19:40:59] start base-meia4 (render 2b9415308e56)
+[19:41:00] done see-bordeira4 4.5s (26/27)
+[19:41:05] done base-meia4 6.4s (27/27)
+[19:41:11] metrics.js: 24 pictures in 4.06 s: /Users/flo/surf-gpu-work/out/0102-veil-crest1/metrics.json
+[19:41:21] sheet.js: sheets in 10.0 s
+[19:41:21] 27 of 27 ok in 186 s: /Users/flo/surf-gpu-work/out/0102-veil-crest1/results.json
