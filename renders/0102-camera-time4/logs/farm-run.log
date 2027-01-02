@@ -1,0 +1,28 @@
+[19:37:06] 4 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-time4
+[19:37:06] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:37:06] start auto-translate-0102-camera-bench-c (translate b46d090643e0)
+[19:37:06] build b46d090643e0 (origin/gpu/0102-camera-bench-c): page
+[19:37:07] auto-translate-0102-camera-bench-c: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:37:07] start c-1 (render b46d090643e0)
+[19:37:07] start c-2 (render b46d090643e0)
+[19:37:07] start c-3 (render b46d090643e0)
+[19:37:14] not yet: c-2 lacks a shader of the guess, taken again
+[19:37:14] not yet: c-3 lacks a shader of the guess, taken again
+[19:37:15] not yet: c-1 lacks a shader of the guess, taken again
+[19:37:17] auto-translate-0102-camera-bench-c: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:37:17] start c-1 (render b46d090643e0)
+[19:37:17] start c-3 (render b46d090643e0)
+[19:37:17] start c-2 (render b46d090643e0)
+[19:37:24] done auto-translate-0102-camera-bench-c 17.8s (1/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:37:46] taken c-3 28.8s, counts when the translation has its 45 programs
+[19:37:46] done c-3 28.8s (2/4)
+[19:37:46] b46d090643e0: 1 pictures of the guess count
+[19:37:46] taken c-1 29.1s, counts when the translation has its 45 programs
+[19:37:46] done c-1 29.1s (3/4)
+[19:37:46] b46d090643e0: 1 pictures of the guess count
+[19:37:46] taken c-2 29.2s, counts when the translation has its 45 programs
+[19:37:46] done c-2 29.2s (4/4)
+[19:37:46] b46d090643e0: 1 pictures of the guess count
+[19:37:46] metrics.js: 3 pictures in 0.16 s: /Users/flo/surf-gpu-work/out/0102-camera-time4/metrics.json
+[19:37:47] sheet.js: sheets in 0.7 s
+[19:37:47] 4 of 4 ok in 42 s: /Users/flo/surf-gpu-work/out/0102-camera-time4/results.json

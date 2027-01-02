@@ -1,0 +1,2 @@
+4 pictures (3 MB) are on the machine that made them, in out/0102-camera-time4, and not on this branch: GitHub's size quota.
+`farm.py send 0102-camera-time4` there sends them up, as does "upload": true in a job file.

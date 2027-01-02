@@ -1,0 +1,371 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T19:37:05.965Z",
+ "finished": "2027-01-02T19:37:47.814Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "b46d090643e022d07479b15f85e70343d4555052": {
+   "sha": "b46d090643e022d07479b15f85e70343d4555052",
+   "names": [
+    "origin/gpu/0102-camera-bench-c"
+   ],
+   "dir": "research/lab/render/cache/wt/b46d090643e0",
+   "base": "http://127.0.0.1:49934",
+   "build_s": 0.1,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "auto-translate-0102-camera-bench-c",
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "sha": "b46d090643e022d07479b15f85e70343d4555052",
+   "out": "auto-translate-0102-camera-bench-c.json",
+   "ok": true,
+   "seconds": 17.8,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "auto-translate-0102-camera-bench-c.json"
+   ],
+   "sha256": "52cf9dc4f3789e955bd484fdc5698b9e4c834e769d73a385a117217c5b0b31d1",
+   "committed_sha256": "3b2c1bb76d5eda86b572a01b1d41a8d859a029d7b91ee4283f52b83cd9b093a9",
+   "same_as_commit": false,
+   "source": "861beec0a5527e9c",
+   "committed_source": "c40471e2b33eec73",
+   "programs": 60,
+   "added": 26,
+   "removed": 26,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 65",
+    "60 programs, 1149 parts, 1033 KB"
+   ],
+   "wall_s": 18.5,
+   "waited_s": 0.1
+  },
+  {
+   "i": 1,
+   "name": "c-1",
+   "type": "render",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "sha": "b46d090643e022d07479b15f85e70343d4555052",
+   "route": "castelejo?h=11&bench=1",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "frames": 400,
+   "step": 4,
+   "raw": "only",
+   "out": "c/1.png",
+   "ok": true,
+   "seconds": 29.1,
+   "exit": 0,
+   "files": [
+    "c/1.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 1,
+    "out": "/Users/flo/surf-gpu-work/out/0102-camera-time4/c/1.png",
+    "route": "castelejo?h=11&bench=1",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 27.3,
+    "frame_ms": 41.41,
+    "total_s": 27.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 400,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "bench": {
+      "footings now": {
+       "n": 24,
+       "least": 0.34029,
+       "median": 0.40388
+      },
+      "passes": 40,
+      "encoders": 1,
+      "footings before": {
+       "n": 24,
+       "least": 0.29563,
+       "median": 0.3962
+      },
+      "swell now": {
+       "n": 24,
+       "least": 0.08428,
+       "median": 0.08855
+      },
+      "swell before": {
+       "n": 24,
+       "least": 0.08296,
+       "median": 0.08742
+      }
+     },
+     "people": 6
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 29.1,
+   "waited_s": 11.4
+  },
+  {
+   "i": 2,
+   "name": "c-2",
+   "type": "render",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "sha": "b46d090643e022d07479b15f85e70343d4555052",
+   "route": "castelejo?h=11&bench=1",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "frames": 400,
+   "step": 4,
+   "raw": "only",
+   "out": "c/2.png",
+   "ok": true,
+   "seconds": 29.2,
+   "exit": 0,
+   "files": [
+    "c/2.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 2,
+    "out": "/Users/flo/surf-gpu-work/out/0102-camera-time4/c/2.png",
+    "route": "castelejo?h=11&bench=1",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 27.3,
+    "frame_ms": 41.31,
+    "total_s": 27.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 400,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "bench": {
+      "footings now": {
+       "n": 24,
+       "least": 0.22457,
+       "median": 0.41104
+      },
+      "passes": 40,
+      "encoders": 1,
+      "footings before": {
+       "n": 24,
+       "least": 0.3749,
+       "median": 0.40304
+      },
+      "swell now": {
+       "n": 24,
+       "least": 0.07975,
+       "median": 0.08552
+      },
+      "swell before": {
+       "n": 24,
+       "least": 0.08154,
+       "median": 0.08637
+      }
+     },
+     "people": 6
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 29.2,
+   "waited_s": 11.4
+  },
+  {
+   "i": 3,
+   "name": "c-3",
+   "type": "render",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "sha": "b46d090643e022d07479b15f85e70343d4555052",
+   "route": "castelejo?h=11&bench=1",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "frames": 400,
+   "step": 4,
+   "raw": "only",
+   "out": "c/3.png",
+   "ok": true,
+   "seconds": 28.8,
+   "exit": 0,
+   "files": [
+    "c/3.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 3,
+    "out": "/Users/flo/surf-gpu-work/out/0102-camera-time4/c/3.png",
+    "route": "castelejo?h=11&bench=1",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 27.2,
+    "frame_ms": 41.44,
+    "total_s": 27.2,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 400,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "bench": {
+      "footings now": {
+       "n": 24,
+       "least": 0.20341,
+       "median": 0.41118
+      },
+      "passes": 40,
+      "encoders": 1,
+      "footings before": {
+       "n": 24,
+       "least": 0.35557,
+       "median": 0.40533
+      },
+      "swell now": {
+       "n": 24,
+       "least": 0.07993,
+       "median": 0.08695
+      },
+      "swell before": {
+       "n": 24,
+       "least": 0.07995,
+       "median": 0.08755
+      }
+     },
+     "people": 6
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 28.8,
+   "waited_s": 11.4
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 0.3
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 0.8
+  }
+ }
+}
