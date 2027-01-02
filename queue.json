@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T12:19:04Z",
- "disk_free_gb": 194,
+ "updated": "2027-01-02T12:19:46Z",
+ "disk_free_gb": 193,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:19:04Z",
-   "free_gb": 194,
-   "gpu_now": 53,
+   "beat": "2027-01-02T12:19:46Z",
+   "free_gb": 193,
+   "gpu_now": 52,
    "gpu_10min": 38,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-camera-wave0",
-   "since": "2027-01-02T12:18:13Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-closeout-above4",
    "since": "2027-01-02T12:18:39Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 10,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -37,8 +27,8 @@
   {
    "id": "0102-closeout-check4",
    "since": "2027-01-02T12:18:39Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -48,7 +38,7 @@
    "id": "0102-closeout-gate4",
    "since": "2027-01-02T12:18:39Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 11,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "0102-crater-ridge2",
    "since": "2027-01-02T12:18:41Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -165,8 +155,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-camera-wave0",
+   "up": 0,
+   "parts": 9,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T12:19:38Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 86,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s",
+   "failed": null,
+   "parts": 9,
+   "uploaded": false,
+   "id": "0102-camera-wave0"
+  },
   {
    "at": "2027-01-02T12:18:32Z",
    "worker": "mac-metal-ae13",
@@ -673,19 +682,6 @@
    "uploaded": true,
    "commit": "abfcce3e431da811a49e7c91ccdbf29c7527b418",
    "id": "0102-lip-slab6"
-  },
-  {
-   "at": "2027-01-02T11:51:58Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 109,
-   "ok": 0,
-   "total": 0,
-   "result": "wavecheck, 7 cases",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "602e4c7709f7506bbdec9aa6be0f0551d7133926",
-   "id": "0102-closeout-wavecheck2"
   }
  ]
 }
