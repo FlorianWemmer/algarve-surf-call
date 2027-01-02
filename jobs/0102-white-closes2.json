@@ -1,0 +1,179 @@
+{
+ "note": "Cure for the upright edge: Zavial, Amado, Arrifana and Tonel must stay",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "34a466e3a605825345f4c7f9ba43990cfb1d9966",
+   "keep": true,
+   "name": "translate-now9"
+  },
+  {
+   "type": "translate",
+   "build": "83336fbd7eeeb59da42647fadf0c3b11704ef95c",
+   "keep": true,
+   "name": "translate-closes"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "at": 1.7,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "build": "34a466e3a605825345f4c7f9ba43990cfb1d9966",
+   "name": "now9-w22",
+   "out": "now9/w22.png"
+  },
+  {
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "34a466e3a605825345f4c7f9ba43990cfb1d9966",
+   "name": "now9-amado",
+   "out": "now9/amado.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=front",
+   "at": 1.0,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "34a466e3a605825345f4c7f9ba43990cfb1d9966",
+   "name": "now9-zfront",
+   "out": "now9/zfront.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "34a466e3a605825345f4c7f9ba43990cfb1d9966",
+   "name": "now9-afront",
+   "out": "now9/afront.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 15,
+    "step": 100,
+    "keep": true
+   },
+   "build": "34a466e3a605825345f4c7f9ba43990cfb1d9966",
+   "name": "now9-tside",
+   "out": "now9/tside.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "at": 1.0,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "34a466e3a605825345f4c7f9ba43990cfb1d9966",
+   "name": "now9-z187",
+   "out": "now9/z187.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "at": 1.7,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "build": "83336fbd7eeeb59da42647fadf0c3b11704ef95c",
+   "name": "closes-w22",
+   "out": "closes/w22.png"
+  },
+  {
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "83336fbd7eeeb59da42647fadf0c3b11704ef95c",
+   "name": "closes-amado",
+   "out": "closes/amado.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=front",
+   "at": 1.0,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "83336fbd7eeeb59da42647fadf0c3b11704ef95c",
+   "name": "closes-zfront",
+   "out": "closes/zfront.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "83336fbd7eeeb59da42647fadf0c3b11704ef95c",
+   "name": "closes-afront",
+   "out": "closes/afront.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 15,
+    "step": 100,
+    "keep": true
+   },
+   "build": "83336fbd7eeeb59da42647fadf0c3b11704ef95c",
+   "name": "closes-tside",
+   "out": "closes/tside.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "at": 1.0,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "83336fbd7eeeb59da42647fadf0c3b11704ef95c",
+   "name": "closes-z187",
+   "out": "closes/z187.png"
+  }
+ ]
+}
