@@ -1,0 +1,30 @@
+{
+ "note": "Veil: the whole white package against main",
+ "defaults": {
+  "build": [
+   "origin/main",
+   "origin/gpu/0102-veil-white"
+  ],
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "amado+0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 3
+  },
+  {
+   "name": "tonel+1",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 1,
+   "size": "390x844",
+   "dpr": 3
+  }
+ ]
+}
