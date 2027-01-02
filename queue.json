@@ -1,55 +1,25 @@
 {
- "updated": "2027-01-02T11:36:10Z",
- "disk_free_gb": 200,
+ "updated": "2027-01-02T11:36:44Z",
+ "disk_free_gb": 201,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:28:04Z",
-   "beat": "2027-01-02T11:36:10Z",
-   "free_gb": 200,
-   "gpu_now": 62,
-   "gpu_10min": 51,
+   "beat": "2027-01-02T11:36:44Z",
+   "free_gb": 201,
+   "gpu_now": 16,
+   "gpu_10min": 52,
    "hold": "PAUSE: update of the kit and farm.py"
   }
  ],
  "running": [
   {
-   "id": "0102-foam-edge-check",
-   "since": "2027-01-02T11:34:07Z",
-   "stage": "commit",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-edge-gate",
-   "since": "2027-01-02T11:34:07Z",
-   "stage": "pictures",
-   "done": 57,
-   "total": 73,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-lip-slab4",
    "since": "2027-01-02T11:34:08Z",
-   "stage": "pictures",
-   "done": 32,
-   "total": 40,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-above",
-   "since": "2027-01-02T11:34:09Z",
    "stage": "commit",
-   "done": 6,
-   "total": 6,
+   "done": 40,
+   "total": 40,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -81,19 +51,61 @@
  ],
  "uploading": [
   {
-   "id": "0102-sealight-through-gate",
-   "up": 2,
-   "parts": 6,
+   "id": "0102-closeout-above",
+   "up": 1,
+   "parts": 35,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-sealight-through-meas",
+   "id": "0102-foam-edge-check",
    "up": 0,
-   "parts": 2,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-edge-gate",
+   "up": 0,
+   "parts": 7,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T11:36:38Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 151,
+   "ok": 73,
+   "total": 73,
+   "result": "73/73 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "0102-foam-edge-gate"
+  },
+  {
+   "at": "2027-01-02T11:36:17Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 128,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s",
+   "failed": null,
+   "parts": 35,
+   "uploaded": false,
+   "id": "0102-closeout-above"
+  },
+  {
+   "at": "2027-01-02T11:36:17Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 130,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-foam-edge ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-foam-edge-check"
+  },
   {
    "at": "2027-01-02T11:33:46Z",
    "worker": "mac-metal-ae13",
@@ -103,7 +115,8 @@
    "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 7.7 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "071ad83865e7ffb72aacc9104d76b69d67c3fd9c",
    "id": "0102-sealight-through-meas"
   },
   {
@@ -115,7 +128,8 @@
    "result": "61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.6 s; check: gpu/0102-sealight-through ok",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "2f0d6cca20bd0126ea5ed98fd3d88de7c22c0354",
    "id": "0102-sealight-through-gate"
   },
   {
@@ -572,45 +586,6 @@
    "uploaded": true,
    "commit": "c7a4cc7cd681a58b3716cb99a2f1b2f3cad4d827",
    "id": "0102-crater-probe"
-  },
-  {
-   "at": "2027-01-02T10:58:22Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 213,
-   "ok": 69,
-   "total": 69,
-   "result": "69/69 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "1e5935f38f3824db96a6d8cc5ac96b3808e77fd6",
-   "id": "0102-sealight-try1"
-  },
-  {
-   "at": "2027-01-02T10:58:18Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 209,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 54.6 s",
-   "failed": null,
-   "parts": 11,
-   "uploaded": true,
-   "commit": "fa9442bc99e06dfaa3a9dee9498de1206c98dbe9",
-   "id": "0102-camera-main"
-  },
-  {
-   "at": "2027-01-02T10:57:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 151,
-   "ok": 3,
-   "total": 15,
-   "result": "3/15 ok, JOBS 6, adapter apple/metal-3, render mean 8.4 s",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 8,
-   "uploaded": true,
-   "commit": "eaa37409d70faef2e12e124ade68ccce7e794d7a",
-   "id": "0102-wedge-beliche"
   }
  ]
 }

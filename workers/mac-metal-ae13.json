@@ -2,59 +2,37 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:28:04Z",
- "beat": "2027-01-02T11:36:10Z",
- "free_gb": 200,
- "gpu_now": 62,
- "gpu_10min": 51,
+ "beat": "2027-01-02T11:36:44Z",
+ "free_gb": 201,
+ "gpu_now": 16,
+ "gpu_10min": 52,
  "hold": "PAUSE: update of the kit and farm.py",
  "running": [
   {
-   "id": "0102-foam-edge-check",
-   "since": "2027-01-02T11:34:07Z",
-   "stage": "commit",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-foam-edge-gate",
-   "since": "2027-01-02T11:34:07Z",
-   "stage": "pictures",
-   "done": 57,
-   "total": 73,
-   "large": true,
-   "exclusive": false
-  },
-  {
    "id": "0102-lip-slab4",
    "since": "2027-01-02T11:34:08Z",
-   "stage": "pictures",
-   "done": 32,
-   "total": 40,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-above",
-   "since": "2027-01-02T11:34:09Z",
    "stage": "commit",
-   "done": 6,
-   "total": 6,
+   "done": 40,
+   "total": 40,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-sealight-through-gate",
-   "up": 2,
-   "parts": 6
+   "id": "0102-closeout-above",
+   "up": 1,
+   "parts": 35
   },
   {
-   "id": "0102-sealight-through-meas",
+   "id": "0102-foam-edge-check",
    "up": 0,
-   "parts": 2
+   "parts": 1
+  },
+  {
+   "id": "0102-foam-edge-gate",
+   "up": 0,
+   "parts": 7
   }
  ],
  "upload_trouble": null
