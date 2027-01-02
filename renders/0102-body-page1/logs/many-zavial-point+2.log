@@ -1,0 +1,9 @@
+{"id":15,"out":"/Users/flo/surf-gpu-work/out/0102-body-page1/many/zavial-point+2.png","route":"zavial-point?h=15","size":"390x844","when":"2026-12-31T15:00","mode":"gpu","built":true,"warm":"shared","build_s":2.2,"frame_ms":37.37,"total_s":2.3,"adapter":{"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false,"features":27},"software":false,"chrome":"159.0.0.0","three":"cdn 0.172.0","at":2,"zoom":null,"hide":null,"frames":3,"font":"Instrument Sans","steady":true,"nowgsl":[],"lipat":{"wave":82,"group":1.224,"shift":2.28,"c":4.46,"T":0.722,"face":1.6,"pitching":1,"half":-1.54},"errors":["warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"],"shared":8}
+1s LIPAT {"wave":93,"group":1.218,"shift":7.51,"c":4.04,"T":0.655,"face":1.32,"pitching":0.41763653644801524,"half":-3.01}
+1s LIPAT {"wave":90,"group":1.224,"shift":15.2,"c":4.15,"T":0.673,"face":1.39,"pitching":0.46256231622634914,"half":-4.78}
+1s LIPAT {"wave":89,"group":1.218,"shift":17.18,"c":4.78,"T":0.777,"face":1.86,"pitching":0,"half":-4.54}
+1s LIPAT {"wave":89,"group":1.218,"shift":17.18,"c":4.78,"T":0.777,"face":1.86,"pitching":0,"half":-4.54}
+1s LIPAT {"wave":93,"group":1.218,"shift":15.61,"c":4.72,"T":0.767,"face":1.81,"pitching":0,"half":-4.27}
+1s LIPAT {"wave":93,"group":1.218,"shift":15.61,"c":4.72,"T":0.767,"face":1.81,"pitching":0,"half":-4.27}
+1s LIPAT {"wave":93,"group":1.218,"shift":7.51,"c":4.04,"T":0.655,"face":1.32,"pitching":0.41763653644801524,"half":-3.01}
+1s LIPAT {"wave":82,"group":1.224,"shift":2.28,"c":4.46,"T":0.722,"face":1.6,"pitching":1,"half":-1.54}
