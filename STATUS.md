@@ -1,23 +1,25 @@
 # Render farm
 
-Written 2027-01-02 17:42 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:43 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:42 | 142 GB | 84 %, 36 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:43 | 142 GB | 41 %, 37 % | working |
 
-## Running (4)
+## Running (5)
 
-- **0102-smooth-stay4** checks, since 17:39, mac-metal-ae13
-- **0102-crater-next5b** 0 of 7, pictures, since 17:41, mac-metal-ae13
-- **0102-camera-under3** 8 of 47, pictures, since 17:41, mac-metal-ae13
+- **0102-smooth-stay4** commit, since 17:39, mac-metal-ae13
+- **0102-crater-next5b** 2 of 7, pictures, since 17:41, mac-metal-ae13
+- **0102-camera-under3** 28 of 47, pictures, since 17:41, mac-metal-ae13
 - **0102-veil-gate12** 0 of 66 LARGE, pictures, since 17:41, mac-metal-ae13
+- **000-0102-strip-78** 1 of 4, pictures, since 17:42, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (3), in order
 
-1. 000-0102-strip-78: 2 pictures
-2. 0102-closeout-lobes-check: check
+1. 0102-closeout-lobes-check: check
+2. 0102-white-heap5: 9 pictures
+3. 0102-camera-under4: 30 pictures
 
 ## Pictures going up
 

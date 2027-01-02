@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T17:42:29Z",
+ "updated": "2027-01-02T17:43:08Z",
  "disk_free_gb": 142,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T17:42:29Z",
+   "beat": "2027-01-02T17:43:08Z",
    "free_gb": 142,
-   "gpu_now": 84,
-   "gpu_10min": 36,
+   "gpu_now": 41,
+   "gpu_10min": 37,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "0102-smooth-stay4",
    "since": "2027-01-02T17:39:47Z",
-   "stage": "checks",
+   "stage": "commit",
    "done": 0,
    "total": 0,
    "large": false,
@@ -28,7 +28,7 @@
    "id": "0102-crater-next5b",
    "since": "2027-01-02T17:41:46Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 7,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-camera-under3",
    "since": "2027-01-02T17:41:49Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 28,
    "total": 47,
    "large": false,
    "exclusive": false,
@@ -53,20 +53,19 @@
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-78",
+   "since": "2027-01-02T17:42:29Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0102-strip-78",
-   "kind": "pictures",
-   "total": 4,
-   "pictures": 2,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-closeout-lobes-check",
    "kind": "check",
@@ -76,6 +75,28 @@
    "exclusive": false,
    "needs": [
     "cpu"
+   ]
+  },
+  {
+   "id": "0102-white-heap5",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 9,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-camera-under4",
+   "kind": "pictures",
+   "total": 30,
+   "pictures": 30,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
    ]
   }
  ],
