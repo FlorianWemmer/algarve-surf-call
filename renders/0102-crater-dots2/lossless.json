@@ -1,0 +1,89 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "ride/arr-main.film/no-surf.png": {
+   "file": "ride/arr-main.film/no-surf.webp",
+   "base": null,
+   "pixels": "aaa761401493b9c1",
+   "bytes": 205638,
+   "png": 476309
+  },
+  "ride/arr-main.film/no-water.png": {
+   "file": "ride/arr-main.film/no-water.webp",
+   "base": null,
+   "pixels": "4f95802167a38213",
+   "bytes": 93176,
+   "png": 257833
+  },
+  "ride/arr-old.film/no-surf.png": {
+   "file": "ride/arr-old.film/no-surf.webp",
+   "base": null,
+   "pixels": "f5718656016af3ec",
+   "bytes": 221692,
+   "png": 512485
+  },
+  "ride/arr-old.film/no-water.png": {
+   "file": "ride/arr-old.film/no-water.webp",
+   "base": null,
+   "pixels": "1da927336f795997",
+   "bytes": 93098,
+   "png": 257840
+  },
+  "ride/arr-new.film/no-surf.png": {
+   "file": "ride/arr-new.film/no-surf.webp",
+   "base": null,
+   "pixels": "d417b752633d4271",
+   "bytes": 221830,
+   "png": 512557
+  },
+  "ride/arr-new.film/no-water.png": {
+   "file": "ride/arr-new.film/no-water.webp",
+   "base": null,
+   "pixels": "c428f6bd5d18ab5e",
+   "bytes": 93028,
+   "png": 257464
+  },
+  "ride/ama12-main.film/no-surf.png": {
+   "file": "ride/ama12-main.film/no-surf.webp",
+   "base": null,
+   "pixels": "8399153db9fd1b97",
+   "bytes": 218400,
+   "png": 517043
+  },
+  "ride/ama12-main.film/no-water.png": {
+   "file": "ride/ama12-main.film/no-water.webp",
+   "base": null,
+   "pixels": "9375d0996d35efac",
+   "bytes": 70760,
+   "png": 232950
+  },
+  "ride/ama12-old.film/no-surf.png": {
+   "file": "ride/ama12-old.film/no-surf.webp",
+   "base": null,
+   "pixels": "ab6dd1510d8f8c5f",
+   "bytes": 189956,
+   "png": 475836
+  },
+  "ride/ama12-old.film/no-water.png": {
+   "file": "ride/ama12-old.film/no-water.webp",
+   "base": null,
+   "pixels": "9d90348bbd0be686",
+   "bytes": 68620,
+   "png": 228643
+  },
+  "ride/ama12-new.film/no-surf.png": {
+   "file": "ride/ama12-new.film/no-surf.webp",
+   "base": null,
+   "pixels": "bab77435f20beb1e",
+   "bytes": 189950,
+   "png": 475927
+  },
+  "ride/ama12-new.film/no-water.png": {
+   "file": "ride/ama12-new.film/no-water.webp",
+   "base": null,
+   "pixels": "982cde249bfcf9d6",
+   "bytes": 68608,
+   "png": 228760
+  }
+ }
+}

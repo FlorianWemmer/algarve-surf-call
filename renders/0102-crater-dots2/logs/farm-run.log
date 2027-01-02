@@ -1,0 +1,38 @@
+[22:39:51] 8 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-dots2
+[22:39:51] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:39:51] start auto-translate-e7fce7e391f1 (translate e7fce7e391f1)
+[22:39:51] start auto-translate-f1260c972074 (translate f1260c972074)
+[22:39:55] start arr-main (render d71befe642b8)
+[22:40:01] auto-translate-f1260c972074: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:40:02] auto-translate-e7fce7e391f1: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:40:03] start arr-new (render e7fce7e391f1)
+[22:40:13] done arr-main 17.9s (1/8)
+[22:40:13] start ama12-new (render e7fce7e391f1)
+[22:40:16] not yet: ama12-new lacks a shader of the guess, taken again
+[22:40:17] not yet: arr-new lacks a shader of the guess, taken again
+[22:40:26] start ama12-old (render f1260c972074)
+[22:40:39] auto-translate-e7fce7e391f1: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:40:40] start arr-new (render e7fce7e391f1)
+[22:40:40] start arr-old (render f1260c972074)
+[22:40:42] not yet: ama12-old lacks a shader of the guess, taken again
+[22:40:48] not yet: arr-old lacks a shader of the guess, taken again
+[22:40:51] done auto-translate-e7fce7e391f1 59.3s (2/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:40:52] taken arr-new 11.5s, counts when the translation has its 50 programs
+[22:40:52] done arr-new 11.5s (3/8)
+[22:40:52] e7fce7e391f1: 1 pictures of the guess count
+[22:40:52] start ama12-main (render d71befe642b8)
+[22:41:01] auto-translate-f1260c972074: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:41:06] done ama12-main 13.8s (4/8)
+[22:41:11] start arr-old (render f1260c972074)
+[22:41:14] start ama12-new (render e7fce7e391f1)
+[22:41:15] done auto-translate-f1260c972074 83.3s (5/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:41:23] taken arr-old 11.7s, counts when the translation has its 50 programs
+[22:41:23] done arr-old 11.7s (6/8)
+[22:41:23] f1260c972074: 1 pictures of the guess count
+[22:41:23] start ama12-old (render f1260c972074)
+[22:41:30] done ama12-new 15.7s (7/8)
+[22:41:38] done ama12-old 14.8s (8/8)
+[22:41:42] metrics.js: 6 pictures in 2.02 s: /Users/flo/surf-gpu-work/out/0102-crater-dots2/metrics.json
+[22:41:49] sheet.js: sheets in 7.0 s
+[22:41:50] lossless.js: 12 pictures (0 as differences) 4.4 -> 1.7 MB (39.1 %), pixels checked, in 0.6 s
+[22:41:50] 8 of 8 ok in 120 s: /Users/flo/surf-gpu-work/out/0102-crater-dots2/results.json
