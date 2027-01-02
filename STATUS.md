@@ -5,13 +5,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:29 | 165 GB | 36 %, 16 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:29 | 165 GB | 54 %, 17 % | working |
 
-## Running (3)
+## Running (4)
 
-- **0102-veil-crest18** 0 of 14, pictures, since 20:28, mac-metal-ae13
-- **0102-crater-which** 0 of 12, pictures, since 20:29, mac-metal-ae13
-- **000-sealight-power** 0 of 5, claim, since 20:29, mac-metal-ae13
+- **0102-crater-which** 7 of 12, pictures, since 20:29, mac-metal-ae13
+- **000-sealight-power** 0 of 5, pictures, since 20:29, mac-metal-ae13
+- **0102-lip-edge19** 0 of 22, pictures, since 20:29, mac-metal-ae13
+- **0102-white-sheets** 0 of 12, prepare, since 20:29, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -25,6 +26,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-crest18 | 01-02 20:29 | 54 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | numbers, pictures here |
 | 0102-crater-check-4f16c8da | 01-02 20:29 | 72 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-4f16c8da ok | yes |
 | 0102-crater-wait | 01-02 20:28 | 50 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 4.5 s | numbers, pictures here |
 | 0102-veil-crest17 | 01-02 20:28 | 67 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s | numbers, pictures here |
@@ -34,4 +36,3 @@ All up.
 | 0102-lip-edge18 | 01-02 20:26 | 61 s | run.js rc=1 (results.json written; see logs/) | numbers, pictures here |
 | 0102-veil-crest15 | 01-02 20:25 | 32 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s | numbers, pictures here |
 | 0102-power-wait7 | 01-02 20:25 | 50 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 8.6 s | numbers, pictures here |
-| 0102-lip-edge17 | 01-02 20:25 | 62 s | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | numbers, pictures here |
