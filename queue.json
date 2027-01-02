@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T20:48:43Z",
+ "updated": "2027-01-02T20:49:19Z",
  "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:48:43Z",
+   "beat": "2027-01-02T20:49:19Z",
    "free_gb": 163,
-   "gpu_now": 34,
-   "gpu_10min": 33,
+   "gpu_now": 0,
+   "gpu_10min": 32,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-veil-check16",
-   "since": "2027-01-02T20:44:21Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-white-check9",
    "since": "2027-01-02T20:45:28Z",
@@ -38,7 +28,7 @@
    "id": "0102-crater-tubesince2",
    "since": "2027-01-02T20:47:33Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 19,
    "total": 22,
    "large": false,
    "exclusive": false,
@@ -48,25 +38,34 @@
    "id": "0102-lip-edge22",
    "since": "2027-01-02T20:47:50Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 11,
    "total": 22,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-gate15",
+   "since": "2027-01-02T20:48:49Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 50,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-sweep2",
+   "since": "2027-01-02T20:49:12Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-veil-gate15",
-   "kind": "pictures",
-   "total": 48,
-   "pictures": 48,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-white-slant",
    "kind": "pictures",
@@ -92,6 +91,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:48:46Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 265,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crest ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "50137c78017dab657564bc6ccba2ea80d936ad90",
+   "id": "0102-veil-check16"
+  },
   {
    "at": "2027-01-02T20:48:23Z",
    "worker": "mac-metal-ae13",
@@ -635,20 +647,6 @@
    "here": true,
    "commit": "03aebf1a2a4493ef146cf4ba0c398ea6d51339c3",
    "id": "0102-lip-paint1"
-  },
-  {
-   "at": "2027-01-02T20:22:51Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 55,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 10.4 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "940a0ba974b9d50460f0199e480e024eece695c0",
-   "id": "0102-veil-paint1"
   }
  ]
 }

@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:48:43Z",
+ "beat": "2027-01-02T20:49:19Z",
  "free_gb": 163,
- "gpu_now": 34,
- "gpu_10min": 33,
+ "gpu_now": 0,
+ "gpu_10min": 32,
  "hold": null,
  "running": [
-  {
-   "id": "0102-veil-check16",
-   "since": "2027-01-02T20:44:21Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-white-check9",
    "since": "2027-01-02T20:45:28Z",
@@ -30,7 +21,7 @@
    "id": "0102-crater-tubesince2",
    "since": "2027-01-02T20:47:33Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 19,
    "total": 22,
    "large": false,
    "exclusive": false
@@ -39,8 +30,26 @@
    "id": "0102-lip-edge22",
    "since": "2027-01-02T20:47:50Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 11,
    "total": 22,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-gate15",
+   "since": "2027-01-02T20:48:49Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 50,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-sweep2",
+   "since": "2027-01-02T20:49:12Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false
   }
