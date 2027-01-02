@@ -1,0 +1,1 @@
+{"note":"Smooth: the foot, check","defaults":{"raw":"only"},"jobs":[{"type":"check","name":"check-foot-next","build":"origin/gpu/0102-smooth-foot-next"}]}
