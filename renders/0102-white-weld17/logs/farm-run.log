@@ -1,0 +1,48 @@
+[19:46:32] 10 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-weld17
+[19:46:32] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:46:32] start translate-weld17 (translate c77c64adb457)
+[19:46:32] start translate-mouth17 (translate 02fa3ab0599f)
+[19:46:35] build c77c64adb457 (c77c64adb4579bb2555f0969554bc0a4bb3732f2): page
+[19:46:35] build 02fa3ab0599f (02fa3ab0599f615533cc08266a20d311df1c1a83): page
+[19:46:37] translate-weld17: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:46:37] translate-mouth17: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:46:54] translate-weld17: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:47:02] start weld17-carr (render c77c64adb457)
+[19:47:02] start weld17-zside (render c77c64adb457)
+[19:47:02] start weld17-lobe (render c77c64adb457)
+[19:47:02] start weld17-afront (render c77c64adb457)
+[19:47:04] start weld17-alate (render c77c64adb457)
+[19:47:04] done translate-weld17 29s (1/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:47:19] taken weld17-carr 16.7s, counts when the translation has its 44 programs
+[19:47:19] done weld17-carr 16.7s (2/10)
+[19:47:19] c77c64adb457: 1 pictures of the guess count
+[19:47:19] start mouth17-carr (render 02fa3ab0599f)
+[19:47:21] taken weld17-lobe 18.7s, counts when the translation has its 44 programs
+[19:47:21] done weld17-lobe 18.7s (3/10)
+[19:47:21] c77c64adb457: 1 pictures of the guess count
+[19:47:21] start mouth17-zside (render 02fa3ab0599f)
+[19:47:22] taken weld17-zside 20.4s, counts when the translation has its 44 programs
+[19:47:22] done weld17-zside 20.4s (4/10)
+[19:47:22] c77c64adb457: 1 pictures of the guess count
+[19:47:22] start mouth17-tside (render 02fa3ab0599f)
+[19:47:23] taken weld17-afront 20.2s, counts when the translation has its 44 programs
+[19:47:23] done weld17-afront 20.2s (5/10)
+[19:47:23] c77c64adb457: 1 pictures of the guess count
+[19:47:26] taken weld17-alate 22.2s, counts when the translation has its 44 programs
+[19:47:26] done weld17-alate 22.2s (6/10)
+[19:47:26] c77c64adb457: 1 pictures of the guess count
+[19:47:26] translate-mouth17: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:47:26] not yet: mouth17-carr lacks a shader of the guess, taken again
+[19:47:27] not yet: mouth17-zside lacks a shader of the guess, taken again
+[19:47:32] not yet: mouth17-tside lacks a shader of the guess, taken again
+[19:47:37] done translate-mouth17 61.7s (7/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:48:36] start mouth17-zside (render 02fa3ab0599f)
+[19:48:36] start mouth17-carr (render 02fa3ab0599f)
+[19:48:43] start mouth17-tside (render 02fa3ab0599f)
+[19:48:50] done mouth17-carr 14s (8/10)
+[19:48:51] done mouth17-zside 15.7s (9/10)
+[19:48:55] done mouth17-tside 11.8s (10/10)
+[19:49:19] metrics.js: 8 pictures in 15.27 s: /Users/flo/surf-gpu-work/out/0102-white-weld17/metrics.json
+[19:49:24] sheet.js: sheets in 4.1 s
+[19:49:36] lossless.js: 16 pictures (0 as differences) 25.3 -> 10.6 MB (41.9 %), pixels checked, in 10.2 s
+[19:49:37] 10 of 10 ok in 185 s: /Users/flo/surf-gpu-work/out/0102-white-weld17/results.json

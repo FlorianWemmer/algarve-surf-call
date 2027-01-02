@@ -1,0 +1,147 @@
+{
+ "note": "Corner (last version), landing white until the sea closes, and white in the tube's open end",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "c77c64adb4579bb2555f0969554bc0a4bb3732f2",
+   "keep": true,
+   "name": "translate-weld17"
+  },
+  {
+   "type": "translate",
+   "build": "02fa3ab0599f615533cc08266a20d311df1c1a83",
+   "keep": true,
+   "name": "translate-mouth17"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "c77c64adb4579bb2555f0969554bc0a4bb3732f2",
+   "name": "weld17-zside",
+   "out": "weld17/zside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "film": {
+    "frames": 24,
+    "step": 40,
+    "keep": true
+   },
+   "build": "c77c64adb4579bb2555f0969554bc0a4bb3732f2",
+   "name": "weld17-lobe",
+   "out": "weld17/lobe.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "c77c64adb4579bb2555f0969554bc0a4bb3732f2",
+   "name": "weld17-afront",
+   "out": "weld17/afront.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.7,
+   "hide": "riders,people",
+   "film": {
+    "frames": 30,
+    "step": 120,
+    "keep": true
+   },
+   "build": "c77c64adb4579bb2555f0969554bc0a4bb3732f2",
+   "name": "weld17-alate",
+   "out": "weld17/alate.png"
+  },
+  {
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side",
+   "clock": "2027-01-01T09:00",
+   "at": 0.2,
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "c77c64adb4579bb2555f0969554bc0a4bb3732f2",
+   "name": "weld17-carr",
+   "out": "weld17/carr.png"
+  },
+  {
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side",
+   "clock": "2027-01-01T09:00",
+   "at": 0.2,
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "02fa3ab0599f615533cc08266a20d311df1c1a83",
+   "name": "mouth17-carr",
+   "out": "mouth17/carr.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "02fa3ab0599f615533cc08266a20d311df1c1a83",
+   "name": "mouth17-zside",
+   "out": "mouth17/zside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "build": "02fa3ab0599f615533cc08266a20d311df1c1a83",
+   "name": "mouth17-tside",
+   "out": "mouth17/tside.png"
+  }
+ ]
+}
