@@ -1,0 +1,32 @@
+[21:11:44] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-132
+[21:11:44] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:11:44] start tg (translate e70f19659eab)
+[21:11:44] start tm (translate 08d994b842a5)
+[21:11:48] build e70f19659eab (origin/gpu/0102-one-strip-gapa): page
+[21:11:48] build 08d994b842a5 (origin/gpu/0102-one-strip-seam): page
+[21:11:49] tg: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:11:50] tm: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:11:55] start tonel-page (render 08d994b842a5)
+[21:11:59] start tonel-gap (render e70f19659eab)
+[21:12:08] tg: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:12:08] start carra-gap (render e70f19659eab)
+[21:12:08] not yet: tonel-page lacks a shader of the guess, taken again
+[21:12:09] tm: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:12:13] done tg 24.8s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:12:14] taken tonel-gap 15.1s, counts when the translation has its 45 programs
+[21:12:14] done tonel-gap 15.1s (2/6)
+[21:12:14] e70f19659eab: 1 pictures of the guess count
+[21:12:16] start carra-page (render 08d994b842a5)
+[21:12:16] done tm 27.7s (3/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:12:18] taken carra-gap 9.8s, counts when the translation has its 44 programs
+[21:12:18] done carra-gap 9.8s (4/6)
+[21:12:18] e70f19659eab: 1 pictures of the guess count
+[21:12:22] taken carra-page 6.7s, counts when the translation has its 44 programs
+[21:12:22] done carra-page 6.7s (5/6)
+[21:12:22] 08d994b842a5: 1 pictures of the guess count
+[21:12:24] start tonel-page (render 08d994b842a5)
+[21:12:30] done tonel-page 6s (6/6)
+[21:12:31] metrics.js: 4 pictures in 1.04 s: /Users/flo/surf-gpu-work/out/000-0102-strip-132/metrics.json
+[21:12:33] sheet.js: sheets in 2.0 s
+[21:12:34] lossless.js: 8 pictures (0 as differences) 11.3 -> 4.0 MB (35.6 %), pixels checked, in 0.8 s
+[21:12:35] 6 of 6 ok in 51 s: /Users/flo/surf-gpu-work/out/000-0102-strip-132/results.json
