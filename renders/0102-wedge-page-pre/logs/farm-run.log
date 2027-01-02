@@ -1,0 +1,104 @@
+[22:48:56] 26 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-wedge-page-pre
+[22:48:56] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:48:56] start tr-main (translate 15a896272321)
+[22:48:56] start tr-pre (translate 0396cfdd9a36)
+[22:48:57] build 15a896272321 (15a8962723214b071c2c7ec43a5162820b0d4da9): page
+[22:48:59] tr-pre: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:48:59] start pre-phone-arrifana (render 0396cfdd9a36)
+[22:48:59] start pre-phone-carrapateira (render 0396cfdd9a36)
+[22:48:59] start pre-phone-zavialbeach (render 0396cfdd9a36)
+[22:48:59] start pre-phone-tonel (render 0396cfdd9a36)
+[22:48:59] start pre-phone-castelejo (render 0396cfdd9a36)
+[22:49:09] not yet: pre-phone-zavialbeach lacks a shader of the guess, taken again
+[22:49:10] tr-pre: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:49:10] start pre-phone-zavialbeach (render 0396cfdd9a36)
+[22:49:10] not yet: pre-phone-carrapateira lacks a shader of the guess, taken again
+[22:49:10] start pre-phone-carrapateira (render 0396cfdd9a36)
+[22:49:10] not yet: pre-phone-tonel lacks a shader of the guess, taken again
+[22:49:10] start pre-phone-tonel (render 0396cfdd9a36)
+[22:49:11] not yet: pre-phone-arrifana lacks a shader of the guess, taken again
+[22:49:11] start pre-phone-arrifana (render 0396cfdd9a36)
+[22:49:11] not yet: pre-phone-castelejo lacks a shader of the guess, taken again
+[22:49:11] start pre-phone-castelejo (render 0396cfdd9a36)
+[22:49:20] taken pre-phone-carrapateira 10.5s, counts when the translation has its 49 programs
+[22:49:20] start pre-phone-bordeira (render 0396cfdd9a36)
+[22:49:21] taken pre-phone-tonel 10.9s, counts when the translation has its 50 programs
+[22:49:21] start pre-phone-meia (render 0396cfdd9a36)
+[22:49:22] taken pre-phone-arrifana 11.4s, counts when the translation has its 50 programs
+[22:49:22] start pre-phone-luz (render 0396cfdd9a36)
+[22:49:23] done tr-pre 25.5s (1/26) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:49:23] done pre-phone-carrapateira 10.5s (2/26)
+[22:49:23] done pre-phone-tonel 10.9s (3/26)
+[22:49:23] done pre-phone-arrifana 11.4s (4/26)
+[22:49:23] 0396cfdd9a36: 3 pictures of the guess count
+[22:49:24] taken pre-phone-castelejo 12.4s, counts when the translation has its 50 programs
+[22:49:24] done pre-phone-castelejo 12.4s (5/26)
+[22:49:24] 0396cfdd9a36: 1 pictures of the guess count
+[22:49:24] start pre-desk-arrifana (render 0396cfdd9a36)
+[22:49:25] taken pre-phone-zavialbeach 14.7s, counts when the translation has its 50 programs
+[22:49:25] done pre-phone-zavialbeach 14.7s (6/26)
+[22:49:25] 0396cfdd9a36: 1 pictures of the guess count
+[22:49:25] start pre-desk-amado (render 0396cfdd9a36)
+[22:49:26] taken pre-phone-bordeira 5.8s, counts when the translation has its 49 programs
+[22:49:26] done pre-phone-bordeira 5.8s (7/26)
+[22:49:26] 0396cfdd9a36: 1 pictures of the guess count
+[22:49:26] start pre-desk-cordoama (render 0396cfdd9a36)
+[22:49:27] taken pre-phone-meia 5.8s, counts when the translation has its 50 programs
+[22:49:27] done pre-phone-meia 5.8s (8/26)
+[22:49:27] 0396cfdd9a36: 1 pictures of the guess count
+[22:49:27] start pre-desk-rocha (render 0396cfdd9a36)
+[22:49:27] tr-main: pictures go on with a guess of 47 programs, each is checked against the translation
+[22:49:28] taken pre-phone-luz 6s, counts when the translation has its 50 programs
+[22:49:28] done pre-phone-luz 6s (9/26)
+[22:49:28] 0396cfdd9a36: 1 pictures of the guess count
+[22:49:28] start main-phone-arrifana (render 15a896272321)
+[22:49:31] not yet: main-phone-arrifana lacks a shader of the guess, taken again
+[22:49:36] done pre-desk-arrifana 12s (10/26)
+[22:49:36] done pre-desk-amado 11.6s (11/26)
+[22:49:38] done pre-desk-cordoama 11.8s (12/26)
+[22:49:38] done pre-desk-rocha 11.7s (13/26)
+[22:49:45] tr-main: pictures go on with a guess of 52 programs, each is checked against the translation
+[22:49:45] start main-phone-arrifana (render 15a896272321)
+[22:49:45] start main-phone-carrapateira (render 15a896272321)
+[22:49:45] start main-phone-zavialbeach (render 15a896272321)
+[22:49:45] start main-phone-tonel (render 15a896272321)
+[22:49:45] start main-phone-castelejo (render 15a896272321)
+[22:49:59] taken main-phone-castelejo 13.1s, counts when the translation has its 41 programs
+[22:49:59] start main-phone-bordeira (render 15a896272321)
+[22:49:59] taken main-phone-tonel 13.2s, counts when the translation has its 41 programs
+[22:49:59] start main-phone-meia (render 15a896272321)
+[22:49:59] taken main-phone-arrifana 13.4s, counts when the translation has its 41 programs
+[22:49:59] start main-phone-luz (render 15a896272321)
+[22:49:59] taken main-phone-zavialbeach 13.4s, counts when the translation has its 41 programs
+[22:49:59] start main-desk-arrifana (render 15a896272321)
+[22:50:00] done tr-main 37.3s (14/26)
+[22:50:00] done main-phone-castelejo 13.1s (15/26)
+[22:50:00] done main-phone-tonel 13.2s (16/26)
+[22:50:00] done main-phone-arrifana 13.4s (17/26)
+[22:50:00] done main-phone-zavialbeach 13.4s (18/26)
+[22:50:00] 15a896272321: 4 pictures of the guess count
+[22:50:00] taken main-phone-carrapateira 14.5s, counts when the translation has its 40 programs
+[22:50:00] done main-phone-carrapateira 14.5s (19/26)
+[22:50:00] 15a896272321: 1 pictures of the guess count
+[22:50:00] start main-desk-amado (render 15a896272321)
+[22:50:03] taken main-phone-bordeira 4.9s, counts when the translation has its 40 programs
+[22:50:03] done main-phone-bordeira 4.9s (20/26)
+[22:50:03] 15a896272321: 1 pictures of the guess count
+[22:50:03] start main-desk-cordoama (render 15a896272321)
+[22:50:04] taken main-phone-meia 5.1s, counts when the translation has its 41 programs
+[22:50:04] done main-phone-meia 5.1s (21/26)
+[22:50:04] 15a896272321: 1 pictures of the guess count
+[22:50:04] start main-desk-rocha (render 15a896272321)
+[22:50:04] taken main-phone-luz 5.6s, counts when the translation has its 41 programs
+[22:50:04] done main-phone-luz 5.6s (22/26)
+[22:50:04] 15a896272321: 1 pictures of the guess count
+[22:50:11] taken main-desk-arrifana 12.1s, counts when the translation has its 42 programs
+[22:50:11] done main-desk-arrifana 12.1s (23/26)
+[22:50:11] 15a896272321: 1 pictures of the guess count
+[22:50:11] done main-desk-amado 11.1s (24/26)
+[22:50:15] done main-desk-rocha 10.9s (25/26)
+[22:50:15] done main-desk-cordoama 11.3s (26/26)
+[22:50:27] metrics.js: 24 pictures in 9.42 s: /Users/flo/surf-gpu-work/out/0102-wedge-page-pre/metrics.json
+[22:50:30] sheet.js: sheets in 2.8 s
+[22:50:48] lossless.js: 48 pictures (0 as differences) 74.2 -> 29.0 MB (39.0 %), pixels checked, in 17.9 s
+[22:50:48] 26 of 26 ok in 113 s: /Users/flo/surf-gpu-work/out/0102-wedge-page-pre/results.json
