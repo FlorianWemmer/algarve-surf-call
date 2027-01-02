@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-white-landing",
+   "commit": "2e6f4dd1962f69cfd216e211b92c445436aa1ec6",
+   "translated": true,
+   "shaders_commit": "7004e2124993f81c7fd0b37e899f8b185d723b6a",
+   "programs": 61,
+   "compile_check": {
+    "ok": true,
+    "seconds": 86.1,
+    "log": "logs/compile_check-0102-white-landing.log",
+    "said": "All 5 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 201.7,
+    "log": "logs/ocean_check-0102-white-landing.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}

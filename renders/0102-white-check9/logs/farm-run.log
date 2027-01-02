@@ -1,0 +1,4 @@
+[20:45:34] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-check9
+[20:45:34] start auto-translate-0102-white-landing (translate 2e6f4dd1962f)
+[20:45:57] done auto-translate-0102-white-landing 21.6s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[20:45:57] 1 of 1 ok in 24 s: /Users/flo/surf-gpu-work/out/0102-white-check9/results.json
