@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:16:55Z",
+ "beat": "2027-01-02T15:17:31Z",
  "free_gb": 183,
- "gpu_now": 74,
- "gpu_10min": 42,
+ "gpu_now": 0,
+ "gpu_10min": 41,
  "hold": null,
  "running": [
   {
@@ -18,37 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-crater-crumble1",
-   "since": "2027-01-02T15:14:51Z",
-   "stage": "commit",
-   "done": 9,
-   "total": 9,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-striplip-16",
-   "since": "2027-01-02T15:14:55Z",
-   "stage": "commit",
-   "done": 16,
-   "total": 16,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-smooth-band1",
-   "since": "2027-01-02T15:15:06Z",
-   "stage": "shaders",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-crater-check9",
    "since": "2027-01-02T15:16:06Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
@@ -57,7 +30,7 @@
    "id": "0102-sealight-lichen-gate2",
    "since": "2027-01-02T15:16:25Z",
    "stage": "pictures",
-   "done": 11,
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -65,13 +38,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-striplip-11",
-   "up": 3,
-   "parts": 13
-  },
-  {
    "id": "0102-veil-calm1",
-   "up": 0,
+   "up": 7,
    "parts": 22
   },
   {
@@ -393,6 +361,21 @@
    "id": "0102-sealight-lichen4",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-crater-crumble1",
+   "up": 0,
+   "parts": 38
+  },
+  {
+   "id": "0102-striplip-16",
+   "up": 0,
+   "parts": 13
+  },
+  {
+   "id": "0102-smooth-band1",
+   "up": 0,
+   "parts": 19
   },
   {
    "id": "c2-check",
