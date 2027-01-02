@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:57:09Z",
+ "beat": "2027-01-02T20:57:44Z",
  "free_gb": 162,
- "gpu_now": 47,
- "gpu_10min": 41,
+ "gpu_now": 99,
+ "gpu_10min": 39,
  "hold": null,
  "running": [
   {
    "id": "0102-camera-sweep5",
    "since": "2027-01-02T20:56:22Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 8,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-wedge-pass3",
    "since": "2027-01-02T20:56:29Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 9,
    "large": false,
    "exclusive": false
