@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T14:55:32Z",
- "disk_free_gb": 190,
+ "updated": "2027-01-02T14:56:07Z",
+ "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:55:32Z",
-   "free_gb": 190,
-   "gpu_now": 9,
+   "beat": "2027-01-02T14:56:07Z",
+   "free_gb": 189,
+   "gpu_now": 31,
    "gpu_10min": 29,
    "hold": null
   }
@@ -27,8 +27,8 @@
   {
    "id": "0102-wedge-one-wshade-fr",
    "since": "2027-01-02T14:55:10Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -38,18 +38,51 @@
    "id": "0102-shade-film2",
    "since": "2027-01-02T14:55:21Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-white-film3",
+   "since": "2027-01-02T14:55:33Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-white-check3",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
+  {
+   "id": "0102-white-gate3",
+   "kind": "pictures",
+   "total": 73,
+   "pictures": 72,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "0102-closeout-peel3",
-   "up": 6,
+   "up": 19,
    "parts": 75,
    "worker": "mac-metal-ae13"
   },

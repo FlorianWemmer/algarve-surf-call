@@ -1,25 +1,27 @@
 # Render farm
 
-Written 2027-01-02 14:55 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 14:56 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:55 | 190 GB | 9 %, 29 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:56 | 189 GB | 31 %, 29 % | working |
 
-## Running (3)
+## Running (4)
 
 - **0102-sealight-maincheck** 0 of 2, pictures, since 14:51, mac-metal-ae13
-- **0102-wedge-one-wshade-fr** 0 of 4, pictures, since 14:55, mac-metal-ae13
-- **0102-shade-film2** 0 of 7, pictures, since 14:55, mac-metal-ae13
+- **0102-wedge-one-wshade-fr** 4 of 4, commit, since 14:55, mac-metal-ae13
+- **0102-shade-film2** 5 of 7, pictures, since 14:55, mac-metal-ae13
+- **0102-white-film3** 0 of 5, pictures, since 14:55, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (2), in order
 
-Nothing.
+1. 0102-white-check3: check
+2. 0102-white-gate3: 72 pictures LARGE
 
 ## Pictures going up
 
-- 0102-closeout-peel3: 6 of 75 parts
+- 0102-closeout-peel3: 19 of 75 parts
 - 0102-veil-t7: 0 of 3 parts
 - 0102-shade-still1: 0 of 2 parts
 - 0102-crater-body4: 0 of 30 parts
