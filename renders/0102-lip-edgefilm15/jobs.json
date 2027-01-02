@@ -1,0 +1,89 @@
+{
+ "note": "Irregular edge of the lip, as a film at real speed",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "12664de5c78f98a373384d62109751d19aa4ffb8",
+   "keep": true,
+   "name": "auto-translate-12664de5c78f"
+  },
+  {
+   "type": "translate",
+   "build": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "keep": true,
+   "name": "auto-translate-8a1adfbc0855"
+  },
+  {
+   "name": "side-h",
+   "build": "12664de5c78f98a373384d62109751d19aa4ffb8",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.35,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": true
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "out": "side-h.png"
+  },
+  {
+   "name": "tonel-h",
+   "build": "12664de5c78f98a373384d62109751d19aa4ffb8",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": -0.35,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": true
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "out": "tonel-h.png"
+  },
+  {
+   "name": "side-b",
+   "build": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.35,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": false
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "out": "side-b.png"
+  },
+  {
+   "name": "tonel-b",
+   "build": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": -0.35,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": false
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "out": "tonel-b.png"
+  }
+ ]
+}
