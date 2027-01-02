@@ -1,0 +1,32 @@
+[21:58:51] 5 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-fold8
+[21:58:51] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:58:51] start auto-translate-0102-smooth-fold8-meas (translate d21b5b0b052a)
+[21:58:52] build d21b5b0b052a (origin/gpu/0102-smooth-fold8-meas): page
+[21:58:53] auto-translate-0102-smooth-fold8-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:58:53] start 0 (render d21b5b0b052a)
+[21:58:53] start 11 (render d21b5b0b052a)
+[21:58:53] start 0-2.0 (render d21b5b0b052a)
+[21:58:53] start 11-2.0 (render d21b5b0b052a)
+[21:59:02] not yet: 0 lacks a shader of the guess, taken again
+[21:59:02] not yet: 11-2.0 lacks a shader of the guess, taken again
+[21:59:03] not yet: 0-2.0 lacks a shader of the guess, taken again
+[21:59:04] not yet: 11 lacks a shader of the guess, taken again
+[21:59:04] auto-translate-0102-smooth-fold8-meas: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:59:04] start 11 (render d21b5b0b052a)
+[21:59:04] start 0-2.0 (render d21b5b0b052a)
+[21:59:04] start 11-2.0 (render d21b5b0b052a)
+[21:59:04] start 0 (render d21b5b0b052a)
+[21:59:12] taken 11 8.2s, counts when the translation has its 44 programs
+[21:59:13] taken 0-2.0 8.2s, counts when the translation has its 44 programs
+[21:59:13] taken 0 8.3s, counts when the translation has its 44 programs
+[21:59:13] taken 11-2.0 8.4s, counts when the translation has its 44 programs
+[21:59:13] done auto-translate-0102-smooth-fold8-meas 20.9s (1/5) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:59:13] done 11 8.2s (2/5)
+[21:59:13] done 0-2.0 8.2s (3/5)
+[21:59:13] done 0 8.3s (4/5)
+[21:59:13] done 11-2.0 8.4s (5/5)
+[21:59:13] d21b5b0b052a: 4 pictures of the guess count
+[21:59:14] metrics.js: 4 pictures in 0.71 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold8/metrics.json
+[21:59:17] sheet.js: sheets in 3.1 s
+[21:59:27] lossless.js: 8 pictures (0 as differences) 12.8 -> 5.3 MB (41.0 %), pixels checked, in 8.5 s
+[21:59:28] 5 of 5 ok in 37 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold8/results.json
