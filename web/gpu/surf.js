@@ -334,8 +334,8 @@ fn stream(p:vec2f)->f32{
   fresh=min(1.,fresh+.5*drops);
   lace=min(${LACE_MAX.toFixed(3)},lace+.6*drops);
   // The stir spreads them over about a metre in two seconds, as far as the neighbours tell.
-  let spread=(.25*near.w-here.w)*(1.-exp(-.25*dt/(cell.x*cell.y)));
-  var sunk=max(0.,was.w+spread)*exp(-dt/(${SUNK.toFixed(1)}*mix(.5,1.3,held)));
+  // Mixed, not added, so that a long step makes none out of nothing.
+  var sunk=mix(was.w,.25*near.w,1.-exp(-.25*min(dt,.05)/(cell.x*cell.y)))*exp(-dt/(${SUNK.toFixed(1)}*mix(.5,1.3,held)));
   sunk+=max(0.,fresh-sunk)*(1.-exp(-dt/1.5));
   // Its clock restarts wherever white is born: where the wave or a leaning section makes it, and where the lip lands.
   let age=select((was.z+dt),0.,max(birth,.5*drops)>.35);
