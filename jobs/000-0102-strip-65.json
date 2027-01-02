@@ -1,0 +1,43 @@
+{
+ "note": "Strip: place at rest, share, normal and height across the patch",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "te",
+   "build": "origin/gpu/0102-one-strip-ine",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-ine",
+   "name": "ine",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "ine.png"
+  },
+  {
+   "type": "translate",
+   "name": "tf",
+   "build": "origin/gpu/0102-one-strip-inf",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-inf",
+   "name": "inf",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "inf.png"
+  }
+ ]
+}
