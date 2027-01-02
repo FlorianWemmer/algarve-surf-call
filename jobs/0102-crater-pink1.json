@@ -1,0 +1,107 @@
+{
+ "note": "Crater: joint version, the sea bed in a loud colour: does a gap stay open?",
+ "jobs": [
+  {
+   "name": "arrifana-side-pink",
+   "build": "origin/gpu/0102-one-body-pink",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "pink/arrifana-side.png"
+  },
+  {
+   "name": "arrifana-front-pink",
+   "build": "origin/gpu/0102-one-body-pink",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "pink/arrifana-front.png"
+  },
+  {
+   "name": "zavial-side-pink",
+   "build": "origin/gpu/0102-one-body-pink",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "pink/zavial-side.png"
+  },
+  {
+   "name": "zavial-front-pink",
+   "build": "origin/gpu/0102-one-body-pink",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "pink/zavial-front.png"
+  },
+  {
+   "name": "tonel-side-pink",
+   "build": "origin/gpu/0102-one-body-pink",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "pink/tonel-side.png"
+  },
+  {
+   "name": "tonel-front-pink",
+   "build": "origin/gpu/0102-one-body-pink",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "pink/tonel-front.png"
+  }
+ ]
+}
