@@ -2,45 +2,54 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T19:04:45Z",
+ "beat": "2027-01-02T19:05:22Z",
  "free_gb": 167,
- "gpu_now": 33,
- "gpu_10min": 33,
+ "gpu_now": 0,
+ "gpu_10min": 31,
  "hold": null,
  "running": [
   {
-   "id": "0102-veil-ends3",
-   "since": "2027-01-02T19:03:27Z",
-   "stage": "pictures",
-   "done": 14,
-   "total": 14,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-crater-next6c",
    "since": "2027-01-02T19:03:52Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-112",
-   "since": "2027-01-02T19:03:55Z",
-   "stage": "pictures",
+   "stage": "checks",
    "done": 1,
-   "total": 5,
+   "total": 1,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-lip-edge6",
    "since": "2027-01-02T19:04:37Z",
-   "stage": "prepare",
+   "stage": "pictures",
+   "done": 9,
+   "total": 20,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-read6",
+   "since": "2027-01-02T19:04:49Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 16,
+   "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-weld8",
+   "since": "2027-01-02T19:05:01Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-map1",
+   "since": "2027-01-02T19:05:10Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false
   }
