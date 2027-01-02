@@ -1,0 +1,10 @@
+{
+ "note": "Foam edge: the farm's check",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-foam-edge",
+   "name": "check-foam-edge"
+  }
+ ]
+}
