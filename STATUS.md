@@ -5,14 +5,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:38 | 160 GB | 78 %, 36 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:38 | 160 GB | 25 %, 36 % | working |
 
 ## Running (7)
 
 - **0102-crater-next4** 14 of 14, commit, since 16:33, mac-metal-ae13
-- **0102-veil-mp4** 0 of 13, pictures, since 16:37, mac-metal-ae13
-- **0102-sealight-t41** 10 of 12, pictures, since 16:37, mac-metal-ae13
-- **0102-crater-trystrip** 2 of 5, pictures, since 16:37, mac-metal-ae13
+- **0102-veil-mp4** 6 of 13, pictures, since 16:37, mac-metal-ae13
+- **0102-sealight-t41** 12 of 12, shaders, since 16:37, mac-metal-ae13
+- **0102-crater-trystrip** 5 of 5, pictures, since 16:37, mac-metal-ae13
 - **0102-white-flicker2** 0 of 31, pictures, since 16:37, mac-metal-ae13
 - **000-0102-strip-58** 0 of 5, pictures, since 16:37, mac-metal-ae13
 - **0102-wedge-rows4** 0 of 5, pictures, since 16:38, mac-metal-ae13
@@ -24,7 +24,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-crater-crumble1: 18 of 38 parts
+- 0102-crater-crumble1: 28 of 38 parts
 - 0102-striplip-16: 0 of 13 parts
 - 0102-smooth-band1: 0 of 19 parts
 - 0102-crater-check9: 0 of 1 parts

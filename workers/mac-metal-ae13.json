@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:38:23Z",
+ "beat": "2027-01-02T16:38:58Z",
  "free_gb": 160,
- "gpu_now": 78,
+ "gpu_now": 25,
  "gpu_10min": 36,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "0102-veil-mp4",
    "since": "2027-01-02T16:37:00Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 13,
    "large": false,
    "exclusive": false
@@ -29,8 +29,8 @@
   {
    "id": "0102-sealight-t41",
    "since": "2027-01-02T16:37:08Z",
-   "stage": "pictures",
-   "done": 10,
+   "stage": "shaders",
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-crater-trystrip",
    "since": "2027-01-02T16:37:26Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -75,7 +75,7 @@
  "uploading": [
   {
    "id": "0102-crater-crumble1",
-   "up": 18,
+   "up": 28,
    "parts": 38
   },
   {
