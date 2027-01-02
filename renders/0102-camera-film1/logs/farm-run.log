@@ -1,0 +1,75 @@
+[21:36:51] 25 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-film1
+[21:36:51] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:36:51] start auto-translate-0102-camera-bench-a (translate 08d319bcf50a)
+[21:36:54] build 08d319bcf50a (origin/gpu/0102-camera-bench-a): page
+[21:37:42] auto-translate-0102-camera-bench-a: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:37:42] start off-arrifana (render 08d319bcf50a)
+[21:37:42] start off-zavial-beach (render 08d319bcf50a)
+[21:37:42] start off-ponta-ruiva (render 08d319bcf50a)
+[21:37:42] start off-praia-da-rocha (render 08d319bcf50a)
+[21:37:42] start off-amado (render 08d319bcf50a)
+[21:37:52] not yet: off-ponta-ruiva lacks a shader of the guess, taken again
+[21:37:53] not yet: off-zavial-beach lacks a shader of the guess, taken again
+[21:37:53] not yet: off-arrifana lacks a shader of the guess, taken again
+[21:37:53] not yet: off-amado lacks a shader of the guess, taken again
+[21:37:53] not yet: off-praia-da-rocha lacks a shader of the guess, taken again
+[21:38:26] auto-translate-0102-camera-bench-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:38:34] start off-amado (render 08d319bcf50a)
+[21:38:34] start off-ponta-ruiva (render 08d319bcf50a)
+[21:38:35] start off-arrifana (render 08d319bcf50a)
+[21:38:45] done auto-translate-0102-camera-bench-a 65.9s (1/25) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:39:00] taken off-amado 25.7s, counts when the translation has its 50 programs
+[21:39:00] done off-amado 25.7s (2/25)
+[21:39:00] 08d319bcf50a: 1 pictures of the guess count
+[21:39:00] start off-cordoama (render 08d319bcf50a)
+[21:39:00] taken off-ponta-ruiva 25.9s, counts when the translation has its 50 programs
+[21:39:00] done off-ponta-ruiva 25.9s (3/25)
+[21:39:00] 08d319bcf50a: 1 pictures of the guess count
+[21:39:00] start off-arrifana-point (render 08d319bcf50a)
+[21:39:01] taken off-arrifana 26.1s, counts when the translation has its 50 programs
+[21:39:01] done off-arrifana 26.1s (4/25)
+[21:39:01] 08d319bcf50a: 1 pictures of the guess count
+[21:39:01] start off-bordeira (render 08d319bcf50a)
+[21:39:09] start off-praia-da-rocha (render 08d319bcf50a)
+[21:39:18] done off-cordoama 18.5s (5/25)
+[21:39:18] start off-beliche (render 08d319bcf50a)
+[21:39:21] done off-arrifana-point 20.8s (6/25)
+[21:39:21] start off-vale-figueira (render 08d319bcf50a)
+[21:39:21] done off-bordeira 19.9s (7/25)
+[21:39:21] start off-tonel (render 08d319bcf50a)
+[21:39:29] done off-praia-da-rocha 19.2s (8/25)
+[21:39:29] start off-castelejo (render 08d319bcf50a)
+[21:39:35] done off-beliche 17.4s (9/25)
+[21:39:35] start on-arrifana (render 08d319bcf50a)
+[21:39:38] done off-vale-figueira 17.3s (10/25)
+[21:39:38] start on-zavial-beach (render 08d319bcf50a)
+[21:39:39] done off-tonel 17.7s (11/25)
+[21:39:39] start on-ponta-ruiva (render 08d319bcf50a)
+[21:39:46] done off-castelejo 17.5s (12/25)
+[21:39:46] start on-praia-da-rocha (render 08d319bcf50a)
+[21:39:53] done on-arrifana 17.4s (13/25)
+[21:39:53] start on-amado (render 08d319bcf50a)
+[21:39:54] start off-zavial-beach (render 08d319bcf50a)
+[21:39:55] done on-zavial-beach 17.5s (14/25)
+[21:39:55] start on-cordoama (render 08d319bcf50a)
+[21:39:56] done on-ponta-ruiva 17.6s (15/25)
+[21:39:56] start on-arrifana-point (render 08d319bcf50a)
+[21:40:03] done on-praia-da-rocha 17.3s (16/25)
+[21:40:03] start on-bordeira (render 08d319bcf50a)
+[21:40:11] done on-amado 18.2s (17/25)
+[21:40:13] done on-cordoama 17.8s (18/25)
+[21:40:14] done on-arrifana-point 17.9s (19/25)
+[21:40:15] start on-beliche (render 08d319bcf50a)
+[21:40:20] done off-zavial-beach 25.7s (20/25)
+[21:40:21] start on-tonel (render 08d319bcf50a)
+[21:40:23] done on-bordeira 19.2s (21/25)
+[21:40:23] start on-vale-figueira (render 08d319bcf50a)
+[21:40:43] done on-beliche 27.9s (22/25)
+[21:40:44] start on-castelejo (render 08d319bcf50a)
+[21:40:48] done on-tonel 27.6s (23/25)
+[21:40:52] done on-vale-figueira 29.1s (24/25)
+[21:41:14] done on-castelejo 30.4s (25/25)
+[21:41:22] metrics.js: 24 pictures in 6.29 s: /Users/flo/surf-gpu-work/out/0102-camera-film1/metrics.json
+[21:41:53] sheet.js: sheets in 30.3 s
+[21:41:53] films: every tenth frame kept, 72 removed
+[21:41:53] 25 of 25 ok in 304 s: /Users/flo/surf-gpu-work/out/0102-camera-film1/results.json
