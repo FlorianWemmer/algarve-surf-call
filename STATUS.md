@@ -5,27 +5,25 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:16 | 184 GB | 54 %, 41 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:16 | 183 GB | 74 %, 42 % | working |
 
 ## Running (6)
 
-- **0102-closeout-meet** 11 of 11, commit, since 15:11, mac-metal-ae13
 - **0102-wedge-one-main2** 21 of 21, commit, since 15:11, mac-metal-ae13
-- **0102-crater-crumble1** 9 of 9, pictures, since 15:14, mac-metal-ae13
-- **0102-striplip-16** 13 of 16, pictures, since 15:14, mac-metal-ae13
-- **0102-smooth-band1** 1 of 7, pictures, since 15:15, mac-metal-ae13
+- **0102-crater-crumble1** 9 of 9, commit, since 15:14, mac-metal-ae13
+- **0102-striplip-16** 16 of 16, commit, since 15:14, mac-metal-ae13
+- **0102-smooth-band1** 7 of 7, shaders, since 15:15, mac-metal-ae13
 - **0102-crater-check9** 0 of 1, pictures, since 15:16, mac-metal-ae13
+- **0102-sealight-lichen-gate2** 11 of 61, pictures, since 15:16, mac-metal-ae13
 
 ## Waiting (2), in order
 
-1. 0102-sealight-lichen-gate2: 60 pictures
+1. 000-gate-c04e922ccc: gate, exclusive
 2. 0102-wedge-one-white2: 16 pictures
 
 ## Pictures going up
 
-- 0102-one-white12: 3 of 13 parts
-- 0102-crater-tally7: 0 of 1 parts
-- 0102-striplip-11: 0 of 13 parts
+- 0102-striplip-11: 3 of 13 parts
 - 0102-veil-calm1: 0 of 22 parts
 - 0102-power-end1: 0 of 2 parts
 - 0102-shade-wide1: 0 of 37 parts
@@ -88,6 +86,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-power-fin3: 0 of 3 parts
 - 0102-white-gate4: 0 of 4 parts
 - 0102-sealight-dark5: 0 of 1 parts
+- 0102-closeout-meet: 0 of 49 parts
 - 0102-one-white17: 0 of 25 parts
 - 0102-sealight-lichen4: 0 of 1 parts
 - c2-check: 0 of 1 parts
@@ -96,6 +95,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-closeout-meet | 01-02 15:16 | 4 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 14.0 s | not yet |
 | 0102-sealight-lichen4 | 01-02 15:16 | 74 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.0 s | not yet |
 | 0102-one-white17 | 01-02 15:15 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 13.5 s | not yet |
 | 000-0102-strip-29 | 01-02 15:15 | 37 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | yes |
@@ -105,4 +105,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-white-gate4 | 01-02 15:13 | 104 s | 37/37 ok, JOBS 5, adapter apple/metal-3, render mean 3.6 s | not yet |
 | 000-0102-strip-28 | 01-02 15:13 | 66 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 12.3 s | yes |
 | 0102-power-fin3 | 01-02 15:12 | 76 s | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 4.5 s | not yet |
-| 000-0102-white-gate5 | 01-02 15:12 | 0 s | withdrawn before it started | not yet |
