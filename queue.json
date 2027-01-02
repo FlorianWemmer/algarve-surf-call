@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:27:31Z",
- "disk_free_gb": 114,
+ "updated": "2027-01-02T10:28:09Z",
+ "disk_free_gb": 113,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:27:31Z",
-   "free_gb": 114,
-   "gpu_now": 86,
-   "gpu_10min": 37,
+   "beat": "2027-01-02T10:28:09Z",
+   "free_gb": 113,
+   "gpu_now": 48,
+   "gpu_10min": 41,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-wedge-films",
    "since": "2027-01-02T10:24:01Z",
    "stage": "pictures",
-   "done": 34,
+   "done": 41,
    "total": 43,
    "large": false,
    "exclusive": false,
@@ -28,18 +28,8 @@
    "id": "0102-wedge-labs",
    "since": "2027-01-02T10:24:01Z",
    "stage": "pictures",
-   "done": 11,
+   "done": 26,
    "total": 31,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-parts0",
-   "since": "2027-01-02T10:25:06Z",
-   "stage": "commit",
-   "done": 36,
-   "total": 36,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,7 +38,7 @@
    "id": "0102-tools-hooks",
    "since": "2027-01-02T10:25:06Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 10,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -63,11 +53,34 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-labs2",
+   "since": "2027-01-02T10:28:03Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 51,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T10:27:33Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 147,
+   "ok": 36,
+   "total": 36,
+   "result": "36/36 ok, JOBS 6, adapter apple/metal-3, render mean 6.5 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": true,
+   "commit": "b8652aa341b401acbbd6e903145f81255a1fda5b",
+   "id": "0102-foam-parts0"
+  },
   {
    "at": "2027-01-02T10:24:54Z",
    "worker": "mac-metal-ae13",
@@ -574,19 +587,6 @@
    "uploaded": true,
    "commit": "dc82c0428e5b9effce416771b07b0a1fa47e23d0",
    "id": "000-2325-aerial-v2-film"
-  },
-  {
-   "at": "2027-01-02T00:37:51Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 788,
-   "ok": 78,
-   "total": 78,
-   "result": "78/78 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s",
-   "failed": null,
-   "parts": 18,
-   "uploaded": true,
-   "commit": "ecc9c37d14e06974f167991efa71c106a9d29c15",
-   "id": "000-0-1-0025-field-rhythm"
   }
  ]
 }
