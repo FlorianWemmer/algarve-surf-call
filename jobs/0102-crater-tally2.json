@@ -1,0 +1,149 @@
+{
+ "note": "Crater: how many paddlers lie where the lip comes down, main and joint version, an hour of the clock each",
+ "jobs": [
+  {
+   "name": "arrifana-main",
+   "build": "origin/gpu/0102-crater-tally-main",
+   "route": "arrifana?h=11&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "main/arrifana.png"
+  },
+  {
+   "name": "zavial-main",
+   "build": "origin/gpu/0102-crater-tally-main",
+   "route": "zavial-point?h=15&life=1&eye=side&tally=3600",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "main/zavial.png"
+  },
+  {
+   "name": "tonel-main",
+   "build": "origin/gpu/0102-crater-tally-main",
+   "route": "tonel?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "main/tonel.png"
+  },
+  {
+   "name": "amado-main",
+   "build": "origin/gpu/0102-crater-tally-main",
+   "route": "amado?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "main/amado.png"
+  },
+  {
+   "name": "beliche-main",
+   "build": "origin/gpu/0102-crater-tally-main",
+   "route": "beliche?h=8&life=1&eye=side&tally=3600",
+   "clock": "2027-01-01T08:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "main/beliche.png"
+  },
+  {
+   "name": "cordoama-main",
+   "build": "origin/gpu/0102-crater-tally-main",
+   "route": "cordoama?h=11&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "main/cordoama.png"
+  },
+  {
+   "name": "arrifana-body",
+   "build": "origin/gpu/0102-crater-tally-body",
+   "route": "arrifana?h=11&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "body/arrifana.png"
+  },
+  {
+   "name": "zavial-body",
+   "build": "origin/gpu/0102-crater-tally-body",
+   "route": "zavial-point?h=15&life=1&eye=side&tally=3600",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "body/zavial.png"
+  },
+  {
+   "name": "tonel-body",
+   "build": "origin/gpu/0102-crater-tally-body",
+   "route": "tonel?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "body/tonel.png"
+  },
+  {
+   "name": "amado-body",
+   "build": "origin/gpu/0102-crater-tally-body",
+   "route": "amado?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "body/amado.png"
+  },
+  {
+   "name": "beliche-body",
+   "build": "origin/gpu/0102-crater-tally-body",
+   "route": "beliche?h=8&life=1&eye=side&tally=3600",
+   "clock": "2027-01-01T08:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "body/beliche.png"
+  },
+  {
+   "name": "cordoama-body",
+   "build": "origin/gpu/0102-crater-tally-body",
+   "route": "cordoama?h=11&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "body/cordoama.png"
+  }
+ ]
+}
