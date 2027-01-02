@@ -4527,6 +4527,107 @@ function twig(T) {
   return patterned(T,data,n,2,T.ClampToEdgeWrapping);
 }
 
+// Tapered blades, arching away from several crowns, with pale seed heads on the taller stems.
+function meadow(T) {
+  const n=128, data=new Uint8Array(n*n*4), random=seeded(173);
+  for (let i=0;i<9;i++) {
+    const root=21+86*random(), height=40+66*random();
+    for(let j=0;j<23;j++) {
+      const lean=(random()-.5)*41, length=height*(.33+.67*random()), light=130+125*random();
+      for(let y=0;y<length;y++) {
+        const t=y/length, x=root+lean*t*(.4+.6*t)+5*t, seed=j<3 && t>.82;
+        const width=seed ? 1.7 : .3+1.25*(1-t);
+        for(let p=Math.max(0,Math.floor(x-width));p<n && p<x+width+1;p++) {
+          const k=4*(y*n+p), alpha=255*Math.min(1,width+.5-Math.abs(x-p));
+          if(alpha<=data[k+3]) continue;
+          data[k]=light; data[k+1]=seed ? 255 : 0; data[k+3]=alpha;
+        }
+      }
+    }
+  }
+  return patterned(T,data,n,2,T.ClampToEdgeWrapping);
+}
+
+// Share the sorted, road-free planting sites. Two crossed sprays and four stone facets
+// per root. Distant vertices stop before sampling the aerial cover.
+function groundCover(T,sites,uniforms) {
+  const g=new T.InstancedBufferGeometry();
+  g.maxDistance=82;
+  g.cells=sites.cells;
+  g.instanceCount=sites.instanceCount;
+  for(const key of ['bush','grade']) g.setAttribute(key,sites.attributes[key]);
+  g.setAttribute('position',new T.Float32BufferAttribute([
+    -1,0,0, 1,0,0, 1,1,0, -1,1,0, 0,0,-1, 0,0,1, 0,1,1, 0,1,-1,
+    -.9,0,-.6, .8,0,-.8, 1,0,.42, -.5,0,.78, .08,1,.12],3));
+  g.setAttribute('uv',new T.Float32BufferAttribute([
+    0,0, 1,0, 1,1, 0,1, 0,0, 1,0, 1,1, 0,1, -1,0, -1,0, -1,0, -1,0, -1,1],2));
+  g.setIndex([0,1,2,0,2,3,4,5,6,4,6,7,8,12,9,9,12,10,10,12,11,11,12,8]);
+  const mesh=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,alphaToCoverage:true,
+    uniforms:{...uniforms,blades:{value:groundCover.blades??=meadow(T)}},vertexShader:`
+      attribute vec4 bush;
+      attribute vec2 grade;
+      uniform sampler2D ortho,roadMask;
+      uniform float hasYards;
+      uniform vec4 bedFrame;
+      uniform float mapped,tide;
+      varying vec2 mark;
+      varying vec3 point,tint;
+      varying float fade;
+      void main(){
+        mark=uv;
+        point=vec3(0.); tint=vec3(0.);
+        gl_Position=vec4(2.,2.,2.,1.);
+        vec4 eye=viewMatrix*modelMatrix*vec4(bush.xyz,1.);
+        bool stone=uv.x<0.;
+        fade=mapped*(1.-smoothstep(26.,stone ? 49. : ${g.maxDistance}.,length(eye.xyz)));
+        if(fade<=0.) return;
+        if(hasYards>.5){
+          vec3 lot=textureLod(roadMask,clamp(.5+bush.xz/1600.,0.,1.),0.).rgb;
+          if(max(lot.r,lot.b)>.25) return;
+        }
+        vec2 place=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bush.xz+vec2(0.,29.))/1600.;
+        vec3 cover=textureLod(ortho,place,1.).rgb;
+        float dry=smoothstep(.24,.56,dot(cover,vec3(.3,.59,.11)));
+        if(!stone && dry>.42+.48*fract(bush.w*53.)) return;
+        float turn=bush.w*76., c=cos(turn), s=sin(turn), shape=fract(bush.w*37.1);
+        vec3 p=position;
+        if(stone){
+          p*=vec3(.18,.14,.16)*(.32+.91*shape);
+          p.x+=.21;
+          tint=mix(vec3(.28,.25,.23),vec3(.64,.56,.44),fract(bush.w*17.7));
+        }else{
+          p.xz*=.22+.26*shape;
+          p.y*=.13+.26*fract(bush.w*18.3);
+          tint=mix(vec3(.235,.27,.112),vec3(.54,.446,.255),.48*dry+.52*shape);
+        }
+        p.xz=mat2(c,s,-s,c)*p.xz;
+        p.y+=dot(grade,p.xz)-.028;
+        point=(modelMatrix*vec4(bush.xyz+p,1.)).xyz-vec3(0.,tide,0.);
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,fragmentShader:atmosphere+light+landLight+`
+      uniform sampler2D blades;
+      varying vec2 mark;
+      varying vec3 point,tint;
+      varying float fade;
+      void main(){
+        vec4 blade=texture2D(blades,mark);
+        bool stone=mark.x<-.5;
+        float alpha=fade*(stone ? 1. : smoothstep(.16,.52,blade.a));
+        vec3 facet=cross(dFdx(point),dFdy(point));
+        if(alpha<.1) discard;
+        vec3 n=stone ? normalize(facet)*sign(facet.y) : vec3(0.,1.,0.);
+        float direct=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n);
+        vec3 colour=stone ? tint : mix(tint*(.68+.64*blade.r),vec3(.77,.64,.38),blade.g);
+        colour*=.47+.78*smoothstep(0.,.72,mark.y);
+        colour*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6],vec3(.80,.72,.50),direct,n.y,.12,dot(n,sunDir));
+        gl_FragColor=vec4(air(colour,point,1.),alpha);
+      }`}));
+  mesh.name='ground cover';
+  mesh.layers.set(1);
+  mesh.frustumCulled=false;
+  return mesh;
+}
+
 // Bushes as instanced cards. The vertex shader reads the aerial photo and drops those where nothing grows.
 function* scrub(T,coast,fine,pixelHeight) {
   // Trade overlapping cards for more roots at the same triangle budget.
@@ -4599,10 +4700,13 @@ function* scrub(T,coast,fine,pixelHeight) {
   geometry.setAttribute('bush',new T.InstancedBufferAttribute(laid,4));
   geometry.setAttribute('grade',new T.InstancedBufferAttribute(slopes,2));
   geometry.instanceCount=n;
-  const bushes=new T.Mesh(geometry,new T.ShaderMaterial({uniforms:{...coast.material.uniforms,pixelHeight,sprig:{value:scrub.twig??=twig(T)}},side:T.DoubleSide,alphaToCoverage:true,vertexShader:`
+  const local=coast.material.uniforms;
+  const coverUniforms={...local,roadMask:local.roadMask??local.ortho,hasYards:{value:local.roadMask ? 1 : 0}};
+  const bushes=new T.Mesh(geometry,new T.ShaderMaterial({uniforms:{...coverUniforms,pixelHeight,sprig:{value:scrub.twig??=twig(T)}},side:T.DoubleSide,alphaToCoverage:true,vertexShader:`
       attribute vec4 bush;
       attribute vec2 grade;
-      uniform sampler2D ortho;
+      uniform sampler2D ortho,roadMask;
+      uniform float hasYards;
       uniform vec4 bedFrame;
       uniform float mapped, tide, pixelHeight;
       varying vec3 point, axis, tint, within;
@@ -4623,6 +4727,10 @@ function* scrub(T,coast,fine,pixelHeight) {
         float pixels=.5*size*pixelHeight*projectionMatrix[1][1]/max(.1,-eye.z);
         clear=smoothstep(vec2(.85,2.),vec2(2.,7.),vec2(pixels));
         if(size<.08 || clear.x<=0.) return;
+        if(hasYards>.5){
+          vec3 lot=textureLod(roadMask,clamp(.5+bush.xz/1600.,0.,1.),0.).rgb;
+          if(max(lot.r,lot.b)>.25) return;
+        }
         float turn=bush.w*47., c=cos(turn), s=sin(turn);
         vec3 lump=position*(1.+.20*sin(position.yzx*2.7+bush.w*31.)+.14*sin(position.zxy*3.9-bush.w*57.));
         lump.xz=mat2(c,s,-s,c)*lump.xz;
@@ -4659,6 +4767,7 @@ function* scrub(T,coast,fine,pixelHeight) {
   bushes.frustumCulled=false;
   // Only the main camera draws layer 1, so the bushes are missing from the mirror of the water.
   bushes.layers.set(1);
+  bushes.add(groundCover(T,geometry,coverUniforms));
   return bushes;
 }
 
