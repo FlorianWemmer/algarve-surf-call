@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T19:46:42Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 273,
+ "ok": 1,
+ "total": 1,
+ "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-cf4efb83 ok",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}
