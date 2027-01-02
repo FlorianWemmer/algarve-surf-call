@@ -2,41 +2,37 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:32:27Z",
- "beat": "2027-01-02T13:40:01Z",
- "free_gb": 210,
- "gpu_now": 48,
+ "beat": "2027-01-02T13:40:39Z",
+ "free_gb": 207,
+ "gpu_now": 0,
  "gpu_10min": 33,
  "hold": null,
  "running": [
   {
-   "id": "000-0102-strip-film2",
-   "since": "2027-01-02T13:38:22Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-striplip-4",
-   "since": "2027-01-02T13:39:05Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-wedge-one-now-fp",
    "since": "2027-01-02T13:39:25Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "commit",
+   "done": 17,
    "total": 17,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-one-white1",
+   "since": "2027-01-02T13:40:35Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
+  {
+   "id": "000-0102-strip-film2",
+   "up": 0,
+   "parts": 23
+  },
   {
    "id": "0102-wedge-one-main-fp",
    "up": 74,
@@ -291,6 +287,16 @@
    "id": "0102-smooth-base",
    "up": 0,
    "parts": 4
+  },
+  {
+   "id": "0102-striplip-4",
+   "up": 0,
+   "parts": 12
+  },
+  {
+   "id": "0102-shade-dbg1",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
