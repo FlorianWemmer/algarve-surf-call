@@ -60,7 +60,8 @@ export function createOutline(T) {
 
 // The upper side as a height over the trough, 1 at the crest, for unfolded(): by place, -2 to 3 heights ahead, and by row of age
 // (warp() from -1.5 in 64 steps over 4), one block for each strength of 0, .40, .45, .63, .82 and 1. Where the lip hangs over, its top counts.
-// From the break on every row reaches 1: how high a broken wave still is, unfolded() says, and the net's own fall would count twice.
+// Every row reaches 1: how high a wave is at any moment, unfolded() says. The net's own growth before the throw and its fall after the
+// break would count twice.
 export function bakeHeight() {
   const {N,K,V0,DV,L,Q}=NET, width=128, ages=64, strengths=[0,L[1],L[2],...[1,2,3].map(i=>L[2]+(1-L[2])*i/3)], fine=400, data=new Float32Array(width*ages*strengths.length);
   const steps=Array.from({length:fine},(_,n)=>{ const u=FROM+(TO-FROM)*n/(fine-1), i=Math.min(N-4,Math.floor(u)); return [i,basis(u-i)]; });
@@ -79,8 +80,8 @@ export function bakeHeight() {
         if (was) for (let m=Math.max(0,Math.ceil(Math.min(was[0],c)));m<=Math.min(width-1,Math.max(was[0],c));m++) data[from+m]=Math.max(data[from+m],was[1]+(y-was[1])*(Math.abs(c-was[0])<1e-9 ? 0 : (m-was[0])/(c-was[0])));
         was=[c,y];
       }
-      const age=-1.5+4*r/(ages-1);
-      if (age>=-.03) { const top=Math.max(...data.subarray(from,from+width)); for (let m=0;m<width;m++) data[from+m]/=top; }
+      const top=Math.max(...data.subarray(from,from+width));
+      for (let m=0;m<width;m++) data[from+m]/=top;
       data[from]=data[from] || data[from+1];
     }
   });

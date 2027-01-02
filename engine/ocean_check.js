@@ -1467,11 +1467,11 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     assert.ok(down(.5)>.03 && down(.5)<.09 && down(1)>.14 && down(1)<.27,`age ${age}, hardness ${P}: ${down(.5).toFixed(3)} and ${down(1).toFixed(3)} H behind the crest`);
     for (let i=top;i<N;i++) assert.ok(line[i+1].y<line[i].y+2e-3,`a hill ahead of the face at ${line[i].x.toFixed(2)} H, age ${age}, hardness ${P}`);
   }
-  // The table unfolded() reads: between trough and crest everywhere, and as high as the crest in every row from the break on
+  // The table unfolded() reads: every row reaches from the trough to the crest
   const {data,width,height}=page.bakeHeight(), value=h=>2**((h>>10&31)-15)*(1+(h&1023)/1024), blocks=height/64;
   for (let r=0;r<height;r++) {
     let top=0; for (let c=0;c<width;c++) top=Math.max(top,value(data[4*(r*width+c)]));
-    assert.ok(top<1.001 && top>(-1.5+4*(r%64)/63>=0 ? .999 : .84),`row ${r%64} of block ${Math.floor(r/64)} of ${blocks} reaches ${top.toFixed(3)}`);
+    assert.ok(top<1.001 && top>.999,`row ${r%64} of block ${Math.floor(r/64)} of ${blocks} reaches ${top.toFixed(3)}`);
   }
 }
 // The rows ahead of a throwing crest (onCrest(), overturnRows)
