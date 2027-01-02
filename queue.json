@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:28:44Z",
+ "updated": "2027-01-02T10:29:24Z",
  "disk_free_gb": 112,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:28:44Z",
+   "beat": "2027-01-02T10:29:24Z",
    "free_gb": 112,
-   "gpu_now": 69,
-   "gpu_10min": 44,
+   "gpu_now": 41,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
@@ -35,22 +35,22 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-lip-base-lab",
-   "since": "2027-01-02T10:27:17Z",
+   "id": "0102-wedge-labs2",
+   "since": "2027-01-02T10:28:03Z",
    "stage": "pictures",
-   "done": 3,
-   "total": 4,
+   "done": 6,
+   "total": 51,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-wedge-labs2",
-   "since": "2027-01-02T10:28:03Z",
+   "id": "0102-sealight-diag1",
+   "since": "2027-01-02T10:28:50Z",
    "stage": "pictures",
-   "done": 1,
-   "total": 51,
-   "large": false,
+   "done": 0,
+   "total": 103,
+   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
@@ -58,6 +58,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T10:28:59Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 102,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 6, adapter apple/metal-3",
+   "failed": null,
+   "parts": 4,
+   "uploaded": true,
+   "commit": "8f1ab7ba8dbeb78792d67d11da7a7fbce843113f",
+   "id": "0102-lip-base-lab"
+  },
   {
    "at": "2027-01-02T10:28:19Z",
    "worker": "mac-metal-ae13",
@@ -564,19 +577,6 @@
    "uploaded": true,
    "commit": "65fcb9ca8d674accdcd32155128ea6ed5800a702",
    "id": "000-0-1-0040-lip-flight"
-  },
-  {
-   "at": "2027-01-02T00:38:16Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 290,
-   "ok": 3,
-   "total": 3,
-   "result": "3/3 ok, JOBS 6, adapter apple/metal-3, render mean 51.2 s",
-   "failed": null,
-   "parts": 34,
-   "uploaded": true,
-   "commit": "58d829b380574341b213d9c5e88a188db219aab9",
-   "id": "000-0-1-0040-critic-mid"
   }
  ]
 }
