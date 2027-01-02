@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:43:46Z",
+ "beat": "2027-01-02T17:44:20Z",
  "free_gb": 160,
- "gpu_now": 82,
- "gpu_10min": 40,
+ "gpu_now": 59,
+ "gpu_10min": 42,
  "hold": null,
  "running": [
   {
    "id": "0102-crater-next5b",
    "since": "2027-01-02T17:41:46Z",
-   "stage": "pictures",
+   "stage": "checks",
    "done": 7,
    "total": 7,
    "large": false,
@@ -21,7 +21,7 @@
    "id": "0102-camera-under3",
    "since": "2027-01-02T17:41:49Z",
    "stage": "pictures",
-   "done": 39,
+   "done": 47,
    "total": 47,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-veil-gate12",
    "since": "2027-01-02T17:41:52Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 19,
    "total": 66,
    "large": true,
    "exclusive": false
@@ -38,8 +38,8 @@
   {
    "id": "0102-closeout-lobes-check",
    "since": "2027-01-02T17:43:37Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
@@ -47,18 +47,13 @@
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-77",
-   "up": 0,
-   "parts": 5
-  },
-  {
    "id": "000-0102-strip-78",
    "up": 0,
    "parts": 1
   },
   {
    "id": "0102-crater-crumble3",
-   "up": 18,
+   "up": 34,
    "parts": 59
   },
   {

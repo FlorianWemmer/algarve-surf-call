@@ -1,18 +1,18 @@
 # Render farm
 
-Written 2027-01-02 17:43 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:44 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:43 | 160 GB | 82 %, 40 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:44 | 160 GB | 59 %, 42 % | working |
 
 ## Running (4)
 
-- **0102-crater-next5b** 7 of 7, pictures, since 17:41, mac-metal-ae13
-- **0102-camera-under3** 39 of 47, pictures, since 17:41, mac-metal-ae13
-- **0102-veil-gate12** 2 of 66 LARGE, pictures, since 17:41, mac-metal-ae13
-- **0102-closeout-lobes-check** 0 of 1, pictures, since 17:43, mac-metal-ae13
+- **0102-crater-next5b** 7 of 7, checks, since 17:41, mac-metal-ae13
+- **0102-camera-under3** 47 of 47, pictures, since 17:41, mac-metal-ae13
+- **0102-veil-gate12** 19 of 66 LARGE, pictures, since 17:41, mac-metal-ae13
+- **0102-closeout-lobes-check** 1 of 1, checks, since 17:43, mac-metal-ae13
 
 ## Waiting (3), in order
 
@@ -22,9 +22,8 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0102-strip-77: 0 of 5 parts
 - 000-0102-strip-78: 0 of 1 parts
-- 0102-crater-crumble3: 18 of 59 parts
+- 0102-crater-crumble3: 34 of 59 parts
 - 0102-strip-51: 0 of 17 parts
 - 0102-one-white-check4: 0 of 1 parts
 - 0102-crater-who1: 0 of 2 parts
@@ -142,7 +141,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 000-0102-strip-78 | 01-02 17:43 | 71 s | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-smooth-stay4 | 01-02 17:43 | 3 min | check: gpu/0102-smooth-stay ok | not yet |
 | 0102-white-heap5 | 01-02 17:43 | 0 s | withdrawn before it started | not yet |
-| 000-0102-strip-77 | 01-02 17:41 | 95 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.0 s | not yet |
+| 000-0102-strip-77 | 01-02 17:41 | 95 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.0 s | yes |
 | 0102-veil-check12 | 01-02 17:41 | 117 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-main ok | not yet |
 | 0102-lip-streaks1 | 01-02 17:41 | 95 s | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | not yet |
 | 0102-white-heap4 | 01-02 17:41 | 4 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | not yet |
