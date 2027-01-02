@@ -671,7 +671,13 @@ const lipGrow=P=>lipThrow.grow[0]+lipThrow.grow[1]*P;
 // stands .17 H ahead at vertical; where the tip leaves it is lipThrow.lead ahead and below.
 // Only the section about to throw stands upright (the lead's iPhone frames of r7f, 1 Jan 2027: one upright band the
 // whole length of the unbroken crest, a curb, where photos show a sloped shoulder). In time: the face stands vertical
-// at the throw's age 0, so it turns from the sea's own face over the last rise of it before. Along the crest: from
+// at the throw's age 0, so it turns from the sea's own face over the last rise of it before. rise 1: from 45 degrees to vertical
+// takes 1.2 sqrt(H/g), .67 of the throw's time (lipThrow above: 2.7 to 2.9 from 45 degrees to the landing), and along a
+// peeling crest the shoulder steepens over 1.3 to 1.5 H: 45 degrees 1.3 H ahead of the breaking point, 60 at .6, 75 at
+// .25, vertical at 0 (barrel-reference R2, the tank with the peel). With rise .4 the face went from the sea's own 25 to
+// 90 degrees within .6 H along the crest, and the turned section's trough (.2 H under the sea at rest) stood in front
+// of an unturned shoulder: a crater at every breaking point with a hard rim where they met (Florian and the cinema
+// critic, 1 Jan 2027: Zavial, 000-2206 frames 280-300; the shoulder task force's part-ID films). Along the crest: from
 // the peel on to near[0] H ahead of it, gone by near[1] H; beyond, the shoulder keeps the sea's own steepening face.
 // Ahead of the peel is the age still to come over the rate at which it runs along the crest (the age .05 m on);
 // quick is the least of that rate, in throw times per H. At Amado 16:30 the throw's age is within .3 of 0 over 60 m
@@ -682,7 +688,7 @@ const lipGrow=P=>lipThrow.grow[0]+lipThrow.grow[1]*P;
 // a plunging face stays concave all the way down, at a tenth, a quarter and half its height 30 to 45, 50 to 65 and
 // 75 to 90 degrees (the lead): with the wall back under the crest its trough lies .4 to .55 H ahead, short of the
 // landing (.71 to .77).
-const overturnFoot={r:.55,soft:.12,vary:.06,taper:[.25,.75],run:.9,rise:.4,near:[.8,1.8],quick:.15,tight:.1};
+const overturnFoot={r:.55,soft:.12,vary:.06,taper:[.25,.75],run:.9,rise:1,near:[.8,1.8],quick:.15,tight:.1};
 const faceNose=[.17,.10];
 function lipAge(P,sec,H) {
   const T=lipTime(P), grow=lipGrow(P), s=sec/Math.sqrt(Math.max(.1,H)/9.81)+.5*T;
