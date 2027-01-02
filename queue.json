@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T20:32:20Z",
+ "updated": "2027-01-02T20:32:54Z",
  "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:32:20Z",
+   "beat": "2027-01-02T20:32:54Z",
    "free_gb": 165,
-   "gpu_now": 29,
+   "gpu_now": 16,
    "gpu_10min": 21,
    "hold": null
   }
@@ -25,20 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-white-gap22",
-   "since": "2027-01-02T20:30:04Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-crest19",
    "since": "2027-01-02T20:31:23Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 11,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -57,7 +47,7 @@
   {
    "id": "0102-power-tally0",
    "since": "2027-01-02T20:32:15Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 6,
    "large": false,
@@ -65,9 +55,35 @@
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-crater-people",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:32:45Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 161,
+   "ok": 8,
+   "total": 8,
+   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "0e68d44c1f08254a91d3d7335cac2f1fc7dc3a1f",
+   "id": "0102-white-gap22"
+  },
   {
    "at": "2027-01-02T20:32:09Z",
    "worker": "mac-metal-ae13",
@@ -608,20 +624,6 @@
    "here": true,
    "commit": "a0d266976b3f566426c4803ed1134b2af8cfed52",
    "id": "0102-veil-crest8"
-  },
-  {
-   "at": "2027-01-02T20:11:19Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 130,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 14.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "7bd2904e06ac0d40e7025986329cdf813a9c4b2a",
-   "id": "0102-lip-edgefilm14"
   }
  ]
 }
