@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:10 | 205 GB | 27 %, 52 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:10 | 205 GB | 86 %, 55 % | working |
 
 ## Running (1)
 
-- **000-0102-white-time** 34 of 38, pictures, since 14:00, mac-metal-ae13, exclusive
+- **000-0102-white-time** 36 of 38, pictures, since 14:00, mac-metal-ae13, exclusive
 
-## Waiting (9), in order
+## Waiting (10), in order
 
 1. 000-0102-strip-13: 4 pictures
 2. 0102-white-gate2: 72 pictures LARGE
@@ -20,8 +20,9 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 5. 0102-strip-13b: 7 pictures
 6. 0102-crater-tally2: 12 pictures
 7. 0102-sealight-w5: 4 pictures
-8. 0102-wedge-one-white: 16 pictures
-9. 0102-sealight-w6: 4 pictures
+8. 0102-power-body1: 8 pictures
+9. 0102-wedge-one-white: 16 pictures
+10. 0102-sealight-w6: 4 pictures
 
 ## Pictures going up
 
