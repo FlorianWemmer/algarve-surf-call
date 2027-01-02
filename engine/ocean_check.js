@@ -947,7 +947,8 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
       // A wall starts again only where the section before has peeled as far as the bed allows
       if (lineup.wall) for (let i=1;i<starts.length;i++) assert(starts[i]-starts[i-1]>=.8*(made.far+bars.lead)/(1.25*made.slope),`${id}: starts at ${starts.map(x=>x.toFixed(0))}, the steepest section peels ${((made.far+bars.lead)/(1.25*made.slope)).toFixed(0)} m`);
       else {
-        // Only at peaks of the plan: neither the sway of the pace nor the rounding starts a wave
+        // Only at peaks of the plan, not from the sway of the pace or the rounding. Three, not two: at this peel angle a break does not
+        // reach the next peak, 48 m away, before the wave breaks there by itself
         assert(starts.length<=3 && starts.every(x=>made.starts(wave).some(p=>Math.abs(p.x-x)<=6)),`${id}: ${starts.length} starts in 120 m at ${starts.map(x=>x.toFixed(0))}`);
         begun.push(starts.length);
       }
