@@ -559,3 +559,6 @@ date,time,spot,surfers,source,sees,face_m,surface
 2027-01-01,15:05,luz-beach,12,live blind,0.25,,glassy
 2027-01-01,16:42,arrifana,10,live blind,0.8,2.0,clean
 2027-01-01,16:47,meia-praia,0,live blind,0.4,0.4,glassy
+2027-01-02,12:51,arrifana,9,live blind,0.8,,textured
+2027-01-02,12:55,luz-beach,0,live blind,0.5,0.7,textured
+2027-01-02,12:58,meia-praia,0,live blind,0.4,0.4,smooth
