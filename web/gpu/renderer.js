@@ -796,6 +796,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
       recording().copyTextureToTexture({texture:finished?.gpu ?? surface(null).colour},{texture:entry.gpu},size);
     },
     // The first columns of a small picture of numbers, a picture or two later. While they are on their way nobody asks again.
+    grab(t,columns,buffer,offset) { const {colour,height}=surface(t); recording().copyTextureToBuffer({texture:colour},{buffer,offset,bytesPerRow:16*columns},[columns,height]); },
     read(t,columns,then) {
       if (reading) return;
       const {colour,height}=surface(t), bytesPerRow=256*Math.ceil(columns*16/256), size=bytesPerRow*height;
