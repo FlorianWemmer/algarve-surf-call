@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T17:37:36Z",
- "disk_free_gb": 149,
+ "updated": "2027-01-02T17:38:12Z",
+ "disk_free_gb": 148,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T17:37:36Z",
-   "free_gb": 149,
-   "gpu_now": 0,
-   "gpu_10min": 29,
+   "beat": "2027-01-02T17:38:12Z",
+   "free_gb": 148,
+   "gpu_now": 79,
+   "gpu_10min": 27,
    "hold": null
   }
  ],
@@ -35,39 +35,27 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-smooth-stay3",
-   "since": "2027-01-02T17:37:10Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
+   "id": "0102-camera-under2",
+   "since": "2027-01-02T17:37:33Z",
+   "stage": "pictures",
+   "done": 14,
+   "total": 47,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-camera-under2",
-   "since": "2027-01-02T17:37:33Z",
-   "stage": "prepare",
+   "id": "0102-white-heap4",
+   "since": "2027-01-02T17:37:36Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 46,
+   "total": 25,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
-  {
-   "id": "0102-white-heap4",
-   "kind": "pictures",
-   "total": 25,
-   "pictures": 22,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  }
- ],
+ "waiting": [],
  "uploading": [
   {
    "id": "000-0102-strip-76",
@@ -77,7 +65,7 @@
   },
   {
    "id": "0102-veil-real8",
-   "up": 14,
+   "up": 31,
    "parts": 63,
    "worker": "mac-metal-ae13"
   },
@@ -706,6 +694,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-smooth-stay3",
+   "up": 0,
+   "parts": 13,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -713,6 +707,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T17:37:37Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 27,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s",
+   "failed": null,
+   "parts": 13,
+   "uploaded": false,
+   "id": "0102-smooth-stay3"
+  },
   {
    "at": "2027-01-02T17:37:30Z",
    "worker": "mac-metal-ae13",
@@ -1192,19 +1198,6 @@
    "parts": 8,
    "uploaded": false,
    "id": "0102-crater-next5"
-  },
-  {
-   "at": "2027-01-02T17:21:57Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 47,
-   "ok": 17,
-   "total": 17,
-   "result": "17/17 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "3a4b75713fa5d2c57d175c4cb22707788df8ace8",
-   "id": "000-sealight-edge3"
   }
  ]
 }

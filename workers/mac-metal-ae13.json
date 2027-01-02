@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:37:36Z",
- "free_gb": 149,
- "gpu_now": 0,
- "gpu_10min": 29,
+ "beat": "2027-01-02T17:38:12Z",
+ "free_gb": 148,
+ "gpu_now": 79,
+ "gpu_10min": 27,
  "hold": null,
  "running": [
   {
@@ -27,20 +27,20 @@
    "exclusive": false
   },
   {
-   "id": "0102-smooth-stay3",
-   "since": "2027-01-02T17:37:10Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
+   "id": "0102-camera-under2",
+   "since": "2027-01-02T17:37:33Z",
+   "stage": "pictures",
+   "done": 14,
+   "total": 47,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-camera-under2",
-   "since": "2027-01-02T17:37:33Z",
-   "stage": "prepare",
+   "id": "0102-white-heap4",
+   "since": "2027-01-02T17:37:36Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 46,
+   "total": 25,
    "large": false,
    "exclusive": false
   }
@@ -53,7 +53,7 @@
   },
   {
    "id": "0102-veil-real8",
-   "up": 14,
+   "up": 31,
    "parts": 63
   },
   {
@@ -575,6 +575,11 @@
    "id": "0102-camera-under1",
    "up": 0,
    "parts": 2
+  },
+  {
+   "id": "0102-smooth-stay3",
+   "up": 0,
+   "parts": 13
   },
   {
    "id": "c2-check",
