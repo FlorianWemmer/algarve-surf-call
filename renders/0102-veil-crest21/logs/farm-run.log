@@ -1,0 +1,100 @@
+[20:42:03] 29 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest21
+[20:42:03] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:42:03] start translate-v (translate 5231ac334a52)
+[20:42:03] start translate-base (translate ae05635e9a8b)
+[20:42:03] start translate-vfour (translate 8064cdffc594)
+[20:42:11] build 5231ac334a52 (5231ac334a52d8412e02e0b9ac08d7adfa69c014): page
+[20:42:11] build 8064cdffc594 (8064cdffc594cea7868918c2b68700683a0e8c7f): page
+[20:42:16] translate-base: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:42:16] translate-vfour: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:42:16] translate-v: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:42:20] start base-famado (render ae05635e9a8b)
+[20:42:27] start base-frocha (render ae05635e9a8b)
+[20:42:27] start base-fmeia (render ae05635e9a8b)
+[20:42:28] start base-w-amado-phone (render ae05635e9a8b)
+[20:42:33] translate-base: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:42:39] taken base-famado 19.5s, counts when the translation has its 44 programs
+[20:42:39] start v-meia1 (render 5231ac334a52)
+[20:42:40] translate-vfour: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:42:43] not yet: v-meia1 lacks a shader of the guess, taken again
+[20:42:43] start vfour-famado (render 8064cdffc594)
+[20:42:44] taken base-fmeia 16.7s, counts when the translation has its 44 programs
+[20:42:44] start vfour-frocha (render 8064cdffc594)
+[20:42:46] taken base-frocha 19.3s, counts when the translation has its 44 programs
+[20:42:46] start vfour-fmeia (render 8064cdffc594)
+[20:42:47] done translate-base 35.8s (1/29) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:42:47] done base-famado 19.5s (2/29)
+[20:42:47] done base-fmeia 16.7s (3/29)
+[20:42:47] done base-frocha 19.3s (4/29)
+[20:42:47] ae05635e9a8b: 3 pictures of the guess count
+[20:42:47] done translate-vfour 35.8s (5/29) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:42:57] taken base-w-amado-phone 28.1s, counts when the translation has its 44 programs
+[20:42:57] done base-w-amado-phone 28.1s (6/29)
+[20:42:57] ae05635e9a8b: 1 pictures of the guess count
+[20:42:58] start base-fzavial (render ae05635e9a8b)
+[20:42:58] translate-v: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:43:00] taken vfour-famado 16.7s, counts when the translation has its 44 programs
+[20:43:00] done vfour-famado 16.7s (7/29)
+[20:43:00] 8064cdffc594: 1 pictures of the guess count
+[20:43:00] start v-meia2 (render 5231ac334a52)
+[20:43:01] taken vfour-frocha 16.8s, counts when the translation has its 44 programs
+[20:43:01] done vfour-frocha 16.8s (8/29)
+[20:43:01] 8064cdffc594: 1 pictures of the guess count
+[20:43:01] start v-meia4 (render 5231ac334a52)
+[20:43:01] start v-meia1 (render 5231ac334a52)
+[20:43:04] taken vfour-fmeia 17.4s, counts when the translation has its 44 programs
+[20:43:04] done vfour-fmeia 17.4s (9/29)
+[20:43:04] 8064cdffc594: 1 pictures of the guess count
+[20:43:04] start v-luz2 (render 5231ac334a52)
+[20:43:05] taken v-meia2 5.2s, counts when the translation has its 44 programs
+[20:43:05] start v-luz4 (render 5231ac334a52)
+[20:43:06] taken v-meia4 5.9s, counts when the translation has its 44 programs
+[20:43:06] start v-salema05 (render 5231ac334a52)
+[20:43:08] taken v-luz4 2.9s, counts when the translation has its 44 programs
+[20:43:08] start v-mos2 (render 5231ac334a52)
+[20:43:08] taken v-meia1 7.2s, counts when the translation has its 44 programs
+[20:43:08] start v-bordeira4 (render 5231ac334a52)
+[20:43:08] taken v-salema05 1.9s, counts when the translation has its 44 programs
+[20:43:08] start v-arr (render 5231ac334a52)
+[20:43:10] done translate-v 58.1s (10/29) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:43:10] done v-meia2 5.2s (11/29)
+[20:43:10] done v-meia4 5.9s (12/29)
+[20:43:10] done v-luz4 2.9s (13/29)
+[20:43:10] done v-meia1 7.2s (14/29)
+[20:43:10] done v-salema05 1.9s (15/29)
+[20:43:10] 5231ac334a52: 5 pictures of the guess count
+[20:43:10] taken v-mos2 1.8s, counts when the translation has its 44 programs
+[20:43:10] done v-mos2 1.8s (16/29)
+[20:43:10] 5231ac334a52: 1 pictures of the guess count
+[20:43:10] start v-salema15 (render 5231ac334a52)
+[20:43:10] taken v-bordeira4 1.9s, counts when the translation has its 43 programs
+[20:43:10] done v-bordeira4 1.9s (17/29)
+[20:43:10] 5231ac334a52: 1 pictures of the guess count
+[20:43:10] start v-famado (render 5231ac334a52)
+[20:43:10] done base-fzavial 12.8s (18/29)
+[20:43:10] start v-frocha (render 5231ac334a52)
+[20:43:12] done v-salema15 2s (19/29)
+[20:43:12] start v-fmeia (render 5231ac334a52)
+[20:43:13] taken v-arr 4.4s, counts when the translation has its 44 programs
+[20:43:13] done v-arr 4.4s (20/29)
+[20:43:13] 5231ac334a52: 1 pictures of the guess count
+[20:43:13] start v-fzavial (render 5231ac334a52)
+[20:43:13] taken v-luz2 9.1s, counts when the translation has its 44 programs
+[20:43:13] done v-luz2 9.1s (21/29)
+[20:43:13] 5231ac334a52: 1 pictures of the guess count
+[20:43:13] start v-w-amado-phone (render 5231ac334a52)
+[20:43:15] done v-famado 5.2s (22/29)
+[20:43:15] start v-cor3.7 (render 5231ac334a52)
+[20:43:16] done v-frocha 5.4s (23/29)
+[20:43:16] start v-cor4.15 (render 5231ac334a52)
+[20:43:16] done v-fmeia 4s (24/29)
+[20:43:16] start v-cor4.6 (render 5231ac334a52)
+[20:43:18] done v-fzavial 4.9s (25/29)
+[20:43:21] done v-cor4.15 5s (26/29)
+[20:43:21] done v-cor3.7 5.5s (27/29)
+[20:43:22] done v-cor4.6 6.3s (28/29)
+[20:43:31] done v-w-amado-phone 18s (29/29)
+[20:44:01] metrics.js: 26 pictures in 28 s: /Users/flo/surf-gpu-work/out/0102-veil-crest21/metrics.json
+[20:44:10] sheet.js: sheets in 8.1 s
+[20:44:17] lossless.js: 28 pictures (0 as differences) 73.7 -> 29.9 MB (40.6 %), pixels checked, in 6.5 s
+[20:44:17] 29 of 29 ok in 135 s: /Users/flo/surf-gpu-work/out/0102-veil-crest21/results.json

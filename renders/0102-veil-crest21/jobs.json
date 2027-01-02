@@ -1,0 +1,333 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 900,
+  "hide": "riders,people"
+ },
+ "note": "Veil: soft crests v, final state, with flicker against its own ideal and other beaches",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "keep": true,
+   "name": "translate-v"
+  },
+  {
+   "type": "translate",
+   "build": "ae05635e9a8bcafc158aef2a13d285cb232b794c",
+   "keep": true,
+   "name": "translate-base"
+  },
+  {
+   "type": "translate",
+   "build": "8064cdffc594cea7868918c2b68700683a0e8c7f",
+   "keep": true,
+   "name": "translate-vfour"
+  },
+  {
+   "name": "v-meia1",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.0,
+   "out": "v/meia1.png"
+  },
+  {
+   "name": "v-meia2",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "out": "v/meia2.png"
+  },
+  {
+   "name": "v-meia4",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 4.0,
+   "out": "v/meia4.png"
+  },
+  {
+   "name": "v-luz2",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "v/luz2.png"
+  },
+  {
+   "name": "v-luz4",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 4.0,
+   "out": "v/luz4.png"
+  },
+  {
+   "name": "v-salema05",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "salema?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.5,
+   "out": "v/salema05.png"
+  },
+  {
+   "name": "v-mos2",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "v/mos2.png"
+  },
+  {
+   "name": "v-bordeira4",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "out": "v/bordeira4.png"
+  },
+  {
+   "name": "v-arr",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.92,
+   "film": {
+    "frames": 8,
+    "step": 120,
+    "keep": true
+   },
+   "out": "v/arr.png"
+  },
+  {
+   "name": "v-cor3.7",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 3.7,
+   "out": "v/cor3.7.png"
+  },
+  {
+   "name": "v-cor4.15",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.15,
+   "out": "v/cor4.15.png"
+  },
+  {
+   "name": "v-cor4.6",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "out": "v/cor4.6.png"
+  },
+  {
+   "name": "v-salema15",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "salema?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.2,
+   "out": "v/salema12.png"
+  },
+  {
+   "name": "base-famado",
+   "build": "ae05635e9a8bcafc158aef2a13d285cb232b794c",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "base/famado.png"
+  },
+  {
+   "name": "v-famado",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "v/famado.png"
+  },
+  {
+   "name": "vfour-famado",
+   "build": "8064cdffc594cea7868918c2b68700683a0e8c7f",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.74,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "vfour/famado.png"
+  },
+  {
+   "name": "base-frocha",
+   "build": "ae05635e9a8bcafc158aef2a13d285cb232b794c",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "base/frocha.png"
+  },
+  {
+   "name": "v-frocha",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.74,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "v/frocha.png"
+  },
+  {
+   "name": "vfour-frocha",
+   "build": "8064cdffc594cea7868918c2b68700683a0e8c7f",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.74,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "vfour/frocha.png"
+  },
+  {
+   "name": "base-fmeia",
+   "build": "ae05635e9a8bcafc158aef2a13d285cb232b794c",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.6,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "base/fmeia.png"
+  },
+  {
+   "name": "v-fmeia",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.6,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "v/fmeia.png"
+  },
+  {
+   "name": "vfour-fmeia",
+   "build": "8064cdffc594cea7868918c2b68700683a0e8c7f",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.6,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "vfour/fmeia.png"
+  },
+  {
+   "name": "base-fzavial",
+   "build": "ae05635e9a8bcafc158aef2a13d285cb232b794c",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "dpr": 2,
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "base/fzavial.png"
+  },
+  {
+   "name": "v-fzavial",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "dpr": 2,
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "v/fzavial.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 120,
+    "step": 50,
+    "keep": true
+   },
+   "name": "base-w-amado-phone",
+   "build": "ae05635e9a8bcafc158aef2a13d285cb232b794c",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "base/w-amado-phone.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 120,
+    "step": 50,
+    "keep": true
+   },
+   "name": "v-w-amado-phone",
+   "build": "5231ac334a52d8412e02e0b9ac08d7adfa69c014",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "v/w-amado-phone.png"
+  }
+ ]
+}
