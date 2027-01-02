@@ -573,6 +573,18 @@ assert.equal(boxesTouch({x:0,z:0,yaw:0,kind:0},{x:1.9,z:0,yaw:.6,kind:0},0),true
   for (let j=0;j<n;j++) for (let i=0;i<n;i++) { xyz.push(20*(i-4),60+slope*20*(i-4),-29+20*(j-4)); if (i<n-1 && j<n-1) { const k=j*n+i; tri.push(k,k+1,k+n,k+1,k+n+1,k+n); } }
   const drawn=()=>complete(indexHeights({attributes:{position:{array:xyz}},index:{array:tri}},20));
   const [road]=complete(roadRows([{points:[{x:3,z:-90},{x:3,z:30}],width:5.5}],drawn(),true)), area=()=>{ let sum=0; for (let i=0;i<tri.length;i+=3) { const [a,b,c]=[0,1,2].map(k=>3*tri[i+k]); sum+=(xyz[b]-xyz[a])*(xyz[c+2]-xyz[a+2])-(xyz[c]-xyz[a])*(xyz[b+2]-xyz[a+2]); } return sum; };
+  // The lookup finds the highest of all triangles over a place, in every cell.
+  const top=drawn();
+  for (let n=0;n<400;n++) {
+    const x=-20+40*((n*.618)%1), z=-80+90*((n*.387)%1);
+    let y=-Infinity;
+    for (let i=0;i<tri.length;i+=3) {
+      const [a,b,c]=[0,1,2].map(k=>xyz.slice(3*tri[i+k],3*tri[i+k]+3)), d=(b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0]);
+      const B=((x-a[0])*(c[2]-a[2])-(z-a[2])*(c[0]-a[0]))/d, C=((z-a[2])*(b[0]-a[0])-(x-a[0])*(b[2]-a[2]))/d;
+      if (B>=0 && C>=0 && B+C<=1) y=Math.max(y,a[1]+B*(b[1]-a[1])+C*(c[1]-a[1]));
+    }
+    near(top(x,z),y,1e-6);
+  }
   const before=area();
   complete(gradeRoads(xyz,tri,[road],1.7));
   near(area(),before,1e-3);
