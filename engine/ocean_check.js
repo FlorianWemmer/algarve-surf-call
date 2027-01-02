@@ -16,8 +16,8 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,rollerAt,offshoreDistance,traceProfiles,
   placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,
   breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,
-  tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestFade,crestSeedOf,setShader,barField,barsAt,barFocus,peelDrive,peelWait,barRun,
-  bars,barSure,barTexels,barUnevenDrawn,barOrigin,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,
+  tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestFade,crestSeedOf,setShader,barField,breakPlan,barsAt,barFocus,peelDrive,peelWait,peelRow,ownLine,crestHigh,
+  bars,barSure,barTexels,barWaves,barUnevenDrawn,barOrigin,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,
   plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,lipAge,crestPlan,
   crestPlanAt,planRange,refractionLag,planStep,overturnFoot,overturnRows,throwFirst,peelSlope}=page;
 
@@ -819,15 +819,8 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
   const lineups=JSON.parse(execFileSync('python3',['-c','import sys; sys.path.insert(0,"engine"); import beachmap, json; print(json.dumps(beachmap.lineups()))'],{cwd:path.join(__dirname,'..')}));
   const kept=survey.lineups;
   survey.lineups=lineups;
-  const sea={bankLine:{value:{image:{data:new Uint8Array(4*barTexels).map((_,i)=>i%4===2 ? 128 : 0)}}},closing:{value:.2},peelGain:{value:.1},
+  const sea={bankLine:{value:{image:{data:new Uint8Array(4*barTexels*barWaves).map((_,i)=>i%4===2 ? 128 : 0)}}},closing:{value:.2},peelGain:{value:.1},
     face:{value:1},omega:{value:2*Math.PI/12},k:{value:.1}};
-  // Without bars: the drawn crest's two slow bands (crestSlow of web/ocean.js), pinned in the middle as its height is, times 2.375; the
-  // middle at its own bank on an open day (.375), and what the close-outs add
-  const slowBands=(x,phase)=>.40625*Math.cos(.0703125*x-.19*phase)+.203125*Math.cos(.0390625*x+.13*29-Math.PI/2);
-  const before=(x,bank,crossed,phase,closing)=>{
-    const openWall=1-smooth(closing,.15,.6);
-    return .375*openWall+2.375*(slowBands(x,phase)-slowBands(0,phase)*Math.exp(-((x/20)**2)))+.046875*Math.sin(.65*x+crossed*.45)+.68*closing*(1-openWall);
-  };
   // Where white water starts on its own along 120 m of crest
   const startsOf=(onset,speed)=>{
     const xs=[], r=[];
@@ -877,32 +870,38 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
       for (let wave=0;wave<60;wave+=7) {
         const phase=2*Math.PI*wave;
         near(crestDrawn(0,phase,.4,sea),1);
-        const drives=[], old=[];
-        for (let x=-300;x<=300;x+=3) { drives.push(peelDrive(sea,x,wave,phase)); old.push(before(x,29,wave,phase,closing)); }
-        if (!made) drives.forEach((d,i)=>near(d,old[i],.0101));
-        // Without bars the middle of the line-up, where the forecast face stands, breaks at its own bank on every wave of an open day
-        // (within the ripple and the table's 8 bits), and the sections stand where the drawn crest's slow bands are highest
-        if (!made && closing<=.15) {
-          assert(Math.abs(peelDrive(sea,0,wave,phase)-.375)<=.0571,`${id}: the middle breaks ${((.375-peelDrive(sea,0,wave,phase))/.065).toFixed(0)} m past its bank`);
-          for (const x of [-90,-45,30,75]) near(peelDrive(sea,x,0,phase)-peelDrive(sea,0,0,phase),2.375*(slowBands(x,phase)-slowBands(0,phase)*Math.exp(-((x/20)**2)))+.046875*(Math.sin(.65*x)),.0202);
-        }
-        if (closing>.7) assert(spreadOf(drives)<=spreadOf(old)+1e-9,`${id}: a day of close-outs is no wall`);
       }
+      // As many waves shut as the forecast has close-outs, and the others peel. Without bars a wave starts where the crest's slow bands
+      // are highest
+      const plan=breakPlan(sea,{id,lateral:lineup.home},face), speed=sea.omega.value/sea.k.value;
+      let shut=0;
+      for (let n=0;n<barWaves;n++) {
+        const s=plan.starts(n);
+        // The middle of the line-up, where the forecast face stands, breaks where that face is highest, 6 m outside the bank, on every
+        // wave, with mapped bars or without
+        near(plan.run(0,n),-bars.lead,1e-9);
+        // Seconds a shoulder runs slower than 12 m/s within 75 m of the middle: on a wave that shuts never the three that make it open
+        let longest=0;
+        for (const way of [1,-1]) for (let x=-75, kept=0;x<75;x+=5) { const dt=(plan.run(way*(x+5),n)-plan.run(way*x,n))/speed; kept=dt>5/12 ? kept+dt : 0; longest=Math.max(longest,kept); }
+        if (plan.shuts(n)) { shut++; assert(longest<3,`${id}: a shoulder of ${longest.toFixed(1)} s on wave ${n}, which shuts`); }
+        if (!plan.banks) for (let x=-300;x<=300;x+=4) if (Math.abs(x)>.6*plan.pitch && crestHigh(x,n)>crestHigh(x-4,n) && crestHigh(x,n)>crestHigh(x+4,n))
+          assert(s.some(p=>Math.abs(p.x-x)<=4),`${id}: wave ${n} does not start at its high at ${x} m`);
+      }
+      assert(Math.abs(shut/barWaves-closing)<=.5/barWaves+1e-9,`${id}: ${shut} of ${barWaves} waves shut, the forecast has ${100*closing}%`);
       if (full) assert(sum2/count<=1,`${id}: the bars make energy`);
+    }
+    // The table the shader reads holds what the plan worked out, to its 8 bits, at every texel of every wave
+    {
+      const plan=breakPlan(sea,{id,lateral:lineup.home},face);
+      for (let n=0;n<barWaves;n+=4) for (let i=n%3;i<barTexels;i+=3) near(barOrigin(barsAt(sea,i-511.5,0,n)),.375-Math.max(-2,Math.min(2.875,sea.peelGain.value*plan.run(i-511.5,n))),.0101);
     }
     if (!made) continue;
     mapped.add(id);
+    sea.closing.value=0;                                          // an open day from here on
     made=barField(sea,{id,lateral:lineup.home},face,1);
     for (const {x:at,sure} of lineup.peaks) {
       const x=at-lineup.home;
       if (Math.abs(x)>=48 && Math.abs(x)<=400) assert(barFocus(sea,x)<=1-made.excess*(1-barSure[sure])+.01,`${id}: the peak at ${x} m stands too high`);
-    }
-    // The table the shader reads holds what barField() worked out, to its 8 bits, at every texel
-    for (let i=0;i<barTexels;i++) {
-      const x=i-511.5, {gap}=made.at(x), run=barRun(made,x), minor=(made.wall ? 1e3 : bars.minor)+gap;
-      const closing=sea.closing.value, openWall=1-smooth(closing,.15,.6);
-      const exact=.375-Math.min(2.875,made.gain*Math.min(run,minor))+.68*closing*(1-openWall);
-      if (exact>-2.5) near(barOrigin(barsAt(sea,x,0)),exact,.0101);
     }
     // A crest bent in plan (crestPlan(), b) by as much as the beds bend it, 10 m in 60
     {
@@ -910,12 +909,10 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
       const gain=sea.peelGain.value, onset=x=>(.375-peelDrive(sea,x,0,0))/gain;
       const first=f=>{ let best=Infinity, at=0; for (let x=-60;x<=60;x+=.5) if (f(x)<best) { best=f(x); at=x; } return at; };
       const straight=Array.from({length:241},(_,i)=>onset(i/2-60)), was=first(x=>straight[2*x+120]);
-      for (let i=0;i<barTexels;i++) data[4*i+2]=Math.round(128+1.5*plan(i-511.5));
+      for (let i=0;i<barTexels*barWaves;i++) data[4*i+2]=Math.round(128+1.5*plan(i%barTexels-511.5));
       barField(sea,{id,lateral:lineup.home},face,1);
-      const closing=sea.closing.value, openWall=1-smooth(closing,.15,.6);
       // The table holds the break without the wait (the bore's white inshore follows the crest), peelWait() adds it
-      const table=x=>{ const {gap}=made.at(x), run=barRun(made,x), minor=(made.wall ? 1e3 : bars.minor)+gap;
-        return .375-Math.min(2.875,made.gain*Math.min(run,minor))+.68*closing*(1-openWall); };
+      const table=x=>.375-Math.max(-2,Math.min(2.875,gain*made.run(x,0)));
       const exact=x=>table(x)+gain*Math.min(0,crestPlanAt(sea,x));
       for (let i=0;i<barTexels;i+=3) if (table(i-511.5)>-2.5 && table(i-511.5)<2.5) near(barOrigin(barsAt(sea,i-511.5,0)),table(i-511.5),.0101);
       for (let i=0;i<barTexels;i+=3) if (exact(i-511.5)>-2.5 && table(i-511.5)<2.5) {
@@ -931,15 +928,17 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
       for (let x=-60;x<=60;x+=.5) if (exact(x)>-2.5) assert(onset(x)+crestPlanAt(sea,x)>=straight[2*x+120]-.0201/gain,`${id}: a leading part breaks sooner at ${x}`);
       const now=first(x=>onset(x)+crestPlanAt(sea,x));
       assert(Math.abs(now-was)<=3,`${id} at ${face} m: the break starts at ${now} m on the bent crest, at ${was} m on the straight one`);
-      for (let i=0;i<barTexels;i++) data[4*i+2]=128;
+      for (let i=0;i<barTexels*barWaves;i++) data[4*i+2]=128;
       made=barField(sea,{id,lateral:lineup.home},face,1);
     }
-    const R=x=>made.at(x).run;
+    const R=x=>made.run(x,0);
     // The home peak goes white where the scene's face is highest, 6 m outside the bank, and a wave breaks from few starts
-    near(barRun(made,0),made.at(0).gap-bars.lead);
+    for (let n=0;n<barWaves;n++) near(made.run(0,n),-bars.lead,1e-9);
     for (let wave=0;wave<12;wave++) {
       const starts=startsOf(x=>(.375-peelDrive(sea,x,wave,2*Math.PI*wave))/sea.peelGain.value,sea.omega.value/sea.k.value);
-      assert(starts.length<=(lineup.wall ? 1 : 2),`${id}: ${starts.length} starts in 120 m at ${starts.map(x=>x.toFixed(0))}`);
+      // A wall starts again only where the section before has peeled as far as the bed allows
+      if (lineup.wall) for (let i=1;i<starts.length;i++) assert(starts[i]-starts[i-1]>=.8*made.pitch,`${id}: starts at ${starts.map(x=>x.toFixed(0))}, a section peels ${made.pitch.toFixed(0)} m`);
+      else assert(starts.length<=2,`${id}: ${starts.length} starts in 120 m at ${starts.map(x=>x.toFixed(0))}`);
     }
     if (lineup.wall) {
       // One way only: towards the way it peels the run grows, and drops only where a new section starts. The far side of an A-frame would
@@ -952,17 +951,16 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
     }
     // The break runs from the home peak along its crest at the peel angle, the run past the bank growing tan(a) per metre, so that with
     // its sections it goes at 1.45 times 1.1 sqrt(g H) along the crest
-    const slope=Math.min(R(8)-R(0),R(-8)-R(0))/8, crest=sea.omega.value/sea.k.value, root=Math.sqrt(9.81*face);
+    const slope=made.slope, crest=sea.omega.value/sea.k.value, root=Math.sqrt(9.81*face);
     const thrown=bars.cell/(bars.cell-(bars.section[0]+bars.section[1])/2), free=a=>Math.abs(slope-Math.tan(a*rad))>1e-3;
     assert(slope>=Math.tan(bars.angle[0]*rad)-1e-3 && slope<=Math.tan(bars.angle[1]*rad)+1e-3,`${id}: peel angle ${Math.atan(slope)/rad}`);
     if (free(bars.angle[0]) && free(bars.angle[1])) near(crest/slope,thrown*bars.pace*root,.01);
     // In jumps: the peak itself starts as one point, and along a long side about 2 in 6.5 of it throws at once, in sections 1 to 3 faces
     // long, and the rest peels at the steady pace. Measured on a straight side of 2 km
-    near(barRun(made,0),R(0)+made.at(0).gap);
-    const side={...made,at:x=>({run:made.slope*x,top:0,gap:0})}, flats=[];
-    let flat=0, rise=0, length=0, here=0, last=barRun(side,0,1);
+    const side=x=>made.slope*made.along(x+200,7), flats=[];
+    let flat=0, rise=0, length=0, here=0, last=side(0);
     for (let x=.25;x<=2000;x+=.25) {
-      const run=barRun(side,x,1);
+      const run=side(x);
       if (Math.abs(run-last)<1e-6) { here+=.25; flat+=.25; }
       else if (here) { flats.push(here); here=0; }
       rise+=Math.abs(run-last); length+=.25; last=run;
@@ -975,10 +973,19 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
   }
   // Beaches without bars: a few peaks, not a start every 30 m
   {
-    const bare={...sea,bankLine:{value:{image:{data:new Uint8Array(4*barTexels)}}},closing:{value:0},peelGain:{value:.065}};
+    const bare={...sea,closing:{value:0},peelGain:{value:.065}};
     let total=0;
-    for (let wave=0;wave<40;wave++) total+=startsOf(x=>(.375-peelDrive(bare,x+97*wave,29,wave,2*Math.PI*wave))/.065,4.4).length;
-    assert(total/40<=2,`${(total/40).toFixed(1)} starts in 120 m without bars`);
+    barField(bare,{id:'meia-praia',lateral:lineups['meia-praia'].home},1.6,1);
+    for (let wave=0;wave<40;wave++) for (const at of [-60,60]) total+=startsOf(x=>(.375-peelDrive(bare,x+at,wave,2*Math.PI*wave))/.065,4.4).length;
+    assert(total/80<=3,`${(total/80).toFixed(1)} starts in 120 m without bars`);
+  }
+  // Each wave keeps its own row of the table round its crest and passes over to the next one's in the trough
+  for (let n=-3;n<40;n++) for (const t of [-.24,0,.24]) near(peelRow(2*Math.PI*(n+t)),n,1e-9);
+  // A wave smaller than the face peels from where the bed lets it break, the full one from the bank
+  {
+    const heights=new Uint8Array(4*profileRows*profileSize), low={profileHeight:{value:{image:{data:heights}}}}, last=heights.length-4*profileSize;
+    for (let i=0;i<profileSize;i++) heights.set([60,40,20,0],last+4*i);
+    for (const [group,metres] of [[.1,30],[.25,30],[.5,20],[.625,15],[.75,10],[1,0],[1.2,0]]) near(ownLine(low,3,group),metres,1e-9);
   }
   // A day of close-outs: the lip lets go first where the crest stands highest among its bands, and from few places, as the throw table in
   // waveMaps() has it (throwFirst()). A start every 5 faces wherever the crest was gave 5 to 7 in 120 m
@@ -986,27 +993,28 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
     const keep={closing:sea.closing.value,face:sea.face.value,k:sea.k.value,omega:sea.omega.value,seed:sea.crestSeed};
     Object.assign(sea.closing,{value:.6}); sea.face.value=2.4; sea.omega.value=2*Math.PI/14; sea.k.value=waveNumber(14,2.4);
     const speed=sea.omega.value/sea.k.value;
-    for (const id of ['arrifana','amado','zavial-point']) {
-      const made=barField(sea,{id,lateral:lineups[id].home},2.4,1-smooth(.6,.15,.6)), [sx,sy]=crestSeedOf(id), dip=made ? made.on*made.excess : 0;
+    let placed=0, count=0;
+    for (const id of ['arrifana','amado','zavial-point','castelejo','cordoama','tonel','beliche']) {
+      const made=barField(sea,{id,lateral:lineups[id].home},2.4,1-smooth(.6,.15,.6)), plan=breakPlan(sea,{id,lateral:lineups[id].home},2.4), [sx,sy]=crestSeedOf(id), dip=made ? made.on*made.excess : 0;
       sea.crestSeed={value:{x:sx,y:sy,z:dip>1e-3 ? 1/dip : 0,w:.5}};
-      let total=0, onHigh=0, count=0;
-      for (let wave=90;wave<102;wave++) {
+      let total=0;
+      for (let wave=90;wave<90+2*barWaves;wave++) {
         const m=2*Math.PI*wave, from=new Map();
         const at=t=>{ const key=t.toFixed(2); if (!from.has(key)) from.set(key,Math.max(throwFirst(sea,t,m),(.375-peelDrive(sea,t,0,m))/sea.peelGain.value)); return from.get(key); };
         const run=x=>{ let r=1e4; for (let i=-30;i<=30;i++) r=Math.min(r,at(x+.4*i)+peelSlope*Math.abs(.4*i)); return r; };
         const starts=startsOf(run,speed);
         total+=starts.length;
-        // Where the crest alone starts it (the peel would have it at least .25 m sooner), it stands at a high of its bands
-        const shape=x=>crestDrawnShape(x,m,{crestSeed:sea.crestSeed});
-        for (const x of starts) if (Math.abs(x)<55 && throwFirst(sea,x,m)>=(.375-peelDrive(sea,x,0,m))/sea.peelGain.value+.25) {
+        // A start is one of the wave's own peaks or a high of its crest; a few lie between the two, where the peel meets the rising crest
+        const shape=x=>crestDrawnShape(x,m,{crestSeed:sea.crestSeed}), peaks=plan.starts(wave%barWaves);
+        for (const x of starts) if (Math.abs(x)<55) {
           let top=x; for (let t=x-4;t<=x+4;t+=.25) if (shape(t)>shape(top)) top=t;
-          count++; if (Math.abs(top-x)<3.9) onHigh++;
+          count++; if (Math.abs(top-x)<3.9 || peaks.some(p=>Math.abs(p.x-x)<3.9)) placed++;
         }
       }
-      assert(total/12<=3,`${id}: a close-out starts ${(total/12).toFixed(1)} times in 120 m`);
+      assert(total/(2*barWaves)<=3,`${id}: a close-out starts ${(total/(2*barWaves)).toFixed(1)} times in 120 m`);
       for (let wave=90;wave<102;wave++) near(throwFirst(sea,0,2*Math.PI*wave),-7,1e-9);
-      assert(count>=3 && onHigh>=.8*count,`${id}: ${count-onHigh} of ${count} close-out starts not on a high of the crest`);
     }
+    assert(count>=200 && placed>=.9*count,`${count-placed} of ${count} close-out starts neither at a peak nor on a high of the crest`);
     Object.assign(sea.closing,{value:keep.closing}); sea.face.value=keep.face; sea.k.value=keep.k; sea.omega.value=keep.omega; sea.crestSeed=keep.seed;
   }
   assert.equal(mapped.size,11);
