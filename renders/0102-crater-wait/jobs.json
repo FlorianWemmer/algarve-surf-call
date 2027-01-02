@@ -1,0 +1,155 @@
+{
+ "note": "Crater: power's throw times and sealight's light together on the joint head",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true,
+   "name": "auto-translate-0102-one-body-meas6"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavs-100",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 1.0,
+   "out": "wait/zavs-100.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavs-180",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 1.8,
+   "out": "wait/zavs-180.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavs-208",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 2.08,
+   "out": "wait/zavs-208.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavs-220",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 2.2,
+   "out": "wait/zavs-220.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavs-240",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 2.4,
+   "out": "wait/zavs-240.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavf-100",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "at": 1.0,
+   "out": "wait/zavf-100.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "tonels-120",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": 1.2,
+   "out": "wait/tonels-120.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "tonels-260",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": 2.6,
+   "out": "wait/tonels-260.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "tonelf-120",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 1.2,
+   "out": "wait/tonelf-120.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrs-100",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 1.0,
+   "out": "wait/arrs-100.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "amados-140",
+   "route": "amado?h=16&life=1&eye=side",
+   "at": 1.4,
+   "out": "wait/amados-140.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "cordf-100",
+   "route": "cordoama?h=11&life=1&eye=front",
+   "at": 1.0,
+   "out": "wait/cordf-100.png"
+  }
+ ]
+}

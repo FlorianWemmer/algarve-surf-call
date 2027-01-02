@@ -1,0 +1,52 @@
+[20:27:56] 13 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-wait
+[20:27:56] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:27:56] start auto-translate-0102-one-body-meas6 (translate 1024ffa8cd6c)
+[20:27:58] build 1024ffa8cd6c (origin/gpu/0102-one-body-meas6): page
+[20:28:10] auto-translate-0102-one-body-meas6: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:28:12] start zavs-208 (render 1024ffa8cd6c)
+[20:28:12] start zavs-100 (render 1024ffa8cd6c)
+[20:28:14] start zavs-180 (render 1024ffa8cd6c)
+[20:28:24] auto-translate-0102-one-body-meas6: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:28:25] not yet: zavs-208 lacks a shader of the guess, taken again
+[20:28:25] start zavs-208 (render 1024ffa8cd6c)
+[20:28:26] not yet: zavs-100 lacks a shader of the guess, taken again
+[20:28:26] start zavs-100 (render 1024ffa8cd6c)
+[20:28:26] taken zavs-180 12.4s, counts when the translation has its 45 programs
+[20:28:26] start zavf-100 (render 1024ffa8cd6c)
+[20:28:27] start zavs-220 (render 1024ffa8cd6c)
+[20:28:28] taken zavf-100 1.9s, counts when the translation has its 45 programs
+[20:28:28] start tonels-120 (render 1024ffa8cd6c)
+[20:28:30] taken tonels-120 1.9s, counts when the translation has its 45 programs
+[20:28:30] start tonels-260 (render 1024ffa8cd6c)
+[20:28:31] taken zavs-208 6.1s, counts when the translation has its 45 programs
+[20:28:31] start tonelf-120 (render 1024ffa8cd6c)
+[20:28:32] taken zavs-100 6s, counts when the translation has its 45 programs
+[20:28:32] start arrs-100 (render 1024ffa8cd6c)
+[20:28:33] taken tonels-260 2.5s, counts when the translation has its 45 programs
+[20:28:33] start amados-140 (render 1024ffa8cd6c)
+[20:28:34] taken tonelf-120 2.5s, counts when the translation has its 45 programs
+[20:28:34] start cordf-100 (render 1024ffa8cd6c)
+[20:28:34] taken arrs-100 2.4s, counts when the translation has its 45 programs
+[20:28:35] taken amados-140 2.6s, counts when the translation has its 45 programs
+[20:28:35] start zavs-240 (render 1024ffa8cd6c)
+[20:28:36] taken zavs-220 9.2s, counts when the translation has its 45 programs
+[20:28:36] taken cordf-100 2.3s, counts when the translation has its 45 programs
+[20:28:36] done auto-translate-0102-one-body-meas6 37.9s (1/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:28:36] done zavs-180 12.4s (2/13)
+[20:28:36] done zavf-100 1.9s (3/13)
+[20:28:36] done tonels-120 1.9s (4/13)
+[20:28:36] done zavs-208 6.1s (5/13)
+[20:28:36] done zavs-100 6s (6/13)
+[20:28:36] done tonels-260 2.5s (7/13)
+[20:28:36] done tonelf-120 2.5s (8/13)
+[20:28:36] done arrs-100 2.4s (9/13)
+[20:28:36] done amados-140 2.6s (10/13)
+[20:28:36] done zavs-220 9.2s (11/13)
+[20:28:36] done cordf-100 2.3s (12/13)
+[20:28:36] 1024ffa8cd6c: 11 pictures of the guess count
+[20:28:39] taken zavs-240 3.7s, counts when the translation has its 45 programs
+[20:28:39] done zavs-240 3.7s (13/13)
+[20:28:39] 1024ffa8cd6c: 1 pictures of the guess count
+[20:28:40] metrics.js: 12 pictures in 0.4 s: /Users/flo/surf-gpu-work/out/0102-crater-wait/metrics.json
+[20:28:41] sheet.js: sheets in 0.9 s
+[20:28:41] 13 of 13 ok in 45 s: /Users/flo/surf-gpu-work/out/0102-crater-wait/results.json
