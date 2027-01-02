@@ -2527,11 +2527,15 @@ vec4 alongCrest(vec2 at,float rate){
   // on the line, free and torn at the top, and the floor of the tube, white from the line inwards. Each is 0 thick at its edges. Size over time follows a computed landing, in D and sqrt(D/g).
   const onSwept=`
       uniform highp sampler2D metPlaces;
-      // Where lip and water meet, seen from outside, where acrossAt() stands: s on the lip and on the water. The lip's edge dives under.
-      vec2 meets(){
-        vec3 sum=vec3(0.);
-        for(int k=0;k<4;k++){ vec4 m=texelFetch(metPlaces,ivec2(firstAcross+k,1),0); sum+=max(0.,weightAcross[k])*step(1.e-3,m.z)*vec3(m.xy,1.); }
-        return sum.z>1.e-4 ? sum.xy/sum.z : vec2(.363,.81);
+      // Where acrossAt() stands: s where lip and water meet, seen from outside, on the lip and on the water, and metres the tube stands
+      // open behind them. The lip's edge itself dives under.
+      vec3 meets(){
+        vec4 sum=vec4(0.);
+        for(int k=0;k<4;k++){
+          vec4 m=texelFetch(metPlaces,ivec2(firstAcross+k,1),0);
+          sum+=max(0.,weightAcross[k])*step(1.e-3,m.z)*vec4(m.xy,texelFetch(metPlaces,ivec2(firstAcross+k,3),0).z,1.);
+        }
+        return sum.w>1.e-4 ? sum.xyz/sum.w : vec3(.363,.81,0.);
       }
       // Place on the swept surface at s, where acrossAt() stands, and how it runs on along the curve.
       vec4 onSwept(float s,int onwards){
@@ -2587,7 +2591,7 @@ vec4 alongCrest(vec2 at,float rate){
           vec4 crest=crestAcross(0,weightAcross), f=crestAcross(1,weightAcross), e=crestAcross(2,weightAcross), l=crestAcross(4,weightAcross), at, on;
           // The wave's number is a seed: a whole number again after the reading between columns, or the noise jumps.
           f.w=floor(f.w+.5);
-          vec2 met=meets();
+          vec3 met=meets();
           float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=met.y, far=0., thick=0., edge=1.;
           // No two places along the line throw alike, but all throw: bursts about as wide as they are high, and single fingers in them.
           float uneven=1.+.25*uneven1(x,1.3*D,41.*f.w+7.*sheet,wide)+.25*uneven1(x,.4*D,43.*f.w+7.*sheet,wide);
@@ -2609,12 +2613,14 @@ vec4 alongCrest(vec2 at,float rate){
             else s=found;
             at=onSwept(s,0); on=onSwept(s,1);
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
+            // Once the tube is shut, its floor lies close under the lip and would show through it.
+            if(inside) white*=smoothstep(.04,.18,met.z/D);
             vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
             // Up the lip it thins out to threads and wet sheen. It lies close to the water at the line, or its lift would show as a ledge.
             thick=(.04+.12*smoothstep(0.,.8,t))*(lip || inside ? .6*edge*edge : edge*(.6+.4*smoothstep(0.,.3,1.-edge)));
             edge*=.75;
             to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D*smoothstep(0.,.35,1.-edge/.75))*vec3(0.,up);
-            nearer=inside ? .05 : .35;
+            nearer=inside ? 0. : .35;
           } else {
             at=onSwept(s,0);
             // It leaves flat and fast and stands up within .3 of its time. The three stand apart and differ in height.
@@ -2653,7 +2659,7 @@ vec4 alongCrest(vec2 at,float rate){
         // behind or out of the tube, or it would shine through the lip.
         vec3 toward=cameraPosition-place;
         float away=max(1.,length(toward));
-        place+=toward*min(.1,mix(.05,nearer,smoothstep(0.,.35,toward.z/away))/away);
+        place+=toward*min(.1,mix(min(.05,nearer),nearer,smoothstep(0.,.35,toward.z/away))/away);
         pixelAt=2.*length(toward)/(max(1.,pixelHeight)*projectionMatrix[1][1]);
         gl_Position=projectionMatrix*viewMatrix*vec4(place,1.);
       }`)));
