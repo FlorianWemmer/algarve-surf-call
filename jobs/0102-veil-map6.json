@@ -1,0 +1,43 @@
+{
+ "note": "Veil: where the joint version takes the white away under a flying lip",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "frames": 1
+ },
+ "jobs": [
+  {
+   "name": "map-amado-3",
+   "build": "origin/gpu/0102-veil-mp-map6",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "map/amado-3.png"
+  },
+  {
+   "name": "map-arrifana-4",
+   "build": "origin/gpu/0102-veil-mp-map6",
+   "hide": "riders,people",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "map/arrifana-4.png"
+  },
+  {
+   "name": "map-cordoama-4.5",
+   "build": "origin/gpu/0102-veil-mp-map6",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "map/cordoama-4.5.png"
+  }
+ ]
+}
