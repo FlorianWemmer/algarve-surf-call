@@ -1,0 +1,44 @@
+[21:30:38] 13 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-longest1
+[21:30:38] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:30:38] start auto-translate-0102-camera-bench-b (translate d313c769e109)
+[21:30:39] auto-translate-0102-camera-bench-b: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:30:39] start off-arrifana (render d313c769e109)
+[21:30:39] start on-arrifana (render d313c769e109)
+[21:30:39] start off-arrifana-point (render d313c769e109)
+[21:30:39] start on-arrifana-point (render d313c769e109)
+[21:30:39] start off-castelejo (render d313c769e109)
+[21:30:50] not yet: off-castelejo lacks a shader of the guess, taken again
+[21:30:50] not yet: off-arrifana lacks a shader of the guess, taken again
+[21:30:51] not yet: on-arrifana lacks a shader of the guess, taken again
+[21:30:52] not yet: off-arrifana-point lacks a shader of the guess, taken again
+[21:30:52] not yet: on-arrifana-point lacks a shader of the guess, taken again
+[21:30:54] auto-translate-0102-camera-bench-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:31:10] done auto-translate-0102-camera-bench-b 31.8s (1/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:31:10] start on-arrifana-point (render d313c769e109)
+[21:31:13] start on-arrifana (render d313c769e109)
+[21:31:13] start off-arrifana-point (render d313c769e109)
+[21:31:15] start off-arrifana (render d313c769e109)
+[21:31:30] done on-arrifana-point 20s (2/13)
+[21:31:32] start off-castelejo (render d313c769e109)
+[21:31:38] done off-arrifana-point 24.2s (3/13)
+[21:31:41] done on-arrifana 27.5s (4/13)
+[21:31:42] start on-tonel (render d313c769e109)
+[21:31:43] done off-arrifana 28.3s (5/13)
+[21:31:51] done off-castelejo 18.8s (6/13)
+[21:32:03] done on-tonel 20.8s (7/13)
+[21:32:05] start on-castelejo (render d313c769e109)
+[21:32:05] start off-tonel (render d313c769e109)
+[21:32:14] start off-zavial-point (render d313c769e109)
+[21:32:24] done on-castelejo 19.7s (8/13)
+[21:32:25] start on-zavial-point (render d313c769e109)
+[21:32:26] done off-tonel 20.7s (9/13)
+[21:32:35] done off-zavial-point 20.9s (10/13)
+[21:32:36] start on-amado (render d313c769e109)
+[21:32:48] done on-zavial-point 22.9s (11/13)
+[21:32:49] start off-amado (render d313c769e109)
+[21:32:58] done on-amado 21.6s (12/13)
+[21:33:11] done off-amado 21.9s (13/13)
+[21:33:14] metrics.js: 12 pictures in 1.81 s: /Users/flo/surf-gpu-work/out/0102-camera-longest1/metrics.json
+[21:33:26] sheet.js: sheets in 11.7 s
+[21:33:26] films: every tenth frame kept, 36 removed
+[21:33:26] 13 of 13 ok in 169 s: /Users/flo/surf-gpu-work/out/0102-camera-longest1/results.json
