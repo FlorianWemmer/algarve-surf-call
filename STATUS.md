@@ -1,25 +1,26 @@
 # Render farm
 
-Written 2027-01-02 18:40 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 18:41 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:35 | 18:40 | 168 GB | 35 %, 54 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 18:35 | 18:41 | 168 GB | 22 %, 51 % | working |
 
 ## Running (4)
 
-- **0102-strip-101** 0 of 12, pictures, since 18:40, mac-metal-ae13
+- **0102-strip-101** 12 of 12, pictures, since 18:40, mac-metal-ae13
 - **0102-veil-map7** 0 of 8, pictures, since 18:40, mac-metal-ae13
-- **0102-white-rim1** 0 of 19, pictures, since 18:40, mac-metal-ae13
+- **0102-white-rim1** 1 of 19, pictures, since 18:40, mac-metal-ae13
 - **0102-lip-read2** 0 of 8, pictures, since 18:40, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (5), in order
 
 1. 000-sealight-shade: 11 pictures
 2. 0102-crater-dark1: 6 pictures
 3. 0102-camera-under13: 5 pictures
 4. 0102-strip-99: 6 pictures
+5. 0102-lip-edge3: 16 pictures
 
 ## Pictures going up
 
