@@ -2556,7 +2556,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
       uniform float clock;
       ${lumpShader}
       varying vec3 place, normalAt, heapPlace, heapBase;
-      varying float body, tall, fore, heapRunning, foot, pixelAt, above, middle, facing;
+      varying float body, tall, heapRunning, foot, pixelAt, middle, facing;
       void main(){
         if(body<.06) discard;
         float r=length(cameraPosition-place);
@@ -2567,10 +2567,10 @@ function whitewater(T,uniforms,{rows,clumps}) {
              d=twoPhase(texture2D(foamTile,flows.xy*.83+.6),texture2D(foamTile,flows.zw*.83+.6),phase,tileMean),
              g=twoPhase(texture2D(foamTile,flows.yx*2.9),texture2D(foamTile,flows.wz*2.9),phase,tileMean),
              jet=twoPhase(texture2D(foamTile,turn*flows.xy*.40+.2),texture2D(foamTile,turn*flows.zw*.40+.2),phase,tileMean);
-        float near=1.-smoothstep(14.,80.,r), tattered=mix(1.25,.70,smoothstep(.12,.45,fore));
+        float near=1.-smoothstep(14.,80.,r);
         // Spray has no outline: a sheet is gone, raggedly, where it turns edge-on. Its sign changes between two columns: only the pixels see the 0.
         float clear=smoothstep(.03,.32,abs(facing)+.35*(jet.r-.5)), held=body*clear;
-        float torn=held+min(1.,3.*held)*(1.-smoothstep(.25,.55,held))*(tattered*(.35*b.r+.35*jet.r+.30*d.r-.5)+.25*near*(d.a-.5));
+        float torn=held+min(1.,3.*held)*(1.-smoothstep(.25,.55,held))*(.7341*(.35*b.r+.35*jet.r+.30*d.r-.5)+.25*near*(d.a-.5));
         // Smooth across the triangles, as derivatives of place are not.
         vec3 across=normalize(normalAt), toEye=(cameraPosition-place)/r;
         float rim=abs(dot(across,toEye)), px=pixelAt/max(.25,rim), detail=1.-smoothstep(.03,.12,px), lobes=1.-smoothstep(.25,1.,px);
@@ -2588,7 +2588,6 @@ function whitewater(T,uniforms,{rows,clumps}) {
         float block=height*max(.5*dot(grad,u),(ahead-here.r)/.40)-rise;
         float relit=1.-smoothstep(0.,.80,block)*mix(.15,.55,max(detail,lobes));
         float open=.90+.10*mix(.5,smoothstep(.25,.60,here.r),detail);
-        open*=1.-.10*smoothstep(.45,.85,fore);
         open*=1.-.16*foot;
         vec3 lightN=normalize(n+.65*(normalize(sunDir+vec3(0.,1.3,0.))-across)+vec3(0.,1.e-4,0.));
         vec3 c=frothColourAt(lightN,place,heapBase,open,relit)*(.80+.27*mix(.5,.4*d.g+.6*g.g,1.-smoothstep(12.,30.,r)));
@@ -2600,18 +2599,16 @@ function whitewater(T,uniforms,{rows,clumps}) {
         // Metres of way through the froth, over the water and through its rounding at a rim, times how densely it packs: lumps of three
         // sizes with gaps between them. At 1 it hides 95 %.
         float packed=exp(7.5*(here.r-heapMean.r)+1.6*clumps+2.*w2*(d.r-.5))*(1.-.6*gap);
-        // What rises above the crest runs out towards its outline, lump by lump.
-        float outline=mix(1.,smoothstep(.12,.36,rim*(1.+.45*clamp((here.r-heapMean.r)/.055,-2.,2.))),smoothstep(-.02,.12,above));
-        float way=clear*min(max(0.,place.y-heapBase.y),3.*tall*rim*outline);
+        float way=clear*min(max(0.,place.y-heapBase.y),3.*tall*rim);
         float thick=way/max(.12,.28*tall)*packed*smoothstep(.05,.45,torn);
         float alpha=foamHides(thick);
         // Films of real waves show no water in the middle of a rolling front: what would be a hole there is shade between the lumps.
-        float whole=smoothstep(.30,.65,middle+1.2*(.35*b.r+.35*jet.r+.30*d.r-.5))*smoothstep(.01,.16,way/max(.1,tall))*outline;
+        float whole=smoothstep(.30,.65,middle+1.2*(.35*b.r+.35*jet.r+.30*d.r-.5))*smoothstep(.01,.16,way/max(.1,tall));
         // Soft lumps of some decimetres, lit from above: each has a light top, its foot lies in the shade of the one over it, deeper down the front.
         float soft=log2(.8*max(.15,px)*float(textureSize(heapTile,0).x)/${heapRepeat.toFixed(1)});
         vec4 wide=.8*flows, over=wide-vec2(0.,.20*tall).xyxy;
         float under=(twoPhase(heapFrothAt(over.xy,soft),heapFrothAt(over.zw,soft),phase,heapMean).r-twoPhase(heapFrothAt(wide.xy,soft),heapFrothAt(wide.zw,soft),phase,heapMean).r)/.055;
-        float shaded=smoothstep(0.,.3,middle)*mix(.4,1.,smoothstep(.05,.6,-above))*.8*smoothstep(-.8,1.5,under);
+        float shaded=smoothstep(0.,.3,middle)*.32*smoothstep(-.8,1.5,under);
         // Shade is the sky's light without the sun's, or it would turn brown.
         c=mix(c,foamLight(lightN,sunDir,directSun,0.,open)*.62,shaded+.4*whole*(1.-shaded)*(1.-foamHides(.55*packed)));
         alpha=mix(alpha,max(alpha,.97),whole);
@@ -2703,15 +2700,13 @@ function whitewater(T,uniforms,{rows,clumps}) {
   group.add(new T.Mesh(landed,white(waves+rollerShader+laneShader+`
       uniform highp sampler2D sweptLight;`+acrossShader+`
       varying vec3 place, normalAt, heapPlace, heapBase;
-      varying float body, tall, fore, heapRunning, foot, pixelAt, above, middle, facing;
+      varying float body, tall, heapRunning, foot, pixelAt, middle, facing;
       uniform float pixelHeight;
       ${onSwept}
       void main(){
         gl_Position=vec4(2.,2.,2.,1.);
         body=0.;
         foot=0.;
-        // Its edges are torn here already.
-        above=-.05;
         middle=0.;
         facing=1.;
         vec3 lane=laneAt(position.x);
@@ -2793,7 +2788,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
             to=vec3(x,at.x+e.y,at.y)+D*vec3(.45*lean*far,climbs,far*cos(turn)+.20*q*far+.07*lean*min(1.,4.*t));
           }
           if(i==0){
-            place=to; way=thick*white*D*mix(.3,1.,climb); if(sheet<.5) middle=smoothstep(.35,.70,edge)*min(1.,2.*white); body=edge*min(1.,8.*white)*mix(sheet<.5 && q<.3 ? .2 : .5,1.,climb); tall=min(1.7,D); fore=.4;
+            place=to; way=thick*white*D*mix(.3,1.,climb); if(sheet<.5) middle=smoothstep(.35,.70,edge)*min(1.,2.*white); body=edge*min(1.,8.*white)*mix(sheet<.5 && q<.3 ? .2 : .5,1.,climb); tall=min(1.7,D);
             heapPlace=vec3(heapAt(x,wave,far*D+5.*sheet),heapShift(x,wave+sheet));
             // Light comes from above: deep in the splash it is in the shade of its own white.
             foot=sheet<.5 || sheet>3.5 ? 1.2*edge*smoothstep(.1,.8,t) : 1.2*(1.-q)*smoothstep(.1,.8,t);
