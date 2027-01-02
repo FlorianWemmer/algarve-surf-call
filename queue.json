@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T00:50:50Z",
+ "updated": "2027-01-02T00:51:26Z",
  "disk_free_gb": 129,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:50:50Z",
+   "beat": "2027-01-02T00:51:26Z",
    "free_gb": 129,
-   "gpu_now": 81,
+   "gpu_now": 68,
    "gpu_10min": 57,
    "hold": null
   }
@@ -48,7 +48,7 @@
    "id": "000-0-1-0043-tube-slab",
    "since": "2027-01-02T00:48:36Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 12,
    "total": 100,
    "large": true,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-1-0050-field-rhythm2",
    "since": "2027-01-02T00:48:36Z",
    "stage": "pictures",
-   "done": 73,
+   "done": 86,
    "total": 87,
    "large": true,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "000-0-1-0052-foamlook-c4",
    "since": "2027-01-02T00:50:06Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 64,
    "large": true,
    "exclusive": false,
@@ -91,7 +91,7 @@
  "uploading": [
   {
    "id": "000-2335-peel-sections-gate",
-   "up": 15,
+   "up": 22,
    "parts": 60,
    "worker": "mac-metal-ae13"
   }
