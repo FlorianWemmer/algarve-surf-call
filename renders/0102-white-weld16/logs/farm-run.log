@@ -1,0 +1,25 @@
+[19:38:17] 8 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-weld16
+[19:38:17] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:38:17] start translate-weld16 (translate 1eea0512a465)
+[19:38:18] build 1eea0512a465 (1eea0512a465a491cc3b759a3a43f61eddf9604d): page
+[19:38:22] translate-weld16: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:39:02] translate-weld16: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:39:11] done translate-weld16 52.4s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:39:33] start weld16-zside (render 1eea0512a465)
+[19:39:39] start weld16-lobe (render 1eea0512a465)
+[19:39:51] done weld16-zside 17.4s (2/8)
+[19:40:01] done weld16-lobe 21.8s (3/8)
+[19:40:59] start weld16-alate (render 1eea0512a465)
+[19:40:59] start weld16-tside (render 1eea0512a465)
+[19:41:06] start weld16-zlate (render 1eea0512a465)
+[19:41:07] start weld16-zv (render 1eea0512a465)
+[19:41:08] done weld16-tside 9.1s (4/8)
+[19:41:09] start weld16-afront (render 1eea0512a465)
+[19:41:10] done weld16-alate 10.8s (5/8)
+[19:41:19] done weld16-zv 11.7s (6/8)
+[19:41:21] done weld16-zlate 14.8s (7/8)
+[19:41:27] done weld16-afront 17.6s (8/8)
+[19:41:43] metrics.js: 7 pictures in 13.19 s: /Users/flo/surf-gpu-work/out/0102-white-weld16/metrics.json
+[19:41:52] sheet.js: sheets in 8.9 s
+[19:42:06] lossless.js: 14 pictures (0 as differences) 22.6 -> 9.2 MB (40.9 %), pixels checked, in 13.0 s
+[19:42:07] 8 of 8 ok in 230 s: /Users/flo/surf-gpu-work/out/0102-white-weld16/results.json

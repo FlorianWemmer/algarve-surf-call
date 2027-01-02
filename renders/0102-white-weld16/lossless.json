@@ -1,0 +1,103 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "weld16/zside.film/no-surf.png": {
+   "file": "weld16/zside.film/no-surf.webp",
+   "base": null,
+   "pixels": "73f0ef998279ab25",
+   "bytes": 771912,
+   "png": 1757667
+  },
+  "weld16/zside.film/no-water.png": {
+   "file": "weld16/zside.film/no-water.webp",
+   "base": null,
+   "pixels": "3ad627c307bcc6c0",
+   "bytes": 765668,
+   "png": 1750465
+  },
+  "weld16/lobe.film/no-surf.png": {
+   "file": "weld16/lobe.film/no-surf.webp",
+   "base": null,
+   "pixels": "908c25ca7d4da27c",
+   "bytes": 846726,
+   "png": 1821533
+  },
+  "weld16/lobe.film/no-water.png": {
+   "file": "weld16/lobe.film/no-water.webp",
+   "base": null,
+   "pixels": "072b77551f6cfcaf",
+   "bytes": 830064,
+   "png": 1759190
+  },
+  "weld16/afront.film/no-surf.png": {
+   "file": "weld16/afront.film/no-surf.webp",
+   "base": null,
+   "pixels": "6971906948f5369d",
+   "bytes": 547392,
+   "png": 1520334
+  },
+  "weld16/afront.film/no-water.png": {
+   "file": "weld16/afront.film/no-water.webp",
+   "base": null,
+   "pixels": "d138ee9f3900a788",
+   "bytes": 623406,
+   "png": 1518797
+  },
+  "weld16/tside.film/no-surf.png": {
+   "file": "weld16/tside.film/no-surf.webp",
+   "base": null,
+   "pixels": "f9a03f4c8d947f40",
+   "bytes": 764550,
+   "png": 1702163
+  },
+  "weld16/tside.film/no-water.png": {
+   "file": "weld16/tside.film/no-water.webp",
+   "base": null,
+   "pixels": "cff3f0dfc9e10725",
+   "bytes": 757528,
+   "png": 1692315
+  },
+  "weld16/zlate.film/no-surf.png": {
+   "file": "weld16/zlate.film/no-surf.webp",
+   "base": null,
+   "pixels": "1c9ef1662ef95065",
+   "bytes": 585584,
+   "png": 1519349
+  },
+  "weld16/zlate.film/no-water.png": {
+   "file": "weld16/zlate.film/no-water.webp",
+   "base": null,
+   "pixels": "f256f75f6261b32d",
+   "bytes": 529620,
+   "png": 1422002
+  },
+  "weld16/alate.film/no-surf.png": {
+   "file": "weld16/alate.film/no-surf.webp",
+   "base": null,
+   "pixels": "b3fb3a7748a55953",
+   "bytes": 625574,
+   "png": 1593474
+  },
+  "weld16/alate.film/no-water.png": {
+   "file": "weld16/alate.film/no-water.webp",
+   "base": null,
+   "pixels": "f17a68321ee6ef4d",
+   "bytes": 630998,
+   "png": 1527978
+  },
+  "weld16/zv.film/no-surf.png": {
+   "file": "weld16/zv.film/no-surf.webp",
+   "base": null,
+   "pixels": "24bf258f0d0a7462",
+   "bytes": 557822,
+   "png": 1657879
+  },
+  "weld16/zv.film/no-water.png": {
+   "file": "weld16/zv.film/no-water.webp",
+   "base": null,
+   "pixels": "2f20b4c70b098d36",
+   "bytes": 394314,
+   "png": 1338428
+  }
+ }
+}
