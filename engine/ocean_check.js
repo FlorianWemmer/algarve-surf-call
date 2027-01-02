@@ -1172,7 +1172,9 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     const Y=c=>.2126*c[0]+.7152*c[1]+.0722*c[2], height=Math.sin(altitude*Math.PI/180);
     const hue=+text.match(/foamHue='([.\d]+)'/)[1], eye=c=>c.map(x=>Y(c)+(x-Y(c))*hue);
     const froth=(white,up,facing,open=1)=>eye(daylight(white.map((s,i)=>s*tint[6][i]*sky[i]),Math.max(0,(facing+wrap)/(1+wrap)),up,facing,open));
-    const sunlit=froth([.70,.70,.70],1,height), away=froth([.62,.62,.62],.7,-.3), crease=froth([.36,.36,.36],1,height,0);
+    // What foamLight() leaves of the sky's light for this share of it, with the light of the white around
+    const albedo=+text.match(/foamAlbedo='([.\d]+)'/)[1], among=x=>{ const v=(x/.71)**2, w=.71*Math.sqrt(v/(1-albedo*(1-v))); return [w,w,w]; };
+    const sunlit=froth(among(.70),1,height), away=froth(among(.62),.7,-.3), crease=froth(among(.36),1,height,0);
     assert.ok(Y(sunlit)>.78 && Y(sunlit)<1.5,`froth in the sun at ${altitude} degrees: ${Y(sunlit).toFixed(2)}`);
     assert.ok(sunlit[0]/sunlit[2]>(altitude<20 ? 1.04 : .97),'froth in the sun is a little warm in the afternoon and never blue');
     assert.ok(Y(away)<.85*Y(sunlit) && away[2]>away[0],'its side away from the sun is darker and blue-grey');

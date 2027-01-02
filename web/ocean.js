@@ -1849,14 +1849,17 @@ float swollen(vec4 flows,float w,float x,float order,float lod){
   float bulk=.62+.80*smoothstep(.25,.80,texture2D(foamTile,vec2(x*.037+order+.4,.06*clock)).b);
   return bulk*(.02+.46*smoothstep(.22,.78,twoPhase(heapFrothAt(flows.xy,lod),heapFrothAt(flows.zw,lod),w,heapMean).r));
 }`;
-const foamTone='.64', foamWrap='.45', foamSky='vec3(.95,.99,1.04)', foamHue='.55';
+const foamTone='.64', foamWrap='.45', foamSky='vec3(.95,.99,1.04)', foamHue='.55', foamAlbedo='.6';
 const frothDay=`
 // Foam is one layer of bubbles. Its thickness alone says how much water shows through, 1 hides 95 %.
 float foamHides(float thick){ return 1.-exp(-3.*thick); }
 // White under sun and sky, nothing else. It shows about half their hue, as to an eye used to the light of the hour.
 vec3 foamLight(vec3 n,vec3 sun,float direct,float lit,float open){
   float facing=dot(n,sun), up=dot(n,normalize(sun+vec3(0.,1.2,0.)));
-  vec3 sky=mix(1.16,.98,direct)*mix(.43,.71,smoothstep(-.3,1.,up))*mix(.52,1.,open)*${foamSky}*sceneTint[6];
+  // What a dent does not see of the sky, the white around it makes up for in part.
+  float seen=mix(.606,1.,smoothstep(-.3,1.,up))*mix(.52,1.,open);
+  seen*=seen;
+  vec3 sky=mix(1.16,.98,direct)*.71*sqrt(seen/(1.-${foamAlbedo}*(1.-seen)))*${foamSky}*sceneTint[6];
   vec3 c=daylit(sceneTint[11],sky,vec3(${foamTone})*mix(.35,1.,open),lit*max(0.,(facing+${foamWrap})/(1.+${foamWrap})),n.y,.06,facing);
   return mix(vec3(luma(c)),c,${foamHue});
 }
