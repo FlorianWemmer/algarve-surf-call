@@ -1,31 +1,31 @@
 {
- "updated": "2027-01-02T12:48:59Z",
- "disk_free_gb": 179,
+ "updated": "2027-01-02T12:49:15Z",
+ "disk_free_gb": 177,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
-   "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:48:59Z",
-   "free_gb": 179,
-   "gpu_now": 4,
-   "gpu_10min": 41,
-   "hold": "stopped"
+   "since": "2027-01-02T12:49:13Z",
+   "beat": "2027-01-02T12:49:15Z",
+   "free_gb": 177,
+   "gpu_now": null,
+   "gpu_10min": null,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "0102-codemap-passes",
-   "kind": "pictures",
+   "since": "2027-01-02T12:49:15Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 4,
-   "pictures": 4,
    "large": false,
    "exclusive": true,
-   "needs": [
-    "metal"
-   ]
-  },
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
   {
    "id": "0102-lip-slabclose",
    "kind": "pictures",
@@ -64,6 +64,17 @@
    "kind": "pictures",
    "total": 18,
    "pictures": 18,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-wedge-eye-q1",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 4,
    "large": false,
    "exclusive": false,
    "needs": [
