@@ -1,36 +1,55 @@
 {
- "updated": "2027-01-02T15:54:05Z",
+ "updated": "2027-01-02T15:54:39Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:54:05Z",
+   "beat": "2027-01-02T15:54:39Z",
    "free_gb": 168,
-   "gpu_now": 0,
-   "gpu_10min": 40,
+   "gpu_now": 30,
+   "gpu_10min": 38,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "0102-smooth-next1",
+   "since": "2027-01-02T15:54:13Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 25,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-cut-gate",
+   "since": "2027-01-02T15:54:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 61,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-blink2",
+   "since": "2027-01-02T15:54:33Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [
   {
-   "id": "0102-wedge-one-wshade-fr",
-   "up": 0,
-   "parts": 17,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-maincheck",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-shade-film2",
-   "up": 0,
+   "up": 6,
    "parts": 58,
    "worker": "mac-metal-ae13"
   },
