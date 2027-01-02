@@ -1,0 +1,102 @@
+{
+ "note": "power: the bed's weight for Florian: the same two waves at Telheiro with .15 and .30, Zavial point (steep) with both",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-power-one-meas",
+   "keep": true
+  },
+  {
+   "name": "t187-15",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.8,
+   "route": "telheiro?d=2027-01-01&h=9&life=1&eye=line&n=187&x=0&way=1",
+   "clock": "2026-12-31T12:00",
+   "out": "t187-15.png"
+  },
+  {
+   "name": "t187-30",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.8,
+   "route": "telheiro?d=2027-01-01&h=9&life=1&eye=line&n=187&x=0&way=1&bed=.30",
+   "clock": "2026-12-31T12:00",
+   "out": "t187-30.png"
+  },
+  {
+   "name": "t237-15",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.8,
+   "route": "telheiro?d=2027-01-01&h=9&life=1&eye=line&n=237&x=0&way=1",
+   "clock": "2026-12-31T12:00",
+   "out": "t237-15.png"
+  },
+  {
+   "name": "t237-30",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.8,
+   "route": "telheiro?d=2027-01-01&h=9&life=1&eye=line&n=237&x=0&way=1&bed=.30",
+   "clock": "2026-12-31T12:00",
+   "out": "t237-30.png"
+  },
+  {
+   "name": "z187-15",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.7,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=line&n=187&x=-4&way=-1",
+   "clock": "2026-12-31T12:00",
+   "out": "z187-15.png"
+  },
+  {
+   "name": "z187-30",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.7,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=line&n=187&x=-4&way=-1&bed=.30",
+   "clock": "2026-12-31T12:00",
+   "out": "z187-30.png"
+  },
+  {
+   "name": "z22",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.7,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=line&n=22&x=-4&way=-1",
+   "clock": "2026-12-31T12:00",
+   "out": "z22.png"
+  }
+ ]
+}
