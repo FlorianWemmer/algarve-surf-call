@@ -1,71 +1,91 @@
 {
- "updated": "2027-01-02T11:56:59Z",
- "disk_free_gb": 196,
+ "updated": "2027-01-02T11:57:34Z",
+ "disk_free_gb": 197,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T11:56:59Z",
-   "free_gb": 196,
-   "gpu_now": 74,
+   "beat": "2027-01-02T11:57:34Z",
+   "free_gb": 197,
+   "gpu_now": 7,
    "gpu_10min": 56,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-face",
-   "since": "2027-01-02T11:51:33Z",
-   "stage": "commit",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-camera-try7",
-   "since": "2027-01-02T11:52:03Z",
-   "stage": "commit",
-   "done": 24,
-   "total": 24,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-judge-face",
    "since": "2027-01-02T11:54:26Z",
-   "stage": "pictures",
-   "done": 101,
+   "stage": "commit",
+   "done": 102,
    "total": 102,
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-wedge-judge-low",
-   "since": "2027-01-02T11:55:42Z",
-   "stage": "pictures",
-   "done": 1,
-   "total": 7,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [
+ "waiting": [
   {
-   "id": "0102-lip-slab6",
-   "up": 10,
-   "parts": 12,
-   "worker": "mac-metal-ae13"
+   "id": "0102-closeout-check3",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
   },
   {
+   "id": "0102-crater-facelight",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-foam-torn1",
+   "kind": "pictures",
+   "total": 13,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-lip-slab7",
+   "kind": "pictures",
+   "total": 22,
+   "pictures": 22,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-try7",
+   "kind": "pictures",
+   "total": 11,
+   "pictures": 9,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
+ "uploading": [
+  {
    "id": "0102-camera-gate2",
-   "up": 0,
+   "up": 6,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
@@ -74,9 +94,63 @@
    "up": 0,
    "parts": 4,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-try7",
+   "up": 0,
+   "parts": 56,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-face",
+   "up": 0,
+   "parts": 9,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-judge-low",
+   "up": 0,
+   "parts": 8,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T11:57:18Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 96,
+   "ok": 7,
+   "total": 7,
+   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 10.4 s",
+   "failed": null,
+   "parts": 8,
+   "uploaded": false,
+   "id": "0102-wedge-judge-low"
+  },
+  {
+   "at": "2027-01-02T11:57:17Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 343,
+   "ok": 8,
+   "total": 8,
+   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s; check: gpu/0102-crater-face ok",
+   "failed": null,
+   "parts": 9,
+   "uploaded": false,
+   "id": "0102-crater-face"
+  },
+  {
+   "at": "2027-01-02T11:57:06Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 303,
+   "ok": 24,
+   "total": 24,
+   "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 16.6 s",
+   "failed": null,
+   "parts": 56,
+   "uploaded": false,
+   "id": "0102-camera-try7"
+  },
   {
    "at": "2027-01-02T11:55:42Z",
    "worker": "mac-metal-ae13",
@@ -110,7 +184,8 @@
    "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 6.1 s",
    "failed": null,
    "parts": 12,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "abfcce3e431da811a49e7c91ccdbf29c7527b418",
    "id": "0102-lip-slab6"
   },
   {
@@ -554,45 +629,6 @@
    "uploaded": true,
    "commit": "6e47b2681211975a57a3d662f554969562a5e74b",
    "id": "0102-foam-edge1"
-  },
-  {
-   "at": "2027-01-02T11:22:14Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 199,
-   "ok": 25,
-   "total": 25,
-   "result": "25/25 ok, JOBS 6, adapter apple/metal-3, render mean 14.0 s",
-   "failed": null,
-   "parts": 15,
-   "uploaded": true,
-   "commit": "441f163bd09bec5ed7430f5ca21f4ce164d1135b",
-   "id": "0102-crater-closeout"
-  },
-  {
-   "at": "2027-01-02T11:17:33Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 143,
-   "ok": 34,
-   "total": 34,
-   "result": "34/34 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s; check: gpu/0102-crater ok",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "cb2c0e888212cfc9e85294ba340d42b701d95e62",
-   "id": "0102-crater-onset"
-  },
-  {
-   "at": "2027-01-02T11:17:14Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 126,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?; check: gpu/0102-ship-b ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "86e221d764d12668aeb471e1a65b23dc3481e2ae",
-   "id": "0102-ship-b-check"
   }
  ]
 }
