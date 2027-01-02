@@ -1,0 +1,69 @@
+{
+ "note": "Soft shade of white water and lip",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "404f2833fac6dc5d03884d4e4773e39d9d633798",
+   "keep": true,
+   "name": "translate"
+  },
+  {
+   "build": "404f2833fac6dc5d03884d4e4773e39d9d633798",
+   "name": "mine-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.5,
+   "film": {
+    "frames": 3,
+    "step": 60,
+    "keep": true
+   },
+   "out": "mine/rocha.png"
+  },
+  {
+   "build": "404f2833fac6dc5d03884d4e4773e39d9d633798",
+   "name": "mine-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.8,
+   "film": {
+    "frames": 3,
+    "step": 60,
+    "keep": true
+   },
+   "out": "mine/amado.png"
+  },
+  {
+   "build": "404f2833fac6dc5d03884d4e4773e39d9d633798",
+   "name": "mine-tonel",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.8,
+   "film": {
+    "frames": 3,
+    "step": 60,
+    "keep": true
+   },
+   "out": "mine/tonel.png"
+  },
+  {
+   "build": "404f2833fac6dc5d03884d4e4773e39d9d633798",
+   "name": "mine-beliche",
+   "route": "beliche?h=12&life=1&eye=front",
+   "clock": "2026-12-31T12:00",
+   "at": 1.0,
+   "film": {
+    "frames": 3,
+    "step": 60,
+    "keep": true
+   },
+   "out": "mine/beliche.png"
+  }
+ ]
+}
