@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:08:11Z",
- "free_gb": 159,
- "gpu_now": 17,
- "gpu_10min": 40,
+ "beat": "2027-01-02T17:08:47Z",
+ "free_gb": 158,
+ "gpu_now": 65,
+ "gpu_10min": 41,
  "hold": null,
  "running": [
   {
    "id": "0102-strip-holes13",
    "since": "2027-01-02T17:06:10Z",
    "stage": "pictures",
-   "done": 18,
+   "done": 19,
    "total": 28,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-closeout-white1",
    "since": "2027-01-02T17:06:10Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 10,
    "total": 16,
    "large": false,
    "exclusive": false
@@ -43,17 +43,21 @@
    "total": 6,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-65",
+   "since": "2027-01-02T17:08:29Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-64",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-crater-eyes4",
-   "up": 25,
+   "up": 36,
    "parts": 54
   },
   {

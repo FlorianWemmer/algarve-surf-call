@@ -5,14 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:08 | 159 GB | 17 %, 40 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:08 | 158 GB | 65 %, 41 % | working |
 
-## Running (4)
+## Running (5)
 
-- **0102-strip-holes13** 18 of 28, pictures, since 17:06, mac-metal-ae13
-- **0102-closeout-white1** 5 of 16, pictures, since 17:06, mac-metal-ae13
+- **0102-strip-holes13** 19 of 28, pictures, since 17:06, mac-metal-ae13
+- **0102-closeout-white1** 10 of 16, pictures, since 17:06, mac-metal-ae13
 - **000-sealight-tip** 0 of 12, pictures, since 17:07, mac-metal-ae13
 - **000-0102-white-thin2** 0 of 6, pictures, since 17:07, mac-metal-ae13
+- **000-0102-strip-65** 0 of 4, pictures, since 17:08, mac-metal-ae13
 
 ## Waiting (10), in order
 
@@ -29,8 +30,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0102-strip-64: 0 of 1 parts
-- 0102-crater-eyes4: 25 of 54 parts
+- 0102-crater-eyes4: 36 of 54 parts
 - 0102-veil-gate5: 0 of 7 parts
 - 0102-veil-real5: 0 of 57 parts
 - 0102-crater-meet2: 0 of 13 parts
@@ -150,7 +150,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0102-strip-64 | 01-02 17:07 | 93 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | not yet |
+| 000-0102-strip-64 | 01-02 17:07 | 93 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | yes |
 | 0102-crater-end1 | 01-02 17:07 | 59 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s | not yet |
 | 000-0102-veil-time | 01-02 17:06 | 7 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 17.5 s | yes |
 | 000-0102-strip-63 | 01-02 16:58 | 33 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 4.1 s | yes |
