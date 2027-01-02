@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-02T01:05:08Z",
+ "updated": "2027-01-02T01:05:41Z",
  "disk_free_gb": 127,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:05:08Z",
+   "beat": "2027-01-02T01:05:41Z",
    "free_gb": 127,
    "gpu_now": 0,
    "gpu_10min": 53,
@@ -18,26 +18,35 @@
    "id": "000-0-1-0041-rise-early",
    "since": "2027-01-02T00:55:23Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 16,
    "total": 28,
    "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0053-aerial-foot",
-   "since": "2027-01-02T00:55:25Z",
-   "stage": "shaders",
-   "done": 120,
-   "total": 120,
-   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0053-aerial-foot",
+   "up": 15,
+   "parts": 23,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T01:05:22Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 597,
+   "ok": 120,
+   "total": 120,
+   "result": "120/120 ok, JOBS 6, adapter apple/metal-3, render mean 3.1 s",
+   "failed": null,
+   "parts": 23,
+   "uploaded": false,
+   "id": "000-0053-aerial-foot"
+  },
   {
    "at": "2027-01-02T01:02:54Z",
    "worker": "mac-metal-ae13",
@@ -544,19 +553,6 @@
    "uploaded": true,
    "commit": "22188999c4818a7ca5eb2e4b61ff79f12048c1e9",
    "id": "000-0-1-0002-tube-slabdbg"
-  },
-  {
-   "at": "2027-01-02T00:17:11Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 722,
-   "ok": 94,
-   "total": 94,
-   "result": "94/94 ok, JOBS 6, adapter apple/metal-3, render mean 3.2 s",
-   "failed": null,
-   "parts": 10,
-   "uploaded": true,
-   "commit": "febd94392fa0c885653869f51f78fd4270f3d0ba",
-   "id": "000-2221-lcol-g"
   }
  ]
 }
