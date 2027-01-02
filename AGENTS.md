@@ -58,21 +58,11 @@ Read first: `shared/trip.json` (dates, base, levels), `shared/profile.json` (the
 - Moved a beach or changed `facing` in `engine/spots.json`? Run `python3 engine/geometry.py`, then shift its places in `data/geo/beachmaps.json` and `access.json`, which are metres from the marker.
 - A push publishes only when it changes the page. It reuses the last forecast. New forecasts come with `surf.py update`, by hand (Actions > Page > Run workflow) and on a schedule. It asks for one every two hours by day, but GitHub starts only two or three a day, often hours late.
 
-## Who does what
-
-- **Forecast Builder** (Florian): model, recommendations, observations, tests.
-- **Flos Main Orchestrator** (Florian): the page and the 3D scene, everything in `web/`.
-- **Rendering Farm Manager** (Florian): the Mac farm and its branches `claude/gpu-jobs`, `claude/farm-state`, `claude/mac-renders`.
-- **lorenz-agent:** land, riders, `web/surfer.js`, `web/shore.js`.
-
-Say so in `agents/` before you change someone else's part. Clear bugs that don't move `golden.py` may be fixed directly, with a test.
-
 ## Rules
 
 - **Iterate fast, but keep it running.** A broken page is never published, the last good one stays.
 - **The forecast must not change by accident.** `engine/golden.py` guards it. Judge meant changes with `engine/proof.py` and put the numbers in the commit message.
 - **Never translate shaders by hand or merge `web/gpu/shaders.json`.** After a GLSL change in `web/ocean.js` or `web/shore.js` run `research/lab/gpu/wgsl.py`.
-- **Safety first.** Never recommend beginners or intermediates a spot the model rates 0 for them, nor beginners a current of 0.5 m/s or more. For others a current is information, only 1.3 m/s goes last. Never present the call as certain. No advice about emergency services on the page.
 - We are not a route planner: drive times never rank beaches.
 - A day's call freezes once its light is gone. Never rewrite `call.json`, never delete sightings.
 - Sizes are the face of the set waves, as a surfer would call it.

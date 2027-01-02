@@ -38,10 +38,6 @@ Everything is shared on `main`: `update` and `log` pull first and push at the en
 
 Method, failed ideas and sources: [research/README.md](research/README.md).
 
-## Safety
-
-This is a hobby forecast, not safety advice. Look at the water for 15 minutes before you paddle out and never surf alone. Beginners: only small days on sandy beaches, best with a surf school. Keep away from the foot of the cliffs. Check the sea warnings at [ipma.pt](https://www.ipma.pt).
-
 ## Data and credits
 
 - **Waves, wind, sea level:** [Open-Meteo](https://open-meteo.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), free for non-commercial use, with models from Météo-France, DWD, ECMWF and NOAA. We combine and recalculate the values for each beach. The stored test days also contain ERA5 data: generated using Copernicus Climate Change Service information; neither the European Commission nor ECMWF is responsible for any use of it.
