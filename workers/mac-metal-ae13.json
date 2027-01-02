@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:52:42Z",
- "beat": "2027-01-02T14:17:15Z",
+ "beat": "2027-01-02T14:17:50Z",
  "free_gb": 203,
- "gpu_now": 67,
- "gpu_10min": 47,
+ "gpu_now": 14,
+ "gpu_10min": 45,
  "hold": null,
  "running": [
   {
@@ -21,25 +21,16 @@
    "id": "0102-wedge-one-white",
    "since": "2027-01-02T14:15:44Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 18,
    "total": 18,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-tally2",
-   "since": "2027-01-02T14:16:02Z",
-   "stage": "shaders",
-   "done": 13,
-   "total": 13,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-power-body1",
    "since": "2027-01-02T14:16:29Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 9,
    "total": 9,
    "large": false,
    "exclusive": false
@@ -47,7 +38,7 @@
   {
    "id": "0102-closeout-peel3",
    "since": "2027-01-02T14:17:15Z",
-   "stage": "claim",
+   "stage": "pictures",
    "done": 0,
    "total": 16,
    "large": false,
@@ -57,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-now-fp",
-   "up": 50,
+   "up": 65,
    "parts": 93
   },
   {
@@ -294,6 +285,11 @@
    "id": "0102-white-gate2",
    "up": 0,
    "parts": 8
+  },
+  {
+   "id": "0102-crater-tally2",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",

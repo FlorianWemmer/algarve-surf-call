@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:17:15Z",
+ "updated": "2027-01-02T14:17:50Z",
  "disk_free_gb": 203,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:52:42Z",
-   "beat": "2027-01-02T14:17:15Z",
+   "beat": "2027-01-02T14:17:50Z",
    "free_gb": 203,
-   "gpu_now": 67,
-   "gpu_10min": 47,
+   "gpu_now": 14,
+   "gpu_10min": 45,
    "hold": null
   }
  ],
@@ -28,18 +28,8 @@
    "id": "0102-wedge-one-white",
    "since": "2027-01-02T14:15:44Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 18,
    "total": 18,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-tally2",
-   "since": "2027-01-02T14:16:02Z",
-   "stage": "shaders",
-   "done": 13,
-   "total": 13,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,8 +37,8 @@
   {
    "id": "0102-power-body1",
    "since": "2027-01-02T14:16:29Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 9,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -57,7 +47,7 @@
   {
    "id": "0102-closeout-peel3",
    "since": "2027-01-02T14:17:15Z",
-   "stage": "claim",
+   "stage": "pictures",
    "done": 0,
    "total": 16,
    "large": false,
@@ -71,6 +61,17 @@
    "kind": "pictures",
    "total": 24,
    "pictures": 24,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-crater-body4",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -120,23 +121,12 @@
    "needs": [
     "metal"
    ]
-  },
-  {
-   "id": "0102-crater-body4",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-wedge-one-now-fp",
-   "up": 50,
+   "up": 65,
    "parts": 93,
    "worker": "mac-metal-ae13"
   },
@@ -423,6 +413,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-crater-tally2",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -430,6 +426,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T14:17:16Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 74,
+   "ok": 13,
+   "total": 13,
+   "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 11.0 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-crater-tally2"
+  },
   {
    "at": "2027-01-02T14:16:37Z",
    "worker": "mac-metal-ae13",
@@ -901,18 +909,6 @@
    "parts": 13,
    "uploaded": false,
    "id": "0102-one-white4"
-  },
-  {
-   "at": "2027-01-02T13:48:52Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 64,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-sealight-water-cloud"
   }
  ]
 }
