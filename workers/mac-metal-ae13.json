@@ -2,68 +2,58 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:25:21Z",
- "free_gb": 155,
- "gpu_now": 69,
- "gpu_10min": 35,
+ "beat": "2027-01-02T17:25:58Z",
+ "free_gb": 154,
+ "gpu_now": 52,
+ "gpu_10min": 34,
  "hold": null,
  "running": [
   {
-   "id": "0102-closeout-rag",
-   "since": "2027-01-02T17:24:22Z",
+   "id": "0102-camera-dive8",
+   "since": "2027-01-02T17:25:35Z",
    "stage": "pictures",
-   "done": 9,
-   "total": 9,
+   "done": 11,
+   "total": 32,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-power-strips4",
-   "since": "2027-01-02T17:24:22Z",
-   "stage": "pictures",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-70",
-   "since": "2027-01-02T17:24:23Z",
+   "id": "0102-smooth-jump1",
+   "since": "2027-01-02T17:25:35Z",
    "stage": "pictures",
    "done": 0,
-   "total": 2,
+   "total": 5,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-veil-front4",
-   "since": "2027-01-02T17:24:25Z",
+   "id": "0102-white-whole1",
+   "since": "2027-01-02T17:25:35Z",
    "stage": "pictures",
-   "done": 6,
-   "total": 9,
+   "done": 0,
+   "total": 20,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-sealight-glow",
+   "since": "2027-01-02T17:25:47Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 19,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-one-white18",
-   "up": 23,
-   "parts": 25
-  },
-  {
-   "id": "0102-strip-check1",
+   "id": "000-0102-strip-70",
    "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-strip-film4",
-   "up": 0,
-   "parts": 24
+   "parts": 2
   },
   {
    "id": "0102-crater-joint1",
-   "up": 0,
+   "up": 16,
    "parts": 47
   },
   {
@@ -560,6 +550,21 @@
    "id": "0102-sealight-edge-check",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-power-strips4",
+   "up": 0,
+   "parts": 6
+  },
+  {
+   "id": "0102-veil-front4",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-closeout-rag",
+   "up": 0,
+   "parts": 20
   },
   {
    "id": "c2-check",
