@@ -38,6 +38,8 @@ SEEN = """()=>[...new Map(__materials.map(m=>{ const d={...m.defines}; return [m
 # What the scene still loads: a name of the page's own script, and since 2 Jan 2027 one of ocean.js, a module of its own.
 LOADS = b"\n;globalThis.__awaiting=()=>awaiting.size;\n"
 LIMIT = 120000
+# s for a place to report after an error of the page: a scene that throws in its drawing loop never reports (2 Jan 2027: 120 s of silence).
+THREW = 45
 # The moment to open on is searched wave by wave, a seventh of a walk. It is a time of the clock and makes no material.
 MOMENT = b"function bestWave() {"
 # Pages side by side as a computer and as a phone, and the flight with the map in beaches of such a page.
@@ -162,6 +164,16 @@ def keys(wgsl, programs):
     return {wgsl.key(*p): p for p in programs}
 
 
+def lacking(wgsl):
+    """Functions that the page's renderer has and the stand-in does not, as ones that do nothing. On 2 Jan 2027 the scene called a new one,
+    renderer.scope(), in every picture, and no build on top of that main could be translated. Values are left alone: one that is there counts."""
+    file = wgsl.ROOT / "web/gpu/renderer.js"
+    source = file.read_text(encoding="utf-8") if file.is_file() else ""
+    api = re.search(r"\n  const api=\{\n(.*?)\n  \};?\n", source, re.S)
+    names = re.findall(r"^    (?:async )?([a-zA-Z_]\w*)\([^\n]*\{", api[1], re.M) if api else []
+    return "".join(f"__blind.{n}??=()=>{{}};" for n in dict.fromkeys(names) if n not in ("if", "for", "while", "switch", "get", "set")) + "\n"
+
+
 def whole(s): return PIECE.sub(lambda m: m[2], s)
 def hollow(s): return PIECE.sub(lambda m: f"{OPEN}{m[1]}{MID}{END}", s)
 
@@ -208,19 +220,23 @@ async def walk(browser, origin, module, phone, beaches, fly, early):
     """One page through its beaches; `fly`: then with a flight to that beach, and to the map. Returns its shaders and the places that reported."""
     context = await browser.new_context(viewport={"width": 390 if phone else 1000, "height": 700}, has_touch=phone, is_mobile=phone)
     page = await context.new_page()
-    gave_up = []
+    gave_up, threw = [], []
+    page.on("pageerror", lambda e: threw.append((time.time(), " ".join(str(e.stack or e.message or e).split())[:300])))
     page.on("console", lambda m: gave_up.append(m.text[:400]) if m.text.startswith("3D view:") else None)
     await page.route("**/three@*/**", lambda r: r.fulfill(body=module, content_type="application/javascript", headers={"Access-Control-Allow-Origin": "*"}))
     await page.route(lambda url: not url.startswith(origin) and "/three@" not in url, lambda r: r.fulfill(status=204))
     await page.add_init_script("localStorage.setItem('surf-level','advanced')")
 
     async def until(what, test):
-        waiting = asyncio.ensure_future(page.wait_for_function(test, timeout=LIMIT))
+        begun, waiting = time.time(), asyncio.ensure_future(page.wait_for_function(test, timeout=LIMIT))
         while not waiting.done():
             await asyncio.wait([waiting], timeout=.25)
             if gave_up and not waiting.done():
                 waiting.cancel()
                 raise SystemExit(f"collect: {what}: {gave_up[0]}")
+            if threw and time.time() - max(threw[0][0], begun) > THREW and not waiting.done():
+                waiting.cancel()
+                raise SystemExit(f"collect: {what} did not report, and the page had an error: {threw[0][1]}")
         try:
             waiting.result()
         except Exception as e:
@@ -308,7 +324,7 @@ def collect(wgsl, three, html=None, pages=None, apart=None, keep=None, early=Non
     early(programs) is called once, when every page stands at its first beach: nearly all there are, in a third of the time."""
     html = html or wgsl.archived_page()
     assert html.count(GATE) == 1 and html.count(MARK) == 1
-    html = html.replace(GATE, ".js'), () => __blind])").replace("<head>", "<head><script>" + wgsl.BLIND + NOTE + "</script>" + (GUARD if apart else ""), 1).replace(MARK, "__noted(oceanScene,()=>S.overview,()=>(window.__awaiting||(()=>awaiting.size))())(three,")
+    html = html.replace(GATE, ".js'), () => __blind])").replace("<head>", "<head><script>" + wgsl.BLIND + lacking(wgsl) + NOTE + "</script>" + (GUARD if apart else ""), 1).replace(MARK, "__noted(oceanScene,()=>S.overview,()=>(window.__awaiting||(()=>awaiting.size))())(three,")
     web = (wgsl.ROOT / "web").resolve()
     beaches = sorted(p.stem for p in (web / "land").glob("*.webp"))
     pages, served = pages or [int(n) for n in os.environ.get("COLLECT_PAGES", "").split(",") if n] or PAGES, set()

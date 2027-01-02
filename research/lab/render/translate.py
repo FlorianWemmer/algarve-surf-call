@@ -25,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
-KNOWN = {"c7674c2f83", "4d4da9e79a", "a0c3503c4e"}        # sha1 of wgsl.py from "BLIND = " to its end
+KNOWN = {"ee7bb35fa7", "471dc2c500", "073f4364ba"}        # sha1 of wgsl.py from "BLIND = " to its end, without the text of BLIND: the walk here takes the branch's own
 
 
 WALKS = 2          # walks at once on this machine: each keeps four pages busy
@@ -183,7 +183,7 @@ def main(checkout, three, slangc, check=False, only_page=False):
     first()
     script = Path(checkout).resolve() / "research/lab/gpu/wgsl.py"
     text = script.read_text(encoding="utf-8")
-    walk = hashlib.sha1(text[text.index("BLIND = "):].encode("utf-8")).hexdigest()[:10] if "BLIND = " in text else "none"
+    walk = hashlib.sha1(re.sub(r'(?s)BLIND = """.*?"""', "BLIND", text[text.index("BLIND = "):], count=1).encode("utf-8")).hexdigest()[:10] if "BLIND = " in text else "none"
     if walk not in KNOWN:
         print(f"translate: this branch has a walk of its own ({walk}): run its research/lab/gpu/wgsl.py", file=sys.stderr)
         raise SystemExit(5)
