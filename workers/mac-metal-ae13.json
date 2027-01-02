@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:00:59Z",
- "free_gb": 196,
- "gpu_now": 9,
- "gpu_10min": 51,
+ "beat": "2027-01-02T12:01:33Z",
+ "free_gb": 197,
+ "gpu_now": 8,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
@@ -20,8 +20,8 @@
   {
    "id": "0102-wedge-motion",
    "since": "2027-01-02T12:00:05Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "commit",
+   "done": 7,
    "total": 7,
    "large": false,
    "exclusive": false
@@ -29,13 +29,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-crater-facelight",
-   "up": 1,
-   "parts": 6
-  },
-  {
    "id": "0102-lip-slab7",
-   "up": 0,
+   "up": 3,
    "parts": 12
   },
   {
