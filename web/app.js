@@ -1616,7 +1616,9 @@ function start() {
   if (words.get('life')) S.life = {eye: words.get('eye'), crumbles: words.get('life')==='2', fixed: words.get('fix')?.split(',').map(Number), hold: words.get('hold')?.split(',').map(Number)};
   S.cam = words.get('cam')?.split(',').map(Number);
   if (words.get('pose')) S.pose = words.get('pose').split(',').map(Number);
+  S.shoot=new URLSearchParams(location.hash.split('?')[1]).get('shoot')?.split(',').map(Number);
   profileChanged(); drawFoot(); route();
+  if (S.shoot?.length>1) openScene(false);
   if (S.held = !!(words.get('film') || words.get('eye') || words.get('full'))) { openScene(false); if (words.get('film')) film(true); }
   addEventListener('hashchange', route);
   document.addEventListener('touchstart', () => {}, {passive: true});      // Safari shows :active only on pages that listen for touches
