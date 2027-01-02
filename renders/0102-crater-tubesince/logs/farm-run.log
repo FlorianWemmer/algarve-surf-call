@@ -1,0 +1,84 @@
+[20:44:29] 18 job(s), 6 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-tubesince
+[20:44:29] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:44:29] start auto-translate-26179b46d85f (translate 26179b46d85f)
+[20:44:29] start auto-translate-38b5982cf43d (translate 38b5982cf43d)
+[20:44:29] start auto-translate-41f7e4c2c3f8 (translate 41f7e4c2c3f8)
+[20:44:29] start auto-translate-694d0a692e0d (translate 694d0a692e0d)
+[20:44:29] start auto-translate-8a1adfbc0855 (translate 8a1adfbc0855)
+[20:44:29] start auto-translate-a14cdeb5e0d9 (translate a14cdeb5e0d9)
+[20:44:30] build a14cdeb5e0d9 (a14cdeb5e0d9b2d0cb26e8469df4102ffd7a3899): page
+[20:44:33] auto-translate-694d0a692e0d: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:44:33] start a-before-100 (render 694d0a692e0d)
+[20:44:33] start a-before-105 (render 694d0a692e0d)
+[20:44:33] auto-translate-41f7e4c2c3f8: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:44:33] start b-ends-100 (render 41f7e4c2c3f8)
+[20:44:33] start b-ends-105 (render 41f7e4c2c3f8)
+[20:44:33] auto-translate-38b5982cf43d: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:44:33] auto-translate-26179b46d85f: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:44:35] start d-corner-100 (render 38b5982cf43d)
+[20:44:44] not yet: a-before-100 lacks a shader of the guess, taken again
+[20:44:45] not yet: a-before-105 lacks a shader of the guess, taken again
+[20:44:45] start c-drops-105 (render 26179b46d85f)
+[20:44:45] auto-translate-38b5982cf43d: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:44:46] not yet: b-ends-105 lacks a shader of the guess, taken again
+[20:44:46] start d-corner-105 (render 38b5982cf43d)
+[20:44:46] auto-translate-a14cdeb5e0d9: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:44:47] not yet: b-ends-100 lacks a shader of the guess, taken again
+[20:44:47] start e-bars-100 (render a14cdeb5e0d9)
+[20:44:50] taken d-corner-100 14.5s, counts when the translation has its 44 programs
+[20:44:50] start e-bars-105 (render a14cdeb5e0d9)
+[20:44:51] auto-translate-26179b46d85f: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:44:54] taken c-drops-105 8.9s, counts when the translation has its 44 programs
+[20:44:54] not yet: e-bars-105 lacks a shader of the guess, taken again
+[20:44:54] start c-drops-100 (render 26179b46d85f)
+[20:44:55] taken d-corner-105 9.9s, counts when the translation has its 44 programs
+[20:44:57] not yet: e-bars-100 lacks a shader of the guess, taken again
+[20:44:59] done auto-translate-38b5982cf43d 29.1s (1/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:44:59] done d-corner-100 14.5s (2/18)
+[20:44:59] done d-corner-105 9.9s (3/18)
+[20:44:59] 38b5982cf43d: 2 pictures of the guess count
+[20:45:01] taken c-drops-100 7.4s, counts when the translation has its 44 programs
+[20:45:04] done auto-translate-26179b46d85f 34s (4/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:45:04] done c-drops-105 8.9s (5/18)
+[20:45:04] done c-drops-100 7.4s (6/18)
+[20:45:04] 26179b46d85f: 2 pictures of the guess count
+[20:45:07] auto-translate-a14cdeb5e0d9: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:45:07] start e-bars-100 (render a14cdeb5e0d9)
+[20:45:07] start e-bars-105 (render a14cdeb5e0d9)
+[20:45:15] auto-translate-41f7e4c2c3f8: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:45:15] start b-ends-100 (render 41f7e4c2c3f8)
+[20:45:15] start b-ends-105 (render 41f7e4c2c3f8)
+[20:45:19] taken e-bars-100 12.3s, counts when the translation has its 44 programs
+[20:45:20] taken e-bars-105 13s, counts when the translation has its 44 programs
+[20:45:22] done auto-translate-a14cdeb5e0d9 44.6s (7/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:45:22] done e-bars-100 12.3s (8/18)
+[20:45:22] done e-bars-105 13s (9/18)
+[20:45:22] a14cdeb5e0d9: 2 pictures of the guess count
+[20:45:23] taken b-ends-100 7.9s, counts when the translation has its 45 programs
+[20:45:24] taken b-ends-105 8.3s, counts when the translation has its 45 programs
+[20:45:28] done auto-translate-41f7e4c2c3f8 58.1s (10/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:45:28] done b-ends-100 7.9s (11/18)
+[20:45:28] done b-ends-105 8.3s (12/18)
+[20:45:28] 41f7e4c2c3f8: 2 pictures of the guess count
+[20:45:36] auto-translate-694d0a692e0d: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:45:36] start a-before-105 (render 694d0a692e0d)
+[20:45:36] start a-before-100 (render 694d0a692e0d)
+[20:45:43] taken a-before-105 6.5s, counts when the translation has its 45 programs
+[20:45:43] taken a-before-100 6.6s, counts when the translation has its 45 programs
+[20:45:48] done auto-translate-694d0a692e0d 77.7s (13/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:45:48] done a-before-105 6.5s (14/18)
+[20:45:48] done a-before-100 6.6s (15/18)
+[20:45:48] 694d0a692e0d: 2 pictures of the guess count
+[20:46:01] auto-translate-8a1adfbc0855: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:46:06] start f-tidy-100 (render 8a1adfbc0855)
+[20:46:07] start f-tidy-105 (render 8a1adfbc0855)
+[20:46:14] auto-translate-8a1adfbc0855: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:46:17] taken f-tidy-105 9.3s, counts when the translation has its 44 programs
+[20:46:17] taken f-tidy-100 10.9s, counts when the translation has its 44 programs
+[20:46:23] done auto-translate-8a1adfbc0855 24.3s (16/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:46:23] done f-tidy-105 9.3s (17/18)
+[20:46:23] done f-tidy-100 10.9s (18/18)
+[20:46:23] 8a1adfbc0855: 2 pictures of the guess count
+[20:46:24] metrics.js: 12 pictures in 1.1 s: /Users/flo/surf-gpu-work/out/0102-crater-tubesince/metrics.json
+[20:46:26] sheet.js: sheets in 1.4 s
+[20:46:26] 18 of 18 ok in 118 s: /Users/flo/surf-gpu-work/out/0102-crater-tubesince/results.json
