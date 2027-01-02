@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:59:41Z",
- "disk_free_gb": 186,
+ "updated": "2027-01-02T15:00:16Z",
+ "disk_free_gb": 185,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:59:41Z",
-   "free_gb": 186,
-   "gpu_now": 1,
-   "gpu_10min": 25,
+   "beat": "2027-01-02T15:00:16Z",
+   "free_gb": 185,
+   "gpu_now": 39,
+   "gpu_10min": 26,
    "hold": null
   }
  ],
@@ -148,7 +148,7 @@
  "uploading": [
   {
    "id": "0102-white-four1",
-   "up": 64,
+   "up": 87,
    "parts": 91,
    "worker": "mac-metal-ae13"
   },
