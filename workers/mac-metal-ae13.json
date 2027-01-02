@@ -2,27 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:35:17Z",
- "free_gb": 162,
- "gpu_now": 0,
- "gpu_10min": 28,
+ "beat": "2027-01-02T16:35:52Z",
+ "free_gb": 161,
+ "gpu_now": 36,
+ "gpu_10min": 29,
  "hold": null,
  "running": [
   {
    "id": "0102-smooth-foot1",
    "since": "2027-01-02T16:31:31Z",
-   "stage": "checks",
+   "stage": "commit",
    "done": 15,
    "total": 15,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-side-check",
-   "since": "2027-01-02T16:33:07Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
    "large": false,
    "exclusive": false
   },
@@ -36,11 +27,47 @@
    "exclusive": false
   },
   {
-   "id": "0102-veil-check9",
-   "since": "2027-01-02T16:34:33Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
+   "id": "000-sealight-n3-cut",
+   "since": "2027-01-02T16:35:23Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-57",
+   "since": "2027-01-02T16:35:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-strip-56",
+   "since": "2027-01-02T16:35:40Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 21,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-bars1",
+   "since": "2027-01-02T16:35:40Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-bars2",
+   "since": "2027-01-02T16:35:40Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false
   }
@@ -48,7 +75,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-main2",
-   "up": 65,
+   "up": 88,
    "parts": 109
   },
   {
@@ -573,6 +600,16 @@
   },
   {
    "id": "0102-one-white-check6",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-veil-check9",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-closeout-side-check",
    "up": 0,
    "parts": 1
   },
