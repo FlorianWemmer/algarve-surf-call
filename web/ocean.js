@@ -2684,6 +2684,8 @@ function whitewater(T,uniforms,{rows,clumps}) {
           sum+=max(0.,weightAcross[k])*step(1.e-3,texelFetch(metPlaces,ivec2(firstAcross+k,1),0).z)*vec3(texelFetch(metPlaces,ivec2(firstAcross+k,0),0).xy,1.);
         return sum.z>.05 ? sum.xy/sum.z : beside;
       }
+      // From 0 to 1: seconds after its landing, at a height of D, the white lies on its own.
+      float landedFor(float seconds,float D){ return smoothstep(.3,.6,max(0.,seconds)/sqrt(D/9.81)); }
       float contactIn(int c){ return step(1.e-3,texelFetch(metPlaces,ivec2(c,1),0).z); }
       // Where the contact of lip and water ends along the crest, seen from x, where acrossAt() stands: its height and place, its x, and how many
       // metres x lies behind it, below 0 ahead of it. Far from an end 99, without contact -99. The end runs on between the columns: to where
@@ -2708,7 +2710,12 @@ function whitewater(T,uniforms,{rows,clumps}) {
           end+=float(side); before=over;
         }
         end=columnX(end,float(last+1))-.02*float(side);
-        return vec4(meet,end,float(side)*(end-x));
+        // Open is only a corner whose next columns have not landed yet. Where a weak lip there came down long ago and has no contact any more,
+        // white lies on both sides and runs through.
+        int next=clamp(on+3*side,0,last);
+        float behind=float(side)*(end-x), D=max(.1,texelFetch(crestColumns,ivec2(next,1),0).y);
+        float closed=landedFor(texelFetch(crestColumns,ivec2(next,4),0).y,D)*min(1.,2.*max(0.,texelFetch(crestColumns,ivec2(next,0),0).w-.02));
+        return vec4(meet,end,behind+closed*(D+abs(behind)));
       }
       // Place on the swept surface at s, where acrossAt() stands, and how it runs on along the curve.
       vec4 onSwept(float s,int onwards){
@@ -2766,7 +2773,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
           // The white hangs on the lip's corner, not on a time: the corner runs faster along the crest than any white would spread. Columns
           // ahead of it stand in it. After .6 of its time the white lies on its own.
           vec4 corner=cornerNear(x,.05*max(.1,crestAcross(1,weightAcross).y));
-          float old=smoothstep(.3,.6,max(0.,crestAcross(4,weightAcross).y)/sqrt(max(.1,crestAcross(1,weightAcross).y)/9.81));
+          float old=landedFor(crestAcross(4,weightAcross).y,max(.1,crestAcross(1,weightAcross).y));
           if(corner.w<0. && corner.w>-50.){ x=mix(corner.z,x,old); acrossAt(x); }
           vec4 crest=crestAcross(0,weightAcross), f=crestAcross(1,weightAcross), e=crestAcross(2,weightAcross), l=crestAcross(4,weightAcross), at, on;
           // The wave's number is a seed: a whole number again after the reading between columns, or the noise jumps.
