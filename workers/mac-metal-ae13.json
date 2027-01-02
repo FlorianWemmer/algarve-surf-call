@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:22:03Z",
+ "beat": "2027-01-02T12:22:36Z",
  "free_gb": 193,
- "gpu_now": 74,
- "gpu_10min": 44,
+ "gpu_now": 100,
+ "gpu_10min": 45,
  "hold": null,
  "running": [
-  {
-   "id": "0102-closeout-reel",
-   "since": "2027-01-02T12:20:45Z",
-   "stage": "pictures",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-wave1",
    "since": "2027-01-02T12:20:59Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 12,
    "total": 24,
    "large": false,
    "exclusive": false
@@ -43,19 +34,18 @@
    "total": 0,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "0102-critic-probe2",
+   "since": "2027-01-02T12:22:23Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "0102-closeout-above4",
-   "up": 19,
-   "parts": 39
-  },
-  {
-   "id": "0102-closeout-check4",
-   "up": 0,
-   "parts": 1
-  },
   {
    "id": "0102-critic-probe",
    "up": 0,
@@ -70,6 +60,11 @@
    "id": "0102-closeout-gate4",
    "up": 0,
    "parts": 14
+  },
+  {
+   "id": "0102-closeout-reel",
+   "up": 0,
+   "parts": 29
   }
  ],
  "upload_trouble": null
