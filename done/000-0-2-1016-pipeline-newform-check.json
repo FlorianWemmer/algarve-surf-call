@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T10:14:28Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 53,
+ "ok": 0,
+ "total": 0,
+ "result": "check: gpu/pipeline-newform ok",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}
