@@ -1,0 +1,98 @@
+{
+ "note": "Veil: what makes the upright end, one source off at a time",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "frames": 1
+ },
+ "jobs": [
+  {
+   "name": "a-cor-4.15",
+   "build": "origin/gpu/0102-veil-mp-enda",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.15,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "a/cor-4.15.png"
+  },
+  {
+   "name": "a-bor-1.5",
+   "build": "origin/gpu/0102-veil-mp-enda",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "clock": "2026-12-31T11:00",
+   "at": 1.5,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "a/bor-1.5.png"
+  },
+  {
+   "name": "b-cor-4.15",
+   "build": "origin/gpu/0102-veil-mp-endb",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.15,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "b/cor-4.15.png"
+  },
+  {
+   "name": "b-bor-1.5",
+   "build": "origin/gpu/0102-veil-mp-endb",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "clock": "2026-12-31T11:00",
+   "at": 1.5,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "b/bor-1.5.png"
+  },
+  {
+   "name": "c-cor-4.15",
+   "build": "origin/gpu/0102-veil-mp-endc",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.15,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "c/cor-4.15.png"
+  },
+  {
+   "name": "c-bor-1.5",
+   "build": "origin/gpu/0102-veil-mp-endc",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "clock": "2026-12-31T11:00",
+   "at": 1.5,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "c/bor-1.5.png"
+  },
+  {
+   "name": "d-cor-4.15",
+   "build": "origin/gpu/0102-veil-mp-endd",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.15,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "d/cor-4.15.png"
+  },
+  {
+   "name": "d-bor-1.5",
+   "build": "origin/gpu/0102-veil-mp-endd",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "clock": "2026-12-31T11:00",
+   "at": 1.5,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "d/bor-1.5.png"
+  }
+ ]
+}
