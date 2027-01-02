@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T12:54:44Z",
+ "beat": "2027-01-02T12:55:18Z",
  "free_gb": 173,
- "gpu_now": 41,
- "gpu_10min": 40,
+ "gpu_now": 0,
+ "gpu_10min": 41,
  "hold": null,
  "running": [
   {
@@ -18,19 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-lip-slabclose",
-   "since": "2027-01-02T12:50:00Z",
-   "stage": "commit",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-one-sheet-cut1",
    "since": "2027-01-02T12:53:16Z",
-   "stage": "pictures",
-   "done": 14,
+   "stage": "commit",
+   "done": 19,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-sealight-t11",
    "since": "2027-01-02T12:53:30Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 33,
    "total": 33,
    "large": false,
    "exclusive": false
@@ -48,7 +39,7 @@
    "id": "0102-veil-base",
    "since": "2027-01-02T12:53:41Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 12,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -61,19 +52,18 @@
    "total": 9,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "0102-wedge-one-main",
+   "since": "2027-01-02T12:55:03Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 31,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "0102-closeout-above5",
-   "up": 31,
-   "parts": 39
-  },
-  {
-   "id": "0102-closeout-check5",
-   "up": 0,
-   "parts": 1
-  },
   {
    "id": "0102-lip-day-film",
    "up": 0,
@@ -173,6 +163,11 @@
    "id": "0102-closeout-check6",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-lip-slabclose",
+   "up": 0,
+   "parts": 38
   }
  ],
  "upload_trouble": null
