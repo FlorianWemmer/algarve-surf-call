@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T21:48:35Z",
+ "updated": "2027-01-02T21:50:09Z",
  "disk_free_gb": 155,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:48:35Z",
+   "beat": "2027-01-02T21:50:09Z",
    "free_gb": 155,
-   "gpu_now": 0,
-   "gpu_10min": 45,
+   "gpu_now": 36,
+   "gpu_10min": 38,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-crater-check-74b69698",
-   "since": "2027-01-02T21:42:42Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-crater-check-705e089d",
    "since": "2027-01-02T21:43:11Z",
@@ -48,7 +38,7 @@
    "id": "0102-camera-trial4",
    "since": "2027-01-02T21:45:43Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 4,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -56,15 +46,21 @@
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "0102-body-census3",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T21:49:42Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 419,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-74b69698 ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "340f2cf2f8634f12eba5e7f9e830e9ec091fe5c9",
+   "id": "0102-crater-check-74b69698"
+  },
   {
    "at": "2027-01-02T21:48:08Z",
    "worker": "mac-metal-ae13",
@@ -74,8 +70,9 @@
    "result": "45/45 ok, JOBS 5, adapter apple/metal-3, render mean 7.4 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "c7bcb4e413f11f3de011be4e5dac5e437318ec83",
    "id": "0102-body-census3"
   },
   {
@@ -603,19 +600,6 @@
    "here": true,
    "commit": "176a1f4f4ffd5513004fdb816ca0d8136f9a0e95",
    "id": "000-0102-strip-134"
-  },
-  {
-   "at": "2027-01-02T21:18:16Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 199,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crest ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "626e4e4ce2489774b91b064ded2a0d83b7117c7d",
-   "id": "0102-veil-check20"
   }
  ]
 }
