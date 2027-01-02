@@ -1,33 +1,35 @@
 {
- "updated": "2027-01-02T01:14:53Z",
+ "updated": "2027-01-02T01:15:26Z",
  "disk_free_gb": 126,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:14:53Z",
+   "beat": "2027-01-02T01:15:26Z",
    "free_gb": 126,
    "gpu_now": 0,
    "gpu_10min": 10,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "000-0-1-0041-rise-early",
-   "since": "2027-01-02T00:55:23Z",
-   "stage": "shaders",
-   "done": 28,
-   "total": 28,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T01:15:06Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 1183,
+   "ok": 4,
+   "total": 28,
+   "result": "4/28 ok, JOBS 6, adapter apple/metal-3",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 1,
+   "uploaded": true,
+   "commit": "182bbbb15860e24aa1b2d4d5ac7ae71992b7b590",
+   "id": "000-0-1-0041-rise-early"
+  },
   {
    "at": "2027-01-02T01:10:24Z",
    "worker": "mac-metal-ae13",
@@ -534,19 +536,6 @@
    "uploaded": true,
    "commit": "4e771afa38bba1aa47787fcd4d9a7424ff4e2918",
    "id": "000-0-1-0003-tube-slabdbg2"
-  },
-  {
-   "at": "2027-01-02T00:25:48Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 323,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 6, adapter apple/metal-3, render mean 7.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "3e4958be79483228416f39a3f34de5b2d053e325",
-   "id": "000-0-1-0020-lip-hang-early"
   }
  ]
 }
