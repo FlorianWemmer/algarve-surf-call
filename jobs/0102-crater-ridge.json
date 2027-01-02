@@ -1,0 +1,145 @@
+{
+ "note": "Crater: the grey ridge in front of the hollow at Amado -1.0 on today's main, where it is and which term paints it",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-grid",
+   "build": "origin/gpu/0102-crater-ri-grid",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-normal",
+   "build": "origin/gpu/0102-crater-ri-normal",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-terms",
+   "build": "origin/gpu/0102-crater-ri-terms",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-walled",
+   "build": "origin/gpu/0102-crater-ri-walled",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-nofold",
+   "build": "origin/gpu/0102-crater-ri-nofold",
+   "keep": true
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "step": 400,
+   "raw": "only",
+   "name": "grid",
+   "build": "origin/gpu/0102-crater-ri-grid",
+   "out": "grid/amado.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "step": 400,
+   "raw": "only",
+   "name": "normal",
+   "build": "origin/gpu/0102-crater-ri-normal",
+   "out": "normal/amado.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "step": 400,
+   "raw": "only",
+   "name": "terms",
+   "build": "origin/gpu/0102-crater-ri-terms",
+   "out": "terms/amado.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "step": 400,
+   "raw": "only",
+   "name": "walled",
+   "build": "origin/gpu/0102-crater-ri-walled",
+   "out": "walled/amado.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "step": 400,
+   "raw": "only",
+   "name": "nofold",
+   "build": "origin/gpu/0102-crater-ri-nofold",
+   "out": "nofold/amado.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "step": 400,
+   "raw": "only",
+   "name": "main",
+   "build": "682f757b81be64bd09933f6e9521aac8f782e64e",
+   "out": "main/amado.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "step": 400,
+   "raw": "only",
+   "name": "sea",
+   "build": "682f757b81be64bd09933f6e9521aac8f782e64e",
+   "hide": "lip,heap,spray",
+   "out": "sea/amado.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.8,
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "step": 400,
+   "raw": "only",
+   "name": "film",
+   "build": "682f757b81be64bd09933f6e9521aac8f782e64e",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   },
+   "out": "film/amado.png"
+  }
+ ]
+}
