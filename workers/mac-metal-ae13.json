@@ -2,23 +2,13 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:32:27Z",
- "beat": "2027-01-02T13:52:31Z",
+ "beat": "2027-01-02T13:52:40Z",
  "free_gb": 209,
  "gpu_now": 0,
  "gpu_10min": 25,
- "hold": "PAUSE: update of farm.py, about two minutes",
+ "hold": "stopped",
  "running": [],
  "uploading": [
-  {
-   "id": "0102-sealight-q10",
-   "up": 2,
-   "parts": 6
-  },
-  {
-   "id": "0102-sealight-q9",
-   "up": 0,
-   "parts": 4
-  },
   {
    "id": "0102-foam-slow1",
    "up": 0,

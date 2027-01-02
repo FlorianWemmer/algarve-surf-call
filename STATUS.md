@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:52 | 209 GB | 0 %, 25 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:52 | 209 GB | 0 %, 25 % | stopped |
 
 ## Running (0)
 
@@ -31,8 +31,6 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-sealight-q10: 2 of 6 parts
-- 0102-sealight-q9: 0 of 4 parts
 - 0102-foam-slow1: 0 of 25 parts
 - 0102-veil-t4: 0 of 3 parts
 - 0102-wedge-one-today-c: 0 of 3 parts
