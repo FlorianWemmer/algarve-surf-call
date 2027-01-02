@@ -1547,7 +1547,6 @@ function waveMaps(T,renderer,uniforms,fine) {
       }
       gl_FragColor=row==0 ? vec4(C.yz,d,q.z*(1.-smoothstep(3.2,5.,q.w))) : row==1 ? vec4(clamp(q.y,-6.,6.),q.x,plungeOf(m),m/6.2831853) : vec4(ahead,chop,0.,0.);
     }`);
-  uniforms.thrownColumns={value:thrown[1].texture};
   const evened=inRows(4,`
     uniform highp sampler2D thrownColumns;
     ${sweptShader}
@@ -1681,7 +1680,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       uniforms.clock.value=now;
     },
     since:()=>kept===null ? null : uniforms.clock.value-kept};
-  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,crestColumns:evened[1].texture,sweptPlaces:swept[1].texture,parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,swept,[recall,remembered[0]]],draw(throwing) {
+  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,crestColumns:evened[1].texture,sweptPlaces:swept[1].texture,parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,swept,[recall,remembered[0]]],draw(throwing) {
     renderer.setRenderTarget(line);
     renderer.render(spread,flat);
     renderer.setRenderTarget(waves_);
@@ -1831,8 +1830,8 @@ void main() {
   vec3 base;
   follows=vec3(-1.,0.,0.);
   if(own){
-    // Columns without a throw are not drawn.
-    if(texelFetch(crestColumns,ivec2(cell.x,2),0).w<=0. || face<=1. || lipAny<=0.) { gl_Position=vec4(2.,2.,2.,1.); return; }
+    // Columns without a throw are not drawn: a corner at 0,0,0,0 leaves its triangles without an area.
+    if(texelFetch(crestColumns,ivec2(cell.x,2),0).w<=0. || face<=1. || lipAny<=0.) { gl_Position=vec4(0.); return; }
     wave=sweptColumn(columnX(position.x,count));
     u=position.z;
     base=vec3(wave.C.x,0.,-wave.off+u*wave.D*wave.lean);
@@ -9057,7 +9056,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     }
   }
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
-  Object.assign(uniforms,{crestColumns:{value:maps.crestColumns},sweptPlaces:{value:maps.sweptPlaces},outlineNet:{value:outline?.net}});
+  Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},thrownColumns:{value:null},outlineNet:{value:outline?.net}});
   Object.assign(uniforms,{lipPlaces:{value:null},lipNormals:{value:null},lipWaters:{value:null},lipAbove:{value:null},throws:{value:null}});
   const lipShape=lipSheet(T,maps);
   const lipMain=lipVertex+roughShader+`
@@ -9274,6 +9273,9 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const surf=renderer.simulate(T,renderer,{uniforms,maps,fine:volume,shade:{vp:()=>uniforms.swellVP.value,depth:()=>uniforms.swellDepth.value}});
   uniforms.foamFrame.value.set(field.x,field.z,field.width,field.depth);
   uniforms.throws.value=maps.throws;
+  uniforms.thrownColumns.value=maps.columnsThrown;
+  uniforms.crestColumns.value=maps.crestColumns;
+  uniforms.sweptPlaces.value=maps.sweptPlaces;
   ['lipPlaces','lipNormals','lipWaters','lipAbove'].forEach((name,i)=>uniforms[name].value=surf.sheet[i]);
   waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();
