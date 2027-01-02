@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:20:42Z",
- "disk_free_gb": 184,
+ "updated": "2027-01-02T13:21:16Z",
+ "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:20:42Z",
-   "free_gb": 184,
-   "gpu_now": 36,
-   "gpu_10min": 40,
+   "beat": "2027-01-02T13:21:16Z",
+   "free_gb": 192,
+   "gpu_now": 46,
+   "gpu_10min": 39,
    "hold": null
   }
  ],
@@ -77,7 +77,7 @@
   {
    "id": "0102-veil-t3A",
    "since": "2027-01-02T13:19:45Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 5,
    "total": 5,
    "large": false,
@@ -87,7 +87,7 @@
   {
    "id": "0102-shade-a2",
    "since": "2027-01-02T13:19:47Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 16,
    "total": 16,
    "large": false,
@@ -97,8 +97,8 @@
   {
    "id": "0102-sealight-q5",
    "since": "2027-01-02T13:19:47Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -107,8 +107,8 @@
   {
    "id": "0102-sealight-q6",
    "since": "2027-01-02T13:19:47Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -117,8 +117,8 @@
   {
    "id": "0102-sealight-w2",
    "since": "2027-01-02T13:19:47Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -127,27 +127,25 @@
   {
    "id": "000-0102-strip-4",
    "since": "2027-01-02T13:20:11Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "0102-foam-lumps3",
-   "kind": "pictures",
+   "since": "2027-01-02T13:20:53Z",
+   "stage": "pictures",
+   "done": 10,
    "total": 17,
-   "pictures": 16,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [
   {
    "id": "0102-wedge-eye-try",
