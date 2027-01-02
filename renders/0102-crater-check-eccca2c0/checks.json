@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-crater-check-eccca2c0",
+   "commit": "eccca2c0d86146b6b2a9e247354564797eb21d77",
+   "translated": true,
+   "shaders_commit": "f6fc5bf6814d24f7731cc16c8bc7018eaca5c361",
+   "programs": 60,
+   "compile_check": {
+    "ok": true,
+    "seconds": 0.3,
+    "log": "logs/compile_check-0102-crater-check-eccca2c0.log",
+    "said": "All 5 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 73.0,
+    "log": "logs/ocean_check-0102-crater-check-eccca2c0.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}
