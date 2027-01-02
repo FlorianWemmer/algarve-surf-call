@@ -248,6 +248,18 @@ def case_exclusive():
     o = sorted(spans, key=lambda i: spans[i][0]); assert set(o[:2]) == {"007a", "007b"} and o[2] == "007c-perf" and set(o[3:5]) == {"007f", "007g"}, o
     assert spans["007a"][1] > spans["007b"][0], "a and b at once"; until("up", lambda: b.up(*ids)); b.complete(*ids)
 
+def case_still():
+    """Beside an exclusive file nothing goes up and nothing is cleaned, and all of it goes on afterwards. What runs outside the farm is named."""
+    b = Bed("still", CHUNK=300000, PUSH_MAX=300000, FILES=2); w = b.worker(); hook = b.remote / "hooks/pre-receive"; seen = b.dir / "pushes.txt"
+    hook.write_text(f'#!/bin/bash\nread a b ref; [ "$ref" = refs/heads/{farm.RENDERS} ] || exit 0\nt=$(perl -MTime::HiRes=time -e "print time"); sleep 1.5; echo "$t $(perl -MTime::HiRes=time -e "print time")" >> "{seen}"\n'); hook.chmod(0o755)
+    b.jobs(**{"007a": {"jobs": [{"name": f"p{i}", "bytes": 250000} for i in range(7)]}}); w.start(); until("the first goes up", lambda: seen.exists()); b.jobs(**{"007b": {"exclusive": True, "jobs": [{"name": "t", "sleep": 4000}]}})
+    until("both up", lambda: b.up("007a", "007b"), 60); b.complete("007a", "007b"); s, e = next((s, e) for i, s, e in b.spans() if i == "007b"); k = 1 if s < 1e11 else 1000
+    pushes = [tuple(float(x) * k for x in l.split()) for l in seen.read_text().splitlines()]; assert not [p for p in pushes if p[0] < e and p[1] > s], (s, e, pushes)
+    assert [p for p in pushes if p[1] <= s] and [p for p in pushes if p[0] >= e], (s, e, pushes)
+    busy = subprocess.Popen([sys.executable, "-c", "while True: pass"]); calm = subprocess.Popen(["sleep", "60"])
+    try: until("the stranger", lambda: farm.strangers(calm.pid).get("python", 0) >= 50); assert farm.strangers(busy.pid).get("python", 0) < farm.strangers(calm.pid)["python"]
+    finally: busy.kill(); calm.kill()
+
 def case_disk():
     """Below the threshold nothing starts and nothing is marked done. A full disk in the middle of a run: tried again."""
     b = Bed("disk"); w = b.worker(MIN_GB=0); (w.tools / "MIN_GB").write_text("99999999")

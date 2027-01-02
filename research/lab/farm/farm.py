@@ -448,6 +448,21 @@ def turns(waiting, running, now=0.0):
         k = lane(w), topic(w); turn[w["id"]] = have[k] = have.get(k, -1) + 1
     return sorted(waiting, key=lambda w: (lane(w), not (w["exclusive"] and now - w.get("since", now) > PATIENCE), turn[w["id"]], w.get("since", now), w["id"]))
 
+KINDS = [("Chrome", r"chrom"), ("node", r"^node$"), ("python", r"^python"), ("git", r"^git"), ("slangc", r"^slangc$")]
+def strangers(root):
+    """{kind: % of one core} of what runs on this machine and does not belong to process `root`. Kinds only, no names: this goes onto a public branch."""
+    rows = [l.split(None, 3) for l in subprocess.run(["ps", "-Ao", "pid=,ppid=,pcpu=,comm="], capture_output=True, text=True, errors="replace").stdout.splitlines()]
+    parent, found = {int(r[0]): int(r[1]) for r in rows if len(r) == 4}, {}
+    def ours(p):
+        for _ in range(40):
+            if p == root: return True
+            if p not in parent or p < 2: return False
+            p = parent[p]
+    for pid, _, cpu, name in (r for r in rows if len(r) == 4):
+        if float(cpu) < 5 or ours(int(pid)): continue
+        name = name.rpartition("/")[2]; kind = next((k for k, x in KINDS if re.search(x, name, re.I)), "other programs"); found[kind] = found.get(kind, 0) + float(cpu)
+    return {k: round(v) for k, v in found.items()}
+
 def choose(waiting, running, files, others_first=False, now=0.0, spare=0):
     """The waiting files to start now, in the order of turns(). An exclusive file waits until nothing runs, and nothing that comes after it
     starts meanwhile, so it gets its turn. After an exclusive file the others of its lane (same first three characters: 000
@@ -673,7 +688,7 @@ class Uploads:
     thread puts them on top of claude/mac-renders, one commit per part. Nothing is ever rebased. On a weak line a push of 8 MB
     takes so long that GitHub ends it (HTTP 408, 1 Jan 2027, 18:04 to 18:36), on a good one each push takes 2 s however small
     it is. So a push is as large as the line carried in AIM seconds last time: single files, or many parts at once."""
-    def __init__(self, farm): self.farm, self.mu, self.fails, self.down, self.room, self.size, self.address, self.seen, self.adding = farm, threading.RLock(), 0, None, CHUNK, 0, None, (None, ""), Several()
+    def __init__(self, farm): self.farm, self.mu, self.fails, self.down, self.room, self.size, self.address, self.seen, self.adding, self.sending = farm, threading.RLock(), 0, None, CHUNK, 0, None, (None, ""), Several(), False
 
     def refs(self, id): return f"refs/farm/out/{id.replace('.', '_')}/"       # a dot at some places is no valid ref
 
@@ -844,21 +859,27 @@ class Uploads:
     def loop(self):
         while not self.farm.stop.is_set():
             try:
-                more = self.one(); self.fails = 0
+                self.sending = True                        # first said, then looked: the farm does it the other way round
+                if self.farm.hush():
+                    self.sending = False
+                    if self.farm.alone_next: self.farm.wake.set()
+                    self.farm.stop.wait(1); continue
+                more = self.one(); self.fails = 0; self.sending = False
                 if self.down: log("pusher: the remote takes our pictures again"); self.down = None
                 if not more: self.farm.stop.wait(min(POLL, 2))
             except (Net, Machine, Cancelled) as e:
+                self.sending = False                       # nothing is under way while it waits for the next try
                 if self.farm.stop.is_set(): return
                 self.fails += 1; self.down = str(e)[:200]
                 if WEAK.search(str(e)): self.room = max(1, min(self.room, self.size or self.room) / 2)        # got through, but not in time: no connection at all says nothing about the size
                 log(f"pusher: push failed, try {self.fails}: {self.down}")
                 self.farm.stop.wait(min(120, POLL * 3 * self.fails))
-            except Exception: log("pusher: " + traceback.format_exc().replace("\n", " | ")); self.farm.stop.wait(10)
+            except Exception: self.sending = False; log("pusher: " + traceback.format_exc().replace("\n", " | ")); self.farm.stop.wait(10)
 
 
 # ---------- the farm ----------
 class Run:
-    def __init__(self, q): self.q, self.id, self.stage, self.since, self.t0, self.cancel, self.gpu, self.total, self.why, self.sure = q, q["id"], "claim", stamp(), time.monotonic(), None, None, q["total"], [], False; self.key, self.most, self.more = uuid.uuid4().hex[:12], 0, False
+    def __init__(self, q): self.q, self.id, self.stage, self.since, self.t0, self.cancel, self.gpu, self.total, self.why, self.sure = q, q["id"], "claim", stamp(), time.monotonic(), None, None, q["total"], [], False; self.key, self.most, self.more = uuid.uuid4().hex[:12], 0, False; self.beside = []
     out = property(lambda r: OUTS / r.id)
 
 FAULTS = [("disk", r"ENOSPC|No space left on device"),
@@ -880,7 +901,7 @@ class Farm:
         self.tries = read_json(S / "tries.json", {}); self.holding = None; self.others_first = False
         self.chrome_sick = None; self.gpu = []; self.page = ""; self.offline = None; self.last_probe = self.npm_after = -1e9; self.repacking = False
         self.state, self.uploads = State(self), Uploads(self); self.last_clean = time.monotonic(); self.last_look = -1e9
-        self.cleaning, self.over, self.weights, self.spared = False, False, {}, set()
+        self.cleaning, self.over, self.weights, self.spared, self.alone_next = False, False, {}, set(), False
 
     def runs(self):
         with self.mu: return list(self.running.values())
@@ -1087,6 +1108,9 @@ class Farm:
         if self.kind != "cpu": env.update(GPU="1", CHROME=ENV.get("CHROME", "chrome"))
         rc = self.spawn(r, ["node", "run.js", OUTS / f"{r.id}.jobs.json"], to, R, env); point("ran"); g, r.gpu = r.gpu, None
         log(f"run {r.id} rc={rc} in {time.monotonic() - t:.0f} s, GPU busy " + (f"{sum(g) / len(g):.0f}% mean, {max(g)}% max" if g else "not measured"))
+        if r.beside:                                       # the farm cannot keep others still, but it can say that they were not
+            most = {k: max(b.get(k, 0) for b in r.beside) for k in {k for b in r.beside for k in b}}; loud = {k: v for k, v in most.items() if v >= 50 and k != "other programs"}
+            log(f"{r.id}: " + ("beside it, from outside the farm (at most, % of one core): " + ", ".join(f"{k} {v}" for k, v in sorted(loud.items(), key=lambda x: -x[1])) + "; when: logs/beside.log" if loud else "nothing of weight ran beside it"))
         for b in read_json(out / "results.json", {}).get("builds", {}).values():
             if str(b.get("dir") or "").startswith("research/lab/render/cache/wt/"): self.used(K / b["dir"])
         if rc == 0: return
@@ -1308,6 +1332,7 @@ class Farm:
             if (why or "").split(":")[0] != (self.holding or "").split(":")[0]: log(f"on hold, {why if why[:5] != 'PAUSE' else 'PAUSE'}" if why else "no longer on hold")      # never the word that watch and watchdog.sh look for
             self.holding = why
         if why or self.stop.is_set():
+            self.alone_next = False
             if (why or "").startswith("disk:") and not self.runs() and not self.stop.is_set(): self.idle()       # too full to start anything: then above all tidy up
             return
         running = self.runs(); stale = self.tips.get(KITS) != self.kit_at
@@ -1316,13 +1341,17 @@ class Farm:
             try: self.kit()
             except Machine as e:
                 if not (self.holding or "").startswith("kit"): log(f"kit not updated: {e}")
-                self.holding = f"kit not updated: {brief(e, 120)}"; return
+                self.holding = f"kit not updated: {brief(e, 120)}"; self.alone_next = False; return
         shares = "GPU_SLOTS" in (read(R / "run.js") or ""); files = setting("FILES") if shares else 1
         busy = [{**r.q, "shown": r.stage in ("shaders", "commit")} for r in running] + ([{"id": "git", "exclusive": False}] if self.repacking else [])        # nothing exclusive beside a repack
-        for q in choose(self.waiting(), busy, files + self.repacking, self.others_first, time.monotonic(), setting("SPARE") if shares else 0):
+        chosen = choose(self.waiting(), busy, files + self.repacking, self.others_first, time.monotonic(), setting("SPARE") if shares else 0)
+        self.alone_next = bool(chosen and chosen[0]["exclusive"])
+        if self.alone_next and (self.cleaning or self.uploads.sending): return
+        for q in chosen:
             r = Run(self.known()[q["id"]])
             with self.mu: self.running[r.id] = r; self.others_first = self.others_first and r.q["exclusive"]
             threading.Thread(target=self.work, args=(r,), name=r.id, daemon=True).start()
+        self.alone_next = False                            # it runs now
         if not self.runs(): self.idle()
 
     def idle(self):
@@ -1343,15 +1372,19 @@ class Farm:
             finally: self.repacking = False
         self.repacking = True; threading.Thread(target=repack, name="repack", daemon=True).start()
 
+    def hush(self):
+        """An exclusive file runs or is the next: uploads and cleaning stand still until it is done, and it waits until they do."""
+        return self.alone_next or any(r.q["exclusive"] for r in self.runs())
+
     def tidy(self):
         """Cleaning goes on beside the files that run, in a thread of its own."""
-        if not setting("CLEAN") or self.cleaning or time.monotonic() - self.last_clean < float(ENV.get("CLEAN_EVERY", 300)): return
+        if not setting("CLEAN") or self.cleaning or self.hush() or time.monotonic() - self.last_clean < float(ENV.get("CLEAN_EVERY", 300)): return
         self.last_clean = time.monotonic(); self.cleaning = True
         def go():
             try: self.clean()
             except (Machine, Cancelled, OSError) as e: log(f"cleaning: {str(e)[:200]}")
             except Exception: log("cleaning: " + traceback.format_exc().replace("\n", " | "))
-            finally: self.cleaning = False
+            finally: self.cleaning = False; self.wake.set()
         threading.Thread(target=go, name="clean", daemon=True).start()
 
     def last_used(self, d, note):
@@ -1382,7 +1415,7 @@ class Farm:
         kept = sum(w for *_, w in items) + sum(fixed.values()) + (90 * 2**20 if items else 0)      # clones count with what is theirs alone; what they share, once
         start, gone = kept, 0
         for at, kind, d, size in sorted(items, key=lambda x: x[0]):
-            if now - at < young or self.stop.is_set(): break
+            if now - at < young or self.stop.is_set() or self.hush(): break
             tight = free_gb() < setting("ROOM_GB") or kept > setting("BUDGET_GB") * 2**30
             if kind == "waits" or not tight and now - at < (2 * 86400 if kind == "checkout" else 86400): continue
             if self.drop(d, at, notes) if kind == "checkout" else self.drop_pictures(d, kind, ups): kept -= size; gone += 1
@@ -1439,6 +1472,9 @@ class Farm:
                 for r in self.runs():
                     if r.gpu is not None:
                         r.gpu.append(u)
+                        if r.q["exclusive"]:
+                            who = strangers(os.getpid()); r.beside.append(who)
+                            with open(r.out / "logs/beside.log", "a") as f: f.write(f"{datetime.now(timezone.utc):%T} " + (", ".join(f"{k} {v} %" for k, v in sorted(who.items(), key=lambda x: -x[1])) or "nothing") + "\n")
                         with open(r.out / "logs/gpu-util.log", "a") as f: f.write(line)
             except Exception: pass                     # a measure, never a reason to stop
 
