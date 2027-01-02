@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:32:38Z",
- "disk_free_gb": 195,
+ "updated": "2027-01-02T11:33:15Z",
+ "disk_free_gb": 201,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:28:04Z",
-   "beat": "2027-01-02T11:32:38Z",
-   "free_gb": 195,
-   "gpu_now": 66,
-   "gpu_10min": 57,
+   "beat": "2027-01-02T11:33:15Z",
+   "free_gb": 201,
+   "gpu_now": 26,
+   "gpu_10min": 55,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "0102-camera-try4",
    "since": "2027-01-02T11:30:02Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 26,
    "total": 26,
    "large": false,
@@ -25,19 +25,9 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-foam-edge2",
-   "since": "2027-01-02T11:30:02Z",
-   "stage": "pictures",
-   "done": 31,
-   "total": 31,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-switch",
    "since": "2027-01-02T11:30:09Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 11,
    "total": 11,
    "large": false,
@@ -47,36 +37,52 @@
   {
    "id": "0102-sealight-through-gate",
    "since": "2027-01-02T11:31:36Z",
-   "stage": "pictures",
-   "done": 38,
+   "stage": "checks",
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "0102-sealight-through-meas",
-   "kind": "pictures",
+   "since": "2027-01-02T11:32:56Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 8,
-   "pictures": 6,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [
   {
    "id": "0102-wedge-check-onset",
-   "up": 13,
+   "up": 28,
    "parts": 44,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-edge2",
+   "up": 0,
+   "parts": 3,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T11:32:53Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 171,
+   "ok": 31,
+   "total": 31,
+   "result": "31/31 ok, JOBS 5, adapter apple/metal-3, render mean 4.3 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "0102-foam-edge2"
+  },
   {
    "at": "2027-01-02T11:31:34Z",
    "worker": "mac-metal-ae13",
@@ -582,19 +588,6 @@
    "uploaded": true,
    "commit": "8640c9e04f9c9e3de7c688895d06500bc1fdc9b3",
    "id": "0102-lip-end1"
-  },
-  {
-   "at": "2027-01-02T10:48:57Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 169,
-   "ok": 41,
-   "total": 41,
-   "result": "41/41 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "117df0a43c84243793b12887e4dbe660ff551b43",
-   "id": "0102-foam-try2"
   }
  ]
 }
