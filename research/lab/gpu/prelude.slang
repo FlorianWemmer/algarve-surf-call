@@ -72,4 +72,6 @@ ivec2 size_(sampler2D s,int l){uint w,h; s.GetDimensions(w,h); return ivec2(int(
 ivec2 size_(sampler2DShadow s,int l){uint w,h; s.GetDimensions(w,h); return ivec2(int(w),int(h))>>l;}
 #define textureSize size_
 vec4 fetch_(sampler2D s,ivec2 p,int l){return depthAt_(s,(vec2(p)+.5)/vec2(size_(s,l)));}
+// Slang splits a shadow map in texture $0 and sampler $1, and its own Load() then reads the place from $1.
+float fetch_(sampler2DShadow s,ivec2 p,int l){__intrinsic_asm "textureLoad($0,$2,$3)";}
 #define texelFetch fetch_

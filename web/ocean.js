@@ -2871,8 +2871,18 @@ vec2 landMap(int part, vec3 p, vec3 n) {
   }
   return vec2(1.-lit/16.,inside);
 }
+// 1 where the edge that throws the shadow is far towards the sun, so that the shadow is soft.
+float landFar(vec3 p) {
+  vec3 q=(groundVP[0]*vec4(p,1.)).xyz*.5+.5;
+  int size=textureSize(groundDepth,0).y;
+  ivec2 at=clamp(ivec2(floor(q.xy*float(size)-.5)),ivec2(1),ivec2(size-3));
+  float first=min(min(texelFetch(groundDepth,at-1,0),texelFetch(groundDepth,at+2,0)),min(texelFetch(groundDepth,at+ivec2(2,-1),0),texelFetch(groundDepth,at+ivec2(-1,2),0)));
+  return smoothstep(20.,60.,2600.*(q.z-first));
+}
 float landShadow(vec3 p, vec3 n) {
-  vec2 near=landMap(1,p,n);
+  float soft=landFar(p);
+  vec2 near=soft<1. ? landMap(1,p,n) : vec2(0.);
+  near.y*=1.-soft;
   if (near.y>=1.) return near.x;
   vec2 all=landMap(0,p,n);
   return mix(all.x*all.y,near.x,near.y);
