@@ -1,33 +1,59 @@
 {
- "updated": "2027-01-02T12:12:47Z",
+ "updated": "2027-01-02T12:13:24Z",
  "disk_free_gb": 195,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:12:47Z",
+   "beat": "2027-01-02T12:13:24Z",
    "free_gb": 195,
-   "gpu_now": 49,
+   "gpu_now": 17,
    "gpu_10min": 54,
    "hold": null
   }
  ],
- "running": [
+ "running": [],
+ "waiting": [],
+ "uploading": [
   {
    "id": "0102-sealight-through-final",
-   "since": "2027-01-02T12:12:21Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 4,
-   "large": false,
-   "exclusive": false,
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-slab-zav",
+   "up": 0,
+   "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T12:13:21Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 33,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s; check: gpu/0102-lip-slab ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-lip-slab-zav"
+  },
+  {
+   "at": "2027-01-02T12:13:19Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 58,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s; check: gpu/0102-sealight-through ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-sealight-through-final"
+  },
   {
    "at": "2027-01-02T12:12:43Z",
    "worker": "mac-metal-ae13",
@@ -521,32 +547,6 @@
    "uploaded": true,
    "commit": "5b87acf8e2c279dcfd0d8edd35d0674cf74a51ff",
    "id": "0102-sealight-try5"
-  },
-  {
-   "at": "2027-01-02T11:49:57Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 130,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 14.3 s",
-   "failed": null,
-   "parts": 31,
-   "uploaded": true,
-   "commit": "e19577b30367d68018aa54e63180733a3a21cae7",
-   "id": "0102-camera-try6"
-  },
-  {
-   "at": "2027-01-02T11:47:56Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 150,
-   "ok": 24,
-   "total": 24,
-   "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s",
-   "failed": null,
-   "parts": 12,
-   "uploaded": true,
-   "commit": "1e42ee83eacd869af1785de9e6412f6211cf41e2",
-   "id": "0102-lip-slab5"
   }
  ]
 }
