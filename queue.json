@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:58:45Z",
+ "updated": "2027-01-02T10:59:22Z",
  "disk_free_gb": 108,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:58:45Z",
+   "beat": "2027-01-02T10:59:22Z",
    "free_gb": 108,
-   "gpu_now": 66,
-   "gpu_10min": 68,
+   "gpu_now": 55,
+   "gpu_10min": 69,
    "hold": null
   }
  ],
@@ -28,39 +28,29 @@
    "id": "0102-lip-z37",
    "since": "2027-01-02T10:58:22Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 8,
    "total": 8,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-sand",
-   "since": "2027-01-02T10:58:26Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 9,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "0102-sealight-try1",
-   "up": 3,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-probe",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T10:59:18Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 51,
+   "ok": 9,
+   "total": 9,
+   "result": "9/9 ok, JOBS 6, adapter apple/metal-3, render mean 11.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "c961647c5062b39604344a21fb409f3029986835",
+   "id": "0102-sealight-sand"
+  },
   {
    "at": "2027-01-02T10:58:26Z",
    "worker": "mac-metal-ae13",
@@ -70,7 +60,8 @@
    "result": "1/1 ok, JOBS 6, adapter apple/metal-3, render mean 15.7 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c7a4cc7cd681a58b3716cb99a2f1b2f3cad4d827",
    "id": "0102-crater-probe"
   },
   {
@@ -82,7 +73,8 @@
    "result": "69/69 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "1e5935f38f3824db96a6d8cc5ac96b3808e77fd6",
    "id": "0102-sealight-try1"
   },
   {
@@ -565,19 +557,6 @@
    "uploaded": true,
    "commit": "182bbbb15860e24aa1b2d4d5ac7ae71992b7b590",
    "id": "000-0-1-0041-rise-early"
-  },
-  {
-   "at": "2027-01-02T01:10:24Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 59,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "b9980e0580768adb08553118c84d2062e4d603e1",
-   "id": "000-0110-translate-aerial-foot"
   }
  ]
 }
