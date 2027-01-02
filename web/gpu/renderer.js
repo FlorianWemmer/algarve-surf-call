@@ -685,7 +685,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
       else if (g.isInstancedBufferGeometry) pass.drawIndexed(g.index.count,part.count,0,0,part.start);
       else pass.drawIndexed(part.count,count,part.start);
     }
-    else if (index) pass.drawIndexed(Math.min(g.index.count-start,most),count,start);
+    else if (index) { if(globalThis.rimAsk>0 && object.name==='lip'){ globalThis.rimAsk--; console.log('LIPAT draw '+JSON.stringify({start,most,n:g.index.count,count,order:object.renderOrder,gpu:index.gpu.size,format:index.format})); } pass.drawIndexed(Math.min(g.index.count-start,most),count,start); }
     else pass.draw(Math.min(corners-start,most),count,start);
   }
   function render(root,camera) {

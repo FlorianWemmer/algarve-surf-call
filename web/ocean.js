@@ -10980,6 +10980,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       if (S.overview && !idle) { $('toCoast').hidden=fitted; overview.draw(w,h,view.r); }
       if (S.overview ? !idle : swellMap.on) overview.swell(w,h,view,S.overview,moving);
       lipCaster.visible=lipMesh.visible=lipRim.visible=uniforms.face.value>1 && uniforms.lipAny.value>0 && uniforms.incidence.value.y>=.3;
+      if(!globalThis.rimSaid || performance.now()-globalThis.rimSaid>1500){ globalThis.rimSaid=performance.now(); globalThis.rimAsk=6; console.log('LIPAT '+JSON.stringify({rim:lipRim.visible,body:lipMesh.visible,parent:lipRim.parent===waterGroup,bodyRange:lipMesh.geometry.drawRange,rimRange:lipRim.geometry.drawRange,n:lipRim.geometry.index?.count,order:lipRim.renderOrder,same:lipRim.geometry===sea.geometry.breaker.rim,kids:waterGroup.children.length,transparent:sea.material.transparent})); }
       puffs.visible=uniforms.face.value>.35 && camera.position.lengthSq()<260*260;
       surf.spray.visible=uniforms.face.value>.25;
       uniforms.cloudSteps.value=budget<800000 ? 3 : 5;
