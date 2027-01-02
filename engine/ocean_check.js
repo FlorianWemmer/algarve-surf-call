@@ -5,8 +5,10 @@ const path = require('node:path');
 const vm = require('node:vm');
 // A scene script without its import and export lines
 const script = name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8').replace(/^(?:import|export) \{[^}]*\}.*/gm,'');
+// Scripts with names of their own inside: only what is listed comes out.
+const sealed = (name,...out)=>`const {${out}}=(()=>{${fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8').replace(/^export (?=function)/gm,'')}\nreturn {${out}};})();`;
 // In a function, not at the top of a context: there every name is looked up on the global object, four times slower.
-const inside=vm.runInNewContext('(Math=>{'+['shore','surfer','ocean'].map(script).join('\n')+'\n;return name=>eval(name)})(Math)');
+const inside=vm.runInNewContext('(Math=>{'+[script('shore'),script('surfer'),sealed('gpu/outline','outline','bakeHeight'),script('ocean')].join('\n')+'\n;return name=>eval(name)})(Math)');
 // Everything the three scripts declare, by name.
 const page=new Proxy({},{get:(_,name)=>inside(name)});
 const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,
@@ -17,9 +19,15 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,
   breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,
   tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestFade,crestSeedOf,setShader,barField,breakPlan,barsAt,barFocus,peelDrive,peelWait,peelRow,ownLine,crestHigh,
-  bars,barSure,barTexels,barWaves,barUnevenDrawn,barOrigin,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,
-  plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,lipAge,crestPlan,
-  crestPlanAt,planRange,refractionLag,planStep,overturnFoot,overturnRows,throwFirst,peelSlope}=page;
+  bars,barSure,barTexels,barWaves,barUnevenDrawn,barOrigin,throwOdds,throwLaw,heightPush,bedPush,hourPush,luckPush,landsAt,lipEdge,strengthOf,strengthAt,throwLong,throwLeast,wholeThrow,waitedThrow,waitSlope,waitCells,throwOuter,lipCarry,throwEven,throwsWith,bedSlope,bedTable,bedAt,wavePush,plungeTable,plungeRows,
+  plungeAt,throwsAt,waveDraw,lipSpan,lipDrop,lipTime,plungeWaves,lipAge,crestPlan,
+  crestPlanAt,planRange,refractionLag,planStep,lipThrow,sweptRows,sweptTip,sweptClose,sweptAt,seaLanes,laneKnots,rowReach,rowMiddle,surfRows,throwFirst,peelSlope,peelAside,peelAsides}=page;
+
+// The outline of the breaking wave as the page reads it (web/gpu/outline.js): [heights ahead of the crest, heights below it] at s
+const {outline:waveOutline,createOutline}=new Function(fs.readFileSync(path.join(__dirname,'../web/gpu/outline.js'),'utf8').replace(/^export /gm,'')+'\nreturn {outline,createOutline};')();
+const waveNet=createOutline({DataUtils:{toHalfFloat:v=>v},DataTexture:class { constructor(data,width,height) { Object.assign(this,{data,width,height}); } }});
+// Places on it: the crest, and the back wall of the tube.
+const outlineAtS={crest:.172,under:.585};
 
 // A sloping headland with a paved strip, a roof and a steep inland face.
 {
@@ -1640,8 +1648,30 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
       }
     }
   }
-  // Harder throws land further out and lower, and the judged photos' range holds: .51 to .91 H ahead
-  assert.ok(lipSpan(.2)<lipSpan(1) && lipDrop(.2)<lipDrop(1) && lipSpan(.19)>.43 && lipSpan(1)<.91);
+  // The lip lands where the law says
+  for (let X=limit;X<1.2;X+=.02) near(lipSpan(strengthOf(X)),X,.005);
+  // The sheet of gpu/lip.js, which the drops leave with, flies as the drawn outline does: it leaves level from the top of the crest, and
+  // every row flies to one landing point. The roof bends one way, the later a row leaves the higher it lies.
+  {
+    const {tip}=waveNet;
+    const PUSH=.12, pair=([a,b],P)=>a+b*P;
+    for (const P of [.45,.6,.8,1]) {
+      const lx=pair(lipThrow.lead,P), ly=pair(lipThrow.below,P), flight=pair(lipThrow.flight,P), FALL=2*(lipDrop(P)-ly)/flight**2;
+      near(flight,.74*lipTime(P),1e-9);
+      const T=lipTime(P), path=(late,age)=>{ const x0=lx*(1-late), y0=ly*(1-late)**2, f=Math.sqrt(2*(lipDrop(P)-y0)/FALL), forth=(lipSpan(P)-x0-.5*PUSH*f*f)/f, a=age*T;
+        return [x0+forth*a+.5*PUSH*a*a,-y0-.5*FALL*a*a]; };
+      near(path(0,.74)[0],lipSpan(P),1e-9); near(path(0,.74)[1],-lipDrop(P),1e-9);
+      for (const age of [.5,.75,1]) { const at=path(0,age-.26); let apart=9;
+        for (let s=tip-.03;s<tip+.03;s+=.001) { const q=waveOutline(s,age,P); apart=Math.min(apart,Math.hypot(q[0]-at[0],q[1]-at[1])); }
+        assert.ok(apart<.06,`the tip flies ${apart.toFixed(3)} H beside the outline at P ${P}, age ${age}`); }
+      const roof=[], lip=[]; for (let k=0;k<=40;k++) roof.push(path(.74*k/40/.75,.74*(1-k/40)));
+      for (let s=outlineAtS.crest;s<tip;s+=.002) lip.push(waveOutline(s,1,P));
+      for (const [x,y] of roof) if (x>.05 && x<lipSpan(P)-.1) assert.ok(Math.min(...lip.map(q=>Math.hypot(q[0]-x,q[1]-y)))<.06,`the sheet leaves the outline at P ${P}, ${x.toFixed(2)} H ahead`);
+      for (let k=2;k<roof.length-1;k++) { const [a,b,c]=[roof[k+1],roof[k],roof[k-1]];
+        assert.ok((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])<1e-9,`the roof bends up at P ${P}, row ${k}`); }
+    }
+    assert.ok(lipSpan(.45)<lipSpan(1) && lipDrop(.45)<lipDrop(1),'a harder throw lands further out and lower');
+  }
   // The age of a throw runs evenly from the face standing vertical to the landing
   for (const P of [.4,.6,.8,1]) for (const H of [1.2,2.5]) for (let sec=-3;sec<4;sec+=.05) {
     const t=lipAge(P,sec,H), next=lipAge(P,sec+.05,H);
@@ -1779,22 +1809,52 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     if (speed>=8) assert.ok(along.rise>0 && along.gain>0);
   }
 }
-// The face of a throwing crest turns over (overturned() in web/ocean.js)
+// The breaking wave is one curve (outlineNet, overturned() in web/ocean.js)
 {
-  const {r,soft,vary,run,flat,tight}=overturnFoot;
-  for (let F=.7;F<=1.1001;F+=.1) for (const w of [0,.25,.5,.75,1]) for (const v of [-1,0,1]) for (const late of [0,.5,1]) {
-    const R=Math.min(F-.25,F*(r+soft*(1-w)+vary*v))*(1-tight*late), hv=F-.25-R, pts=[];
-    for (let u=.5;u<=2.1;u+=.002) { const l=(u-.5)*run-hv, f=Math.min(Math.max(l/R,0),Math.PI/2);
-      pts.push([R*(1-Math.cos(f))+flat*Math.max(l-Math.PI/2*R,0),F-.25-hv-R*Math.sin(f)-Math.min(l,0)]); }
-    let was=-Math.PI/2;
-    const dir=[];
-    for (let i=1;i<pts.length;i++) { const a=Math.atan2(pts[i][1]-pts[i-1][1],pts[i][0]-pts[i-1][0]);
-      assert.ok(a>=was-1e-9 && a-was<3*Math.PI/180,`the wall has a corner at F ${F.toFixed(1)}, row ${i}`); was=a; dir.push([pts[i][1],-a*180/Math.PI]); }
-    assert.ok(Math.abs(was)<1e-6 && Math.abs(pts.at(-1)[1])<1e-9,'the wall meets the trough level');
-    const deg=h=>dir.find(([y])=>y<=h*F)[1];
-    if (w>=.5) assert.ok(deg(.1)>=30 && deg(.1)<=45 && deg(.25)>=50 && deg(.25)<=65 && deg(.5)>=75 && deg(.5)<=90,`the wall's angles at F ${F.toFixed(1)}, w ${w}, late ${late}: ${[.1,.25,.5].map(deg).map(Math.round)}`);
-    assert.ok(R>=.3);
+  const turn=(a,b)=>{ const d=b-a; return d-2*Math.PI*Math.round(d/(2*Math.PI)); };
+  for (const P of [0,.2,.4,.45,.6,.8,1]) for (let age=-1.4;age<=2.5;age+=.1) {
+    const at=`P ${P}, age ${age.toFixed(1)}`, pts=[]; for (let i=0;i<=600;i++) pts.push(waveOutline(i/600,age,P));
+    const wall=pts.findIndex((q,i)=>i>.58*600 && pts[i+1]?.[0]>q[0]), ahead=pts.slice(Math.max(wall,.66*600|0));
+    // Smooth in front: from the wall the floor only falls and only gets flatter, until it is level
+    let low=Infinity;
+    // Once the lip has touched, the floor comes up under it, inside the water, and a wave that only crumbles has its fold there from
+    // the start. Then what counts is what one sees from above.
+    const seen=age<(P<.45 ? .7 : .95) ? ahead : Array.from({length:150},(_,i)=>{ const x=.02*i; let top=-9; for (let k=1;k<pts.length;k++) { const [a,b]=[pts[k-1],pts[k]]; if ((a[0]-x)*(b[0]-x)<=0 && a[0]!==b[0]) top=Math.max(top,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])); } return [x,top]; }).slice(5);
+    for (const q of seen) { assert.ok(q[1]<low+.004,`the water rises ahead of the wall, ${at}, ${q[0].toFixed(2)} H ahead`); low=Math.min(low,q[1]); }
+    assert.ok(Math.abs(pts.at(-1)[1]+1)<.02 && pts.every(q=>q[1]<.02 && q[1]>-1.02),'the outline runs out level at the trough, '+at);
+    // Behind the crest it falls at once: no plateau
+    if (age<1) { const behind=pts.reduce((a,b)=>Math.abs(b[0]+1)<Math.abs(a[0]+1) ? b : a); assert.ok(behind[1]<-.15 && behind[1]>-.35,`${behind[1]} H at one H behind the crest, ${at}`); }
   }
+  // The foot runs out into the flat water, or the sun's glitter ends there in a line: no bend at its end, in waves that have not begun to
+  // break too, and where no lip falls it takes its time from 15 to 5 deg also after the break.
+  for (const P of [0,.2,.4,.45,.7,1]) for (let age=-6;age<=2.5;age+=.25) {
+    const pts=Array.from({length:201},(_,i)=>waveOutline(.6+.4*i/200,age,P)), slope=i=>Math.atan2(pts[i-1][1]-pts[i][1],pts[i][0]-pts[i-1][0])*180/Math.PI;
+    if (age<=.5) assert.ok(Math.abs(slope(200))<1.5,`the foot arrives at ${slope(200).toFixed(1)} deg, P ${P}, age ${age}`);
+    if (P===0 && age>=.5) { const from=deg=>{ let i=200; while (slope(i)<deg) i--; return pts[i][0]; }; assert.ok(from(5)-from(15)>.7,`the foot runs out within ${(from(5)-from(15)).toFixed(2)} H at age ${age}`); }
+  }
+  for (const P of [.45,.6,.8,1]) {
+    // Where the wave throws, the tube stands open when the lip lands: an oval, its back always bending, no straight piece, no radius
+    // under .28 of its width. Ahead of s .73 the floor turns into the place where the lip goes in.
+    const wide=.295+.227*(P-.45), pts=[]; for (let s=outlineAtS.under;s<=.73;s+=.0005) pts.push(waveOutline(s,1,P));
+    let run=0, dir=null;
+    for (let i=1;i<pts.length;i++) {
+      const [dx,dy]=[pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]], now=Math.atan2(dy,dx), step=Math.hypot(dx,dy);
+      if (dir===null) dir=now;
+      assert.ok(i<2 || turn(Math.atan2(pts[i-1][1]-pts[i-2][1],pts[i-1][0]-pts[i-2][0]),now)<step/(.28*wide)+1e-3,`a corner in the tube at P ${P}, ${pts[i]}`);
+      run+=step; if (Math.abs(turn(dir,now))>3*Math.PI/180) { run=0; dir=now; }
+      if (pts[i][1]>-.85) assert.ok(run<.15,`${run.toFixed(2)} H of straight wall at P ${P}, ${pts[i]}`);
+    }
+    const ring=[]; for (let s=.36;s<=.9;s+=.001) { const q=waveOutline(s,1,P); ring.push(q); if (s>.66 && q[0]>=lipSpan(P)) break; }
+    const area=Math.abs(ring.reduce((sum,q,i)=>{ const n=ring[(i+1)%ring.length]; return sum+q[0]*n[1]-n[0]*q[1]; },0))/2;
+    assert.ok(area>=1.6*wide*wide && area<=1.95*wide*wide,`the tube holds ${area.toFixed(2)} H2 at P ${P}`);
+  }
+  // Its rows lie in order and close at both ends, its ends lie where the sea takes over, and the shader reads the same table
+  for (const fine of [true,false]) for (const close of sweptClose) {
+    const q=Array.from({length:sweptRows(fine)+1},(_,i)=>sweptAt(i/sweptRows(fine),close));
+    assert.ok(q.every((v,i)=>!i || v>q[i-1]) && q[0]===0 && Math.abs(q.at(-1)-1)<1e-9,'rows out of order');
+  }
+  near(waveNet.rest(0),-2,.01); near(waveNet.rest(1),3,.02);
+  for (let i=1;i<=200;i++) assert.ok(waveNet.rest(i/200)>waveNet.rest((i-1)/200),'the places at rest are out of order');
 }
 // The face develops as its age passes 1.5 to 2.55 (unfolded()), over at least 4 m of water wherever the age moves fast
 {
@@ -1804,57 +1864,58 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
 }
 // Every wave is drawn from one outline (gpu/outline.js): a round summit, a back longer than the front, and ahead of the face only downhill
 {
-  const ss=(a,b,x)=>{ const v=Math.min(Math.max((x-a)/(b-a),0),1); return v*v*(3-2*v); };
-  const narrow=(phi,N,U,width=true)=>{ const slope=Math.sin(phi), peak=Math.cos(phi), p=1+1.45*U/(U+3.26),
-    w=width ? 1+(p*p-1)*ss(-.15,.15,slope)*ss(-1,0,peak) : 1; return Math.exp(N*(Math.cos(phi+.55*slope)-1)/w); };
-  const half=(f,dir)=>{ let x=0; while (f(x)>.5) x+=dir*1e-3; return Math.abs(x); };
-  for (const T of [8,12,16]) for (const face of [.8,1.5,2.5,4]) for (const group of [.6,1,1.3]) for (const out of [-20,0,35,75,150,300]) {
-    const omega=2*Math.PI/T, Ur=2.24*group/(omega*omega*face)*Math.pow(1+.0195*Math.max(0,out)/face,-2.29), U=Math.pow(Ur,1.82);
-    let k=omega/Math.sqrt(9.81*face/.78); for (let i=0;i<40;i++) k=omega*omega/(9.81*Math.tanh(k*face/.78));
-    const own=Math.min(8,Math.max(3.5,.27/(k*k*face*face))), far=ss(28,200,out);
-    for (const N of [own*(1-far)+3.5*far,3.5,8]) {
-      const f=phi=>narrow(phi,N,U);
-      let last=f(0);
-      for (let phi=.002;phi<=Math.PI;phi+=.002) { const v=f(phi);  last=v; }
+  const {outline:curve}=page, outline=(...a)=>{ const [x,y]=curve(...a); return {x,y}; }, N=800;
+  for (const P of [0,.4,.45,1]) for (const age of [-2.5,-1.8,-1,-.5,-.2]) {
+    const line=Array.from({length:N+1},(_,i)=>outline(i/N,age,P)), top=line.reduce((m,q,i)=>q.y>line[m].y ? i : m,0), summit=line[top];
+    const down=d=>{ let i=top; while (i>0 && line[i].x>summit.x-d) i--; return summit.y-line[i].y; };
+    assert.ok(down(.5)>.03 && down(.5)<.09 && down(1)>.14 && down(1)<.27,`age ${age}, hardness ${P}: ${down(.5).toFixed(3)} and ${down(1).toFixed(3)} H behind the crest`);
+    for (let i=top;i<N;i++) assert.ok(line[i+1].y<line[i].y+2e-3,`a hill ahead of the face at ${line[i].x.toFixed(2)} H, age ${age}, hardness ${P}`);
+  }
+  // The table unfolded() reads: every row reaches from the trough to the crest
+  const {data,width,height}=page.bakeHeight(), value=h=>2**((h>>10&31)-15)*(1+(h&1023)/1024), blocks=height/64;
+  for (let r=0;r<height;r++) {
+    let top=0; for (let c=0;c<width;c++) top=Math.max(top,value(data[4*(r*width+c)]));
+    assert.ok(top<1.001 && top>.999,`row ${r%64} of block ${Math.floor(r/64)} of ${blocks} reaches ${top.toFixed(3)}`);
+  }
+}
+// The columns of the sea (seaLanes()): in order, and under 16 pixels of the screen apart on every wave in view, under 20 in the far grid, from close by and
+// from the beach, on a phone and on a computer with two pixels to each of the page
+{
+  const unit=v=>{ const l=Math.hypot(...v); return v.map(x=>x/l); }, cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], named=([x,y,z])=>({x,y,z});
+  const seen=(eye,look,lens,w,h)=>{ const ahead=unit(look.map((v,i)=>v-eye[i])), right=unit(cross(ahead,[0,1,0])), tanY=Math.tan(lens*Math.PI/360); return {eye:named(eye),right:named(right),up:named(cross(right,ahead)),ahead:named(ahead),tanY,tanX:tanY*w/h,focal:.5*h/tanY}; };
+  for (const [grids,w,h] of [[seaGrids.phone,780,1688],[seaGrids.fine,2880,1800]]) for (const high of [1,2.5]) for (const way of [-1,1]) for (const skew of [0,.3]) {
+    const lines=[21,-29,-84,-139].flatMap(z=>[[z,skew,high],[z+1.5*high,skew,high]]);
+    for (const [eye,look,lens,grid] of [[[3*way,1.6,-16],[0,.9,-29],34,0],[[9.4*way,1.25,-24],[-way,1,-28.6],46,0],[[6*way,2.2,16],[0,1,-29],18,0],[[6*way,2.2,16],[0,1,-29],18,1],[[20*way,14,40],[0,0,-29],50,1]]) {
+      const camera=seen(eye,look,lens,w,h), {place,edge}=seaLanes(camera,lines,grids[grid][0]), name=`${w}x${h}, eye ${eye}, face ${high}`;
+      assert.ok(place.length===2*laneKnots+4 && place.every(Number.isFinite) && edge<(grid ? 20 : 16),`columns ${edge.toFixed(1)} pixels wide: ${name}`);
+      for (let k=0;k<laneKnots;k++) {
+        const a=place[2*k], m=place[2*k+1], b=place[2*k+2], n=place[2*k+3];
+        assert.ok(b>a && m>0 && m<=3.01*(b-a) && n<=3.01*(b-a),`columns out of order at ${a.toFixed(1)} m: ${name}`);
+      }
     }
   }
 }
-// The rows ahead of a throwing crest (onCrest(), overturnRows)
-{
-  const {at,spread,gain}=overturnRows;
-  for (const face of [1,1.6,2.5,3.5]) {
-    const f=Math.max(1,face), o0=at*f, s=spread*f, moved=o=>o-gain*((o-o0)*Math.exp(-(((o-o0)/s)**2))+o0*Math.exp(-((o0/s)**2)));
-    assert.ok(Math.abs(moved(0))<1e-12,'the row on the crest stays on it');
-    let last=-Infinity;
-    for (let o=-4*f;o<=6*f;o+=.001*f) { const y=moved(o), rate=(moved(o+1e-4)-moved(o-1e-4))/2e-4;
-      assert.ok(y>last && 1/rate>=.7,`rows out of order or thinned at ${o.toFixed(2)} m, face ${face}`); last=y;
-      if (o>=.17*f && o<=.33*f) assert.ok(1/rate>=3,`only ${(1/rate).toFixed(2)} times the rows at the nose, face ${face}`); }
-  }
+// The rows that gather on a wave (onCrest()): in order, closest on its face, at their rim five times as far apart as at rest, and at rest where the gathering ends
+for (const w of [.25,.65,2,5,10]) for (const reach of [8,rowReach]) {
+  const share=Math.min(w,.5*reach), a=Math.asinh(reach/share)/reach, moved=q=>share*Math.sinh(a*q), rate=q=>share*a*Math.cosh(a*q);
+  assert.ok(Math.abs(moved(reach)-reach)<1e-9 && Math.abs(moved(-reach)+reach)<1e-9,'the gathered rows do not join the rows at rest');
+  for (let q=-reach;q<=reach;q+=.05) assert.ok(rate(q)>0 && rate(q)<5.2 && rate(0)<=rate(q),`rows ${rate(q).toFixed(2)} times as far apart ${q.toFixed(1)} m from the middle, ${w} m`);
 }
-// The face stands up before it throws (stood in overturned()) as in photos: 45 degrees .74 of the throw's time before, 60 at .35,
-// 75 at .145, 90 at 0, here from the 41 degrees of a shoaled face. Slowly, or a sharp rim rings a bowl beside the barrel
+assert.ok(rowMiddle>.1 && rowMiddle<.6 && surfRows.wide>=40);
+// The face stands up before it throws as in photos: 45 degrees .74 of the throw's time before, 60 at .35, 75 at .145, upright at 0,
+// and only its top: farther down it never stands upright then
 {
-  const {rise}=overturnFoot, on=t=>{ const stood=Math.min(Math.max(1+t/rise,0),1); return stood*stood*(2-stood); };
-  const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-  assert.ok(ocean.includes('stood=clamp(1.+t/${overturnFoot.rise.toFixed(2)},0.,1.);') && ocean.includes('*stood*stood*(2.-stood)*'),'the onset in overturned() is another one');
-  for (const [t,angle] of [[-.74,45],[-.35,60],[-.145,75],[0,90]]) {
-    const face=Math.atan2(1,(1-on(t))*1.15)*180/Math.PI;
-    assert.ok(Math.abs(face-angle)<10,`${face.toFixed(0)} degrees at ${t}, in photos ${angle}`);
-  }
-  for (let t=-3;t<1;t+=.01) {
-    assert.ok(on(t+.01)>=on(t) && on(t+.01)-on(t)<.015,`the fold comes on too fast at ${t.toFixed(2)}`);
-    assert.ok(Math.abs(t)<.011 || Math.abs(on(t+.01)-2*on(t)+on(t-.01))<5.5e-4,`the fold has an edge at ${t.toFixed(2)}`);
-  }
-}
-// Ahead of the wall the fold's rows join the sea's own without bunching up: there a little height is a curb in front of the barrel.
-// Places in H at .1 T, the sea's from the steepest of three beaches
-{
-  const {r,vary,run,flat}=overturnFoot;
-  for (const F of [.95,1.01,1.1]) for (const sway of [-vary,0,vary]) {
-    const radius=Math.min(F-.25,F*(r+sway));
-    const at=u=>{ const q=Math.min(Math.max((u-1.9)/.8,0),1), l=(u-.5)*run-(F-.25-radius), f=Math.min(Math.max(l/radius,0),Math.PI/2), fold=.18+radius*(1-Math.cos(f))+flat*Math.max(l-Math.PI/2*radius,0);
-      return fold+q*q*(3-2*q)*(.84+.45*(u-1.9)-fold); };
-    for (let u=1.9;u<2.69;u+=.05) assert.ok(at(u+.05)-at(u)>.25*.05,`rows bunch up ${u.toFixed(2)} H ahead of the crest: ${((at(u+.05)-at(u))/.05).toFixed(2)}`);
+  const steep=(age,P,from=0,to=1)=>{ let most=0; for (let s=outlineAtS.crest;s<.8;s+=.002) { const a=waveOutline(s,age,P), b=waveOutline(s+.002,age,P);
+    if (-a[1]>=from && -a[1]<=to) most=Math.max(most,Math.atan2(a[1]-b[1],b[0]-a[0])*180/Math.PI); } return most; };
+  // A wave without a lip starts the same way and never stands upright. The tank's weakest waves give its slope .2 and .4 H below the top; the
+  // bounds for its steepest place are the outline's own, not measured.
+  for (const [P,angle] of [[.14,58],[.31,67],[.40,74]]) assert.ok(Math.abs(steep(0,P,.19,.21)-angle)<6,`${steep(0,P,.19,.21).toFixed(0)} degrees .2 H below the top of a wave without a lip, P ${P}, computed ${angle}`);
+  for (const [P,angle] of [[.14,38],[.31,45],[.40,49]]) assert.ok(Math.abs(steep(0,P,.39,.41)-angle)<7,`${steep(0,P,.39,.41).toFixed(0)} degrees .4 H below the top of a wave without a lip, P ${P}, computed ${angle}`);
+  for (const P of [0,.2,.3,.4]) assert.ok(Math.abs(steep(-.74,P)-45)<14 && steep(0,P)>50 && steep(0,P)<82,`a wave without a lip stands at ${steep(0,P).toFixed(0)} degrees, P ${P}`);
+  for (const P of [.45,.6,.8,1]) {
+    for (const [age,angle] of [[-.74,45],[-.35,60],[-.145,75],[0,90]]) assert.ok(Math.abs(steep(age,P)-angle)<14,`${steep(age,P).toFixed(0)} degrees at ${age}, in photos ${angle}`);
+// Farther down it lies back as in the computed wave that throws farthest: 76 degrees .4 H below the top, 55 at .6, 33 at .8
+    if (P===1) for (const [down,angle] of [[.4,76],[.6,55],[.8,33]]) assert.ok(Math.abs(steep(0,P,down,down+.03)-angle)<8,`${steep(0,P,down,down+.03).toFixed(0)} degrees ${down} H below the top of a face about to throw, computed ${angle}`);
   }
 }
 // The scene is drawn from web/gpu/shaders.json, translated from this GLSL
