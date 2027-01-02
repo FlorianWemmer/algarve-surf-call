@@ -1,0 +1,10 @@
+{
+ "note": "Veil: check of the torn slanted crest edge on next7",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-veil-crestedge",
+   "name": "check-veil-crestedge"
+  }
+ ]
+}
