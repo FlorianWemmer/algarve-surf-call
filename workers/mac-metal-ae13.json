@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:30:54Z",
- "free_gb": 176,
- "gpu_now": 19,
+ "beat": "2027-01-02T15:31:31Z",
+ "free_gb": 175,
+ "gpu_now": 60,
  "gpu_10min": 37,
  "hold": null,
  "running": [
@@ -12,7 +12,7 @@
    "id": "000-0102-white-end2",
    "since": "2027-01-02T15:30:37Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 35,
    "total": 52,
    "large": false,
    "exclusive": false
@@ -21,17 +21,8 @@
    "id": "000-sealight-blink",
    "since": "2027-01-02T15:30:37Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 5,
    "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-34",
-   "since": "2027-01-02T15:30:37Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 5,
    "large": false,
    "exclusive": false
   },
@@ -57,11 +48,16 @@
  "uploading": [
   {
    "id": "000-0102-white-end1",
-   "up": 22,
+   "up": 30,
    "parts": 46
   },
   {
    "id": "000-gate-e25751f68e",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "000-0102-strip-34",
    "up": 0,
    "parts": 1
   },
@@ -434,6 +430,11 @@
    "id": "0102-smooth-rows1",
    "up": 0,
    "parts": 68
+  },
+  {
+   "id": "0102-white-endlook",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
