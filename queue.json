@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:15:20Z",
+ "updated": "2027-01-02T14:15:56Z",
  "disk_free_gb": 204,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:52:42Z",
-   "beat": "2027-01-02T14:15:20Z",
+   "beat": "2027-01-02T14:15:56Z",
    "free_gb": 204,
-   "gpu_now": 57,
-   "gpu_10min": 49,
+   "gpu_now": 68,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-white-gate2",
    "since": "2027-01-02T14:11:23Z",
    "stage": "pictures",
-   "done": 26,
+   "done": 64,
    "total": 73,
    "large": true,
    "exclusive": false,
@@ -27,19 +27,9 @@
   {
    "id": "0102-shade-s3",
    "since": "2027-01-02T14:11:23Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 27,
    "total": 27,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-one-white6",
-   "since": "2027-01-02T14:13:05Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,7 +38,7 @@
    "id": "0102-smooth-lip1",
    "since": "2027-01-02T14:13:05Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -57,7 +47,7 @@
   {
    "id": "0102-veil-worm",
    "since": "2027-01-02T14:13:28Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 8,
    "total": 8,
    "large": false,
@@ -68,25 +58,24 @@
    "id": "000-0102-strip-14",
    "since": "2027-01-02T14:14:35Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-one-white",
+   "since": "2027-01-02T14:15:44Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 18,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-wedge-one-white",
-   "kind": "pictures",
-   "total": 18,
-   "pictures": 16,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-crater-tally2",
    "kind": "pictures",
@@ -113,17 +102,6 @@
    "id": "0102-closeout-peel3",
    "kind": "pictures",
    "total": 16,
-   "pictures": 14,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-striplip-8",
-   "kind": "pictures",
-   "total": 14,
    "pictures": 14,
    "large": false,
    "exclusive": false,
@@ -201,7 +179,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-now-fp",
-   "up": 4,
+   "up": 23,
    "parts": 93,
    "worker": "mac-metal-ae13"
   },
@@ -464,6 +442,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-one-white6",
+   "up": 0,
+   "parts": 13,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -471,6 +455,30 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T14:15:39Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 153,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 18.5 s",
+   "failed": null,
+   "parts": 13,
+   "uploaded": false,
+   "id": "0102-one-white6"
+  },
+  {
+   "at": "2027-01-02T14:15:37Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 0,
+   "ok": 0,
+   "total": 14,
+   "result": "withdrawn",
+   "failed": "withdrawn before it started",
+   "parts": 0,
+   "uploaded": false,
+   "id": "0102-striplip-8"
+  },
   {
    "at": "2027-01-02T14:14:11Z",
    "worker": "mac-metal-ae13",
@@ -929,30 +937,6 @@
    "parts": 32,
    "uploaded": false,
    "id": "0102-crater-body1"
-  },
-  {
-   "at": "2027-01-02T13:46:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 64,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.7 s",
-   "failed": null,
-   "parts": 13,
-   "uploaded": false,
-   "id": "0102-one-white3"
-  },
-  {
-   "at": "2027-01-02T13:46:32Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 133,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-power ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-power-check"
   }
  ]
 }

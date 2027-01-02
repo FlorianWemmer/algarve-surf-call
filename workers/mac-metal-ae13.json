@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:52:42Z",
- "beat": "2027-01-02T14:15:20Z",
+ "beat": "2027-01-02T14:15:56Z",
  "free_gb": 204,
- "gpu_now": 57,
- "gpu_10min": 49,
+ "gpu_now": 68,
+ "gpu_10min": 47,
  "hold": null,
  "running": [
   {
    "id": "0102-white-gate2",
    "since": "2027-01-02T14:11:23Z",
    "stage": "pictures",
-   "done": 26,
+   "done": 64,
    "total": 73,
    "large": true,
    "exclusive": false
@@ -20,18 +20,9 @@
   {
    "id": "0102-shade-s3",
    "since": "2027-01-02T14:11:23Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 27,
    "total": 27,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-one-white6",
-   "since": "2027-01-02T14:13:05Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
    "large": false,
    "exclusive": false
   },
@@ -39,7 +30,7 @@
    "id": "0102-smooth-lip1",
    "since": "2027-01-02T14:13:05Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -47,7 +38,7 @@
   {
    "id": "0102-veil-worm",
    "since": "2027-01-02T14:13:28Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 8,
    "total": 8,
    "large": false,
@@ -57,8 +48,17 @@
    "id": "000-0102-strip-14",
    "since": "2027-01-02T14:14:35Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-one-white",
+   "since": "2027-01-02T14:15:44Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 18,
    "large": false,
    "exclusive": false
   }
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-now-fp",
-   "up": 4,
+   "up": 23,
    "parts": 93
   },
   {
@@ -283,6 +283,11 @@
    "id": "0102-sealight-w6",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-one-white6",
+   "up": 0,
+   "parts": 13
   },
   {
    "id": "c2-check",
