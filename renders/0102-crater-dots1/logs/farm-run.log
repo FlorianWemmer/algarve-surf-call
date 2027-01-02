@@ -1,0 +1,80 @@
+[22:38:18] 20 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-dots1
+[22:38:18] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:38:18] start auto-translate-e7fce7e391f1 (translate e7fce7e391f1)
+[22:38:18] start auto-translate-f1260c972074 (translate f1260c972074)
+[22:38:20] build e7fce7e391f1 (e7fce7e391f15add86b53fa1839f190086cb2ede): page
+[22:38:20] build f1260c972074 (f1260c972074db3d0824a92d4b095732697ffcf6): page
+[22:38:20] start pr-main (render d71befe642b8)
+[22:38:20] start arr-main (render d71befe642b8)
+[22:38:20] start ama-main (render d71befe642b8)
+[22:38:20] start ama12-main (render d71befe642b8)
+[22:38:20] start cas-main (render d71befe642b8)
+[22:38:23] auto-translate-f1260c972074: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:38:23] auto-translate-e7fce7e391f1: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:38:28] done arr-main 7.7s (1/20)
+[22:38:28] start pr-old (render f1260c972074)
+[22:38:28] done ama12-main 7.9s (2/20)
+[22:38:28] start pr-new (render e7fce7e391f1)
+[22:38:28] done cas-main 7.8s (3/20)
+[22:38:28] start arr-old (render f1260c972074)
+[22:38:28] done pr-main 8s (4/20)
+[22:38:28] start arr-new (render e7fce7e391f1)
+[22:38:29] done ama-main 9.4s (5/20)
+[22:38:29] start ama-old (render f1260c972074)
+[22:38:32] not yet: pr-old lacks a shader of the guess, taken again
+[22:38:32] start ama-new (render e7fce7e391f1)
+[22:38:32] not yet: pr-new lacks a shader of the guess, taken again
+[22:38:32] start zav-main (render d71befe642b8)
+[22:38:33] not yet: arr-new lacks a shader of the guess, taken again
+[22:38:33] not yet: arr-old lacks a shader of the guess, taken again
+[22:38:33] not yet: ama-old lacks a shader of the guess, taken again
+[22:38:36] auto-translate-e7fce7e391f1: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:38:36] start arr-new (render e7fce7e391f1)
+[22:38:36] start pr-new (render e7fce7e391f1)
+[22:38:36] start ama12-new (render e7fce7e391f1)
+[22:38:40] done zav-main 7.3s (6/20)
+[22:38:40] start cas-new (render e7fce7e391f1)
+[22:38:43] taken ama-new 11.1s, counts when the translation has its 50 programs
+[22:38:43] start zav-new (render e7fce7e391f1)
+[22:38:45] taken cas-new 5.5s, counts when the translation has its 50 programs
+[22:38:46] taken zav-new 2.9s, counts when the translation has its 50 programs
+[22:38:50] done auto-translate-e7fce7e391f1 30.3s (7/20) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:38:50] done ama-new 11.1s (8/20)
+[22:38:50] done cas-new 5.5s (9/20)
+[22:38:50] done zav-new 2.9s (10/20)
+[22:38:50] e7fce7e391f1: 3 pictures of the guess count
+[22:38:51] taken pr-new 14.3s, counts when the translation has its 50 programs
+[22:38:51] done pr-new 14.3s (11/20)
+[22:38:51] e7fce7e391f1: 1 pictures of the guess count
+[22:38:51] taken ama12-new 14.4s, counts when the translation has its 50 programs
+[22:38:51] done ama12-new 14.4s (12/20)
+[22:38:51] e7fce7e391f1: 1 pictures of the guess count
+[22:38:51] taken arr-new 14.7s, counts when the translation has its 50 programs
+[22:38:51] done arr-new 14.7s (13/20)
+[22:38:51] e7fce7e391f1: 1 pictures of the guess count
+[22:38:56] auto-translate-f1260c972074: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:38:56] start ama-old (render f1260c972074)
+[22:38:56] start arr-old (render f1260c972074)
+[22:38:56] start pr-old (render f1260c972074)
+[22:38:56] start ama12-old (render f1260c972074)
+[22:38:56] start cas-old (render f1260c972074)
+[22:39:06] taken ama-old 9.7s, counts when the translation has its 50 programs
+[22:39:06] start zav-old (render f1260c972074)
+[22:39:07] taken ama12-old 10.3s, counts when the translation has its 50 programs
+[22:39:07] taken cas-old 10.5s, counts when the translation has its 50 programs
+[22:39:07] taken pr-old 10.7s, counts when the translation has its 50 programs
+[22:39:08] taken arr-old 12.2s, counts when the translation has its 50 programs
+[22:39:09] done auto-translate-f1260c972074 48.7s (14/20) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:39:09] done ama-old 9.7s (15/20)
+[22:39:09] done ama12-old 10.3s (16/20)
+[22:39:09] done cas-old 10.5s (17/20)
+[22:39:09] done pr-old 10.7s (18/20)
+[22:39:09] done arr-old 12.2s (19/20)
+[22:39:09] f1260c972074: 5 pictures of the guess count
+[22:39:09] taken zav-old 3.1s, counts when the translation has its 50 programs
+[22:39:09] done zav-old 3.1s (20/20)
+[22:39:09] f1260c972074: 1 pictures of the guess count
+[22:39:11] metrics.js: 18 pictures in 1.24 s: /Users/flo/surf-gpu-work/out/0102-crater-dots1/metrics.json
+[22:39:12] sheet.js: sheets in 1.3 s
+[22:39:13] lossless.js: 36 pictures (0 as differences) 13.1 -> 5.2 MB (39.9 %), pixels checked, in 0.7 s
+[22:39:13] 20 of 20 ok in 56 s: /Users/flo/surf-gpu-work/out/0102-crater-dots1/results.json
