@@ -1,0 +1,161 @@
+{
+ "note": "Strip: slopes run out into the sea, other views old and new",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "to",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-one-strip-joint16-meas",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "film": {
+    "frames": 12,
+    "step": 250,
+    "keep": true
+   },
+   "name": "ts-old",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/ts-old.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "film": {
+    "frames": 12,
+    "step": 250,
+    "keep": true
+   },
+   "name": "ts-new",
+   "build": "origin/gpu/0102-one-strip-joint16-meas",
+   "out": "film/ts-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "film": {
+    "frames": 12,
+    "step": 400,
+    "keep": true
+   },
+   "name": "ab-old",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/ab-old.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "film": {
+    "frames": 12,
+    "step": 400,
+    "keep": true
+   },
+   "name": "ab-new",
+   "build": "origin/gpu/0102-one-strip-joint16-meas",
+   "out": "film/ab-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.0,
+   "film": {
+    "frames": 12,
+    "step": 400,
+    "keep": true
+   },
+   "name": "af-old",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/af-old.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.0,
+   "film": {
+    "frames": 12,
+    "step": 400,
+    "keep": true
+   },
+   "name": "af-new",
+   "build": "origin/gpu/0102-one-strip-joint16-meas",
+   "out": "film/af-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "zavial-point?h=15&life=1&eye=above",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "film": {
+    "frames": 12,
+    "step": 300,
+    "keep": true
+   },
+   "name": "zf-old",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/zf-old.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "zavial-point?h=15&life=1&eye=above",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "film": {
+    "frames": 12,
+    "step": 300,
+    "keep": true
+   },
+   "name": "zf-new",
+   "build": "origin/gpu/0102-one-strip-joint16-meas",
+   "out": "film/zf-new.png"
+  }
+ ]
+}
