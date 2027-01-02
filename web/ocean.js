@@ -10052,24 +10052,43 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     }
     return front;
   }
+  // When a wave breaks, thrown or spilled, every 3 m along its crest: {x, time, height}.
+  function breaksAlong(wave) {
+    const front=[], white=(x,time)=>crestAt(x,time,wave).white>=.5;
+    let near=wave*2*Math.PI/uniforms.omega.value+1;
+    for (let x=-90;x<=90;x+=3) {
+      let time=near, back=white(x,time), steps=0;
+      while (steps++<12 && white(x,time+(back ? -.5 : .5))===back) time+=back ? -.5 : .5;
+      if (steps>12) continue;
+      let [from,to]=back ? [time-.5,time] : [time,time+.5];
+      for (let i=0;i<4;i++) { const half=(from+to)/2; if (white(x,half)) to=half; else from=half; }
+      // As high as it is drawn there: far inside the bank a shoulder has flattened into swell.
+      const {steep}=crestAt(x,to,wave);
+      near=to;
+      if (steep>.6) front.push({x,time:to,height:steep});
+    }
+    return front;
+  }
   const cinema=direct({
     uniforms,hold,ground:landAt,
     prepare:id=>prepare(overview.locations.find(m=>m.spot.id===id).spot),
     curtain:shut=>$('cinema').classList.toggle('shut',shut),
     announce(name) { const title=$('filmed'); title.textContent=name; title.getAnimations().forEach(a=>{ a.cancel(); a.play(); }); },
-    nextWave:()=>nextSet()+setApproach,
     water:waterOver,
     // paddle() tells the rides the ground and the peaks of the beach the film has just come to.
     rides() {
       paddle(lineup);
       return ridesOf(lineup,20,900);
     },
-    // Of the waves of a quarter of an hour those that throw: the ones asked for and the six tallest others.
-    throwing(asked) {
-      const period=2*Math.PI/uniforms.omega.value, waves=[], tall=wave=>throwAt(0,wave,wave*period+2)?.H ?? 0;
-      for (let wave=Math.ceil(20/period);wave*period<900;wave++) if (throwsAt(uniforms,wave)) waves.push(wave);
-      const others=waves.filter(w=>!asked.includes(w)).map(w=>[tall(w),w]).sort((a,b)=>b[0]-a[0]).slice(0,6).map(o=>o[1]);
-      return [...waves.filter(w=>asked.includes(w)),...others].map(wave=>({wave,front:throwsAlong(wave)})).filter(w=>w.front.length);
+    // Of the waves of a quarter of an hour the ones asked for, the six tallest others that throw, and the tallest that only
+    // spill until there are eight. `front`: where and when the lip falls, `white`: where and when the wave breaks at all.
+    breaking(asked) {
+      const period=2*Math.PI/uniforms.omega.value, all=[], picked=new Set(asked);
+      for (let wave=Math.ceil(20/period);wave*period<900;wave++) all.push({wave,throws:throwsAt(uniforms,wave),tall:crestAt(0,wave*period+2,wave).height});
+      const tallest=(throws,count)=>all.filter(w=>w.throws===throws && !picked.has(w.wave)).sort((a,b)=>b.tall-a.tall).slice(0,Math.max(0,count)).forEach(w=>picked.add(w.wave));
+      tallest(true,6);
+      tallest(false,8-picked.size);
+      return [...picked].map(wave=>({wave,front:throwsAt(uniforms,wave) ? throwsAlong(wave) : [],white:breaksAlong(wave)}));
     },
     // The crest of a wave at a place along the beach: where it stands, the height of its face and how white it is.
     crest(x,time,wave) {
