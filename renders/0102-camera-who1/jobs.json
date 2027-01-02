@@ -1,0 +1,51 @@
+{
+ "note": "Who is in the picture at Arrifana, without and with the late neighbours",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "keep": true,
+   "name": "auto-translate-0102-camera-bench-a"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "keep": true,
+   "name": "auto-translate-0102-camera-bench-b"
+  },
+  {
+   "name": "without",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana?h=11&life=1&eye=side&fix=93,0,1,1133.3,1.66&feet=1",
+   "clock": "2026-12-31T11:00",
+   "at": -2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 40,
+    "step": 100
+   },
+   "keep": true,
+   "out": "without/arrs.png"
+  },
+  {
+   "name": "with",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "arrifana?h=11&life=1&eye=side&fix=93,0,1,1133.3,1.66&feet=1",
+   "clock": "2026-12-31T11:00",
+   "at": -2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 40,
+    "step": 100
+   },
+   "keep": true,
+   "out": "with/arrs.png"
+  }
+ ]
+}

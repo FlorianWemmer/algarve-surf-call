@@ -1,0 +1,28 @@
+[20:33:03] 4 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-who1
+[20:33:03] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:33:03] start auto-translate-0102-camera-bench-a (translate 4f4c6be75ad7)
+[20:33:03] start auto-translate-0102-camera-bench-b (translate 4380211d73f9)
+[20:33:08] build 4f4c6be75ad7 (origin/gpu/0102-camera-bench-a): page
+[20:33:08] build 4380211d73f9 (origin/gpu/0102-camera-bench-b): page
+[20:33:13] auto-translate-0102-camera-bench-b: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:33:13] start with (render 4380211d73f9)
+[20:33:25] not yet: with lacks a shader of the guess, taken again
+[20:33:28] auto-translate-0102-camera-bench-a: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:33:41] start without (render 4f4c6be75ad7)
+[20:33:52] not yet: without lacks a shader of the guess, taken again
+[20:34:17] auto-translate-0102-camera-bench-b: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:34:18] start with (render 4380211d73f9)
+[20:34:24] done auto-translate-0102-camera-bench-b 74.7s (1/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:34:32] taken with 13.8s, counts when the translation has its 45 programs
+[20:34:32] done with 13.8s (2/4)
+[20:34:32] 4380211d73f9: 1 pictures of the guess count
+[20:34:38] auto-translate-0102-camera-bench-a: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:34:42] start without (render 4f4c6be75ad7)
+[20:34:50] done auto-translate-0102-camera-bench-a 88.6s (3/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:34:56] taken without 14.1s, counts when the translation has its 44 programs
+[20:34:56] done without 14.1s (4/4)
+[20:34:56] 4f4c6be75ad7: 1 pictures of the guess count
+[20:35:02] metrics.js: 2 pictures in 2.71 s: /Users/flo/surf-gpu-work/out/0102-camera-who1/metrics.json
+[20:35:15] sheet.js: sheets in 2.5 s
+[20:35:15] films: every tenth frame kept, 6 removed
+[20:35:15] 4 of 4 ok in 132 s: /Users/flo/surf-gpu-work/out/0102-camera-who1/results.json
