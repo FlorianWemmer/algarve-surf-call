@@ -1,0 +1,9 @@
+quick_compile: side by side
+9bd7020f1c2c      20.7 s   238 MB  ok
+12b3e86ffadc04    21.1 s   234 MB  ok
+af66ff5550409      6.5 s   254 MB  ok
+1716185f076cef     7.3 s   264 MB  ok
+ce7b3477f3a71      4.3 s   261 MB  ok
+14ff60ced816b0     4.4 s   261 MB  ok
+fa65f01263abd     63.0 s   251 MB  ok
+All 7 programs compile within 375 MB
