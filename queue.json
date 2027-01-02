@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T21:35:07Z",
+ "updated": "2027-01-02T21:35:43Z",
  "disk_free_gb": 157,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:35:07Z",
+   "beat": "2027-01-02T21:35:43Z",
    "free_gb": 157,
-   "gpu_now": 14,
+   "gpu_now": 41,
    "gpu_10min": 56,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-veil-limit2",
    "since": "2027-01-02T21:30:32Z",
    "stage": "pictures",
-   "done": 22,
+   "done": 23,
    "total": 23,
    "large": false,
    "exclusive": false,
@@ -35,18 +35,18 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-body-cut1",
-   "since": "2027-01-02T21:30:35Z",
+   "id": "0102-strip-139",
+   "since": "2027-01-02T21:34:21Z",
    "stage": "pictures",
-   "done": 14,
-   "total": 14,
+   "done": 6,
+   "total": 11,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-strip-139",
-   "since": "2027-01-02T21:34:21Z",
+   "id": "0102-smooth-fold7",
+   "since": "2027-01-02T21:35:29Z",
    "stage": "pictures",
    "done": 0,
    "total": 11,
@@ -57,10 +57,10 @@
  ],
  "waiting": [
   {
-   "id": "0102-smooth-fold7",
+   "id": "0102-body-census2",
    "kind": "pictures",
-   "total": 8,
-   "pictures": 8,
+   "total": 20,
+   "pictures": 20,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -90,17 +90,6 @@
    ]
   },
   {
-   "id": "0102-body-census2",
-   "kind": "pictures",
-   "total": 20,
-   "pictures": 20,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "0102-camera-longest2",
    "kind": "pictures",
    "total": 12,
@@ -114,6 +103,20 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T21:35:29Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 294,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 30.5 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "fa1e48edb470f1ae0dd928e2f89c2a0b2f2f35f0",
+   "id": "0102-body-cut1"
+  },
   {
    "at": "2027-01-02T21:34:25Z",
    "worker": "mac-metal-ae13",
@@ -651,20 +654,6 @@
    "here": true,
    "commit": "4098d3fcf9ac02d05a60561deceb0e71d5546b97",
    "id": "0102-white-closed"
-  },
-  {
-   "at": "2027-01-02T21:09:49Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 121,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.6 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "9b7275482c6c9b5845219ae267348ade41f5f6de",
-   "id": "0102-lip-read27"
   }
  ]
 }
