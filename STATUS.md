@@ -1,37 +1,36 @@
 # Render farm
 
-Written 2027-01-02 14:32 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 14:33 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:32 | 198 GB | 0 %, 14 % | idle |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:33 | 198 GB | 33 %, 14 % | working |
 
-## Running (0)
+## Running (6)
 
-Nothing.
+- **000-0102-strip-16** 2 of 3, pictures, since 14:32, mac-metal-ae13
+- **0102-shade-still3** 0 of 48, pictures, since 14:32, mac-metal-ae13
+- **0102-smooth-body2** 4 of 38, pictures, since 14:32, mac-metal-ae13
+- **0102-strip-15b** 3 of 7, pictures, since 14:32, mac-metal-ae13
+- **0102-crater-gap1** 0 of 2, pictures, since 14:32, mac-metal-ae13
+- **0102-one-white9** 1 of 4, pictures, since 14:32, mac-metal-ae13
 
-## Waiting (14), in order
+## Waiting (9), in order
 
-1. 000-0102-strip-16: 2 pictures
-2. 0102-shade-still3: 45 pictures
-3. 0102-smooth-body2: 36 pictures
-4. 0102-strip-15b: 5 pictures
-5. 0102-striplip-10: 15 pictures
-6. 0102-wedge-one-base-b: 3 pictures
-7. 0102-crater-gap1: 1 pictures
-8. 0102-one-white9: 3 pictures
-9. 0102-power-body3: 12 pictures
-10. 0102-sealight-dark2: 8 pictures
-11. 0102-smooth-move1: 8 pictures
-12. 0102-crater-tally4: 4 pictures
-13. 0102-shade-wide1: 30 pictures
-14. 0102-sealight-net2: 3 pictures
+1. 0102-striplip-10: 15 pictures
+2. 0102-wedge-one-base-b: 3 pictures
+3. 0102-power-body3: 12 pictures
+4. 0102-sealight-dark2: 8 pictures
+5. 0102-veil-calm1: 5 pictures
+6. 0102-smooth-move1: 8 pictures
+7. 0102-crater-tally4: 4 pictures
+8. 0102-shade-wide1: 30 pictures
+9. 0102-sealight-net2: 3 pictures
 
 ## Pictures going up
 
-- 000-gate-fc66d7659c: 0 of 1 parts
-- 0102-crater-body3: 20 of 32 parts
+- 0102-crater-body3: 28 of 32 parts
 - 0102-shade-s2: 0 of 9 parts
 - 0102-power-one2: 0 of 1 parts
 - 0102-smooth-base2: 0 of 4 parts
@@ -82,7 +81,7 @@ Nothing.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-gate-fc66d7659c | 01-02 14:32 | 75 s | gate: fc66d7659ccf ok | not yet |
+| 000-gate-fc66d7659c | 01-02 14:32 | 75 s | gate: fc66d7659ccf ok | yes |
 | 0102-one-white8 | 01-02 14:31 | 97 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s | not yet |
 | 0102-power-body2 | 01-02 14:31 | 97 s | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-sealight-dark1 | 01-02 14:30 | 74 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 8.3 s | not yet |
