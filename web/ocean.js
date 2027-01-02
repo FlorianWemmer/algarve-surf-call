@@ -2528,27 +2528,39 @@ vec4 alongCrest(vec2 at,float rate){
   // Where lip and water meet, seen from outside: s on the lip and on the water. The lip's edge itself dives under.
   const onSwept=`
       const float lipMeets=.365, waterMeets=.82;
-      // Place on the swept surface at s of column c, and how it runs on along the curve.
-      void onSwept(int c,float s,out vec4 q,out vec4 onward){
+      // Place on the swept surface at s, where acrossAt() stands, and how it runs on along the curve.
+      vec4 onSwept(float s,int onwards){
         int R=textureSize(sweptPlaces,0).y/2;
         float r=sweptRow(s,float(R),outlineTip()), i=min(floor(r),float(R)-2.);
-        q=mix(texelFetch(sweptPlaces,ivec2(c,int(i)),0),texelFetch(sweptPlaces,ivec2(c,int(i)+1),0),r-i);
-        onward=mix(texelFetch(sweptPlaces,ivec2(c,R+int(i)),0),texelFetch(sweptPlaces,ivec2(c,R+int(i)+1),0),r-i);
+        return mix(placeAcross(onwards*R+int(i),weightAcross),placeAcross(onwards*R+int(i)+1,weightAcross),r-i);
+      }
+      // Turns a length along the curve into s, by its own length there: label 0 from behind, 1 from ahead.
+      float sweptFrom(float s,float metres,int label,float least,float most,float D){
+        vec4 at=onSwept(s,0);
+        float from=label==0 ? at.z : at.w;
+        // The curve runs about 5 D per s, but turns on the spot at the lip's edge: a step there must not leap up the wave.
+        for(int k=0;k<3;k++){
+          vec4 on=onSwept(s,1);
+          s=clamp(s+(metres-(label==0 ? at.z : at.w)+from)/max(2.5*D,length(on.xy)),least,most);
+          at=onSwept(s,0);
+        }
+        return s;
       }`;
-  const splash=(lipColumns,across)=>{
-    const places=new Float32Array(15*lipColumns*(across+1)), order=[];
-    for (let sheet=0;sheet<5;sheet++) for (let r=0;r<=across;r++) for (let c=0;c<lipColumns;c++) {
-      const a=(sheet*(across+1)+r)*lipColumns+c;
-      places.set([c,r/across,sheet],3*a);
-      if (c<lipColumns-1 && r<across) order.push(a,a+lipColumns,a+1,a+1,a+lipColumns,a+lipColumns+1);
+  const splash=(wide,across)=>{
+    const columns=wide+1, places=new Float32Array(15*columns*(across+1)), order=[];
+    for (let sheet=0;sheet<5;sheet++) for (let r=0;r<=across;r++) for (let c=0;c<columns;c++) {
+      const a=(sheet*(across+1)+r)*columns+c;
+      places.set([2*c/wide-1,r/across,sheet],3*a);
+      if (c<wide && r<across) order.push(a,a+columns,a+1,a+1,a+columns,a+columns+1);
     }
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.BufferAttribute(places,3));
     g.setIndex(new T.BufferAttribute(new Uint32Array(order),1));
     return g;
   };
-  const landed=rows>30 ? splash(800,18) : splash(384,12);
-  group.add(new T.Mesh(landed,white(waves+rollerShader+`
+  // In the columns of the sea's near grid, as breaker().
+  const landed=rows>30 ? splash(seaGrids.fine[0][0],18) : splash(seaGrids.phone[0][0],12);
+  group.add(new T.Mesh(landed,white(waves+rollerShader+laneShader+acrossShader+`
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, fore, heapRunning, foot, pixelAt;
       uniform float pixelHeight;
@@ -2557,17 +2569,16 @@ vec4 alongCrest(vec2 at,float rate){
         gl_Position=vec4(2.,2.,2.,1.);
         body=0.;
         foot=0.;
-        int c=int(position.x), last=textureSize(crestColumns,0).x-1;
-        vec4 crest=texelFetch(crestColumns,ivec2(c,0),0), ends=texelFetch(crestColumns,ivec2(c,2),0);
-        if(ends.w<=0. || face<=1. || lipAny<=0. || crest.w<=.02) return;
-        float sheet=position.z, count=float(last+1), way=0., nearer=.05;
+        vec3 lane=laneAt(position.x);
+        float wide=max(.05,lane.y*${(2/(rows>30 ? seaGrids.fine : seaGrids.phone)[0][0]).toFixed(7)}), sheet=position.z, way=0., nearer=.05, found=waterMeets;
+        if(face<=1. || lipAny<=0. || acrossAt(lane.x)<0.) return;
         vec3 dx=vec3(0.), dq=vec3(0.);
         // This place, its neighbour columns and a step onwards, for the normal. A column that has not touched yet lies flat on the line,
         // or the triangles to its neighbour would stretch across the picture.
         for(int i=0;i<4;i++){
-          int n=clamp(c+(i==1 ? -1 : i==2 ? 1 : 0),0,last);
-          float q=position.y+(i==3 ? .02 : 0.), x=columnX(float(n),count), wide=columnX(float(n)+1.,count)-x;
-          vec4 f=texelFetch(crestColumns,ivec2(n,1),0), e=texelFetch(crestColumns,ivec2(n,2),0), l=texelFetch(crestColumns,ivec2(n,4),0), at, on;
+          float q=position.y+(i==3 ? .02 : 0.), x=lane.x+(i==1 ? -wide : i==2 ? wide : 0.);
+          if(acrossAt(x)<0.){ x=lane.x; acrossAt(x); }
+          vec4 crest=crestAcross(0,weightAcross), f=crestAcross(1,weightAcross), e=crestAcross(2,weightAcross), l=crestAcross(4,weightAcross), at, on;
           float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=waterMeets, far=0., thick=0., edge=1.;
           // No two places along the line throw alike, but all throw: bursts about as wide as they are high, and single fingers in them.
           float uneven=1.+.25*uneven1(x,1.3*D,41.*f.w+7.*sheet,wide)+.25*uneven1(x,.4*D,43.*f.w+7.*sheet,wide);
@@ -2579,19 +2590,15 @@ vec4 alongCrest(vec2 at,float rate){
             bool inside=sheet>3.5, lip=q<.3 && !inside;
             if(lip) s=lipMeets;
             else if(!inside){ // Not beyond 2.5 heights ahead, where the sea takes over: there it would be cut straight.
-              onSwept(n,s,at,on); float here=at.w; onSwept(n,.96,at,on);
-              float most=(at.w-here)/D*(.85+.15*uneven1(x,.5*D,61.*f.w,wide));
+              float most=(onSwept(.96,0).w-onSwept(s,0).w)/D*(.85+.15*uneven1(x,.5*D,61.*f.w,wide));
               front=most*(1.-exp(-front/max(.05,most)));
             }
             far=inside ? -.55*smoothstep(.3,1.5,t)*uneven*q : lip ? (q/.3-1.)*back : (q-.3)/.7*front;
-            onSwept(n,s,at,on);
-            vec2 from=at.zw;
-            // The curve runs about 5 D per s, but turns on the spot at the lip's edge: a step there must not leap up the wave.
-            for(int k=0;k<4;k++){
-              s+=(far*D-(lip ? at.z-from.x : at.w-from.y))/max(2.5*D,length(on.xy));
-              s=lip ? clamp(s,.05,lipMeets) : inside ? clamp(s,.70,waterMeets) : clamp(s,waterMeets,.96);
-              onSwept(n,s,at,on);
-            }
+            // Searched once, its neighbours lie at the same s.
+            if(i==0){ s=sweptFrom(s,far*D,lip ? 0 : 1,lip ? .05 : inside ? .70 : waterMeets,lip ? lipMeets : inside ? waterMeets : .96,D); found=s; }
+            else if(i==3) s=found+.02*(inside ? -.55*smoothstep(.3,1.5,t)*uneven : lip ? back/.3 : front/.7)*D/max(2.5*D,length(onSwept(found,1).xy));
+            else s=found;
+            at=onSwept(s,0); on=onSwept(s,1);
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
             vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
             // Thickest just ahead of the line: at the line itself the sheets add theirs, and full thickness there would show as a ledge.
@@ -2601,15 +2608,15 @@ vec4 alongCrest(vec2 at,float rate){
             to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D)*vec3(0.,up);
             nearer=lip || inside ? .05 : mix(.05,.35,smoothstep(.3,.5,q));
           } else {
-            onSwept(n,s,at,on);
+            at=onSwept(s,0);
             // It leaves flat and fast and stands up within .3 of its time. The three stand apart and differ in height.
             float turn=.2+.75*(1.-exp(-t/.22))+.38*(sheet-2.), high=.8*(1.-exp(-pow(t/.8,1.2)))*(.40+.60*burst*burst+.75*finger*finger*finger)*(sheet<1.5 ? .7 : sheet<2.5 ? 1. : .8);
             high=(high+.05)*(1.-smoothstep(1.9,3.5,t));
             float reaches=high/max(.45,sin(turn));
             far=q*reaches;
             // Torn all over, and more so towards the top. At its root it is part of the layer on the water.
-            edge=mix(.62,.45,smoothstep(.6,1.6,t))*(1.-q);
-            thick=(.03+.02*smoothstep(0.,.8,t))*(.25+1.2*mix(burst,finger,.5))*(1.-.5*q)*smoothstep(0.,.3,1.-q)*smoothstep(0.,.25,q);
+            edge=mix(.62,.45,smoothstep(.6,1.6,t))*(1.-q)*(1.-.4*q);
+            thick=(.03+.02*smoothstep(0.,.8,t))*(.25+1.2*mix(burst,finger,.5))*(1.-.5*q)*smoothstep(0.,.3,1.-q)*smoothstep(0.,.25,q)*mix(1.,.6,smoothstep(.8,1.8,t));
             // What left first is slowed most by its weight: the sheet bends over, each burst to its own side, from its own place at the line.
             float bent=1.2*smoothstep(.15,1.1,t), climbs=high*((1.+bent)*q-bent*q*q);
             to=vec3(x,at.x+e.y,at.y)+D*vec3(.45*lean*far,climbs,far*cos(turn)+.20*q*far+.07*lean*min(1.,4.*t));
@@ -2728,22 +2735,23 @@ vec4 alongCrest(vec2 at,float rate){
   // Drops of the landing. Each leaves the line at its own moment and then flies by itself, by speeds fitted to a computed landing.
   const burst=[];
   for (let i=0;i<clumps;i++) burst.push((i+random())/clumps,random(),random());
-  airborne(burst,`
+  airborne(burst,acrossShader+`
     ${onSwept}
     void main(){
       gl_Position=vec4(2.,2.,2.,1.);
       gl_PointSize=1.; opacity=0.;
       if(face<=1. || lipAny<=0.) return;
-      int last=textureSize(crestColumns,0).x-1, c=int(position.x*float(last));
-      vec4 crest=texelFetch(crestColumns,ivec2(c,0),0), f=texelFetch(crestColumns,ivec2(c,1),0), e=texelFetch(crestColumns,ivec2(c,2),0), l=texelFetch(crestColumns,ivec2(c,4),0), at, on;
+      float x=columnX(position.x*float(textureSize(crestColumns,0).x-1),float(textureSize(crestColumns,0).x));
+      if(acrossAt(x)<0.) return;
+      vec4 crest=crestAcross(0,weightAcross), f=crestAcross(1,weightAcross), e=crestAcross(2,weightAcross), l=crestAcross(4,weightAcross);
       float D=max(.1,f.y), leaves=1.4*position.y, age=l.y/sqrt(D/9.81)-leaves;
-      if(e.w<=0. || crest.w<=.1 || age<=0. || age>4.) return;
+      if(crest.w<=.1 || age<=0. || age>4.) return;
       vec3 g=fract(sin(vec3(91.7,173.3,311.9)*(position.z+position.y*7.+.37*f.w))*24634.6345);
       float up=2.05*exp(-.33*leaves)*(.45+.55*g.x), ahead=2.*exp(-leaves/.3)-.15+.5*(g.y-.5), aside=.6*(g.z-.5), rise=up*age-.5*age*age;
       if(rise<-.05) return;
-      onSwept(c,waterMeets,at,on);
+      vec4 at=onSwept(waterMeets,0);
       cut=g.xy*7.;
-      vec3 p=vec3(columnX(float(c)+g.z-.5,float(last+1)),at.x+e.y,at.y)+D*vec3(aside*age,rise,ahead*age/(1.+.3*age));
+      vec3 p=vec3(x,at.x+e.y,at.y)+D*vec3(aside*age,rise,ahead*age/(1.+.3*age));
       float size=fract(g.x*17.+g.y*5.);
       emit(p,sqrt(9.81*D)*vec3(aside,up-age,ahead),D*(.008+.05*size*size*size*size),.85*smoothstep(0.,.05,age)*min(1.,2.*(crest.w-.1)));
     }`);
