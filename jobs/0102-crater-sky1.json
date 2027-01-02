@@ -1,0 +1,31 @@
+{
+ "note": "Crater: sealight's test for the veins, foam's sky light by the sky it faces",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-sky",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T10:00",
+   "name": "sky-mp--0.28",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": -0.28,
+   "out": "sky/mp--0.28.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-sky",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T10:00",
+   "name": "sky-mp-2.12",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": 2.12,
+   "out": "sky/mp-2.12.png",
+   "hide": "riders,people"
+  }
+ ]
+}
