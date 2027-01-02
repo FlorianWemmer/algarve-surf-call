@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T20:40:37Z",
+ "updated": "2027-01-02T20:41:11Z",
  "disk_free_gb": 164,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:40:37Z",
+   "beat": "2027-01-02T20:41:11Z",
    "free_gb": 164,
-   "gpu_now": 0,
+   "gpu_now": 23,
    "gpu_10min": 31,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-power-tally-wait",
    "since": "2027-01-02T20:37:28Z",
    "stage": "pictures",
-   "done": 63,
+   "done": 67,
    "total": 95,
    "large": true,
    "exclusive": false,
@@ -38,25 +38,24 @@
    "id": "0102-lip-edge21",
    "since": "2027-01-02T20:40:19Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 22,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-tubeband",
+   "since": "2027-01-02T20:40:41Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 13,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-crater-tubeband",
-   "kind": "pictures",
-   "total": 10,
-   "pictures": 10,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-power-spread",
    "kind": "pictures",
@@ -80,14 +79,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "0102-veil-crest20",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T20:40:37Z",
@@ -98,8 +90,9 @@
    "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "76814fac8eb593d60b43e76050a4cfdf88f169cf",
    "id": "0102-veil-crest20"
   },
   {

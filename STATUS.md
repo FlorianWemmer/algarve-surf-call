@@ -1,33 +1,33 @@
 # Render farm
 
-Written 2027-01-02 20:40 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 20:41 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:40 | 164 GB | 0 %, 31 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:41 | 164 GB | 23 %, 31 % | working |
 
-## Running (3)
+## Running (4)
 
-- **0102-power-tally-wait** 63 of 95 LARGE, pictures, since 20:37, mac-metal-ae13
+- **0102-power-tally-wait** 67 of 95 LARGE, pictures, since 20:37, mac-metal-ae13
 - **0102-white-foot** 8 of 17, pictures, since 20:38, mac-metal-ae13
-- **0102-lip-edge21** 0 of 22, pictures, since 20:40, mac-metal-ae13
+- **0102-lip-edge21** 4 of 22, pictures, since 20:40, mac-metal-ae13
+- **0102-crater-tubeband** 0 of 13, pictures, since 20:40, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (2), in order
 
-1. 0102-crater-tubeband: 10 pictures
-2. 0102-power-spread: 10 pictures
-3. 0102-lip-edgefilm21: 6 pictures
+1. 0102-power-spread: 10 pictures
+2. 0102-lip-edgefilm21: 6 pictures
 
 ## Pictures going up
 
-- 0102-veil-crest20: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-veil-crest20 | 01-02 20:40 | 4 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | not yet |
+| 0102-veil-crest20 | 01-02 20:40 | 4 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | numbers, pictures here |
 | 0102-power-tally-now | 01-02 20:40 | 4 min | 95/95 ok, JOBS 5, adapter apple/metal-3, render mean 5.4 s | numbers, pictures here |
 | 0102-crater-people | 01-02 20:38 | 2 min | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 11.0 s | numbers, pictures here |
 | 0102-power-tally0 | 01-02 20:38 | 5 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 23.4 s | numbers, pictures here |
