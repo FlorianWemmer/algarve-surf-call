@@ -1,0 +1,41 @@
+{
+ "note": "Closeout: white of the broken front, foam's and veil's pair",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-veil-mp-stay",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-veil-stay",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "out": "cordoama/veil-stay.png",
+   "film": {
+    "frames": 40,
+    "step": 105,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-veil-mp-stay",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-veil-stay",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "out": "arrifana/veil-stay.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  }
+ ]
+}
