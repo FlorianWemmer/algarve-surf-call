@@ -1,0 +1,113 @@
+{
+ "note": "Closeout: lip edge with a small variation of the break along the crest",
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-closeout-rag1",
+   "clock": "2027-01-01T15:00",
+   "name": "zavial-r1",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.1,
+   "out": "zavial/r1.png",
+   "film": {
+    "frames": 32,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-closeout-rag2",
+   "clock": "2027-01-01T15:00",
+   "name": "zavial-r2",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.1,
+   "out": "zavial/r2.png",
+   "film": {
+    "frames": 32,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-one-body-meas5",
+   "clock": "2027-01-01T15:00",
+   "name": "zavial-r0",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.1,
+   "out": "zavial/r0.png",
+   "film": {
+    "frames": 32,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-one-body-meas5",
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-r0",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,2.6,2,20,1.2,-20,40",
+   "at": 4.5,
+   "out": "arrifana/r0.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-closeout-rag1",
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-r1",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,2.6,2,20,1.2,-20,40",
+   "at": 4.5,
+   "out": "arrifana/r1.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-closeout-rag2",
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-r2",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,2.6,2,20,1.2,-20,40",
+   "at": 4.5,
+   "out": "arrifana/r2.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  }
+ ]
+}
