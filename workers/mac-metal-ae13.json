@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T22:31:54Z",
+ "beat": "2027-01-02T22:32:33Z",
  "free_gb": 152,
- "gpu_now": 5,
- "gpu_10min": 44,
+ "gpu_now": 0,
+ "gpu_10min": 42,
  "hold": null,
  "running": [
   {
@@ -36,27 +36,9 @@
    "exclusive": false
   },
   {
-   "id": "0102-camera-main1",
-   "since": "2027-01-02T22:26:50Z",
-   "stage": "shaders",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-crest7",
-   "since": "2027-01-02T22:29:10Z",
-   "stage": "pictures",
-   "done": 18,
-   "total": 18,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-strip-152",
    "since": "2027-01-02T22:29:59Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 18,
    "total": 18,
    "large": false,
@@ -70,17 +52,14 @@
    "total": 9,
    "large": false,
    "exclusive": false
-  },
-  {
-   "id": "0102-camera-open1",
-   "since": "2027-01-02T22:31:12Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 24,
-   "large": false,
-   "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-camera-open1",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
