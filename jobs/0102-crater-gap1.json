@@ -1,0 +1,22 @@
+{
+ "note": "Crater: the gap at Zavial, columns read back",
+ "jobs": [
+  {
+   "name": "zavial-side",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "out": "gap/zavial-side.png"
+  }
+ ]
+}
