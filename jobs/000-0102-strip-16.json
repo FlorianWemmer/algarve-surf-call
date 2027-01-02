@@ -1,0 +1,34 @@
+{
+ "note": "Strip: ages at Zavial, where the landed lip lies on the water as a hem",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trp",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "keep": true
+  },
+  {
+   "name": "age-z18",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.8,
+   "out": "age-z18.png"
+  },
+  {
+   "name": "age-z22",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.2,
+   "out": "age-z22.png"
+  }
+ ]
+}

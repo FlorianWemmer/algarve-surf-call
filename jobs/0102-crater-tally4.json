@@ -1,0 +1,53 @@
+{
+ "note": "Crater: why paddlers under the lip are not under water",
+ "jobs": [
+  {
+   "name": "arrifana-why",
+   "build": "origin/gpu/0102-crater-tally-why",
+   "route": "arrifana?h=11&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "why/arrifana.png"
+  },
+  {
+   "name": "zavial-why",
+   "build": "origin/gpu/0102-crater-tally-why",
+   "route": "zavial-point?h=15&life=1&eye=side&tally=3600",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "why/zavial.png"
+  },
+  {
+   "name": "tonel-why",
+   "build": "origin/gpu/0102-crater-tally-why",
+   "route": "tonel?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "why/tonel.png"
+  },
+  {
+   "name": "amado-why",
+   "build": "origin/gpu/0102-crater-tally-why",
+   "route": "amado?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "why/amado.png"
+  }
+ ]
+}
