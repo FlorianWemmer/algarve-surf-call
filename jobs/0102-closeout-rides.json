@@ -1,0 +1,36 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/0102-closeout-mbase",
+   "origin/gpu/0102-closeout-meas"
+  ],
+  "size": "1280x720",
+  "raw": "only",
+  "film": {
+   "frames": 40,
+   "step": 200,
+   "keep": true
+  },
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "name": "arrifana",
+   "route": "arrifana?film=1&ride=1&turn=36",
+   "clock": "2026-12-31T11:00",
+   "out": "ride/arrifana.png"
+  },
+  {
+   "name": "rocha",
+   "route": "praia-da-rocha?film=1&ride=1&turn=39",
+   "clock": "2026-12-31T11:00",
+   "out": "ride/rocha.png"
+  },
+  {
+   "name": "amado",
+   "route": "amado?film=1&ride=1&turn=40",
+   "clock": "2026-12-31T11:00",
+   "out": "ride/amado.png"
+  }
+ ]
+}
