@@ -1,45 +1,58 @@
 {
- "updated": "2027-01-02T10:45:40Z",
+ "updated": "2027-01-02T10:46:16Z",
  "disk_free_gb": 113,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:45:40Z",
+   "beat": "2027-01-02T10:46:16Z",
    "free_gb": 113,
    "gpu_now": 5,
-   "gpu_10min": 49,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-film",
-   "since": "2027-01-02T10:41:27Z",
+   "id": "0102-foam-try2",
+   "since": "2027-01-02T10:46:08Z",
    "stage": "pictures",
-   "done": 5,
-   "total": 5,
+   "done": 2,
+   "total": 41,
    "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-diag2",
-   "since": "2027-01-02T10:44:02Z",
-   "stage": "pictures",
-   "done": 79,
-   "total": 79,
-   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-lip-end1",
+   "kind": "pictures",
+   "total": 78,
+   "pictures": 72,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-wedge-labs3",
+   "kind": "other",
+   "total": 110,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "0102-wedge-films",
-   "up": 34,
+   "up": 64,
    "parts": 88,
    "worker": "mac-metal-ae13"
   },
@@ -54,9 +67,45 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-diag2",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-film",
+   "up": 0,
+   "parts": 26,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T10:45:57Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 270,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 6, adapter apple/metal-3, render mean 76.0 s",
+   "failed": null,
+   "parts": 26,
+   "uploaded": false,
+   "id": "0102-crater-film"
+  },
+  {
+   "at": "2027-01-02T10:45:48Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 106,
+   "ok": 79,
+   "total": 79,
+   "result": "79/79 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "0102-sealight-diag2"
+  },
   {
    "at": "2027-01-02T10:44:28Z",
    "worker": "mac-metal-ae13",
@@ -547,32 +596,6 @@
    "uploaded": true,
    "commit": "a26ad511e71542e77336a7edcc98e9e36bd5e0f8",
    "id": "000-0-0-005142-xl-aerial-lines-main"
-  },
-  {
-   "at": "2027-01-02T00:55:26Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 411,
-   "ok": 100,
-   "total": 100,
-   "result": "100/100 ok, JOBS 6, adapter apple/metal-3, render mean 5.9 s",
-   "failed": null,
-   "parts": 17,
-   "uploaded": true,
-   "commit": "be8c9a9105596047cee7c401f7b0ba9ca94cb2f3",
-   "id": "000-0-1-0043-tube-slab"
-  },
-  {
-   "at": "2027-01-02T00:55:24Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 1030,
-   "ok": 130,
-   "total": 130,
-   "result": "130/130 ok, JOBS 6, adapter apple/metal-3, render mean 6.0 s",
-   "failed": null,
-   "parts": 17,
-   "uploaded": true,
-   "commit": "b3fa628f7dc35a7497e27a91d0255e0e2ab3894d",
-   "id": "000-0-1-0048-foamlook-k"
   }
  ]
 }
