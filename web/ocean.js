@@ -1708,7 +1708,10 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   // overturn here. Sample the next lower height band at this depth.
   // The 29 m grid origin is not a distance to the beach.
   float fill=profile.w;
-  float settled=fill*smoothstep(0.,16.,run);
+  // Measured from where the peel reaches this part of the crest, not from the bank: an open shoulder runs on unbroken
+  // until the peel comes (nearPeel), and only 16 m after that is it all white. From the bank it went white as one
+  // wall 10 to 16 m in, wherever the peel still was (Amado 1 Jan 10:00: 31 m/s along the crest, 11 degrees).
+  float settled=fill*smoothstep(0.,16.,min(run,(seam-.375)/peelGain));
   float bore=inside*mix(lip,1.,settled);
   spill=vec2(max(inside,breaking),settled);
   // The bore is white only once its crest has broken: from where a small lip lands after the face stands
@@ -9550,7 +9553,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const crossed=time-(bank-d)*k*direction.y/sea.omega.value;
     const run=Math.max(0,bank-d+slope/(k*Math.max(.38,direction.y)));
     const spread=.375+.25*Math.max(0,sea.face.value-1.5)*sea.pitching.value;
-    const peel=smooth(peelDrive(sea,x,bank,crossed,peak-slope)+sea.peelGain.value*run,.375-spread,.375+spread), lip=breaking*peel;
+    const seam=peelDrive(sea,x,bank,crossed,peak-slope)+sea.peelGain.value*run, peel=smooth(seam,.375-spread,.375+spread), lip=breaking*peel;
     // A shoulder holds its height until the peel reaches it, as in unfolded().
     const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,bank-d,group);
     const shaped=crestRise(x,peak,sea.uneven.value,sea)*grown, toward=smooth(db,0,6);
@@ -9559,7 +9562,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const own=incoming*lerp(gain,1,toward)*shaped;
     // How hard this wave breaks and whether its lip leaves as a sheet, the same for all of it (plungeTable()).
     const plunge=plungeAt(sea,peak/tau), throws=throwsAt(sea,peak/tau);
-    return {height,grown,breaking,lip,bank,roller:active,dives:own>=1.05 && lip>.22,group,run,peel,plunge,throws};
+    return {height,grown,breaking,lip,bank,roller:active,dives:own>=1.05 && lip>.22,group,run,peel,plunge,throws,seam};
   }
   // The throw of wave n at x, as jetAnchor() and the spread pass of waveMaps() work it out: how hard (P), how
   // high (H), how present (w), and its age at the clock in units of its time: the tip leaves at .26 and lands at 1.
@@ -9606,10 +9609,10 @@ function makeRider(T,scene,sea,camera,volume) {
   }
   function crestAt(x,time,wave) {
     const {excursion,profileRoller}=sea, d=crestLine(x,time,wave), peak=tau*wave;
-    const {height,roller,bank,run,peel,group}=sectionAt(x,d,time,peak), data=profileRoller.value.image.data;
+    const {height,roller,bank,run,peel,group,seam}=sectionAt(x,d,time,peak), data=profileRoller.value.image.data;
     const inside=roller*(1-smooth((d-bank)/Math.max(1,.21*excursion.value),-10,0));
     const fill=profileAt(data,x,bank-d-offshoreShift(data,x,group),Math.min(1,group)-.25);
-    return {d,height,white:smooth(inside*lerp(peel,1,fill*smooth(run,0,16)),.1,.45)};
+    return {d,height,white:smooth(inside*lerp(peel,1,fill*smooth(Math.min(run,(seam-.375)/sea.peelGain.value),0,16)),.1,.45)};
   }
   function shoulderOf({x,right,wave}) {
     const {face,clock}=sea, way=right ? 1 : -1;
@@ -11216,7 +11219,8 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
               float run=max(0.,inside+slope/max(.38*k,train.y));
               float crossed=trainStart.w+2.-inside*train.y/train.z;
               float lip=peeling(section.x,bank,crossed,waveCoord.x-slope,run);
-              foam*=mix(lip,1.,smoothstep(0.,16.,run));
+              // All white 16 m after the peel reaches it, as settled in unfolded().
+              foam*=mix(lip,1.,smoothstep(0.,16.,min(run,(seam-.375)/peelGain)));
               sea=mix(sea,vec3(.76,.88,.88),weight*foam*.56);
             }
             vec3 rock=mix(vec3(.52,.42,.31),c,.46);

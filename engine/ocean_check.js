@@ -1662,6 +1662,14 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   assert.ok(text.includes('return vec3f(sea.veil.w*max(torn,stripped)') && text.includes('if (veil.gain>0) {'));
   assert.ok(/let torn=throws\*min\(1\.,1\.6\*tornShare\(c\)\)/.test(text) && /let stripped=smoothstep\(\.55,1\.,sea\.veil\.w\)\*standing\*tuft;/.test(text));
 }
+// The bore goes all white 16 m after the peel reaches a part of the crest, not 16 m after the bank, in the shader,
+// the far sea and the JS twin alike: from the bank every section went white as one wall 10 to 16 m in, wherever the
+// peel was (Amado 1 Jan 10:00: 31 m/s along the crest, 11 degrees).
+{
+  const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
+  for (const part of ['float settled=fill*smoothstep(0.,16.,min(run,(seam-.375)/peelGain));','foam*=mix(lip,1.,smoothstep(0.,16.,min(run,(seam-.375)/peelGain)));',
+    'fill*smooth(Math.min(run,(seam-.375)/sea.peelGain.value),0,16)']) assert(ocean.includes(part),part);
+}
 // The open shoulder ahead of the peel eases off (shoulderEase, unfolded()): well ahead of the peel a swell, steep only
 // within its last metres. Where the section has begun to break (the lip above 0) nothing changes, so the throwing
 // face and its tube stay as they were.
