@@ -1,0 +1,14 @@
+{
+ "note": "Lip's edge, solid until the lip leaves: translation and check",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-edge",
+   "keep": true
+  },
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-sealight-edge"
+  }
+ ]
+}
