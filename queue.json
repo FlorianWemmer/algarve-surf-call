@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T22:25:45Z",
+ "updated": "2027-01-02T22:26:23Z",
  "disk_free_gb": 153,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:25:45Z",
+   "beat": "2027-01-02T22:26:23Z",
    "free_gb": 153,
-   "gpu_now": 60,
+   "gpu_now": 14,
    "gpu_10min": 44,
    "hold": null
   }
@@ -18,8 +18,38 @@
    "id": "0102-strip-151",
    "since": "2027-01-02T22:25:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 13,
    "total": 13,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-body-cut4",
+   "since": "2027-01-02T22:26:16Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-body-falls3",
+   "since": "2027-01-02T22:26:16Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 30,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-body-page3",
+   "since": "2027-01-02T22:26:16Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 15,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
