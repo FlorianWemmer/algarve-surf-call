@@ -1,0 +1,156 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "clock": "2026-12-31T11:00",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "name": "arrifana",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "arrifana?film=1&log=1",
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "v6/arrifana.png"
+  },
+  {
+   "name": "zavial-beach",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "zavial-beach?film=1&log=1",
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "v6/zavial-beach.png"
+  },
+  {
+   "name": "amado",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "amado?film=1&log=1",
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "v6/amado.png"
+  },
+  {
+   "name": "r-ponta-ruiva",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "ponta-ruiva?film=1&log=1&ride=1",
+   "film": {
+    "frames": 130,
+    "step": 100
+   },
+   "out": "v6/r-ponta-ruiva.png"
+  },
+  {
+   "name": "r-praia-da-rocha",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "praia-da-rocha?film=1&log=1&ride=1",
+   "film": {
+    "frames": 130,
+    "step": 100
+   },
+   "out": "v6/r-praia-da-rocha.png"
+  },
+  {
+   "name": "r-cordoama",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "cordoama?film=1&log=1&ride=1",
+   "film": {
+    "frames": 130,
+    "step": 100
+   },
+   "out": "v6/r-cordoama.png"
+  },
+  {
+   "name": "r-arrifana-point",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "arrifana-point?film=1&log=1&ride=1",
+   "film": {
+    "frames": 130,
+    "step": 100
+   },
+   "out": "v6/r-arrifana-point.png"
+  },
+  {
+   "name": "r-bordeira",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "bordeira?film=1&log=1&ride=1",
+   "film": {
+    "frames": 130,
+    "step": 100
+   },
+   "out": "v6/r-bordeira.png"
+  },
+  {
+   "name": "r-beliche",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "beliche?film=1&log=1&ride=1",
+   "film": {
+    "frames": 130,
+    "step": 100
+   },
+   "out": "v6/r-beliche.png"
+  },
+  {
+   "name": "r-vale-figueira",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "vale-figueira?film=1&log=1&ride=1",
+   "film": {
+    "frames": 130,
+    "step": 100
+   },
+   "out": "v6/r-vale-figueira.png"
+  },
+  {
+   "name": "r-tonel",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "tonel?film=1&log=1&ride=1",
+   "film": {
+    "frames": 130,
+    "step": 100
+   },
+   "out": "v6/r-tonel.png"
+  },
+  {
+   "name": "r-castelejo",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "castelejo?film=1&log=1&ride=1",
+   "film": {
+    "frames": 130,
+    "step": 100
+   },
+   "out": "v6/r-castelejo.png"
+  },
+  {
+   "name": "w-arrifana",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "arrifana?film=1&log=1&ride=1",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 110,
+    "step": 100
+   },
+   "out": "v6/w-arrifana.png"
+  },
+  {
+   "name": "w-cordoama",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "cordoama?film=1&log=1&ride=1",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 110,
+    "step": 100
+   },
+   "out": "v6/w-cordoama.png"
+  }
+ ],
+ "note": "Film, barrels first: last look at all places"
+}
