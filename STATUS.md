@@ -5,12 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 11:05 | 107 GB | 15 %, 51 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 11:05 | 108 GB | 15 %, 50 % | working |
 
-## Running (2)
+## Running (1)
 
-- **0102-sealight-try2** 66 of 66 LARGE, pictures, since 11:01, mac-metal-ae13
-- **0102-sealight-back-gate** 31 of 61, pictures, since 11:03, mac-metal-ae13
+- **0102-sealight-back-gate** 61 of 61, checks, since 11:03, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -18,12 +17,13 @@ Nothing.
 
 ## Pictures going up
 
-All up.
+- 0102-sealight-try2: 2 of 6 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-sealight-try2 | 01-02 11:05 | 3 min | 66/66 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | not yet |
 | 0102-foam-try3 | 01-02 11:04 | 2 min | 27/27 ok, JOBS 6, adapter apple/metal-3, render mean 5.2 s | yes |
 | 0102-foam-air1 | 01-02 11:03 | 89 s | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s | yes |
 | 0102-crater-curb | 01-02 10:59 | 4 min | 31/31 ok, JOBS 6, adapter apple/metal-3, render mean 10.0 s; check: gpu/0102-crater ok | yes |
@@ -33,4 +33,3 @@ All up.
 | 0102-sealight-try1 | 01-02 10:58 | 3 min | 69/69 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | yes |
 | 0102-camera-main | 01-02 10:58 | 3 min | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 54.6 s | yes |
 | 0102-wedge-beliche | 01-02 10:57 | 2 min | run.js rc=1 (results.json written; see logs/) | yes |
-| 0102-wedge-throw | 01-02 10:54 | 5 min | 15/15 ok, JOBS 6, adapter apple/metal-3, render mean 23.5 s | yes |

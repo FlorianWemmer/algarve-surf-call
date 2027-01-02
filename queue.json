@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T11:05:25Z",
- "disk_free_gb": 107,
+ "updated": "2027-01-02T11:05:59Z",
+ "disk_free_gb": 108,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T11:05:25Z",
-   "free_gb": 107,
+   "beat": "2027-01-02T11:05:59Z",
+   "free_gb": 108,
    "gpu_now": 15,
-   "gpu_10min": 51,
+   "gpu_10min": 50,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-sealight-try2",
-   "since": "2027-01-02T11:01:53Z",
-   "stage": "pictures",
-   "done": 66,
-   "total": 66,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-sealight-back-gate",
    "since": "2027-01-02T11:03:14Z",
-   "stage": "pictures",
-   "done": 31,
+   "stage": "checks",
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -36,8 +26,27 @@
   }
  ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-sealight-try2",
+   "up": 2,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T11:05:48Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 235,
+   "ok": 66,
+   "total": 66,
+   "result": "66/66 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "0102-sealight-try2"
+  },
   {
    "at": "2027-01-02T11:04:21Z",
    "worker": "mac-metal-ae13",
@@ -544,19 +553,6 @@
    "uploaded": true,
    "commit": "9d0ad093f987daf7a47b6eaeaa409597f5cf582c",
    "id": "000-0-1-0140-critic-final"
-  },
-  {
-   "at": "2027-01-02T01:25:10Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 58,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "647d2cd922c8eddd9927b20c877f66ffa1234e05",
-   "id": "000-0-0-012404-xl-early-g-main"
   }
  ]
 }
