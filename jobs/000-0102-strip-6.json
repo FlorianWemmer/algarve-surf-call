@@ -1,0 +1,88 @@
+{
+ "note": "Strip: rows as close as the sea at the borders: cuts, front and side",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "name": "tonel-2",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:00",
+   "out": "lab/tonel-2",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.1",
+    "SIDE": "2700x1200",
+    "FRAME": "-3,4,-1.3",
+    "TN": "-1.5,-0.75,-0.35,0,0.3,0.6,0.85,1,1.25,1.5,2,2.6",
+    "XCUT": "0",
+    "XR": "20"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "name": "arrifana-2",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana-2",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.1",
+    "SIDE": "2700x1200",
+    "FRAME": "-3,4,-1.3",
+    "TN": "-1.5,-0.75,-0.35,0,0.3,0.6,0.85,1,1.25,1.5,2,2.6",
+    "XCUT": "0",
+    "XR": "20"
+   }
+  },
+  {
+   "name": "tonel-front",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "out": "tonel-front.png"
+  },
+  {
+   "name": "tonel-side",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "out": "tonel-side.png"
+  },
+  {
+   "name": "arrifana-side",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "out": "arrifana-side.png"
+  }
+ ]
+}
