@@ -1,0 +1,115 @@
+{
+ "note": "power: one face + law + strip together: tube, pitch, crumble at Arrifana and Zavial point, a lip's end",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-power-one-meas",
+   "keep": true
+  },
+  {
+   "name": "arr-tube",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.7,
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=front&kind=tube",
+   "clock": "2026-12-31T12:00",
+   "out": "arr-tube.png"
+  },
+  {
+   "name": "zav-tube",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.7,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=side&kind=tube",
+   "clock": "2026-12-31T12:00",
+   "out": "zav-tube.png"
+  },
+  {
+   "name": "arr-pitch",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.7,
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=front&kind=pitch",
+   "clock": "2026-12-31T12:00",
+   "out": "arr-pitch.png"
+  },
+  {
+   "name": "zav-pitch",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.7,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=side&kind=pitch",
+   "clock": "2026-12-31T12:00",
+   "out": "zav-pitch.png"
+  },
+  {
+   "name": "arr-crumble",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.9,
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=front&kind=crumble",
+   "clock": "2026-12-31T12:00",
+   "out": "arr-crumble.png"
+  },
+  {
+   "name": "zav-crumble",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.9,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=side&kind=crumble",
+   "clock": "2026-12-31T12:00",
+   "out": "zav-crumble.png"
+  },
+  {
+   "name": "arr-edge",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.5,
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=front&edge=1",
+   "clock": "2026-12-31T12:00",
+   "out": "arr-edge.png"
+  },
+  {
+   "name": "arr-edge2",
+   "build": "origin/gpu/0102-power-one-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.8,
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=side&edge=1",
+   "clock": "2026-12-31T12:00",
+   "out": "arr-edge2.png"
+  }
+ ]
+}
