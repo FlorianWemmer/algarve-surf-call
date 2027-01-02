@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:54:20Z",
- "disk_free_gb": 191,
+ "updated": "2027-01-02T14:54:56Z",
+ "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:54:20Z",
-   "free_gb": 191,
-   "gpu_now": 10,
-   "gpu_10min": 28,
+   "beat": "2027-01-02T14:54:56Z",
+   "free_gb": 190,
+   "gpu_now": 47,
+   "gpu_10min": 29,
    "hold": null
   }
  ],
@@ -25,30 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-veil-calm3",
-   "since": "2027-01-02T14:52:52Z",
-   "stage": "commit",
-   "done": 15,
-   "total": 15,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-striplip-13",
-   "since": "2027-01-02T14:53:20Z",
-   "stage": "commit",
-   "done": 19,
-   "total": 19,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-one-wfoam-fr",
    "since": "2027-01-02T14:53:27Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "commit",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -58,36 +38,34 @@
    "id": "0102-one-white16",
    "since": "2027-01-02T14:54:14Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-white-order1",
+   "since": "2027-01-02T14:54:20Z",
+   "stage": "pictures",
+   "done": 10,
+   "total": 10,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-power-fin1",
+   "since": "2027-01-02T14:54:36Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 17,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-white-order1",
-   "kind": "pictures",
-   "total": 9,
-   "pictures": 8,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-power-fin1",
-   "kind": "pictures",
-   "total": 17,
-   "pictures": 16,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-shade-film2",
    "kind": "pictures",
@@ -114,7 +92,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-white",
-   "up": 61,
+   "up": 77,
    "parts": 84,
    "worker": "mac-metal-ae13"
   },
@@ -575,6 +553,18 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-veil-calm3",
+   "up": 0,
+   "parts": 30,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-striplip-13",
+   "up": 0,
+   "parts": 13,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "0102-strip-holes2",
    "up": 0,
    "parts": 3,
@@ -588,6 +578,30 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T14:54:26Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 94,
+   "ok": 15,
+   "total": 15,
+   "result": "15/15 ok, JOBS 5, adapter apple/metal-3, render mean 7.4 s",
+   "failed": null,
+   "parts": 30,
+   "uploaded": false,
+   "id": "0102-veil-calm3"
+  },
+  {
+   "at": "2027-01-02T14:54:22Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 61,
+   "ok": 19,
+   "total": 19,
+   "result": "19/19 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s",
+   "failed": null,
+   "parts": 13,
+   "uploaded": false,
+   "id": "0102-striplip-13"
+  },
   {
    "at": "2027-01-02T14:54:19Z",
    "worker": "mac-metal-ae13",
@@ -1046,30 +1060,6 @@
    "parts": 13,
    "uploaded": false,
    "id": "0102-striplip-11"
-  },
-  {
-   "at": "2027-01-02T14:40:48Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 56,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-crater-tally7"
-  },
-  {
-   "at": "2027-01-02T14:40:45Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 102,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s",
-   "failed": null,
-   "parts": 13,
-   "uploaded": false,
-   "id": "0102-one-white12"
   }
  ]
 }
