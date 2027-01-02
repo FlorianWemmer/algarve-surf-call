@@ -2773,7 +2773,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
           f.w=floor(f.w+.5);
           vec3 met=meets();
           float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=met.y, far=0., thick=0., edge=1.,
-            behind=corner.w/D, begun=max(smoothstep(0.,.07,behind),old);
+            behind=corner.w/D, begun=max(smoothstep(0.,.04,behind),old);
           // Measured on the face of the hour: on the height of the moment the pattern would slide along as the wave grows lower.
           // No two places along the line throw alike, but all throw: bursts about as wide as they are high, and single fingers in them.
           float uneven=1.+.25*uneven1(x,1.3*face,41.*f.w+7.*sheet,wide)+.25*uneven1(x,.4*face,43.*f.w+7.*sheet,wide);
@@ -2811,7 +2811,9 @@ function whitewater(T,uniforms,{rows,clumps}) {
             thick=(.08+.08*smoothstep(0.,.8,t))*(lip || inside ? .6*edge*edge : edge);
             // Ahead it stays closed along the line and tears further out, or its holes would line up as a dark seam.
             edge*=lip || inside ? .75 : .75*(2.-edge);
-            to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D*smoothstep(0.,.35,1.-edge/.75))*vec3(0.,up);
+            // Up the lip its few rows lie far apart: between them it would cut straight through the round of the lip.
+            float clears=lip ? .03*back*back*min(1.,4.-q/.075) : 0.;
+            to=vec3(x,at.x+e.y,at.y)+(.01+clears*D+.3*thick*D*smoothstep(0.,.35,1.-edge/.75))*vec3(0.,up);
             // Ahead of the landing the sea has its own chop again, which this layer does not know.
             nearer=inside ? 0. : lip ? .35 : .35+min(1.2,.9*far*D);
             if(!inside && !lip) least=nearer;
