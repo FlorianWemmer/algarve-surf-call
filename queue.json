@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T14:20:45Z",
+ "updated": "2027-01-02T14:21:18Z",
  "disk_free_gb": 201,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:52:42Z",
-   "beat": "2027-01-02T14:20:45Z",
+   "beat": "2027-01-02T14:21:18Z",
    "free_gb": 201,
-   "gpu_now": 8,
-   "gpu_10min": 42,
+   "gpu_now": 45,
+   "gpu_10min": 39,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-wedge-one-white",
-   "since": "2027-01-02T14:15:44Z",
-   "stage": "commit",
-   "done": 18,
-   "total": 18,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-closeout-peel3",
    "since": "2027-01-02T14:17:15Z",
@@ -48,7 +38,7 @@
    "id": "0102-shade-still1",
    "since": "2027-01-02T14:18:34Z",
    "stage": "pictures",
-   "done": 22,
+   "done": 55,
    "total": 56,
    "large": false,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "0102-smooth-body1",
    "since": "2027-01-02T14:19:25Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 38,
    "large": false,
    "exclusive": false,
@@ -91,7 +81,7 @@
  "uploading": [
   {
    "id": "0102-shade-film1",
-   "up": 0,
+   "up": 22,
    "parts": 44,
    "worker": "mac-metal-ae13"
   },
@@ -360,6 +350,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-wedge-one-white",
+   "up": 0,
+   "parts": 84,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "0102-power-body1",
    "up": 0,
    "parts": 2,
@@ -385,6 +381,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T14:21:01Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 317,
+   "ok": 18,
+   "total": 18,
+   "result": "18/18 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s",
+   "failed": null,
+   "parts": 84,
+   "uploaded": false,
+   "id": "0102-wedge-one-white"
+  },
   {
    "at": "2027-01-02T14:19:46Z",
    "worker": "mac-metal-ae13",
@@ -856,18 +864,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-smooth-lanes"
-  },
-  {
-   "at": "2027-01-02T13:49:18Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 100,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-veil-pack"
   }
  ]
 }
