@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:31:01Z",
+ "beat": "2027-01-02T12:31:34Z",
  "free_gb": 188,
- "gpu_now": 39,
- "gpu_10min": 61,
+ "gpu_now": 71,
+ "gpu_10min": 60,
  "hold": null,
  "running": [
   {
    "id": "0102-foam-edge-gate3",
    "since": "2027-01-02T12:28:20Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 78,
    "total": 78,
    "large": true,
@@ -21,7 +21,7 @@
    "id": "0102-lip-day-film",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 25,
    "total": 68,
    "large": true,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-closeout-above5",
    "since": "2027-01-02T12:30:46Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 11,
    "large": false,
    "exclusive": false
