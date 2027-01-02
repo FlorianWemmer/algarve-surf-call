@@ -1,0 +1,46 @@
+{
+ "note": "White of the landing on the swept surface",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 30,
+   "step": 60,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate",
+   "build": "487224146f005d52ad8a2dfcf09c02abc6b13f21",
+   "keep": true
+  },
+  {
+   "name": "tonel-side",
+   "build": "487224146f005d52ad8a2dfcf09c02abc6b13f21",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "tonel-side.png"
+  },
+  {
+   "name": "tonel-front",
+   "build": "487224146f005d52ad8a2dfcf09c02abc6b13f21",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "tonel-front.png"
+  },
+  {
+   "name": "arrifana-side",
+   "build": "487224146f005d52ad8a2dfcf09c02abc6b13f21",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "out": "arrifana-side.png"
+  }
+ ]
+}
