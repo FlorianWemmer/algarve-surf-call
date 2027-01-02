@@ -4690,9 +4690,11 @@ function* village(T,spot,coast,light,load,redraw) {
   coast.geometry.userData.height=(x,z)=>Math.max(h(x,z),rooftop(x,z));
   const buildings=new T.Mesh(g,material);
   coast.userData.roofs=g;
+  buildings.name='buildings';
   coast.add(buildings);
   const streets=yield* pavedRoads(T,coast.geometry.userData.streets,h,light);
   if (!streets) return;
+  streets.name='streets';
   coast.add(streets);
   const paving=yield* indexHeights(streets.geometry,8), {ground}=coast.geometry.userData;
   coast.geometry.userData.ground=(x,z)=>Math.max(ground(x,z),paving(x,z));
@@ -4944,6 +4946,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
   mesh.setColorAt(0,new T.Color());
   mesh.frustumCulled=false;
   mesh.visible=false;
+  mesh.name='beach';
   group.add(mesh);
   const bone=new T.Object3D(), up=new T.Vector3(0,1,0);
   const coat=[0x8f5a43,0x47606f,0xb9a98a,0x55685e,0x6b4549,0x4a4e52,0x72878c,0xc6c0b4,0x927549,0x3f3d47];
@@ -8827,6 +8830,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         gl_FragColor=vec4(c,1.);
       }`
   }));
+  sky.name='sky';
   sky.renderOrder = 1;
   scene.background = new T.Color();
   scene.matrixAutoUpdate=waterGroup.matrixAutoUpdate=false;
@@ -8967,6 +8971,10 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
   const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
+  lipMesh.name='lip';
+  puffs.name='whitewater';
+  sea.name='sea';
+  deepSea.name='deep sea';
   waterGroup.add(sea,deepSea,puffs);
   uniforms.foamField={value:null};
   Object.assign(uniforms,{seaSlope:{value:null},seaHeight:{value:null},seaCells:{value:volume ? 256 : 128}});
@@ -8976,6 +8984,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   waterGroup.add(reflected);
   let lineup={bases:[],limit:0};
   const riders=new T.Group();
+  riders.name='surfers';
   reflected.add(riders);
   const {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through,throwAt,parts:riderParts} = makeRider(T,riders,uniforms,camera,volume);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
@@ -9140,6 +9149,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   uniforms.foamFrame.value.set(field.x,field.z,field.width,field.depth);
   uniforms.throws.value=maps.throws;
   ['lipPlaces','lipNormals','lipWaters','lipAbove'].forEach((name,i)=>uniforms[name].value=surf.sheet[i]);
+  surf.spray.name='spray';
   waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();
   const ashore=beachgoers(T,waterGroup,uniforms), life=streetLife(T,waterGroup,uniforms), ahead=new T.Vector3(), feet=new T.Vector3();
@@ -9391,7 +9401,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const reef=new T.Vector3(), rockBed=rockMap();
     const land=yield* headlands(T,spot,grain,reef,{...uniforms,rockBed:{value:rockBed}},volume);
     yield* village(T,spot,land,uniforms,load,arrive);
-    land.add(yield* scrub(T,land,volume,uniforms.pixelHeight));
+    land.name='land';
+    land.add(Object.assign(yield* scrub(T,land,volume,uniforms.pixelHeight),{name:'scrub'}));
     return {land,reef,rockBed};
   }
   function prepare(spot) {
@@ -9511,7 +9522,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true, blending = false, preview=false, handover = 0;
   const most=volume ? 8300000 : 2600000;
-  const tempo=pacer({most,least:560000,start:volume ? most : 1000000,phone:!volume},+stored('surf-pixels'),pixels=>stored('surf-pixels',Math.round(pixels)));
+  const tempo=renderer.tempo ?? pacer({most,least:560000,start:volume ? most : 1000000,phone:!volume},+stored('surf-size'),pixels=>stored('surf-size',Math.round(pixels)));
   let crisp=1;
   const shot={time:0,eye:new T.Vector3(),turn:new T.Quaternion()};
   const fullScale=()=>Math.min(devicePixelRatio,2.1);
@@ -9625,7 +9636,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     if (canvas.style.visibility === 'hidden' || !visible || document.hidden || !canvas.clientWidth) return;
     if (!open && !ready(ms)) { if (compiled && !compiled.done) return; frame=requestAnimationFrame(render); return; }
     const idle=preview && !dirty && !flight && !blending && view.r===target;
-    if (dirty || ms-previous >= (idle ? 64 : flight ? 10.5 : tempo.beat)) {
+    if (!renderer.behind && (dirty || ms-previous >= (idle ? 64 : flight ? 10.5 : tempo.beat))) {
       if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);
       // The first wave breaks when the picture has faded in.
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
@@ -9636,6 +9647,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       tuneResolution(ms-previous,take?.shot);
       previous = ms;
       dirty = false;
+      renderer.scope('camera');
       const w = canvas.clientWidth, h = canvas.clientHeight;
       camera.aspect = w/h;
       updateImagery();
@@ -9718,17 +9730,21 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         const shadow=(1-smoothstep(camera.position.y,600,1200))*(1-cloudTransmission());
         uniforms.directSun.value=uniforms.skySun.value*(1-.88*shadow);
         uniforms.sceneTint.value[8].z*=1-.88*shadow;
+        renderer.scope('people');
         ashore(coast,photo===beach ? texture : null,camera,Math.abs(Math.round(beach.x)),S.mode==='still' && S.stage ? behindCard : null);
         life.move(lineup,uniforms.clock.value,camera.position,camera.getWorldDirection(ahead));
         paddle(lineup);
         simplified(true);
+        renderer.scope('waves');
         windSea.update();
         surf.update(beach.spot.id);
         stand(renderer);
+        renderer.scope('shadows');
         followGround(focus,floor);
         castShadows();
       }
       if (near>0) { seaGrid.suit(camera.position.distanceTo(riderAt.set(focus.x,floor,focus.z))); plumb(); }
+      renderer.scope('mirror');
       reflectCoast(focus,floor,near);
       if (near>0) {
         const small=camera.position.y>10+.04*rows*camera.projectionMatrix.elements[5];
@@ -9737,6 +9753,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         simplified(small);
       }
       paint=()=>{
+      renderer.scope('picture');
       const swung=shot.eye.distanceTo(camera.position), turned=shot.turn.angleTo(camera.quaternion);
       shot.turn.copy(camera.quaternion);
       film.begin(swung<1.e-3 && turned<1.e-4 && near===1 && moving,camera,share,finer);
@@ -9754,6 +9771,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         overview.detail.value=near;
         overview.opacityScale.value=1;
       } else renderer.render(scene,camera);
+      renderer.scope('finish');
       const ticked=uniforms.clock.value-shot.time;
       const keep=moving && !flight && ticked>0 && ticked<.06 ? .45*Math.exp(-ticked/.036)*Math.exp(-swung*9) : 0;
       shot.time=uniforms.clock.value;
@@ -9768,11 +9786,12 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       }
       };
       paint();
+      renderer.scope();
       if (!S.overview && (ms-told>400 || Math.abs(uniforms.clock.value-toldAt)>2)) { told=ms; toldAt=uniforms.clock.value; tellSet(); }
       if (!open && (!awaiting.size || ms-born>6000)) { reveal(); return; }
       if (coming || chores.length) work(4);
     }
-    if (!frame && ((moving && (waterGroup.visible || preview)) || blending || flight || pulled() || easing || veil.left>0 || slides.length || view.r!==target || !open)) frame=requestAnimationFrame(render);
+    if (!frame && (dirty || (moving && (waterGroup.visible || preview)) || blending || flight || pulled() || easing || veil.left>0 || slides.length || view.r!==target || !open)) frame=requestAnimationFrame(render);
   }
   function invalidate() {
     dirty = true;

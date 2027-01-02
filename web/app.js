@@ -1382,7 +1382,12 @@ const graphics = async () => {
     updateOcean = null; sceneOpen = false; sceneGone = 'The 3D view stopped. Everything else works.';
     $('ocean').hidden = true; $('scene').classList.remove('wait'); $('status').hidden = false; $('status').textContent = sceneGone;
   });
-  return (T, canvas) => Object.assign(createRenderer(T, canvas, kit), {simulate: createSurf, windSea: createSea});
+  const {profile} = new URLSearchParams(location.search).has('profile') ? await import('./gpu/profile.js') : {};
+  return (T, canvas) => {
+    const renderer = Object.assign(createRenderer(T, canvas, kit), {simulate: createSurf, windSea: createSea});
+    profile?.(renderer);
+    return renderer;
+  };
 };
 // A page kept from before an update meets files from after it: look for a new page, once in ten minutes
 async function outdated() {

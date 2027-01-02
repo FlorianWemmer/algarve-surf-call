@@ -638,6 +638,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     if (mesh!==shades) mesh.setColorAt(0,new T.Color(1,1,1));
     mesh.frustumCulled=mesh.matrixAutoUpdate=false;
     mesh.count=0;
+    mesh.name='traffic';
     group.add(mesh);
   }
   // Everything that stands still, once more for the shadow map.
