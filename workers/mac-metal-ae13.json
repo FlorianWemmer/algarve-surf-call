@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:39:28Z",
+ "beat": "2027-01-02T10:40:02Z",
  "free_gb": 108,
- "gpu_now": 38,
+ "gpu_now": 7,
  "gpu_10min": 37,
  "hold": null,
  "running": [
@@ -20,8 +20,8 @@
   {
    "id": "0102-wedge-labs2",
    "since": "2027-01-02T10:28:03Z",
-   "stage": "pictures",
-   "done": 49,
+   "stage": "shaders",
+   "done": 51,
    "total": 51,
    "large": false,
    "exclusive": false
@@ -47,7 +47,7 @@
   {
    "id": "0102-closeout-base-film",
    "since": "2027-01-02T10:34:14Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 3,
    "total": 3,
    "large": false,
