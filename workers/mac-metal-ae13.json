@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:52:42Z",
- "beat": "2027-01-02T14:28:20Z",
- "free_gb": 190,
+ "beat": "2027-01-02T14:28:52Z",
+ "free_gb": 198,
  "gpu_now": 0,
- "gpu_10min": 31,
+ "gpu_10min": 28,
  "hold": "PAUSE: update of farm.py, about two minutes",
  "running": [],
  "uploading": [
   {
    "id": "0102-crater-body2",
-   "up": 6,
+   "up": 23,
    "parts": 37
   },
   {
