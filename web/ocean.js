@@ -2595,7 +2595,7 @@ vec4 alongCrest(vec2 at,float rate){
           } else {
             onSwept(n,s,at,on);
             // It leaves flat and fast and stands up within .3 of its time. The three stand apart and differ in height.
-            float turn=.2+.75*(1.-exp(-t/.22))+.38*(sheet-2.), high=.8*(1.-exp(-pow(t/.8,1.2)))*(.35+.75*burst*burst+1.1*finger*finger*finger)*(sheet<1.5 ? .7 : sheet<2.5 ? 1. : .8);
+            float turn=.2+.75*(1.-exp(-t/.22))+.38*(sheet-2.), high=.8*(1.-exp(-pow(t/.8,1.2)))*(.40+.60*burst*burst+.75*finger*finger*finger)*(sheet<1.5 ? .7 : sheet<2.5 ? 1. : .8);
             high=(high+.05)*(1.-smoothstep(1.9,3.5,t));
             float reaches=high/max(.45,sin(turn));
             far=q*reaches;
