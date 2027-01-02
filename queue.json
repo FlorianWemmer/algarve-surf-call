@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:02:07Z",
- "disk_free_gb": 197,
+ "updated": "2027-01-02T12:02:44Z",
+ "disk_free_gb": 196,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:02:07Z",
-   "free_gb": 197,
-   "gpu_now": 31,
-   "gpu_10min": 46,
+   "beat": "2027-01-02T12:02:44Z",
+   "free_gb": 196,
+   "gpu_now": 28,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "0102-closeout-final",
    "since": "2027-01-02T12:01:58Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 8,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-closeout-gate",
    "since": "2027-01-02T12:01:58Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 60,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-camera-gate3",
    "since": "2027-01-02T12:01:59Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 30,
    "large": false,
    "exclusive": false,
@@ -66,12 +66,34 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-lip-slab-check",
+   "kind": "pictures",
+   "total": 2,
+   "pictures": 2,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-lip-slab-gate",
+   "kind": "pictures",
+   "total": 84,
+   "pictures": 84,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-wedge-motion",
-   "up": 3,
+   "up": 18,
    "parts": 42,
    "worker": "mac-metal-ae13"
   },
