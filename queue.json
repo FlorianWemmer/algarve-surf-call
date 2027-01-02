@@ -1,31 +1,31 @@
 {
- "updated": "2027-01-02T15:29:14Z",
+ "updated": "2027-01-02T15:29:47Z",
  "disk_free_gb": 177,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:29:14Z",
+   "beat": "2027-01-02T15:29:47Z",
    "free_gb": 177,
    "gpu_now": 0,
-   "gpu_10min": 45,
+   "gpu_10min": 42,
    "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "000-gate-e25751f68e",
-   "kind": "gate",
+   "since": "2027-01-02T15:29:19Z",
+   "stage": "gate",
+   "done": 0,
    "total": 0,
-   "pictures": 0,
    "large": false,
    "exclusive": true,
-   "needs": [
-    "metal"
-   ]
-  },
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
   {
    "id": "000-0102-white-end2",
    "kind": "pictures",
@@ -69,12 +69,45 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-crater-meet1",
+   "kind": "pictures",
+   "total": 2,
+   "pictures": 2,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-smooth-proof1",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-crater-eyes4",
+   "kind": "pictures",
+   "total": 24,
+   "pictures": 24,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
    "id": "000-0102-white-end1",
-   "up": 0,
+   "up": 7,
    "parts": 46,
    "worker": "mac-metal-ae13"
   },

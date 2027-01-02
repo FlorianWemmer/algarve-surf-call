@@ -2,16 +2,26 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:29:14Z",
+ "beat": "2027-01-02T15:29:47Z",
  "free_gb": 177,
  "gpu_now": 0,
- "gpu_10min": 45,
+ "gpu_10min": 42,
  "hold": null,
- "running": [],
+ "running": [
+  {
+   "id": "000-gate-e25751f68e",
+   "since": "2027-01-02T15:29:19Z",
+   "stage": "gate",
+   "done": 0,
+   "total": 0,
+   "large": false,
+   "exclusive": true
+  }
+ ],
  "uploading": [
   {
    "id": "000-0102-white-end1",
-   "up": 0,
+   "up": 7,
    "parts": 46
   },
   {
