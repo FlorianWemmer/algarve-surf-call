@@ -1,0 +1,21 @@
+[21:27:35] 7 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-noise1
+[21:27:35] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:27:35] start auto-translate-f5dd40e8fafb (translate f5dd40e8fafb)
+[21:27:39] auto-translate-f5dd40e8fafb: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:27:57] auto-translate-f5dd40e8fafb: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:28:08] done auto-translate-f5dd40e8fafb 32.7s (1/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:30:09] start again1-cor4.6 (render f5dd40e8fafb)
+[21:30:12] start again2-cor3.7 (render f5dd40e8fafb)
+[21:30:15] done again1-cor4.6 6.2s (2/7)
+[21:30:15] start again2-cor4.6 (render f5dd40e8fafb)
+[21:30:17] start again2-cor4.15 (render f5dd40e8fafb)
+[21:30:18] done again2-cor4.6 3.4s (3/7)
+[21:30:19] done again2-cor3.7 6.7s (4/7)
+[21:30:20] start again1-cor3.7 (render f5dd40e8fafb)
+[21:30:20] start again1-cor4.15 (render f5dd40e8fafb)
+[21:30:24] done again2-cor4.15 7.3s (5/7)
+[21:30:25] done again1-cor3.7 5.1s (6/7)
+[21:30:26] done again1-cor4.15 6s (7/7)
+[21:30:28] metrics.js: 6 pictures in 0.24 s: /Users/flo/surf-gpu-work/out/0102-veil-noise1/metrics.json
+[21:30:29] sheet.js: sheets in 0.8 s
+[21:30:29] 7 of 7 ok in 175 s: /Users/flo/surf-gpu-work/out/0102-veil-noise1/results.json
