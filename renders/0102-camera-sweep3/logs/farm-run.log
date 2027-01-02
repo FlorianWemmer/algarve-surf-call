@@ -1,0 +1,14 @@
+[20:52:07] 2 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-sweep3
+[20:52:07] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:52:07] start auto-translate-0102-camera-bench-a (translate d4e496837192)
+[20:52:09] build d4e496837192 (origin/gpu/0102-camera-bench-a): page
+[20:52:16] auto-translate-0102-camera-bench-a: pictures go on with a guess of 51 programs, each is checked against the translation
+[20:52:16] start main-zavial (render d4e496837192)
+[20:52:18] done auto-translate-0102-camera-bench-a 9.2s (1/2) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:52:26] taken main-zavial 9.8s, counts when the translation has its 40 programs
+[20:52:26] done main-zavial 9.8s (2/2)
+[20:52:26] d4e496837192: 1 pictures of the guess count
+[20:52:29] metrics.js: 1 pictures in 0.33 s: /Users/flo/surf-gpu-work/out/0102-camera-sweep3/metrics.json
+[20:52:34] sheet.js: sheets in 4.3 s
+[20:52:34] films: every tenth frame kept, 3 removed
+[20:52:34] 2 of 2 ok in 27 s: /Users/flo/surf-gpu-work/out/0102-camera-sweep3/results.json
