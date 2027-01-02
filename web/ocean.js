@@ -2094,7 +2094,11 @@ vec4 alongCrest(vec2 at,float rate){
         float inside=px*min((torn-.22)/max(fwidth(torn),1.e-4),abs(edgeOn)/max(fwidth(edgeOn),1.e-4)-1.+40.*smoothstep(.12,.30,rim));
         // Metres of foam over the water and to its own outline, in clumps.
         float thick=min(place.y-heapBase.y,inside)/max(.10,.20*tall)*(1.+1.2*clumps)*(1.-.5*gap);
+        // Its margin tears along its own lobes and bubbles, deeper at the thin back than at the steep front. Thicker foam stays closed.
+        thick*=exp(clamp((b.r+d.r-1.)/.3,-1.,1.)*mix(1.,.6,smoothstep(.45,.85,fore)));
         alpha*=foamHides(max(0.,thick));
+        // A pixel has four samples: foam half hiding the water would show as a screen of dots, so its edge is one pixel sharp.
+        alpha=clamp((alpha-.5)/max(fwidth(alpha),1.e-3)+.5,0.,1.);
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
   })));
