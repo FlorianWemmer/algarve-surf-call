@@ -1,0 +1,449 @@
+{
+ "note": "Boards and people off their feet under the lip: released, boards commit, both",
+ "jobs": [
+  {
+   "name": "before-tonel",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "tonel?h=16&jump=1030.3&who=1",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 20,
+    "step": 100,
+    "keep": true
+   },
+   "out": "f/before-tonel.png"
+  },
+  {
+   "name": "boards-tonel",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=16&jump=1030.3&who=1",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 20,
+    "step": 100,
+    "keep": true
+   },
+   "out": "f/boards-tonel.png"
+  },
+  {
+   "name": "both-tonel",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?h=16&jump=1030.3&who=1",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 20,
+    "step": 100,
+    "keep": true
+   },
+   "out": "f/both-tonel.png"
+  },
+  {
+   "name": "before-roll-side",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "arrifana?h=11&shoot=1134.3,-5.756,1.340,-32.977,0.244,0.690,-36.477,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-roll-side.png"
+  },
+  {
+   "name": "before-roll-front",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "arrifana?h=11&shoot=1134.3,-0.956,1.340,-29.477,0.244,0.690,-36.477,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-roll-front.png"
+  },
+  {
+   "name": "boards-roll-side",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "arrifana?h=11&shoot=1134.3,-5.756,1.340,-32.977,0.244,0.690,-36.477,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-roll-side.png"
+  },
+  {
+   "name": "boards-roll-front",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "arrifana?h=11&shoot=1134.3,-0.956,1.340,-29.477,0.244,0.690,-36.477,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-roll-front.png"
+  },
+  {
+   "name": "both-roll-side",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana?h=11&shoot=1134.3,-5.756,1.340,-32.977,0.244,0.690,-36.477,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-roll-side.png"
+  },
+  {
+   "name": "both-roll-front",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana?h=11&shoot=1134.3,-0.956,1.340,-29.477,0.244,0.690,-36.477,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-roll-front.png"
+  },
+  {
+   "name": "before-fall1-side",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "zavial-point?h=15&shoot=2648.6,-11.124,2.105,-5.832,-5.124,1.455,-9.332,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-fall1-side.png"
+  },
+  {
+   "name": "before-fall1-front",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "zavial-point?h=15&shoot=2648.6,-6.324,2.105,-2.332,-5.124,1.455,-9.332,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-fall1-front.png"
+  },
+  {
+   "name": "boards-fall1-side",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&shoot=2648.6,-11.124,2.105,-5.832,-5.124,1.455,-9.332,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-fall1-side.png"
+  },
+  {
+   "name": "boards-fall1-front",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&shoot=2648.6,-6.324,2.105,-2.332,-5.124,1.455,-9.332,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-fall1-front.png"
+  },
+  {
+   "name": "both-fall1-side",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&shoot=2648.6,-11.124,2.105,-5.832,-5.124,1.455,-9.332,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-fall1-side.png"
+  },
+  {
+   "name": "both-fall1-front",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&shoot=2648.6,-6.324,2.105,-2.332,-5.124,1.455,-9.332,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-fall1-front.png"
+  },
+  {
+   "name": "before-fall2-side",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "tonel?h=11&shoot=3609.4,-18.822,2.635,-20.267,-12.822,1.985,-23.767,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-fall2-side.png"
+  },
+  {
+   "name": "before-fall2-front",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "tonel?h=11&shoot=3609.4,-14.022,2.635,-16.767,-12.822,1.985,-23.767,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-fall2-front.png"
+  },
+  {
+   "name": "boards-fall2-side",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=11&shoot=3609.4,-18.822,2.635,-20.267,-12.822,1.985,-23.767,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-fall2-side.png"
+  },
+  {
+   "name": "boards-fall2-front",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=11&shoot=3609.4,-14.022,2.635,-16.767,-12.822,1.985,-23.767,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-fall2-front.png"
+  },
+  {
+   "name": "both-fall2-side",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?h=11&shoot=3609.4,-18.822,2.635,-20.267,-12.822,1.985,-23.767,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-fall2-side.png"
+  },
+  {
+   "name": "both-fall2-front",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?h=11&shoot=3609.4,-14.022,2.635,-16.767,-12.822,1.985,-23.767,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-fall2-front.png"
+  },
+  {
+   "name": "before-fall3-side",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "zavial-point?h=15&shoot=823.6,-16.837,1.950,1.997,-10.837,1.300,-1.503,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-fall3-side.png"
+  },
+  {
+   "name": "before-fall3-front",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "zavial-point?h=15&shoot=823.6,-12.037,1.950,5.497,-10.837,1.300,-1.503,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-fall3-front.png"
+  },
+  {
+   "name": "boards-fall3-side",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&shoot=823.6,-16.837,1.950,1.997,-10.837,1.300,-1.503,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-fall3-side.png"
+  },
+  {
+   "name": "boards-fall3-front",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&shoot=823.6,-12.037,1.950,5.497,-10.837,1.300,-1.503,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-fall3-front.png"
+  },
+  {
+   "name": "both-fall3-side",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&shoot=823.6,-16.837,1.950,1.997,-10.837,1.300,-1.503,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-fall3-side.png"
+  },
+  {
+   "name": "both-fall3-front",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&shoot=823.6,-12.037,1.950,5.497,-10.837,1.300,-1.503,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-fall3-front.png"
+  },
+  {
+   "name": "before-fall4-side",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "zavial-point?h=15&shoot=2647.5,-8.468,1.672,-10.874,-2.468,1.022,-14.374,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-fall4-side.png"
+  },
+  {
+   "name": "before-fall4-front",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "zavial-point?h=15&shoot=2647.5,-3.668,1.672,-7.374,-2.468,1.022,-14.374,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-fall4-front.png"
+  },
+  {
+   "name": "boards-fall4-side",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&shoot=2647.5,-8.468,1.672,-10.874,-2.468,1.022,-14.374,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-fall4-side.png"
+  },
+  {
+   "name": "boards-fall4-front",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&shoot=2647.5,-3.668,1.672,-7.374,-2.468,1.022,-14.374,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-fall4-front.png"
+  },
+  {
+   "name": "both-fall4-side",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&shoot=2647.5,-8.468,1.672,-10.874,-2.468,1.022,-14.374,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-fall4-side.png"
+  },
+  {
+   "name": "both-fall4-front",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&shoot=2647.5,-3.668,1.672,-7.374,-2.468,1.022,-14.374,34",
+   "clock": "2026-12-31T15:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-fall4-front.png"
+  },
+  {
+   "name": "before-fall5-side",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "tonel?h=11&shoot=1433.4,-15.247,1.793,-11.180,-9.247,1.143,-14.68,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-fall5-side.png"
+  },
+  {
+   "name": "before-fall5-front",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "tonel?h=11&shoot=1433.4,-10.447,1.793,-7.680,-9.247,1.143,-14.68,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/before-fall5-front.png"
+  },
+  {
+   "name": "boards-fall5-side",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=11&shoot=1433.4,-15.247,1.793,-11.180,-9.247,1.143,-14.68,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-fall5-side.png"
+  },
+  {
+   "name": "boards-fall5-front",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=11&shoot=1433.4,-10.447,1.793,-7.680,-9.247,1.143,-14.68,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/boards-fall5-front.png"
+  },
+  {
+   "name": "both-fall5-side",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?h=11&shoot=1433.4,-15.247,1.793,-11.180,-9.247,1.143,-14.68,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-fall5-side.png"
+  },
+  {
+   "name": "both-fall5-front",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?h=11&shoot=1433.4,-10.447,1.793,-7.680,-9.247,1.143,-14.68,34",
+   "clock": "2026-12-31T11:00",
+   "size": "560x560",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "out": "f/both-fall5-front.png"
+  }
+ ]
+}
