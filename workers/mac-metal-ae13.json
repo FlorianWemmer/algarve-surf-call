@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:44:06Z",
+ "beat": "2027-01-02T20:44:41Z",
  "free_gb": 163,
- "gpu_now": 12,
- "gpu_10min": 35,
+ "gpu_now": 25,
+ "gpu_10min": 34,
  "hold": null,
  "running": [
-  {
-   "id": "0102-white-foot",
-   "since": "2027-01-02T20:38:09Z",
-   "stage": "pictures",
-   "done": 17,
-   "total": 17,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-lip-edge21",
    "since": "2027-01-02T20:40:19Z",
@@ -27,18 +18,9 @@
    "exclusive": false
   },
   {
-   "id": "0102-veil-crest21",
-   "since": "2027-01-02T20:41:57Z",
-   "stage": "pictures",
-   "done": 29,
-   "total": 29,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-power-spread",
    "since": "2027-01-02T20:43:02Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 12,
    "total": 12,
    "large": false,
@@ -48,8 +30,26 @@
    "id": "0102-camera-sweep1",
    "since": "2027-01-02T20:43:18Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-tubesince",
+   "since": "2027-01-02T20:44:21Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 18,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-check16",
+   "since": "2027-01-02T20:44:21Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   }
