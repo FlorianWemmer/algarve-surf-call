@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:47:16Z",
+ "beat": "2027-01-02T17:47:52Z",
  "free_gb": 159,
- "gpu_now": 51,
- "gpu_10min": 44,
+ "gpu_now": 37,
+ "gpu_10min": 45,
  "hold": null,
  "running": [
   {
@@ -18,19 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-closeout-lobes-check",
-   "since": "2027-01-02T17:43:37Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-camera-under4",
    "since": "2027-01-02T17:46:34Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 31,
    "total": 31,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-veil-joint4",
    "since": "2027-01-02T17:46:50Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -48,7 +39,7 @@
    "id": "0102-veil-near12",
    "since": "2027-01-02T17:47:06Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 15,
    "large": false,
    "exclusive": false
@@ -56,7 +47,7 @@
   {
    "id": "000-0102-strip-81",
    "since": "2027-01-02T17:47:16Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 6,
    "large": false,
@@ -558,6 +549,11 @@
    "id": "0102-lip-streaks2",
    "up": 0,
    "parts": 3
+  },
+  {
+   "id": "0102-closeout-lobes-check",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",

@@ -5,20 +5,19 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:47 | 159 GB | 51 %, 44 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:47 | 159 GB | 37 %, 45 % | working |
 
-## Running (6)
+## Running (5)
 
 - **0102-crater-next5b** 7 of 7, commit, since 17:41, mac-metal-ae13
-- **0102-closeout-lobes-check** 1 of 1, checks, since 17:43, mac-metal-ae13
-- **0102-camera-under4** 16 of 31, pictures, since 17:46, mac-metal-ae13
-- **0102-veil-joint4** 0 of 14, pictures, since 17:46, mac-metal-ae13
-- **0102-veil-near12** 0 of 15, pictures, since 17:47, mac-metal-ae13
-- **000-0102-strip-81** 0 of 6, prepare, since 17:47, mac-metal-ae13
+- **0102-camera-under4** 31 of 31, pictures, since 17:46, mac-metal-ae13
+- **0102-veil-joint4** 4 of 14, pictures, since 17:46, mac-metal-ae13
+- **0102-veil-near12** 2 of 15, pictures, since 17:47, mac-metal-ae13
+- **000-0102-strip-81** 0 of 6, pictures, since 17:47, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 0102-crater-next6: 6 pictures
 
 ## Pictures going up
 
@@ -121,12 +120,14 @@ Nothing.
 - 0102-camera-under3: 0 of 27 parts
 - 0102-white-heap5b: 0 of 21 parts
 - 0102-lip-streaks2: 0 of 3 parts
+- 0102-closeout-lobes-check: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-closeout-lobes-check | 01-02 17:47 | 3 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout-lobes ok | not yet |
 | 0102-lip-streaks2 | 01-02 17:46 | 75 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s | not yet |
 | 0102-white-heap5b | 01-02 17:46 | 80 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 10.8 s | not yet |
 | 0102-camera-under3 | 01-02 17:45 | 3 min | 47/47 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s | not yet |
@@ -136,4 +137,3 @@ Nothing.
 | 0102-smooth-stay4 | 01-02 17:43 | 3 min | check: gpu/0102-smooth-stay ok | not yet |
 | 0102-white-heap5 | 01-02 17:43 | 0 s | withdrawn before it started | not yet |
 | 000-0102-strip-77 | 01-02 17:41 | 95 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.0 s | yes |
-| 0102-veil-check12 | 01-02 17:41 | 117 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-main ok | not yet |
