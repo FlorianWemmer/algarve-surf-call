@@ -3311,7 +3311,13 @@ void main(){
     shade=max(landShadow(world,vec3(0.,1.,0.)),shadowAt(riderDepth,riderVP,world,.025/2600.));
   }
   float skyLeg=mix(1.204,inversesqrt(.4375+.5625*sunDir.y*sunDir.y),directSun);
+#ifdef JET
   float viewLeg=inversesqrt(.4375+.5625*v.y*v.y);
+#else
+  // Bent at the slope of the wave, so the way to the bed is longer through its face.
+  vec3 eyeInto=refract(-v,plane,.75);
+  float viewLeg=1./max(.45,-eyeInto.y);
+#endif
   float path=.5*column*(viewLeg+skyLeg);
   vec3 bottomLight=vec3(.60,.52,.39);      // wet sand under the daylight
 #ifndef JET
@@ -3344,17 +3350,12 @@ void main(){
 #endif
   // Water takes red first: sand shows in the shallows, then pale green, then the deep colour. Nothing else tints it.
   vec3 transmission=exp(-vec3(.82,.37,.46)*path);
-#ifndef JET
-  transmission*=1.-smoothstep(-.1,.5,swellNormal.z)*smoothstep(.12,.55,face*crest.w);
-#endif
   body=mix(body,bottomLight,transmission);
   float leaning=mix(1.5,1.3,wallSlope)*tiltAway;
   float below=smoothstep(.22,.62,v.y);
   leaning*=1.+1.3*below;
   body *= 1.-mix(.38,.21,sceneTint[8].x)*leaning/sqrt(1.+leaning*leaning);
-  body *= mix(mix(vec3(1.10,.92,.96),vec3(1.16,1.10,1.12),directSun),vec3(1.),transmission);
 #ifndef JET
-  vec3 eyeInto=refract(-v,plane,.75);
   float frontSide=smoothstep(-.03,.03,swellNormal.z), across=smoothstep(.6,1.4,length(eyeInto.xz)/max(.05,-eyeInto.y));
   vec3 leant=normalize(n+vec3(0.,1.,0.)-normalize(mix(vec3(0.,1.,0.),swellNormal,resolved)));
   leant=normalize(mix(leant,n,frontSide*across));
@@ -3387,7 +3388,7 @@ void main(){
 #ifdef JET
   body=mix(body,body*mix(vec3(.60,.70,.72),vec3(.80,.90,.88),height0)*mix(.82,1.17,streaks)+rimLight*through*mix(.86,1.13,streaks),wall);
 #else
-  body=mix(body,body*mix(vec3(1.07,.965,.80),vec3(1.11,.955,.75),height0)*mix(.96,1.04,streaks)+rimLight*through*mix(.96,1.04,streaks),wall*frontSide);
+  body=mix(body,body*mix(.96,1.04,streaks)+rimLight*through*mix(.96,1.04,streaks),wall*frontSide);
   vec2 acrossCrest=incidence.xy*inversesqrt(max(dot(incidence.xy,incidence.xy),1.e-6));
   float run=abs(dot(eyeInto.xz,acrossCrest)), drop=max(0.,-eyeInto.y);
   float viewThrough=1.-smoothstep(.5,1.,drop/max(1.e-4,run*clamp(1.5*k*H,.02,.58)));
