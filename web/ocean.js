@@ -10880,7 +10880,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       animate(dt);
-      const take=cinema.on ? cinema.step(dt) : S.life?.eye ? lifeTake() : S.cam ? {eye:S.cam.slice(0,3),look:S.cam.slice(3,6),lens:S.cam[6],roll:0,pan:0,tilt:0,close:false,blind:null,shot:null} : null;
+      const take=cinema.on ? cinema.step(dt) : S.life?.eye ? lifeTake() : S.cam ? {eye:S.cam.slice(0,3),look:S.cam.slice(3,6).map((v,i)=>v+(+(new URLSearchParams(location.hash.split('?')[1]).get('pan')?.split(',')[i] ?? 0))*((S.panFrom ??= uniforms.clock.value), uniforms.clock.value-S.panFrom)),lens:S.cam[6],roll:0,pan:0,tilt:0,close:false,blind:null,shot:null} : null;
       if (take) view=seenBy(take);
       if (!S.held) tuneResolution(ms-previous,take?.shot);
       previous = ms;
