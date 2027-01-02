@@ -2,54 +2,26 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:17:31Z",
+ "beat": "2027-01-02T15:18:03Z",
  "free_gb": 183,
- "gpu_now": 0,
- "gpu_10min": 41,
+ "gpu_now": 1,
+ "gpu_10min": 39,
  "hold": null,
  "running": [
   {
-   "id": "0102-wedge-one-main2",
-   "since": "2027-01-02T15:11:52Z",
-   "stage": "commit",
-   "done": 21,
-   "total": 21,
+   "id": "000-gate-c04e922ccc",
+   "since": "2027-01-02T15:17:49Z",
+   "stage": "gate",
+   "done": 0,
+   "total": 0,
    "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-check9",
-   "since": "2027-01-02T15:16:06Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-lichen-gate2",
-   "since": "2027-01-02T15:16:25Z",
-   "stage": "pictures",
-   "done": 61,
-   "total": 61,
-   "large": false,
-   "exclusive": false
+   "exclusive": true
   }
  ],
  "uploading": [
   {
-   "id": "0102-veil-calm1",
-   "up": 7,
-   "parts": 22
-  },
-  {
-   "id": "0102-power-end1",
-   "up": 0,
-   "parts": 2
-  },
-  {
    "id": "0102-shade-wide1",
-   "up": 0,
+   "up": 6,
    "parts": 37
   },
   {
@@ -358,6 +330,11 @@
    "parts": 25
   },
   {
+   "id": "0102-wedge-one-main2",
+   "up": 0,
+   "parts": 109
+  },
+  {
    "id": "0102-sealight-lichen4",
    "up": 0,
    "parts": 1
@@ -376,6 +353,16 @@
    "id": "0102-smooth-band1",
    "up": 0,
    "parts": 19
+  },
+  {
+   "id": "0102-crater-check9",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-sealight-lichen-gate2",
+   "up": 0,
+   "parts": 7
   },
   {
    "id": "c2-check",
