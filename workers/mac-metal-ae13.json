@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:01:17Z",
- "free_gb": 156,
- "gpu_now": 0,
- "gpu_10min": 48,
+ "beat": "2027-01-02T18:01:55Z",
+ "free_gb": 157,
+ "gpu_now": 50,
+ "gpu_10min": 47,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-camera-under9",
    "since": "2027-01-02T17:59:57Z",
    "stage": "pictures",
-   "done": 28,
+   "done": 51,
    "total": 55,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-white-line1",
    "since": "2027-01-02T18:00:00Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 6,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "000-0102-strip-87",
    "since": "2027-01-02T18:00:21Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -57,7 +57,7 @@
  "uploading": [
   {
    "id": "0102-white-flicker2",
-   "up": 40,
+   "up": 52,
    "parts": 96
   },
   {
