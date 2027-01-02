@@ -1,0 +1,46 @@
+{
+ "note": "Strip: numbers of the old end of the break at Tonel and Bordeira",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "hide": "sky,land,heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "name": "tonel",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=side&ends=1&near=0.02",
+   "clock": "2026-12-31T16:00",
+   "at": 1.8,
+   "film": {
+    "frames": 4,
+    "step": 1,
+    "keep": true
+   },
+   "out": "film/tonel.png"
+  },
+  {
+   "name": "bordeira",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45&ends=1",
+   "clock": "2026-12-31T11:00",
+   "at": 2.8,
+   "film": {
+    "frames": 4,
+    "step": 1,
+    "keep": true
+   },
+   "out": "film/bordeira.png"
+  }
+ ]
+}
