@@ -1,0 +1,425 @@
+{
+ "note": "Twelve page views: main 15a89627, pre 0396cfdd",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-main",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "keep": true
+  },
+  {
+   "name": "main-phone-arrifana",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/phone-arrifana.png"
+  },
+  {
+   "name": "main-phone-carrapateira",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/phone-carrapateira.png"
+  },
+  {
+   "name": "main-phone-zavialbeach",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "zavial-beach?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/phone-zavialbeach.png"
+  },
+  {
+   "name": "main-phone-tonel",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/phone-tonel.png"
+  },
+  {
+   "name": "main-phone-castelejo",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "castelejo?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/phone-castelejo.png"
+  },
+  {
+   "name": "main-phone-bordeira",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "bordeira?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/phone-bordeira.png"
+  },
+  {
+   "name": "main-phone-meia",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "meia-praia?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/phone-meia.png"
+  },
+  {
+   "name": "main-phone-luz",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "luz-beach?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/phone-luz.png"
+  },
+  {
+   "name": "main-desk-arrifana",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/desk-arrifana.png"
+  },
+  {
+   "name": "main-desk-amado",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:00",
+   "at": -0.4,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/desk-amado.png"
+  },
+  {
+   "name": "main-desk-cordoama",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "cordoama?h=9",
+   "clock": "2026-12-31T09:00",
+   "at": -0.4,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/desk-cordoama.png"
+  },
+  {
+   "name": "main-desk-rocha",
+   "build": "15a8962723214b071c2c7ec43a5162820b0d4da9",
+   "route": "praia-da-rocha?h=12",
+   "clock": "2026-12-31T12:00",
+   "at": -0.4,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/desk-rocha.png"
+  },
+  {
+   "type": "translate",
+   "name": "tr-pre",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "keep": true
+  },
+  {
+   "name": "pre-phone-arrifana",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/phone-arrifana.png"
+  },
+  {
+   "name": "pre-phone-carrapateira",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/phone-carrapateira.png"
+  },
+  {
+   "name": "pre-phone-zavialbeach",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "zavial-beach?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/phone-zavialbeach.png"
+  },
+  {
+   "name": "pre-phone-tonel",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/phone-tonel.png"
+  },
+  {
+   "name": "pre-phone-castelejo",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "castelejo?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/phone-castelejo.png"
+  },
+  {
+   "name": "pre-phone-bordeira",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "bordeira?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/phone-bordeira.png"
+  },
+  {
+   "name": "pre-phone-meia",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "meia-praia?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/phone-meia.png"
+  },
+  {
+   "name": "pre-phone-luz",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "luz-beach?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/phone-luz.png"
+  },
+  {
+   "name": "pre-desk-arrifana",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/desk-arrifana.png"
+  },
+  {
+   "name": "pre-desk-amado",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:00",
+   "at": -0.4,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/desk-amado.png"
+  },
+  {
+   "name": "pre-desk-cordoama",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "cordoama?h=9",
+   "clock": "2026-12-31T09:00",
+   "at": -0.4,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/desk-cordoama.png"
+  },
+  {
+   "name": "pre-desk-rocha",
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "route": "praia-da-rocha?h=12",
+   "clock": "2026-12-31T12:00",
+   "at": -0.4,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "pre/desk-rocha.png"
+  }
+ ]
+}
