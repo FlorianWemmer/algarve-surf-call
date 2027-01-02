@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T11:21:43Z",
- "disk_free_gb": 162,
+ "updated": "2027-01-02T11:22:19Z",
+ "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:11:21Z",
-   "beat": "2027-01-02T11:21:43Z",
-   "free_gb": 162,
-   "gpu_now": 62,
+   "beat": "2027-01-02T11:22:19Z",
+   "free_gb": 165,
+   "gpu_now": 78,
    "gpu_10min": 47,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-sealight-try4",
    "since": "2027-01-02T11:18:51Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 58,
    "total": 73,
    "large": true,
    "exclusive": false,
@@ -28,18 +28,8 @@
    "id": "0102-foam-edge1",
    "since": "2027-01-02T11:18:53Z",
    "stage": "pictures",
-   "done": 32,
+   "done": 49,
    "total": 49,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-closeout",
-   "since": "2027-01-02T11:18:54Z",
-   "stage": "commit",
-   "done": 25,
-   "total": 25,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -56,8 +46,27 @@
   }
  ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-crater-closeout",
+   "up": 0,
+   "parts": 15,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T11:22:14Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 199,
+   "ok": 25,
+   "total": 25,
+   "result": "25/25 ok, JOBS 6, adapter apple/metal-3, render mean 14.0 s",
+   "failed": null,
+   "parts": 15,
+   "uploaded": false,
+   "id": "0102-crater-closeout"
+  },
   {
    "at": "2027-01-02T11:17:33Z",
    "worker": "mac-metal-ae13",
@@ -564,19 +573,6 @@
    "uploaded": true,
    "commit": "14bcd6a545a66a9429cac426b7e42e0e005a5372",
    "id": "0102-sealight-diag1"
-  },
-  {
-   "at": "2027-01-02T10:40:08Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 354,
-   "ok": 3,
-   "total": 3,
-   "result": "3/3 ok, JOBS 6, adapter apple/metal-3, render mean 25.1 s",
-   "failed": null,
-   "parts": 23,
-   "uploaded": true,
-   "commit": "6b3b5c9b928e05ac46b8ddbf1f4179a2b57afdcf",
-   "id": "0102-closeout-base-film"
   }
  ]
 }
