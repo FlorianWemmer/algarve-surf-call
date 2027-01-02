@@ -1,46 +1,26 @@
 {
- "updated": "2027-01-02T11:13:51Z",
- "disk_free_gb": 123,
+ "updated": "2027-01-02T11:14:31Z",
+ "disk_free_gb": 122,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:11:21Z",
-   "beat": "2027-01-02T11:13:51Z",
-   "free_gb": 123,
-   "gpu_now": 72,
-   "gpu_10min": 66,
+   "beat": "2027-01-02T11:14:31Z",
+   "free_gb": 122,
+   "gpu_now": 88,
+   "gpu_10min": 64,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-foam-newmain",
-   "since": "2027-01-02T11:11:23Z",
-   "stage": "commit",
-   "done": 44,
-   "total": 44,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-sealight-try3",
    "since": "2027-01-02T11:11:23Z",
    "stage": "pictures",
-   "done": 55,
+   "done": 63,
    "total": 63,
    "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-ship-a-check",
-   "since": "2027-01-02T11:11:23Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
@@ -48,35 +28,69 @@
    "id": "0102-ship-a-gate",
    "since": "2027-01-02T11:11:23Z",
    "stage": "pictures",
-   "done": 37,
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "0102-lip-slab2",
-   "kind": "pictures",
+   "since": "2027-01-02T11:14:05Z",
+   "stage": "pictures",
+   "done": 1,
    "total": 31,
-   "pictures": 28,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [
   {
    "id": "0102-wedge-check-crater",
-   "up": 8,
+   "up": 25,
    "parts": 34,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-newmain",
+   "up": 0,
+   "parts": 12,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-ship-a-check",
+   "up": 0,
+   "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T11:14:23Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 181,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?; check: gpu/0102-ship-a ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-ship-a-check"
+  },
+  {
+   "at": "2027-01-02T11:13:59Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 156,
+   "ok": 44,
+   "total": 44,
+   "result": "44/44 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s",
+   "failed": null,
+   "parts": 12,
+   "uploaded": false,
+   "id": "0102-foam-newmain"
+  },
   {
    "at": "2027-01-02T11:11:12Z",
    "worker": "mac-metal-ae13",
@@ -569,32 +583,6 @@
    "uploaded": true,
    "commit": "3d1b26271a8194c52818af57b574ff36873df6fd",
    "id": "0102-crater-base"
-  },
-  {
-   "at": "2027-01-02T10:21:59Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 47,
-   "ok": 30,
-   "total": 30,
-   "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "5f65d68f3fb2e9334a9ca7ef0e7cd564c8eb54db",
-   "id": "0102-base-gate"
-  },
-  {
-   "at": "2027-01-02T10:15:31Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 116,
-   "ok": 0,
-   "total": 0,
-   "result": "wavecheck, 7 cases",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "7d899259714645d871be424420f1df53b53b7928",
-   "id": "000-0-2-1017-pipeline-newform-wc"
   }
  ]
 }
