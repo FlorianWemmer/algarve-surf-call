@@ -1,0 +1,17 @@
+{
+ "note": "Why one person does not dive",
+ "jobs": [
+  {
+   "name": "t-zavial-point-11",
+   "build": "origin/gpu/0102-camera-under-meas5",
+   "route": "zavial-point?h=11&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "u/zavial-point-11.png"
+  }
+ ]
+}
