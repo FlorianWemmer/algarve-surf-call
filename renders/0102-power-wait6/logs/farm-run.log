@@ -1,0 +1,33 @@
+[20:20:39] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-wait6
+[20:20:39] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:20:39] start tnow (translate 61f18ff3a2c7)
+[20:20:39] start twait (translate 992a5c3ffe85)
+[20:20:40] twait: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:20:40] start zfilm-wait (render 992a5c3ffe85)
+[20:20:40] start cfilm-wait (render 992a5c3ffe85)
+[20:20:40] tnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:20:44] start zfilm-now (render 61f18ff3a2c7)
+[20:20:45] start cfilm-now (render 61f18ff3a2c7)
+[20:20:56] not yet: cfilm-wait lacks a shader of the guess, taken again
+[20:20:56] not yet: zfilm-wait lacks a shader of the guess, taken again
+[20:20:56] tnow: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:20:57] twait: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:20:57] start zfilm-wait (render 992a5c3ffe85)
+[20:20:57] start cfilm-wait (render 992a5c3ffe85)
+[20:21:03] taken cfilm-now 18.9s, counts when the translation has its 43 programs
+[20:21:04] taken zfilm-now 19.7s, counts when the translation has its 44 programs
+[20:21:07] done twait 28.1s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:21:07] done tnow 28.1s (2/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:21:07] done cfilm-now 18.9s (3/6)
+[20:21:07] done zfilm-now 19.7s (4/6)
+[20:21:07] 61f18ff3a2c7: 2 pictures of the guess count
+[20:21:11] taken zfilm-wait 14.1s, counts when the translation has its 45 programs
+[20:21:11] done zfilm-wait 14.1s (5/6)
+[20:21:11] 992a5c3ffe85: 1 pictures of the guess count
+[20:21:11] taken cfilm-wait 14.1s, counts when the translation has its 44 programs
+[20:21:11] done cfilm-wait 14.1s (6/6)
+[20:21:11] 992a5c3ffe85: 1 pictures of the guess count
+[20:21:25] metrics.js: 4 pictures in 10.38 s: /Users/flo/surf-gpu-work/out/0102-power-wait6/metrics.json
+[20:21:32] sheet.js: sheets in 5.9 s
+[20:21:34] lossless.js: 8 pictures (0 as differences) 12.3 -> 4.7 MB (38.3 %), pixels checked, in 1.8 s
+[20:21:35] 6 of 6 ok in 57 s: /Users/flo/surf-gpu-work/out/0102-power-wait6/results.json
