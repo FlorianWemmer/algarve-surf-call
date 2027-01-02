@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T17:38:12Z",
- "disk_free_gb": 148,
+ "updated": "2027-01-02T17:38:50Z",
+ "disk_free_gb": 147,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T17:38:12Z",
-   "free_gb": 148,
-   "gpu_now": 79,
-   "gpu_10min": 27,
+   "beat": "2027-01-02T17:38:50Z",
+   "free_gb": 147,
+   "gpu_now": 94,
+   "gpu_10min": 29,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "0102-camera-under2",
    "since": "2027-01-02T17:37:33Z",
    "stage": "pictures",
-   "done": 14,
+   "done": 43,
    "total": 47,
    "large": false,
    "exclusive": false,
@@ -48,24 +48,41 @@
    "id": "0102-white-heap4",
    "since": "2027-01-02T17:37:36Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 25,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [
+ "waiting": [
   {
-   "id": "000-0102-strip-76",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
+   "id": "0102-closeout-lobes",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   },
   {
+   "id": "0102-smooth-stay4",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  }
+ ],
+ "uploading": [
+  {
    "id": "0102-veil-real8",
-   "up": 31,
+   "up": 53,
    "parts": 63,
    "worker": "mac-metal-ae13"
   },
@@ -728,7 +745,8 @@
    "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 6.2 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "09e9f045df89ff8e41e61ceea7be425b865d8714",
    "id": "000-0102-strip-76"
   },
   {
