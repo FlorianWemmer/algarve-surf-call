@@ -1,0 +1,164 @@
+{
+ "note": "Veil: gate, near views: Meia Praia, Zavial 306, four broken fronts",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "frames": 1
+ },
+ "jobs": [
+  {
+   "name": "main-mp-a",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -0.28,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "main/near-mp-a.png"
+  },
+  {
+   "name": "main-mp-b",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "main/near-mp-b.png"
+  },
+  {
+   "name": "main-z306",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=0,2.8,16,0,0.8,-8,50",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "main/z306.png"
+  },
+  {
+   "name": "mine-mp-a",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -0.28,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "mine/near-mp-a.png"
+  },
+  {
+   "name": "mine-mp-b",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "mine/near-mp-b.png"
+  },
+  {
+   "name": "mine-z306",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=0,2.8,16,0,0.8,-8,50",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "mine/z306.png"
+  },
+  {
+   "name": "main-amado-3",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "main/near-amado-3.png"
+  },
+  {
+   "name": "main-amado-5",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "main/near-amado-5.png"
+  },
+  {
+   "name": "main-arrifana-4",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "hide": "riders,people",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "main/near-arrifana-4.png"
+  },
+  {
+   "name": "main-cordoama-4.5",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "main/near-cordoama-4.5.png"
+  },
+  {
+   "name": "mine-amado-3",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "mine/near-amado-3.png"
+  },
+  {
+   "name": "mine-amado-5",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "mine/near-amado-5.png"
+  },
+  {
+   "name": "mine-arrifana-4",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "mine/near-arrifana-4.png"
+  },
+  {
+   "name": "mine-cordoama-4.5",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "mine/near-cordoama-4.5.png"
+  }
+ ]
+}
