@@ -1,0 +1,196 @@
+{
+ "note": "Face law with its relief, and half the sun part of the grading",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-face-c",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "arr-cut1",
+   "route": "arrifana?h=11&life=1&eye=side&cut=1",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/cut1.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "arr-cut0.5",
+   "route": "arrifana?h=11&life=1&eye=side&cut=0.5",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/cut0.5.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "arr-cut0.25",
+   "route": "arrifana?h=11&life=1&eye=side&cut=0.25",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/cut0.25.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "arr-cut0",
+   "route": "arrifana?h=11&life=1&eye=side&cut=0",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/cut0.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "ton-cut1",
+   "route": "tonel?h=16&life=1&eye=front&cut=1",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/cut1.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "ton-cut0.5",
+   "route": "tonel?h=16&life=1&eye=front&cut=0.5",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/cut0.5.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "ton-cut0.25",
+   "route": "tonel?h=16&life=1&eye=front&cut=0.25",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/cut0.25.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "ton-cut0",
+   "route": "tonel?h=16&life=1&eye=front&cut=0",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/cut0.png",
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "bel16-cut1",
+   "route": "beliche?h=16&cut=1",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "bel16/cut1.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "bel16-cut0.5",
+   "route": "beliche?h=16&cut=0.5",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "bel16/cut0.5.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "castelejo-cut1",
+   "route": "castelejo?d=2026-12-31&h=15&cut=1",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "out": "castelejo/cut1.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "castelejo-cut0.5",
+   "route": "castelejo?d=2026-12-31&h=15&cut=0.5",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "out": "castelejo/cut0.5.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "bordeira-cut1",
+   "route": "bordeira?d=2026-12-31&h=15&cut=1",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "out": "bordeira/cut1.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "bordeira-cut0.5",
+   "route": "bordeira?d=2026-12-31&h=15&cut=0.5",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "out": "bordeira/cut0.5.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "sunset-cut1",
+   "route": "amado?d=2026-12-31&h=17&cut=1",
+   "clock": "2026-12-31T17:10",
+   "at": -1,
+   "out": "sunset/cut1.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "sunset-cut0.5",
+   "route": "amado?d=2026-12-31&h=17&cut=0.5",
+   "clock": "2026-12-31T17:10",
+   "at": -1,
+   "out": "sunset/cut0.5.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "noon-cut1",
+   "route": "amado?h=12&cut=1",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "out": "noon/cut1.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-face-c",
+   "name": "noon-cut0.5",
+   "route": "amado?h=12&cut=0.5",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "out": "noon/cut0.5.png",
+   "size": "1440x900",
+   "dpr": 1
+  }
+ ]
+}
