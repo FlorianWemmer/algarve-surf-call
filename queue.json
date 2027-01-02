@@ -1,51 +1,36 @@
 {
- "updated": "2027-01-02T13:30:46Z",
- "disk_free_gb": 210,
+ "updated": "2027-01-02T13:31:23Z",
+ "disk_free_gb": 215,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:30:46Z",
-   "free_gb": 210,
-   "gpu_now": 41,
-   "gpu_10min": 35,
-   "hold": null
+   "beat": "2027-01-02T13:31:23Z",
+   "free_gb": 215,
+   "gpu_now": 0,
+   "gpu_10min": 34,
+   "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
- "running": [
+ "running": [],
+ "waiting": [
   {
-   "id": "0102-shade-d1",
-   "since": "2027-01-02T13:29:29Z",
-   "stage": "pictures",
-   "done": 31,
-   "total": 31,
+   "id": "000-0102-strip-6",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 3,
    "large": false,
    "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-one2",
-   "since": "2027-01-02T13:29:49Z",
-   "stage": "pictures",
-   "done": 7,
-   "total": 15,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
+   "needs": [
+    "metal"
+   ]
   }
  ],
- "waiting": [],
  "uploading": [
   {
-   "id": "0102-foam-through-film",
-   "up": 55,
-   "parts": 67,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-foam-through-gate",
-   "up": 0,
+   "up": 2,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
@@ -300,9 +285,45 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-shade-d1",
+   "up": 0,
+   "parts": 21,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-one2",
+   "up": 0,
+   "parts": 2,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:31:15Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 87,
+   "ok": 15,
+   "total": 15,
+   "result": "15/15 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s; check: gpu/0102-one-face ok",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "0102-crater-one2"
+  },
+  {
+   "at": "2027-01-02T13:31:14Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 105,
+   "ok": 31,
+   "total": 31,
+   "result": "31/31 ok, JOBS 5, adapter apple/metal-3, render mean 6.5 s",
+   "failed": null,
+   "parts": 21,
+   "uploaded": false,
+   "id": "0102-shade-d1"
+  },
   {
    "at": "2027-01-02T13:30:24Z",
    "worker": "mac-metal-ae13",
@@ -762,30 +783,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-strip-cut1"
-  },
-  {
-   "at": "2027-01-02T13:15:52Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 32,
-   "ok": 1,
-   "total": 16,
-   "result": "1/16 ok, JOBS 5, adapter apple/metal-3, render mean 1.3 s",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-shade-a1"
-  },
-  {
-   "at": "2027-01-02T13:15:44Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 129,
-   "ok": 21,
-   "total": 21,
-   "result": "21/21 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s",
-   "failed": null,
-   "parts": 10,
-   "uploaded": false,
-   "id": "0102-foam-lumps2"
   }
  ]
 }
