@@ -1,0 +1,102 @@
+{
+ "note": "Strip: does the shut tube stay shut while it shuts? Real speed, three beaches",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "dpr": 2,
+  "size": "390x844",
+  "hide": "riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t7",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "keep": true
+  },
+  {
+   "name": "arrifana-side",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.6,
+   "film": {
+    "frames": 48,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/arrifana-side.png"
+  },
+  {
+   "name": "arrifana-front",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.6,
+   "film": {
+    "frames": 48,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/arrifana-front.png"
+  },
+  {
+   "name": "amado-page",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.6,
+   "film": {
+    "frames": 48,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/amado-page.png"
+  },
+  {
+   "name": "amado-front",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.1,
+   "film": {
+    "frames": 30,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/amado-front.png"
+  },
+  {
+   "name": "zavial-side",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.2,
+   "film": {
+    "frames": 48,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/zavial-side.png"
+  },
+  {
+   "name": "desk-tonel",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "desk-tonel.png"
+  },
+  {
+   "name": "bordeira",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45",
+   "clock": "2026-12-31T11:00",
+   "at": 2.8,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "bordeira.png"
+  }
+ ]
+}
