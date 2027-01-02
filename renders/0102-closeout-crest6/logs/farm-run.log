@@ -1,0 +1,55 @@
+[21:30:38] 19 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-closeout-crest6
+[21:30:38] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:30:38] start auto-translate-5e7594e3d6e0 (translate 5e7594e3d6e0)
+[21:30:38] start auto-translate-f5dd40e8fafb (translate f5dd40e8fafb)
+[21:30:39] build 5e7594e3d6e0 (5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6): page
+[21:30:44] auto-translate-f5dd40e8fafb: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:30:44] auto-translate-5e7594e3d6e0: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:30:50] start cab16-before (render f5dd40e8fafb)
+[21:30:51] start cordoama-before (render f5dd40e8fafb)
+[21:30:52] start arr9-before (render f5dd40e8fafb)
+[21:31:01] auto-translate-f5dd40e8fafb: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:31:09] taken cab16-before 19.7s, counts when the translation has its 49 programs
+[21:31:12] taken cordoama-before 21.4s, counts when the translation has its 50 programs
+[21:31:12] taken arr9-before 20.5s, counts when the translation has its 49 programs
+[21:31:15] done auto-translate-f5dd40e8fafb 36.1s (1/19) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:31:15] done cab16-before 19.7s (2/19)
+[21:31:15] done cordoama-before 21.4s (3/19)
+[21:31:15] done arr9-before 20.5s (4/19)
+[21:31:15] f5dd40e8fafb: 3 pictures of the guess count
+[21:31:37] start arrp10-before (render f5dd40e8fafb)
+[21:31:41] auto-translate-5e7594e3d6e0: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:31:44] start meia-before (render f5dd40e8fafb)
+[21:31:48] start cab16-crest (render 5e7594e3d6e0)
+[21:31:50] done auto-translate-5e7594e3d6e0 70.8s (5/19) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:31:53] done arrp10-before 15.5s (6/19)
+[21:31:54] start cordoama-crest (render 5e7594e3d6e0)
+[21:32:04] done meia-before 19.7s (7/19)
+[21:32:14] taken cab16-crest 25.7s, counts when the translation has its 49 programs
+[21:32:14] done cab16-crest 25.7s (8/19)
+[21:32:14] 5e7594e3d6e0: 1 pictures of the guess count
+[21:32:23] done cordoama-crest 28.4s (9/19)
+[21:32:58] start meia-crest (render 5e7594e3d6e0)
+[21:33:00] start arr9-crest (render 5e7594e3d6e0)
+[21:33:12] start arrp10-crest (render 5e7594e3d6e0)
+[21:33:16] done meia-crest 17.1s (10/19)
+[21:33:16] start porto-before (render f5dd40e8fafb)
+[21:33:18] done arr9-crest 17.9s (11/19)
+[21:33:24] done arrp10-crest 12.4s (12/19)
+[21:33:26] start porto-crest (render 5e7594e3d6e0)
+[21:33:28] done porto-before 11.4s (13/19)
+[21:33:28] start luz-crest (render 5e7594e3d6e0)
+[21:33:36] done porto-crest 10.5s (14/19)
+[21:33:37] start luz-before (render f5dd40e8fafb)
+[21:33:40] done luz-crest 11.6s (15/19)
+[21:33:41] start salema-before (render f5dd40e8fafb)
+[21:33:47] done luz-before 9.8s (16/19)
+[21:33:48] start cordoama-again (render f5dd40e8fafb)
+[21:33:50] done salema-before 9.8s (17/19)
+[21:34:02] done cordoama-again 13.8s (18/19)
+[21:34:22] start salema-crest (render 5e7594e3d6e0)
+[21:34:36] done salema-crest 13.6s (19/19)
+[21:35:10] metrics.js: 17 pictures in 32.77 s: /Users/flo/surf-gpu-work/out/0102-closeout-crest6/metrics.json
+[21:35:25] sheet.js: sheets in 13.9 s
+[21:35:45] lossless.js: 34 pictures (0 as differences) 51.6 -> 19.9 MB (38.6 %), pixels checked, in 18.7 s
+[21:35:46] 19 of 19 ok in 308 s: /Users/flo/surf-gpu-work/out/0102-closeout-crest6/results.json

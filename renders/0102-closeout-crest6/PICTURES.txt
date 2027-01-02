@@ -1,0 +1,2 @@
+608 pictures (467 MB) are on the machine that made them, in out/0102-closeout-crest6, and not on this branch: GitHub's size quota.
+`farm.py send 0102-closeout-crest6` there sends them up, as does "upload": true in a job file.
