@@ -1,0 +1,56 @@
+{
+ "note": "Strip: the grey shard ahead of the lip's tip at Zavial, bare and by distance to the edge",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "dpr": 2,
+  "size": "390x844",
+  "clock": "2027-01-01T15:00"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tm",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "keep": true
+  },
+  {
+   "name": "bare-174",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&white=0&eye=side",
+   "at": 1.74,
+   "hide": "heap,spray,riders,people",
+   "out": "bare-174.png"
+  },
+  {
+   "name": "bare-198",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&white=0&eye=side",
+   "at": 1.98,
+   "hide": "heap,spray,riders,people",
+   "out": "bare-198.png"
+  },
+  {
+   "name": "rows-174",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "route": "zavial-point?h=15&life=1&white=0&eye=side",
+   "at": 1.74,
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "rows-174.png"
+  },
+  {
+   "name": "rows-198",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "route": "zavial-point?h=15&life=1&white=0&eye=side",
+   "at": 1.98,
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "rows-198.png"
+  }
+ ]
+}
