@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T11:22:19Z",
- "disk_free_gb": 165,
+ "updated": "2027-01-02T11:22:55Z",
+ "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:11:21Z",
-   "beat": "2027-01-02T11:22:19Z",
-   "free_gb": 165,
-   "gpu_now": 78,
+   "beat": "2027-01-02T11:22:55Z",
+   "free_gb": 172,
+   "gpu_now": 7,
    "gpu_10min": 47,
    "hold": null
   }
@@ -18,26 +18,16 @@
    "id": "0102-sealight-try4",
    "since": "2027-01-02T11:18:51Z",
    "stage": "pictures",
-   "done": 58,
+   "done": 73,
    "total": 73,
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-foam-edge1",
-   "since": "2027-01-02T11:18:53Z",
-   "stage": "pictures",
-   "done": 49,
-   "total": 49,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-gate",
    "since": "2027-01-02T11:18:55Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 61,
    "total": 61,
    "large": false,
@@ -46,15 +36,21 @@
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "0102-crater-closeout",
-   "up": 0,
-   "parts": 15,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T11:22:47Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 234,
+   "ok": 49,
+   "total": 49,
+   "result": "49/49 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
+   "failed": null,
+   "parts": 5,
+   "uploaded": true,
+   "commit": "6e47b2681211975a57a3d662f554969562a5e74b",
+   "id": "0102-foam-edge1"
+  },
   {
    "at": "2027-01-02T11:22:14Z",
    "worker": "mac-metal-ae13",
@@ -64,7 +60,8 @@
    "result": "25/25 ok, JOBS 6, adapter apple/metal-3, render mean 14.0 s",
    "failed": null,
    "parts": 15,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "441f163bd09bec5ed7430f5ca21f4ce164d1135b",
    "id": "0102-crater-closeout"
   },
   {
@@ -560,19 +557,6 @@
    "uploaded": true,
    "commit": "80e105b9a8696b3ae626903ab110fbeaf36f16e3",
    "id": "0102-tools-films"
-  },
-  {
-   "at": "2027-01-02T10:40:10Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 680,
-   "ok": 103,
-   "total": 103,
-   "result": "103/103 ok, JOBS 6, adapter apple/metal-3, render mean 10.0 s",
-   "failed": null,
-   "parts": 10,
-   "uploaded": true,
-   "commit": "14bcd6a545a66a9429cac426b7e42e0e005a5372",
-   "id": "0102-sealight-diag1"
   }
  ]
 }
