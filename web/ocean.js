@@ -8807,7 +8807,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
   grid.setAttribute('evenRows',new T.BufferAttribute(even,2));
-  complete(meshInCells(T,grid,14,9));
+  complete(meshInCells(T,grid,40,26));
   grid.nearFirst=true;
   // Culling boxes have to hold all that the shader moves: bay, orbit, height and the mirror in onCrest().
   grid.shifted=box=>{
