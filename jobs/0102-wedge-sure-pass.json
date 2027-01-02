@@ -1,0 +1,65 @@
+{
+ "note": "Odd things in stills of 0102-wedge-pass2, once more as short films",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "dec3c0ae3aba03db65ab7a229c9f73274c87575e",
+   "keep": true
+  },
+  {
+   "name": "n6-arrifana-phone-3",
+   "build": "dec3c0ae3aba03db65ab7a229c9f73274c87575e",
+   "route": "arrifana?h=16",
+   "clock": "2026-12-31T16:00",
+   "at": -3.662,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "out": "sure/n6-arrifana-phone-3.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "name": "n6-carrapateira-desk-0",
+   "build": "dec3c0ae3aba03db65ab7a229c9f73274c87575e",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.388,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "out": "sure/n6-carrapateira-desk-0.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "name": "n6-carrapateira-desk-2",
+   "build": "dec3c0ae3aba03db65ab7a229c9f73274c87575e",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.888,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "out": "sure/n6-carrapateira-desk-2.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  }
+ ]
+}
