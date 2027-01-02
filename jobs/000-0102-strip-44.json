@@ -1,0 +1,56 @@
+{
+ "note": "Strip: line on the shoulder after the fix, front at 1.0 s, tip at Zavial 1.98, on crater's candidate",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "dpr": 2,
+  "size": "390x844",
+  "clock": "2026-12-31T12:00",
+  "hide": "riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tj",
+   "build": "origin/gpu/0102-one-strip-joint2-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tm",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "name": "day",
+   "build": "origin/gpu/0102-one-strip-joint2-meas",
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=line&n=92",
+   "at": 0.7,
+   "out": "day.png"
+  },
+  {
+   "name": "zavial-front",
+   "build": "origin/gpu/0102-one-strip-joint2-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "out": "zavial-front.png"
+  },
+  {
+   "name": "tonel-front",
+   "build": "origin/gpu/0102-one-strip-joint2-meas",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "out": "tonel-front.png"
+  },
+  {
+   "name": "zavial-198",
+   "build": "origin/gpu/0102-one-strip-joint2-meas",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.98,
+   "out": "zavial-198.png"
+  }
+ ]
+}
