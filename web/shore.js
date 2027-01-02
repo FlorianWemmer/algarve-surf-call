@@ -980,8 +980,9 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
       void main(){
         vec3 n=normalize(axis);
         if (n.y<0.) n=-n;
-        float soft=max(.02,fwidth(lane.x)), close=1.-smoothstep(.012,.05,soft), mid=1.-smoothstep(.05,.22,soft);
-        float ragged=(speck(point.xz*1.7)-.5)*.34+(speck(point.xz*6.3)-.5)*.14, kerb=${town ? 'smoothstep(.75,1.1,rim)*step(4.5,lane.w)' : '0.'};
+        // grain: metres in a pixel for the noise. On the steep foot of the road lane.x hardly changes.
+        float soft=max(.02,fwidth(lane.x)), grain=max(soft,min(length(dFdx(point)),length(dFdy(point)))), close=1.-smoothstep(.012,.05,grain), mid=1.-smoothstep(.05,.22,grain);
+        float ragged=(speck(point.xz*1.7)-.5)*.34*(1.-smoothstep(.15,.5,grain))+(speck(point.xz*6.3)-.5)*.14*mid, kerb=${town ? 'smoothstep(.75,1.1,rim)*step(4.5,lane.w)' : '0.'};
         float off=abs(lane.x)-lane.z+ragged*(1.-kerb)*step(.01,rim);
         vec3 worn=texture2D(foamTile,point.xz*.017).rgb;
         vec3 grit=mix(vec3(.5),vec3(speck(point.xz*9.),speck(point.xz*47.),speck(point.zx*21.)),vec3(mid,close,mid));
@@ -1001,12 +1002,12 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         float lines=(1.-smoothstep(.055,.055+soft,abs(lane.x)))*dash*step(2.7,lane.z)+(1.-smoothstep(.05,.05+soft,abs(abs(lane.x)-lane.z+.22)))*step(2.95,lane.z);
         paint=mix(paint,vec3(.80,.79,.75),clamp(lines,0.,1.)*plain*fade*(.55+.45*grit.b));
         vec3 dust=mix(vec3(.42,.38,.31),vec3(.52,.47,.38),worn.g)*(.85+.25*grit.g);
-        dust=mix(dust,vec3(.27,.29,.15)*(.7+.6*grit.r),smoothstep(.56,.74,speck(point.xz*.9)*.7+.3*grit.b)*smoothstep(.12,.5,off));
+        dust=mix(dust,vec3(.27,.29,.15)*(.7+.6*grit.r),mix(.13,smoothstep(.56,.74,speck(point.xz*.9)*.7+.3*grit.b),1.-smoothstep(.12,.45,grain))*smoothstep(.12,.5,off));
         vec3 side=mix(dust,vec3(.56,.54,.50)*(.93+.14*worn.g)*(1.-.10*step(.94,fract(lane.y*.8))*(1.-smoothstep(.1,.5,fwidth(lane.y)))),kerb);
         paint=mix(paint,dust,.55*(1.-kerb)*smoothstep(-.75,.05,off+.5*(grit.r-.5)));
         paint=mix(paint,side,smoothstep(-soft,soft,off)*step(${town ? '4.5' : '0.'},lane.w));
         paint=mix(paint,dust*.9,smoothstep(-soft,soft,off-rim));
-        paint=mix(paint,vec3(.68,.665,.63),(1.-smoothstep(.07,.07+soft,abs(off-.07)))*kerb);
+        paint=mix(paint,vec3(.68,.665,.63),(1.-smoothstep(.07,.07+soft,abs(off-.07)))*min(1.,.14/soft)*kerb);
         float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n);
         paint*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6],vec3(.76,.65,.52),sun,n.y,.20,dot(n,sunDir));
         if (cameraPosition.y<0.) discard;
@@ -1040,7 +1041,7 @@ function guardRails(T,{roads,size,open},height,uniforms) {
     finish();
   }
   if (!faces.length) return null;
-  return new T.Mesh(geometryOf(T,{position:[xyz,3]},faces),new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms,
+  return new T.Mesh(geometryOf(T,{position:[xyz,3]},faces),new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,alphaToCoverage:true,uniforms,
     vertexShader:`
       uniform float tide;
       varying vec3 point;
@@ -1050,11 +1051,14 @@ function guardRails(T,{roads,size,open},height,uniforms) {
       }`,
     fragmentShader:landShader(`
       void main(){
-        vec3 n=normalize(cross(dFdx(point),dFdy(point)));
+        vec3 dx=dFdx(point), dy=dFdy(point), n=normalize(cross(dx,dy));
+        // A rail thinner than two pixels breaks into dashes that flicker.
+        float whole=1.-smoothstep(.11,.20,min(length(dx),length(dy)));
+        if (whole<.1) discard;
         if (dot(n,cameraPosition-point)<0.) n=-n;
         float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n);
         vec3 steel=vec3(.60,.61,.61)*daylight((vec3(.49,.53,.59)+.26*n.y)*sceneTint[6],vec3(.76,.65,.52),sun,n.y,.20,dot(n,sunDir));
-        gl_FragColor=vec4(air(steel,point,1.),1.);
+        gl_FragColor=vec4(air(steel,point,1.),whole);
       }`)}));
 }
 export {carKinds, carStands, gradeRoads, hashed, metresAfter, pavedRoads, planTrips, roadRows, stays, streetLife, strideTime, trackWay, tripAt, turnTo};

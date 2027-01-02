@@ -3849,6 +3849,11 @@ void main(){
   alpha*=smoothstep(parts-partEdge,parts+partEdge,billows);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
+#ifndef JET
+  // At the horizon the middle of a pixel can lie past the edge of the sea. Its place comes out far too distant or behind the camera.
+  float inFront=dot(cameraPosition-world,vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
+  if(inFront<0. || inFront>5.e4) gl_FragColor=vec4(farLight(inFront<0. ? v : -v)*sceneTint[0],1.);
+#endif
 }`;
 
 // Requests still under way. The first picture waits until this is empty, or 6 s.
@@ -4200,7 +4205,7 @@ function twig(T) {
 }
 
 // Bushes as instanced cards. The vertex shader reads the aerial photo and drops those where nothing grows.
-function* scrub(T,coast,fine) {
+function* scrub(T,coast,fine,pixelHeight) {
   const height=coast.geometry.userData.height, most=fine ? 64000 : 13000, reach=fine ? 560 : 380, at=new Float32Array(4*most);
   const random=seeded(41);
   let n=0;
@@ -4232,13 +4237,13 @@ function* scrub(T,coast,fine) {
   geometry.setIndex(faces);
   geometry.setAttribute('bush',new T.InstancedBufferAttribute(laid,4));
   geometry.instanceCount=n;
-  const bushes=new T.Mesh(geometry,new T.ShaderMaterial({uniforms:{...coast.material.uniforms,sprig:{value:scrub.twig??=twig(T)}},side:T.DoubleSide,alphaToCoverage:true,vertexShader:`
+  const bushes=new T.Mesh(geometry,new T.ShaderMaterial({uniforms:{...coast.material.uniforms,pixelHeight,sprig:{value:scrub.twig??=twig(T)}},side:T.DoubleSide,alphaToCoverage:true,vertexShader:`
       attribute vec4 bush;
       uniform sampler2D ortho;
       uniform vec4 bedFrame;
-      uniform float mapped, tide;
+      uniform float mapped, tide, pixelHeight;
       varying vec3 point, axis, tint, within;
-      varying vec2 mark;
+      varying vec2 mark, clear;
       varying float high;
       void main(){
         vec2 place=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bush.xz+vec2(0.,29.))/1600.;
@@ -4249,7 +4254,10 @@ function* scrub(T,coast,fine) {
         float size=(.36+.84*bush.w*bush.w*bush.w)*(1.+.75*(1.-smoothstep(.12,.34,light)))*smoothstep(.15,.55,grows)*(1.-smoothstep(560.,720.,-eye.z));
         gl_Position=vec4(2.,2.,2.,1.);
         point=vec3(0.); axis=vec3(0.,1.,0.); tint=vec3(0.); mark=vec2(0.); within=vec3(0.); high=0.;
-        if(size<.08) return;
+        // By its size in pixels: x how much is drawn, y how much its leaves stand out. Crumbs would flicker.
+        float pixels=.5*size*pixelHeight*projectionMatrix[1][1]/max(.1,-eye.z);
+        clear=smoothstep(vec2(1.2,2.),vec2(2.6,7.),vec2(pixels));
+        if(size<.08 || clear.x<=0.) return;
         float turn=bush.w*47., c=cos(turn), s=sin(turn);
         vec3 lump=position*(1.+.20*sin(position.yzx*2.7+bush.w*31.)+.14*sin(position.zxy*3.9-bush.w*57.));
         lump.xz=mat2(c,s,-s,c)*lump.xz;
@@ -4268,15 +4276,15 @@ function* scrub(T,coast,fine) {
       }`,fragmentShader:atmosphere+light+landLight+`
       uniform sampler2D sprig;
       varying vec3 point, axis, tint, within;
-      varying vec2 mark;
+      varying vec2 mark, clear;
       varying float high;
       void main(){
         vec4 twigs=texture2D(sprig,mark);
-        float alpha=clamp((twigs.a-.38)/max(.02,fwidth(twigs.a))+.5,0.,1.);
+        float alpha=clear.x*clamp((twigs.a-.38)/max(.02,fwidth(twigs.a))+.5,0.,1.);
         if(alpha<.1) discard;
         vec3 n=normalize(normalize(axis)+.55*vec3(twigs.r-.72,.35,.72-twigs.r));
         float open=visibilityAt(point,normalize(axis)), direct=directSun*max(0.,.10+.90*dot(n,sunDir))*open;
-        vec3 colour=tint*mix(.34,1.10,high)*mix(1.15,1.95,smoothstep(.50,.95,length(within)))*(.62+.60*twigs.r)*mix(.72,1.,twigs.g);
+        vec3 colour=tint*mix(.34,1.10,mix(.5,high,clear.y))*mix(1.15,1.95,mix(.7,smoothstep(.50,.95,length(within)),clear.y))*(.62+.60*twigs.r)*mix(.72,1.,twigs.g);
         colour*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]*mix(1.,.70+.14*n.y,sceneTint[8].x),vec3(.80,.72,.50),direct,n.y,.12,dot(n,sunDir));
         gl_FragColor=vec4(air(colour,point,1.),alpha);
       }`}));
@@ -4481,6 +4489,8 @@ function* village(T,spot,coast,light,load,redraw) {
       varying vec2 wall;
       varying float whose;
       vec3 woodwork(float x){ return x<.3 ? vec3(.20,.36,.55) : x<.6 ? vec3(.40,.24,.15) : x<.8 ? vec3(.18,.36,.28) : vec3(.62,.63,.62); }
+      // Share of a pixel, 2 aa wide, that a strip 2 half_ wide covers, d from its middle.
+      vec2 strip(vec2 half_,vec2 d,vec2 aa){ return smoothstep(-aa,aa,d+half_)-smoothstep(-aa,aa,d-half_); }
       float pick(float x){ return fract(sin(x*78.233+floor(whose+.5)*.0761)*43758.5453); }
       void main(){
         vec3 n=normalize(cross(dFdx(point),dFdy(point)));
@@ -4527,10 +4537,10 @@ function* village(T,spot,coast,light,load,redraw) {
           float clearance=paint.g+paint.b*(floor(wall.x)+.5)-.20*abs(paint.b);
           float sill=clearance-3.*(floor(wall.y)+.75);
           float row=step(.32,sill)*(1.-smoothstep(.42,.88,far));
-          vec2 trim=1.-smoothstep(vec2(.201,.258)-aa,vec2(.201,.258)+aa,d);
-          vec2 glazing=1.-smoothstep(vec2(.16,.216)-aa,vec2(.16,.216)+aa,d);
+          vec2 trim=strip(vec2(.201,.258),d,aa);
+          vec2 glazing=strip(vec2(.16,.216),d,aa);
           float pane=glazing.x*glazing.y;
-          float mullion=1.-smoothstep(.012-aa.x,.012+aa.x,d.x);
+          float mullion=strip(vec2(.012),d,aa).x;
           float lintel=smoothstep(.23-aa.y,.23+aa.y,d.y);
           vec3 view=normalize(cameraPosition-point);
           float edge=1.-abs(dot(view,n));
@@ -9156,7 +9166,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const reef=new T.Vector3(), rockBed=rockMap();
     const land=yield* headlands(T,spot,grain,reef,{...uniforms,rockBed:{value:rockBed}},volume);
     yield* village(T,spot,land,uniforms,load,arrive);
-    land.add(yield* scrub(T,land,volume));
+    land.add(yield* scrub(T,land,volume,uniforms.pixelHeight));
     return {land,reef,rockBed};
   }
   function prepare(spot) {
