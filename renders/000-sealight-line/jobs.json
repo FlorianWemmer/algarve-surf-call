@@ -1,0 +1,104 @@
+{
+ "note": "The light line beside the lip's inner side: sun part, thickness, rim",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-m7-sky",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-m7-sky",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "z2.08-sky",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "out": "line/z2.08-sky.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-m7-sky",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "z2.4-sky",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.4,
+   "out": "line/z2.4-sky.png"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-m7-deep",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-m7-deep",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "z2.08-deep",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "out": "line/z2.08-deep.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-m7-deep",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "z2.4-deep",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.4,
+   "out": "line/z2.4-deep.png"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-m7-rim",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-m7-rim",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "z2.08-rim",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "out": "line/z2.08-rim.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-m7-rim",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "z2.4-rim",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.4,
+   "out": "line/z2.4-rim.png"
+  }
+ ]
+}

@@ -1,0 +1,1299 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T20:09:36.129Z",
+ "finished": "2027-01-02T20:11:33.977Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "aedbb0686baac0a26ba7d219b62519a395abeac9": {
+   "sha": "aedbb0686baac0a26ba7d219b62519a395abeac9",
+   "names": [
+    "origin/gpu/0102-sealight-m7-sky"
+   ],
+   "dir": "research/lab/render/cache/wt/aedbb0686baa",
+   "base": "http://127.0.0.1:60001",
+   "build_s": 0.3,
+   "warm": "warm"
+  },
+  "bc89d05636ccf2c9d0973bc527decd1510bf9051": {
+   "sha": "bc89d05636ccf2c9d0973bc527decd1510bf9051",
+   "names": [
+    "origin/gpu/0102-sealight-m7-deep"
+   ],
+   "dir": "research/lab/render/cache/wt/bc89d05636cc",
+   "base": "http://127.0.0.1:60000",
+   "build_s": 0.3,
+   "warm": "warm"
+  },
+  "9cb5dc21ed0f351e52019e0841e1623687920547": {
+   "sha": "9cb5dc21ed0f351e52019e0841e1623687920547",
+   "names": [
+    "origin/gpu/0102-sealight-m7-rim"
+   ],
+   "dir": "research/lab/render/cache/wt/9cb5dc21ed0f",
+   "base": "http://127.0.0.1:59996",
+   "build_s": 0.2,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "shaders-origin-gpu-0102-sealight-m7-sky",
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-m7-sky",
+   "sha": "aedbb0686baac0a26ba7d219b62519a395abeac9",
+   "out": "shaders-origin-gpu-0102-sealight-m7-sky.json",
+   "ok": true,
+   "seconds": 94.8,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "shaders-origin-gpu-0102-sealight-m7-sky.json"
+   ],
+   "sha256": "c42f7b4985a938bb915e3357382c73f4f69d558345e6a9676b632770c9a03e85",
+   "committed_sha256": "1929221ffaa8bd0858448e494d79e81b73adb7e395edaeb3a744c874a63df38a",
+   "same_as_commit": false,
+   "source": "80f124ef53ebbf32",
+   "committed_source": "4b56f93ffa8d0c80",
+   "programs": 60,
+   "added": 39,
+   "removed": 38,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 65",
+    "60 programs, 1113 parts, 999 KB"
+   ],
+   "wall_s": 101.6,
+   "waited_s": 0.9
+  },
+  {
+   "i": 1,
+   "name": "z2.08-sky",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-m7-sky",
+   "sha": "aedbb0686baac0a26ba7d219b62519a395abeac9",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "line/z2.08-sky.png",
+   "ok": true,
+   "seconds": 7,
+   "exit": 0,
+   "files": [
+    "line/z2.08-sky.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 1,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-line/line/z2.08-sky.png",
+    "route": "zavial-point?h=15&life=1&eye=side",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.9,
+    "frame_ms": 11.15,
+    "total_s": 2.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.08,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@3s: COLS [2.08,[[192,1.994,-45.177,0,-1.48,2.345,0.69,-0.351,1.011,-1.48,2.204,0.213],[194,1.986,-45.09,0.604,-1.184,2.388,0.695,-0.403,1.011,-1.184,2.227,0.622],[196,1.963,-45.004,0.992,-0.887,2.403,0.70"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 7,
+   "waited_s": 95.9
+  },
+  {
+   "i": 2,
+   "name": "z2.4-sky",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-m7-sky",
+   "sha": "aedbb0686baac0a26ba7d219b62519a395abeac9",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.4,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "line/z2.4-sky.png",
+   "ok": true,
+   "seconds": 7.4,
+   "exit": 0,
+   "files": [
+    "line/z2.4-sky.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 2,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-line/line/z2.4-sky.png",
+    "route": "zavial-point?h=15&life=1&eye=side",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.9,
+    "frame_ms": 26.88,
+    "total_s": 2.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.4,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@3s: COLS [2.4,[[188,1.968,-43.723,0,-1.546,2.288,0.686,-0.32,1.012,-1.546,2.167,0],[190,1.975,-43.635,0.507,-1.364,2.338,0.688,-0.363,1.012,-1.364,2.186,0.328],[192,1.967,-43.547,0.953,-1.131,2.371,0.691,"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 7.4,
+   "waited_s": 95.5
+  },
+  {
+   "i": 3,
+   "name": "shaders-origin-gpu-0102-sealight-m7-deep",
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-m7-deep",
+   "sha": "bc89d05636ccf2c9d0973bc527decd1510bf9051",
+   "out": "shaders-origin-gpu-0102-sealight-m7-deep.json",
+   "ok": true,
+   "seconds": 109,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "shaders-origin-gpu-0102-sealight-m7-deep.json"
+   ],
+   "sha256": "0836e92049dd2ed90c0ccd094d3b5ba879c92718bc94962658c2cb21abc00350",
+   "committed_sha256": "1929221ffaa8bd0858448e494d79e81b73adb7e395edaeb3a744c874a63df38a",
+   "same_as_commit": false,
+   "source": "02e38a9480684338",
+   "committed_source": "4b56f93ffa8d0c80",
+   "programs": 60,
+   "added": 39,
+   "removed": 38,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 65",
+    "60 programs, 1113 parts, 999 KB"
+   ],
+   "wall_s": 115.8,
+   "waited_s": 0.9
+  },
+  {
+   "i": 4,
+   "name": "z2.08-deep",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-m7-deep",
+   "sha": "bc89d05636ccf2c9d0973bc527decd1510bf9051",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "line/z2.08-deep.png",
+   "ok": true,
+   "seconds": 5.4,
+   "exit": 0,
+   "files": [
+    "line/z2.08-deep.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 4,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-line/line/z2.08-deep.png",
+    "route": "zavial-point?h=15&life=1&eye=side",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.5,
+    "frame_ms": 12.1,
+    "total_s": 2.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.08,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@2s: COLS [2.08,[[192,1.994,-45.177,0,-1.48,2.345,0.69,-0.351,1.011,-1.48,2.204,0.213],[194,1.986,-45.09,0.604,-1.184,2.388,0.695,-0.403,1.011,-1.184,2.227,0.622],[196,1.963,-45.004,0.992,-0.887,2.403,0.70"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 5.4,
+   "waited_s": 109.2
+  },
+  {
+   "i": 5,
+   "name": "z2.4-deep",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-m7-deep",
+   "sha": "bc89d05636ccf2c9d0973bc527decd1510bf9051",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.4,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "line/z2.4-deep.png",
+   "ok": true,
+   "seconds": 5.4,
+   "exit": 0,
+   "files": [
+    "line/z2.4-deep.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 5,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-line/line/z2.4-deep.png",
+    "route": "zavial-point?h=15&life=1&eye=side",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.5,
+    "frame_ms": 13.12,
+    "total_s": 2.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.4,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@2s: COLS [2.4,[[188,1.968,-43.723,0,-1.546,2.288,0.686,-0.32,1.012,-1.546,2.167,0],[190,1.975,-43.635,0.507,-1.364,2.338,0.688,-0.363,1.012,-1.364,2.186,0.328],[192,1.967,-43.547,0.953,-1.131,2.371,0.691,"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 5.5,
+   "waited_s": 109.2
+  },
+  {
+   "i": 6,
+   "name": "shaders-origin-gpu-0102-sealight-m7-rim",
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-m7-rim",
+   "sha": "9cb5dc21ed0f351e52019e0841e1623687920547",
+   "out": "shaders-origin-gpu-0102-sealight-m7-rim.json",
+   "ok": true,
+   "seconds": 73.4,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "shaders-origin-gpu-0102-sealight-m7-rim.json"
+   ],
+   "sha256": "85051291859088b2bc4e5a0524581daf0bab1110a3bd920afbea3ae6d02f6e3c",
+   "committed_sha256": "1929221ffaa8bd0858448e494d79e81b73adb7e395edaeb3a744c874a63df38a",
+   "same_as_commit": false,
+   "source": "bb3da30584375b24",
+   "committed_source": "4b56f93ffa8d0c80",
+   "programs": 60,
+   "added": 39,
+   "removed": 38,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 65",
+    "60 programs, 1113 parts, 999 KB"
+   ],
+   "wall_s": 80.1,
+   "waited_s": 0.9
+  },
+  {
+   "i": 7,
+   "name": "z2.08-rim",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-m7-rim",
+   "sha": "9cb5dc21ed0f351e52019e0841e1623687920547",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "line/z2.08-rim.png",
+   "ok": true,
+   "seconds": 10.7,
+   "exit": 0,
+   "files": [
+    "line/z2.08-rim.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 7,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-line/line/z2.08-rim.png",
+    "route": "zavial-point?h=15&life=1&eye=side",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 5.3,
+    "frame_ms": 29.98,
+    "total_s": 5.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.08,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@5s: COLS [2.08,[[192,1.994,-45.177,0,-1.48,2.345,0.69,-0.351,1.011,-1.48,2.204,0.213],[194,1.986,-45.09,0.604,-1.184,2.388,0.695,-0.403,1.011,-1.184,2.227,0.622],[196,1.963,-45.004,0.992,-0.887,2.403,0.70"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 10.7,
+   "waited_s": 77.4
+  },
+  {
+   "i": 8,
+   "name": "z2.4-rim",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-m7-rim",
+   "sha": "9cb5dc21ed0f351e52019e0841e1623687920547",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.4,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "line/z2.4-rim.png",
+   "ok": true,
+   "seconds": 9.2,
+   "exit": 0,
+   "files": [
+    "line/z2.4-rim.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 8,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-line/line/z2.4-rim.png",
+    "route": "zavial-point?h=15&life=1&eye=side",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.4,
+    "frame_ms": 11.28,
+    "total_s": 2.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.4,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@2s: COLS [2.4,[[188,1.968,-43.723,0,-1.546,2.288,0.686,-0.32,1.012,-1.546,2.167,0],[190,1.975,-43.635,0.507,-1.364,2.338,0.688,-0.363,1.012,-1.364,2.186,0.328],[192,1.967,-43.547,0.953,-1.131,2.371,0.691,"
+    ],
+    "shared": 1
+   },
+   "wall_s": 9.2,
+   "waited_s": 90.5
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 0.3
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 0.8
+  }
+ }
+}

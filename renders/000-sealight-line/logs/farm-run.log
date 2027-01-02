@@ -1,0 +1,53 @@
+[20:09:37] 9 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-sealight-line
+[20:09:37] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:09:37] start shaders-origin-gpu-0102-sealight-m7-sky (translate aedbb0686baa)
+[20:09:37] start shaders-origin-gpu-0102-sealight-m7-deep (translate bc89d05636cc)
+[20:09:37] start shaders-origin-gpu-0102-sealight-m7-rim (translate 9cb5dc21ed0f)
+[20:09:43] build aedbb0686baa (origin/gpu/0102-sealight-m7-sky): page
+[20:09:43] build bc89d05636cc (origin/gpu/0102-sealight-m7-deep): page
+[20:09:43] build 9cb5dc21ed0f (origin/gpu/0102-sealight-m7-rim): page
+[20:09:50] shaders-origin-gpu-0102-sealight-m7-sky: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:09:50] start z2.08-sky (render aedbb0686baa)
+[20:09:50] start z2.4-sky (render aedbb0686baa)
+[20:09:50] shaders-origin-gpu-0102-sealight-m7-deep: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:09:50] shaders-origin-gpu-0102-sealight-m7-rim: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:09:50] start z2.08-deep (render bc89d05636cc)
+[20:10:01] start z2.08-rim (render 9cb5dc21ed0f)
+[20:10:01] start z2.4-deep (render bc89d05636cc)
+[20:10:02] not yet: z2.08-sky lacks a shader of the guess, taken again
+[20:10:02] start z2.4-rim (render 9cb5dc21ed0f)
+[20:10:03] not yet: z2.4-sky lacks a shader of the guess, taken again
+[20:10:04] not yet: z2.08-deep lacks a shader of the guess, taken again
+[20:10:06] not yet: z2.4-rim lacks a shader of the guess, taken again
+[20:10:08] not yet: z2.08-rim lacks a shader of the guess, taken again
+[20:10:08] not yet: z2.4-deep lacks a shader of the guess, taken again
+[20:10:49] shaders-origin-gpu-0102-sealight-m7-rim: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:10:53] start z2.08-rim (render 9cb5dc21ed0f)
+[20:10:57] done shaders-origin-gpu-0102-sealight-m7-rim 73.4s (1/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:11:04] taken z2.08-rim 10.7s, counts when the translation has its 44 programs
+[20:11:04] done z2.08-rim 10.7s (2/9)
+[20:11:04] 9cb5dc21ed0f: 1 pictures of the guess count
+[20:11:06] start z2.4-rim (render 9cb5dc21ed0f)
+[20:11:11] shaders-origin-gpu-0102-sealight-m7-sky: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:11:11] start z2.4-sky (render aedbb0686baa)
+[20:11:12] start z2.08-sky (render aedbb0686baa)
+[20:11:15] done z2.4-rim 9.2s (3/9)
+[20:11:18] done shaders-origin-gpu-0102-sealight-m7-sky 94.8s (4/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:11:19] taken z2.08-sky 7s, counts when the translation has its 44 programs
+[20:11:19] done z2.08-sky 7s (5/9)
+[20:11:19] aedbb0686baa: 1 pictures of the guess count
+[20:11:19] taken z2.4-sky 7.4s, counts when the translation has its 44 programs
+[20:11:19] done z2.4-sky 7.4s (6/9)
+[20:11:19] aedbb0686baa: 1 pictures of the guess count
+[20:11:25] shaders-origin-gpu-0102-sealight-m7-deep: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:11:25] start z2.4-deep (render bc89d05636cc)
+[20:11:25] start z2.08-deep (render bc89d05636cc)
+[20:11:30] taken z2.08-deep 5.4s, counts when the translation has its 44 programs
+[20:11:30] taken z2.4-deep 5.4s, counts when the translation has its 44 programs
+[20:11:32] done shaders-origin-gpu-0102-sealight-m7-deep 109s (7/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:11:32] done z2.08-deep 5.4s (8/9)
+[20:11:32] done z2.4-deep 5.4s (9/9)
+[20:11:32] bc89d05636cc: 2 pictures of the guess count
+[20:11:33] metrics.js: 6 pictures in 0.23 s: /Users/flo/surf-gpu-work/out/000-sealight-line/metrics.json
+[20:11:33] sheet.js: sheets in 0.7 s
+[20:11:33] 9 of 9 ok in 118 s: /Users/flo/surf-gpu-work/out/000-sealight-line/results.json
