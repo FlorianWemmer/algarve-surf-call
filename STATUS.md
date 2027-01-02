@@ -1,35 +1,36 @@
 # Render farm
 
-Written 2027-01-02 19:41 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 19:42 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:41 | 168 GB | 24 %, 24 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:42 | 169 GB | 20 %, 25 % | working |
 
 ## Running (4)
 
-- **0102-white-weld16** 8 of 8, pictures, since 19:38, mac-metal-ae13
-- **0102-lip-edge11** 0 of 15, pictures, since 19:40, mac-metal-ae13
+- **0102-lip-edge11** 11 of 15, pictures, since 19:40, mac-metal-ae13
 - **0102-veil-blink1** 0 of 17, pictures, since 19:41, mac-metal-ae13
 - **0102-strip-125** 0 of 12, pictures, since 19:41, mac-metal-ae13
+- **0102-crater-check-cf4efb83** prepare, since 19:42, mac-metal-ae13
 
 ## Waiting (4), in order
 
-1. 0102-crater-check-cf4efb83: check
-2. 0102-smooth-bar1: 8 pictures
-3. 0102-lip-read11: 6 pictures
+1. 0102-smooth-bar1: 8 pictures
+2. 0102-lip-read11: 6 pictures
+3. 0102-strip-126: 6 pictures
 4. 0102-lip-sky11: 12 pictures
 
 ## Pictures going up
 
-- 0102-crater-dropside: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-crater-dropside | 01-02 19:41 | 87 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | not yet |
+| 0102-white-weld16 | 01-02 19:42 | 3 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.7 s | numbers, pictures here |
+| 0102-crater-dropside | 01-02 19:41 | 87 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | numbers, pictures here |
 | 0102-veil-crest1 | 01-02 19:41 | 3 min | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | numbers, pictures here |
 | 0102-closeout-heapsoft2 | 01-02 19:40 | 2 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | numbers, pictures here |
 | 0102-closeout-pair-veil-stay | 01-02 19:40 | 2 min | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 20.9 s | numbers, pictures here |
@@ -38,4 +39,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-camera-facecheck | 01-02 19:37 | 107 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-camera-face ok | yes |
 | 0102-white-weld15 | 01-02 19:36 | 94 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 13.2 s | numbers, pictures here |
 | 0102-closeout-heapsoft | 01-02 19:36 | 90 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 8.5 s | numbers, pictures here |
-| 000-0102-strip-124 | 01-02 19:36 | 73 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.3 s | numbers, pictures here |
