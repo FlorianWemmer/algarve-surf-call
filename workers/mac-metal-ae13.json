@@ -2,27 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T11:50:25Z",
- "free_gb": 198,
- "gpu_now": 9,
- "gpu_10min": 53,
+ "beat": "2027-01-02T11:51:05Z",
+ "free_gb": 197,
+ "gpu_now": 72,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
   {
    "id": "0102-wedge-judge-main",
    "since": "2027-01-02T11:46:22Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 53,
    "total": 53,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-before-biggest",
-   "since": "2027-01-02T11:48:27Z",
-   "stage": "commit",
-   "done": 8,
-   "total": 8,
    "large": false,
    "exclusive": false
   },
@@ -43,6 +34,15 @@
    "total": 24,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "0102-closeout-before-biggest2",
+   "since": "2027-01-02T11:50:35Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
@@ -60,6 +60,11 @@
    "id": "0102-foam-edge-film",
    "up": 0,
    "parts": 15
+  },
+  {
+   "id": "0102-closeout-before-biggest",
+   "up": 0,
+   "parts": 31
   }
  ],
  "upload_trouble": null
