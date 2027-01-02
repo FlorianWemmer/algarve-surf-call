@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:54:40Z",
+ "beat": "2027-01-02T00:55:16Z",
  "free_gb": 128,
- "gpu_now": 58,
- "gpu_10min": 57,
+ "gpu_now": 36,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
   {
    "id": "000-0-1-0048-foamlook-k",
    "since": "2027-01-02T00:38:14Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 130,
    "total": 130,
    "large": true,
@@ -30,7 +30,7 @@
    "id": "000-0-1-0043-tube-slab",
    "since": "2027-01-02T00:48:36Z",
    "stage": "pictures",
-   "done": 98,
+   "done": 100,
    "total": 100,
    "large": true,
    "exclusive": false
@@ -47,8 +47,8 @@
   {
    "id": "000-0-1-0052-foamlook-c4",
    "since": "2027-01-02T00:50:06Z",
-   "stage": "pictures",
-   "done": 63,
+   "stage": "shaders",
+   "done": 64,
    "total": 64,
    "large": true,
    "exclusive": false

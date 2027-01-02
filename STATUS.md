@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 00:54 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:55 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:54 | 128 GB | 58 %, 57 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:55 | 128 GB | 36 %, 55 % | working |
 
 ## Running (6)
 
-- **000-0-1-0048-foamlook-k** 130 of 130 LARGE, shaders, since 00:38, mac-metal-ae13
+- **000-0-1-0048-foamlook-k** 130 of 130 LARGE, commit, since 00:38, mac-metal-ae13
 - **000-0-1-0042-early-gd** 92 of 92 LARGE, shaders, since 00:47, mac-metal-ae13
-- **000-0-1-0043-tube-slab** 98 of 100 LARGE, pictures, since 00:48, mac-metal-ae13
+- **000-0-1-0043-tube-slab** 100 of 100 LARGE, pictures, since 00:48, mac-metal-ae13
 - **000-0-1-0050-field-rhythm2** 87 of 87 LARGE, pictures, since 00:48, mac-metal-ae13
-- **000-0-1-0052-foamlook-c4** 63 of 64 LARGE, pictures, since 00:50, mac-metal-ae13
+- **000-0-1-0052-foamlook-c4** 64 of 64 LARGE, shaders, since 00:50, mac-metal-ae13
 - **000-0-0-005142-xl-aerial-lines-main** 1 of 1, shaders, since 00:51, mac-metal-ae13
 
 ## Waiting (2), in order
