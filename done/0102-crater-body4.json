@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T14:22:13Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 256,
+ "ok": 2,
+ "total": 8,
+ "result": "2/8 ok, JOBS 5, adapter apple/metal-3, render mean 20.7 s; check: gpu/0102-one-body NOT ok",
+ "failed": "run.js rc=1 (results.json written; see logs/)",
+ "parts": 30,
+ "uploaded": false
+}
