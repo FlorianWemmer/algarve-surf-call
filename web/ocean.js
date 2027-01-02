@@ -2112,8 +2112,7 @@ function breaker(T,wide,outline,fine) {
   [shape.body,shape.rim]=[[0,split],[split,index.length-split]].map(range=>{
     const part=new T.BufferGeometry();
     for (const name of ['position','spacing']) part.setAttribute(name,shape.attributes[name]);
-    part.setIndex(shape.index);
-    part.setDrawRange(...range);
+    part.setIndex(new T.BufferAttribute(new Uint32Array(index.slice(range[0],range[0]+range[1])),1));
     return part;
   });
   return shape;
@@ -10205,7 +10204,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   lipMesh.name=lipRim.name='lip';
   // The edge runs out clear. It is drawn once everything is there that can lie behind it: sea, sky and land.
   lipRim.frustumCulled=false;
-  lipRim.renderOrder=3.2;
+  lipRim.renderOrder=3.2; lipRim.material=new T.ShaderMaterial({uniforms,vertexShader:surface,fragmentShader:'void main(){gl_FragColor=vec4(1.,0.,0.,1.);}',side:T.DoubleSide});
   waterGroup.add(lipRim);
   puffs.name='whitewater';
   sea.name='sea';
