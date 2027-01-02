@@ -7,5 +7,6 @@
  "result": "0/4 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s",
  "failed": "run.js rc=1 (results.json written; see logs/)",
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "48cafd880ef9c0c80a95afec3edcb30c61ac1cee"
 }
