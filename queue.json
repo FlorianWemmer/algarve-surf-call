@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:33:55Z",
+ "updated": "2027-01-02T10:34:43Z",
  "disk_free_gb": 110,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:33:55Z",
+   "beat": "2027-01-02T10:34:43Z",
    "free_gb": 110,
-   "gpu_now": 93,
-   "gpu_10min": 54,
+   "gpu_now": 41,
+   "gpu_10min": 53,
    "hold": null
   }
  ],
@@ -20,16 +20,6 @@
    "stage": "pictures",
    "done": 43,
    "total": 43,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-tools-hooks",
-   "since": "2027-01-02T10:25:06Z",
-   "stage": "commit",
-   "done": 10,
-   "total": 10,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,7 +38,7 @@
    "id": "0102-sealight-diag1",
    "since": "2027-01-02T10:28:50Z",
    "stage": "pictures",
-   "done": 25,
+   "done": 30,
    "total": 103,
    "large": true,
    "exclusive": false,
@@ -68,7 +58,17 @@
    "id": "0102-tools-films",
    "since": "2027-01-02T10:30:25Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 2,
+   "total": 3,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-base-film",
+   "since": "2027-01-02T10:34:14Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 3,
    "large": false,
    "exclusive": false,
@@ -76,17 +76,6 @@
   }
  ],
  "waiting": [
-  {
-   "id": "0102-closeout-base-film",
-   "kind": "pictures",
-   "total": 3,
-   "pictures": 3,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-closeout-wavecheck-base",
    "kind": "wavecheck",
@@ -110,8 +99,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-tools-hooks",
+   "up": 0,
+   "parts": 49,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T10:34:12Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 546,
+   "ok": 10,
+   "total": 10,
+   "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 20.6 s",
+   "failed": null,
+   "parts": 49,
+   "uploaded": false,
+   "id": "0102-tools-hooks"
+  },
   {
    "at": "2027-01-02T10:28:59Z",
    "worker": "mac-metal-ae13",
@@ -618,19 +626,6 @@
    "uploaded": true,
    "commit": "cba4674c67fc2b45ebbc3ea098e97b4a4910e80d",
    "id": "000-0-1-0006-tube-slabdbg5"
-  },
-  {
-   "at": "2027-01-02T00:38:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 373,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 7.7 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "65fcb9ca8d674accdcd32155128ea6ed5800a702",
-   "id": "000-0-1-0040-lip-flight"
   }
  ]
 }
