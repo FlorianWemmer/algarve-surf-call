@@ -2,27 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:55:14Z",
+ "beat": "2027-01-02T20:55:51Z",
  "free_gb": 162,
- "gpu_now": 90,
- "gpu_10min": 38,
+ "gpu_now": 71,
+ "gpu_10min": 39,
  "hold": null,
  "running": [
   {
    "id": "0102-veil-layer1",
    "since": "2027-01-02T20:53:21Z",
    "stage": "pictures",
-   "done": 11,
+   "done": 19,
    "total": 23,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-camera-sweep4",
-   "since": "2027-01-02T20:53:44Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
    "large": false,
    "exclusive": false
   },
@@ -30,7 +21,7 @@
    "id": "0102-closeout-heapfilm",
    "since": "2027-01-02T20:53:48Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 20,
    "total": 20,
    "large": false,
    "exclusive": false
@@ -39,8 +30,17 @@
    "id": "0102-veil-band3",
    "since": "2027-01-02T20:54:06Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 7,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-edge23",
+   "since": "2027-01-02T20:55:37Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
    "large": false,
    "exclusive": false
   }
