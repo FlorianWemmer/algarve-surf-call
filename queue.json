@@ -1,13 +1,13 @@
 {
- "updated": "2027-01-02T21:09:33Z",
- "disk_free_gb": 160,
+ "updated": "2027-01-02T21:10:08Z",
+ "disk_free_gb": 161,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:09:33Z",
-   "free_gb": 160,
+   "beat": "2027-01-02T21:10:08Z",
+   "free_gb": 161,
    "gpu_now": 0,
    "gpu_10min": 37,
    "hold": null
@@ -15,31 +15,11 @@
  ],
  "running": [
   {
-   "id": "0102-white-closed",
-   "since": "2027-01-02T21:07:44Z",
-   "stage": "pictures",
-   "done": 13,
-   "total": 16,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-white-burst",
    "since": "2027-01-02T21:07:44Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 12,
    "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-lip-read27",
-   "since": "2027-01-02T21:07:48Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 8,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,26 +27,25 @@
   {
    "id": "0102-veil-check19",
    "since": "2027-01-02T21:09:09Z",
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-trial1",
+   "since": "2027-01-02T21:09:54Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 31,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-camera-trial1",
-   "kind": "pictures",
-   "total": 30,
-   "pictures": 30,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-crater-check-5c259146",
    "kind": "check",
@@ -77,10 +56,77 @@
    "needs": [
     "cpu"
    ]
+  },
+  {
+   "id": "0102-crater-bed7",
+   "kind": "pictures",
+   "total": 16,
+   "pictures": 16,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-veil-final1",
+   "kind": "pictures",
+   "total": 28,
+   "pictures": 25,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-veil-check20",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-white-closed",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T21:10:08Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 144,
+   "ok": 16,
+   "total": 16,
+   "result": "16/16 ok, JOBS 5, adapter apple/metal-3, render mean 13.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "here": true,
+   "id": "0102-white-closed"
+  },
+  {
+   "at": "2027-01-02T21:09:49Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 121,
+   "ok": 8,
+   "total": 8,
+   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.6 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "9b7275482c6c9b5845219ae267348ade41f5f6de",
+   "id": "0102-lip-read27"
+  },
   {
    "at": "2027-01-02T21:09:02Z",
    "worker": "mac-metal-ae13",
@@ -603,33 +649,6 @@
    "here": true,
    "commit": "945f5e787b40348bfef01da0b0ca5a03d9dc9b05",
    "id": "0102-crater-tubesince2"
-  },
-  {
-   "at": "2027-01-02T20:49:50Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 120,
-   "ok": 22,
-   "total": 22,
-   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "e004ddce31f696365285b84ea4b8970ac8933bb7",
-   "id": "0102-lip-edge22"
-  },
-  {
-   "at": "2027-01-02T20:49:26Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 238,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-landing ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "4e0b1f43ce2a5191706e1a96547daed3132e73a2",
-   "id": "0102-white-check9"
   }
  ]
 }
