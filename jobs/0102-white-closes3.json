@@ -1,0 +1,97 @@
+{
+ "note": "Upright edge in the landing white at Carrapateira: corner commit off and on, newest state, cure",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "e6a3d26353a07c1e124d763158cd056b42ecea4f",
+   "keep": true,
+   "name": "translate-off"
+  },
+  {
+   "type": "translate",
+   "build": "38b5982cf43d90d81eddb5c83a4d43249dd34626",
+   "keep": true,
+   "name": "translate-on"
+  },
+  {
+   "type": "translate",
+   "build": "34a466e3a605825345f4c7f9ba43990cfb1d9966",
+   "keep": true,
+   "name": "translate-now9"
+  },
+  {
+   "type": "translate",
+   "build": "83336fbd7eeeb59da42647fadf0c3b11704ef95c",
+   "keep": true,
+   "name": "translate-closes"
+  },
+  {
+   "route": "carrapateira-left?h=9&life=1&fix=92,38,1,1355.9,5.03&eye=front",
+   "clock": "2027-01-01T09:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "film": {
+    "frames": 39,
+    "step": 50,
+    "keep": true
+   },
+   "build": "e6a3d26353a07c1e124d763158cd056b42ecea4f",
+   "name": "off-carr",
+   "out": "off/carr.png"
+  },
+  {
+   "route": "carrapateira-left?h=9&life=1&fix=92,38,1,1355.9,5.03&eye=front",
+   "clock": "2027-01-01T09:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "film": {
+    "frames": 39,
+    "step": 50,
+    "keep": true
+   },
+   "build": "38b5982cf43d90d81eddb5c83a4d43249dd34626",
+   "name": "on-carr",
+   "out": "on/carr.png"
+  },
+  {
+   "route": "carrapateira-left?h=9&life=1&fix=92,38,1,1355.9,5.03&eye=front",
+   "clock": "2027-01-01T09:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "film": {
+    "frames": 39,
+    "step": 50,
+    "keep": true
+   },
+   "build": "34a466e3a605825345f4c7f9ba43990cfb1d9966",
+   "name": "now9-carr",
+   "out": "now9/carr.png"
+  },
+  {
+   "route": "carrapateira-left?h=9&life=1&fix=92,38,1,1355.9,5.03&eye=front",
+   "clock": "2027-01-01T09:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "film": {
+    "frames": 39,
+    "step": 50,
+    "keep": true
+   },
+   "build": "83336fbd7eeeb59da42647fadf0c3b11704ef95c",
+   "name": "closes-carr",
+   "out": "closes/carr.png"
+  }
+ ]
+}
