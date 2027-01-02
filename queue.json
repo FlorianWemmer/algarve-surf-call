@@ -1,44 +1,24 @@
 {
- "updated": "2027-01-02T12:52:57Z",
+ "updated": "2027-01-02T12:53:34Z",
  "disk_free_gb": 173,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T12:52:57Z",
+   "beat": "2027-01-02T12:53:34Z",
    "free_gb": 173,
-   "gpu_now": 50,
-   "gpu_10min": 41,
+   "gpu_now": 49,
+   "gpu_10min": 40,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-closeout-check6",
-   "since": "2027-01-02T12:50:00Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-farm-crater5",
-   "since": "2027-01-02T12:50:00Z",
-   "stage": "pictures",
-   "done": 20,
-   "total": 20,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-foam-through2",
    "since": "2027-01-02T12:50:00Z",
    "stage": "pictures",
-   "done": 26,
+   "done": 31,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -48,36 +28,34 @@
    "id": "0102-lip-slabclose",
    "since": "2027-01-02T12:50:00Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 8,
    "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-one-sheet-cut1",
+   "since": "2027-01-02T12:53:16Z",
+   "stage": "pictures",
+   "done": 3,
+   "total": 19,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-t11",
+   "since": "2027-01-02T12:53:30Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 33,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-one-sheet-cut1",
-   "kind": "other",
-   "total": 18,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-sealight-t11",
-   "kind": "pictures",
-   "total": 33,
-   "pictures": 31,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-veil-base",
    "kind": "pictures",
@@ -115,7 +93,7 @@
  "uploading": [
   {
    "id": "0102-closeout-above5",
-   "up": 16,
+   "up": 25,
    "parts": 39,
    "worker": "mac-metal-ae13"
   },
@@ -232,9 +210,45 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-farm-crater5",
+   "up": 0,
+   "parts": 21,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-check6",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T12:53:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 210,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-closeout-check6"
+  },
+  {
+   "at": "2027-01-02T12:53:27Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 206,
+   "ok": 20,
+   "total": 20,
+   "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 12.5 s",
+   "failed": null,
+   "parts": 21,
+   "uploaded": false,
+   "id": "0102-farm-crater5"
+  },
   {
    "at": "2027-01-02T12:50:53Z",
    "worker": "mac-metal-ae13",
@@ -708,32 +722,6 @@
    "uploaded": true,
    "commit": "28135787e898c2614d4346c8c0aa82dc85d81b19",
    "id": "0102-closeout-above4"
-  },
-  {
-   "at": "2027-01-02T12:20:41Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 122,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "35934e7f44ea135b4774e6f77c15f9a712c0cf24",
-   "id": "0102-closeout-check4"
-  },
-  {
-   "at": "2027-01-02T12:19:38Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 86,
-   "ok": 12,
-   "total": 12,
-   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s",
-   "failed": null,
-   "parts": 9,
-   "uploaded": true,
-   "commit": "200f614c222e43340708cd18d16be27ce0779363",
-   "id": "0102-camera-wave0"
   }
  ]
 }
