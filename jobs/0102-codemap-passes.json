@@ -1,0 +1,5 @@
+{"note":"codemap: GPU time per pass with the lip, the heap, both or the sea hidden","jobs":[
+{"build":"dc9a876694b0e938558a421c86723bffe3461cea","name":"all","out":"all.png","route":"arrifana?h=11","clock":"2026-12-31T11:00","size":"390x844","dpr":3,"frames":400,"step":16.67,"trace":true,"raw":"only","exclusive":true},
+{"build":"dc9a876694b0e938558a421c86723bffe3461cea","name":"nolip","out":"nolip.png","route":"arrifana?h=11","clock":"2026-12-31T11:00","size":"390x844","dpr":3,"frames":400,"step":16.67,"trace":true,"raw":"only","exclusive":true,"hide":"lip"},
+{"build":"dc9a876694b0e938558a421c86723bffe3461cea","name":"noheap","out":"noheap.png","route":"arrifana?h=11","clock":"2026-12-31T11:00","size":"390x844","dpr":3,"frames":400,"step":16.67,"trace":true,"raw":"only","exclusive":true,"hide":"lip,heap"},
+{"build":"dc9a876694b0e938558a421c86723bffe3461cea","name":"nosea","out":"nosea.png","route":"arrifana?h=11","clock":"2026-12-31T11:00","size":"390x844","dpr":3,"frames":400,"step":16.67,"trace":true,"raw":"only","exclusive":true,"hide":"lip,heap,sea"}]}
