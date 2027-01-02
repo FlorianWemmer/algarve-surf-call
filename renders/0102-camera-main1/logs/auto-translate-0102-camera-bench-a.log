@@ -1,0 +1,12 @@
+50 programs, 1210 parts, 1136 KB
+ROUGH 50
+translate: a guess of 50 programs after 12.2 s, page and walk go on; 1 did not translate, the first: SystemExit: 148a6d6afe08c fragment: error[E30015]: undefined identifier
+  --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp8c6kbrfc/148a6d6afe08c.fragment.glsl:95:31
+52 programs, 1222 parts, 1142 KB
+ROUGH 52
+translate: a guess of 52 programs after 72.1 s, page and walk go on; 1 did not translate, the first: SystemExit: 148a6d6afe08c fragment: error[E30015]: undefined identifier
+  --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp8c6kbrfc/148a6d6afe08c.fragment.glsl:95:31
+translate: 0 of the programs were in no guess
+translate: 52 programs collected in 79.8 s
+translate: 12 stages through slangc, 198 kept from before, 82.2 s in all
+52 programs, 1222 parts, 1142 KB

@@ -1,0 +1,29 @@
+[22:26:58] 7 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-main1
+[22:26:58] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:26:58] start auto-translate-0102-camera-bench-a (translate 8417308a17c0)
+[22:27:00] build 8417308a17c0 (origin/gpu/0102-camera-bench-a): page
+[22:28:07] auto-translate-0102-camera-bench-a: pictures go on with a guess of 50 programs, each is checked against the translation
+[22:28:08] start main-arrifana (render 8417308a17c0)
+[22:28:16] not yet: main-arrifana lacks a shader of the guess, taken again
+[22:29:07] auto-translate-0102-camera-bench-a: pictures go on with a guess of 52 programs, each is checked against the translation
+[22:29:14] start main-arrifana-point (render 8417308a17c0)
+[22:29:17] start main-castelejo (render 8417308a17c0)
+[22:29:18] done auto-translate-0102-camera-bench-a 83.3s (1/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:29:23] start main-arrifana (render 8417308a17c0)
+[22:29:24] start main-tonel (render 8417308a17c0)
+[22:29:25] start main-zavial-point (render 8417308a17c0)
+[22:29:31] taken main-arrifana-point 17s, counts when the translation has its 41 programs
+[22:29:31] done main-arrifana-point 17s (2/7)
+[22:29:31] 8417308a17c0: 1 pictures of the guess count
+[22:29:32] start main-amado (render 8417308a17c0)
+[22:29:41] taken main-castelejo 24.1s, counts when the translation has its 41 programs
+[22:29:41] done main-castelejo 24.1s (3/7)
+[22:29:41] 8417308a17c0: 1 pictures of the guess count
+[22:30:00] done main-zavial-point 35.1s (4/7)
+[22:30:02] done main-tonel 37.8s (5/7)
+[22:30:03] done main-amado 31s (6/7)
+[22:30:04] done main-arrifana 40.8s (7/7)
+[22:30:08] metrics.js: 6 pictures in 2.43 s: /Users/flo/surf-gpu-work/out/0102-camera-main1/metrics.json
+[22:30:34] sheet.js: sheets in 24.1 s
+[22:30:34] films: every tenth frame kept, 18 removed
+[22:30:34] 7 of 7 ok in 217 s: /Users/flo/surf-gpu-work/out/0102-camera-main1/results.json
