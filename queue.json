@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T11:49:17Z",
- "disk_free_gb": 198,
+ "updated": "2027-01-02T11:49:50Z",
+ "disk_free_gb": 199,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T11:49:17Z",
-   "free_gb": 198,
-   "gpu_now": 50,
+   "beat": "2027-01-02T11:49:50Z",
+   "free_gb": 199,
+   "gpu_now": 47,
    "gpu_10min": 53,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "0102-sealight-try5",
    "since": "2027-01-02T11:45:25Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 38,
    "total": 38,
    "large": false,
@@ -28,7 +28,7 @@
    "id": "0102-wedge-judge-main",
    "since": "2027-01-02T11:46:22Z",
    "stage": "pictures",
-   "done": 27,
+   "done": 48,
    "total": 53,
    "large": false,
    "exclusive": false,
@@ -37,7 +37,7 @@
   {
    "id": "0102-camera-try6",
    "since": "2027-01-02T11:47:47Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 14,
    "total": 14,
    "large": false,
@@ -48,7 +48,7 @@
    "id": "0102-closeout-before-biggest",
    "since": "2027-01-02T11:48:27Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 6,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -57,8 +57,8 @@
   {
    "id": "0102-foam-edge-film",
    "since": "2027-01-02T11:48:30Z",
-   "stage": "pictures",
-   "done": 3,
+   "stage": "commit",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
