@@ -1,0 +1,46 @@
+{
+ "note": "How fast the contact runs along the crest, and how fast the landing's white follows",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "741e6aa5303ec9d0d25864da458dd41692c4276b",
+   "keep": true,
+   "name": "translate-speed"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "741e6aa5303ec9d0d25864da458dd41692c4276b",
+   "name": "side",
+   "out": "side.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 24,
+    "step": 40,
+    "keep": true
+   },
+   "build": "741e6aa5303ec9d0d25864da458dd41692c4276b",
+   "name": "front",
+   "out": "front.png"
+  }
+ ]
+}
