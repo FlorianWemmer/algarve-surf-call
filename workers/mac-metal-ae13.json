@@ -2,64 +2,31 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T22:32:33Z",
+ "beat": "2027-01-02T22:33:09Z",
  "free_gb": 152,
- "gpu_now": 0,
- "gpu_10min": 42,
+ "gpu_now": 12,
+ "gpu_10min": 39,
  "hold": null,
  "running": [
   {
-   "id": "0102-body-cut4",
-   "since": "2027-01-02T22:26:16Z",
-   "stage": "shaders",
-   "done": 14,
-   "total": 14,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-body-falls3",
-   "since": "2027-01-02T22:26:16Z",
-   "stage": "shaders",
-   "done": 30,
-   "total": 30,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-body-page3",
-   "since": "2027-01-02T22:26:16Z",
-   "stage": "shaders",
-   "done": 15,
-   "total": 15,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-strip-152",
-   "since": "2027-01-02T22:29:59Z",
-   "stage": "shaders",
-   "done": 18,
-   "total": 18,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-card7",
-   "since": "2027-01-02T22:30:36Z",
+   "id": "0102-strip-153",
+   "since": "2027-01-02T22:32:56Z",
    "stage": "pictures",
-   "done": 4,
-   "total": 9,
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-open2",
+   "since": "2027-01-02T22:33:02Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "0102-camera-open1",
-   "up": 0,
-   "parts": 1
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
