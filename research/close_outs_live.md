@@ -80,6 +80,7 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | 2 Jan, 12:50-12:52 | Arrifana (blind), the stream stalled after 76 s; one set closed, the rest unclear; not logged as a count | 2.0 m, falling | - | 5 | 1 | 0 | 4 | 41-46% |
 | 2 Jan, 12:54-12:57 | Luz (blind), shore break, two short dumps and two small peels; nobody in | 2.0 m, falling | 0.7 | 6 | 0 | 2 | 4 | 8% |
 | 2 Jan, 12:57-12:59 | Meia Praia (blind), shore break onto the sand only: the second kind | 2.0 m, falling | 0.4 | 4 | 3 | 0 | 1 | 4% |
+| **2 Jan, 14:58-15:03** | **Arrifana (blind), planned look: the swell came at 13 s (watch.js 13.5-14 s), not the short period planned; the five closed were sets, 60-170 m white in 2-4 s; the open ones held a shoulder 4-5 s; camera panned four times; size not judged (no rider standing)** | 1.6 m, falling | - | 13 | 5 | 5 | 3 | 60% |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
 
@@ -125,9 +126,19 @@ Open at high tide, closed from mid tide falling through low and back up to mid. 
 
 Extra looks: 07:45, rising to high, 6 of 7; 10:40, falling, 2 of 6; 16:40, rising, 3 of 5 (we said 59%). High tide was the worst hour today, while on 31 December it was the only open one. The tide shape of the limit (low worst, mid best) fits neither day. Both days say more about size and swell than about the tide: today bigger and longer at high tide, yesterday a long pulse arriving from midday. The mid-tide look gave no count, so the question stays open. Arrifana now has 17 counted looks on 4 days; the rule above wants 5 days, so nothing changes before tomorrow evening.
 
+**2 January, the planned short-period look** (Arrifana 15:00, blind, live):
+
+| Look | Tide | Swell | Closed of clear | Said |
+|---|---|---|---|---|
+| 31 Dec 14:58 | 1.3 m, just after low | 2.6 m, 16 s, 329°, wind across | 10 of 10 | 47% |
+| 2 Jan 14:58 | 1.6 m, falling, low at 16:40 | 3.3 m, 13 s, 320°, wind onshore | 5 of 10 | 60% |
+
+The short period did not come: on 29 December the forecast had 1.9 m at 11 s for this hour, the day brought 3.3 m at 13 s, and on the water watch.js measured 13.5-14 s, as on 31 December (14 s). So this look does not test the period term. Same hour, the same period on the water, half as many closed: 31 December had a new long pulse arriving, today the swell was steady. 5 of 10 fits 60% about as well as 35% (likelihood 0.20 against 0.15), so nothing changes. Arrifana has 18 counted looks on 5 days; whether each tide was seen on 3 days is checked in the evening review.
+
 ## Same day: a test written down on 31 December 2026, evening, before the data
 After three looks that saw Arrifana closing (26 of 28 clear waves), the page still said 47% for 17:00. Two choices hold it back: `DAY_SD` 0.15 in `engine/learn.py` (how far one day may move the limit) and `DAY_HALF` 3 h in `engine/model.py` (how fast it fades).
 - **Candidate:** `DAY_SD` 0.35, nothing else changed.
 - **Judged on:** every counted live look from 1 January 2027 on that has, the same day and at the same beach, an earlier counted look that closed out (`learn.closed_out`). Each is predicted from the earlier looks of that day only, with 0.15 and with 0.35. Score: the binomial log-likelihood of its clear waves (closed of closed plus open), with the same `ALIKE` discount as the learning.
 - **Decided** after at least 8 such looks on at least 3 days: 0.35 goes in if its total is better and it is better on at least two of three days, otherwise 0.15 stays. 29 to 31 December found the idea and do not count.
 - **Tally, 1 January:** 4 such looks on 1 day, all Arrifana after the closing one at 07:45: 09:00, 10:40, 15:00 and 16:40. Not scored until the sample is complete.
+- **Tally, 2 January, 15:00:** none new; the 12:50 look gave no count, so no earlier closed-out look that day.
