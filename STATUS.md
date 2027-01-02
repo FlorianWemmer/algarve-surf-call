@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 01:00 | 126 GB | 42 %, 54 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 01:00 | 125 GB | 62 %, 54 % | working |
 
 ## Running (5)
 
 - **000-0-1-0050-field-rhythm2** 87 of 87 LARGE, pictures, since 00:48, mac-metal-ae13
-- **000-0-1-0041-rise-early** 4 of 28, pictures, since 00:55, mac-metal-ae13
-- **000-0053-aerial-foot** 20 of 120 LARGE, pictures, since 00:55, mac-metal-ae13
+- **000-0-1-0041-rise-early** 10 of 28, pictures, since 00:55, mac-metal-ae13
+- **000-0053-aerial-foot** 23 of 120 LARGE, pictures, since 00:55, mac-metal-ae13
 - **000-0-1-0056-lip-clock** 39 of 40, pictures, since 00:56, mac-metal-ae13
 - **000-0-1-0058-tube-slabcav** 3 of 5, pictures, since 00:59, mac-metal-ae13
 

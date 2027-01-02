@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T01:00:12Z",
- "free_gb": 126,
- "gpu_now": 42,
+ "beat": "2027-01-02T01:00:45Z",
+ "free_gb": 125,
+ "gpu_now": 62,
  "gpu_10min": 54,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "000-0-1-0041-rise-early",
    "since": "2027-01-02T00:55:23Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 10,
    "total": 28,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "000-0053-aerial-foot",
    "since": "2027-01-02T00:55:25Z",
    "stage": "pictures",
-   "done": 20,
+   "done": 23,
    "total": 120,
    "large": true,
    "exclusive": false
