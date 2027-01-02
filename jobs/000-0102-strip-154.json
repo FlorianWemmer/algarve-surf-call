@@ -1,0 +1,139 @@
+{
+ "note": "Strip: Bordeira as the page opens, with and without the repair",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tline-b",
+   "build": "origin/gpu/0102-camera-line",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tline-a",
+   "build": "origin/gpu/0102-one-strip-line",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tnext-b",
+   "build": "origin/gpu/0102-one-body-next7",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tnext-a",
+   "build": "origin/gpu/0102-strip-seam",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tgap-b",
+   "build": "origin/gpu/0102-one-strip-gapnb",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tgap-a",
+   "build": "origin/gpu/0102-one-strip-gapna",
+   "keep": true
+  },
+  {
+   "name": "line-b",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "film/line-b.png",
+   "film": {
+    "frames": 10,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "name": "line-a",
+   "build": "origin/gpu/0102-one-strip-line",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "film/line-a.png",
+   "film": {
+    "frames": 10,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "name": "next-b",
+   "build": "origin/gpu/0102-one-body-next7",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "film/next-b.png",
+   "film": {
+    "frames": 10,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "name": "next-a",
+   "build": "origin/gpu/0102-strip-seam",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "film/next-a.png",
+   "film": {
+    "frames": 10,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "name": "gap-b",
+   "build": "origin/gpu/0102-one-strip-gapnb",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "film/gap-b.png",
+   "film": {
+    "frames": 10,
+    "step": 16,
+    "keep": true
+   },
+   "hide": "sky,land,heap,spray,riders,people"
+  },
+  {
+   "name": "gap-a",
+   "build": "origin/gpu/0102-one-strip-gapna",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "film/gap-a.png",
+   "film": {
+    "frames": 10,
+    "step": 16,
+    "keep": true
+   },
+   "hide": "sky,land,heap,spray,riders,people"
+  }
+ ]
+}
