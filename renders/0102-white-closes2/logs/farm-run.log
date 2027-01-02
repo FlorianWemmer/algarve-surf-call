@@ -1,0 +1,77 @@
+[21:03:09] 14 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-closes2
+[21:03:09] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:03:09] start translate-now9 (translate 34a466e3a605)
+[21:03:09] start translate-closes (translate 83336fbd7eee)
+[21:04:04] translate-now9: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:04:04] start now9-w22 (render 34a466e3a605)
+[21:04:04] start now9-amado (render 34a466e3a605)
+[21:04:09] start now9-zfront (render 34a466e3a605)
+[21:04:14] not yet: now9-amado lacks a shader of the guess, taken again
+[21:04:15] not yet: now9-w22 lacks a shader of the guess, taken again
+[21:04:15] start now9-afront (render 34a466e3a605)
+[21:04:17] start now9-tside (render 34a466e3a605)
+[21:04:18] translate-closes: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:04:20] not yet: now9-zfront lacks a shader of the guess, taken again
+[21:04:20] start closes-zfront (render 83336fbd7eee)
+[21:04:28] not yet: now9-afront lacks a shader of the guess, taken again
+[21:04:30] start closes-afront (render 83336fbd7eee)
+[21:04:30] not yet: now9-tside lacks a shader of the guess, taken again
+[21:04:30] start closes-tside (render 83336fbd7eee)
+[21:04:33] not yet: closes-zfront lacks a shader of the guess, taken again
+[21:04:33] start closes-w22 (render 83336fbd7eee)
+[21:04:37] not yet: closes-tside lacks a shader of the guess, taken again
+[21:04:40] not yet: closes-afront lacks a shader of the guess, taken again
+[21:04:40] start closes-amado (render 83336fbd7eee)
+[21:04:44] not yet: closes-w22 lacks a shader of the guess, taken again
+[21:04:47] translate-closes: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:04:47] start closes-w22 (render 83336fbd7eee)
+[21:04:47] start closes-afront (render 83336fbd7eee)
+[21:04:53] taken closes-amado 12.9s, counts when the translation has its 45 programs
+[21:04:53] start closes-z187 (render 83336fbd7eee)
+[21:04:54] start closes-tside (render 83336fbd7eee)
+[21:05:00] taken closes-z187 6.2s, counts when the translation has its 45 programs
+[21:05:01] start closes-zfront (render 83336fbd7eee)
+[21:05:02] done translate-closes 49.7s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:05:02] done closes-amado 12.9s (2/14)
+[21:05:02] done closes-z187 6.2s (3/14)
+[21:05:02] 83336fbd7eee: 2 pictures of the guess count
+[21:05:02] taken closes-w22 15.5s, counts when the translation has its 45 programs
+[21:05:02] done closes-w22 15.5s (4/14)
+[21:05:02] 83336fbd7eee: 1 pictures of the guess count
+[21:05:02] taken closes-afront 15.6s, counts when the translation has its 45 programs
+[21:05:02] done closes-afront 15.6s (5/14)
+[21:05:02] 83336fbd7eee: 1 pictures of the guess count
+[21:05:10] taken closes-tside 15.3s, counts when the translation has its 45 programs
+[21:05:10] done closes-tside 15.3s (6/14)
+[21:05:10] 83336fbd7eee: 1 pictures of the guess count
+[21:05:14] taken closes-zfront 13.3s, counts when the translation has its 45 programs
+[21:05:14] done closes-zfront 13.3s (7/14)
+[21:05:14] 83336fbd7eee: 1 pictures of the guess count
+[21:05:38] translate-now9: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:05:38] start now9-tside (render 34a466e3a605)
+[21:05:38] start now9-afront (render 34a466e3a605)
+[21:05:42] start now9-zfront (render 34a466e3a605)
+[21:05:42] start now9-w22 (render 34a466e3a605)
+[21:05:47] taken now9-afront 9.7s, counts when the translation has its 45 programs
+[21:05:48] taken now9-tside 10.6s, counts when the translation has its 45 programs
+[21:05:48] start now9-amado (render 34a466e3a605)
+[21:05:50] start now9-z187 (render 34a466e3a605)
+[21:05:50] taken now9-zfront 8.7s, counts when the translation has its 45 programs
+[21:05:50] done translate-now9 112.1s (8/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:05:50] done now9-afront 9.7s (9/14)
+[21:05:50] done now9-tside 10.6s (10/14)
+[21:05:50] done now9-zfront 8.7s (11/14)
+[21:05:50] 34a466e3a605: 3 pictures of the guess count
+[21:05:53] taken now9-w22 10.6s, counts when the translation has its 45 programs
+[21:05:53] done now9-w22 10.6s (12/14)
+[21:05:53] 34a466e3a605: 1 pictures of the guess count
+[21:06:01] taken now9-amado 13.2s, counts when the translation has its 45 programs
+[21:06:01] done now9-amado 13.2s (13/14)
+[21:06:01] 34a466e3a605: 1 pictures of the guess count
+[21:06:05] taken now9-z187 15.1s, counts when the translation has its 45 programs
+[21:06:05] done now9-z187 15.1s (14/14)
+[21:06:05] 34a466e3a605: 1 pictures of the guess count
+[21:06:34] metrics.js: 12 pictures in 26.88 s: /Users/flo/surf-gpu-work/out/0102-white-closes2/metrics.json
+[21:06:43] sheet.js: sheets in 6.8 s
+[21:06:50] lossless.js: 24 pictures (0 as differences) 38.9 -> 16.5 MB (42.5 %), pixels checked, in 7.3 s
+[21:06:51] 14 of 14 ok in 223 s: /Users/flo/surf-gpu-work/out/0102-white-closes2/results.json

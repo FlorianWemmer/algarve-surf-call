@@ -1,0 +1,2 @@
+145 pictures (116 MB) are on the machine that made them, in out/0102-white-closes2, and not on this branch: GitHub's size quota.
+`farm.py send 0102-white-closes2` there sends them up, as does "upload": true in a job file.

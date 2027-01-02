@@ -1,0 +1,173 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "now9/w22.film/no-surf.png": {
+   "file": "now9/w22.film/no-surf.webp",
+   "base": null,
+   "pixels": "9f26bf5b1fdd79d3",
+   "bytes": 742166,
+   "png": 1661787
+  },
+  "now9/w22.film/no-water.png": {
+   "file": "now9/w22.film/no-water.webp",
+   "base": null,
+   "pixels": "12e8c10aefd7b9a9",
+   "bytes": 737612,
+   "png": 1657164
+  },
+  "now9/amado.film/no-surf.png": {
+   "file": "now9/amado.film/no-surf.webp",
+   "base": null,
+   "pixels": "48d9f42abd889d14",
+   "bytes": 688902,
+   "png": 1587294
+  },
+  "now9/amado.film/no-water.png": {
+   "file": "now9/amado.film/no-water.webp",
+   "base": null,
+   "pixels": "64e91ad1b8e5c3e6",
+   "bytes": 677804,
+   "png": 1568799
+  },
+  "now9/zfront.film/no-surf.png": {
+   "file": "now9/zfront.film/no-surf.webp",
+   "base": null,
+   "pixels": "a190ec3bfcabd6bf",
+   "bytes": 588152,
+   "png": 1519607
+  },
+  "now9/zfront.film/no-water.png": {
+   "file": "now9/zfront.film/no-water.webp",
+   "base": null,
+   "pixels": "932f615c5245d259",
+   "bytes": 648918,
+   "png": 1534441
+  },
+  "now9/afront.film/no-surf.png": {
+   "file": "now9/afront.film/no-surf.webp",
+   "base": null,
+   "pixels": "6d7a3a860c159a40",
+   "bytes": 552442,
+   "png": 1527137
+  },
+  "now9/afront.film/no-water.png": {
+   "file": "now9/afront.film/no-water.webp",
+   "base": null,
+   "pixels": "ff7d41991208ce65",
+   "bytes": 629766,
+   "png": 1527520
+  },
+  "now9/tside.film/no-surf.png": {
+   "file": "now9/tside.film/no-surf.webp",
+   "base": null,
+   "pixels": "5b2fcfb6e96592b5",
+   "bytes": 762250,
+   "png": 1698303
+  },
+  "now9/tside.film/no-water.png": {
+   "file": "now9/tside.film/no-water.webp",
+   "base": null,
+   "pixels": "1b3fccc8bf28db10",
+   "bytes": 756492,
+   "png": 1690103
+  },
+  "now9/z187.film/no-surf.png": {
+   "file": "now9/z187.film/no-surf.webp",
+   "base": null,
+   "pixels": "67a4af0e4e599954",
+   "bytes": 739138,
+   "png": 1746817
+  },
+  "now9/z187.film/no-water.png": {
+   "file": "now9/z187.film/no-water.webp",
+   "base": null,
+   "pixels": "fef0f9e75043cb3b",
+   "bytes": 731044,
+   "png": 1720023
+  },
+  "closes/w22.film/no-surf.png": {
+   "file": "closes/w22.film/no-surf.webp",
+   "base": null,
+   "pixels": "9f26bf5b1fdd79d3",
+   "bytes": 742166,
+   "png": 1661787
+  },
+  "closes/w22.film/no-water.png": {
+   "file": "closes/w22.film/no-water.webp",
+   "base": null,
+   "pixels": "12e8c10aefd7b9a9",
+   "bytes": 737612,
+   "png": 1657164
+  },
+  "closes/amado.film/no-surf.png": {
+   "file": "closes/amado.film/no-surf.webp",
+   "base": null,
+   "pixels": "48d9f42abd889d14",
+   "bytes": 688902,
+   "png": 1587294
+  },
+  "closes/amado.film/no-water.png": {
+   "file": "closes/amado.film/no-water.webp",
+   "base": null,
+   "pixels": "64e91ad1b8e5c3e6",
+   "bytes": 677804,
+   "png": 1568799
+  },
+  "closes/zfront.film/no-surf.png": {
+   "file": "closes/zfront.film/no-surf.webp",
+   "base": null,
+   "pixels": "a190ec3bfcabd6bf",
+   "bytes": 588152,
+   "png": 1519607
+  },
+  "closes/zfront.film/no-water.png": {
+   "file": "closes/zfront.film/no-water.webp",
+   "base": null,
+   "pixels": "932f615c5245d259",
+   "bytes": 648918,
+   "png": 1534441
+  },
+  "closes/afront.film/no-surf.png": {
+   "file": "closes/afront.film/no-surf.webp",
+   "base": null,
+   "pixels": "6d7a3a860c159a40",
+   "bytes": 552442,
+   "png": 1527137
+  },
+  "closes/afront.film/no-water.png": {
+   "file": "closes/afront.film/no-water.webp",
+   "base": null,
+   "pixels": "ff7d41991208ce65",
+   "bytes": 629766,
+   "png": 1527520
+  },
+  "closes/tside.film/no-surf.png": {
+   "file": "closes/tside.film/no-surf.webp",
+   "base": null,
+   "pixels": "5b2fcfb6e96592b5",
+   "bytes": 762250,
+   "png": 1698303
+  },
+  "closes/tside.film/no-water.png": {
+   "file": "closes/tside.film/no-water.webp",
+   "base": null,
+   "pixels": "1b3fccc8bf28db10",
+   "bytes": 756492,
+   "png": 1690103
+  },
+  "closes/z187.film/no-surf.png": {
+   "file": "closes/z187.film/no-surf.webp",
+   "base": null,
+   "pixels": "67a4af0e4e599954",
+   "bytes": 739138,
+   "png": 1746817
+  },
+  "closes/z187.film/no-water.png": {
+   "file": "closes/z187.film/no-water.webp",
+   "base": null,
+   "pixels": "fef0f9e75043cb3b",
+   "bytes": 731044,
+   "png": 1720023
+  }
+ }
+}
