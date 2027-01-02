@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T19:02:07Z",
+ "updated": "2027-01-02T19:02:41Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:02:07Z",
+   "beat": "2027-01-02T19:02:41Z",
    "free_gb": 167,
-   "gpu_now": 34,
-   "gpu_10min": 34,
+   "gpu_now": 12,
+   "gpu_10min": 33,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "0102-white-seven1",
    "since": "2027-01-02T18:59:53Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 9,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-lip-edge5",
    "since": "2027-01-02T19:01:24Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 20,
    "large": false,
    "exclusive": false,
@@ -65,15 +65,20 @@
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [
+ "waiting": [
   {
-   "id": "0102-veil-stay1",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
+   "id": "0102-smooth-rim1",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 10,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T19:02:07Z",
@@ -84,8 +89,9 @@
    "result": "38/38 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "7334c37566cabc01c8b96bef70a3624d99f876e6",
    "id": "0102-veil-stay1"
   },
   {
