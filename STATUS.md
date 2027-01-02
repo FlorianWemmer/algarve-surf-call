@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 15:23 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:24 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:23 | 179 GB | 63 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:24 | 179 GB | 49 %, 38 % | working |
 
 ## Running (5)
 
 - **0102-wedge-one-white2** 18 of 18, commit, since 15:19, mac-metal-ae13
 - **0102-sealight-lichen-final** 3 of 3, checks, since 15:21, mac-metal-ae13
-- **0102-veil-gate3** 29 of 61, pictures, since 15:22, mac-metal-ae13
-- **0102-strip-holes5** 12 of 12, shaders, since 15:22, mac-metal-ae13
-- **0102-veil-real** 2 of 5, pictures, since 15:23, mac-metal-ae13
+- **0102-veil-gate3** 61 of 61, pictures, since 15:22, mac-metal-ae13
+- **0102-veil-real** 4 of 5, pictures, since 15:23, mac-metal-ae13
+- **0102-crater-eyes3** 0 of 3, pictures, since 15:24, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -21,7 +21,7 @@ Nothing.
 
 ## Pictures going up
 
-- 000-0102-white-order2: 0 of 95 parts
+- 000-0102-white-order2: 10 of 95 parts
 - 0102-crater-body7: 5 of 32 parts
 - 0102-sealight-lichen1: 0 of 1 parts
 - 0102-one-white14: 0 of 21 parts
@@ -88,12 +88,14 @@ Nothing.
 - 0102-striplip-17: 0 of 17 parts
 - 0102-crater-eyes1: 0 of 1 parts
 - 0102-power-bed: 0 of 2 parts
+- 0102-strip-holes5: 0 of 12 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-strip-holes5 | 01-02 15:24 | 81 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | not yet |
 | 000-0102-white-order2 | 01-02 15:23 | 4 min | 35/35 ok, JOBS 5, adapter apple/metal-3, render mean 8.6 s | not yet |
 | 0102-striplip-17 | 01-02 15:23 | 76 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | not yet |
 | 0102-power-bed | 01-02 15:23 | 52 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s | not yet |
@@ -103,4 +105,3 @@ Nothing.
 | 0102-closeout-meet-still | 01-02 15:21 | 71 s | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 4.1 s | not yet |
 | 0102-veil-check3 | 01-02 15:21 | 0 s | withdrawn before it started | not yet |
 | 000-0102-white-gate6 | 01-02 15:20 | 94 s | 37/37 ok, JOBS 5, adapter apple/metal-3, render mean 4.3 s | yes |
-| 000-0102-strip-30 | 01-02 15:19 | 50 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | yes |

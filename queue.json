@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T15:23:58Z",
+ "updated": "2027-01-02T15:24:34Z",
  "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:23:58Z",
+   "beat": "2027-01-02T15:24:34Z",
    "free_gb": 179,
-   "gpu_now": 63,
+   "gpu_now": 49,
    "gpu_10min": 38,
    "hold": null
   }
@@ -38,18 +38,8 @@
    "id": "0102-veil-gate3",
    "since": "2027-01-02T15:22:54Z",
    "stage": "pictures",
-   "done": 29,
+   "done": 61,
    "total": 61,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-strip-holes5",
-   "since": "2027-01-02T15:22:54Z",
-   "stage": "shaders",
-   "done": 12,
-   "total": 12,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -58,8 +48,18 @@
    "id": "0102-veil-real",
    "since": "2027-01-02T15:23:04Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 4,
    "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-eyes3",
+   "since": "2027-01-02T15:24:03Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -69,7 +69,7 @@
  "uploading": [
   {
    "id": "000-0102-white-order2",
-   "up": 0,
+   "up": 10,
    "parts": 95,
    "worker": "mac-metal-ae13"
   },
@@ -470,6 +470,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-strip-holes5",
+   "up": 0,
+   "parts": 12,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -477,6 +483,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T15:24:15Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 81,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s",
+   "failed": null,
+   "parts": 12,
+   "uploaded": false,
+   "id": "0102-strip-holes5"
+  },
   {
    "at": "2027-01-02T15:23:41Z",
    "worker": "mac-metal-ae13",
@@ -955,18 +973,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-sealight-dark4"
-  },
-  {
-   "at": "2027-01-02T15:06:55Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 0,
-   "ok": 0,
-   "total": 3,
-   "result": "withdrawn",
-   "failed": "withdrawn before it started",
-   "parts": 0,
-   "uploaded": false,
-   "id": "0102-white-film4"
   }
  ]
 }
