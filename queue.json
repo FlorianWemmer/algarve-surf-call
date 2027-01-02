@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T13:40:39Z",
- "disk_free_gb": 207,
+ "updated": "2027-01-02T13:41:12Z",
+ "disk_free_gb": 206,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:32:27Z",
-   "beat": "2027-01-02T13:40:39Z",
-   "free_gb": 207,
-   "gpu_now": 0,
+   "beat": "2027-01-02T13:41:12Z",
+   "free_gb": 206,
+   "gpu_now": 43,
    "gpu_10min": 33,
    "hold": null
   }
@@ -28,8 +28,28 @@
    "id": "0102-one-white1",
    "since": "2027-01-02T13:40:35Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-8",
+   "since": "2027-01-02T13:40:42Z",
+   "stage": "pictures",
+   "done": 6,
+   "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-shade-e4",
+   "since": "2027-01-02T13:40:51Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
