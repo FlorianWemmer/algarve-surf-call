@@ -2323,13 +2323,19 @@ function finish(T,renderer,fine) {
   // Mean log brightness of the water (what lies under 1.5 to 4 m), or of the whole picture with little in view.
   // Looks at 16 x 16 points, all of them for a first picture, then 16 with each, one in every row and column.
   // x: the result. yzw: running means of all, of the water and of its share, in full floats: half ones lose small steps.
-  const meter=pass(sounding+`
+  const meter=pass('uniform float hidden;'+sounding+`
     void main(){
       vec3 sum=vec3(0.);
       int rounds=keep>0. ? 1 : 16;
       for(int j=0;j<rounds;j++) for(int i=0;i<16;i++){
         vec2 p=(vec2(float(i),mod(float(7*i+j)+seed,16.))+.5)/16.;
-        float l=textureLod(glare,p,4.).a, w=0., d=texelFetch(depths,pixelAt(p),0).r;
+        float d=texelFetch(depths,pixelAt(p),0).r, w=0., l;
+        // Behind the forecast nothing is drawn: the water right above it stands for what lies there, and goes on getting
+        // darker towards the eye as it does there.
+        float under=d<.0001 ? hidden-p.y : 0.;
+        if(under>0.){ p.y=hidden; d=texelFetch(depths,pixelAt(p),0).r; }
+        l=textureLod(glare,p,4.).a;
+        if(under>0.) l-=.7*min(under,.2)/.12*clamp(textureLod(glare,p+vec2(0.,.12),4.).a-l,0.,.4);
         if(occlusion>0. && d<1.){
           vec4 q=unproject*vec4(2.*vec3(p,d)-1.,1.);
           w=1.-smoothstep(1.5,4.,dot(upward.xyz,q.xyz/q.w)+upward.w);
@@ -2338,7 +2344,7 @@ function finish(T,renderer,fine) {
       }
       sum=mix(sum/float(16*rounds),texelFetch(light,ivec2(0),0).gba,keep);
       gl_FragColor=vec4(mix(sum.x,sum.y/max(sum.z,1.e-4),smoothstep(.03,.12,sum.z)),sum);
-    }`), meters=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type:T.FloatType,depthBuffer:false}));
+    }`), hidden=meter.uniforms.hidden={value:0}, meters=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type:T.FloatType,depthBuffer:false}));
   let metered=0, filmed={};
   // Grading: upscale, occlusion, glare, white balance, exposure, tone curve, motion blur, dither.
   const develop=pass(`
@@ -2475,9 +2481,10 @@ function finish(T,renderer,fine) {
       renderer.setRenderTarget(frame);
     },
     // keep: share of the last picture. view: the camera, or null for no occlusion. tint: hourLight().
-    // direct: share of the sun. calm: height in metres above which nothing moves. adapt: seconds. take: film shot.
-    end(grade,low,keep,cloud,view,tint,direct=0,calm=0,adapt=0,take=null) {
+    // direct: share of the sun. calm: height in metres above which nothing moves. adapt: seconds. take: film shot. top: of what the forecast hides, from 0 to 1.
+    end(grade,low,keep,cloud,view,tint,direct=0,calm=0,adapt=0,take=null,top=0) {
       renderer.finer=[1,1];
+      hidden.value=top+.04;
       develop.uniforms.grade.value=grade;
       const balance=develop.uniforms.balance.value.set(1,1,1);
       if (tint) {
@@ -9761,7 +9768,8 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
     const buffer = document.createElement('canvas');
     buffer.width=w;
     buffer.height=h;
-    const ctx=buffer.getContext('2d');
+    // Heights are read back at once. From the graphics card that waits for all the programs in the making.
+    const ctx=buffer.getContext('2d',{willReadFrequently:!!source});
     ctx.fillStyle=source ? '#000' : '#063548';
     ctx.fillRect(0,0,w,h);
     ctx.scale(w/(14*width),h/(14*height));
@@ -10707,6 +10715,25 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   sky.frustumCulled=false;
   scene.add(sky);
 
+  // On phones the forecast hides a fifth of the picture. There this stands before everything else, so that nothing is
+  // shaded in vain.
+  const cover=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:{place:{value:new T.Vector4()},tone:{value:new T.Vector3()}},
+    vertexShader:'uniform vec4 place;void main(){gl_Position=vec4(mix(place.xy,place.zw,.5*position.xy+.5),-.9999,1.);}',
+    fragmentShader:'uniform vec3 tone;void main(){gl_FragColor=vec4(tone,1.);}'}));
+  cover.name='cover';
+  cover.renderOrder=-2;
+  cover.frustumCulled=false;
+  scene.add(cover);
+  const covered=new T.Vector4();
+  // Only while the forecast lies still, and not at its round corners.
+  function conceal(w,h,wanted) {
+    const {left,right,top,bottom}=wanted && onScene('board') || {left:0,right:0,top:0,bottom:0}, {place,tone}=cover.material.uniforms;
+    place.value.set(2*(left+8)/w-1,1-2*(bottom-8)/h,2*(right-8)/w-1,1-2*(top+8)/h);
+    cover.visible=right>left && place.value.equals(covered);
+    covered.copy(place.value);
+    tone.value.set(.25,.40,.40).multiply(uniforms.sceneTint.value[0]);
+  }
+
   // Metres. Haze hides the sea further out, so the edge of the grid does not show.
   const horizon=34000;
   // Moves a box of the grid at rest to hold all that the shader makes of it: bay, orbit, height, and in onCrest() the mirror
@@ -11588,6 +11615,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       scene.background.setRGB(.025*tint.x,.16*tint.y,.218*tint.z);
       overview.detail.value=near;
       waterGroup.visible=near>0;
+      conceal(w,h,!volume && near===1 && !take && S.mode==='full');
       const rows=Math.round(canvas.height*share);
       const settled=near===1 && moving && shot.eye.distanceTo(camera.position)<1.e-3 && shot.turn.angleTo(camera.quaternion)<1.e-4;
       crisp+=((settled ? 1 : .4)-crisp)*Math.min(1,6*dt);
@@ -11692,7 +11720,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       const keep=moving && !flight && ticked>0 && ticked<.06 ? .45*Math.exp(-ticked/.036)*Math.exp(-swung*9) : 0;
       shot.time=uniforms.clock.value;
       shot.eye.copy(camera.position);
-      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value,2+1.6*uniforms.face.value,moving && (waterGroup.visible || preview) ? 1.5 : 0,take);
+      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value,2+1.6*uniforms.face.value,moving && (waterGroup.visible || preview) ? 1.5 : 0,take,cover.visible ? .5+.5*covered.w : 0);
       camera.updateProjectionMatrix();
       if (veil.left>0) {
         veil.mesh.material.uniforms.strength.value=smoothstep(veil.left/veil.length,0,1);
