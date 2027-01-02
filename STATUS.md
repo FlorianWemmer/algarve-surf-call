@@ -5,16 +5,17 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:51 | 184 GB | 0 %, 32 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:51 | 184 GB | 0 %, 31 % | working |
 
-## Running (4)
+## Running (5)
 
 - **0102-sealight-lichen3** 0 of 2, pictures, since 14:47, mac-metal-ae13
 - **0102-one-white-check2** 1 of 1, checks, since 14:50, mac-metal-ae13
-- **0102-white-mass1** 6 of 12, pictures, since 14:50, mac-metal-ae13
-- **0102-strip-holes1** 0 of 9, pictures, since 14:51, mac-metal-ae13
+- **0102-white-mass1** 12 of 12, pictures, since 14:50, mac-metal-ae13
+- **0102-strip-holes1** 9 of 9, pictures, since 14:51, mac-metal-ae13
+- **0102-sealight-maincheck** 0 of 2, pictures, since 14:51, mac-metal-ae13
 
-## Waiting (8), in order
+## Waiting (7), in order
 
 1. 0102-power-end4: 8 pictures
 2. 0102-smooth-move4: 4 pictures
@@ -23,7 +24,6 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 5. 0102-wedge-one-wfoam-fr: 2 pictures
 6. 0102-strip-film3: 2 pictures
 7. 0102-wedge-one-wshade-fr: 2 pictures
-8. 0102-sealight-maincheck: 1 pictures
 
 ## Pictures going up
 

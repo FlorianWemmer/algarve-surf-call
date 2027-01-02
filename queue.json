@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:51:24Z",
+ "updated": "2027-01-02T14:51:59Z",
  "disk_free_gb": 184,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:51:24Z",
+   "beat": "2027-01-02T14:51:59Z",
    "free_gb": 184,
    "gpu_now": 0,
-   "gpu_10min": 32,
+   "gpu_10min": 31,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "0102-white-mass1",
    "since": "2027-01-02T14:50:30Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -48,8 +48,18 @@
    "id": "0102-strip-holes1",
    "since": "2027-01-02T14:51:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 9,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-maincheck",
+   "since": "2027-01-02T14:51:24Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 2,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -127,17 +137,6 @@
    "kind": "pictures",
    "total": 4,
    "pictures": 2,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-sealight-maincheck",
-   "kind": "pictures",
-   "total": 2,
-   "pictures": 1,
    "large": false,
    "exclusive": false,
    "needs": [
