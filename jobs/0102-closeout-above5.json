@@ -1,0 +1,53 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/0102-closeout-mbase",
+   "origin/gpu/0102-closeout-meas"
+  ],
+  "size": "1280x720",
+  "raw": "only",
+  "film": {
+   "frames": 40,
+   "step": 150,
+   "keep": true
+  },
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "name": "beliche",
+   "route": "beliche?h=12&pose=1.45,3",
+   "clock": "2026-12-31T12:00",
+   "at": -11.5,
+   "out": "above/beliche.png"
+  },
+  {
+   "name": "tonel",
+   "route": "tonel?h=12&pose=1.45,3",
+   "clock": "2026-12-31T12:00",
+   "at": -15,
+   "out": "above/tonel.png"
+  },
+  {
+   "name": "amado",
+   "route": "amado?h=12&pose=1.45,3",
+   "clock": "2026-12-31T12:00",
+   "at": -14.5,
+   "out": "above/amado.png"
+  },
+  {
+   "name": "arrifana",
+   "route": "arrifana?h=12&pose=1.45,3",
+   "clock": "2026-12-31T12:00",
+   "at": -11,
+   "out": "above/arrifana.png"
+  },
+  {
+   "name": "castelejo",
+   "route": "castelejo?h=12&pose=1.45,3",
+   "clock": "2026-12-31T12:00",
+   "at": -11,
+   "out": "above/castelejo.png"
+  }
+ ]
+}

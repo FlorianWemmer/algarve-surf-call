@@ -1,0 +1,126 @@
+{
+ "note": "Critic: the same waves from above, and from inside the pocket",
+ "defaults": {
+  "dir": "/private/tmp/claude-501/s/439961757133/scratchpad/wt/critic",
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "at": -1.5,
+  "timeout": 300,
+  "film": {
+   "frames": 40,
+   "step": 120,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "arrifana9-above",
+   "route": "arrifana?h=9&life=1&eye=above",
+   "clock": "2026-12-31T09:00",
+   "out": "arrifana9-above.png"
+  },
+  {
+   "name": "amado16-above",
+   "route": "amado?h=16&life=1&eye=above",
+   "clock": "2026-12-31T16:00",
+   "out": "amado16-above.png"
+  },
+  {
+   "name": "cordoama9-above",
+   "route": "cordoama?h=9&life=1&eye=above",
+   "clock": "2026-12-31T09:00",
+   "out": "cordoama9-above.png"
+  },
+  {
+   "name": "castelejo13-above",
+   "route": "castelejo?h=13&life=1&eye=above",
+   "clock": "2026-12-31T13:00",
+   "out": "castelejo13-above.png"
+  },
+  {
+   "name": "vale-figueira15-above",
+   "route": "vale-figueira?h=15&life=1&eye=above",
+   "clock": "2026-12-31T15:00",
+   "out": "vale-figueira15-above.png"
+  },
+  {
+   "name": "zavial-point15-above",
+   "route": "zavial-point?h=15&life=1&eye=above",
+   "clock": "2027-01-01T15:00",
+   "out": "zavial-point15-above.png"
+  },
+  {
+   "name": "zavial-beach10-above",
+   "route": "zavial-beach?h=10&life=1&eye=above",
+   "clock": "2026-12-31T10:00",
+   "out": "zavial-beach10-above.png"
+  },
+  {
+   "name": "beliche12-above",
+   "route": "beliche?h=12&life=1&eye=above",
+   "clock": "2026-12-31T12:00",
+   "out": "beliche12-above.png"
+  },
+  {
+   "name": "tonel16-above",
+   "route": "tonel?h=16&life=1&eye=above",
+   "clock": "2026-12-31T16:00",
+   "out": "tonel16-above.png"
+  },
+  {
+   "name": "meia-praia10-above",
+   "route": "meia-praia?h=10&life=1&eye=above",
+   "clock": "2027-01-01T10:00",
+   "out": "meia-praia10-above.png"
+  },
+  {
+   "name": "praia-da-rocha12-above",
+   "route": "praia-da-rocha?h=12&life=1&eye=above",
+   "clock": "2027-01-01T12:00",
+   "out": "praia-da-rocha12-above.png"
+  },
+  {
+   "name": "arrifana11-tube",
+   "route": "arrifana?h=11&life=1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "out": "arrifana11-tube.png"
+  },
+  {
+   "name": "arrifana9-tube",
+   "route": "arrifana?h=9&life=1&eye=tube",
+   "clock": "2026-12-31T09:00",
+   "out": "arrifana9-tube.png"
+  },
+  {
+   "name": "cordoama9-tube",
+   "route": "cordoama?h=9&life=1&eye=tube",
+   "clock": "2026-12-31T09:00",
+   "out": "cordoama9-tube.png"
+  },
+  {
+   "name": "zavial-point15-tube",
+   "route": "zavial-point?h=15&life=1&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "out": "zavial-point15-tube.png"
+  },
+  {
+   "name": "beliche12-tube",
+   "route": "beliche?h=12&life=1&eye=tube",
+   "clock": "2026-12-31T12:00",
+   "out": "beliche12-tube.png"
+  },
+  {
+   "name": "tonel16-tube",
+   "route": "tonel?h=16&life=1&eye=tube",
+   "clock": "2026-12-31T16:00",
+   "out": "tonel16-tube.png"
+  },
+  {
+   "name": "praia-da-rocha12-tube",
+   "route": "praia-da-rocha?h=12&life=1&eye=tube",
+   "clock": "2027-01-01T12:00",
+   "out": "praia-da-rocha12-tube.png"
+  }
+ ]
+}

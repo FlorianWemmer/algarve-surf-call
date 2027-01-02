@@ -1,0 +1,130 @@
+{
+ "note": "Critic: the same waves in the view the page opens with, phone and desktop",
+ "defaults": {
+  "dir": "/private/tmp/claude-501/s/439961757133/scratchpad/wt/critic",
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "at": -1.5,
+  "timeout": 300,
+  "film": {
+   "frames": 40,
+   "step": 120,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "arrifana11-home",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "out": "arrifana11-home.png"
+  },
+  {
+   "name": "arrifana9-home",
+   "route": "arrifana?h=9&life=1",
+   "clock": "2026-12-31T09:00",
+   "out": "arrifana9-home.png"
+  },
+  {
+   "name": "amado16-home",
+   "route": "amado?h=16&life=1",
+   "clock": "2026-12-31T16:00",
+   "out": "amado16-home.png"
+  },
+  {
+   "name": "cordoama9-home",
+   "route": "cordoama?h=9&life=1",
+   "clock": "2026-12-31T09:00",
+   "out": "cordoama9-home.png"
+  },
+  {
+   "name": "castelejo13-home",
+   "route": "castelejo?h=13&life=1",
+   "clock": "2026-12-31T13:00",
+   "out": "castelejo13-home.png"
+  },
+  {
+   "name": "vale-figueira15-home",
+   "route": "vale-figueira?h=15&life=1",
+   "clock": "2026-12-31T15:00",
+   "out": "vale-figueira15-home.png"
+  },
+  {
+   "name": "zavial-point15-home",
+   "route": "zavial-point?h=15&life=1",
+   "clock": "2027-01-01T15:00",
+   "out": "zavial-point15-home.png"
+  },
+  {
+   "name": "zavial-beach10-home",
+   "route": "zavial-beach?h=10&life=1",
+   "clock": "2026-12-31T10:00",
+   "out": "zavial-beach10-home.png"
+  },
+  {
+   "name": "beliche12-home",
+   "route": "beliche?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "out": "beliche12-home.png"
+  },
+  {
+   "name": "tonel16-home",
+   "route": "tonel?h=16&life=1",
+   "clock": "2026-12-31T16:00",
+   "out": "tonel16-home.png"
+  },
+  {
+   "name": "meia-praia10-home",
+   "route": "meia-praia?h=10&life=1",
+   "clock": "2027-01-01T10:00",
+   "out": "meia-praia10-home.png"
+  },
+  {
+   "name": "praia-da-rocha12-home",
+   "route": "praia-da-rocha?h=12&life=1",
+   "clock": "2027-01-01T12:00",
+   "out": "praia-da-rocha12-home.png"
+  },
+  {
+   "name": "arrifana11-home-desk",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "out": "arrifana11-home-desk.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "arrifana9-home-desk",
+   "route": "arrifana?h=9&life=1",
+   "clock": "2026-12-31T09:00",
+   "out": "arrifana9-home-desk.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "amado16-home-desk",
+   "route": "amado?h=16&life=1",
+   "clock": "2026-12-31T16:00",
+   "out": "amado16-home-desk.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "zavial-point15-home-desk",
+   "route": "zavial-point?h=15&life=1",
+   "clock": "2027-01-01T15:00",
+   "out": "zavial-point15-home-desk.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "beliche12-home-desk",
+   "route": "beliche?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "out": "beliche12-home-desk.png",
+   "size": "1440x900",
+   "dpr": 1
+  }
+ ]
+}
