@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T23:23:23Z",
+ "beat": "2027-01-02T23:24:07Z",
  "free_gb": 158,
- "gpu_now": 63,
- "gpu_10min": 73,
+ "gpu_now": 59,
+ "gpu_10min": 72,
  "hold": null,
  "running": [
   {
@@ -27,15 +27,6 @@
    "exclusive": false
   },
   {
-   "id": "0102-power-company3",
-   "since": "2027-01-02T23:20:41Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-crater-check-b76a47bd",
    "since": "2027-01-02T23:21:08Z",
    "stage": "pictures",
@@ -45,20 +36,29 @@
    "exclusive": false
   },
   {
-   "id": "0102-body-check2",
-   "since": "2027-01-02T23:21:08Z",
-   "stage": "checks",
+   "id": "0102-power-ends1",
+   "since": "2027-01-02T23:23:26Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 0,
+   "total": 18,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-strip-162",
-   "since": "2027-01-02T23:22:59Z",
+   "id": "0102-veil-down2",
+   "since": "2027-01-02T23:23:26Z",
    "stage": "pictures",
-   "done": 9,
-   "total": 9,
+   "done": 1,
+   "total": 11,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-body-one6",
+   "since": "2027-01-02T23:23:26Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 16,
    "large": false,
    "exclusive": false
   }
