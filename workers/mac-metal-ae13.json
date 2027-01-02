@@ -2,58 +2,65 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T11:49:50Z",
- "free_gb": 199,
- "gpu_now": 47,
+ "beat": "2027-01-02T11:50:25Z",
+ "free_gb": 198,
+ "gpu_now": 9,
  "gpu_10min": 53,
  "hold": null,
  "running": [
   {
-   "id": "0102-sealight-try5",
-   "since": "2027-01-02T11:45:25Z",
-   "stage": "commit",
-   "done": 38,
-   "total": 38,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-wedge-judge-main",
    "since": "2027-01-02T11:46:22Z",
    "stage": "pictures",
-   "done": 48,
+   "done": 53,
    "total": 53,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-camera-try6",
-   "since": "2027-01-02T11:47:47Z",
-   "stage": "commit",
-   "done": 14,
-   "total": 14,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-closeout-before-biggest",
    "since": "2027-01-02T11:48:27Z",
-   "stage": "pictures",
-   "done": 6,
+   "stage": "commit",
+   "done": 8,
    "total": 8,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-foam-edge-film",
-   "since": "2027-01-02T11:48:30Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
+   "id": "0102-closeout-wavecheck2",
+   "since": "2027-01-02T11:50:09Z",
+   "stage": "wavecheck",
+   "done": 0,
+   "total": 0,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-slab6",
+   "since": "2027-01-02T11:50:13Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 24,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-camera-try6",
+   "up": 14,
+   "parts": 31
+  },
+  {
+   "id": "0102-sealight-try5",
+   "up": 0,
+   "parts": 9
+  },
+  {
+   "id": "0102-foam-edge-film",
+   "up": 0,
+   "parts": 15
+  }
+ ],
  "upload_trouble": null
 }
