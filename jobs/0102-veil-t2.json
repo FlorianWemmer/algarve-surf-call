@@ -1,0 +1,106 @@
+{
+ "note": "Veil: flat foam",
+ "defaults": {
+  "build": [
+   "ce3b29f9",
+   "origin/gpu/0102-veil-meas"
+  ],
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "name": "amado-ph-+0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0,
+   "size": "390x844",
+   "raw": "only",
+   "frames": 1,
+   "dpr": 3
+  },
+  {
+   "name": "amado-ph-+4",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 4,
+   "size": "390x844",
+   "raw": "only",
+   "frames": 1,
+   "dpr": 3
+  },
+  {
+   "name": "amado-close-+0",
+   "route": "amado?h=16&pose=.42,.42",
+   "clock": "2026-12-31T16:30",
+   "at": 0,
+   "size": "1280x720",
+   "raw": "only",
+   "frames": 1
+  },
+  {
+   "name": "arrifana-close-+2",
+   "route": "arrifana?h=11&pose=.42,.42",
+   "clock": "2026-12-31T11:00",
+   "at": 2,
+   "size": "1280x720",
+   "raw": "only",
+   "frames": 1
+  },
+  {
+   "name": "beliche-close-+0",
+   "route": "beliche?h=12&pose=.42,.42",
+   "clock": "2026-12-31T12:00",
+   "at": 0,
+   "size": "1280x720",
+   "raw": "only",
+   "frames": 1
+  },
+  {
+   "name": "amado-above--1",
+   "route": "amado?h=16&pose=1.45,1.2",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "size": "1280x720",
+   "raw": "only",
+   "frames": 1
+  },
+  {
+   "name": "beliche-above-+0",
+   "route": "beliche?h=12&pose=1.45,1.2",
+   "clock": "2026-12-31T12:00",
+   "at": 0,
+   "size": "1280x720",
+   "raw": "only",
+   "frames": 1
+  },
+  {
+   "name": "arrifana-desk-+2",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 2,
+   "size": "1440x900",
+   "raw": "only",
+   "frames": 1
+  },
+  {
+   "name": "meia-ph--0.2",
+   "route": "meia-praia?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -0.2,
+   "size": "390x844",
+   "raw": "only",
+   "frames": 1,
+   "dpr": 3
+  },
+  {
+   "name": "tonlife-ph-+2.8",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 2.8,
+   "size": "390x844",
+   "raw": "only",
+   "frames": 1,
+   "dpr": 3
+  }
+ ]
+}
