@@ -1,0 +1,71 @@
+[22:35:36] 12 job(s), 6 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-154
+[22:35:36] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:35:36] start tline-b (translate a3366d1956ed)
+[22:35:36] start tline-a (translate cbbb8a6ab7a2)
+[22:35:36] start tnext-b (translate aac49149e30a)
+[22:35:36] start tnext-a (translate b8f3aea57d24)
+[22:35:36] start tgap-b (translate 34b8df9def72)
+[22:35:36] start tgap-a (translate 120231d3e286)
+[22:35:39] build cbbb8a6ab7a2 (origin/gpu/0102-one-strip-line): page
+[22:35:39] build aac49149e30a (origin/gpu/0102-one-body-next7): page
+[22:35:39] build b8f3aea57d24 (origin/gpu/0102-strip-seam): page
+[22:35:39] build 34b8df9def72 (origin/gpu/0102-one-strip-gapnb): page
+[22:35:39] build 120231d3e286 (origin/gpu/0102-one-strip-gapna): page
+[22:35:41] tline-b: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:35:41] start line-b (render a3366d1956ed)
+[22:35:41] tnext-b: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:35:41] start next-b (render aac49149e30a)
+[22:35:41] tline-a: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:35:41] start line-a (render cbbb8a6ab7a2)
+[22:35:42] tnext-a: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:35:42] start next-a (render b8f3aea57d24)
+[22:35:42] tgap-b: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:35:42] start gap-b (render 34b8df9def72)
+[22:35:42] tgap-a: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:35:54] not yet: line-b lacks a shader of the guess, taken again
+[22:35:54] start gap-a (render 120231d3e286)
+[22:35:56] tnext-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:35:56] tline-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:35:57] not yet: next-b lacks a shader of the guess, taken again
+[22:35:57] start next-b (render aac49149e30a)
+[22:35:58] not yet: line-a lacks a shader of the guess, taken again
+[22:35:58] start line-b (render a3366d1956ed)
+[22:35:59] not yet: gap-b lacks a shader of the guess, taken again
+[22:36:00] not yet: next-a lacks a shader of the guess, taken again
+[22:36:03] not yet: gap-a lacks a shader of the guess, taken again
+[22:36:05] taken line-b 7s, counts when the translation has its 48 programs
+[22:36:05] taken next-b 7.6s, counts when the translation has its 49 programs
+[22:36:06] done tnext-b 26.4s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:36:06] done next-b 7.6s (2/12)
+[22:36:06] aac49149e30a: 1 pictures of the guess count
+[22:36:06] done tline-b 27.1s (3/12)
+[22:36:06] done line-b 7s (4/12)
+[22:36:06] a3366d1956ed: 1 pictures of the guess count
+[22:36:13] tline-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:36:13] start line-a (render cbbb8a6ab7a2)
+[22:36:21] tgap-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:36:21] start gap-b (render 34b8df9def72)
+[22:36:23] taken line-a 10.6s, counts when the translation has its 48 programs
+[22:36:26] done tline-a 46.8s (5/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:36:26] done line-a 10.6s (6/12)
+[22:36:26] cbbb8a6ab7a2: 1 pictures of the guess count
+[22:36:28] taken gap-b 7.1s, counts when the translation has its 49 programs
+[22:36:30] done tgap-b 50.6s (7/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:36:30] done gap-b 7.1s (8/12)
+[22:36:30] 34b8df9def72: 1 pictures of the guess count
+[22:36:35] tnext-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:36:35] start next-a (render b8f3aea57d24)
+[22:36:42] tgap-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:36:45] taken next-a 10.8s, counts when the translation has its 49 programs
+[22:36:47] start gap-a (render 120231d3e286)
+[22:36:49] done tnext-a 69.4s (9/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:36:49] done next-a 10.8s (10/12)
+[22:36:49] b8f3aea57d24: 1 pictures of the guess count
+[22:36:51] done tgap-a 72s (11/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:36:53] taken gap-a 6.4s, counts when the translation has its 49 programs
+[22:36:53] done gap-a 6.4s (12/12)
+[22:36:53] 120231d3e286: 1 pictures of the guess count
+[22:36:55] metrics.js: 6 pictures in 0.38 s: /Users/flo/surf-gpu-work/out/000-0102-strip-154/metrics.json
+[22:36:56] sheet.js: sheets in 1.2 s
+[22:36:56] lossless.js: 12 pictures (0 as differences) 3.8 -> 1.2 MB (32.8 %), pixels checked, in 0.3 s
+[22:36:57] 12 of 12 ok in 81 s: /Users/flo/surf-gpu-work/out/000-0102-strip-154/results.json

@@ -1,0 +1,89 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "film/line-b.film/no-surf.png": {
+   "file": "film/line-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "be4253a1a651cb4e",
+   "bytes": 198454,
+   "png": 467258
+  },
+  "film/line-b.film/no-water.png": {
+   "file": "film/line-b.film/no-water.webp",
+   "base": null,
+   "pixels": "fc654ecc89c646e5",
+   "bytes": 73214,
+   "png": 234478
+  },
+  "film/line-a.film/no-surf.png": {
+   "file": "film/line-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "514dc2dfcd786422",
+   "bytes": 198626,
+   "png": 467120
+  },
+  "film/line-a.film/no-water.png": {
+   "file": "film/line-a.film/no-water.webp",
+   "base": null,
+   "pixels": "d75a26d8a56ee61e",
+   "bytes": 73268,
+   "png": 234286
+  },
+  "film/next-b.film/no-surf.png": {
+   "file": "film/next-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "4a8027b10546da49",
+   "bytes": 198332,
+   "png": 467050
+  },
+  "film/next-b.film/no-water.png": {
+   "file": "film/next-b.film/no-water.webp",
+   "base": null,
+   "pixels": "d77431eb554c4a4d",
+   "bytes": 73294,
+   "png": 233795
+  },
+  "film/next-a.film/no-surf.png": {
+   "file": "film/next-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "9347f2805e08f84f",
+   "bytes": 198450,
+   "png": 467129
+  },
+  "film/next-a.film/no-water.png": {
+   "file": "film/next-a.film/no-water.webp",
+   "base": null,
+   "pixels": "1144bb6fb0a137de",
+   "bytes": 73332,
+   "png": 232740
+  },
+  "film/gap-b.film/no-surf.png": {
+   "file": "film/gap-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "057e11f220f9236a",
+   "bytes": 44130,
+   "png": 250212
+  },
+  "film/gap-b.film/no-water.png": {
+   "file": "film/gap-b.film/no-water.webp",
+   "base": null,
+   "pixels": "9f04292780c445be",
+   "bytes": 33534,
+   "png": 241260
+  },
+  "film/gap-a.film/no-surf.png": {
+   "file": "film/gap-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "be044280556b7673",
+   "bytes": 44138,
+   "png": 250208
+  },
+  "film/gap-a.film/no-water.png": {
+   "file": "film/gap-a.film/no-water.webp",
+   "base": null,
+   "pixels": "1c6b6986c731370f",
+   "bytes": 33542,
+   "png": 241291
+  }
+ }
+}
