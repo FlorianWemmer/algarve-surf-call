@@ -5,14 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:40 | 151 GB | 30 %, 24 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:40 | 151 GB | 0 %, 25 % | working |
 
-## Running (4)
+## Running (5)
 
 - **000-0102-strip-154** 12 of 12, shaders, since 22:35, mac-metal-ae13
-- **0102-veil-edge1** 13 of 45, pictures, since 22:39, mac-metal-ae13
-- **000-0102-strip-155** 0 of 9, pictures, since 22:39, mac-metal-ae13
+- **0102-veil-edge1** 16 of 45, pictures, since 22:39, mac-metal-ae13
+- **000-0102-strip-155** 8 of 9, pictures, since 22:39, mac-metal-ae13
 - **0102-crater-dots2** 1 of 8, pictures, since 22:39, mac-metal-ae13
+- **0102-body-white1** 0 of 13, pictures, since 22:40, mac-metal-ae13
 
 ## Waiting (0), in order
 
