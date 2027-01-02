@@ -7,5 +7,6 @@
  "result": "92/92 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s",
  "failed": null,
  "parts": 7,
- "uploaded": false
+ "uploaded": true,
+ "commit": "33e1c754998151ec71c1f7494781ed4ad00c6dd2"
 }

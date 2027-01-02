@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:55:57Z",
+ "updated": "2027-01-02T00:56:36Z",
  "disk_free_gb": 128,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:55:57Z",
+   "beat": "2027-01-02T00:56:36Z",
    "free_gb": 128,
-   "gpu_now": 25,
-   "gpu_10min": 51,
+   "gpu_now": 34,
+   "gpu_10min": 50,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-0-1-0041-rise-early",
    "since": "2027-01-02T00:55:23Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 2,
    "total": 28,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-0053-aerial-foot",
    "since": "2027-01-02T00:55:25Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 120,
    "large": true,
    "exclusive": false,
@@ -58,20 +58,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "000-0-1-0043-tube-slab",
-   "up": 15,
-   "parts": 17,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-0042-early-gd",
-   "up": 4,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-0048-foamlook-k",
-   "up": 0,
+   "up": 4,
    "parts": 17,
    "worker": "mac-metal-ae13"
   },
@@ -104,7 +92,8 @@
    "result": "100/100 ok, JOBS 6, adapter apple/metal-3, render mean 5.9 s",
    "failed": null,
    "parts": 17,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "be8c9a9105596047cee7c401f7b0ba9ca94cb2f3",
    "id": "000-0-1-0043-tube-slab"
   },
   {
@@ -128,7 +117,8 @@
    "result": "92/92 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "33e1c754998151ec71c1f7494781ed4ad00c6dd2",
    "id": "000-0-1-0042-early-gd"
   },
   {
