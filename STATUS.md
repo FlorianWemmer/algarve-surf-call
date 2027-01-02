@@ -1,24 +1,24 @@
 # Render farm
 
-Written 2027-01-02 14:49 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 14:50 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:49 | 188 GB | 58 %, 37 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:50 | 187 GB | 0 %, 35 % | working |
 
-## Running (4)
+## Running (5)
 
-- **0102-smooth-move3** 15 of 15, pictures, since 14:46, mac-metal-ae13
+- **0102-smooth-move3** 15 of 15, commit, since 14:46, mac-metal-ae13
 - **0102-sealight-lichen3** 0 of 2, pictures, since 14:47, mac-metal-ae13
-- **0102-striplip-solid** 13 of 14, pictures, since 14:49, mac-metal-ae13
-- **0102-shade-f1** 0 of 21, pictures, since 14:49, mac-metal-ae13
+- **0102-shade-f1** 21 of 21, pictures, since 14:49, mac-metal-ae13
+- **0102-one-white-check2** prepare, since 14:50, mac-metal-ae13
+- **0102-power-end3** 0 of 9, prepare, since 14:50, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (2), in order
 
-1. 0102-one-white-check2: check
-2. 0102-power-end3: 8 pictures
-3. 0102-white-mass1: 9 pictures
+1. 0102-white-mass1: 9 pictures
+2. 0102-power-end4: 8 pictures
 
 ## Pictures going up
 
@@ -91,12 +91,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-sealight-lichen2: 0 of 1 parts
 - 0102-crater-pink1: 0 of 31 parts
 - 0102-shade-check2: 0 of 1 parts
+- 0102-striplip-solid: 0 of 2 parts
+- 0102-one-ledge1: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-one-ledge1 | 01-02 14:50 | 22 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
+| 0102-striplip-solid | 01-02 14:50 | 58 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 4.6 s | not yet |
 | 000-0102-strip-21 | 01-02 14:49 | 35 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | not yet |
 | 0102-crater-pink1 | 01-02 14:49 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 17.8 s | not yet |
 | 0102-one-white15 | 01-02 14:49 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 15.7 s | not yet |
@@ -105,5 +109,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-crater-gap3 | 01-02 14:47 | 29 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | not yet |
 | 0102-veil-calm2 | 01-02 14:47 | 87 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 14.4 s | not yet |
 | 000-0102-strip-20 | 01-02 14:46 | 79 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 8.6 s | yes |
-| 0102-sealight-dark3 | 01-02 14:46 | 86 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s | not yet |
-| 0102-one-white14 | 01-02 14:46 | 94 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 17.7 s | not yet |

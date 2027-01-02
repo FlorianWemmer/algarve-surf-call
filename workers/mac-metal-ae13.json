@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T14:49:37Z",
- "free_gb": 188,
- "gpu_now": 58,
- "gpu_10min": 37,
+ "beat": "2027-01-02T14:50:14Z",
+ "free_gb": 187,
+ "gpu_now": 0,
+ "gpu_10min": 35,
  "hold": null,
  "running": [
   {
    "id": "0102-smooth-move3",
    "since": "2027-01-02T14:46:50Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 15,
    "total": 15,
    "large": false,
@@ -27,20 +27,29 @@
    "exclusive": false
   },
   {
-   "id": "0102-striplip-solid",
-   "since": "2027-01-02T14:49:10Z",
+   "id": "0102-shade-f1",
+   "since": "2027-01-02T14:49:26Z",
    "stage": "pictures",
-   "done": 13,
-   "total": 14,
+   "done": 21,
+   "total": 21,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-shade-f1",
-   "since": "2027-01-02T14:49:26Z",
-   "stage": "pictures",
+   "id": "0102-one-white-check2",
+   "since": "2027-01-02T14:50:12Z",
+   "stage": "prepare",
    "done": 0,
-   "total": 21,
+   "total": 0,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-power-end3",
+   "since": "2027-01-02T14:50:12Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 9,
    "large": false,
    "exclusive": false
   }
@@ -388,6 +397,16 @@
   },
   {
    "id": "0102-shade-check2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-striplip-solid",
+   "up": 0,
+   "parts": 2
+  },
+  {
+   "id": "0102-one-ledge1",
    "up": 0,
    "parts": 1
   },
