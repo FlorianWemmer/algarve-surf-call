@@ -1,0 +1,37 @@
+[19:52:59] 8 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-mouth18
+[19:52:59] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:52:59] start translate-weld18 (translate 38b5982cf43d)
+[19:52:59] start translate-mouth18 (translate 46e4723c3497)
+[19:53:01] build 46e4723c3497 (46e4723c3497d4352ad6856435fcb65cfcc6e646): page
+[19:53:06] translate-weld18: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:53:23] translate-mouth18: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:53:30] start weld18-carr (render 38b5982cf43d)
+[19:53:46] start weld18-carf (render 38b5982cf43d)
+[19:53:46] not yet: weld18-carr lacks a shader of the guess, taken again
+[19:53:47] translate-mouth18: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:53:50] start mouth18-carr (render 46e4723c3497)
+[19:53:54] start mouth18-carf (render 46e4723c3497)
+[19:53:59] not yet: weld18-carf lacks a shader of the guess, taken again
+[19:53:59] start mouth18-afront (render 46e4723c3497)
+[19:54:02] done translate-mouth18 44.5s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:54:05] taken mouth18-carr 14.3s, counts when the translation has its 44 programs
+[19:54:05] done mouth18-carr 14.3s (2/8)
+[19:54:05] 46e4723c3497: 1 pictures of the guess count
+[19:54:10] taken mouth18-carf 16.6s, counts when the translation has its 44 programs
+[19:54:10] done mouth18-carf 16.6s (3/8)
+[19:54:10] 46e4723c3497: 1 pictures of the guess count
+[19:54:16] taken mouth18-afront 17.5s, counts when the translation has its 44 programs
+[19:54:16] done mouth18-afront 17.5s (4/8)
+[19:54:16] 46e4723c3497: 1 pictures of the guess count
+[19:54:16] translate-weld18: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:54:31] done translate-weld18 89.7s (5/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:54:32] start weld18-carf (render 38b5982cf43d)
+[19:54:46] done weld18-carf 14.4s (6/8)
+[19:54:51] start mouth18-zv (render 46e4723c3497)
+[19:55:02] done mouth18-zv 11.8s (7/8)
+[19:55:04] start weld18-carr (render 38b5982cf43d)
+[19:55:20] done weld18-carr 15.4s (8/8)
+[19:55:30] metrics.js: 6 pictures in 7.04 s: /Users/flo/surf-gpu-work/out/0102-white-mouth18/metrics.json
+[19:55:34] sheet.js: sheets in 3.5 s
+[19:55:36] lossless.js: 12 pictures (0 as differences) 16.5 -> 6.0 MB (36.2 %), pixels checked, in 1.5 s
+[19:55:36] 8 of 8 ok in 158 s: /Users/flo/surf-gpu-work/out/0102-white-mouth18/results.json

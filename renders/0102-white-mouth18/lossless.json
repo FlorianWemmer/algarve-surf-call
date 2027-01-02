@@ -1,0 +1,89 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "weld18/carr.film/no-surf.png": {
+   "file": "weld18/carr.film/no-surf.webp",
+   "base": null,
+   "pixels": "f6e702ea2fcd7bbb",
+   "bytes": 492400,
+   "png": 1322040
+  },
+  "weld18/carr.film/no-water.png": {
+   "file": "weld18/carr.film/no-water.webp",
+   "base": null,
+   "pixels": "16294bc42d20881f",
+   "bytes": 456952,
+   "png": 1255747
+  },
+  "mouth18/carr.film/no-surf.png": {
+   "file": "mouth18/carr.film/no-surf.webp",
+   "base": null,
+   "pixels": "f6e702ea2fcd7bbb",
+   "bytes": 492400,
+   "png": 1322040
+  },
+  "mouth18/carr.film/no-water.png": {
+   "file": "mouth18/carr.film/no-water.webp",
+   "base": null,
+   "pixels": "16294bc42d20881f",
+   "bytes": 456952,
+   "png": 1255747
+  },
+  "weld18/carf.film/no-surf.png": {
+   "file": "weld18/carf.film/no-surf.webp",
+   "base": null,
+   "pixels": "1796808f9dbc19bd",
+   "bytes": 506006,
+   "png": 1401195
+  },
+  "weld18/carf.film/no-water.png": {
+   "file": "weld18/carf.film/no-water.webp",
+   "base": null,
+   "pixels": "95accf8f96229ece",
+   "bytes": 469290,
+   "png": 1262665
+  },
+  "mouth18/carf.film/no-surf.png": {
+   "file": "mouth18/carf.film/no-surf.webp",
+   "base": null,
+   "pixels": "1796808f9dbc19bd",
+   "bytes": 506006,
+   "png": 1401195
+  },
+  "mouth18/carf.film/no-water.png": {
+   "file": "mouth18/carf.film/no-water.webp",
+   "base": null,
+   "pixels": "95accf8f96229ece",
+   "bytes": 469290,
+   "png": 1262665
+  },
+  "mouth18/afront.film/no-surf.png": {
+   "file": "mouth18/afront.film/no-surf.webp",
+   "base": null,
+   "pixels": "af160b4566569d58",
+   "bytes": 547318,
+   "png": 1520373
+  },
+  "mouth18/afront.film/no-water.png": {
+   "file": "mouth18/afront.film/no-water.webp",
+   "base": null,
+   "pixels": "d138ee9f3900a788",
+   "bytes": 623406,
+   "png": 1518797
+  },
+  "mouth18/zv.film/no-surf.png": {
+   "file": "mouth18/zv.film/no-surf.webp",
+   "base": null,
+   "pixels": "b19073d0c4b3d683",
+   "bytes": 557684,
+   "png": 1657816
+  },
+  "mouth18/zv.film/no-water.png": {
+   "file": "mouth18/zv.film/no-water.webp",
+   "base": null,
+   "pixels": "2f20b4c70b098d36",
+   "bytes": 394314,
+   "png": 1338428
+  }
+ }
+}
