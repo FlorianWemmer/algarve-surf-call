@@ -5,32 +5,32 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:48 | 132 GB | 35 %, 53 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:48 | 131 GB | 79 %, 53 % | working |
 
 ## Running (6)
 
-- **000-2335-peel-sections-gate** 66 of 66 LARGE, shaders, since 00:35, mac-metal-ae13
+- **000-2335-peel-sections-gate** 66 of 66 LARGE, commit, since 00:35, mac-metal-ae13
 - **000-0-1-0048-foamlook-k** 130 of 130 LARGE, shaders, since 00:38, mac-metal-ae13
-- **000-0045-aerial-split** 49 of 49, shaders, since 00:41, mac-metal-ae13
-- **000-0-0-004308-xl-sea-face-chop4** 1 of 1, shaders, since 00:45, mac-metal-ae13
-- **000-0-1-0042-early-gd** 0 of 92 LARGE, pictures, since 00:47, mac-metal-ae13
-- **000-0-1-0042-lip-young-end** 3 of 43, pictures, since 00:47, mac-metal-ae13
+- **000-0-1-0042-early-gd** 22 of 92 LARGE, pictures, since 00:47, mac-metal-ae13
+- **000-0-1-0042-lip-young-end** 16 of 43, pictures, since 00:47, mac-metal-ae13
+- **000-0-1-0043-tube-slab** 0 of 100 LARGE, pictures, since 00:48, mac-metal-ae13
+- **000-0-1-0050-field-rhythm2** 0 of 87 LARGE, pictures, since 00:48, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (2), in order
 
-1. 000-0-1-0043-tube-slab: 96 pictures LARGE
-2. 000-0-1-0050-field-rhythm2: 87 pictures LARGE
-3. 000-0-1-0052-foamlook-c4: 62 pictures LARGE
-4. 000-0053-aerial-foot: 117 pictures LARGE
+1. 000-0-1-0052-foamlook-c4: 62 pictures LARGE
+2. 000-0053-aerial-foot: 117 pictures LARGE
 
 ## Pictures going up
 
-All up.
+- 000-0045-aerial-split: 0 of 6 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0045-aerial-split | 01-02 00:48 | 6 min | 49/49 ok, JOBS 6, adapter apple/metal-3, render mean 7.5 s | not yet |
+| 000-0-0-004308-xl-sea-face-chop4 | 01-02 00:48 | 2 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 007dn-holes-proof | 01-02 00:47 | 7 min | 43/43 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
 | 000-2345-rise-f2 | 01-02 00:47 | 8 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 12.4 s | yes |
 | 000-2237-cinema-film-m2235 | 01-02 00:45 | 14 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 54.1 s | yes |
@@ -39,5 +39,3 @@ All up.
 | 000-0-1-0040-lip-flight | 01-02 00:38 | 6 min | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 7.7 s | yes |
 | 000-0-1-0040-critic-mid | 01-02 00:38 | 4 min | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 51.2 s | yes |
 | 000-2325-aerial-v2-film | 01-02 00:38 | 3 min | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 22.9 s | yes |
-| 000-0-1-0025-field-rhythm | 01-02 00:37 | 13 min | 78/78 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s | yes |
-| 000-2331-aerial-refs | 01-02 00:35 | 38 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s | yes |

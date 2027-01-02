@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T00:48:17Z",
- "disk_free_gb": 132,
+ "updated": "2027-01-02T00:48:55Z",
+ "disk_free_gb": 131,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:48:17Z",
-   "free_gb": 132,
-   "gpu_now": 35,
+   "beat": "2027-01-02T00:48:55Z",
+   "free_gb": 131,
+   "gpu_now": 79,
    "gpu_10min": 53,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "000-2335-peel-sections-gate",
    "since": "2027-01-02T00:35:58Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 66,
    "total": 66,
    "large": true,
@@ -35,30 +35,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0045-aerial-split",
-   "since": "2027-01-02T00:41:55Z",
-   "stage": "shaders",
-   "done": 49,
-   "total": 49,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-0-004308-xl-sea-face-chop4",
-   "since": "2027-01-02T00:45:40Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-0042-early-gd",
    "since": "2027-01-02T00:47:31Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 22,
    "total": 92,
    "large": true,
    "exclusive": false,
@@ -68,36 +48,34 @@
    "id": "000-0-1-0042-lip-young-end",
    "since": "2027-01-02T00:47:37Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 16,
    "total": 43,
    "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-0043-tube-slab",
+   "since": "2027-01-02T00:48:36Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 100,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-0050-field-rhythm2",
+   "since": "2027-01-02T00:48:36Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 87,
+   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-0043-tube-slab",
-   "kind": "pictures",
-   "total": 96,
-   "pictures": 96,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-0-1-0050-field-rhythm2",
-   "kind": "pictures",
-   "total": 87,
-   "pictures": 87,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-1-0052-foamlook-c4",
    "kind": "pictures",
@@ -121,8 +99,40 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0045-aerial-split",
+   "up": 0,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T00:48:32Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 397,
+   "ok": 49,
+   "total": 49,
+   "result": "49/49 ok, JOBS 6, adapter apple/metal-3, render mean 7.5 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "000-0045-aerial-split"
+  },
+  {
+   "at": "2027-01-02T00:48:29Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 169,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "3aed2ae6b1c640ae2aa2ddee15c667b10a7cedfc",
+   "id": "000-0-0-004308-xl-sea-face-chop4"
+  },
   {
    "at": "2027-01-02T00:47:34Z",
    "worker": "mac-metal-ae13",
@@ -616,32 +626,6 @@
    "uploaded": true,
    "commit": "f04c0a606ad41b5461aa06c8efeabd414042863a",
    "id": "000-0-1-2350-shoulder-rise"
-  },
-  {
-   "at": "2027-01-02T00:04:07Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 132,
-   "ok": 10,
-   "total": 10,
-   "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 23.5 s",
-   "failed": null,
-   "parts": 10,
-   "uploaded": true,
-   "commit": "c0633124f0bdc1bd1ca755bc26d07ce8ecdc1fc2",
-   "id": "000-0-1-2357-cinema-eyes5"
-  },
-  {
-   "at": "2027-01-02T00:03:25Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 406,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "e21dc961819368f8c426c8954785c8b282e5b887",
-   "id": "000-0-0-235600-xl-lip-colour-m"
   }
  ]
 }

@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:48:17Z",
- "free_gb": 132,
- "gpu_now": 35,
+ "beat": "2027-01-02T00:48:55Z",
+ "free_gb": 131,
+ "gpu_now": 79,
  "gpu_10min": 53,
  "hold": null,
  "running": [
   {
    "id": "000-2335-peel-sections-gate",
    "since": "2027-01-02T00:35:58Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 66,
    "total": 66,
    "large": true,
@@ -27,28 +27,10 @@
    "exclusive": false
   },
   {
-   "id": "000-0045-aerial-split",
-   "since": "2027-01-02T00:41:55Z",
-   "stage": "shaders",
-   "done": 49,
-   "total": 49,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-0-004308-xl-sea-face-chop4",
-   "since": "2027-01-02T00:45:40Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0-1-0042-early-gd",
    "since": "2027-01-02T00:47:31Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 22,
    "total": 92,
    "large": true,
    "exclusive": false
@@ -57,12 +39,36 @@
    "id": "000-0-1-0042-lip-young-end",
    "since": "2027-01-02T00:47:37Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 16,
    "total": 43,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-1-0043-tube-slab",
+   "since": "2027-01-02T00:48:36Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 100,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-0050-field-rhythm2",
+   "since": "2027-01-02T00:48:36Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 87,
+   "large": true,
+   "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0045-aerial-split",
+   "up": 0,
+   "parts": 6
+  }
+ ],
  "upload_trouble": null
 }
