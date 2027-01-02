@@ -1,0 +1,173 @@
+{
+ "note": "power: the same wave and camera: a column waits for its late neighbours",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tnow",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "twait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "keep": true
+  },
+  {
+   "name": "a1-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 1.5,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "a1-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "a1-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 1.5,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "a1-wait.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "a2-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.08,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "a2-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "a2-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.08,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "a2-wait.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "a3-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.7,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "a3-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "a3-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.7,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "a3-wait.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "a4-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 3.4,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "a4-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "a4-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 3.4,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "a4-wait.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "b2-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.08,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "out": "b2-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "b2-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.08,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "out": "b2-wait.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "b3-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.7,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "out": "b3-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "b3-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.7,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "out": "b3-wait.png",
+   "hide": "riders,people"
+  }
+ ]
+}
