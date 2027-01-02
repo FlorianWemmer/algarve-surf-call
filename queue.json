@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:52:33Z",
- "disk_free_gb": 192,
+ "updated": "2027-01-02T14:53:08Z",
+ "disk_free_gb": 191,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:52:33Z",
-   "free_gb": 192,
-   "gpu_now": 29,
-   "gpu_10min": 29,
+   "beat": "2027-01-02T14:53:08Z",
+   "free_gb": 191,
+   "gpu_now": 38,
+   "gpu_10min": 27,
    "hold": null
   }
  ],
@@ -35,49 +35,27 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-power-end4",
-   "since": "2027-01-02T14:52:05Z",
+   "id": "0102-smooth-move4",
+   "since": "2027-01-02T14:52:37Z",
    "stage": "pictures",
-   "done": 9,
-   "total": 9,
+   "done": 5,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-strip-film3",
-   "since": "2027-01-02T14:52:08Z",
+   "id": "0102-veil-calm3",
+   "since": "2027-01-02T14:52:52Z",
    "stage": "pictures",
-   "done": 0,
-   "total": 3,
+   "done": 1,
+   "total": 15,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-smooth-move4",
-   "kind": "pictures",
-   "total": 5,
-   "pictures": 4,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-veil-calm3",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-striplip-13",
    "kind": "pictures",
@@ -101,6 +79,28 @@
    ]
   },
   {
+   "id": "0102-one-white16",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-white-order1",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-wedge-one-wshade-fr",
    "kind": "pictures",
    "total": 4,
@@ -114,20 +114,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-white-gate2",
-   "up": 2,
-   "parts": 8,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-tally2",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-one-white",
-   "up": 0,
+   "up": 24,
    "parts": 84,
    "worker": "mac-metal-ae13"
   },
@@ -564,6 +552,18 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-power-end4",
+   "up": 0,
+   "parts": 2,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-strip-film3",
+   "up": 0,
+   "parts": 16,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -571,6 +571,30 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T14:53:08Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 61,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 5, adapter apple/metal-3, render mean 15.7 s",
+   "failed": null,
+   "parts": 16,
+   "uploaded": false,
+   "id": "0102-strip-film3"
+  },
+  {
+   "at": "2027-01-02T14:52:38Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 33,
+   "ok": 9,
+   "total": 9,
+   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "0102-power-end4"
+  },
   {
    "at": "2027-01-02T14:52:08Z",
    "worker": "mac-metal-ae13",
@@ -1030,30 +1054,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-sealight-dark2"
-  },
-  {
-   "at": "2027-01-02T14:38:29Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 95,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": false,
-   "id": "0102-crater-gap2"
-  },
-  {
-   "at": "2027-01-02T14:38:29Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 348,
-   "ok": 48,
-   "total": 48,
-   "result": "48/48 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s",
-   "failed": null,
-   "parts": 53,
-   "uploaded": false,
-   "id": "0102-shade-still3"
   }
  ]
 }
