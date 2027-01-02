@@ -4395,7 +4395,7 @@ function reefBlocks(v,ix,first,peak,slate,fine,random) {
 // Resistant courses jut out of steep faces. On lower slopes the same
 // stone breaks into a fan of rubble. Anchor each piece in a host triangle.
 function* scree(v,ix,fine,slate,reserved,nearCliff) {
-  const ledgeRandom=seeded(1567),toeRandom=seeded(3751), end=ix.length;
+  const ledgeRandom=seeded(1567),toeRandom=seeded(3751),chips=seeded(9451), end=ix.length;
   const reach=fine ? 350 : 270;
   for(let i=0;i<end;i+=3) {
     if(i%18000===0) yield;
@@ -4418,6 +4418,20 @@ function* scree(v,ix,fine,slate,reserved,nearCliff) {
     const random=toe ? toeRandom : ledgeRandom;
     const area=shelf ? wall : horizontal, spacing=shelf ? 188 : toe ? 19 : 27;
     const distance=1+(x*x+(z+29)**2)/36500;
+    // Broken cobbles collect in pockets between the larger falls. Sample
+    // the whole triangle uniformly, even when it has no parent boulder.
+    if(toe) {
+      const density=(fine ? 1.1 : .37)*(.55+1.8*slope);
+      const count=Math.min(fine ? 8 : 4,Math.floor(.5*area*density/distance+chips()));
+      for(let j=0;j<count;j++) {
+        const t=Math.sqrt(chips()), u=t*chips(), w=t-u;
+        const X=v[a]+ux*u+wx*w,Y=v[a+1]+uy*u+wy*w,Z=v[a+2]+uz*u+wz*w;
+        if(Y<1.8 || Y>5.5 || reserved(X,Z) || !nearCliff(X,Y,Z)) continue;
+        const r=(fine ? .065 : .14)+(.16+.22*slope)*chips()**2;
+        // Partly bury loose fragments in the sand.
+        fallenStone(v,ix,chips,slate,X,Y-.18*r,Z,r,chips()*Math.PI,false,true);
+      }
+    }
     if(random()*spacing*(fine ? 1 : 2.4)*distance>area) continue;
     const radius=shelf ? 1.45+2.15*random() : toe ? .32+random()**2*1.36 : .56+random()**2*1.73;
     const angle=shelf ? Math.atan2(-nx,nz) : random()*Math.PI;
@@ -6989,7 +7003,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
     uniforms:{sandMap:{value:sandMap},grain:{value:grain},rockTile,rockSlope,cliffScan,cliffNormal,scanReady,soilScan,soilNormal,soilReady,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},photoSun:{value:flown},
       figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
-      slate:{value:slate},
+      slate:{value:slate},arrifana:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       amado:{value:spot.id==='amado' ? 1 : 0},
       beliche:{value:spot.id==='beliche' ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
@@ -7007,7 +7021,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
     fragmentShader:uplandAir+light+landLight+foamShader+photoShader+`
-      uniform float slate, amado, beliche, zavial, mapped, finely, foreshore, recentHigh;
+      uniform float slate, arrifana, amado, beliche, zavial, mapped, finely, foreshore, recentHigh;
       uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
       uniform sampler2D ortho, rockTile, rockSlope, slopeTile, shoreMirror;
@@ -7266,6 +7280,11 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         rockAlbedo=mix(rockAlbedo,vec3(.76,.725,.65),(1.-schist)*(1.-smoothstep(.34,.52,rust)));
         rockAlbedo=mix(rockAlbedo,vec3(.50,.42,.35),west);
         rockAlbedo=mix(rockAlbedo,mix(vec3(.50,.355,.275),vec3(.63,.50,.385),smoothstep(.36,.64,rust)),redbed);
+        // Arrifana alternates weathered iron-rich beds and grey slate.
+        // Keep the same bedding colour through the near scan and far rock.
+        float iron=smoothstep(.41,.82,.67*rust+.33*ledge.g)*(1.-.55*wet);
+        vec3 localSlate=mix(vec3(.485,.463,.451),vec3(.626,.462,.373),iron);
+        rockAlbedo=mix(rockAlbedo,localSlate,arrifana);
         float dry=smoothstep(.1,.9,bed.y-recentHigh);
         vec3 pocks=vec3(.5), dimples=vec3(.5), steps=vec3(.5);
         if(max(sand,flatLand)>.005){
@@ -7387,13 +7406,18 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           // Retain fissures and stains but take the stone colour from the local geology.
           mineral=mix(vec3(.87,.755,.565),vec3(.36,.355,.345),schist);
           mineral=mix(mineral,vec3(.64,.345,.22),redbed);
-          mineral*=clamp(.98+2.65*(value-.405),.17,1.48)*(.79+.36*ledge.g+.17*(grit.r-.5));
+          mineral=mix(mineral,localSlate,arrifana);
+          // Centre the Arrifana scan on its measured mean. The fissures
+          // and ledges below already shade the darkest parts of the image.
+          float scanLight=mix(clamp(.98+2.65*(value-.405),.17,1.48),clamp(1.+1.85*(value-.358),.42,1.46),arrifana);
+          mineral*=scanLight*(.79+.36*ledge.g+.17*(grit.r-.5));
           // Carry the modelled beds through the scan blend. Iron stains
           // show in the limestone, whereas slate stays cool in the shade.
           float worn=smoothstep(.23,.70,crag.z);
           vec3 oxide=mix(vec3(1.03,.865,.74),vec3(.96,.99,1.05),schist);
+          oxide=mix(oxide,vec3(1.035,.985,.95),arrifana);
           mineral*=mix(vec3(1.),oxide,smoothstep(.42,.79,.6*macro.b+.4*crag.w));
-          mineral*=mix(.68,1.14,crag.y)*mix(.68,1.15,worn)*(1.-.26*cleft-.19*fissure)*(1.-.35*wet);
+          mineral*=mix(mix(.68,1.14,crag.y)*mix(.68,1.15,worn),mix(.89,1.09,worn),arrifana)*(1.-.26*cleft-.19*fissure)*(1.-.35*wet);
           vec2 na=texture2D(cliffNormal,a).xy*2.-1., nb=texture2D(cliffNormal,b).xy*2.-1.;
           vec3 bump=mix(vec3(nb,0.),vec3(0.,na.y,na.x),wx);
           n=normalize(n+exposure*1.35*(bump-dot(n,bump)*n));
@@ -7420,6 +7444,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
         rock=mix(rock,vec3(.54,.41,.325),redbed);
+        rock=mix(rock,localSlate,arrifana);
         float exposed=landPhoto*(1.-sand)*smoothstep(1.8,4.,bed.y)*(1.-smoothstep(.68,.93,up));
         vec3 tint=clamp(cover/max(lightness,.12),vec3(.97,.90,.72),vec3(1.24,1.05,1.03));
         float dryStone=mix(.68,.418,schist)+.44*clamp(lightness-.53,-.28,.31);
@@ -7430,11 +7455,11 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         rock*=mix(vec3(1.),weather*(1.-.28*cleft-.14*pocket+.32*(grit.b-.5)+.25*(chips.b-.5)),limestone);
         rock=mix(rock,vec3(.52,.48,.445),stone*.72*(1.-schist));
         vec3 surveyed=rock*mix(rockAlbedo/vec3(.74,.63,.48),vec3(1.),.35);
-        rockAlbedo=mix(surveyed,rockAlbedo,max(.92*beliche,.80*schist));
+        rockAlbedo=mix(surveyed,rockAlbedo,max(arrifana,max(.92*beliche,.80*schist)));
         ${rockWear}
         rock*=1.+cliff*(.32*(chips.b-.5)+.16*(grit.g-.5)-.17*crack);
         float bare=max(cliff,.8*stone);
-        rock=mix(rock,rockAlbedo*(mix(.66,.34,schist)+mix(.34,.66,schist)*smoothstep(.20,.62,bed3.y))*(.86+.30*grit.g)*(1.-.42*wet),bare);
+        rock=mix(rock,rockAlbedo*(mix(mix(.66,.34,schist),1.,max(.29*arrifana,smoothstep(.20,.62,bed3.y))))*(.86+.30*grit.g)*(1.-.42*wet),bare);
         float tilt=sqrt(max(0.,1.-up*up))/max(.2,up), firm=smoothstep(.012,.06,tilt);
         float mark=point.y-foreshore*swashReach(foreshore)+.28*(macro.r-.5)+mix(.04,.13,firm)*(ledge.b-.5)+.046*firm*(chips.g-.5);
         float damp=mix(wet,1.-smoothstep(-.11,.11,mark),.46);
@@ -7527,7 +7552,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           float photo=mapped*up*(1.-smoothstep(746.,800.,extentEN));
           colour=mix(vec3(.42,.40,.38),cover,.78*photo)*(.74+.27*chips.g+.23*grit.r)*(1.-.46*wet);
         }
-        colour*=mix(1.,mix(mix(.62,.50,schist),1.14,crag.y)*mix(mix(.84,.74,schist),mix(1.13,1.24,schist),smoothstep(.30,.66,crag.z))*mix(mix(.88,.52,schist),1.05,smoothstep(.10,.60,crag.w)),walled*(1.-.35*plants));
+        colour*=mix(1.,mix(mix(.62,.50,schist),1.14,crag.y)*mix(mix(.84,.74,schist),mix(1.13,1.24,schist),smoothstep(.30,.66,crag.z))*mix(mix(.88,.52,schist),1.05,smoothstep(.10,.60,crag.w)),walled*(1.-.35*plants)*(1.-.44*arrifana));
         // Use the image to classify soil and ground cover even inside a
         // town crop. Actual pavement and wall footprints are drawn below.
         float drySoil=landPhoto*close*(1.-sand)*smoothstep(2.,3.7,bed.y)*smoothstep(.68,.87,up);
@@ -7540,7 +7565,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         colour*=1.+sand*loose*.13*(gritColour-vec3(.68,.605,.495));
         colour=mix(colour,mineral,.89*exposure);
         float levelness=smoothstep(.45,.9,up);
-        colour*=1.-.16*schist*(1.-sand)*levelness;
+        colour*=1.-.16*schist*(1.-sand)*levelness*(1.-arrifana*stone);
         colour*=mix(mix(mix(.86,1.,slate),.80,levelness),.92,sand);
         colour*=daylight((vec3(.49,.53,.59)+.24*up)*sceneTint[6]*mix(1.,.70+.14*up,sceneTint[8].x),vec3(.76,.65,.52),direct,n.y,mix(mix(.40,.25,cliff),.12,plants),dot(n,sunDir));
         float glossy=wet*max(cliff,stone)*(1.-sand);
@@ -10399,7 +10424,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
             vec3 n=normalize(wall);
             weight*=smoothstep(2.,9.,world.y)*(1.-smoothstep(.78,.96,n.y));
             vec3 light=daylight(vec3(.49,.53,.59)+.24*n.y,vec3(.76,.65,.52),max(0.,dot(n,stackSun)),n.y,.12,dot(n,stackSun));
-            vec3 stone=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
+            vec3 stone=mix(vec3(.83,.62,.396),vec3(.47,.397,.351),schist);
             float grey=0.;
             for(int i=0;i<2;i++){
               vec2 delta=xy-zavialFrames[i].xy;
@@ -10576,7 +10601,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
           const float stone=1., outcrop=0.;
           vec3 point=world;
           ${rockLayers}
-          vec3 rock=mix(vec3(.607,.519,.431),vec3(.355,.319,.286),schist);
+          vec3 rock=mix(vec3(.607,.519,.431),mix(vec3(.485,.463,.451),vec3(.626,.462,.373),smoothstep(.41,.82,ledge.g)*(1.-.55*wet)),schist);
           ${rockWear}
           float direct=max(0.,(gl_FrontFacing ? incidence : -incidence)/max(.001,length(base)));
           vec3 c=rock*(vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct);

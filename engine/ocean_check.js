@@ -769,9 +769,11 @@ for(const fine of [false,true]) {
   const toe=(cliff,road,y)=>{
     const xyz=[0,y,0, 0,y,16, 16,y,0], tri=[0,1,2];
     complete(page.scree(xyz,tri,fine,1,()=>road,()=>cliff));
-    return tri.length>3;
+    return (tri.length-3)/3;
   };
-  assert.ok(toe(true,false,2.5));
+  // A broad, flat toe catches small stones beyond the single parent
+  // boulder (32 faces) and its one or three 12-face companions.
+  assert.ok(toe(true,false,2.5)>32+(fine ? 3 : 1)*12);
   assert.ok(!toe(false,false,2.5) && !toe(true,true,2.5) && !toe(true,false,1));
 
   // A measured reef may gain texture, never a new footprint or summit.
