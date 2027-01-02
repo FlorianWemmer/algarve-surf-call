@@ -9810,16 +9810,17 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     let near=Infinity, nearest=0;
     if (incidence.value.y>=.3) {
       const phase=-omega.value*(clock.value-2), tau=2*Math.PI;
-      const first=Math.ceil((-phase-34*rate)/tau)-2;
+      const first=Math.ceil((-phase-(34+Math.max(0,eye.z))*rate)/tau)-2;
       for (let n=first;n<first+60;n++) {
         // Crest n at the eye and 30 m beside it, by the plain wave: good to some metres.
         const d=x=>29+((phase+tau*n)/k.value-incidence.value.x*x)/incidence.value.y, here=d(eye.x);
         if (here>260) break;
-        if (here<-4) continue;
+        // Until it has passed the eye: from the beach one still sees it, and without columns of its own its crest is a straight line.
+        if (here<-Math.max(4,eye.z)) continue;
         const z=-here-bend(eye.x), z1=-d(eye.x+30)-bend(eye.x+30), high=Math.max(.5,face.value);
         for (const ahead of [0,1.5*high]) lines.push([z+ahead,(z1-z)/30,high]);
         const away=Math.hypot(eye.y-.5*high,Math.max(0,Math.abs(eye.z-z)-high));
-        if (away<near) { near=away; nearest=z; }
+        if (here>-4 && away<near) { near=away; nearest=z; }
       }
     }
     const was=laidFor, {geometry}=sea;
