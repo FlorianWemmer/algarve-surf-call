@@ -1,0 +1,86 @@
+{
+ "note": "See-through heap: 3 s at real speed",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 75,
+   "step": 40,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "4e9cf5aaf5392404a3f60756d6224556cb66345e",
+   "keep": true,
+   "name": "translate-mine"
+  },
+  {
+   "build": "ce3b29f9270f775499846f13d67da0fc820bc616",
+   "name": "main-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 0.9,
+   "out": "main/rocha.png"
+  },
+  {
+   "build": "4e9cf5aaf5392404a3f60756d6224556cb66345e",
+   "name": "mine-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 0.9,
+   "out": "mine/rocha.png"
+  },
+  {
+   "build": "ce3b29f9270f775499846f13d67da0fc820bc616",
+   "name": "main-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 0.9,
+   "out": "main/amado.png"
+  },
+  {
+   "build": "4e9cf5aaf5392404a3f60756d6224556cb66345e",
+   "name": "mine-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 0.9,
+   "out": "mine/amado.png"
+  },
+  {
+   "build": "ce3b29f9270f775499846f13d67da0fc820bc616",
+   "name": "main-beliche",
+   "route": "beliche?h=12&life=1&eye=front",
+   "clock": "2026-12-31T12:00",
+   "at": 0,
+   "out": "main/beliche.png"
+  },
+  {
+   "build": "4e9cf5aaf5392404a3f60756d6224556cb66345e",
+   "name": "mine-beliche",
+   "route": "beliche?h=12&life=1&eye=front",
+   "clock": "2026-12-31T12:00",
+   "at": 0,
+   "out": "mine/beliche.png"
+  },
+  {
+   "build": "ce3b29f9270f775499846f13d67da0fc820bc616",
+   "name": "main-amadohome",
+   "route": "amado?h=16&life=1",
+   "clock": "2026-12-31T16:30",
+   "at": 0.5,
+   "out": "main/amadohome.png"
+  },
+  {
+   "build": "4e9cf5aaf5392404a3f60756d6224556cb66345e",
+   "name": "mine-amadohome",
+   "route": "amado?h=16&life=1",
+   "clock": "2026-12-31T16:30",
+   "at": 0.5,
+   "out": "mine/amadohome.png"
+  }
+ ]
+}

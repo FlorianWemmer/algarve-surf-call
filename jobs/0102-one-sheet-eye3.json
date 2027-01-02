@@ -1,0 +1,107 @@
+{
+ "note": "Version sheet, first look with the critic's close cameras, main 992111d4 beside it",
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "main-tonel16-side",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "out": "main/tonel16-side.png",
+   "build": "09e0e7009b1c36746d23f161986b13e0fe8ea2ef"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "sheet-tonel16-side",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "out": "sheet/tonel16-side.png",
+   "build": "03e42665c079f6421e4fa4a40380fce86c191ab2"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "main-vale-figueira15-side",
+   "route": "vale-figueira?h=15&life=1&eye=side",
+   "clock": "2026-12-31T15:00",
+   "out": "main/vale-figueira15-side.png",
+   "build": "09e0e7009b1c36746d23f161986b13e0fe8ea2ef"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "sheet-vale-figueira15-side",
+   "route": "vale-figueira?h=15&life=1&eye=side",
+   "clock": "2026-12-31T15:00",
+   "out": "sheet/vale-figueira15-side.png",
+   "build": "03e42665c079f6421e4fa4a40380fce86c191ab2"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "main-tonel16-front",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "out": "main/tonel16-front.png",
+   "build": "09e0e7009b1c36746d23f161986b13e0fe8ea2ef"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "sheet-tonel16-front",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "out": "sheet/tonel16-front.png",
+   "build": "03e42665c079f6421e4fa4a40380fce86c191ab2"
+  }
+ ]
+}

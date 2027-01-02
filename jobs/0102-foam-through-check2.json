@@ -1,0 +1,10 @@
+{
+ "note": "See-through heap: check",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-foam-through",
+   "name": "check-foam-through"
+  }
+ ]
+}
