@@ -1,0 +1,955 @@
+{
+ "note": "Wedge: side cuts from 3 s before the throw on lab twins that read what they drew; main against the commit before 38bdc454",
+ "jobs": [
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-arrifana-x0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arrifana-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "0",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-arrifana-x-12",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arrifana-x-12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-arrifana-x12",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arrifana-x12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-arrifana-x-28",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arrifana-x-28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-arrifana-x28",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arrifana-x28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-amado-x0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/amado-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "0",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-amado-x-12",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/amado-x-12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-amado-x12",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/amado-x12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-amado-x-28",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/amado-x-28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-amado-x28",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/amado-x28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-zavial-x0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/zavial-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "0",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-zavial-x-12",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/zavial-x-12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-zavial-x12",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/zavial-x12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-zavial-x-28",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/zavial-x-28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-zavial-x28",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/zavial-x28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-tonel-x0",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/tonel-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "0",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-tonel-x-12",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/tonel-x-12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-tonel-x12",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/tonel-x12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-tonel-x-28",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/tonel-x-28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-tonel-x28",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/tonel-x28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-beliche-x0",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/main/beliche-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "0",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-beliche-x-12",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/main/beliche-x-12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-beliche-x12",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/main/beliche-x12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-beliche-x-28",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/main/beliche-x-28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "main-beliche-x28",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/main/beliche-x28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-arrifana-x0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/before/arrifana-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "0",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-arrifana-x-12",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/before/arrifana-x-12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-arrifana-x12",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/before/arrifana-x12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-arrifana-x-28",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/before/arrifana-x-28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-arrifana-x28",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/before/arrifana-x28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-amado-x0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/before/amado-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "0",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-amado-x-12",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/before/amado-x-12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-amado-x12",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/before/amado-x12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-amado-x-28",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/before/amado-x-28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-amado-x28",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/before/amado-x28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-zavial-x0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/before/zavial-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "0",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-zavial-x-12",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/before/zavial-x-12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-zavial-x12",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/before/zavial-x12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-zavial-x-28",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/before/zavial-x-28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-zavial-x28",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/before/zavial-x28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-tonel-x0",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/before/tonel-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "0",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-tonel-x-12",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/before/tonel-x-12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-tonel-x12",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/before/tonel-x12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-tonel-x-28",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/before/tonel-x-28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-tonel-x28",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/before/tonel-x28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-beliche-x0",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/before/beliche-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "0",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-beliche-x-12",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/before/beliche-x-12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-beliche-x12",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/before/beliche-x12",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "12",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-beliche-x-28",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/before/beliche-x-28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "-28",
+    "XR": "5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-wedge-lab-before",
+   "name": "before-beliche-x28",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/before/beliche-x28",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-5,-4.4,-3.8,-3.3,-2.8,-2.4,-2,-1.6,-1.3,-1,-0.7,-0.4,-0.15,0.1,0.35,0.7",
+    "XCUT": "28",
+    "XR": "5"
+   }
+  }
+ ]
+}
