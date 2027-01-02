@@ -1,0 +1,41 @@
+{
+ "note": "Closeout: Bordeira's early lip, the seconds after",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "front-2",
+   "route": "bordeira?h=11&life=1&hold=95,1&cam=-45,3.6,28,-45,0.8,-4,50",
+   "at": 1.5,
+   "out": "early/front-2.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "above-2",
+   "route": "bordeira?h=11&life=1&hold=95,1&cam=-45,45,40,-45,0,-8,50",
+   "at": 1.5,
+   "out": "early/above-2.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  }
+ ]
+}
