@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T13:15:25Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 0,
+ "ok": 0,
+ "total": 20,
+ "result": "withdrawn",
+ "failed": "withdrawn before it started",
+ "parts": 0,
+ "uploaded": false
+}
