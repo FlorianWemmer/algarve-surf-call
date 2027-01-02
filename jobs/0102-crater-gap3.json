@@ -1,0 +1,22 @@
+{
+ "note": "Crater: the near end of the breaking wave at Zavial, columns read back",
+ "jobs": [
+  {
+   "name": "zavial-side",
+   "build": "origin/gpu/0102-crater-gapmeas",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 12,
+    "step": 80,
+    "keep": true
+   },
+   "out": "gap/zavial-side.png"
+  }
+ ]
+}
