@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T13:47:28Z",
+ "updated": "2027-01-02T13:48:02Z",
  "disk_free_gb": 208,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:32:27Z",
-   "beat": "2027-01-02T13:47:28Z",
+   "beat": "2027-01-02T13:48:02Z",
    "free_gb": 208,
-   "gpu_now": 48,
+   "gpu_now": 57,
    "gpu_10min": 37,
    "hold": null
   }
@@ -25,20 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-power-one1",
-   "since": "2027-01-02T13:46:30Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 9,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-body2",
    "since": "2027-01-02T13:46:58Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 3,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -48,14 +38,77 @@
    "id": "0102-shade-s1",
    "since": "2027-01-02T13:47:15Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 21,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sheet-band2",
+   "since": "2027-01-02T13:47:29Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 2,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-pack",
+   "since": "2027-01-02T13:47:38Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-water-cloud",
+   "since": "2027-01-02T13:47:48Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
+  {
+   "id": "000-0102-strip-11",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-white-check1",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
+  {
+   "id": "0102-one-white4",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 3,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-veil-check2",
    "kind": "check",
@@ -66,24 +119,45 @@
    "needs": [
     "cpu"
    ]
+  },
+  {
+   "id": "0102-white-film1",
+   "kind": "pictures",
+   "total": 7,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-water-dusk",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-white-gate1",
+   "kind": "pictures",
+   "total": 73,
+   "pictures": 72,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
-   "id": "0102-wedge-one-today-fp",
-   "up": 86,
-   "parts": 95,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-veil-mA",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-shade-a2",
-   "up": 0,
+   "up": 4,
    "parts": 11,
    "worker": "mac-metal-ae13"
   },
@@ -466,6 +540,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-power-one1",
+   "up": 0,
+   "parts": 2,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -473,6 +553,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:47:53Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 84,
+   "ok": 9,
+   "total": 9,
+   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 6.3 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "0102-power-one1"
+  },
   {
    "at": "2027-01-02T13:47:17Z",
    "worker": "mac-metal-ae13",
@@ -946,18 +1038,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-crater-ground"
-  },
-  {
-   "at": "2027-01-02T13:35:19Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 38,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 5.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-sealight-water-sun"
   }
  ]
 }
