@@ -1,0 +1,33 @@
+[21:22:35] 7 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-soft7
+[21:22:35] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:22:35] start auto-translate-656d0b56f97e (translate 656d0b56f97e)
+[21:22:36] build 656d0b56f97e (656d0b56f97e20b59357d65cccff5ef469979f25): page
+[21:22:37] auto-translate-656d0b56f97e: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:22:37] start meia (render 656d0b56f97e)
+[21:22:37] start rocha (render 656d0b56f97e)
+[21:22:37] start luz (render 656d0b56f97e)
+[21:22:37] start cor (render 656d0b56f97e)
+[21:22:37] start bel (render 656d0b56f97e)
+[21:22:50] not yet: luz lacks a shader of the guess, taken again
+[21:22:50] not yet: meia lacks a shader of the guess, taken again
+[21:22:51] not yet: rocha lacks a shader of the guess, taken again
+[21:22:52] not yet: bel lacks a shader of the guess, taken again
+[21:22:52] not yet: cor lacks a shader of the guess, taken again
+[21:23:00] auto-translate-656d0b56f97e: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:23:05] done auto-translate-656d0b56f97e 29s (1/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:23:19] start cor (render 656d0b56f97e)
+[21:23:35] start bel (render 656d0b56f97e)
+[21:23:36] done cor 16.8s (2/7)
+[21:23:37] start rocha (render 656d0b56f97e)
+[21:23:52] done bel 16.9s (3/7)
+[21:23:53] done rocha 16.4s (4/7)
+[21:23:54] start ton (render 656d0b56f97e)
+[21:23:58] start luz (render 656d0b56f97e)
+[21:24:10] done ton 16.4s (5/7)
+[21:24:13] done luz 14.8s (6/7)
+[21:24:21] start meia (render 656d0b56f97e)
+[21:24:36] done meia 15.9s (7/7)
+[21:24:43] metrics.js: 6 pictures in 4.41 s: /Users/flo/surf-gpu-work/out/0102-crater-soft7/metrics.json
+[21:24:49] sheet.js: sheets in 5.9 s
+[21:24:53] lossless.js: 12 pictures (0 as differences) 17.5 -> 6.7 MB (38.5 %), pixels checked, in 3.8 s
+[21:24:54] 7 of 7 ok in 139 s: /Users/flo/surf-gpu-work/out/0102-crater-soft7/results.json

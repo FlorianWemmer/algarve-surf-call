@@ -1,0 +1,89 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "soft/meia.film/no-surf.png": {
+   "file": "soft/meia.film/no-surf.webp",
+   "base": null,
+   "pixels": "f4580f2337f3d240",
+   "bytes": 582298,
+   "png": 1573941
+  },
+  "soft/meia.film/no-water.png": {
+   "file": "soft/meia.film/no-water.webp",
+   "base": null,
+   "pixels": "9c4bd474f4731e52",
+   "bytes": 696500,
+   "png": 1613284
+  },
+  "soft/rocha.film/no-surf.png": {
+   "file": "soft/rocha.film/no-surf.webp",
+   "base": null,
+   "pixels": "2683d7b36b092eba",
+   "bytes": 593460,
+   "png": 1560015
+  },
+  "soft/rocha.film/no-water.png": {
+   "file": "soft/rocha.film/no-water.webp",
+   "base": null,
+   "pixels": "0f8d7e13e91ac2a9",
+   "bytes": 684550,
+   "png": 1557632
+  },
+  "soft/luz.film/no-surf.png": {
+   "file": "soft/luz.film/no-surf.webp",
+   "base": null,
+   "pixels": "9256610e74e39643",
+   "bytes": 604320,
+   "png": 1575655
+  },
+  "soft/luz.film/no-water.png": {
+   "file": "soft/luz.film/no-water.webp",
+   "base": null,
+   "pixels": "3f9d6c452e33de93",
+   "bytes": 559604,
+   "png": 1493672
+  },
+  "soft/cor.film/no-surf.png": {
+   "file": "soft/cor.film/no-surf.webp",
+   "base": null,
+   "pixels": "8338fd663f1572f9",
+   "bytes": 609256,
+   "png": 1620914
+  },
+  "soft/cor.film/no-water.png": {
+   "file": "soft/cor.film/no-water.webp",
+   "base": null,
+   "pixels": "a94b07277cb88a48",
+   "bytes": 177038,
+   "png": 793615
+  },
+  "soft/bel.film/no-surf.png": {
+   "file": "soft/bel.film/no-surf.webp",
+   "base": null,
+   "pixels": "18d5e329f8fd729f",
+   "bytes": 673644,
+   "png": 1618731
+  },
+  "soft/bel.film/no-water.png": {
+   "file": "soft/bel.film/no-water.webp",
+   "base": null,
+   "pixels": "96b95f0422ed8ac0",
+   "bytes": 699586,
+   "png": 1568388
+  },
+  "soft/ton.film/no-surf.png": {
+   "file": "soft/ton.film/no-surf.webp",
+   "base": null,
+   "pixels": "7c69d6bcda21502e",
+   "bytes": 568490,
+   "png": 1536279
+  },
+  "soft/ton.film/no-water.png": {
+   "file": "soft/ton.film/no-water.webp",
+   "base": null,
+   "pixels": "9ca3153878d3947b",
+   "bytes": 263558,
+   "png": 941698
+  }
+ }
+}
