@@ -1,0 +1,61 @@
+[22:48:10] 13 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-body-one1
+[22:48:10] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:48:10] start auto-translate-0102-body-sweep-b (translate 6e1bcb69c89d)
+[22:48:11] build 6e1bcb69c89d (origin/gpu/0102-body-sweep-b): page
+[22:48:23] auto-translate-0102-body-sweep-b: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:48:23] start paddles-side (render 6e1bcb69c89d)
+[22:48:23] start paddles-front (render 6e1bcb69c89d)
+[22:48:23] start waits-side (render 6e1bcb69c89d)
+[22:48:23] start waits-front (render 6e1bcb69c89d)
+[22:48:23] start waits2-side (render 6e1bcb69c89d)
+[22:48:29] not yet: waits-side lacks a shader of the guess, taken again
+[22:48:29] not yet: waits-front lacks a shader of the guess, taken again
+[22:48:29] not yet: paddles-front lacks a shader of the guess, taken again
+[22:48:29] not yet: waits2-side lacks a shader of the guess, taken again
+[22:48:29] not yet: paddles-side lacks a shader of the guess, taken again
+[22:48:38] auto-translate-0102-body-sweep-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:48:38] start paddles-side (render 6e1bcb69c89d)
+[22:48:38] start waits2-side (render 6e1bcb69c89d)
+[22:48:38] start paddles-front (render 6e1bcb69c89d)
+[22:48:38] start waits-front (render 6e1bcb69c89d)
+[22:48:38] start waits-side (render 6e1bcb69c89d)
+[22:48:47] taken waits2-side 9.4s, counts when the translation has its 51 programs
+[22:48:47] start waits2-front (render 6e1bcb69c89d)
+[22:48:47] taken paddles-side 9.6s, counts when the translation has its 51 programs
+[22:48:47] start dive2-side (render 6e1bcb69c89d)
+[22:48:48] taken paddles-front 9.7s, counts when the translation has its 51 programs
+[22:48:48] start dive2-front (render 6e1bcb69c89d)
+[22:48:48] taken waits-side 10s, counts when the translation has its 51 programs
+[22:48:48] start walks-side (render 6e1bcb69c89d)
+[22:48:50] taken waits2-front 3.1s, counts when the translation has its 51 programs
+[22:48:50] start walks-front (render 6e1bcb69c89d)
+[22:48:50] taken waits-front 12.5s, counts when the translation has its 51 programs
+[22:48:50] start census-arrifana (render 6e1bcb69c89d)
+[22:48:52] taken dive2-side 4.2s, counts when the translation has its 51 programs
+[22:48:52] start census-tonel (render 6e1bcb69c89d)
+[22:48:52] taken dive2-front 4.2s, counts when the translation has its 51 programs
+[22:48:52] taken walks-side 4.3s, counts when the translation has its 51 programs
+[22:48:53] done auto-translate-0102-body-sweep-b 34.1s (1/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:48:53] done waits2-side 9.4s (2/13)
+[22:48:53] done paddles-side 9.6s (3/13)
+[22:48:53] done paddles-front 9.7s (4/13)
+[22:48:53] done waits-side 10s (5/13)
+[22:48:53] done waits2-front 3.1s (6/13)
+[22:48:53] done waits-front 12.5s (7/13)
+[22:48:53] done dive2-side 4.2s (8/13)
+[22:48:53] done dive2-front 4.2s (9/13)
+[22:48:53] done walks-side 4.3s (10/13)
+[22:48:53] 6e1bcb69c89d: 9 pictures of the guess count
+[22:48:54] taken walks-front 3.4s, counts when the translation has its 51 programs
+[22:48:54] done walks-front 3.4s (11/13)
+[22:48:54] 6e1bcb69c89d: 1 pictures of the guess count
+[22:48:58] taken census-tonel 6.1s, counts when the translation has its 50 programs
+[22:48:58] done census-tonel 6.1s (12/13)
+[22:48:58] 6e1bcb69c89d: 1 pictures of the guess count
+[22:48:59] taken census-arrifana 8.2s, counts when the translation has its 50 programs
+[22:48:59] done census-arrifana 8.2s (13/13)
+[22:48:59] 6e1bcb69c89d: 1 pictures of the guess count
+[22:49:00] metrics.js: 12 pictures in 1.04 s: /Users/flo/surf-gpu-work/out/0102-body-one1/metrics.json
+[22:49:10] sheet.js: sheets in 8.5 s
+[22:49:10] films: every tenth frame kept, 6 removed
+[22:49:10] 13 of 13 ok in 60 s: /Users/flo/surf-gpu-work/out/0102-body-one1/results.json

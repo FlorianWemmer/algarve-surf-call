@@ -1,0 +1,4051 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T22:48:09.892Z",
+ "finished": "2027-01-02T22:49:10.332Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "6e1bcb69c89d9ff1be0e9f33316aa684acae5690": {
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "names": [
+    "origin/gpu/0102-body-sweep-b"
+   ],
+   "dir": "research/lab/render/cache/wt/6e1bcb69c89d",
+   "base": "http://127.0.0.1:49673",
+   "build_s": 8.1,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "auto-translate-0102-body-sweep-b",
+   "type": "translate",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "out": "auto-translate-0102-body-sweep-b.json",
+   "ok": true,
+   "seconds": 34.1,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "auto-translate-0102-body-sweep-b.json"
+   ],
+   "sha256": "bca8800d8f4076badc7a8e8b5766420ca299c7d17b7ce6b8aa7100257c65318d",
+   "committed_sha256": "3b2c1bb76d5eda86b572a01b1d41a8d859a029d7b91ee4283f52b83cd9b093a9",
+   "same_as_commit": false,
+   "source": "4abf49f01052d875",
+   "committed_source": "c40471e2b33eec73",
+   "programs": 66,
+   "added": 52,
+   "removed": 46,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 70",
+    "66 programs, 1235 parts, 1131 KB"
+   ],
+   "wall_s": 43.3,
+   "waited_s": 0.4
+  },
+  {
+   "i": 1,
+   "name": "paddles-side",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "arrifana?h=11&shoot=651.00,-15.82,1.65,-35.49,-19.72,0.35,-37.09,20",
+   "size": "800x600",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "frames": 3,
+   "raw": "only",
+   "out": "p/paddles-side.png",
+   "ok": true,
+   "seconds": 9.6,
+   "exit": 0,
+   "files": [
+    "p/paddles-side.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 1,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/p/paddles-side.png",
+    "route": "arrifana?h=11&shoot=651.00,-15.82,1.65,-35.49,-19.72,0.35,-37.09,20",
+    "size": "800x600",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 4.9,
+    "frame_ms": 18.46,
+    "total_s": 4.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 3,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": null,
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 9.7,
+   "waited_s": 28.4
+  },
+  {
+   "i": 2,
+   "name": "paddles-front",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "arrifana?h=11&shoot=651.00,-18.82,1.55,-32.89,-19.72,0.35,-37.09,20",
+   "size": "800x600",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "frames": 3,
+   "raw": "only",
+   "out": "p/paddles-front.png",
+   "ok": true,
+   "seconds": 9.7,
+   "exit": 0,
+   "files": [
+    "p/paddles-front.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 2,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/p/paddles-front.png",
+    "route": "arrifana?h=11&shoot=651.00,-18.82,1.55,-32.89,-19.72,0.35,-37.09,20",
+    "size": "800x600",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 5.1,
+    "frame_ms": 26.97,
+    "total_s": 5.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 3,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": null,
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 9.7,
+   "waited_s": 28.4
+  },
+  {
+   "i": 3,
+   "name": "waits-side",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "arrifana?h=11&shoot=676.50,-0.10,1.65,-35.05,-4.00,0.35,-36.65,20",
+   "size": "800x600",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "frames": 3,
+   "raw": "only",
+   "out": "p/waits-side.png",
+   "ok": true,
+   "seconds": 10,
+   "exit": 0,
+   "files": [
+    "p/waits-side.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 3,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/p/waits-side.png",
+    "route": "arrifana?h=11&shoot=676.50,-0.10,1.65,-35.05,-4.00,0.35,-36.65,20",
+    "size": "800x600",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 5.3,
+    "frame_ms": 22.08,
+    "total_s": 5.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 3,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": null,
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 10,
+   "waited_s": 28.4
+  },
+  {
+   "i": 4,
+   "name": "waits-front",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "arrifana?h=11&shoot=676.50,-3.10,1.55,-32.45,-4.00,0.35,-36.65,20",
+   "size": "800x600",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "frames": 3,
+   "raw": "only",
+   "out": "p/waits-front.png",
+   "ok": true,
+   "seconds": 12.5,
+   "exit": 0,
+   "files": [
+    "p/waits-front.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 4,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/p/waits-front.png",
+    "route": "arrifana?h=11&shoot=676.50,-3.10,1.55,-32.45,-4.00,0.35,-36.65,20",
+    "size": "800x600",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 7.1,
+    "frame_ms": 28.93,
+    "total_s": 7.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 3,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": null,
+    "errors": [
+     "warning@4s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 12.5,
+   "waited_s": 28.4
+  },
+  {
+   "i": 5,
+   "name": "waits2-side",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "arrifana?h=11&shoot=600.00,-24.97,1.65,-34.97,-28.87,0.35,-36.57,20",
+   "size": "800x600",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "frames": 3,
+   "raw": "only",
+   "out": "p/waits2-side.png",
+   "ok": true,
+   "seconds": 9.4,
+   "exit": 0,
+   "files": [
+    "p/waits2-side.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 5,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/p/waits2-side.png",
+    "route": "arrifana?h=11&shoot=600.00,-24.97,1.65,-34.97,-28.87,0.35,-36.57,20",
+    "size": "800x600",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 5,
+    "frame_ms": 18.7,
+    "total_s": 5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 3,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": null,
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 9.4,
+   "waited_s": 28.4
+  },
+  {
+   "i": 6,
+   "name": "waits2-front",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "arrifana?h=11&shoot=600.00,-27.97,1.55,-32.37,-28.87,0.35,-36.57,20",
+   "size": "800x600",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "frames": 3,
+   "raw": "only",
+   "out": "p/waits2-front.png",
+   "ok": true,
+   "seconds": 3.1,
+   "exit": 0,
+   "files": [
+    "p/waits2-front.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 6,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/p/waits2-front.png",
+    "route": "arrifana?h=11&shoot=600.00,-27.97,1.55,-32.37,-28.87,0.35,-36.57,20",
+    "size": "800x600",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3,
+    "frame_ms": 23.39,
+    "total_s": 3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 3,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": null,
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "guess": true,
+   "wall_s": 3.1,
+   "waited_s": 37.8
+  },
+  {
+   "i": 7,
+   "name": "dive2-side",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "arrifana?h=11&shoot=1134.50,-0.11,1.65,-32.17,-4.01,0.35,-33.77,20",
+   "size": "800x600",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "frames": 3,
+   "raw": "only",
+   "out": "p/dive2-side.png",
+   "ok": true,
+   "seconds": 4.2,
+   "exit": 0,
+   "files": [
+    "p/dive2-side.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 7,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/p/dive2-side.png",
+    "route": "arrifana?h=11&shoot=1134.50,-0.11,1.65,-32.17,-4.01,0.35,-33.77,20",
+    "size": "800x600",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.1,
+    "frame_ms": 74.9,
+    "total_s": 4.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 3,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": null,
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "guess": true,
+   "wall_s": 4.2,
+   "waited_s": 38
+  },
+  {
+   "i": 8,
+   "name": "dive2-front",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "arrifana?h=11&shoot=1134.50,-3.11,1.55,-29.57,-4.01,0.35,-33.77,20",
+   "size": "800x600",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "frames": 3,
+   "raw": "only",
+   "out": "p/dive2-front.png",
+   "ok": true,
+   "seconds": 4.2,
+   "exit": 0,
+   "files": [
+    "p/dive2-front.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 8,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/p/dive2-front.png",
+    "route": "arrifana?h=11&shoot=1134.50,-3.11,1.55,-29.57,-4.01,0.35,-33.77,20",
+    "size": "800x600",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.2,
+    "frame_ms": 113.39,
+    "total_s": 4.2,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 3,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": null,
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "guess": true,
+   "wall_s": 4.2,
+   "waited_s": 38.1
+  },
+  {
+   "i": 9,
+   "name": "walks-side",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "zavial-point?h=15&shoot=720.00,-144.50,2.80,73.60,-148.40,1.50,72.00,20",
+   "size": "800x600",
+   "clock": "2026-12-31T15:00",
+   "at": 0.5,
+   "frames": 3,
+   "raw": "only",
+   "out": "p/walks-side.png",
+   "ok": true,
+   "seconds": 4.3,
+   "exit": 0,
+   "files": [
+    "p/walks-side.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 9,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/p/walks-side.png",
+    "route": "zavial-point?h=15&shoot=720.00,-144.50,2.80,73.60,-148.40,1.50,72.00,20",
+    "size": "800x600",
+    "when": "2026-12-31T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.2,
+    "frame_ms": 59.4,
+    "total_s": 4.2,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 3,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": null,
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "guess": true,
+   "wall_s": 4.3,
+   "waited_s": 38.4
+  },
+  {
+   "i": 10,
+   "name": "walks-front",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "zavial-point?h=15&shoot=720.00,-147.50,2.70,76.20,-148.40,1.50,72.00,20",
+   "size": "800x600",
+   "clock": "2026-12-31T15:00",
+   "at": 0.5,
+   "frames": 3,
+   "raw": "only",
+   "out": "p/walks-front.png",
+   "ok": true,
+   "seconds": 3.4,
+   "exit": 0,
+   "files": [
+    "p/walks-front.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 10,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/p/walks-front.png",
+    "route": "zavial-point?h=15&shoot=720.00,-147.50,2.70,76.20,-148.40,1.50,72.00,20",
+    "size": "800x600",
+    "when": "2026-12-31T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3.4,
+    "frame_ms": 50.78,
+    "total_s": 3.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 3,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": null,
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 3
+   },
+   "guess": true,
+   "wall_s": 3.4,
+   "waited_s": 40.8
+  },
+  {
+   "i": 11,
+   "name": "census-arrifana",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "arrifana?h=11&census=1500",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "raw": "only",
+   "film": {
+    "frames": 24,
+    "step": 40
+   },
+   "out": "c/arrifana.png",
+   "ok": true,
+   "seconds": 8.2,
+   "exit": 0,
+   "files": [
+    "c/arrifana.raw.webp",
+    "c/arrifana.film/000.webp",
+    "c/arrifana.film/010.webp",
+    "c/arrifana.film/020.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 11,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/c/arrifana.png",
+    "route": "arrifana?h=11&census=1500",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 5.1,
+    "frame_ms": 55.57,
+    "total_s": 5.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 24,
+     "step": 40,
+     "masks": true,
+     "step_min": 40,
+     "step_max": 40,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "film": [
+      18,
+      [
+       7.45,
+       19.02,
+       "off"
+      ],
+      [
+       5.45,
+       18.58,
+       "off"
+      ]
+     ],
+     "people": 33,
+     "pupils": 0,
+     "lying": 14,
+     "face": 1.32,
+     "pitching": 0.42,
+     "n": {
+      "paddles for a ride body": 4051,
+      "waits board": 50291,
+      "waits body": 37544,
+      "paddles for a ride board": 6122,
+      "after a ride body": 249,
+      "rides board": 177,
+      "after a ride board": 410,
+      "rides body": 156
+     },
+     "most": 33,
+     "rides": [
+      [
+       "board",
+       4.3,
+       1.18,
+       "off",
+       -1,
+       617.45,
+       0.65,
+       0.95
+      ],
+      [
+       "board",
+       3.85,
+       1.1,
+       "fall",
+       1,
+       617.75,
+       0.67,
+       0.55
+      ],
+      [
+       "body",
+       1.3,
+       1.26,
+       "straight",
+       -1,
+       662.37,
+       0.7,
+       0.86
+      ],
+      [
+       "body",
+       2.2,
+       0.93,
+       "fall",
+       -1,
+       765.1,
+       0.7,
+       0.81
+      ],
+      [
+       "body",
+       2.9,
+       0.94,
+       "straight",
+       -1,
+       810.17,
+       0.7,
+       0.76
+      ],
+      [
+       "body",
+       3.1,
+       0.93,
+       "straight",
+       1,
+       810.36,
+       0.7,
+       0.87
+      ],
+      [
+       "board",
+       1.15,
+       1.03,
+       "off",
+       1,
+       821.19,
+       0.66,
+       0.57
+      ],
+      [
+       "body",
+       2,
+       1.02,
+       "straight",
+       -1,
+       907.14,
+       0.7,
+       0.77
+      ],
+      [
+       "board",
+       3.65,
+       0.99,
+       "off",
+       1,
+       907.5,
+       0.85,
+       0.45
+      ],
+      [
+       "board",
+       0.65,
+       1.01,
+       "fall",
+       -1,
+       911.23,
+       0.67,
+       0.55
+      ],
+      [
+       "body",
+       2.1,
+       0.91,
+       "straight",
+       1,
+       911.05,
+       0.7,
+       0.81
+      ],
+      [
+       "board",
+       2.1,
+       1.49,
+       "fall",
+       -1,
+       929.43,
+       0.7,
+       0.53
+      ],
+      [
+       "board",
+       5.05,
+       1.36,
+       "fall",
+       -1,
+       941.96,
+       0.65,
+       0.97
+      ],
+      [
+       "body",
+       4,
+       1.93,
+       "kick",
+       -1,
+       942,
+       0.7,
+       0.86
+      ],
+      [
+       "board",
+       6.9,
+       1.51,
+       "off",
+       -1,
+       944.83,
+       0.65,
+       0.97
+      ],
+      [
+       "body",
+       4.35,
+       1.09,
+       "kick",
+       1,
+       1089.4,
+       0.7,
+       0.87
+      ],
+      [
+       "body",
+       0.75,
+       1.27,
+       "fall",
+       -1,
+       1089.2,
+       0.7,
+       0.77
+      ],
+      [
+       "board",
+       3.5,
+       1.11,
+       "fall",
+       -1,
+       1093.42,
+       0.67,
+       0.55
+      ],
+      [
+       "body",
+       0.7,
+       1.01,
+       "fall",
+       1,
+       1093.99,
+       0.7,
+       0.81
+      ],
+      [
+       "body",
+       4.6,
+       1.15,
+       "kick",
+       1,
+       1186.94,
+       0.7,
+       0.87
+      ],
+      [
+       "body",
+       1.95,
+       1.04,
+       "straight",
+       -1,
+       1186.62,
+       0.7,
+       0.77
+      ],
+      [
+       "body",
+       2.25,
+       1.22,
+       "straight",
+       1,
+       1190.96,
+       0.7,
+       0.81
+      ],
+      [
+       "board",
+       3.65,
+       1.09,
+       "off",
+       -1,
+       1191.15,
+       0.67,
+       0.55
+      ],
+      [
+       "board",
+       4.7,
+       1.05,
+       "off",
+       -1,
+       1223.42,
+       0.66,
+       0.57
+      ],
+      [
+       "board",
+       4.9,
+       1.3,
+       "off",
+       1,
+       1223.51,
+       0.85,
+       0.45
+      ],
+      [
+       "board",
+       3.55,
+       1.06,
+       "off",
+       1,
+       1309.22,
+       0.65,
+       0.62
+      ],
+      [
+       "body",
+       3.6,
+       1.21,
+       "kick",
+       -1,
+       1309.64,
+       0.7,
+       0.76
+      ],
+      [
+       "board",
+       3.1,
+       1,
+       "fall",
+       1,
+       1357.87,
+       0.66,
+       0.57
+      ],
+      [
+       "board",
+       3.85,
+       1.14,
+       "off",
+       1,
+       1360.13,
+       0.65,
+       0.97
+      ],
+      [
+       "board",
+       6.05,
+       1.23,
+       "off",
+       -1,
+       1360.4,
+       0.65,
+       0.95
+      ],
+      [
+       "body",
+       4.8,
+       1.05,
+       "kick",
+       -1,
+       1398.36,
+       0.7,
+       0.81
+      ],
+      [
+       "board",
+       2.8,
+       1.29,
+       "off",
+       1,
+       1459.23,
+       0.65,
+       0.97
+      ],
+      [
+       "body",
+       2.75,
+       0.98,
+       "straight",
+       -1,
+       1505.82,
+       0.7,
+       0.77
+      ],
+      [
+       "body",
+       3.1,
+       0.95,
+       "kick",
+       1,
+       1506.01,
+       0.7,
+       0.87
+      ],
+      [
+       "body",
+       3.85,
+       0.97,
+       "kick",
+       1,
+       1516.89,
+       0.7,
+       0.76
+      ],
+      [
+       "body",
+       3.35,
+       1.08,
+       "kick",
+       -1,
+       1517.07,
+       0.7,
+       0.9
+      ],
+      [
+       "board",
+       0.8,
+       0.97,
+       "fall",
+       -1,
+       1521.36,
+       0.67,
+       0.55
+      ],
+      [
+       "body",
+       2.1,
+       0.95,
+       "straight",
+       1,
+       1521.43,
+       0.7,
+       0.81
+      ],
+      [
+       "board",
+       2.55,
+       1.14,
+       "off",
+       -1,
+       1541.25,
+       0.66,
+       0.57
+      ],
+      [
+       "board",
+       3.05,
+       1.11,
+       "off",
+       1,
+       1541.8,
+       0.65,
+       0.83
+      ],
+      [
+       "board",
+       2.15,
+       1.08,
+       "off",
+       -1,
+       1602.26,
+       0.67,
+       0.56
+      ],
+      [
+       "body",
+       1.9,
+       0.99,
+       "straight",
+       1,
+       1602.32,
+       0.7,
+       0.59
+      ],
+      [
+       "board",
+       1.95,
+       1.1,
+       "off",
+       -1,
+       1618.65,
+       0.65,
+       0.97
+      ],
+      [
+       "body",
+       1.85,
+       1.02,
+       "kick",
+       1,
+       1823.71,
+       0.7,
+       0.53
+      ],
+      [
+       "board",
+       0.6,
+       0.87,
+       "fall",
+       1,
+       1823.56,
+       0.85,
+       0.45
+      ],
+      [
+       "board",
+       4.65,
+       1.13,
+       "off",
+       -1,
+       1836.95,
+       0.65,
+       0.95
+      ],
+      [
+       "body",
+       2.1,
+       1.1,
+       "fall",
+       1,
+       1837.19,
+       0.7,
+       0.81
+      ],
+      [
+       "board",
+       2.9,
+       1.14,
+       "off",
+       -1,
+       1936.03,
+       0.67,
+       0.55
+      ],
+      [
+       "body",
+       3.5,
+       1.03,
+       "straight",
+       -1,
+       1985.21,
+       0.7,
+       0.81
+      ],
+      [
+       "board",
+       5.4,
+       1.24,
+       "off",
+       -1,
+       2019.5,
+       0.67,
+       0.55
+      ],
+      [
+       "body",
+       1.8,
+       1.1,
+       "straight",
+       1,
+       2020.01,
+       0.7,
+       0.46
+      ],
+      [
+       "body",
+       2,
+       0.86,
+       "kick",
+       1,
+       2083.69,
+       0.7,
+       0.81
+      ],
+      [
+       "body",
+       3.1,
+       1.08,
+       "straight",
+       1,
+       2091.05,
+       0.7,
+       0.87
+      ],
+      [
+       "body",
+       5.05,
+       1.11,
+       "fall",
+       -1,
+       2091.05,
+       0.7,
+       0.86
+      ]
+     ],
+     "moments": {
+      "paddles": [
+       [
+        600,
+        0,
+        -15,
+        -3.24,
+        3.1,
+        null,
+        null
+       ],
+       [
+        625.5,
+        0,
+        -5.32,
+        -34.41,
+        2.63,
+        null,
+        null
+       ],
+       [
+        651,
+        19,
+        -17.41,
+        -36.96,
+        0.4,
+        null,
+        null
+       ],
+       [
+        676.5,
+        19,
+        -22.38,
+        -11.51,
+        -3.01,
+        null,
+        null
+       ],
+       [
+        744.5,
+        28,
+        -144.77,
+        -19.45,
+        -3.04,
+        null,
+        null
+       ],
+       [
+        785.5,
+        22,
+        12,
+        -43.38,
+        2.7,
+        null,
+        null
+       ],
+       [
+        811,
+        22,
+        17.5,
+        -17.55,
+        0.35,
+        null,
+        null
+       ],
+       [
+        836.5,
+        0,
+        -13.6,
+        -14.47,
+        2.89,
+        null,
+        null
+       ],
+       [
+        884,
+        22,
+        12,
+        -43.38,
+        2.75,
+        null,
+        null
+       ],
+       [
+        909.5,
+        19,
+        -13,
+        -24.92,
+        -0.35,
+        null,
+        null
+       ],
+       [
+        935,
+        16,
+        -14.78,
+        -25.08,
+        2.99,
+        4.69,
+        null
+       ],
+       [
+        960.5,
+        19,
+        -32.3,
+        -19.32,
+        2.8,
+        null,
+        null
+       ],
+       [
+        1075.5,
+        28,
+        -144.75,
+        -19.45,
+        2.92,
+        null,
+        null
+       ],
+       [
+        1101,
+        15,
+        21.02,
+        -0.54,
+        -3.13,
+        null,
+        null
+       ]
+      ],
+      "waits": [
+       [
+        600,
+        3,
+        -28.87,
+        -36.57,
+        3.38,
+        null,
+        null
+       ],
+       [
+        625.5,
+        3,
+        -28.87,
+        -36.57,
+        3.31,
+        null,
+        null
+       ],
+       [
+        651,
+        0,
+        -4,
+        -36.65,
+        3.66,
+        null,
+        null
+       ],
+       [
+        676.5,
+        0,
+        -4,
+        -36.65,
+        3.63,
+        null,
+        null
+       ],
+       [
+        702,
+        0,
+        -4,
+        -36.65,
+        3.44,
+        null,
+        null
+       ],
+       [
+        727.5,
+        0,
+        -4,
+        -36.65,
+        1.6,
+        null,
+        null
+       ],
+       [
+        753,
+        0,
+        -4,
+        -36.65,
+        3.57,
+        null,
+        null
+       ],
+       [
+        778.5,
+        0,
+        -4,
+        -36.65,
+        3.46,
+        null,
+        null
+       ],
+       [
+        804,
+        3,
+        -28.86,
+        -35.95,
+        0.01,
+        null,
+        null
+       ],
+       [
+        829.5,
+        3,
+        -28.87,
+        -36.57,
+        3.26,
+        null,
+        null
+       ],
+       [
+        855,
+        3,
+        -28.87,
+        -36.57,
+        3.47,
+        null,
+        null
+       ],
+       [
+        880.5,
+        0,
+        -4,
+        -36.65,
+        3.73,
+        null,
+        null
+       ],
+       [
+        906,
+        0,
+        -4,
+        -36.65,
+        3.47,
+        null,
+        null
+       ],
+       [
+        931.5,
+        0,
+        -4.01,
+        -37.31,
+        3.57,
+        null,
+        null
+       ]
+      ],
+      "after a ride": [
+       [
+        600,
+        28,
+        -131.69,
+        17.81,
+        1.17,
+        0,
+        4.65
+       ],
+       [
+        664,
+        19,
+        -20.29,
+        -15.9,
+        -0.96,
+        0,
+        1.63
+       ],
+       [
+        813.5,
+        0,
+        -14.51,
+        -3.63,
+        -1.03,
+        0,
+        3.33
+       ],
+       [
+        909.5,
+        16,
+        -12.05,
+        -9.34,
+        -1.17,
+        0,
+        2.36
+       ],
+       [
+        946.5,
+        19,
+        -33.7,
+        -8.77,
+        -1.16,
+        0,
+        4.5
+       ],
+       [
+        1090,
+        16,
+        -12.75,
+        -19.37,
+        -0.26,
+        0,
+        0.8
+       ],
+       [
+        1189,
+        16,
+        -11.98,
+        -14.09,
+        -1.17,
+        0,
+        2.38
+       ],
+       [
+        1313.5,
+        0,
+        -17.12,
+        -4.5,
+        -1.62,
+        0,
+        3.86
+       ],
+       [
+        1509,
+        16,
+        -14.65,
+        -2.93,
+        -1.22,
+        0,
+        3.18
+       ],
+       [
+        1604.5,
+        22,
+        5.73,
+        -8.85,
+        1.09,
+        0,
+        2.18
+       ],
+       [
+        1826,
+        13,
+        -39.13,
+        -4.1,
+        1,
+        0,
+        2.29
+       ],
+       [
+        2022,
+        25,
+        -135.2,
+        5.3,
+        0.76,
+        0,
+        1.99
+       ],
+       [
+        2086,
+        28,
+        -137.87,
+        16.42,
+        1.02,
+        0,
+        2.31
+       ]
+      ],
+      "sprints": [
+       [
+        659.5,
+        19,
+        -16.17,
+        -28.8,
+        -0.14,
+        null,
+        null
+       ],
+       [
+        807.5,
+        0,
+        -6.27,
+        -22.29,
+        -0.13,
+        null,
+        null
+       ],
+       [
+        904.5,
+        16,
+        -6.27,
+        -24.78,
+        -0.13,
+        null,
+        null
+       ],
+       [
+        939,
+        19,
+        -16.15,
+        -32.7,
+        -0.14,
+        null,
+        null
+       ],
+       [
+        1086.5,
+        15,
+        6.16,
+        -26.39,
+        0.14,
+        null,
+        null
+       ],
+       [
+        1184,
+        15,
+        6.16,
+        -26.67,
+        0.14,
+        null,
+        null
+       ],
+       [
+        1221,
+        0,
+        -18,
+        -30.21,
+        -0.35,
+        null,
+        null
+       ],
+       [
+        1306.5,
+        15,
+        13,
+        -24.85,
+        0.35,
+        null,
+        null
+       ],
+       [
+        1355,
+        15,
+        8,
+        -26.95,
+        0.35,
+        null,
+        null
+       ],
+       [
+        1456.5,
+        25,
+        -132,
+        -9.92,
+        0.35,
+        null,
+        null
+       ],
+       [
+        1503,
+        15,
+        6.15,
+        -19.17,
+        0.14,
+        null,
+        null
+       ],
+       [
+        1599.5,
+        19,
+        -18,
+        -27.95,
+        -0.35,
+        null,
+        null
+       ],
+       [
+        1821,
+        13,
+        -43.6,
+        -18.94,
+        0.1,
+        null,
+        null
+       ],
+       [
+        1982.5,
+        28,
+        -151.23,
+        -4.3,
+        -0.13,
+        null,
+        null
+       ]
+      ],
+      "catches": [
+       [
+        662.5,
+        19,
+        -17.14,
+        -22.16,
+        -0.17,
+        0,
+        0.13
+       ],
+       [
+        810.5,
+        0,
+        -7.39,
+        -15.16,
+        -0.21,
+        0,
+        0.33
+       ],
+       [
+        907.5,
+        16,
+        -7.42,
+        -17.56,
+        -0.21,
+        0,
+        0.36
+       ],
+       [
+        942.5,
+        19,
+        -17.67,
+        -24.2,
+        -0.37,
+        0,
+        0.5
+       ],
+       [
+        1089.5,
+        15,
+        7.1,
+        -19.6,
+        0.15,
+        0,
+        0.1
+       ],
+       [
+        1187,
+        15,
+        7.05,
+        -20,
+        0.14,
+        0,
+        0.06
+       ],
+       [
+        1310,
+        0,
+        -7.44,
+        -17.91,
+        -0.22,
+        0,
+        0.36
+       ],
+       [
+        1506,
+        16,
+        -7.2,
+        -14.78,
+        -0.16,
+        0,
+        0.18
+       ],
+       [
+        1602.5,
+        22,
+        2.15,
+        -18.25,
+        0.13,
+        0,
+        0.18
+       ],
+       [
+        1824,
+        13,
+        -42.73,
+        -12,
+        0.1,
+        0,
+        0.29
+       ],
+       [
+        2020.5,
+        25,
+        -137.75,
+        -1.96,
+        -0.03,
+        0,
+        0.49
+       ],
+       [
+        2084,
+        28,
+        -142.6,
+        7.53,
+        0.19,
+        0,
+        0.31
+       ]
+      ],
+      "rides": [
+       [
+        663.5,
+        19,
+        -18.94,
+        -16.77,
+        -0.87,
+        0,
+        1.13
+       ],
+       [
+        811,
+        0,
+        -7.95,
+        -12.41,
+        -0.42,
+        0,
+        0.83
+       ],
+       [
+        908,
+        16,
+        -7.92,
+        -14.75,
+        -0.42,
+        0,
+        0.86
+       ],
+       [
+        943,
+        19,
+        -18.51,
+        -21.08,
+        -0.73,
+        0,
+        1
+       ],
+       [
+        1090.5,
+        15,
+        8.48,
+        -13.77,
+        0.72,
+        0,
+        1.1
+       ],
+       [
+        1187.5,
+        16,
+        -7.9,
+        -19.22,
+        -0.43,
+        0,
+        0.88
+       ],
+       [
+        1310.5,
+        0,
+        -7.96,
+        -15.06,
+        -0.42,
+        0,
+        0.86
+       ],
+       [
+        1507,
+        15,
+        8.49,
+        -7.1,
+        0.64,
+        0,
+        0.99
+       ],
+       [
+        1603.5,
+        22,
+        3.08,
+        -12.67,
+        0.69,
+        0,
+        1.18
+       ],
+       [
+        1824.5,
+        13,
+        -42.41,
+        -9.33,
+        0.18,
+        0,
+        0.79
+       ],
+       [
+        2021,
+        25,
+        -137.49,
+        0.92,
+        0.25,
+        0,
+        0.99
+       ],
+       [
+        2084.5,
+        28,
+        -141.89,
+        10.37,
+        0.37,
+        0,
+        0.81
+       ]
+      ],
+      "dives on the way": [
+       [
+        826,
+        15,
+        17.5,
+        4.8,
+        3.08,
+        -0.66,
+        null
+       ],
+       [
+        916.5,
+        19,
+        -15.86,
+        -29.92,
+        -2.64,
+        -0.44,
+        null
+       ],
+       [
+        1206,
+        28,
+        -135.45,
+        11.71,
+        -3.13,
+        -0.6,
+        null
+       ],
+       [
+        1536,
+        28,
+        -136.67,
+        13.16,
+        3.13,
+        -0.4,
+        null
+       ],
+       [
+        1626,
+        22,
+        10.85,
+        -17.08,
+        2.98,
+        -0.85,
+        null
+       ],
+       [
+        2096.5,
+        28,
+        -136.8,
+        10.33,
+        3.13,
+        -0.41,
+        null
+       ]
+      ],
+      "dives": [
+       [
+        1134,
+        0,
+        -4.01,
+        -33.77,
+        3.15,
+        -0.42,
+        null
+       ]
+      ]
+     },
+     "who": [
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "short",
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       "long",
+       1,
+       6,
+       2,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "long",
+       0,
+       3,
+       3,
+       1
+      ],
+      [
+       "long",
+       0,
+       2,
+       2,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "short",
+       5,
+       2,
+       2,
+       0
+      ],
+      [
+       "short",
+       4,
+       5,
+       2,
+       1
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "long",
+       7,
+       2,
+       4,
+       0
+      ],
+      [
+       "short",
+       2,
+       5,
+       0,
+       1
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "short",
+       6,
+       0,
+       2,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "long",
+       5,
+       6,
+       5,
+       0
+      ],
+      [
+       "long",
+       2,
+       1,
+       4,
+       1
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "mid",
+       2,
+       1,
+       1,
+       1
+      ],
+      [
+       "short",
+       7,
+       4,
+       5,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "short",
+       0,
+       1,
+       4,
+       0
+      ],
+      [
+       "long",
+       0,
+       5,
+       1,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "mid",
+       2,
+       1,
+       0,
+       0
+      ],
+      [
+       "mid",
+       1,
+       3,
+       4,
+       1
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "long",
+       2,
+       0,
+       4,
+       1
+      ],
+      [
+       "long",
+       2,
+       5,
+       5,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 8.3,
+   "waited_s": 40.9
+  },
+  {
+   "i": 12,
+   "name": "census-tonel",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "sha": "6e1bcb69c89d9ff1be0e9f33316aa684acae5690",
+   "route": "tonel?h=11&census=1500",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "raw": "only",
+   "film": {
+    "frames": 24,
+    "step": 40
+   },
+   "out": "c/tonel.png",
+   "ok": true,
+   "seconds": 6.1,
+   "exit": 0,
+   "files": [
+    "c/tonel.raw.webp",
+    "c/tonel.film/000.webp",
+    "c/tonel.film/010.webp",
+    "c/tonel.film/020.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 12,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-one1/c/tonel.png",
+    "route": "tonel?h=11&census=1500",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 3.6,
+    "frame_ms": 57.7,
+    "total_s": 3.6,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 24,
+     "step": 40,
+     "masks": true,
+     "step_min": 40,
+     "step_max": 40,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "film": [
+      11,
+      [
+       5.65,
+       19.18,
+       "off"
+      ],
+      [
+       4.7,
+       17.39,
+       "off"
+      ]
+     ],
+     "people": 37,
+     "pupils": 0,
+     "lying": 15,
+     "face": 1.65,
+     "pitching": 0.81,
+     "n": {
+      "waits board": 60640,
+      "waits body": 37558,
+      "paddles for a ride body": 2704,
+      "paddles for a ride board": 4763,
+      "rides board": 148,
+      "after a ride board": 449,
+      "rides body": 97,
+      "after a ride body": 181,
+      "walks body": 3602,
+      "other body": 858
+     },
+     "most": 37,
+     "rides": [
+      [
+       "board",
+       1.85,
+       1.11,
+       "off",
+       -1,
+       634.86,
+       0.65,
+       0.92
+      ],
+      [
+       "body",
+       4.9,
+       1.85,
+       "kick",
+       1,
+       646.43,
+       0.7,
+       0.79
+      ],
+      [
+       "body",
+       3.9,
+       1.23,
+       "straight",
+       1,
+       800.81,
+       0.7,
+       0.92
+      ],
+      [
+       "body",
+       2.05,
+       1.7,
+       "kick",
+       -1,
+       801.36,
+       0.7,
+       0.79
+      ],
+      [
+       "board",
+       3.5,
+       1.93,
+       "off",
+       -1,
+       869.83,
+       0.65,
+       0.88
+      ],
+      [
+       "board",
+       5.65,
+       2.1,
+       "off",
+       1,
+       871.15,
+       0.65,
+       0.95
+      ],
+      [
+       "body",
+       3.75,
+       1.7,
+       "kick",
+       1,
+       880.73,
+       0.7,
+       0.53
+      ],
+      [
+       "board",
+       3.85,
+       2.19,
+       "off",
+       -1,
+       881.36,
+       0.84,
+       0.46
+      ],
+      [
+       "body",
+       6.15,
+       1.95,
+       "kick",
+       1,
+       882.29,
+       0.7,
+       0.92
+      ],
+      [
+       "board",
+       4.15,
+       1.81,
+       "off",
+       1,
+       891.03,
+       0.65,
+       0.81
+      ],
+      [
+       "board",
+       3,
+       2.26,
+       "fall",
+       1,
+       895.24,
+       0.79,
+       0.48
+      ],
+      [
+       "board",
+       5.15,
+       1.66,
+       "off",
+       -1,
+       904.37,
+       0.65,
+       0.81
+      ],
+      [
+       "body",
+       1.6,
+       1.14,
+       "fall",
+       -1,
+       980.16,
+       0.7,
+       0.5
+      ],
+      [
+       "body",
+       3.5,
+       1.72,
+       "straight",
+       1,
+       1062.23,
+       0.7,
+       0.92
+      ],
+      [
+       "board",
+       3.35,
+       1.53,
+       "off",
+       1,
+       1075.2,
+       0.65,
+       0.95
+      ],
+      [
+       "board",
+       0.85,
+       1.61,
+       "fall",
+       1,
+       1082.8,
+       0.65,
+       0.9
+      ],
+      [
+       "body",
+       2.75,
+       1.24,
+       "straight",
+       1,
+       1146.41,
+       0.7,
+       0.92
+      ],
+      [
+       "board",
+       2.45,
+       1.6,
+       "fall",
+       1,
+       1157.35,
+       0.66,
+       0.57
+      ],
+      [
+       "body",
+       2.15,
+       1.27,
+       "kick",
+       -1,
+       1158.23,
+       0.7,
+       0.5
+      ],
+      [
+       "body",
+       2.1,
+       1.53,
+       "straight",
+       1,
+       1276.74,
+       0.7,
+       0.92
+      ],
+      [
+       "board",
+       2.2,
+       1.39,
+       "off",
+       -1,
+       1277.23,
+       0.67,
+       0.56
+      ],
+      [
+       "board",
+       3.15,
+       1.46,
+       "off",
+       -1,
+       1323.88,
+       0.65,
+       0.92
+      ],
+      [
+       "board",
+       0.6,
+       1.55,
+       "fall",
+       1,
+       1324.76,
+       0.66,
+       0.57
+      ],
+      [
+       "board",
+       2.75,
+       1.21,
+       "off",
+       1,
+       1396.37,
+       0.65,
+       0.95
+      ],
+      [
+       "body",
+       0.8,
+       1.26,
+       "fall",
+       -1,
+       1396.79,
+       0.7,
+       0.5
+      ],
+      [
+       "body",
+       2.35,
+       1.1,
+       "kick",
+       1,
+       1420.73,
+       0.7,
+       0.92
+      ],
+      [
+       "board",
+       0.95,
+       1.27,
+       "fall",
+       -1,
+       1431.87,
+       0.67,
+       0.56
+      ],
+      [
+       "board",
+       1.95,
+       1.09,
+       "off",
+       1,
+       1432.18,
+       0.79,
+       0.48
+      ],
+      [
+       "board",
+       2.8,
+       1.22,
+       "off",
+       1,
+       1467.37,
+       0.66,
+       0.57
+      ],
+      [
+       "board",
+       3.25,
+       1.26,
+       "off",
+       1,
+       1478.89,
+       0.65,
+       0.92
+      ],
+      [
+       "board",
+       2.1,
+       1.31,
+       "off",
+       -1,
+       1491.44,
+       0.65,
+       0.88
+      ],
+      [
+       "body",
+       0.8,
+       1.23,
+       "fall",
+       1,
+       1505.17,
+       0.7,
+       0.55
+      ],
+      [
+       "body",
+       2.6,
+       1.39,
+       "straight",
+       1,
+       1562.41,
+       0.7,
+       0.92
+      ],
+      [
+       "board",
+       2.7,
+       1.22,
+       "fall",
+       1,
+       1575.62,
+       0.84,
+       0.46
+      ],
+      [
+       "body",
+       1.8,
+       1.54,
+       "fall",
+       -1,
+       1586.69,
+       0.7,
+       0.5
+      ],
+      [
+       "board",
+       1.95,
+       1.47,
+       "off",
+       1,
+       1588.45,
+       0.65,
+       0.8
+      ],
+      [
+       "board",
+       2.25,
+       1.08,
+       "off",
+       -1,
+       1610.29,
+       0.65,
+       0.92
+      ],
+      [
+       "board",
+       1.8,
+       1.11,
+       "off",
+       1,
+       1611.05,
+       0.66,
+       0.57
+      ],
+      [
+       "body",
+       3.15,
+       1.15,
+       "straight",
+       1,
+       1777.98,
+       0.7,
+       0.92
+      ],
+      [
+       "body",
+       0.8,
+       1.2,
+       "fall",
+       -1,
+       1777.59,
+       0.7,
+       0.5
+      ],
+      [
+       "board",
+       2,
+       1.12,
+       "off",
+       1,
+       1825.08,
+       0.65,
+       0.95
+      ],
+      [
+       "board",
+       2,
+       1.24,
+       "off",
+       -1,
+       1872.36,
+       0.67,
+       0.56
+      ],
+      [
+       "board",
+       2.25,
+       1.19,
+       "fall",
+       1,
+       1872.35,
+       0.66,
+       0.57
+      ],
+      [
+       "board",
+       0.65,
+       1.17,
+       "fall",
+       -1,
+       1966.85,
+       0.65,
+       0.92
+      ],
+      [
+       "body",
+       3.3,
+       1.17,
+       "straight",
+       1,
+       1967.38,
+       0.7,
+       0.92
+      ],
+      [
+       "board",
+       2.1,
+       1.16,
+       "off",
+       -1,
+       2074.53,
+       0.67,
+       0.56
+      ],
+      [
+       "board",
+       0.85,
+       1.39,
+       "fall",
+       1,
+       2085.51,
+       0.65,
+       0.95
+      ]
+     ],
+     "moments": {
+      "waits": [
+       [
+        600,
+        1,
+        3.99,
+        -34.67,
+        2.67,
+        null,
+        null
+       ],
+       [
+        625.5,
+        1,
+        4,
+        -34.58,
+        2.92,
+        null,
+        null
+       ],
+       [
+        651,
+        4,
+        12,
+        -33.67,
+        2.6,
+        null,
+        null
+       ],
+       [
+        676.5,
+        4,
+        12,
+        -33.67,
+        2.69,
+        null,
+        null
+       ],
+       [
+        702,
+        1,
+        4,
+        -34.58,
+        2.95,
+        null,
+        null
+       ],
+       [
+        727.5,
+        1,
+        4.21,
+        -32.43,
+        0.31,
+        null,
+        null
+       ],
+       [
+        753,
+        1,
+        4,
+        -34.58,
+        2.72,
+        null,
+        null
+       ],
+       [
+        778.5,
+        1,
+        4,
+        -34.59,
+        2.97,
+        null,
+        null
+       ],
+       [
+        804,
+        7,
+        -19,
+        -41.85,
+        2.84,
+        null,
+        null
+       ],
+       [
+        829.5,
+        7,
+        -19,
+        -41.85,
+        3.09,
+        null,
+        null
+       ],
+       [
+        855,
+        1,
+        4.01,
+        -34.44,
+        0.1,
+        null,
+        null
+       ],
+       [
+        880.5,
+        1,
+        3.87,
+        -35.93,
+        3.24,
+        null,
+        null
+       ],
+       [
+        906,
+        1,
+        1.67,
+        -50.57,
+        -2.99,
+        null,
+        null
+       ],
+       [
+        931.5,
+        1,
+        -22.64,
+        -69.21,
+        -1.54,
+        null,
+        null
+       ]
+      ],
+      "dives on the way": [
+       [
+        600,
+        4,
+        23.27,
+        -16.63,
+        -2.59,
+        0.71,
+        null
+       ],
+       [
+        1087.5,
+        4,
+        23.84,
+        -13.04,
+        -2.74,
+        -0.47,
+        null
+       ],
+       [
+        1291,
+        4,
+        20.06,
+        -7.66,
+        3.13,
+        -0.53,
+        null
+       ],
+       [
+        1433.5,
+        4,
+        20.4,
+        -7.48,
+        3.14,
+        -0.86,
+        null
+       ],
+       [
+        1586.5,
+        4,
+        20.21,
+        -16.18,
+        -2.78,
+        -0.66,
+        null
+       ],
+       [
+        1790,
+        7,
+        -14.22,
+        -16.76,
+        -2.78,
+        -0.33,
+        null
+       ]
+      ],
+      "paddles": [
+       [
+        600.5,
+        4,
+        22.9,
+        -17.23,
+        -2.56,
+        1.33,
+        null
+       ],
+       [
+        626,
+        7,
+        -14.05,
+        -34.57,
+        0.25,
+        null,
+        null
+       ],
+       [
+        655,
+        1,
+        37.52,
+        8.73,
+        -3.51,
+        null,
+        null
+       ],
+       [
+        680.5,
+        1,
+        19.71,
+        -19.88,
+        -2.24,
+        null,
+        null
+       ],
+       [
+        780,
+        1,
+        3.99,
+        -34.58,
+        -3.16,
+        null,
+        null
+       ],
+       [
+        805.5,
+        10,
+        22.63,
+        -26.06,
+        0.63,
+        null,
+        null
+       ],
+       [
+        831,
+        1,
+        -4.54,
+        -29.07,
+        2.3,
+        null,
+        null
+       ],
+       [
+        858.5,
+        7,
+        -19.01,
+        -41.91,
+        -3.39,
+        null,
+        null
+       ],
+       [
+        884,
+        10,
+        27.77,
+        -35.44,
+        -1.01,
+        null,
+        null
+       ],
+       [
+        909.5,
+        4,
+        29.78,
+        -16.04,
+        -2.36,
+        null,
+        null
+       ],
+       [
+        958.5,
+        7,
+        -18.99,
+        -41.85,
+        2.92,
+        null,
+        null
+       ],
+       [
+        989.5,
+        7,
+        -10.33,
+        -8.89,
+        -1.92,
+        null,
+        null
+       ],
+       [
+        1015,
+        7,
+        -19,
+        -41.85,
+        -3.23,
+        null,
+        null
+       ],
+       [
+        1051,
+        4,
+        12.19,
+        -31.76,
+        -3.04,
+        null,
+        null
+       ]
+      ],
+      "sprints": [
+       [
+        632,
+        7,
+        -13,
+        -29.85,
+        -0.35,
+        null,
+        null
+       ],
+       [
+        798,
+        4,
+        11.12,
+        -26.59,
+        0.14,
+        null,
+        null
+       ],
+       [
+        867,
+        7,
+        -22.5,
+        -46.96,
+        -0.35,
+        null,
+        null
+       ],
+       [
+        892.5,
+        10,
+        23,
+        -29.94,
+        0.35,
+        null,
+        null
+       ],
+       [
+        977.5,
+        7,
+        -6.41,
+        -24.94,
+        -0.1,
+        null,
+        null
+       ],
+       [
+        1059.5,
+        4,
+        11.14,
+        -28.04,
+        0.14,
+        null,
+        null
+       ],
+       [
+        1143.5,
+        4,
+        11.1,
+        -24.44,
+        0.14,
+        null,
+        null
+       ],
+       [
+        1274,
+        4,
+        11.14,
+        -26.69,
+        0.14,
+        null,
+        null
+       ],
+       [
+        1321,
+        7,
+        -13,
+        -35.12,
+        -0.35,
+        null,
+        null
+       ],
+       [
+        1393.5,
+        10,
+        23,
+        -24.34,
+        0.35,
+        null,
+        null
+       ],
+       [
+        1419,
+        4,
+        11.4,
+        -19.5,
+        0.14,
+        null,
+        null
+       ],
+       [
+        1489,
+        7,
+        -13,
+        -30.36,
+        -0.35,
+        null,
+        null
+       ],
+       [
+        1559.5,
+        4,
+        11.1,
+        -26.67,
+        0.14,
+        null,
+        null
+       ],
+       [
+        1585,
+        7,
+        -11.59,
+        -25.63,
+        -0.1,
+        null,
+        null
+       ]
+      ],
+      "catches": [
+       [
+        646.5,
+        1,
+        17.05,
+        -17.94,
+        0.13,
+        0,
+        0.07
+       ],
+       [
+        801,
+        4,
+        12.23,
+        -19.38,
+        0.19,
+        0,
+        0.19
+       ],
+       [
+        882.5,
+        4,
+        12.27,
+        -27.37,
+        0.2,
+        0,
+        0.21
+       ],
+       [
+        980.5,
+        7,
+        -7.29,
+        -17.65,
+        -0.04,
+        0,
+        0.34
+       ],
+       [
+        1062.5,
+        4,
+        12.36,
+        -20.58,
+        0.23,
+        0,
+        0.27
+       ],
+       [
+        1146.5,
+        4,
+        12.09,
+        -17.57,
+        0.15,
+        0,
+        0.09
+       ],
+       [
+        1277,
+        4,
+        12.33,
+        -19.27,
+        0.21,
+        0,
+        0.26
+       ],
+       [
+        1397,
+        7,
+        -12.19,
+        -18.53,
+        -0.08,
+        0,
+        0.21
+       ],
+       [
+        1505.5,
+        10,
+        22.34,
+        -7.7,
+        0.2,
+        0,
+        0.33
+       ],
+       [
+        1562.5,
+        4,
+        12.09,
+        -19.8,
+        0.15,
+        0,
+        0.09
+       ],
+       [
+        1778,
+        4,
+        17.01,
+        -13.59,
+        0.14,
+        0,
+        0.02
+       ],
+       [
+        1967.5,
+        4,
+        12.13,
+        -18.05,
+        0.16,
+        0,
+        0.12
+       ]
+      ],
+      "rides": [
+       [
+        647.5,
+        1,
+        18.77,
+        -11.73,
+        0.7,
+        0,
+        1.07
+       ],
+       [
+        802,
+        4,
+        14,
+        -13.05,
+        0.83,
+        0,
+        1.19
+       ],
+       [
+        883,
+        4,
+        13.09,
+        -24.29,
+        0.43,
+        0,
+        0.71
+       ],
+       [
+        981,
+        7,
+        -7.52,
+        -14.71,
+        -0.1,
+        0,
+        0.84
+       ],
+       [
+        1063,
+        4,
+        13.06,
+        -17.42,
+        0.43,
+        0,
+        0.77
+       ],
+       [
+        1147.5,
+        4,
+        13.89,
+        -11.41,
+        0.74,
+        0,
+        1.09
+       ],
+       [
+        1277.5,
+        4,
+        12.94,
+        -16.19,
+        0.42,
+        0,
+        0.76
+       ],
+       [
+        1397.5,
+        7,
+        -12.55,
+        -15.76,
+        0.01,
+        0,
+        0.71
+       ],
+       [
+        1423,
+        4,
+        18.04,
+        -2.55,
+        1.21,
+        0,
+        2.27
+       ],
+       [
+        1563.5,
+        4,
+        13.8,
+        -13.64,
+        0.75,
+        0,
+        1.09
+       ],
+       [
+        1779,
+        4,
+        18.58,
+        -7.62,
+        0.68,
+        0,
+        1.02
+       ],
+       [
+        1968.5,
+        4,
+        13.88,
+        -11.89,
+        0.76,
+        0,
+        1.12
+       ]
+      ],
+      "after a ride": [
+       [
+        651.5,
+        1,
+        35.98,
+        6.49,
+        1.36,
+        0,
+        5.07
+       ],
+       [
+        803.5,
+        1,
+        -18.02,
+        -10.7,
+        -1.08,
+        0,
+        2.14
+       ],
+       [
+        888.5,
+        4,
+        36.66,
+        2.45,
+        1.39,
+        0,
+        6.21
+       ],
+       [
+        982,
+        7,
+        -9.7,
+        -10.52,
+        -0.81,
+        0,
+        1.84
+       ],
+       [
+        1066,
+        4,
+        25.85,
+        -2.85,
+        1.36,
+        0,
+        3.77
+       ],
+       [
+        1149.5,
+        4,
+        21.31,
+        -2.9,
+        1.23,
+        0,
+        3.09
+       ],
+       [
+        1279,
+        4,
+        18.43,
+        -8.41,
+        1.44,
+        0,
+        2.26
+       ],
+       [
+        1398,
+        7,
+        -12.91,
+        -15.2,
+        0,
+        0,
+        1.21
+       ],
+       [
+        1423.5,
+        4,
+        19.42,
+        -2.16,
+        1.21,
+        0,
+        2.77
+       ],
+       [
+        1506,
+        10,
+        22.85,
+        -4.84,
+        0.34,
+        0,
+        0.83
+       ],
+       [
+        1565.5,
+        4,
+        21.26,
+        -5.78,
+        1.33,
+        0,
+        3.09
+       ],
+       [
+        1591,
+        7,
+        -16.49,
+        -11.86,
+        -0.73,
+        0,
+        4.31
+       ],
+       [
+        1778.5,
+        7,
+        -12.65,
+        -15.22,
+        0,
+        0,
+        0.91
+       ],
+       [
+        1971,
+        4,
+        23.22,
+        -0.91,
+        1.22,
+        0,
+        3.62
+       ]
+      ],
+      "walks": [
+       [
+        985,
+        1,
+        -30,
+        -11.32,
+        0,
+        null,
+        null
+       ],
+       [
+        1010.5,
+        1,
+        -31.7,
+        18.48,
+        0,
+        null,
+        null
+       ],
+       [
+        1036,
+        1,
+        -31.7,
+        52.14,
+        0,
+        null,
+        null
+       ]
+      ],
+      "dives": [
+       [
+        1082,
+        7,
+        -19.06,
+        -38.89,
+        3.24,
+        -0.65,
+        null
+       ]
+      ],
+      "other": []
+     },
+     "who": [
+      [
+       "short",
+       4,
+       5,
+       1,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "short",
+       6,
+       3,
+       0,
+       0
+      ],
+      [
+       "short",
+       2,
+       7,
+       4,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "short",
+       0,
+       3,
+       2,
+       0
+      ],
+      [
+       "mid",
+       1,
+       0,
+       2,
+       1
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "short",
+       7,
+       2,
+       2,
+       1
+      ],
+      [
+       "short",
+       5,
+       2,
+       5,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "mid",
+       5,
+       5,
+       0,
+       1
+      ],
+      [
+       "short",
+       1,
+       6,
+       1,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "long",
+       1,
+       5,
+       1,
+       1
+      ],
+      [
+       "short",
+       3,
+       6,
+       0,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "short",
+       0,
+       6,
+       2,
+       1
+      ],
+      [
+       "long",
+       4,
+       2,
+       5,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "short",
+       0,
+       2,
+       4,
+       0
+      ],
+      [
+       "long",
+       0,
+       0,
+       5,
+       1
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "mid",
+       4,
+       2,
+       1,
+       0
+      ],
+      [
+       "short",
+       1,
+       5,
+       3,
+       1
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "mid",
+       4,
+       2,
+       0,
+       1
+      ],
+      [
+       "short",
+       1,
+       5,
+       0,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "short",
+       6,
+       6,
+       1,
+       0
+      ],
+      [
+       "mid",
+       4,
+       1,
+       0,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "long",
+       3,
+       3,
+       0,
+       1
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       "body",
+       0,
+       0,
+       1,
+       0
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 6.1,
+   "waited_s": 42.2
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 1.2
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 9.7
+  }
+ }
+}
