@@ -1,0 +1,40 @@
+{
+ "note": "Veil: the calm ideal, four times the pixels",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 4,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 14,
+   "step": 40,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "all-big",
+   "build": "origin/gpu/0102-veil-big-all",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "out": "all/amado.png"
+  },
+  {
+   "name": "e-big",
+   "build": "origin/gpu/0102-veil-big-e",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "out": "e/amado.png"
+  },
+  {
+   "name": "main-big",
+   "build": "origin/gpu/0102-veil-big-main",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "out": "main/amado.png"
+  }
+ ]
+}
