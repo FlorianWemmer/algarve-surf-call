@@ -8774,6 +8774,16 @@ function paddleTrack(a,b,side=0) {
 function paddleHeading(from,first,now,u) {
   return from+(turnTo(from,first)+turnTo(first,now))*u;
 }
+// Leave the wave at the roll and height of the last riding frame. As the
+// rail releases, the loose board settles, then sinks under the rider again.
+function rideBalance(bank,face,high,e,spill,draught) {
+  face*=1-softly(e,0,.8);
+  if (spill && e>0) {
+    bank*=1-softly(e,0,.6);
+    high=high*(1-softly(e,0,spill.cause==='sit' ? 1.2 : .5))-draught*softly(e,...spill.climb);
+  }
+  return {bank,roll:bank+face,lean:bank+.25*face,high};
+}
 const maxWaiting=48, maxCrew=16, maxPeople=maxWaiting+maxCrew;
 function lessonsAt(spot,face,lateral) {
   const {stand,max}=D.maps?.[spot.id] ?? {}, today=day();
@@ -10603,14 +10613,14 @@ function makeRider(T,scene,sea,camera,volume) {
     return found.sort((a,b)=>b.score-a.score);
   }
   function aboard({turn,pops},t) {
-    const {line}=turn, {pop}=line, whereIs=t=>t<0 ? paddling(turn,pops+t) : afterRide(turn,t), p=whereIs(t), inside=clamp(t,0,line.time);
-    const yaw=p.yaw ?? headingAt(turn,t), rate=(headingAt(turn,inside+.24)-headingAt(turn,inside-.24))/.48, e=t-line.time;
+    const {line}=turn, {pop}=line, whereIs=t=>t<0 ? paddling(turn,pops+t) : afterRide(turn,t), p=whereIs(t);
+    const yaw=p.yaw ?? headingAt(turn,t), e=t-line.time;
     const near=[-.9,-.45,0,.45,.9].map(s=>whereIs(t+s)), mean=k=>near.reduce((sum,q)=>sum+q[k],0)/5, x=mean('x');
     person=turn.base.who;
-    const {pose,lean,pitch,high}=riding(turn,pops+t), head=at3(bodyOf(pose).head).multiplyScalar(person.size);
+    const {pose,lean,pitch,high,bank}=riding(turn,pops+t), head=at3(bodyOf(pose).head).multiplyScalar(person.size);
     if (person.goofy) head.x*=-1;
     head.y+=high;
-    return {head:head.applyAxisAngle(point(0,0,1),lean),lean,pitch,way:line.way,x:p.x,z:p.z,yaw,calm:{x,z:riderZ(sea,x,mean('z'))},stands:smooth(t,.25*pop,1.1*pop)*(1-smooth(e,0,.8)),bank:leanAt(rate,lineAt(line,inside).pace)*softly(t,.5*pop,pop+.3)*(1-smooth(e,0,.8))};
+    return {head:head.applyAxisAngle(point(0,0,1),lean),lean,pitch,way:line.way,x:p.x,z:p.z,yaw,calm:{x,z:riderZ(sea,x,mean('z'))},stands:smooth(t,.25*pop,1.1*pop)*(1-smooth(e,0,.8)),bank};
   }
   // The plan of the block around this moment, made for all waves that matter by then. With a limit in milliseconds the
   // work stops there and goes on with the next call.
@@ -10704,7 +10714,8 @@ function makeRider(T,scene,sea,camera,volume) {
     const lying=()=>lyingPose({phase:strokes(clock)+sprinted(t)+.5*right,effort:1-smooth(t,0,.2),sprint:1-smooth(e,0,1),skill,seed});
     const ridden=wavePose(turn,Math.min(t,line.time),clock), lean=leanAt(ridden.rate,lineAt(line,Math.min(t,line.time)).pace);
     const kind=boardKinds[person.kind], getUp=(to,u)=>lies() ? slideUp(lying(),to,u) : popUp(lying(),to,u,{skill,...kind});
-    let yaw=ridden.yaw, stood=getUp(ridden.pose,mixed(-.3,1.05,Math.min(t,line.time)/pop)), bank=lean*softly(t,.5*pop,pop+.3), pose;
+    const yaw=at.yaw ?? ridden.yaw;
+    let stood=getUp(ridden.pose,mixed(-.3,1.05,Math.min(t,line.time)/pop)), bank=lean*softly(t,.5*pop,pop+.3), pose;
     const planing=smooth(t,0,pop)*(1-smooth(e,1,line.end==='straight' ? 3.4 : 3))*(turn.spill?.cause==='sit' ? 1-smooth(e,-.9,0) : 1);
     let pitch=lies() ? mixed(sternDown,.03-.07*ridden.trim,planing) : (ridden.fore<0 ? -.13 : -.01)*ridden.fore*(1-smooth(e,0,.5));
     if (turn.spill) {
@@ -10715,7 +10726,6 @@ function makeRider(T,scene,sea,camera,volume) {
     const falls=e>0 && line.end!=='kick' && line.end!=='straight';
     if (e<=0 || falls) pose=stood;
     else {
-      yaw=at.yaw;
       if (line.end==='kick') {
         bank=mixed(bank,-.5*line.way*Math.sin(Math.PI*smooth(e,0,1.3)),smooth(e,0,.3));
         const over=smooth(e,0,.55)*(1-smooth(e,1.0,2.0));
@@ -10734,11 +10744,13 @@ function makeRider(T,scene,sea,camera,volume) {
         pose=getUp(between2(stood,low,smooth(e,0,.6)),1.4-1.7*smooth(e,1.9,3.5));
       }
     }
-    const face=.34*Math.min(1,line.height/1.3)*Math.sin(Math.PI*clamp(lineAt(line,Math.min(t,line.time)).lift,.08,.92))*Math.sin(yaw)*smooth(t,.6*pop,pop+.6)*(1-smooth(e,0,.8));
-    return {at,t,e,yaw,rate:ridden.rate,pose,falls,bank,roll:bank+face,lean:bank+.25*face,pitch,high:mixed(-draught(),.09,planing)};
+    const face=.34*Math.min(1,line.height/1.3)*Math.sin(Math.PI*clamp(lineAt(line,Math.min(t,line.time)).lift,.08,.92))*Math.sin(yaw)*smooth(t,.6*pop,pop+.6);
+    if (falls && lies()) pitch=mixed(pitch*(1-smooth(e,0,.5)),sternDown,smooth(e,...turn.spill.climb));
+    const low=draught();
+    return {at,t,e,yaw,rate:ridden.rate,pose,falls,pitch,...rideBalance(bank,face,mixed(-low,.09,planing),e,turn.spill,low)};
   }
   function drawTurn(turn,clock) {
-    const {at,t,e,yaw,rate,pose,falls,bank,roll,lean,pitch,high}=riding(turn,clock), {line}=turn, {pop}=line, kind=boardKinds[person.kind];
+    const {at,t,e,yaw,rate,pose,falls,roll,lean,pitch,high}=riding(turn,clock), {line}=turn, {pop}=line, kind=boardKinds[person.kind];
     anchor.set(at.x,high,at.z);
     figure(at.x,at.z,48);
     spray(turn,t);
@@ -10746,22 +10758,19 @@ function makeRider(T,scene,sea,camera,volume) {
     goofy=person.goofy;
     dive.set(0,pitch);
     const bend=clamp(-.25*rate,-.4,.4)+.06*Math.sin(3*t+person.seed);
-    if (falls) return fallOff(turn,e,clock,pose,bank,bend);
-    calm=smooth(e,1.5,turn.rest);
     angles.set(yaw,roll);
+    if (falls) return fallOff(turn,e,clock,pose,lean,bend);
+    calm=smooth(e,1.5,turn.rest);
     drawBoard(point(0,.031,0));
     angles.y=lean;
     const {feet}=drawBody(pose,{swing:clamp(-.10*rate,-.5,.5)}), tail=tailOf(kind);
     if (pixel<.02 && !lies()) drawCord(trailOf(scaled(feet[0],size),vec(0,.075,-.92*tail),leashOf[person.kind],cordBits,bend,mixed(1.6,.2,smooth(t,.8*pop,pop+1.2))),smooth(t,.3*pop,pop)*(1-smooth(e,turn.rest-.6,turn.rest)));
     goofy=false;
   }
-  function fallOff(turn,e,clock,from,bank,bend) {
-    const {line,spill}=turn, yaw=afterRide(turn,line.time+e).yaw, on=smooth(e,...spill.climb);
-    angles.set(yaw,bank*(1-smooth(e,0,.6)));
-    if (lies()) dive.y=mixed(dive.y*(1-smooth(e,0,.5)),sternDown,on);
-    anchor.y=-draught()*Math.max(on,spill.cause==='sit' ? 1-smooth(e,.3,1.2) : (1-smooth(line.time,0,line.pop))*(1-smooth(e,0,.5)));
+  function fallOff(turn,e,clock,from,lean,bend) {
+    const {spill}=turn;
     const lying=lyingPose({phase:strokes(clock),effort:0,skill:person.skill,seed:person.seed});
-    drawApart(spill,e,clock,from,goofy ? flipped(lying) : lying,.031,bend);
+    drawApart(spill,e,clock,from,goofy ? flipped(lying) : lying,.031,bend,lean);
     const {x,z,flip,big}=spills[spill.cause];
     splash(e-.55,turn.wave,spill.side*(flip ? 1.1 : x),z*.8,big);
     if (spill.cause==='dig') splash(e+.18,turn.wave+1.7,0,.85*tailOf(boardKinds[person.kind]));
@@ -10769,7 +10778,7 @@ function makeRider(T,scene,sea,camera,volume) {
   }
   const turned=new T.Euler(), hub=new T.Matrix4();
   // Body and board apart with the leash between. from: last pose on the board, back: first one on it again.
-  function drawApart(plan,e,clock,from,back,deck,bend=0) {
+  function drawApart(plan,e,clock,from,back,deck,bend=0,lean=angles.y) {
     const {seed}=person, {side,length,tail,cause}=plan, q=apartAt(e,plan), {on}=q;
     let p=q.caught ? between2(cause==='held' ? diving(from,{grip:smooth(e,-.35,-.05),press:0,kick:0,duck:.6*smooth(e,-.35,-.05),knee:0},boardKinds[person.kind]) : from,swimPose(e,seed),q.swim) : between2(from,lies() ? slidePose(e,seed) : spills[cause].flip ? tumblePose(e,seed) : leapPose(cause,e,seed),smooth(e,0,.30));
     p=between2(p,fetchPose(e,clock,seed,q,side,q.caught ? 0 : 1.3*side),q.afloat);
@@ -10780,6 +10789,8 @@ function makeRider(T,scene,sea,camera,volume) {
     }
     const place=at3(p.hip).multiplyScalar(size);
     loose.makeRotationFromEuler(turned.set(...q.spin,'YXZ')).multiply(pivot.makeTranslation(-place.x,-place.y,-place.z)).premultiply(hub.makeTranslation(place.x+q.body.x,place.y+q.body.y,place.z+q.body.z));
+    // Carry the difference between body lean and board roll into the leash frame too.
+    if (lean!==angles.y) loose.premultiply(hub.makeRotationZ((goofy ? -1 : 1)*(lean-angles.y)));
     adrift=true;
     const joints=drawBody(p), inWorld=v=>at3(v).multiplyScalar(size).applyMatrix4(loose), ankle=lies() ? inWorld(mix3(joints.shoulders[1],joints.elbows[1],.6)) : inWorld(joints.feet[!goofy && person.goofy ? 1 : 0]);
     adrift=false;

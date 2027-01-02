@@ -13,7 +13,7 @@ const inside=vm.runInNewContext('(Math=>{'+[script('shore'),script('surfer'),sea
 const page=new Proxy({},{get:(_,name)=>inside(name)});
 const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,
   groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,weightAt,leastWave,turnSpeed,spills,leapPose,losing,body,bodyOf,
-  strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,
+  strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,rideBalance,popTime,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,
   boardKinds,setPlan,setWindow,setHeights,groupHeight,nextSetTime,setApproach,cruise,flightPath,complete,
   between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,rollerAt,offshoreDistance,traceProfiles,
   placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,
@@ -418,7 +418,7 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
   }
   // Bones keep their length, hands and feet reach what they are meant to, and nobody jumps from one moment to the next
   const span=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
-  const check=(name,poseAt,to,{loose=.03,step=.02,fast=9}={})=>{
+  const check=(name,poseAt,to,{loose=.03,step=.02,fast=9,deck}={})=>{
     let last=null;
     for (let t=0;t<=to;t+=step) {
       const p=poseAt(t), joints=bodyOf(p);
@@ -428,6 +428,10 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
         near(span(joints.shoulders[i],joints.elbows[i]),body.upper,1e-6);
         near(span(joints.elbows[i],joints.hands[i]),body.fore,1e-6);
         assert.ok(span(joints.feet[i],p.feet[i])<loose,`${name}: foot out of reach at ${t}`);
+        if (deck!==undefined) {
+          assert.ok(joints.knees[i].y>deck,`${name}: knee through the deck at ${t}`);
+          assert.ok(span(joints.hands[i],p.hands[i])<loose,`${name}: hand out of reach at ${t}`);
+        }
         if (last) for (const k of ['hands','feet','knees','elbows']) assert.ok(span(joints[k][i],last[k][i])<fast*step+.02,`${name}: ${k} jump at ${t}`);
       }
       last=joints;
@@ -439,6 +443,11 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
     assert.ok(b.twist-a.twist>.2 && span(a.hands[1],b.hands[1])>.25);
     for (const i of [0,1]) near(span(a.feet[i],b.feet[i]),0,1e-6);
     check('reach',reach,1,{fast:3});
+    // In trim the back hand trails below the leading hand. Loading the tail
+    // still leaves room for the front knee to absorb the next turn.
+    const trim=bodyOf(ridePose({})), tail=bodyOf(ridePose({fore:-1,crouch:.1}));
+    assert.ok(trim.hands[0].y<trim.hands[1].y-.06 && trim.hands[0].z<trim.shoulders[0].z-.15);
+    assert.ok(span(tail.sockets[1],tail.feet[1])<.95*(body.thigh+body.shin));
     // Leaning over either rail drops the inside hand and lifts the other for balance.
     for (const toe of [-.8,.8]) {
       const {hands,shoulders}=bodyOf(ridePose({toe})), inner=toe>0 ? 0 : 1, outer=1-inner;
@@ -450,7 +459,9 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
     check('sit',t=>sitPose({clock:t,seed:1,skill}),20);
     for (const kind of Object.values(boardKinds).filter(k=>k.hull!=='body')) {
       check('ride',t=>ridePose({...kind,crouch:.5+.4*Math.sin(t),toe:Math.sin(.7*t),coil:.6*Math.sin(t+1),skill,clock:t}),8);
-      check('pop-up',t=>popUp(paddlePose({effort:0,skill}),ridePose({...kind,skill}),t-.3,{skill,...kind}),1.4,{loose:.12,step:.01,fast:16});
+      // Sample the whole pop-up at playback speed, including the rise after the feet land.
+      const pop=popTime(skill), prone=paddlePose({effort:0,skill}), standing=ridePose({...kind,skill});
+      check('pop-up',t=>popUp(prone,standing,-.3+1.35*t/pop,{skill,...kind}),1.3*pop,{deck:kind.deck,loose:.01,step:1/60,fast:10});
     }
   }
   // Beginners in the white water
@@ -500,6 +511,19 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
   assert.equal(new Set(falls.map(f=>f.cause)).size,3);
   const own=['sit','hop','dive'].flatMap(exit=>crowd(1).slice(0,24).map((who,wave)=>spillOf(who,{wave,way:wave%2 ? 1 : -1,exit,height:1.6,room:13.6})));
   for (const exit of ['sit','hop','dive']) check(exit,t=>leapPose(exit,t,1),1.5,{loose:.06});
+  // A rider still on the board can keep planing and turning after leaving the face.
+  const riding=rideBalance(.45,.24,.09,1,null,.055);
+  near(riding.roll,.45); near(riding.lean,.45); near(riding.high,.09);
+  // On leaving a banked board, the first frame off it still has the same height and tilt.
+  for (const plan of [...falls,...own]) {
+    const draught=.055, high=plan.cause==='sit' ? -draught : .09;
+    const at=e=>rideBalance(.45,.24,high,e,plan,draught), last=at(0), first=at(1/60);
+    near(last.roll,.69); near(last.lean,.51); near(last.high,high);
+    for (const k of ['roll','lean','high']) near(first[k],last[k]);
+    const loose=at(1.2);
+    near(loose.roll,0); near(loose.lean,0); near(loose.high,0);
+    near(at(plan.end).high,-draught);
+  }
   const caught=['bail','held'].flatMap(cause=>[1,-1].flatMap(side=>[true,false].flatMap(flips=>Object.keys(boardKinds).map(kind=>apartOf({kind},{cause,side,flips,up:2,room:12})))));
   for (const plan of [...falls,...own,...caught]) {
     let last=null;

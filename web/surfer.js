@@ -495,19 +495,19 @@ function ridePose({crouch=.5,toe=0,fore=0,drive=0,coil=0,hips=.8*coil,trail=0,sw
   const spine=around3(vec(-Math.sin(fold)*Math.cos(aside)+.10*shake*n(1.0,1.8),Math.cos(fold),Math.sin(fold)*Math.sin(aside)+.06*shake*n(.8,1.5)),vec(0,0,1),.75*level);
   // `share` of the weight on the front foot, and a little over the rail that is in the water.
   // Two fifths of a body above its hips move with the collar, a sixth stays with the feet.
-  const share=.50+.03*stiff+(fore>0 ? .19 : .24)*fore, held=(to,foot,reach)=>(to-.16*foot-.42*body.spine*reach)/.84;
+  const share=.50+.03*stiff+.19*fore, held=(to,foot,reach)=>(to-.16*foot-.42*body.spine*reach)/.84;
   const hip=vec(held(.03-.07*toe+.03*shake*n(1.1,1.9),.054,spine.x),deck+.835-drop,held(back+share*(front-back)+.03*shake*n(.9,1.6),mid,spine.z));
-  // No higher than both legs reach.
-  for (const foot of feet) { const most=foot.y+Math.sqrt(.69-Math.min(.5,(hip.x-foot.x)**2+(hip.z-foot.z)**2)), over=hip.y-most; hip.y-=.5*(over+Math.sqrt(over*over+.0009)); }
+  // Keep a bend in both knees even when weighting the tail.
+  for (const foot of feet) { const most=foot.y+Math.sqrt(.65-Math.min(.5,(hip.x-foot.x)**2+(hip.z-foot.z)**2)), over=hip.y-most; hip.y-=.5*(over+Math.sqrt(over*over+.0009)); }
   // The shoulders follow the leading hand into the turn. As the board catches up, unwind through the rear arm.
   const lead=.28*(1-.7*stiff)*Math.tanh(aim-.7*coil);
   const turned=.98-.62*coil-.42*backside-lead-.14*swing+.02*n(.6,1.1)*(.4+shake), left=vec(Math.cos(turned),0,Math.sin(turned)), facing=vec(-Math.sin(turned),0,Math.cos(turned));
   const p=pose(hip,plus(hip,spine,body.spine),{arch:-.018-.055*low+.02*stiff+.03*toes,pelvis:1.10-.30*hips-.10*stiff-.10*backside,chest:turned,
     gaze:levelled([1.6*Math.tanh((look+turned)/1.6)-turned,.10+.10*stiff+tilt],level)}), {shoulders}=trunkOf(p);
   const through=Math.max(0,swing), thrown=Math.max(0,-swing), loose=.02*n(.8,1.5);
-  // Float the outside arm for balance while the inside hand reaches for the rail.
-  const reach=[[-.235-.05*trail+.17*backside+.15*through-.09*thrown,-.185+.18*heels+loose+.07*through+.17*thrown,.205-.12*trail+.10*backside+.13*through-.24*thrown],
-    [.255+.05*coil-.10*backside,-.215+.02*n(.7,1.3)+.05*backside-.08*thrown+.18*toes,.255-.10*trail+.05*toe+.08*through]];
+  // Let the rear hand trail low in trim. Lift the outside arm as the rail bites.
+  const reach=[[-.34-.04*trail+.12*backside+.15*through-.05*thrown,-.32+.29*heels+loose+.10*through+.15*thrown,.09-.12*trail+.08*backside+.19*through-.18*thrown],
+    [.31+.04*coil-.08*backside,-.245+.02*n(.7,1.3)+.04*backside-.08*thrown+.20*toes,.285-.08*trail+.04*toe+.06*through]];
   const spread=[[-.47,-.04+.16*shake*n(1.2,2.0),.10],[.47,-.01+.16*shake*n(1.1,1.9),.13]];
   p.hands=reach.map((to,i)=>{ const [o,h,f]=to.map((v,k)=>v+(spread[i][k]-v)*.85*stiff); return plus(plus(plus(shoulders[i],left,o),facing,f),vec(0,h,0)); });
   const point=.7*Math.tanh(.8*(Math.max(-1.3,Math.min(1.1,aim))-.78+turned))*(1-.8*stiff);
@@ -515,9 +515,10 @@ function ridePose({crouch=.5,toe=0,fore=0,drive=0,coil=0,hips=.8*coil,trail=0,sw
   p.hands[0]=mix3(p.hands[0],plus(shoulders[0],vec(-.29,-.47,.06)),dip*skill*softly(toe,.22,.62));
   p.hands[1]=mix3(p.hands[1],plus(shoulders[1],vec(.27,-.43,.16)),.75*(dip*skill*softly(-toe,.25,.70)));
   p.elbows=sides(s=>plus(plus(vec(0,-.85,0),facing,-.40),left,.35*s));
-  p.palms=both([.12,0]);
+  p.palms=[[.04,.35+.2*heels],[.12,.18+.22*toes]];
   p.feet=feet;
-  p.knees=[vec(-.72+.25*stiff,.30,.62-.75*stiff-.25*heels*skill),vec(-.80,.25,.42+.10*stiff+.15*ahead)];
+  // Flex the back knee toward the nose as the rider compresses on the toe rail.
+  p.knees=[vec(-.72+.25*stiff,.30,.62-.75*stiff-.25*heels*skill+.55*low*toes*skill),vec(-.80,.25,.42+.10*stiff+.15*ahead)];
   p.toes=[[-1.48+.12*stiff,0],[-1.02-.22*stiff,0]];
   return p;
 }
@@ -525,18 +526,19 @@ function ridePose({crouch=.5,toe=0,fore=0,drive=0,coil=0,hips=.8*coil,trail=0,sw
 function popUp(prone,ride,t,{skill=1,back,front,deck}) {
   if (t<=-.3) return prone;
   if (t>=1.4) return ride;
-  const slow=1-softly(skill,.1,.6), flat=both([1,0]), lying=vec(0,.150,-.205), raised=vec(0,.345,-.245), over=vec(.05,.69-.17*slow,mixed(back,front,.38));
+  const slow=1-softly(skill,.1,.6), flat=both([1,0]), lying=vec(0,.150,-.205), raised=vec(0,.345,-.245), over=vec(.05,.59-.08*slow,mixed(back,front,.38));
   const planted=pose(lying,collarOver(lying,0,.30,.95),{arch:.055,gaze:[0,-.02],hands:pair(.215,deck+.035,.145),elbows:pair(.28,.62,-.73),
-    palms:flat,feet:pair(.075,.115,-1.04),knees:pair(.15,-1,0),toes:[[-.1,2.6],[.1,2.6]]});
-  const pushed={...planted,hip:raised,collar:collarOver(raised,0,.50,.87),arch:.045,elbows:pair(.55,.25,-.75),feet:pair(.085,.150,-.98),toes:[[-.1,1.25],[.1,1.25]]};
-  const tucked={...ride,hip:over,collar:collarOver(over,-.10,.02+.14*slow,.80),arch:-.055,pelvis:.55,chest:.28,
-    gaze:[mixed(0,ride.gaze[0],.4),.02],hands:pair(.215,deck+.035,.17),elbows:pair(.7,.1,-.6),palms:flat};
-  const rear=softly(t,.26+.10*slow,.56+.12*slow), lead=softly(t,.32+.24*slow,.66+.26*slow), lifted=Math.sin(Math.PI*rear), led=Math.sin(Math.PI*lead);
+    palms:flat,feet:pair(.075,.115,-1.04),knees:pair(.30,-1,0),toes:[[-.1,2.6],[.1,2.6]]});
+  const pushed={...planted,hip:raised,collar:collarOver(raised,0,.43,.90),arch:.045,elbows:pair(.55,.25,-.75),feet:pair(.085,.150,-.98),knees:pair(.70,-.7,.10),toes:[[-.1,1.25],[.1,1.25]]};
+  const tucked={...ride,hip:over,collar:collarOver(over,-.10,.04+.12*slow,.80),arch:-.055,pelvis:.55,chest:.28,
+    gaze:[mixed(0,ride.gaze[0],.4),.02]};
+  // Draw the feet under the body during the push. The lead knee travels forward as the hands release.
+  const rear=softly(t,.20+.10*slow,.61+.12*slow), lead=softly(t,.24+.20*slow,.77+.20*slow), lifted=Math.sin(Math.PI*rear), led=Math.sin(Math.PI*lead);
   const p=between2(between2(between2(prone,planted,softly(t,-.3,0)),pushed,softly(t,0,.36)),tucked,softly(t,.26,.62+.12*slow),{hands:[0,0],feet:[rear,lead]});
   p.feet=[plus(p.feet[0],vec(-.05,.075-.03*slow,0),lifted),plus(p.feet[1],vec(.075,.10,0),led)];
-  p.knees=[mix3(p.knees[0],vec(-.45,-.35,.8),lifted),mix3(p.knees[1],vec(.75,.2,.6),led)];
+  p.knees=[mix3(p.knees[0],vec(-.45,-.35,.8),lifted),mix3(p.knees[1],vec(.20,.25,1),led)];
   const rise=softly(t,.58+.14*slow,1.4);
-  return between2(p,ride,rise,{hands:[softly(t,.70+.1*slow,1.25),softly(t,.62+.1*slow,1.15)],feet:[rear,lead].map(u=>u>=1 ? rise : 0),gaze:softly(t,.4,.9)});
+  return between2(p,ride,rise,{hands:[softly(t,.57+.1*slow,1.29),softly(t,.53+.1*slow,1.19)],feet:[0,0],gaze:softly(t,.4,.9)});
 }
 // Thrown about: how far the limbs are open, and their flailing.
 const thrownOpen=t=>softly(t,.05,.35)*(1-softly(t,.7,1.2)), flailing=(t,seed)=>a=>Math.sin(a*t+seed);
