@@ -10655,7 +10655,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       animate(dt);
-      const take=cinema.on ? cinema.step(dt) : S.life?.eye ? lifeTake() : null;
+      const take=cinema.on ? cinema.step(dt) : S.life?.eye ? lifeTake() : S.cam ? {eye:S.cam.slice(0,3),look:S.cam.slice(3,6),lens:S.cam[6],roll:0,pan:0,tilt:0,close:false,blind:null,shot:null} : null;
       if (take) view=seenBy(take);
       if (!S.held) tuneResolution(ms-previous,take?.shot);
       previous = ms;
@@ -11313,7 +11313,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     if (plan[20]) for (let i=0;i<10;i++) for (let j=0;j<=plan[2*i+1]-plan[2*i] && j<4;j++) all.push([H[4*i+j],plan[2*i]+j]); else all.push([1,0]);
     all.sort((a,b)=>b[0]-a[0]);
     let best=null;
-    for (const [top,n] of all.slice(0,6)) {
+    for (const [top,n] of S.life.hold ? all.filter(q=>q[1]===S.life.hold[0]) : all.slice(0,6)) {
       const throwing=throwsAt(u,n), first={};
       for (let x=-36;x<=36;x+=2) for (let t=n*P+2-14;t<n*P+2+8;t+=.1) {
         const l=throwing ? throwAt(x,n,t) : null, c=throwing ? null : crestAt(x,t,n);
@@ -11322,7 +11322,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       const xs=Object.keys(first).map(Number).sort((a,b)=>a-b); if (!xs.length) continue;
       // the earliest place not too far from the middle; the shoulder is the side where the break comes later
       const x0=xs.reduce((a,b)=>first[b].t+.02*Math.abs(b)<first[a].t+.02*Math.abs(a) ? b : a), late=w=>[4,8,12,16].reduce((q,d)=>q+Math.min(4,(first[x0+w*d]?.t ?? first[x0].t+4)-first[x0].t),0);
-      const way=late(1)>=late(-1) ? 1 : -1, score=(throwing ? 3 : 0)+first[x0].H;
+      const way=S.life.hold?.[1] ?? (late(1)>=late(-1) ? 1 : -1), score=(throwing ? 3 : 0)+first[x0].H;
       if (!best || score>best.score) best={score,n,top,x0,way,throwing,t0:first[x0].t,H:first[x0].H,P:first[x0].P,at:first[x0].t-n*P-2,late:[late(1),late(-1)],first:xs.map(x=>[x,+(first[x].t-first[x0].t).toFixed(1)])};
     }
     if (!best) { console.warn('LIPAT '+JSON.stringify({life:'none',face:u.face.value})); return given; }
