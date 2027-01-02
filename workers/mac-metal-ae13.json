@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:42:53Z",
- "free_gb": 183,
- "gpu_now": 55,
- "gpu_10min": 57,
+ "beat": "2027-01-02T12:43:33Z",
+ "free_gb": 182,
+ "gpu_now": 93,
+ "gpu_10min": 56,
  "hold": null,
  "running": [
-  {
-   "id": "0102-camera-wave3",
-   "since": "2027-01-02T12:38:59Z",
-   "stage": "commit",
-   "done": 24,
-   "total": 24,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-wave4",
    "since": "2027-01-02T12:39:02Z",
@@ -30,7 +21,7 @@
    "id": "0102-critic-air",
    "since": "2027-01-02T12:39:54Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 18,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-critic-home",
    "since": "2027-01-02T12:39:54Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 12,
    "total": 17,
    "large": false,
    "exclusive": false
@@ -100,6 +91,11 @@
    "id": "0102-closeout-wavecheck5base",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-camera-wave3",
+   "up": 0,
+   "parts": 29
   }
  ],
  "upload_trouble": null
