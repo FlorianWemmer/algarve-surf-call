@@ -4404,7 +4404,8 @@ void main(){
   float passes=wall*frontSide*across*(1.-lipThin), own=luma(inner*inner);
   inner*=sqrt(1.+.10*passes*luma(crossed*fillLight*fillLight)/max(own,1.e-5));
   inner=sqrt(inner*inner+.8*passes*lipSun*smoothstep(.05,.4,fromBehind)*(sunDir.y+.3*fromBehind)*waterPhase(toSun)*crossed*sunLight*sunLight);
-  if(lipThin>0.){
+  float inside=trial>520.5 && trial<523.5 ? follows.y*(1.-frontSide)*smoothstep(0.,.25,-tube.w)*(trial==522. ? .5 : 1.) : 0.;
+  if(lipThin>0. || inside>0.){
     // Little water scatters little light and lets through what lies behind it: the dark tube, or the sky over its roof.
     // It hangs in streaks, thicker and thinner.
     float lipPixel=max(length(dFdx(world)),length(dFdy(world)));
@@ -4413,9 +4414,9 @@ void main(){
     vec3 lipPassed=exp(-vec3(.82,.37,.46)*(1.1+2.4*lipWay+1.2*min(toTip,1.5))), skyThrough=horizonLight(-v);
     vec3 lit=lipPassed*(.24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight);
     vec3 behind=mix((trial==502. ? 1. : .35)*inner*inner,lipPassed*skyThrough*skyThrough,roof);
-    if(trial==507.) behind=mix(.35*inner*inner,lipPassed*skyThrough*skyThrough*mix(.35,1.,smoothstep(0.,.25,-v.y)),smoothstep(0.,.25,-tube.w));
+    if(trial==507. || trial==523.) behind=mix(.35*inner*inner,lipPassed*skyThrough*skyThrough*mix(.35,1.,smoothstep(0.,.25,-v.y)),smoothstep(0.,.25,-tube.w));
     lipProbe=vec3(lipClear,roof,lipDepth/lipH);
-    inner=sqrt(mix(inner*inner,mix(.6*inner*inner+lit,behind,lipClear),lipThin));
+    inner=sqrt(mix(inner*inner+inside*lit,mix(.6*inner*inner+lit,behind,lipClear),lipThin));
   }
   // On a face, the share of the ripples that mirror the wave's own wall: the ray at the slope of the wave, and their spread around it.
   vec3 wallRay=mix(ray,reflect(-v,plane),wall); float wallBlur=mix(.02+spreadY,2.66*sqrt(slopeVariance),wall);
