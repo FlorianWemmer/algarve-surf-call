@@ -1,0 +1,89 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "rim/arrf.film/no-surf.png": {
+   "file": "rim/arrf.film/no-surf.webp",
+   "base": null,
+   "pixels": "5acd4f959adbc65c",
+   "bytes": 488482,
+   "png": 1415386
+  },
+  "rim/arrf.film/no-water.png": {
+   "file": "rim/arrf.film/no-water.webp",
+   "base": null,
+   "pixels": "a8ad82436f08c2a6",
+   "bytes": 192774,
+   "png": 809987
+  },
+  "rim/arrs.film/no-surf.png": {
+   "file": "rim/arrs.film/no-surf.webp",
+   "base": null,
+   "pixels": "9c80de2a47320c02",
+   "bytes": 274708,
+   "png": 1032409
+  },
+  "rim/arrs.film/no-water.png": {
+   "file": "rim/arrs.film/no-water.webp",
+   "base": null,
+   "pixels": "a243e9604aa64858",
+   "bytes": 251788,
+   "png": 995660
+  },
+  "rim/zavf.film/no-surf.png": {
+   "file": "rim/zavf.film/no-surf.webp",
+   "base": null,
+   "pixels": "53728f33bf283d59",
+   "bytes": 545946,
+   "png": 1433863
+  },
+  "rim/zavf.film/no-water.png": {
+   "file": "rim/zavf.film/no-water.webp",
+   "base": null,
+   "pixels": "04ae352d67ffb1de",
+   "bytes": 286924,
+   "png": 928663
+  },
+  "rim/zavs.film/no-surf.png": {
+   "file": "rim/zavs.film/no-surf.webp",
+   "base": null,
+   "pixels": "4f059c3d517908d8",
+   "bytes": 543070,
+   "png": 1409236
+  },
+  "rim/zavs.film/no-water.png": {
+   "file": "rim/zavs.film/no-water.webp",
+   "base": null,
+   "pixels": "565c4a68453930be",
+   "bytes": 490158,
+   "png": 1296978
+  },
+  "rim/tons.film/no-surf.png": {
+   "file": "rim/tons.film/no-surf.webp",
+   "base": null,
+   "pixels": "8a40f481142638d2",
+   "bytes": 347422,
+   "png": 1043213
+  },
+  "rim/tons.film/no-water.png": {
+   "file": "rim/tons.film/no-water.webp",
+   "base": null,
+   "pixels": "81308291b8550e02",
+   "bytes": 328972,
+   "png": 1008905
+  },
+  "rim/amaf.film/no-surf.png": {
+   "file": "rim/amaf.film/no-surf.webp",
+   "base": null,
+   "pixels": "65e8ecba5437d99c",
+   "bytes": 527908,
+   "png": 1423104
+  },
+  "rim/amaf.film/no-water.png": {
+   "file": "rim/amaf.film/no-water.webp",
+   "base": null,
+   "pixels": "73d95677cf0be43c",
+   "bytes": 242480,
+   "png": 866256
+  }
+ }
+}

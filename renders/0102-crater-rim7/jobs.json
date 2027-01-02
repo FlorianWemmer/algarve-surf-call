@@ -1,0 +1,113 @@
+{
+ "note": "Crater: lip's edge in the joint version with main, six short films",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "3a343cb673338fc0843aae26fc8ee6534e5ae141",
+   "keep": true,
+   "name": "auto-translate-3a343cb67333"
+  },
+  {
+   "build": "3a343cb673338fc0843aae26fc8ee6534e5ae141",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "name": "arrf",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": 0.3,
+   "out": "rim/arrf.png",
+   "film": {
+    "frames": 12,
+    "step": 60,
+    "keep": true
+   }
+  },
+  {
+   "build": "3a343cb673338fc0843aae26fc8ee6534e5ae141",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "name": "arrs",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 0.4,
+   "out": "rim/arrs.png",
+   "film": {
+    "frames": 12,
+    "step": 60,
+    "keep": true
+   }
+  },
+  {
+   "build": "3a343cb673338fc0843aae26fc8ee6534e5ae141",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2027-01-01T15:00",
+   "name": "zavf",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "at": 0.5,
+   "out": "rim/zavf.png",
+   "film": {
+    "frames": 12,
+    "step": 60,
+    "keep": true
+   }
+  },
+  {
+   "build": "3a343cb673338fc0843aae26fc8ee6534e5ae141",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2027-01-01T15:00",
+   "name": "zavs",
+   "route": "zavial-point?h=15&life=1&hold=187,1&eye=side",
+   "at": 0.5,
+   "out": "rim/zavs.png",
+   "film": {
+    "frames": 12,
+    "step": 60,
+    "keep": true
+   }
+  },
+  {
+   "build": "3a343cb673338fc0843aae26fc8ee6534e5ae141",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T16:00",
+   "name": "tons",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": 0.4,
+   "out": "rim/tons.png",
+   "film": {
+    "frames": 12,
+    "step": 60,
+    "keep": true
+   }
+  },
+  {
+   "build": "3a343cb673338fc0843aae26fc8ee6534e5ae141",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T12:00",
+   "name": "amaf",
+   "route": "amado?h=12&life=1&eye=front",
+   "at": 0.3,
+   "out": "rim/amaf.png",
+   "film": {
+    "frames": 12,
+    "step": 60,
+    "keep": true
+   }
+  }
+ ]
+}

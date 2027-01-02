@@ -1,0 +1,2 @@
+91 pictures (65 MB) are on the machine that made them, in out/0102-crater-rim7, and not on this branch: GitHub's size quota.
+`farm.py send 0102-crater-rim7` there sends them up, as does "upload": true in a job file.

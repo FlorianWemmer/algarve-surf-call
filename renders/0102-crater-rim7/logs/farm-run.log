@@ -1,0 +1,23 @@
+[21:18:44] 7 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-rim7
+[21:18:44] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:18:44] start auto-translate-3a343cb67333 (translate 3a343cb67333)
+[21:18:46] build 3a343cb67333 (3a343cb673338fc0843aae26fc8ee6534e5ae141): page
+[21:18:56] auto-translate-3a343cb67333: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:19:13] auto-translate-3a343cb67333: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:19:23] done auto-translate-3a343cb67333 36.8s (1/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:21:11] start arrf (render 3a343cb67333)
+[21:21:26] done arrf 14.7s (2/7)
+[21:21:32] start arrs (render 3a343cb67333)
+[21:21:37] start zavf (render 3a343cb67333)
+[21:21:42] done arrs 10.2s (3/7)
+[21:21:45] done zavf 8.8s (4/7)
+[21:21:46] start zavs (render 3a343cb67333)
+[21:21:56] done zavs 10s (5/7)
+[21:21:57] start tons (render 3a343cb67333)
+[21:21:58] start amaf (render 3a343cb67333)
+[21:22:05] done tons 8.1s (6/7)
+[21:22:06] done amaf 8.2s (7/7)
+[21:22:18] metrics.js: 6 pictures in 9.31 s: /Users/flo/surf-gpu-work/out/0102-crater-rim7/metrics.json
+[21:22:25] sheet.js: sheets in 6.5 s
+[21:22:27] lossless.js: 12 pictures (0 as differences) 13.7 -> 4.5 MB (33.1 %), pixels checked, in 1.4 s
+[21:22:27] 7 of 7 ok in 223 s: /Users/flo/surf-gpu-work/out/0102-crater-rim7/results.json
