@@ -1,0 +1,111 @@
+{
+ "note": "The lip on strip's surface, step 17: films and the foot",
+ "jobs": [
+  {
+   "name": "film-tonel-front",
+   "build": "5496815f46946d43b88c11e8172f9fd33eabcfe3",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "film-tonel-front.png",
+   "at": -0.4,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": true
+   }
+  },
+  {
+   "name": "film-zavial-front",
+   "build": "5496815f46946d43b88c11e8172f9fd33eabcfe3",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "film-zavial-front.png",
+   "at": -0.4,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": true
+   }
+  },
+  {
+   "name": "film-tonel-side",
+   "build": "5496815f46946d43b88c11e8172f9fd33eabcfe3",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "film-tonel-side.png",
+   "at": -0.4,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": true
+   }
+  },
+  {
+   "name": "zavial-side1.8",
+   "build": "5496815f46946d43b88c11e8172f9fd33eabcfe3",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "zavial-side1.8.png",
+   "at": 1.8
+  },
+  {
+   "name": "arrifana-side1.2",
+   "build": "5496815f46946d43b88c11e8172f9fd33eabcfe3",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "arrifana-side1.2.png",
+   "at": 1.2
+  },
+  {
+   "name": "tonel-side1.2",
+   "build": "5496815f46946d43b88c11e8172f9fd33eabcfe3",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "tonel-side1.2.png",
+   "at": 1.2
+  },
+  {
+   "name": "bare-tonel-side1.2",
+   "build": "5496815f46946d43b88c11e8172f9fd33eabcfe3",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "heap,spray,riders,people",
+   "out": "bare-tonel-side1.2.png",
+   "at": 1.2
+  }
+ ]
+}
