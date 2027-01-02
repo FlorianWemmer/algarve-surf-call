@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T01:02:58Z",
+ "updated": "2027-01-02T01:03:30Z",
  "disk_free_gb": 125,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:02:58Z",
+   "beat": "2027-01-02T01:03:30Z",
    "free_gb": 125,
-   "gpu_now": 64,
-   "gpu_10min": 54,
+   "gpu_now": 70,
+   "gpu_10min": 55,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "000-0053-aerial-foot",
    "since": "2027-01-02T00:55:25Z",
    "stage": "pictures",
-   "done": 69,
+   "done": 93,
    "total": 120,
    "large": true,
    "exclusive": false,
@@ -36,14 +36,7 @@
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "000-0-1-0050-field-rhythm2",
-   "up": 0,
-   "parts": 20,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T01:02:54Z",
@@ -54,7 +47,8 @@
    "result": "87/87 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
    "failed": null,
    "parts": 20,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "cb3f3794bcfe7186c548c44906b71100e0717198",
    "id": "000-0-1-0050-field-rhythm2"
   },
   {
