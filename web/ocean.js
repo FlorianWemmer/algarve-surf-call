@@ -2133,10 +2133,12 @@ void main() {
     follows=vec3(-4.-max(-2.5,wave.age),on,rest.z-base.z-crestHere.z+placeAcross(end+here,weightAcross).z+wave.lean*(behind ? label.x : label.y));
     float green=on*(1.-smoothstep(1.2,2.2,wave.age));
     crest.yz*=1.-green; frontAge*=1.-green; rolled*=1.-green;
-    // The white of the landing is a surface of its own there, whitewater().
-    impactFoam*=1.-on;
     // Over the lip and its tube the chop is that of the crest: both sides of the sheet move together.
-    open.z=mix(open.z,wave.chop,on*ease5(-.3,.1,u)*(1.-ease5(.8,1.7,u)));
+    float over=on*ease5(-.3,.1,u)*(1.-ease5(.8,1.7,u));
+    open.z=mix(open.z,wave.chop,over);
+    // The white of the landing is a surface of its own there, whitewater(). Below 0: the lip and its tube leave out that much of the
+    // white which the foam field holds where their water lay at rest, until the wave has crumbled.
+    impactFoam=impactFoam*(1.-on)-over*(1.-smoothstep(1.2,2.2,wave.age));
   }
   // Where the tube has shut, its points lie together and have no slope of their own.
   vec3 upright=cross(dz,dx);
@@ -2613,8 +2615,8 @@ vec4 alongCrest(vec2 at,float rate){
             else s=found;
             at=onSwept(s,0); on=onSwept(s,1);
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
-            // Once the tube is shut, its floor lies close under the lip and would show through it.
-            if(inside) white*=smoothstep(.04,.18,met.z/D);
+            // Once the tube is shut, its floor lies close under the lip and would show through it. Later there is no tube any more.
+            if(inside) white*=smoothstep(.04,.18,met.z/D)*(1.-smoothstep(1.,1.5,t));
             vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
             // Up the lip it thins out to threads and wet sheen. It lies close to the water at the line, or its lift would show as a ledge.
             thick=(.04+.12*smoothstep(0.,.8,t))*(lip || inside ? .6*edge*edge : edge*(.6+.4*smoothstep(0.,.3,1.-edge)));
@@ -2650,6 +2652,9 @@ vec4 alongCrest(vec2 at,float rate){
             foot+=1.3*heaped*max(0.,.3-lump);
           } else if(i==1) dx-=to; else if(i==2) dx+=to; else dq=to-place;
         }
+        // A sheet pulled wide between a high burst and a low one is the same froth on more surface: thinner, and torn.
+        float pulled=sheet>.5 && sheet<3.5 ? max(1.,length(dx)/(2.*wide)/1.6) : 1.;
+        way/=pulled; body/=sqrt(pulled);
         vec3 n=cross(dq,dx);
         // Froth scatters the light: a thin sheet is as bright below as above.
         normalAt=normalize((dot(n,n)>1.e-14 ? normalize(n) : vec3(0.,1.,0.))+vec3(0.,.35,0.));
@@ -4219,6 +4224,7 @@ void main(){
 #endif
   // Foam field of gpu/surf.js: r fresh white, g lace, b age in seconds.
   vec4 left_=simulated>0. ? textureLod(foamField,place,0.) : vec4(0.);
+  left_.r*=1.+min(0.,impactFoam);
 #ifndef JET
   if(simulated>0.){
     vec2 r=.5/foamFrame.zw;
@@ -4278,6 +4284,7 @@ void main(){
       float left=max(smoothstep(.0,.95,spilled.x*mix(smoothstep(-1.4,2.2,section+wander),1.,spilled.y)+.05*wander),spilled.z);
       float source=mix(sourceFoam,left,smoothstep(.03,.14,elapsed/cycle)*(1.-smoothstep(.82,.98,elapsed/cycle)));
       wash = mix(.10,1.,sqrt(size*(2.-size)))*source*smoothstep(-1.1,1.7,ends)*residual*(.42+1.12*eddy)*gathered;
+      wash*=1.+min(0.,impactFoam);
       washYoung=wash*smoothstep(.45,.9,residual);
     }
     float swash = 1.-smoothstep(.04,.28+.19*face,column+.18*(eddy-.6));
