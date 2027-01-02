@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:43:25Z",
- "free_gb": 111,
- "gpu_now": 58,
- "gpu_10min": 44,
+ "beat": "2027-01-02T10:43:59Z",
+ "free_gb": 110,
+ "gpu_now": 57,
+ "gpu_10min": 45,
  "hold": null,
  "running": [
   {
    "id": "0102-wedge-films",
    "since": "2027-01-02T10:24:01Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 43,
    "total": 43,
    "large": false,
@@ -38,8 +38,8 @@
   {
    "id": "0102-lip-zoom",
    "since": "2027-01-02T10:43:19Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 18,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-tools-films",
-   "up": 19,
+   "up": 41,
    "parts": 60
   },
   {
