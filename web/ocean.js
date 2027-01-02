@@ -2089,14 +2089,17 @@ void main() {
     else if(i==2) dx+=p;
     else dz=p-world;
   }
-  // The sea steps aside by where its water is drawn. The breaking wave reaches a little farther, is drawn first and lies nearer: of two
-  // layers there only one may show, they are a little see-through.
+  // The sea steps aside from the third row of the breaking wave to its third last, by where their water lies at rest: there both draw the
+  // same. The breaking wave is drawn first and lies nearer, so of the two layers, both a little see-through, only one shows.
   // Only where it is drawn in the columns to both sides too, or the sea would open beside it. Kept within 1: pixels at the rim of a
   // triangle are worked out a little beyond it, and a steep value would throw single ones away.
   if(!own){
-    float at=(world.z-wave.C.z)/max(.1,wave.D*wave.lean), u=incidence.x>0. ? -position.x : position.x;
-    bool inside=breaksAt(base.x) && breaksAt(laneAt(u-spacing.x).x) && breaksAt(laneAt(u+spacing.x).x);
-    follows.x=inside ? clamp(min(10.*(wave.on-.05),min(at+1.8,2.85-at)),-1.,1.) : -1.;
+    float u=incidence.x>0. ? -position.x : position.x;
+    follows.x=-1.;
+    if(breaksAt(laneAt(u-spacing.x).x) && breaksAt(laneAt(u+spacing.x).x) && breaksAt(base.x)){
+      float lies=base.z+crestAcross(0,weightAcross).z;
+      follows.x=clamp(min(10.*(wave.on-.05),min(lies-placeAcross(here+3,weightAcross).z,placeAcross(2*here-4,weightAcross).z-lies)/max(.1,wave.D)),-1.,1.);
+    }
   }
   else {
     // Metres along the curve, counted from the end on this side of the lip's edge, where they are the sea's own.
