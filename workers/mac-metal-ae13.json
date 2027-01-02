@@ -2,31 +2,53 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:29:00Z",
- "free_gb": 214,
- "gpu_now": 51,
- "gpu_10min": 36,
+ "beat": "2027-01-02T13:29:36Z",
+ "free_gb": 212,
+ "gpu_now": 0,
+ "gpu_10min": 33,
  "hold": null,
  "running": [
   {
-   "id": "0102-wedge-one-today-c",
-   "since": "2027-01-02T13:28:40Z",
+   "id": "0102-striplip-1",
+   "since": "2027-01-02T13:29:28Z",
    "stage": "pictures",
-   "done": 7,
-   "total": 17,
+   "done": 2,
+   "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-q11",
+   "since": "2027-01-02T13:29:29Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-shade-d1",
+   "since": "2027-01-02T13:29:29Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 31,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-q12",
+   "since": "2027-01-02T13:29:29Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-5",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-foam-through-film",
-   "up": 48,
+   "up": 55,
    "parts": 67
   },
   {
@@ -221,6 +243,11 @@
   },
   {
    "id": "0102-veil-t4",
+   "up": 0,
+   "parts": 3
+  },
+  {
+   "id": "0102-wedge-one-today-c",
    "up": 0,
    "parts": 3
   }
