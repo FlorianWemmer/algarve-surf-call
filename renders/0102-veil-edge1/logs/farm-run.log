@@ -1,0 +1,129 @@
+[22:39:12] 45 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-edge1
+[22:39:12] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:39:12] start translate-now (translate fdbda23049ca)
+[22:39:12] start translate-a (translate aff163929ef9)
+[22:39:12] start translate-b (translate c7af0de254b3)
+[22:39:15] build fdbda23049ca (fdbda23049ca3fdfcabae11afbac4e4c5e368597): page
+[22:39:15] build aff163929ef9 (aff163929ef98f89f81ed95606f95ffa39313b4c): page
+[22:39:15] build c7af0de254b3 (c7af0de254b33f98a7dbd354b420a0bb08afe9ec): page
+[22:39:16] translate-now: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:39:16] start now-rocha (render fdbda23049ca)
+[22:39:16] start now-luz (render fdbda23049ca)
+[22:39:16] start now-arr9 (render fdbda23049ca)
+[22:39:16] start now-arr11 (render fdbda23049ca)
+[22:39:16] start now-meia1 (render fdbda23049ca)
+[22:39:17] translate-b: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:39:17] translate-a: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:39:27] translate-now: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:39:27] not yet: now-arr11 lacks a shader of the guess, taken again
+[22:39:27] not yet: now-meia1 lacks a shader of the guess, taken again
+[22:39:27] not yet: now-rocha lacks a shader of the guess, taken again
+[22:39:28] not yet: now-luz lacks a shader of the guess, taken again
+[22:39:28] start now-arr11 (render fdbda23049ca)
+[22:39:28] not yet: now-arr9 lacks a shader of the guess, taken again
+[22:39:28] start now-rocha (render fdbda23049ca)
+[22:39:36] start now-luz (render fdbda23049ca)
+[22:39:37] taken now-arr11 9.1s, counts when the translation has its 50 programs
+[22:39:37] start a-rocha (render aff163929ef9)
+[22:39:38] done translate-now 23.2s (1/45) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:39:38] done now-arr11 9.1s (2/45)
+[22:39:38] fdbda23049ca: 1 pictures of the guess count
+[22:39:38] taken now-rocha 10.1s, counts when the translation has its 50 programs
+[22:39:38] done now-rocha 10.1s (3/45)
+[22:39:38] fdbda23049ca: 1 pictures of the guess count
+[22:39:38] start b-rocha (render c7af0de254b3)
+[22:39:38] not yet: a-rocha lacks a shader of the guess, taken again
+[22:39:38] start b-luz (render c7af0de254b3)
+[22:39:40] not yet: b-rocha lacks a shader of the guess, taken again
+[22:39:40] start now-meia2 (render fdbda23049ca)
+[22:39:42] start now-meia1 (render fdbda23049ca)
+[22:39:44] start now-arr9 (render fdbda23049ca)
+[22:39:49] not yet: b-luz lacks a shader of the guess, taken again
+[22:39:49] start now-meia4 (render fdbda23049ca)
+[22:39:50] done now-meia2 9.6s (4/45)
+[22:39:50] start now-luz2 (render fdbda23049ca)
+[22:39:52] taken now-luz 15.7s, counts when the translation has its 50 programs
+[22:39:52] done now-luz 15.7s (5/45)
+[22:39:52] fdbda23049ca: 1 pictures of the guess count
+[22:39:52] done now-luz2 2.5s (6/45)
+[22:39:53] start now-luz4 (render fdbda23049ca)
+[22:39:54] start now-salema05 (render fdbda23049ca)
+[22:39:54] done now-meia1 11.9s (7/45)
+[22:39:59] done now-meia4 9.8s (8/45)
+[22:40:01] start now-cor3.7 (render fdbda23049ca)
+[22:40:02] translate-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:40:02] done now-arr9 17.7s (9/45)
+[22:40:06] done now-luz4 13.1s (10/45)
+[22:40:08] start a-rocha (render aff163929ef9)
+[22:40:09] done translate-a 53.8s (11/45) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:40:10] done now-salema05 15.4s (12/45)
+[22:40:11] start now-mos2 (render fdbda23049ca)
+[22:40:14] done now-cor3.7 12.8s (13/45)
+[22:40:25] done now-mos2 14.5s (14/45)
+[22:40:26] taken a-rocha 18.4s, counts when the translation has its 50 programs
+[22:40:26] done a-rocha 18.4s (15/45)
+[22:40:26] aff163929ef9: 1 pictures of the guess count
+[22:40:33] translate-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:40:41] done translate-b 85.9s (16/45) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:40:42] start a-luz (render aff163929ef9)
+[22:40:56] done a-luz 13.6s (17/45)
+[22:40:57] start a-cor3.7 (render aff163929ef9)
+[22:40:58] start a-arr9 (render aff163929ef9)
+[22:41:01] start a-arr11 (render aff163929ef9)
+[22:41:10] done a-cor3.7 12.8s (18/45)
+[22:41:11] start b-cor3.7 (render c7af0de254b3)
+[22:41:14] done a-arr9 16s (19/45)
+[22:41:14] done a-arr11 13.6s (20/45)
+[22:41:15] start b-arr9 (render c7af0de254b3)
+[22:41:22] start a-meia1 (render aff163929ef9)
+[22:41:22] done b-cor3.7 10.9s (21/45)
+[22:41:24] start now-cor4.15 (render fdbda23049ca)
+[22:41:32] done b-arr9 17s (22/45)
+[22:41:34] done a-meia1 12.2s (23/45)
+[22:41:35] start b-luz (render c7af0de254b3)
+[22:41:36] done now-cor4.15 12.6s (24/45)
+[22:41:37] start b-rocha (render c7af0de254b3)
+[22:41:39] start b-arr11 (render c7af0de254b3)
+[22:41:46] done b-luz 11.5s (25/45)
+[22:41:49] done b-rocha 12.8s (26/45)
+[22:41:50] start a-cor4.15 (render aff163929ef9)
+[22:41:51] done b-arr11 12.1s (27/45)
+[22:41:52] start b-meia2 (render c7af0de254b3)
+[22:41:58] done a-cor4.15 7.5s (28/45)
+[22:41:59] done b-meia2 7.2s (29/45)
+[22:42:03] start b-meia1 (render c7af0de254b3)
+[22:42:05] start b-meia4 (render c7af0de254b3)
+[22:42:05] start b-cor4.15 (render c7af0de254b3)
+[22:42:09] done b-meia1 6.3s (30/45)
+[22:42:09] start a-luz2 (render aff163929ef9)
+[22:42:12] done a-luz2 2.3s (31/45)
+[22:42:12] start b-luz2 (render c7af0de254b3)
+[22:42:12] done b-meia4 6.7s (32/45)
+[22:42:12] start a-luz4 (render aff163929ef9)
+[22:42:12] start a-meia2 (render aff163929ef9)
+[22:42:12] start a-meia4 (render aff163929ef9)
+[22:42:14] done b-luz2 2.5s (33/45)
+[22:42:14] start b-luz4 (render c7af0de254b3)
+[22:42:14] done a-luz4 2.5s (34/45)
+[22:42:14] start a-salema05 (render aff163929ef9)
+[22:42:15] done b-cor4.15 9.2s (35/45)
+[22:42:15] start now-cor4.6 (render fdbda23049ca)
+[22:42:16] done b-luz4 1.7s (36/45)
+[22:42:16] start b-salema05 (render c7af0de254b3)
+[22:42:16] done a-salema05 1.8s (37/45)
+[22:42:16] start a-mos2 (render aff163929ef9)
+[22:42:17] done now-cor4.6 2.7s (38/45)
+[22:42:17] start a-cor4.6 (render aff163929ef9)
+[22:42:18] done b-salema05 2s (39/45)
+[22:42:18] start b-mos2 (render c7af0de254b3)
+[22:42:18] done a-mos2 1.8s (40/45)
+[22:42:18] start b-cor4.6 (render c7af0de254b3)
+[22:42:20] done b-mos2 1.9s (41/45)
+[22:42:20] done a-cor4.6 3s (42/45)
+[22:42:21] done a-meia2 9.5s (43/45)
+[22:42:22] done a-meia4 9.9s (44/45)
+[22:42:24] done b-cor4.6 6.4s (45/45)
+[22:42:27] metrics.js: 42 pictures in 2.73 s: /Users/flo/surf-gpu-work/out/0102-veil-edge1/metrics.json
+[22:42:30] sheet.js: sheets in 2.0 s
+[22:42:31] lossless.js: 24 pictures (0 as differences) 32.3 -> 11.5 MB (35.7 %), pixels checked, in 1.6 s
+[22:42:31] 45 of 45 ok in 200 s: /Users/flo/surf-gpu-work/out/0102-veil-edge1/results.json
