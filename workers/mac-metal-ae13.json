@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:30:32Z",
+ "beat": "2027-01-02T20:31:07Z",
  "free_gb": 165,
- "gpu_now": 37,
+ "gpu_now": 62,
  "gpu_10min": 19,
  "hold": null,
  "running": [
-  {
-   "id": "0102-crater-which",
-   "since": "2027-01-02T20:29:14Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "000-sealight-power",
    "since": "2027-01-02T20:29:21Z",
@@ -30,7 +21,7 @@
    "id": "0102-lip-edge19",
    "since": "2027-01-02T20:29:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 10,
    "total": 22,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-white-sheets",
    "since": "2027-01-02T20:29:56Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 12,
    "large": false,
    "exclusive": false
