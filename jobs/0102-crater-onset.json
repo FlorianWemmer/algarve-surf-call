@@ -1,0 +1,461 @@
+{
+ "note": "Crater: the fold's softer onset and the wall held until the lip leaves (gpu/0102-crater) against main: cuts, close stills round the throw, turn 37's bowl, check",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-onset",
+   "build": "origin/gpu/0102-crater",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-onsetmeas",
+   "build": "origin/gpu/0102-crater-onsetmeas",
+   "keep": true
+  },
+  {
+   "type": "lab",
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "lab-main-arr-6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "-6",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "lab-main-arr+0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "0",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "lab-main-arr+6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "6",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "close-main-arr-3.3",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -3.3,
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/arr-3.3.png"
+  },
+  {
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "close-main-arr-3.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -3.0,
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/arr-3.0.png"
+  },
+  {
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "close-main-arr-2.7",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -2.7,
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/arr-2.7.png"
+  },
+  {
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "close-main-arr-2.4",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -2.4,
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/arr-2.4.png"
+  },
+  {
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "close-main-arr-2.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -2.0,
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/arr-2.0.png"
+  },
+  {
+   "type": "lab",
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "lab-main-ama-6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "-6",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "lab-main-ama+0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "0",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "lab-main-ama+6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "6",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "close-main-ama-4.4",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -4.4,
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/ama-4.4.png"
+  },
+  {
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "close-main-ama-4.1",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -4.1,
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/ama-4.1.png"
+  },
+  {
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "close-main-ama-3.8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -3.8,
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/ama-3.8.png"
+  },
+  {
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "close-main-ama-3.1",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -3.1,
+   "frames": 2,
+   "step": 400,
+   "out": "close-main/ama-3.1.png"
+  },
+  {
+   "name": "z37-main",
+   "build": "origin/gpu/0102-crater-basemeas",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 121,
+    "step": 35
+   },
+   "out": "z37/main.png"
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-crater",
+   "name": "lab-onset-arr-6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/onset/arr-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "-6",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-crater",
+   "name": "lab-onset-arr+0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/onset/arr+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "0",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-crater",
+   "name": "lab-onset-arr+6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/onset/arr+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "6",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "build": "origin/gpu/0102-crater",
+   "name": "close-onset-arr-3.3",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -3.3,
+   "frames": 2,
+   "step": 400,
+   "out": "close-onset/arr-3.3.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater",
+   "name": "close-onset-arr-3.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -3.0,
+   "frames": 2,
+   "step": 400,
+   "out": "close-onset/arr-3.0.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater",
+   "name": "close-onset-arr-2.7",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -2.7,
+   "frames": 2,
+   "step": 400,
+   "out": "close-onset/arr-2.7.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater",
+   "name": "close-onset-arr-2.4",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -2.4,
+   "frames": 2,
+   "step": 400,
+   "out": "close-onset/arr-2.4.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater",
+   "name": "close-onset-arr-2.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,2,0",
+   "at": -2.0,
+   "frames": 2,
+   "step": 400,
+   "out": "close-onset/arr-2.0.png"
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-crater",
+   "name": "lab-onset-ama-6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/onset/ama-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "-6",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-crater",
+   "name": "lab-onset-ama+0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/onset/ama+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "0",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-crater",
+   "name": "lab-onset-ama+6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/onset/ama+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3,0.6,1.0",
+    "XCUT": "6",
+    "XR": "1.5",
+    "TILES": "1"
+   }
+  },
+  {
+   "build": "origin/gpu/0102-crater",
+   "name": "close-onset-ama-4.4",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -4.4,
+   "frames": 2,
+   "step": 400,
+   "out": "close-onset/ama-4.4.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater",
+   "name": "close-onset-ama-4.1",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -4.1,
+   "frames": 2,
+   "step": 400,
+   "out": "close-onset/ama-4.1.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater",
+   "name": "close-onset-ama-3.8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -3.8,
+   "frames": 2,
+   "step": 400,
+   "out": "close-onset/ama-3.8.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater",
+   "name": "close-onset-ama-3.1",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "zoom": "645,300,2,0",
+   "at": -3.1,
+   "frames": 2,
+   "step": 400,
+   "out": "close-onset/ama-3.1.png"
+  },
+  {
+   "name": "z37-onset",
+   "build": "origin/gpu/0102-crater-onsetmeas",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 121,
+    "step": 35
+   },
+   "out": "z37/onset.png"
+  },
+  {
+   "type": "check",
+   "name": "check-onset",
+   "build": "origin/gpu/0102-crater"
+  }
+ ]
+}

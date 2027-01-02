@@ -1,0 +1,35 @@
+{
+ "note": "Turn 37 at dpr 2, main cef73593 and gpu/0102-crater be8d3d48, both with the measuring hooks",
+ "jobs": [
+  {
+   "build": "56252775de623945bad5bc2261f0f98fcf1b139c",
+   "name": "main-z37",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 97,
+    "step": 35
+   },
+   "out": "z37/main/ride.png"
+  },
+  {
+   "build": "719bb936098a9794bd2dabb30534a00ef9435dd8",
+   "name": "crater-z37",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 97,
+    "step": 35
+   },
+   "out": "z37/crater/ride.png"
+  }
+ ]
+}
