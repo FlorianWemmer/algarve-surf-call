@@ -1377,10 +1377,10 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float localGroup=min(1.,loss/max(1./170.,profile.z));
   float fill=profile.w;
   float settled=fill*smoothstep(0.,16.,min(run,(seam-.375)/peelGain));
-  float bore=inside*mix(lip,1.,settled);
   // Where no lip lands the white starts at the crest and runs down the front, by how long this wave has been breaking here. How far
   // in it breaks does not count, or its whole front would turn white at once and end along one column.
   float crumbles=max(outer,1.-jetted), along=max(0.,seam-.3)/(.3*max(.4,H)), covers=spillReach(along);
+  float bore=mix(inside,activeRoller,crumbles)*mix(lip,1.,settled);
   bore*=mix(1.,max(smoothstep(2.2,3.5,along),smoothstep(-.3,0.,place)*(1.-smoothstep(covers-.04,covers+.06,1.-crestHeight))),crumbles);
   spill=vec2(max(inside,breaking),settled);
   float onset=1.;
@@ -1402,8 +1402,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       float since=(age+ahead+.35)*sqrt(face/max(.1,H)), lands=spillLands(.8*plunge);
       onset=mix(1.,max(developed,smoothstep(-.1,.3,since-lands)),gated);
       frontAge=developed*min(3.14159265,min(.5*run,2.91*H)*rate/orbital)/omega*smoothstep(.2,.3,H);
-      // Then the bore takes over, which begins 10 steps inside the bank. A weak roller is smaller, not fainter.
-      float spilling=crumbles*smoothstep(.02,.25,activeRoller)*smoothstep(.3,.45,seam)*(1.-smoothstep(3.5,6.,along)*(1.-smoothstep(-10.,0.,db)));
+      // Then the bore takes over. A weak roller is smaller, not fainter.
+      float spilling=crumbles*smoothstep(.02,.25,activeRoller)*smoothstep(.3,.45,seam)*(1.-smoothstep(3.5,6.,along));
       if(max(spilling,fresh)>0. && abs(place-1.1)<1.1){
         float depth=1.-crestHeight, I=.8*plunge;
         float inner=smoothstep(.3,.7,fresh/(fresh+spilling+1.e-4));
