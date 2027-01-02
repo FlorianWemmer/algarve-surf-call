@@ -1471,6 +1471,13 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     // Behind the crest it falls at once: no plateau
     if (age<1) { const behind=pts.reduce((a,b)=>Math.abs(b[0]+1)<Math.abs(a[0]+1) ? b : a); assert.ok(behind[1]<-.15 && behind[1]>-.35,`${behind[1]} H at one H behind the crest, ${at}`); }
   }
+  // The foot runs out into the flat water, or the sun's glitter ends there in a line: no bend at its end, in waves that have not begun to
+  // break too, and where no lip falls it takes its time from 15 to 5 deg also after the break.
+  for (const P of [0,.2,.4,.45,.7,1]) for (let age=-6;age<=2.5;age+=.25) {
+    const pts=Array.from({length:201},(_,i)=>waveOutline(.6+.4*i/200,age,P)), slope=i=>Math.atan2(pts[i-1][1]-pts[i][1],pts[i][0]-pts[i-1][0])*180/Math.PI;
+    if (age<=.5) assert.ok(Math.abs(slope(200))<1.5,`the foot arrives at ${slope(200).toFixed(1)} deg, P ${P}, age ${age}`);
+    if (P===0 && age>=.5) { const from=deg=>{ let i=200; while (slope(i)<deg) i--; return pts[i][0]; }; assert.ok(from(5)-from(15)>.7,`the foot runs out within ${(from(5)-from(15)).toFixed(2)} H at age ${age}`); }
+  }
   for (const P of [.45,.6,.8,1]) {
     // Where the wave throws, the tube stands open when the lip lands: an oval, its back always bending, no straight piece, no radius
     // under .28 of its width. Ahead of s .73 the floor turns into the place where the lip goes in.
