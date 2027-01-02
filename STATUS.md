@@ -1,20 +1,18 @@
 # Render farm
 
-Written 2027-01-02 13:25 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:26 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:25 | 213 GB | 0 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:26 | 213 GB | 57 %, 38 % | working |
 
-## Running (6)
+## Running (4)
 
-- **000-0102-strip-cut2** 4 of 4, commit, since 13:24, mac-metal-ae13
-- **0102-wedge-tall-riders** 8 of 8, commit, since 13:24, mac-metal-ae13
-- **0102-sealight-q7** 0 of 5, pictures, since 13:25, mac-metal-ae13
-- **0102-sealight-q8** 0 of 5, pictures, since 13:25, mac-metal-ae13
-- **0102-sealight-w3** 0 of 5, pictures, since 13:25, mac-metal-ae13
-- **0102-one-sheet-eye5** 0 of 4, pictures, since 13:25, mac-metal-ae13
+- **0102-sealight-q7** 4 of 5, pictures, since 13:25, mac-metal-ae13
+- **0102-sealight-q8** 4 of 5, pictures, since 13:25, mac-metal-ae13
+- **0102-sealight-w3** 4 of 5, pictures, since 13:25, mac-metal-ae13
+- **0102-shade-c1** 0 of 41, pictures, since 13:25, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -22,6 +20,7 @@ Nothing.
 
 ## Pictures going up
 
+- 000-0102-strip-cut2: 0 of 1 parts
 - 0102-wedge-one-main: 22 of 31 parts
 - 0102-sealight-q2: 0 of 1 parts
 - 0102-strip-first: 0 of 1 parts
@@ -58,11 +57,16 @@ Nothing.
 - 0102-foam-through-film3: 0 of 67 parts
 - 0102-foam-through-gate3: 0 of 8 parts
 - 0102-shade-b1: 0 of 11 parts
+- 0102-wedge-tall-riders: 0 of 29 parts
+- 0102-one-sheet-eye5: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-one-sheet-eye5 | 01-02 13:25 | 34 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | not yet |
+| 0102-wedge-tall-riders | 01-02 13:25 | 99 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | not yet |
+| 000-0102-strip-cut2 | 01-02 13:25 | 72 s | 4/4 ok, JOBS 5, adapter apple/metal-3 | not yet |
 | 0102-shade-b1 | 01-02 13:25 | 3 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 10.1 s | not yet |
 | 0102-foam-through-gate3 | 01-02 13:25 | 3 min | 73/73 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | not yet |
 | 0102-foam-through-film3 | 01-02 13:25 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 16.0 s | not yet |
@@ -70,6 +74,3 @@ Nothing.
 | 0102-one-sheet-eye4 | 01-02 13:22 | 58 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | not yet |
 | 0102-foam-lumps3 | 01-02 13:22 | 103 s | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s | not yet |
 | 000-0102-strip-4 | 01-02 13:22 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.7 s | yes |
-| 0102-sealight-q5 | 01-02 13:22 | 2 min | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-sealight-q6 | 01-02 13:22 | 2 min | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-sealight-w2 | 01-02 13:22 | 2 min | run.js rc=1 (results.json written; see logs/) | not yet |
