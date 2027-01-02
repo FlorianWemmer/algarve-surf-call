@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:35:52Z",
- "free_gb": 161,
- "gpu_now": 36,
- "gpu_10min": 29,
+ "beat": "2027-01-02T16:36:27Z",
+ "free_gb": 160,
+ "gpu_now": 27,
+ "gpu_10min": 30,
  "hold": null,
  "running": [
   {
@@ -27,19 +27,10 @@
    "exclusive": false
   },
   {
-   "id": "000-sealight-n3-cut",
-   "since": "2027-01-02T16:35:23Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0102-strip-57",
    "since": "2027-01-02T16:35:30Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -74,8 +65,13 @@
  ],
  "uploading": [
   {
+   "id": "000-sealight-n3-cut",
+   "up": 0,
+   "parts": 1
+  },
+  {
    "id": "0102-wedge-one-main2",
-   "up": 88,
+   "up": 103,
    "parts": 109
   },
   {

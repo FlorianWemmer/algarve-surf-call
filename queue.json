@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:35:52Z",
- "disk_free_gb": 161,
+ "updated": "2027-01-02T16:36:27Z",
+ "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:35:52Z",
-   "free_gb": 161,
-   "gpu_now": 36,
-   "gpu_10min": 29,
+   "beat": "2027-01-02T16:36:27Z",
+   "free_gb": 160,
+   "gpu_now": 27,
+   "gpu_10min": 30,
    "hold": null
   }
  ],
@@ -35,20 +35,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-sealight-n3-cut",
-   "since": "2027-01-02T16:35:23Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0102-strip-57",
    "since": "2027-01-02T16:35:30Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -111,8 +101,14 @@
  ],
  "uploading": [
   {
+   "id": "000-sealight-n3-cut",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "0102-wedge-one-main2",
-   "up": 88,
+   "up": 103,
    "parts": 109,
    "worker": "mac-metal-ae13"
   },
@@ -767,6 +763,18 @@
  ],
  "done": [
   {
+   "at": "2027-01-02T16:36:17Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 54,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-sealight-n3-cut"
+  },
+  {
    "at": "2027-01-02T16:35:34Z",
    "worker": "mac-metal-ae13",
    "seconds": 147,
@@ -1239,19 +1247,6 @@
    "uploaded": true,
    "commit": "f2f2ee4a8ca458f63f35835c464082e07010a65a",
    "id": "000-0102-strip-49"
-  },
-  {
-   "at": "2027-01-02T16:13:04Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 166,
-   "ok": 57,
-   "total": 57,
-   "result": "57/57 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s",
-   "failed": null,
-   "parts": 22,
-   "uploaded": true,
-   "commit": "b9abf16f1970c3247d75bf935fbce0a373a0b614",
-   "id": "000-0102-white-wet1"
   }
  ]
 }
