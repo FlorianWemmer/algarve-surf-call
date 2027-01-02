@@ -1,31 +1,30 @@
 # Render farm
 
-Written 2027-01-02 15:44 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:45 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:44 | 173 GB | 76 %, 47 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:45 | 173 GB | 35 %, 43 % | working |
 
-## Running (6)
+## Running (4)
 
-- **0102-veil-last** 18 of 18, pictures, since 15:43, mac-metal-ae13
-- **0102-veil-check6** 1 of 1, checks, since 15:43, mac-metal-ae13
-- **0102-sealight-facing** 25 of 25, commit, since 15:43, mac-metal-ae13
-- **000-0102-white-check5** 1 of 1, checks, since 15:43, mac-metal-ae13
-- **0102-smooth-rest1** 3 of 6, pictures, since 15:43, mac-metal-ae13
-- **0102-veil-last2** 2 of 3, pictures, since 15:43, mac-metal-ae13
+- **000-0102-white-film6** 7 of 19, pictures, since 15:44, mac-metal-ae13
+- **000-0102-white-gate7** 1 of 73 LARGE, pictures, since 15:44, mac-metal-ae13
+- **0102-strip-holes9** 0 of 16, pictures, since 15:44, mac-metal-ae13
+- **0102-sealight-cut3** 0 of 11, prepare, since 15:45, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (4), in order
 
-1. 000-0102-white-film6: 18 pictures
-2. 000-0102-white-gate7: 72 pictures LARGE
-3. 0102-strip-holes9: 15 pictures
+1. 0102-crater-holes1: 15 pictures
+2. 0102-veil-gate7: 60 pictures
+3. 0102-crater-joint1: 11 pictures
+4. 0102-veil-real7: 4 pictures
 
 ## Pictures going up
 
-- 0102-shade-f1: 1 of 18 parts
-- 0102-power-end3: 0 of 2 parts
+- 000-0102-white-check5: 0 of 1 parts
+- 0102-power-end3: 1 of 2 parts
 - 0102-white-mass1: 0 of 24 parts
 - 0102-strip-holes1: 0 of 10 parts
 - 0102-one-white-check2: 0 of 1 parts
@@ -111,19 +110,24 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-veil-t9: 0 of 3 parts
 - 0102-crater-meet4: 0 of 9 parts
 - 0102-strip-41: 0 of 4 parts
+- 0102-sealight-facing: 0 of 2 parts
+- 0102-veil-last: 0 of 11 parts
+- 0102-veil-last2: 0 of 11 parts
+- 0102-smooth-rest1: 0 of 17 parts
+- 0102-veil-check6: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-white-check5 | 01-02 15:45 | 116 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-ship ok | not yet |
+| 0102-smooth-rest1 | 01-02 15:44 | 109 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 18.9 s | not yet |
+| 0102-veil-last2 | 01-02 15:44 | 88 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 21.2 s | not yet |
+| 0102-veil-check6 | 01-02 15:44 | 106 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-main ok | not yet |
+| 0102-veil-last | 01-02 15:44 | 103 s | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 10.5 s | not yet |
+| 0102-sealight-facing | 01-02 15:44 | 89 s | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 3.1 s | not yet |
 | 0102-strip-41 | 01-02 15:42 | 14 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | not yet |
 | 0102-crater-meet4 | 01-02 15:42 | 26 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s | not yet |
 | 000-0102-white-end3 | 01-02 15:42 | 2 min | 64/64 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s | yes |
 | 0102-veil-t9 | 01-02 15:42 | 66 s | 26/26 ok, JOBS 5, adapter apple/metal-3, render mean 4.9 s | not yet |
-| 0102-sealight-cut1 | 01-02 15:42 | 2 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | not yet |
-| 0102-smooth-facet1 | 01-02 15:42 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 19.1 s | not yet |
-| 0102-sealight-cut2 | 01-02 15:42 | 2 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s | not yet |
-| 0102-crater-meet3 | 01-02 15:41 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s | not yet |
-| 0102-strip-holes8 | 01-02 15:40 | 75 s | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s | not yet |
-| 000-0102-strip-39 | 01-02 15:39 | 23 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 4.2 s | yes |
