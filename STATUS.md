@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 23:11 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 23:12 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 23:11 | 159 GB | 99 %, 81 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 23:12 | 159 GB | 99 %, 86 % | working |
 
 ## Running (3)
 
 - **0102-camera-trial8** 26 of 29, pictures, since 23:03, mac-metal-ae13
-- **0102-strip-159** 2 of 14, pictures, since 23:03, mac-metal-ae13
-- **0102-power-company1** 20 of 24, pictures, since 23:03, mac-metal-ae13
+- **0102-strip-159** 9 of 14, pictures, since 23:03, mac-metal-ae13
+- **0102-power-company1** 23 of 24, pictures, since 23:03, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (7), in order
 
 1. 0102-smooth-fold14: check
 2. 0102-veil-down1: 20 pictures
@@ -21,6 +21,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 4. 0102-body-one5: 13 pictures
 5. 0102-pipeline-at: 6 pictures
 6. 0102-smooth-fold15: 12 pictures
+7. 0102-power-company2: 10 pictures
 
 ## Pictures going up
 
