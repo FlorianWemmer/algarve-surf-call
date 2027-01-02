@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:43:45Z",
+ "updated": "2027-01-02T00:44:31Z",
  "disk_free_gb": 132,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:43:45Z",
+   "beat": "2027-01-02T00:44:31Z",
    "free_gb": 132,
-   "gpu_now": 61,
-   "gpu_10min": 63,
+   "gpu_now": 32,
+   "gpu_10min": 61,
    "hold": null
   }
  ],
@@ -47,8 +47,8 @@
   {
    "id": "000-2345-rise-f2",
    "since": "2027-01-02T00:38:43Z",
-   "stage": "pictures",
-   "done": 10,
+   "stage": "shaders",
+   "done": 21,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "000-0045-aerial-split",
    "since": "2027-01-02T00:41:55Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 36,
    "total": 49,
    "large": false,
    "exclusive": false,
@@ -110,7 +110,7 @@
    ]
   },
   {
-   "id": "000-0043-tube-slab",
+   "id": "000-0-1-0043-tube-slab",
    "kind": "pictures",
    "total": 96,
    "pictures": 96,
