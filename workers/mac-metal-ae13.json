@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:02:05Z",
+ "beat": "2027-01-02T15:02:37Z",
  "free_gb": 188,
  "gpu_now": 0,
- "gpu_10min": 28,
+ "gpu_10min": 27,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
  "uploading": [
   {
    "id": "0102-closeout-peel4",
-   "up": 9,
+   "up": 39,
    "parts": 105
   },
   {
