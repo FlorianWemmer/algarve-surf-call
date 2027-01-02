@@ -9910,6 +9910,29 @@ function makeRider(T,scene,sea,camera,volume) {
     if (crescent) for (let i=0;i<vertices.length;i+=3) vertices[i+2]+=.05*Math.max(0,1-(vertices[i]/.2)**2)*(1-softly(vertices[i+2],-.53,-.25));
     const colours=new Array(vertices.length).fill(1), tail=outline===outlines.short ? 0 : -.24;
     const trim=(x,y,z)=>{ vertices.push(x,y,z); colours.push(.045,.065,.085); };
+    // Print the slick once. Each run of ink is a narrow quad, shared by every bodyboard.
+    if (crescent && !skin) {
+      const label=document.createElement('canvas');
+      label.width=160; label.height=32;
+      const ink=label.getContext('2d');
+      ink.font='900 25px Arial';
+      ink.textAlign='center';
+      ink.fillText('LAST DARKNESS',80,25,156);
+      const pixels=ink.getImageData(0,0,160,32).data;
+      for (let row=0;row<32;row++) {
+        let start=-1;
+        for (let j=0;j<=160;j++) {
+          if (j<160 && pixels[4*(160*row+j)+3]>127) {
+            if (start<0) start=j;
+          } else if (start>=0) {
+            const i=vertices.length/3, a=(row-16)*.007, b=(start-80)*.005, c=(j-80)*.005;
+            trim(a,-.029,b); trim(a+.007,-.029,b); trim(a+.007,-.029,c); trim(a,-.029,c);
+            indices.push(i,i+1,i+2,i,i+2,i+3);
+            start=-1;
+          }
+        }
+      }
+    }
     if (!plain) for (const side of [-1,0,1]) {
       const root=vertices.length/3;
       for (const [d,a,b] of foil) {
@@ -9993,7 +10016,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const {hull,long,wide}=boardKinds[person.kind], [top,paint]=person.kind==='soft' ? [foamies[person.paint],slick] : person.kind==='body' ? bodies[person.paint] : [null,boards[person.paint]];
     const set=()=>{ if (turned) bone.quaternion.copy(turned); };
     set();
-    part(p,wide,1,long,paint,hulls[hull]);
+    part(p,wide,1,long,hull==='body' && paint.g<.6 ? slick : paint,hulls[hull]);
     if (top) { set(); part(p,wide,1,long,top,decks[hull],.3); }
   }
   const axis=new T.Vector3(), forwards=new T.Vector3(), sideways=new T.Vector3();
@@ -10385,7 +10408,9 @@ function makeRider(T,scene,sea,camera,volume) {
       distance=-ahead*(.78+.22*effort)*
               smooth(u,-.49,.16)*(1-smooth(u,.55,1));
     }
-    return {yaw,travelYaw,distance,track,height,breaking,lip,stance,drive,diveTime:dives ? dt : Infinity};
+    const show=base.who.kind==='body' && !dives && !chase && span>=2.8 && (Math.round(peak/tau)+i)%5===0;
+    return {yaw,travelYaw,distance,track,height,breaking,lip,stance,drive,diveTime:dives ? dt : Infinity,
+      spin:show ? elapsed/Math.min(3.6,span) : Infinity};
   }
   function meeting(at,clock,wave) {
     let time=clock, p=at(time);
@@ -11096,6 +11121,26 @@ function makeRider(T,scene,sea,camera,volume) {
     }
     return p;
   }
+  // Lift the board broadside, turn once about the chest and linger facing the beach.
+  function showBoard(p,at,t,lift) {
+    const yaw=angles.x, first=smooth(t,-.74,-.18), last=smooth(t,.18,.74);
+    angles.x+=first*(tau-yaw)+last*yaw;
+    anchor.x+=.415*size*(Math.sin(angles.x)-Math.sin(yaw));
+    anchor.z+=.415*size*(Math.cos(angles.x)-Math.cos(yaw));
+    bone.rotation.set(-Math.PI/2*lift,Math.PI/2*smooth(lift,0,.72),0,'XYZ');
+    at.set(0,.02+1.04*lift,-.31*smooth(lift,.55,1));
+    p.collar.y+=.10*lift;
+    p.hip.y+=.10*lift;
+    p.gaze[0]*=1-lift;
+    p.gaze[1]=lerp(p.gaze[1],-.18,lift);
+    p.chest*=1-lift;
+    for (const [i,s] of [-1,1].entries()) {
+      const hand=point(.245,.005,.275*s).applyQuaternion(bone.quaternion).add(at).divideScalar(size);
+      p.hands[i]=mix3(p.hands[i],hand,smooth(lift,.1,.76));
+      p.elbows[i]=mix3(p.elbows[i],vec(s,-.4,-.25),lift);
+      p.palms[i]=[1-lift,.8*lift];
+    }
+  }
   function surfer(route,base,i) {
     const clock=sea.clock.value;
     person=base.who;
@@ -11123,6 +11168,16 @@ function makeRider(T,scene,sea,camera,volume) {
       if (t>=0 && clock<turn.back) return drawTurn(turn,clock);
     }
     const m=turn ? visitMotion(base,i,clock,{person:paddling(turn,clock)},turn,c=>paddling(turn,c)) : trip && trip.person.sit!==1 ? visitMotion(base,i,clock,trip,base.trip,c=>roundAt(base,c).person) : waitingMotion(base,i,clock);
+    let lift=0;
+    if (!turn && Math.abs(m.spin)<1) {
+      const half=Math.min(3.6,.49*tau/sea.omega.value), middle=clock-m.spin*half;
+      const turns=route.limit>0 && planAt(base.route ?? route,clock).turns.get(base);
+      if (stays(base,middle-half,middle+half) && !turns?.some(t=>t.from-sooner<middle+half && t.to>middle-half)) {
+        lift=1-smooth(Math.abs(m.spin),.64,1);
+        m.stance*=1-lift;
+        m.distance*=1-lift;
+      }
+    }
     const {yaw,travelYaw,distance,track,height,breaking,diveTime,stand=0,floor=0,carry=1,dress=1,rise=0,dip=1}=m;
     anchor.set((m.x??base.x)-distance*Math.sin(travelYaw),0,(m.z??base.z)-distance*Math.cos(travelYaw));
     correctDrift(track,height,breaking);
@@ -11133,11 +11188,11 @@ function makeRider(T,scene,sea,camera,volume) {
     const [press,kick,duck]=['press','kick','duck'].map(k=>heavy ? 0 : dip*held[k]), grip=Math.max(dip*(heavy ? smooth(diveTime,-2.6,-2.15)*(1-smooth(diveTime,1.7,2.3)) : held.grip),rise), over=heavy ? dip*smooth(diveTime,-2.1,-1.0)*(1-smooth(diveTime,.45,1.6)) : 0;
     dive.multiplyScalar(heavy ? 0 : dip);
     const sit=1-smooth(m.stance,0,.5), perch=sit*(1-grip)*(1-rise);
-    if (!stand) scull(yaw,sit);
+    if (!stand) scull(yaw,sit*(1-lift));
     calm=1-(m.sprint ?? 0)*smooth(m.sprinting ?? 0,-1.5,-.3);
     let p=(flat ? kneeDive : diving)(wetPose(m,clock),{grip,press:Math.max(press,.6*rise),kick,duck,knee:heavy ? 0 : dip*held.grip},kind);
     anchor.y=-(flat ? draught() : (.055+.012*sit+.20*perch)*kind.low)*(1-duck)-.10*over;
-    if (flat) dive.y+=(sternDown+.08*perch)*(1-grip)*(1-stand);
+    if (flat) dive.y+=(sternDown+.08*perch)*(1-grip)*(1-stand)*(1-lift);
     angles.y=.07*m.stance*(1-grip)*Math.sin(2*Math.PI*(strokes(clock)+(m.sprinting ? sprinted(m.sprinting) : 0))+.5)+Math.PI*over;
     const {lost}=m, since=lost ? clock-lost.time : 0;
     if (lost && since>lost.from && since<lost.end) {
@@ -11166,6 +11221,7 @@ function makeRider(T,scene,sea,camera,volume) {
       at.y+=.2*Math.sin(nose);
       at.z-=.2*(1-Math.cos(nose));
     }
+    if (lift) showBoard(p,at,m.spin,lift);
     drawBoard(at,bone.quaternion.clone());
     if (stand) p=between2(p,landPose(m,at),stand);
     const shirt=shirts[i%shirts.length], jeans=trousers[i%trousers.length], worn=(...list)=>{ for (const [until,colour] of list) if (dress<until) return colour; return suit; };
