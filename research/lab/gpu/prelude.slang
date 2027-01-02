@@ -1,4 +1,3 @@
-//STAGE//
 // GLSL functions that Slang has no WGSL version of in its GLSL library.
 float mix_(float a,float b,float t){return lerp(a,b,t);}
 vector<float,N> mix_<let N:int>(vector<float,N> a,vector<float,N> b,float t){return lerp(a,b,vector<float,N>(t));}
@@ -20,7 +19,6 @@ float tex_(sampler2DShadow s,vec3 p){return s.SampleCmpLevelZero(p.xy,p.z);}
 vec4 texLod_(sampler2D s,vec2 p,float l){return s.SampleLevel(p,l);}
 vec4 texLod_(sampler2DArray s,vec3 p,float l){return s.SampleLevel(p,l);}
 #define textureLod texLod_
-#define texture2DLodEXT texLod_
 vec4 depthAt_(sampler2D s,vec2 p){return s.SampleLevel(p,0.);}
 vec4 depthAt_(sampler2D s,vec2 p,float l){return s.SampleLevel(p,l);}
 #ifdef STAGE_FRAGMENT

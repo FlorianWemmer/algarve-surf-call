@@ -50,9 +50,9 @@ function timing() {            // in the page: every render and compute pass tim
 }
 const hook=body=>{
   const a='  function render(ms) {';
-  if (body.split(a).length!==2) throw new Error('render() not found once in the page');
+  if (body.split(a).length!==2) throw new Error('render() not found once in ocean.js');
   const b='      const budget=moving && (near>0 || flight) ? pixelBudget : most;';   // BUDGET=<pixels> holds the size there
-  if (body.split(b).length!==2) throw new Error('the budget line not found once in the page');
+  if (body.split(b).length!==2) throw new Error('the budget line not found once in ocean.js');
   return body.replace(b,'      const budget=window.__perfBudget ?? (moving && (near>0 || flight) ? pixelBudget : most);')
     .replace(a,'  window.__perf={get main(){try{const m=renderer.main;return m&&[m.width,m.height]}catch(_){return null}},get budget(){try{return pixelBudget}catch(_){return null}},get canvas(){return [canvas.width,canvas.height]},get work(){try{return work_}catch(_){return null}},get timed(){try{return timed}catch(_){return null}},get beat(){try{return beat}catch(_){return null}},get dense(){try{return seaGrid.dense}catch(_){return null}}};\n'+a);
 };
@@ -69,7 +69,7 @@ const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s
   let broken=null;   // a build without its shaders or with a script error: stop at once, as the kit does
   p.on('console',m=>{ const t=m.text(); if (/error/i.test(m.type())) errors.push(t.slice(0,200)); if (/No WGSL|^3D view:/.test(t)) broken=broken||t.slice(0,200); });
   await p.route(/windy\.com|youtube|beachcam/,r=>r.fulfill({contentType:'text/html',body:'<body></body>'}));
-  await p.route('**/index.html*',async r=>{ const res=await r.fetch(); r.fulfill({response:res,body:hook(await res.text())}); });
+  await p.route('**/ocean.js*',async r=>{ const res=await r.fetch(); r.fulfill({response:res,body:hook(await res.text())}); });
   await p.addInitScript(timing);
   await p.goto(BASE+'/index.html#/'+route,{waitUntil:'domcontentloaded'});
   for (let w=0; !(await p.evaluate(()=>!!(window.__perf && window.__perf.main))); w++) { if (broken) throw new Error('page: '+broken); if (w>240) throw new Error('no scene after 120 s'); await p.waitForTimeout(500); }

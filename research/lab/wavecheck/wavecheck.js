@@ -68,10 +68,10 @@ function handles(body){
     if (miss) fatal({error:`web/gpu/shaders.json has no translation for program ${miss[1]}: the GLSL of this build changed after its last translation; translate it (research/lab/gpu/wgsl.py) and run again`});
     else if (/^3D view: /.test(t)) fatal({error:'the page gave up on the 3D view: '+t.slice(0,300)}); });
   p.on('pageerror',e=>{ log.push('PAGEERROR '+e.message); console.log(el()+'s PAGEERROR',e.message.slice(0,300)); });
-  if (THREE) await p.route('**/three.module.min.js',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:THREE}));
+  if (THREE) await p.route('**/three@*/**',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:THREE}));
   await p.route(/windy\.com|youtube|beachcam/,r=>r.fulfill({contentType:'text/html',body:'<body></body>'}));
   await p.addInitScript(()=>{ window.__lipAt=0; window.__lipAtHalf=-1.6; });
-  await p.route('**/index.html*',async r=>{ const res=await r.fetch(); r.fulfill({response:res,body:handles(lipAt(await res.text()))}); });
+  await p.route('**/ocean.js*',async r=>{ const res=await r.fetch(); r.fulfill({response:res,body:handles(lipAt(await res.text()))}); });
   await p.addInitScript(()=>localStorage.setItem('surf-profile',JSON.stringify({level:'advanced'})));
   // The page's own day: noon of 31 Dec 2026, the build's clock (build_page.py NOW).
   const target=new Date('2026-12-31T12:00:00+00:00').getTime();
@@ -356,12 +356,12 @@ function PAGE() {
       const on=tr.findIndex(r=>r.br>.5);
       const crestY=Math.max(...tr.map(r=>r.y));
       const sum={n,frames:tr.length};
-      // What the scene means this wave to be at its own bank: face x group x crestRise (groupHeight(), crestRise() in ocean.js).
+      // What the scene means this wave to be at its own bank: face x group x crestDrawn (groupHeight(), crestDrawn() in ocean.js).
       { const ph=2*Math.PI*n, lull=U.between.value*(1+.14*Math.cos(.39*ph+x0*.021)), beat=.94+.06*Math.cos(.72*ph+x0*.037);
         let G=1, d=29; for (let it=0;it<3;it++) { const tn=2+(ph-k*inc.y*(d-29))/w, local=tn-2+inc.y*(d-29)/U.groupSpeed.value;
-          G=groupHeight(local,w,U.interval.value,U.setPlan.value,U.setHeights.value,lull,beat,T.MathUtils.smoothstep);
+          G=groupHeight(local,w,U.interval.value,U.setPlan.value,U.setHeights.value,lull,beat);
           d=29+offshoreShift(U.profileRoller.value.image.data,x0,G); }
-        sum.group=r3(G); sum.own_bank=r3(d-29); sum.intended=r3(face*G*crestRise(x0,ph,U.uneven.value,U)); }
+        sum.group=r3(G); sum.own_bank=r3(d-29); sum.intended=r3(face*G*crestDrawn(x0,ph,U.crestSeed.value.w,U)); }
       const before=on>0 ? tr.slice(0,on+1) : tr;
       const peak=before.reduce((b,r)=>r.face>b.face ? r : b,before[0]);
       sum.max_face_before_break=r3(peak.face); sum.max_face_at_dz=r3(peak.z-bankZ(x0));

@@ -2,14 +2,14 @@
 
     python research/lab/gpu/wgsl.py THREE_MODULE SLANGC
 
-The GLSL in web/ocean.js and web/shore.js stays the only source. This opens the page in Chrome,
-walks through all beaches as a computer and as a phone, collects the materials, translates them
-with Slang (https://github.com/shader-slang/slang, tested with 2026.24.2) and writes
-web/gpu/shaders.json, keyed by a hash of the GLSL. Run it after every change to a shader: a page
-whose GLSL is not in the file stays on WebGL. Needs Playwright and Chrome, as replay.py does.
+Run it after every change to a shader: a page whose GLSL is not in web/gpu/shaders.json shows no 3D view.
+It opens the page in Chrome, walks through all beaches as a computer and as a phone, collects the materials
+and translates them with Slang (https://github.com/shader-slang/slang, tested with 2026.24.2).
+Needs Playwright and Chrome, as replay.py does.
 """
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-import hashlib, json, re, subprocess, sys, tempfile
+import hashlib, json, re, struct, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -27,18 +27,28 @@ QUAD = """
   gl_Position.xy+=(2.*c_-1.)*pointSize_/pointView_*gl_Position.w;"""
 
 
+def uncommented(s):
+    return re.sub(r"//[^\n]*|/\*[\s\S]*?\*/", "", s)
+
+
+def bare(s):
+    """Only this counts in key() and digest(), so a new comment needs no new translation."""
+    return re.sub(r"\s", "", uncommented(s))
+
+
 def digest():
     """A fingerprint of all GLSL and the constants that go into it. engine/ocean_check.js compares it.
     Every top-level const counts whole: its first line and the lines that go on from it (indented, or
     closing a bracket), also a table over several lines whose numbers a shader reads."""
-    text = "".join((ROOT / "web" / f).read_text(encoding="utf-8").replace("\r\n", "\n") for f in ("ocean.js", "shore.js"))
+    text = "".join((ROOT / "web" / f).read_text(encoding="utf-8") for f in ("ocean.js", "shore.js"))
+    text = re.sub(r"\s*\n", "\n", uncommented(text))
     parts = [t for t in re.findall(r"`(?:[^`\\]|\\.)*`", text) if re.search(r"\b(?:uniform|varying|vec[234]|float)\b", t)] + re.findall(r"^const [^\n]*(?:\n[ \t}\])][^\n]*)*", text, re.M)
-    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha256(bare("\n".join(parts)).encode("utf-8")).hexdigest()[:16]
 
 
 def key(vertex, fragment, defines):
     """The same 53-bit hash (cyrb53) as shaderKey() in renderer.js."""
-    text = vertex + "\0" + fragment + "\0" + json.dumps(defines, separators=(",", ":"), ensure_ascii=False)
+    text = bare(vertex) + "\0" + bare(fragment) + "\0" + json.dumps(defines, separators=(",", ":"), ensure_ascii=False)
     a, b, m = 0xdeadbeef, 0x41c6ce57, 0xffffffff
     for c in text:
         o = ord(c)
@@ -49,60 +59,50 @@ def key(vertex, fragment, defines):
     return format(4294967296 * (2097151 & b) + a, "x")
 
 
-def uncommented(s):
-    return re.sub(r"/\*.*?\*/", "", re.sub(r"//[^\n]*", "", s), flags=re.S)
-
-
 def prepare(vertex, fragment, defines):
-    """One pair of sources with numbered inputs and varyings, as Slang takes them."""
-    head = "".join(f"#define {k} {'' if v is True else v}\n" for k, v in defines.items())
-    out, names = {}, []
-    for stage, s in (("vertex", vertex), ("fragment", fragment)):
-        s = uncommented(s)
-        s = re.sub(r"^\s*precision\s+\w+\s+\w+\s*;", "", s, flags=re.M)
-        s = re.sub(r"\b(highp|mediump|lowp)\b\s*", "", s)
-        s = re.sub(r"^\s*#extension.*$", "", s, flags=re.M)
-        s = re.sub(r"\buniform\s+bool\s+(\w+)\s*;", r"uniform int \1_b;\n#define \1 (\1_b!=0)", s)
-        used = set(re.findall(r"\w+", s))
-        declared = {n for names_ in re.findall(r"\b(?:uniform|attribute)\s+\w+\s+([\w, ]+)", s) for n in re.findall(r"\w+", names_)}
-        s = "".join(f"uniform {t} {n};\n" for n, t in BUILTIN.items() if n in used - declared) + s
-        if stage == "vertex":
-            s = "".join(f"attribute {t} {n};\n" for n, t in ATTRIBUTES.items() if n in used - declared) + s
-        out[stage] = s
+    """Both sources with numbered inputs and varyings, as Slang takes them, then: do they draw points, and the varyings."""
+    varyings, inputs = [], 0
 
-    def varyings(s, to):
+    def complete(s, **builtin):
+        """Without comments and precision, and with declarations of what three.js adds by itself."""
+        s = re.sub(r"\b(highp|mediump|lowp)\b\s*", "", uncommented(s))
+        s = re.sub(r"\buniform\s+bool\s+(\w+)\s*;", r"uniform int \1_b;\n#define \1 (\1_b!=0)", s)
+        declared = set(re.findall(r"\w+", " ".join(re.findall(r"\b(?:uniform|attribute)\s+\w+\s+([\w, ]+)", s))))
+        missing = set(re.findall(r"\w+", s)) - declared
+        return "".join(f"{kind} {t} {n};\n" for kind, names in builtin.items() for n, t in names.items() if n in missing) + s
+
+    def number_varyings(s, way):
         # Every varying gets the same number on both sides.
         def one(m):
-            text = ""
-            for name in re.findall(r"\w+", m[2]):
-                if name not in names:
-                    names.append(name)
-                text += f"layout(location={names.index(name)}) {to} {m[1]} {name};\n"
-            return text
+            names = re.findall(r"\w+", m[2])
+            varyings.extend(n for n in names if n not in varyings)
+            return "".join(f"layout(location={varyings.index(n)}) {way} {m[1]} {n};\n" for n in names)
         return re.sub(r"\bvarying\s+(\w+)\s+([\w\s,]+);", one, s)
 
-    at = [0]
-
-    def attribute(m):
+    def number_attributes(m):
+        nonlocal inputs
         text = ""
         for name in re.findall(r"\w+", m[2]):
-            if m[1] == "mat4":
-                text += "".join(f"layout(location={at[0] + i}) in vec4 {name}_{i};\n" for i in range(4)) + f"#define {name} mat4({name}_0,{name}_1,{name}_2,{name}_3)\n"
-                at[0] += 4
-            else:
-                text += f"layout(location={at[0]}) in {m[1]} {name};\n"
-                at[0] += 1
+            matrix = m[1] == "mat4"
+            rows = [f"{name}_{i}" for i in range(4)] if matrix else [name]
+            for row in rows:
+                text += f"layout(location={inputs}) in {'vec4' if matrix else m[1]} {row};\n"
+                inputs += 1
+            if matrix:
+                text += f"#define {name} mat4({','.join(rows)})\n"
         return text
 
-    v = re.sub(r"\battribute\s+(\w+)\s+([\w\s,]+);", attribute, varyings(out["vertex"], "out"))
-    f = varyings(out["fragment"], "in")
+    v = number_varyings(complete(vertex, attribute=ATTRIBUTES, uniform=BUILTIN), "out")
+    v = re.sub(r"\battribute\s+(\w+)\s+([\w\s,]+);", number_attributes, v)
+    f = number_varyings(complete(fragment, uniform=BUILTIN), "in")
     points = "gl_PointSize" in v
-    v = re.sub(r"\bvoid\s+main\s*\(\s*(void)?\s*\)", "void main_()", v.replace("gl_PointSize", "pointSize_"))
+    v = re.sub(r"\bvoid\s+main\s*\(\s*\)", "void main_()", v.replace("gl_PointSize", "pointSize_"))
     if points:
         # WebGPU has no point sprites. Each point is a quad, its corner comes from the vertex number.
-        v = f"float pointSize_=1.;\nuniform vec2 pointView_;\nlayout(location={len(names)}) out vec2 spriteAt;\n" + v
+        corner = f"layout(location={len(varyings)}) %s vec2 spriteAt;\n"
+        v = "float pointSize_=1.;\nuniform vec2 pointView_;\n" + corner % "out" + v
         if "gl_PointCoord" in f:
-            f = f"layout(location={len(names)}) in vec2 spriteAt;\n" + f.replace("gl_PointCoord", "spriteAt")
+            f = corner % "in" + f.replace("gl_PointCoord", "spriteAt")
     # Rows from the bottom up as in WebGL, depth from 0 to 1.
     v += "\nvoid main(){\n  main_();" + (QUAD if points else "") + "\n  gl_Position=vec4(gl_Position.x,-gl_Position.y,.5*(gl_Position.z+gl_Position.w),gl_Position.w);\n}\n"
     f = "layout(location=0) out vec4 colour_;\n" + f.replace("gl_FragColor", "colour_")
@@ -111,9 +111,9 @@ def prepare(vertex, fragment, defines):
     # A scene drawn smaller than the screen picks its detail for the pixels of the screen: what is added to
     # the level of a texture, and what the width of a pixel is multiplied by. What moves takes less of it.
     finer = "finerMoving_" if "swellDepth" in f else "finer_"
-    prelude = (HERE / "prelude.slang").read_text(encoding="utf-8")
-    stage = {"VERTEX": "", "FRAGMENT": f"\nuniform vec2 {finer};\n#define FINER {finer}"}
-    return [prelude.replace("//STAGE//", f"#define STAGE_{n} 1" + stage[n]) + head + s for n, s in (("VERTEX", v), ("FRAGMENT", f))], points, names + ["spriteAt"]
+    prelude = (HERE / "prelude.slang").read_text(encoding="utf-8") + "".join(f"#define {k} {v}\n" for k, v in defines.items())
+    return {"vertex": f"#define STAGE_VERTEX\n{prelude}{v}",
+            "fragment": f"#define STAGE_FRAGMENT\nuniform vec2 {finer};\n#define FINER {finer}\n{prelude}{f}"}, points, varyings + ["spriteAt"]
 
 
 def layout(reflection, code):
@@ -144,42 +144,106 @@ def renumber(code, names):
     return re.sub(r"struct (\w+)\s*\{([^}]*@location[^}]*)\};", one, code)
 
 
-def columns(m):
-    n, parts = int(m[1]), re.findall(r"([\w.()]+\.data_\d+)\[i32\((\d)\)\]\[i32\((\d)\)\]", m[2])
-    if len(parts) != n * n or any((int(c), int(r)) != (i % n, i // n) for i, (_, c, r) in enumerate(parts)):
-        return m[0]
-    swizzle = {2: ".xy", 3: ".xyz", 4: ""}[n]
-    return f"transpose(mat{n}x{n}<f32>(" + ",".join(f"{parts[0][0]}[{i}]{swizzle}" for i in range(n)) + "))"
-
-
 def shrink(code):
-    # Slang writes out every matrix element by element. Take the columns instead.
-    code = re.sub(r"mat(\d)x\d<f32>\(((?:[\w.()]+\.data_\d+\[i32\(\d\)\]\[i32\(\d\)\](?:, )?)+)\)", columns, code)
     code = re.sub(r"\bi32\((\d+)\)", r"\1", re.sub(r"//[^\n]*", "", code))
+    # Slang writes out every matrix element by element. Take the columns instead.
+    for n, rows in ((2, ".xy"), (3, ".xyz"), (4, "")):
+        cells = r"([\w.()]+)\[0\]\[0\]" + "".join(rf", \1\[{i % n}\]\[{i // n}\]" for i in range(1, n * n))
+        columns = ",".join(rf"\1[{i}]{rows}" for i in range(n))
+        code = re.sub(rf"mat{n}x{n}<f32>\({cells}\)", f"transpose(mat{n}x{n}<f32>({columns}))", code)
     code = re.sub(r"\n\s*", "\n", re.sub(r"[ \t]+", " ", code))
     return re.sub(r" ?([{}(),;:=+*\[\]]) ?", r"\1", code).strip()
 
 
 def translate(job, slangc, folder):
-    name, (vertex, fragment, defines) = job
-    sources, points, names = prepare(vertex, fragment, defines)
+    key, material = job
+    sources, points, varyings = prepare(*material)
     out = {"points": int(points)}
-    for i, (stage, s) in enumerate(zip(("vertex", "fragment"), sources)):
-        base = f"{folder}/{name}.{stage}"
-        Path(base + ".glsl").write_text(s, encoding="utf-8")
-        run = subprocess.run([slangc, "-lang", "glsl", "-allow-glsl", "-stage", stage, "-entry", "main", "-target", "wgsl", "-D__VERSION__=300", "-line-directive-mode", "none", "-matrix-layout-row-major",
-                              "-reflection-json", base + ".json", "-o", base + ".wgsl", base + ".glsl"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    for group, (stage, source) in enumerate(sources.items()):
+        glsl, wgsl, reflection = (Path(folder, f"{key}.{stage}.{end}") for end in ("glsl", "wgsl", "json"))
+        glsl.write_text(source, encoding="utf-8")
+        run = subprocess.run([slangc, "-lang", "glsl", "-allow-glsl", "-stage", stage, "-entry", "main", "-target", "wgsl", "-line-directive-mode", "none", "-matrix-layout-row-major",
+                              "-reflection-json", reflection, "-o", wgsl, glsl], capture_output=True, text=True, encoding="utf-8", errors="replace")
         if run.returncode:
             log = run.stdout + run.stderr
-            raise SystemExit(f"{name} {stage}: " + log[log.find("error"):][:1500])
-        code = Path(base + ".wgsl").read_text(encoding="utf-8")
-        part = layout(json.loads(Path(base + ".json").read_text(encoding="utf-8")), code)
+            raise SystemExit(f"{key} {stage}: " + log[log.find("error"):][:1500])
+        code = wgsl.read_text(encoding="utf-8")
+        out[stage] = layout(json.loads(reflection.read_text(encoding="utf-8")), code)
         if stage == "vertex":
             inputs = re.search(r"struct vertexInput_0\s*\{(.*?)\};", code, re.S)
-            part["inputs"] = [[re.sub(r"_0$", "", n), int(l), 1 if t == "f32" else int(re.search(r"vec(\d)", t)[1])] for l, n, t in re.findall(r"@location\((\d+)\) (\w+) : ([\w<>]+)", inputs[1])] if inputs else []
-        part["code"] = shrink(renumber(code, names).replace("@group(0)", f"@group({i})"))
-        out[stage] = part
-    return name, out
+            out[stage]["inputs"] = [[name, int(at), int(size or 1)] for at, name, size in re.findall(r"@location\((\d+)\) (\w+)_0 : (?:vec(\d)|f32)", inputs[1])] if inputs else []
+        out[stage]["code"] = shrink(renumber(code, varyings).replace("@group(0)", f"@group({group})"))
+    return key, out
+
+
+NAME = re.compile(r"(?<![\w.])(_S|[A-Za-z_]\w*?_)\d+\b")
+DECLARED = re.compile(r"(?:@\w+(?:\(\w+\))?\s*)*(?:fn|struct|var(?:<\w+>)?) ?(\w+)")
+FLOAT = re.compile(r"(?<![\w.])(\d+\.\d+(?:e[-+]?\d+)?)f")
+
+
+def short(m):
+    """The shortest number that is the same 32-bit float."""
+    bits = struct.pack("f", float(m[1]))
+    value = next(v for v in (float(f"{float(m[1]):.{digits}g}") for digits in range(1, 18)) if struct.pack("f", v) == bits)
+    return re.sub(r"\.0$|^0(?=\.\d*[1-9])|(?<=e-)0", "", repr(value)) + "f"
+
+
+def parts(code):
+    """The functions, structs and variables of a shader, one by one."""
+    part, depth = [], 0
+    for line in code.split("\n"):
+        part.append(line)
+        depth += line.count("{") - line.count("}")
+        if not depth and line.endswith((";", "}")):
+            yield "\n".join(part)
+            part = []
+
+
+def share(stages):
+    """Takes the code out of all stages into one list of parts, and leaves the numbers of its parts in each.
+
+    Slang counts names through a whole shader (a_0, a_1 ...), so the same function reads differently in each.
+    Here every part counts its own names from 0, and a name that other parts use has a g: max_g2 is the third
+    function called max. wgsl() in renderer.js counts them through again. The list is sorted by name, so that
+    similar parts lie together (gzip) and a change moves few lines (git)."""
+    names, versions = {}, Counter()
+    for stage in stages:
+        shared, stage["parts"] = {}, []
+        for text in parts(FLOAT.sub(short, stage.pop("code"))):
+            declared, own, count = DECLARED.match(text)[1], {}, Counter()
+
+            def rename(m):
+                name, base = m[0], m[1]
+                if name == declared:
+                    return "\0"
+                if name not in shared and name not in own:
+                    own[name] = f"{base}{count[base]}"
+                    count[base] += 1
+                return shared.get(name) or own[name]
+            part = NAME.sub(r"\1", declared), NAME.sub(rename, text), 0
+            while part in stage["parts"]:       # two variables of the same type are still two
+                part = *part[:2], part[2] + 1
+            if part not in names:
+                names[part] = f"{part[0]}g{versions[part[0]]}"
+                versions[part[0]] += 1
+            shared[declared] = names[part]
+            stage["parts"].append(part)
+    order = sorted(names)
+    number = {part: i for i, part in enumerate(order)}
+    for stage in stages:
+        stage["parts"] = [number[part] for part in stage["parts"]]
+    return [text.replace("\0", names[base, text, twin]) for base, text, twin in order]
+
+
+def write(programs):
+    """One part and one program per line. The keys change with the GLSL, so the order goes by the code."""
+    programs = sorted(programs.items(), key=lambda p: (p[1]["vertex"]["code"], p[1]["fragment"]["code"]))
+    table = share([program[stage] for _, program in programs for stage in ("vertex", "fragment")])
+    dump = lambda value: json.dumps(value, separators=(",", ":"), sort_keys=True)
+    lines = ",\n".join(map(dump, table)), ",\n".join(f'"{key}":{dump(program)}' for key, program in programs)
+    text = '{"source":"%s",\n"parts":[\n%s\n],\n"programs":{\n%s\n}}\n' % (digest(), *lines)
+    (ROOT / "web/gpu/shaders.json").write_text(text, encoding="utf-8", newline="\n")
+    print(len(programs), "programs,", len(table), "parts,", len(text) // 1000, "KB")
 
 
 BLIND = """
@@ -219,7 +283,7 @@ def collect(three):
         local = ROOT / "web" / url[len(origin):].partition("?")[0] if url.startswith(origin) else None
         if url == origin:
             route.fulfill(body=html, content_type="text/html; charset=utf-8")
-        elif url.endswith("/three.module.min.js"):
+        elif "/three@" in url:
             route.fulfill(path=three, content_type="application/javascript", headers={"Access-Control-Allow-Origin": "*"})
         elif local and local.is_file():
             route.fulfill(path=local)
@@ -242,10 +306,5 @@ def collect(three):
 
 if __name__ == "__main__":
     three, slangc = sys.argv[1:3]
-    jobs = collect(three)
     with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(8) as pool:
-        programs = dict(pool.map(lambda job: translate(job, slangc, folder), sorted(jobs.items())))
-    target = ROOT / "web/gpu/shaders.json"
-    programs["source"] = digest()
-    target.write_text(json.dumps(programs, separators=(",", ":"), sort_keys=True), encoding="utf-8")
-    print(len(programs) - 1, "programs,", target.stat().st_size // 1024, "KB")
+        write(dict(pool.map(lambda job: translate(job, slangc, folder), collect(three).items())))

@@ -1,4 +1,0 @@
-{"date":"2027-01-01T00:00:36.563Z","commit":"bac1c135aecb","source":"2b2e62282575b43b","key":"14a4fdfed2505f","vertexKB":42.1,"loopK":44.2,"s":2.2,"peakMB":243,"killed":false,"err":null,"ok":true}
-{"date":"2027-01-01T00:00:37.943Z","commit":"bac1c135aecb","source":"2b2e62282575b43b","key":"4e12d9a9b034c","vertexKB":40.1,"loopK":51.2,"s":1.2,"peakMB":185,"killed":false,"err":null,"ok":true}
-{"date":"2027-01-01T00:00:39.200Z","commit":"bac1c135aecb","source":"2b2e62282575b43b","key":"95fc7853ee621","vertexKB":39.6,"loopK":28.2,"s":1.1,"peakMB":185,"killed":false,"err":null,"ok":true}
-{"date":"2027-01-01T00:00:41.189Z","commit":"bac1c135aecb","source":"2b2e62282575b43b","key":"d932105630a4e","vertexKB":40,"loopK":28.2,"s":1.7,"peakMB":239,"killed":false,"err":null,"ok":true}
