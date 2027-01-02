@@ -1,0 +1,35 @@
+[20:04:20] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-sealight-car
+[20:04:20] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:04:20] start shaders-origin-gpu-0102-wedge-pass-eye (translate dec3c0ae3aba)
+[20:04:20] start shaders-origin-gpu-0102-sealight-car-after (translate 667b6294d356)
+[20:04:20] build 667b6294d356 (origin/gpu/0102-sealight-car-after): page
+[20:04:21] shaders-origin-gpu-0102-wedge-pass-eye: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:04:21] start car0.5-before (render dec3c0ae3aba)
+[20:04:21] start car0.9-before (render dec3c0ae3aba)
+[20:04:21] shaders-origin-gpu-0102-sealight-car-after: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:04:21] start car0.5-after (render 667b6294d356)
+[20:04:21] start car0.9-after (render 667b6294d356)
+[20:04:26] not yet: car0.5-after lacks a shader of the guess, taken again
+[20:04:26] not yet: car0.9-before lacks a shader of the guess, taken again
+[20:04:26] not yet: car0.5-before lacks a shader of the guess, taken again
+[20:04:27] not yet: car0.9-after lacks a shader of the guess, taken again
+[20:04:31] shaders-origin-gpu-0102-wedge-pass-eye: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:04:31] start car0.5-before (render dec3c0ae3aba)
+[20:04:31] start car0.9-before (render dec3c0ae3aba)
+[20:04:39] taken car0.5-before 7.1s, counts when the translation has its 45 programs
+[20:04:39] taken car0.9-before 7.1s, counts when the translation has its 45 programs
+[20:04:44] done shaders-origin-gpu-0102-wedge-pass-eye 23.2s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:04:44] done car0.5-before 7.1s (2/6)
+[20:04:44] done car0.9-before 7.1s (3/6)
+[20:04:44] dec3c0ae3aba: 2 pictures of the guess count
+[20:05:02] shaders-origin-gpu-0102-sealight-car-after: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:05:05] start car0.9-after (render 667b6294d356)
+[20:05:10] done shaders-origin-gpu-0102-sealight-car-after 49.3s (4/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:05:17] taken car0.9-after 12.2s, counts when the translation has its 45 programs
+[20:05:17] done car0.9-after 12.2s (5/6)
+[20:05:17] 667b6294d356: 1 pictures of the guess count
+[20:05:24] start car0.5-after (render 667b6294d356)
+[20:05:36] done car0.5-after 11.3s (6/6)
+[20:05:44] metrics.js: 4 pictures in 5.29 s: /Users/flo/surf-gpu-work/out/000-sealight-car/metrics.json
+[20:05:55] sheet.js: sheets in 9.6 s
+[20:05:55] 6 of 6 ok in 96 s: /Users/flo/surf-gpu-work/out/000-sealight-car/results.json
