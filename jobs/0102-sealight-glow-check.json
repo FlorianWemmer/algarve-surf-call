@@ -1,0 +1,131 @@
+{
+ "note": "The lip's light grows out of the crest: translation, check, and the parts for the borders",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-glow",
+   "keep": true
+  },
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-sealight-glow"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-n5-glow",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n5-glow",
+   "name": "ton-part",
+   "route": "tonel?h=16&life=1&eye=front&parts=1&trial=300",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "n5/ton-part.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n5-glow",
+   "name": "ton-place",
+   "route": "tonel?h=16&life=1&eye=front&parts=1&trial=301",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "n5/ton-place.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n5-glow",
+   "name": "amalow-part",
+   "route": "amado?h=16&life=1&eye=side&parts=1&trial=300",
+   "clock": "2026-12-31T16:30",
+   "at": 0.5,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "n5/amalow-part.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n5-glow",
+   "name": "amalow-place",
+   "route": "amado?h=16&life=1&eye=side&parts=1&trial=301",
+   "clock": "2026-12-31T16:30",
+   "at": 0.5,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "n5/amalow-place.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n5-glow",
+   "name": "zav-part",
+   "route": "zavial-point?h=15&life=1&eye=tube&parts=1&trial=300",
+   "clock": "2027-01-01T15:00",
+   "at": 0.5,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "n5/zav-part.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n5-glow",
+   "name": "zav-place",
+   "route": "zavial-point?h=15&life=1&eye=tube&parts=1&trial=301",
+   "clock": "2027-01-01T15:00",
+   "at": 0.5,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "n5/zav-place.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n5-glow",
+   "name": "arr-part",
+   "route": "arrifana?h=11&life=1&eye=side&parts=1&trial=300",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "n5/arr-part.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n5-glow",
+   "name": "arr-place",
+   "route": "arrifana?h=11&life=1&eye=side&parts=1&trial=301",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "n5/arr-place.png"
+  }
+ ]
+}
