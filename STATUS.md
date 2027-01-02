@@ -1,25 +1,24 @@
 # Render farm
 
-Written 2027-01-02 19:42 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 19:43 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:42 | 168 GB | 33 %, 25 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:43 | 169 GB | 66 %, 26 % | working |
 
 ## Running (4)
 
-- **0102-lip-edge11** 15 of 15, pictures, since 19:40, mac-metal-ae13
-- **0102-veil-blink1** 3 of 17, pictures, since 19:41, mac-metal-ae13
-- **0102-strip-125** 4 of 12, pictures, since 19:41, mac-metal-ae13
+- **0102-veil-blink1** 8 of 17, pictures, since 19:41, mac-metal-ae13
+- **0102-strip-125** 12 of 12, pictures, since 19:41, mac-metal-ae13
 - **0102-crater-check-cf4efb83** 0 of 1, pictures, since 19:42, mac-metal-ae13
+- **0102-lip-read11** 0 of 8, pictures, since 19:43, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (3), in order
 
 1. 0102-smooth-bar1: 8 pictures
-2. 0102-lip-read11: 6 pictures
+2. 0102-lip-sky11: 12 pictures
 3. 0102-strip-126: 6 pictures
-4. 0102-lip-sky11: 12 pictures
 
 ## Pictures going up
 
@@ -29,6 +28,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-lip-edge11 | 01-02 19:42 | 2 min | 15/15 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s | numbers, pictures here |
 | 0102-white-weld16 | 01-02 19:42 | 3 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.7 s | numbers, pictures here |
 | 0102-crater-dropside | 01-02 19:41 | 87 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | numbers, pictures here |
 | 0102-veil-crest1 | 01-02 19:41 | 3 min | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | numbers, pictures here |
@@ -38,4 +38,3 @@ All up.
 | 0102-camera-time4 | 01-02 19:38 | 67 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 29.0 s | numbers, pictures here |
 | 0102-camera-facecheck | 01-02 19:37 | 107 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-camera-face ok | yes |
 | 0102-white-weld15 | 01-02 19:36 | 94 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 13.2 s | numbers, pictures here |
-| 0102-closeout-heapsoft | 01-02 19:36 | 90 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 8.5 s | numbers, pictures here |
