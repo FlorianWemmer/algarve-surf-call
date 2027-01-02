@@ -1,0 +1,89 @@
+[19:51:00] 24 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-corner
+[19:51:00] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:51:00] start auto-translate-0102-one-body-meas6 (translate 38b5982cf43d)
+[19:51:00] start auto-translate-0102-crater-drops-cam (translate cf9d8b194a65)
+[19:51:06] build 38b5982cf43d (origin/gpu/0102-one-body-meas6): page
+[19:51:06] build cf9d8b194a65 (origin/gpu/0102-crater-drops-cam): page
+[19:51:11] auto-translate-0102-one-body-meas6: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:51:11] start zavial-10a (render 38b5982cf43d)
+[19:51:11] start zavial-14a (render 38b5982cf43d)
+[19:51:11] start zavial-22a (render 38b5982cf43d)
+[19:51:11] start tonel-14a (render 38b5982cf43d)
+[19:51:11] start tonel-26a (render 38b5982cf43d)
+[19:51:11] auto-translate-0102-crater-drops-cam: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:51:21] not yet: tonel-26a lacks a shader of the guess, taken again
+[19:51:21] start zavial-10b (render cf9d8b194a65)
+[19:51:21] not yet: zavial-22a lacks a shader of the guess, taken again
+[19:51:21] start zavial-14b (render cf9d8b194a65)
+[19:51:22] not yet: zavial-10a lacks a shader of the guess, taken again
+[19:51:22] start zavial-22b (render cf9d8b194a65)
+[19:51:22] not yet: tonel-14a lacks a shader of the guess, taken again
+[19:51:22] start tonel-14b (render cf9d8b194a65)
+[19:51:23] not yet: zavial-14a lacks a shader of the guess, taken again
+[19:51:23] start tonel-26b (render cf9d8b194a65)
+[19:51:26] auto-translate-0102-crater-drops-cam: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:51:28] taken zavial-10b 7.5s, counts when the translation has its 44 programs
+[19:51:28] start arrifana-12b (render cf9d8b194a65)
+[19:51:29] taken zavial-14b 7.5s, counts when the translation has its 44 programs
+[19:51:29] start arrifana-18b (render cf9d8b194a65)
+[19:51:30] taken zavial-22b 7.8s, counts when the translation has its 44 programs
+[19:51:30] start arrifana-24b (render cf9d8b194a65)
+[19:51:30] taken tonel-26b 7.9s, counts when the translation has its 44 programs
+[19:51:30] start cordoama-16b (render cf9d8b194a65)
+[19:51:31] taken tonel-14b 8.9s, counts when the translation has its 44 programs
+[19:51:31] start amado-12b (render cf9d8b194a65)
+[19:51:31] taken arrifana-12b 2.9s, counts when the translation has its 44 programs
+[19:51:31] start amado-20b (render cf9d8b194a65)
+[19:51:32] taken arrifana-18b 3s, counts when the translation has its 44 programs
+[19:51:33] taken arrifana-24b 3.4s, counts when the translation has its 44 programs
+[19:51:33] taken cordoama-16b 3s, counts when the translation has its 44 programs
+[19:51:34] taken amado-12b 2.3s, counts when the translation has its 44 programs
+[19:51:34] taken amado-20b 3s, counts when the translation has its 44 programs
+[19:51:35] done auto-translate-0102-crater-drops-cam 28.1s (1/24) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:51:35] done zavial-10b 7.5s (2/24)
+[19:51:35] done zavial-14b 7.5s (3/24)
+[19:51:35] done zavial-22b 7.8s (4/24)
+[19:51:35] done tonel-26b 7.9s (5/24)
+[19:51:35] done tonel-14b 8.9s (6/24)
+[19:51:35] done arrifana-12b 2.9s (7/24)
+[19:51:35] done arrifana-18b 3s (8/24)
+[19:51:35] done arrifana-24b 3.4s (9/24)
+[19:51:35] done cordoama-16b 3s (10/24)
+[19:51:35] done amado-12b 2.3s (11/24)
+[19:51:35] done amado-20b 3s (12/24)
+[19:51:35] cf9d8b194a65: 11 pictures of the guess count
+[19:51:51] auto-translate-0102-one-body-meas6: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:51:53] start zavial-14a (render 38b5982cf43d)
+[19:52:00] start tonel-14a (render 38b5982cf43d)
+[19:52:02] start tonel-26a (render 38b5982cf43d)
+[19:52:03] taken zavial-14a 10.4s, counts when the translation has its 44 programs
+[19:52:03] start arrifana-12a (render 38b5982cf43d)
+[19:52:04] done auto-translate-0102-one-body-meas6 56.8s (13/24) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:52:04] done zavial-14a 10.4s (14/24)
+[19:52:04] 38b5982cf43d: 1 pictures of the guess count
+[19:52:05] taken arrifana-12a 1.9s, counts when the translation has its 44 programs
+[19:52:05] done arrifana-12a 1.9s (15/24)
+[19:52:05] 38b5982cf43d: 1 pictures of the guess count
+[19:52:05] start arrifana-18a (render 38b5982cf43d)
+[19:52:07] done arrifana-18a 1.7s (16/24)
+[19:52:07] start arrifana-24a (render 38b5982cf43d)
+[19:52:10] done arrifana-24a 2.9s (17/24)
+[19:52:10] start cordoama-16a (render 38b5982cf43d)
+[19:52:12] taken tonel-14a 11.8s, counts when the translation has its 44 programs
+[19:52:12] done tonel-14a 11.8s (18/24)
+[19:52:12] 38b5982cf43d: 1 pictures of the guess count
+[19:52:12] start amado-12a (render 38b5982cf43d)
+[19:52:15] taken tonel-26a 12.7s, counts when the translation has its 44 programs
+[19:52:15] done tonel-26a 12.7s (19/24)
+[19:52:15] 38b5982cf43d: 1 pictures of the guess count
+[19:52:15] start amado-20a (render 38b5982cf43d)
+[19:52:15] done cordoama-16a 5.6s (20/24)
+[19:52:17] done amado-12a 4.3s (21/24)
+[19:52:19] done amado-20a 4.1s (22/24)
+[19:52:19] start zavial-10a (render 38b5982cf43d)
+[19:52:20] start zavial-22a (render 38b5982cf43d)
+[19:52:30] done zavial-10a 11s (23/24)
+[19:52:32] done zavial-22a 12s (24/24)
+[19:52:37] metrics.js: 22 pictures in 1.18 s: /Users/flo/surf-gpu-work/out/0102-crater-corner/metrics.json
+[19:52:41] sheet.js: sheets in 3.9 s
+[19:52:41] 24 of 24 ok in 102 s: /Users/flo/surf-gpu-work/out/0102-crater-corner/results.json
