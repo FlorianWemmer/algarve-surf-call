@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T12:08:43Z",
+ "updated": "2027-01-02T12:09:18Z",
  "disk_free_gb": 195,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:08:43Z",
+   "beat": "2027-01-02T12:09:18Z",
    "free_gb": 195,
-   "gpu_now": 47,
+   "gpu_now": 63,
    "gpu_10min": 52,
    "hold": null
   }
@@ -38,7 +38,7 @@
    "id": "0102-sealight-through-gate2",
    "since": "2027-01-02T12:07:59Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 53,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -49,7 +49,7 @@
  "uploading": [
   {
    "id": "0102-camera-try8",
-   "up": 33,
+   "up": 42,
    "parts": 73,
    "worker": "mac-metal-ae13"
   },
