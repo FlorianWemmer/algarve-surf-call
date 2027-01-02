@@ -2038,7 +2038,7 @@ void main() {
   if(own){
     // Columns without a throw are not drawn: their corners lie in one point each and throw away what hangs on them.
     vec3 lane=laneAt(position.x);
-    if(!breaksAt(lane.x)) { follows.x=1.e6; gl_Position=projectionMatrix*viewMatrix*vec4(lane.x,0.,-sweptColumn(lane.x).off,1.); return; }
+    if(!breaksAt(lane.x)) { follows.x=1.; gl_Position=projectionMatrix*viewMatrix*vec4(lane.x,0.,-sweptColumn(lane.x).off,1.); return; }
     crestHere=crestAcross(0,weightAcross); crestSlope=crestAcross(0,slopeAcross);
     placeHere=placeAcross(row,weightAcross); placeSlope=placeAcross(row,slopeAcross);
     restHere=placeAcross(row+here,weightAcross); restSlope=placeAcross(row+here,slopeAcross);
@@ -2091,8 +2091,13 @@ void main() {
   }
   // The sea steps aside by where its water is drawn. The breaking wave reaches a little farther, is drawn first and lies nearer: of two
   // layers there only one may show, they are a little see-through.
-  // Between a column that it draws and one that it doesn't, the sea stays whole.
-  if(!own){ float at=(world.z-wave.C.z)/max(.1,wave.D*wave.lean); follows.x=breaksAt(base.x) ? min(10.*(wave.on-.05),min(at+1.8,2.85-at)) : -1.e4; }
+  // Only where it is drawn in the columns to both sides too, or the sea would open beside it. Kept within 1: pixels at the rim of a
+  // triangle are worked out a little beyond it, and a steep value would throw single ones away.
+  if(!own){
+    float at=(world.z-wave.C.z)/max(.1,wave.D*wave.lean), u=incidence.x>0. ? -position.x : position.x;
+    bool inside=breaksAt(base.x) && breaksAt(laneAt(u-spacing.x).x) && breaksAt(laneAt(u+spacing.x).x);
+    follows.x=inside ? clamp(min(10.*(wave.on-.05),min(at+1.8,2.85-at)),-1.,1.) : -1.;
+  }
   else {
     // Metres along the curve, counted from the end on this side of the lip's edge, where they are the sea's own.
     bool behind=float(row)<=floor(${sweptTip}*float(here));
