@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:28:04Z",
- "beat": "2027-01-02T11:34:26Z",
- "free_gb": 201,
- "gpu_now": 25,
+ "beat": "2027-01-02T11:35:02Z",
+ "free_gb": 200,
+ "gpu_now": 55,
  "gpu_10min": 51,
  "hold": null,
  "running": [
   {
    "id": "0102-foam-edge-check",
    "since": "2027-01-02T11:34:07Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-foam-edge-gate",
    "since": "2027-01-02T11:34:07Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 36,
    "total": 73,
    "large": true,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-lip-slab4",
    "since": "2027-01-02T11:34:08Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 40,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-closeout-above",
    "since": "2027-01-02T11:34:09Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-camera-try4",
-   "up": 37,
+   "up": 49,
    "parts": 58
   },
   {
