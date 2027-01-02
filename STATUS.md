@@ -5,15 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:22 | 158 GB | 25 %, 22 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:22 | 156 GB | 44 %, 22 % | working |
 
-## Running (5)
+## Running (3)
 
-- **0102-sealight-n3-law** 0 of 10, pictures, since 16:21, mac-metal-ae13
-- **0102-wedge-pairs-next3** 0 of 37, pictures, since 16:21, mac-metal-ae13
-- **0102-one-white19** 0 of 7, pictures, since 16:21, mac-metal-ae13
-- **0102-crater-sky1** 3 of 3, pictures, since 16:21, mac-metal-ae13
-- **0102-veil-mp2** 6 of 6, shaders, since 16:21, mac-metal-ae13
+- **0102-sealight-n3-law** 3 of 10, pictures, since 16:21, mac-metal-ae13
+- **0102-wedge-pairs-next3** 8 of 37, pictures, since 16:21, mac-metal-ae13
+- **0102-one-white19** 5 of 7, pictures, since 16:21, mac-metal-ae13
 
 ## Waiting (5), in order
 
@@ -125,12 +123,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-crater-who1: 0 of 2 parts
 - 0102-strip-holes10: 0 of 22 parts
 - 0102-veil-mp1: 0 of 3 parts
+- 0102-veil-mp2: 0 of 1 parts
+- 0102-crater-sky1: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-crater-sky1 | 01-02 16:22 | 58 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 8.6 s | not yet |
+| 0102-veil-mp2 | 01-02 16:22 | 54 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | not yet |
 | 000-0102-strip-54 | 01-02 16:22 | 38 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | not yet |
 | 000-gate-d5a801db59-2 | 01-02 16:21 | 71 s | gate of d5a801db59, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL advanced, every good beach cl | not yet |
 | 0102-strip-holes10 | 01-02 16:20 | 2 min | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | not yet |
@@ -139,5 +141,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 000-0102-strip-52 | 01-02 16:19 | 83 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.3 s | yes |
 | 0102-one-white-check4 | 01-02 16:18 | 6 s | check: build must be a gpu/* branch, not 'b861d923279a25b2acdd0a8b28f2e8cf9371bd99' | not yet |
 | 000-gate-d5a801db59 | 01-02 16:17 | 71 s | gate of d5a801db59, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL expert at 12:45: the start pa | yes |
-| 0102-crater-crumble3 | 01-02 16:16 | 6 min | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 18.6 s; check: gpu/0102-one-body-next3 NOT ok | not yet |
-| 0102-strip-51 | 01-02 16:16 | 48 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 11.5 s | not yet |

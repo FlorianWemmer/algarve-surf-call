@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:22:15Z",
- "free_gb": 158,
- "gpu_now": 25,
+ "beat": "2027-01-02T16:22:51Z",
+ "free_gb": 156,
+ "gpu_now": 44,
  "gpu_10min": 22,
  "hold": null,
  "running": [
@@ -12,7 +12,7 @@
    "id": "0102-sealight-n3-law",
    "since": "2027-01-02T16:21:27Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 10,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-wedge-pairs-next3",
    "since": "2027-01-02T16:21:27Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 8,
    "total": 37,
    "large": false,
    "exclusive": false
@@ -30,26 +30,8 @@
    "id": "0102-one-white19",
    "since": "2027-01-02T16:21:27Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 7,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-sky1",
-   "since": "2027-01-02T16:21:27Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 3,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-mp2",
-   "since": "2027-01-02T16:21:27Z",
-   "stage": "shaders",
-   "done": 6,
-   "total": 6,
    "large": false,
    "exclusive": false
   }
@@ -554,6 +536,16 @@
    "id": "0102-veil-mp1",
    "up": 0,
    "parts": 3
+  },
+  {
+   "id": "0102-veil-mp2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-crater-sky1",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
