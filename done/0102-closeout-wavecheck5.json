@@ -7,5 +7,6 @@
  "result": "wavecheck, 7 cases",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "4048cdf3ba3091e46d66973f985e9692ca5ec59a"
 }
