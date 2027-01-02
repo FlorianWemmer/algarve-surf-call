@@ -112,10 +112,13 @@ const reelPace=.58;
 // The order of the shots at one beach: the place, a wave, its people or the place again, and on to the next beach after
 // half a minute. Every round along the coast has other shots, other light and another wave.
 const reelRound=turn=>turn+Math.floor(turn/reelPlaces.length);
+// Measurement only, never for main: a word of the address. ride=1 films rides alone, turn=N starts with round N.
+const reelWord=name=>new URLSearchParams(globalThis.location?.hash.split('?')[1]).get(name);
 function reelAt(set,turn) {
   turn=reelRound(turn);
   const side=turn%2 ? 1 : -1, [before,after]=reelFrames[turn%5].map(name=>({name,length:8,fade:1100,at:reelViews[name](set,side)})).map(shot=>shot.at ? [shot] : []);
   const ride=set.rides[set.rides.length>1 ? Math.floor(turn/reelPlaces.length)%2 : 0];
+  if (ride && reelWord('ride')) return reelRide(ride,turn);
   return [...before,...ride ? reelRide(ride,turn) : [],...after];
 }
 function reelRide(ride,turn) {
@@ -206,7 +209,7 @@ function direct(stage) {
     get pace() { return dark<0 ? 0 : shot?.pace ?? 1; },
     start(id,quiet) {
       const known=reelPlaces.findIndex(p=>p[0]===id);
-      on=true; still=quiet; turn=Math.max(0,known); dark=curtain; shot=null;
+      on=true; still=quiet; turn=+(reelWord('turn') ?? Math.max(0,known)); dark=curtain; shot=null;
       stage.curtain(true);
     },
     stop() { on=false; shot=null; set=null; stage.curtain(false); stage.announce(''); },
