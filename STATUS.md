@@ -1,34 +1,31 @@
 # Render farm
 
-Written 2027-01-02 15:20 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:21 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:20 | 182 GB | 44 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:21 | 181 GB | 52 %, 35 % | working |
 
 ## Running (4)
 
-- **000-0102-white-gate6** 37 of 37, pictures, since 15:19, mac-metal-ae13
-- **000-0102-white-order2** 5 of 35, pictures, since 15:19, mac-metal-ae13
-- **0102-wedge-one-white2** 1 of 18, pictures, since 15:19, mac-metal-ae13
+- **000-0102-white-order2** 32 of 35, pictures, since 15:19, mac-metal-ae13
+- **0102-wedge-one-white2** 5 of 18, pictures, since 15:19, mac-metal-ae13
 - **0102-smooth-band2** 2 of 4, pictures, since 15:19, mac-metal-ae13
+- **0102-closeout-meet-still** 0 of 19, pictures, since 15:20, mac-metal-ae13
 
-## Waiting (7), in order
+## Waiting (6), in order
 
-1. 0102-closeout-meet-still: 18 pictures
-2. 0102-crater-eyes1: 2 pictures
-3. 0102-striplip-17: 7 pictures
-4. 0102-sealight-lichen-final: 2 pictures
-5. 0102-power-bed: 7 pictures
-6. 0102-veil-check3: check
-7. 0102-veil-gate3: 60 pictures
+1. 0102-crater-eyes1: 2 pictures
+2. 0102-striplip-17: 7 pictures
+3. 0102-sealight-lichen-final: 2 pictures
+4. 0102-power-bed: 7 pictures
+5. 0102-veil-gate3: 60 pictures
+6. 0102-veil-real: 4 pictures
 
 ## Pictures going up
 
-- 000-0102-strip-30: 0 of 1 parts
-- 0102-shade-wide1: 32 of 37 parts
-- 0102-smooth-dense1: 0 of 2 parts
+- 000-0102-white-gate6: 3 of 4 parts
 - 0102-one-white13: 0 of 21 parts
 - 0102-wedge-one-base-bt: 0 of 9 parts
 - 0102-shade-wide2: 0 of 14 parts
@@ -102,7 +99,9 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0102-strip-30 | 01-02 15:19 | 50 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
+| 0102-veil-check3 | 01-02 15:21 | 0 s | withdrawn before it started | not yet |
+| 000-0102-white-gate6 | 01-02 15:20 | 94 s | 37/37 ok, JOBS 5, adapter apple/metal-3, render mean 4.3 s | not yet |
+| 000-0102-strip-30 | 01-02 15:19 | 50 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | yes |
 | 000-gate-c04e922ccc | 01-02 15:19 | 74 s | gate: c04e922ccc37 ok | yes |
 | 0102-sealight-lichen-gate2 | 01-02 15:17 | 78 s | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.2 s; check: gpu/0102-sealight-lichen72 ok | not yet |
 | 0102-crater-check9 | 01-02 15:17 | 93 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-one-body-next NOT ok | not yet |
@@ -110,5 +109,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-crater-crumble1 | 01-02 15:17 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 14.3 s | not yet |
 | 0102-smooth-band1 | 01-02 15:17 | 2 min | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-striplip-16 | 01-02 15:17 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s | not yet |
-| 0102-closeout-meet | 01-02 15:16 | 4 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 14.0 s | not yet |
-| 0102-sealight-lichen4 | 01-02 15:16 | 74 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.0 s | not yet |
