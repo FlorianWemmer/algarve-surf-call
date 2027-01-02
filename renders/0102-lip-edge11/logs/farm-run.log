@@ -1,0 +1,70 @@
+[19:41:01] 15 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-edge11
+[19:41:01] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:41:01] start auto-translate-04980388c2f7 (translate 04980388c2f7)
+[19:41:01] start auto-translate-6f9cbf5f3bc3 (translate 6f9cbf5f3bc3)
+[19:41:01] start auto-translate-c04d095ba59e (translate c04d095ba59e)
+[19:41:06] build 04980388c2f7 (04980388c2f7f5b2e7fe0745d7dce52022c3ae30): page
+[19:41:06] build 6f9cbf5f3bc3 (6f9cbf5f3bc3b458f7fcc1697d94e6f9d36ce5fb): page
+[19:41:11] auto-translate-c04d095ba59e: pictures go on with a guess of 38 programs, each is checked against the translation
+[19:41:11] start afront-b (render c04d095ba59e)
+[19:41:11] start aside-b (render c04d095ba59e)
+[19:41:13] auto-translate-6f9cbf5f3bc3: pictures go on with a guess of 38 programs, each is checked against the translation
+[19:41:13] auto-translate-04980388c2f7: pictures go on with a guess of 38 programs, each is checked against the translation
+[19:41:21] start afront-h (render 6f9cbf5f3bc3)
+[19:41:22] start zside-b (render c04d095ba59e)
+[19:41:27] auto-translate-c04d095ba59e: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:41:28] start tfront-b (render c04d095ba59e)
+[19:41:28] not yet: afront-b lacks a shader of the guess, taken again
+[19:41:28] start afront-b (render c04d095ba59e)
+[19:41:29] not yet: aside-b lacks a shader of the guess, taken again
+[19:41:29] start aside-b (render c04d095ba59e)
+[19:41:37] taken zside-b 15.1s, counts when the translation has its 45 programs
+[19:41:37] start afront-o (render 04980388c2f7)
+[19:41:37] taken afront-b 9.3s, counts when the translation has its 45 programs
+[19:41:37] start aside-h (render 6f9cbf5f3bc3)
+[19:41:38] not yet: afront-h lacks a shader of the guess, taken again
+[19:41:38] start aside-o (render 04980388c2f7)
+[19:41:39] taken aside-b 10s, counts when the translation has its 45 programs
+[19:41:39] start zside-o (render 04980388c2f7)
+[19:41:40] auto-translate-6f9cbf5f3bc3: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:41:41] not yet: aside-h lacks a shader of the guess, taken again
+[19:41:41] start aside-h (render 6f9cbf5f3bc3)
+[19:41:41] not yet: afront-o lacks a shader of the guess, taken again
+[19:41:41] start afront-h (render 6f9cbf5f3bc3)
+[19:41:41] taken tfront-b 13.4s, counts when the translation has its 45 programs
+[19:41:41] start zside-h (render 6f9cbf5f3bc3)
+[19:41:42] not yet: zside-o lacks a shader of the guess, taken again
+[19:41:42] start tfront-h (render 6f9cbf5f3bc3)
+[19:41:44] done auto-translate-c04d095ba59e 37.3s (1/15) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:41:44] done zside-b 15.1s (2/15)
+[19:41:44] done afront-b 9.3s (3/15)
+[19:41:44] done aside-b 10s (4/15)
+[19:41:44] done tfront-b 13.4s (5/15)
+[19:41:44] c04d095ba59e: 4 pictures of the guess count
+[19:41:44] taken zside-h 2.7s, counts when the translation has its 45 programs
+[19:41:44] not yet: aside-o lacks a shader of the guess, taken again
+[19:41:44] done auto-translate-6f9cbf5f3bc3 37.4s (6/15) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:41:44] done zside-h 2.7s (7/15)
+[19:41:44] 6f9cbf5f3bc3: 1 pictures of the guess count
+[19:41:47] taken afront-h 6.4s, counts when the translation has its 45 programs
+[19:41:47] done afront-h 6.4s (8/15)
+[19:41:47] 6f9cbf5f3bc3: 1 pictures of the guess count
+[19:41:48] taken aside-h 7.1s, counts when the translation has its 45 programs
+[19:41:48] done aside-h 7.1s (9/15)
+[19:41:48] 6f9cbf5f3bc3: 1 pictures of the guess count
+[19:41:50] taken tfront-h 8.9s, counts when the translation has its 45 programs
+[19:41:50] done tfront-h 8.9s (10/15)
+[19:41:50] 6f9cbf5f3bc3: 1 pictures of the guess count
+[19:42:08] auto-translate-04980388c2f7: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:42:13] done auto-translate-04980388c2f7 66.1s (11/15) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:42:13] start aside-o (render 04980388c2f7)
+[19:42:13] start zside-o (render 04980388c2f7)
+[19:42:16] start afront-o (render 04980388c2f7)
+[19:42:22] done aside-o 9s (12/15)
+[19:42:23] done zside-o 9.8s (13/15)
+[19:42:28] done afront-o 12s (14/15)
+[19:42:32] start tfront-o (render 04980388c2f7)
+[19:42:42] done tfront-o 10s (15/15)
+[19:42:47] metrics.js: 12 pictures in 3.83 s: /Users/flo/surf-gpu-work/out/0102-lip-edge11/metrics.json
+[19:42:56] sheet.js: sheets in 7.8 s
+[19:42:56] 15 of 15 ok in 115 s: /Users/flo/surf-gpu-work/out/0102-lip-edge11/results.json
