@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T22:36:04Z",
+ "updated": "2027-01-02T22:36:41Z",
  "disk_free_gb": 152,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:36:04Z",
+   "beat": "2027-01-02T22:36:41Z",
    "free_gb": 152,
-   "gpu_now": 36,
+   "gpu_now": 29,
    "gpu_10min": 34,
    "hold": null
   }
@@ -18,8 +18,18 @@
    "id": "000-0102-strip-154",
    "since": "2027-01-02T22:35:34Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 8,
    "total": 12,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-speck1",
+   "since": "2027-01-02T22:36:34Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
