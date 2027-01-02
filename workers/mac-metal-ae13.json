@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:41:52Z",
- "free_gb": 144,
- "gpu_now": 0,
- "gpu_10min": 34,
+ "beat": "2027-01-02T17:42:29Z",
+ "free_gb": 142,
+ "gpu_now": 84,
+ "gpu_10min": 36,
  "hold": null,
  "running": [
   {
@@ -14,15 +14,6 @@
    "stage": "checks",
    "done": 0,
    "total": 0,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-77",
-   "since": "2027-01-02T17:40:17Z",
-   "stage": "commit",
-   "done": 6,
-   "total": 6,
    "large": false,
    "exclusive": false
   },
@@ -38,17 +29,31 @@
   {
    "id": "0102-camera-under3",
    "since": "2027-01-02T17:41:49Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 46,
+   "stage": "pictures",
+   "done": 8,
+   "total": 47,
    "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-gate12",
+   "since": "2027-01-02T17:41:52Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 66,
+   "large": true,
    "exclusive": false
   }
  ],
  "uploading": [
   {
+   "id": "000-0102-strip-77",
+   "up": 0,
+   "parts": 5
+  },
+  {
    "id": "0102-crater-crumble3",
-   "up": 4,
+   "up": 18,
    "parts": 59
   },
   {

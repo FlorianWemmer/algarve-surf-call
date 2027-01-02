@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T17:41:52Z",
- "disk_free_gb": 144,
+ "updated": "2027-01-02T17:42:29Z",
+ "disk_free_gb": 142,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T17:41:52Z",
-   "free_gb": 144,
-   "gpu_now": 0,
-   "gpu_10min": 34,
+   "beat": "2027-01-02T17:42:29Z",
+   "free_gb": 142,
+   "gpu_now": 84,
+   "gpu_10min": 36,
    "hold": null
   }
  ],
@@ -20,16 +20,6 @@
    "stage": "checks",
    "done": 0,
    "total": 0,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0102-strip-77",
-   "since": "2027-01-02T17:40:17Z",
-   "stage": "commit",
-   "done": 6,
-   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,21 +37,31 @@
   {
    "id": "0102-camera-under3",
    "since": "2027-01-02T17:41:49Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 46,
+   "stage": "pictures",
+   "done": 8,
+   "total": 47,
    "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-gate12",
+   "since": "2027-01-02T17:41:52Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 66,
+   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
   {
-   "id": "0102-veil-gate12",
+   "id": "000-0102-strip-78",
    "kind": "pictures",
-   "total": 66,
-   "pictures": 66,
-   "large": true,
+   "total": 4,
+   "pictures": 2,
+   "large": false,
    "exclusive": false,
    "needs": [
     "metal"
@@ -81,8 +81,14 @@
  ],
  "uploading": [
   {
+   "id": "000-0102-strip-77",
+   "up": 0,
+   "parts": 5,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "0102-crater-crumble3",
-   "up": 4,
+   "up": 18,
    "parts": 59,
    "worker": "mac-metal-ae13"
   },
@@ -737,6 +743,18 @@
  ],
  "done": [
   {
+   "at": "2027-01-02T17:41:52Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 95,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.0 s",
+   "failed": null,
+   "parts": 5,
+   "uploaded": false,
+   "id": "000-0102-strip-77"
+  },
+  {
    "at": "2027-01-02T17:41:49Z",
    "worker": "mac-metal-ae13",
    "seconds": 117,
@@ -1215,18 +1233,6 @@
    "uploaded": true,
    "commit": "19b4680027d7ff4dfc62535820da325051484155",
    "id": "000-0102-strip-70"
-  },
-  {
-   "at": "2027-01-02T17:25:35Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 70,
-   "ok": 9,
-   "total": 9,
-   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 6.6 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-veil-front4"
   }
  ]
 }
