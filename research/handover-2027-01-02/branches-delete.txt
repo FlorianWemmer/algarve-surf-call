@@ -1,0 +1,742 @@
+# gpu/* branches safe to delete after the 3D freeze (flos-main-orchestrator's hand-over, list as of 02:00 UTC).
+# (a) = its change is on main: tip an ancestor of main, named as a main commit's source, the same commit subject
+#       on main, inside the squashed e3 line (gpu/ship-r7p, gpu/spray-r9f), or >= 95 % of its added code lines on main.
+# (c) = trial, probe, debug or measurement build, or a superseded or unshipped candidate nobody asked to keep.
+# (c) also holds task-force trials that their own builder marked 'delete after the hand-over'.
+# Not to delete: the KEEP list at the end of this file, and claude/mac-renders,
+# claude/gpu-jobs, claude/farm-state, claude/loving-allen-ogemzt.
+# Lines: branch<TAB>class<TAB>tip<TAB>reason. Delete with, e.g.:
+#   grep -v '^#' branches-delete.txt | cut -f1 | xargs -n 40 git push origin --delete
+gpu/aerial-foot	a	496ba49d	2 of 2 added lines on main (was queued)
+gpu/aerial-lines-c6	a	f69c4098	38 of 38 added lines on main (was queued)
+gpu/aerial-lines-c6w	a	775b1e96	37 of 38 added lines on main
+gpu/aerial-lines-c7	a	69046c04	39 of 40 added lines on main
+gpu/age-main	a	528d42d0	named as the source of a commit on main
+gpu/back-base	a	c8d30ef7	tip is an ancestor of main
+gpu/back-main	a	c351a5d4	named as the source of a commit on main
+gpu/back-main2	a	5d5d7c2f	42 of 42 added lines on main (was queued)
+gpu/barrel-r9	a	30f835f6	contained in gpu/ship-r7p (squashed to main)
+gpu/barrel-r9b	a	fc62b275	contained in gpu/ship-r7p (squashed to main)
+gpu/barrel-r9c	a	4bbb715b	contained in gpu/ship-r7p (squashed to main)
+gpu/bohr-on-main	a	7c4217eb	87 of 89 added lines on main
+gpu/boot-r2	a	43d3da0f	contained in gpu/ship-r7p (squashed to main)
+gpu/check-hash	a	410300e0	contained in gpu/ship-r7p (squashed to main)
+gpu/cinema-frame	a	aa7fef7d	66 of 66 added lines on main (was queued)
+gpu/cinema-guard	a	8f54ceca	25 of 25 added lines on main (was queued)
+gpu/expo-r7h-c2	a	18c30615	contained in gpu/ship-r7p (squashed to main)
+gpu/face-c1-r7h	a	0d4dbf49	contained in gpu/ship-r7p (squashed to main)
+gpu/face-foot-r9	a	22179dea	contained in gpu/ship-r7p (squashed to main)
+gpu/face-normal-r7m	a	5235c8b1	contained in gpu/ship-r7p (squashed to main)
+gpu/far-base-s1	a	cd2de9a8	contained in gpu/ship-r7p (squashed to main)
+gpu/far-fade-s1	a	c057a81f	contained in gpu/ship-r7p (squashed to main)
+gpu/foam-r9b	a	6a0ce662	contained in gpu/ship-r7p (squashed to main)
+gpu/foam-r9c	a	99add32e	contained in gpu/ship-r7p (squashed to main)
+gpu/foam-r9d	a	23ff8a90	contained in gpu/ship-r7p (squashed to main)
+gpu/foam-r9e	a	f67baa15	contained in gpu/ship-r7p (squashed to main)
+gpu/foam-r9f	a	494e9a20	contained in gpu/ship-r7p (squashed to main)
+gpu/foam-r9g	a	fa61517d	contained in gpu/ship-r7p (squashed to main)
+gpu/foam-r9k	a	0f51c493	named as the source of a commit on main
+gpu/foam-ripe	a	2dc4551c	named as the source of a commit on main
+gpu/foamlook-a4	a	cc1983fd	36 of 36 added lines on main
+gpu/foamlook-a5	a	29c7a23d	named as the source of a commit on main
+gpu/foamlook-b4	a	9eefc934	named as the source of a commit on main
+gpu/foamlook-c	a	2a25261e	named as the source of a commit on main
+gpu/foamlook-c2	a	3398ef27	named as the source of a commit on main
+gpu/foamlook-c3	a	fd82f3d3	named as the source of a commit on main
+gpu/foamlook-c3b	a	feb7ea30	62 of 63 added lines on main (was queued)
+gpu/foamlook-c3m	a	d06620c4	11 of 11 added lines on main
+gpu/foamlook-d1	a	7d17545c	67 of 68 added lines on main
+gpu/foamlook-r2	a	ff25d5b5	9 of 9 added lines on main (was queued)
+gpu/hill-h1	a	b017501c	1 of 1 added lines on main
+gpu/land-cliff	a	d703eec1	contained in gpu/ship-r7p (squashed to main)
+gpu/light	a	0d613f80	its commits are on main under the same subject
+gpu/light-b	a	741be188	its commits are on main under the same subject
+gpu/light-v1n	a	22f6a177	named as the source of a commit on main
+gpu/light-v2	a	8cbaf7f1	named as the source of a commit on main
+gpu/light-v3	a	81993e4e	named as the source of a commit on main
+gpu/light-v4m	a	414a7de1	16 of 16 added lines on main
+gpu/light-v4n	a	3a6d290b	named as the source of a commit on main
+gpu/lip-cav2	a	270c3dc7	6 of 6 added lines on main (was queued)
+gpu/lip-colour-m	a	a2ef936a	2 of 2 added lines on main (was queued)
+gpu/lip-colour-sea	a	d6b177f6	22 of 23 added lines on main (was queued)
+gpu/lip-colour-sea-s3	a	b9390877	22 of 23 added lines on main
+gpu/lip-curtain	a	b815508e	12 of 12 added lines on main (was queued)
+gpu/lip-m-dep	a	10cdb5c8	named as the source of a commit on main
+gpu/lip-one-r9f	a	5807d084	contained in gpu/ship-r7p (squashed to main)
+gpu/lip-open-r9d	a	c31eb12d	contained in gpu/ship-r7p (squashed to main)
+gpu/lip-open-r9e	a	f2c03d68	contained in gpu/ship-r7p (squashed to main)
+gpu/lip-preview	a	641fbacb	1 of 1 added lines on main
+gpu/lip-span	a	0bcb0d38	21 of 22 added lines on main
+gpu/lip-spray	a	cbbaadf6	named as the source of a commit on main
+gpu/lip-tube3	a	8485c06b	contained in gpu/ship-r7p (squashed to main)
+gpu/nearfar-base	a	19994dd3	contained in gpu/ship-r7p (squashed to main)
+gpu/nearfar-v1	a	718937bc	contained in gpu/ship-r7p (squashed to main)
+gpu/one-breakstart	a	98a40c5d	87 of 89 added lines on main
+gpu/one-heap	a	b2c239a0	48 of 48 added lines on main
+gpu/one-seafilm	a	40456c13	7 of 7 added lines on main
+gpu/peaks-r8	a	9f368225	contained in gpu/ship-r7p (squashed to main)
+gpu/peel-base	a	864d3888	tip is an ancestor of main
+gpu/peel-c	a	c8ac9f90	6 of 6 added lines on main (was queued)
+gpu/peel-c-ship	a	b9acabf9	16 of 16 added lines on main (was queued)
+gpu/prelude-minmax	a	afea517e	contained in gpu/ship-r7p (squashed to main)
+gpu/reform	a	f0873939	its commits are on main under the same subject
+gpu/reform-z	a	21ba97cc	55 of 55 added lines on main (was queued)
+gpu/reform-zm	a	3411271e	11 of 11 added lines on main (was queued)
+gpu/render-r10	a	a620d624	contained in gpu/ship-r7p (squashed to main)
+gpu/render-r11b	a	cb7c1a28	contained in gpu/ship-r7p (squashed to main)
+gpu/render-r9	a	7fc7ccce	contained in gpu/ship-r7p (squashed to main)
+gpu/ride-grade	a	ba9fb534	29 of 30 added lines on main
+gpu/ride-grade-m	a	b58b41ea	named as the source of a commit on main
+gpu/ride-grade-m2	a	845b93a7	3 of 3 added lines on main (was queued)
+gpu/sand-ship	a	602e8a0b	28 of 28 added lines on main (was queued)
+gpu/sand3	a	713193a0	28 of 28 added lines on main (was queued)
+gpu/sea-backs	a	6a9a8f92	20 of 21 added lines on main (was queued)
+gpu/sea-face-chop	a	1bc45d0a	named as the source of a commit on main
+gpu/sea-face-chop4	a	37f1a289	named as the source of a commit on main
+gpu/sea-face-r7	a	ca849f25	contained in gpu/ship-r7p (squashed to main)
+gpu/sea-face-r9b	a	cfb71092	contained in gpu/ship-r7p (squashed to main)
+gpu/sea-face-r9c	a	c8e26133	contained in gpu/ship-r7p (squashed to main)
+gpu/sea-face-r9d	a	270a319a	contained in gpu/ship-r7p (squashed to main)
+gpu/sea-face-r9e	a	c13b57d6	contained in gpu/ship-r7p (squashed to main)
+gpu/sea-film	a	8ea2d5f3	named as the source of a commit on main
+gpu/sea-r9h	a	a5310d6a	7 of 7 added lines on main
+gpu/sea-rider-smear	a	0cd26755	named as the source of a commit on main
+gpu/sea-seethrough	a	aae6bb35	named as the source of a commit on main
+gpu/ship-r7b	a	7ff308f4	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7c	a	9d4805ba	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7d	a	8f301a86	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7e	a	1d5233cf	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7f	a	4bfe7779	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7g	a	f61a0324	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7h	a	24b3ff55	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7i	a	bdff92af	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7j	a	42ae7fa7	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7l	a	a0d279c7	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7m	a	bffdad4d	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7n	a	47842b91	its commits are on main under the same subject
+gpu/ship-r7o	a	1dc2ae53	contained in gpu/ship-r7p (squashed to main)
+gpu/ship-r7p	a	e2c3b517	named as the source of a commit on main
+gpu/ship3-aerial-foot	a	c128c1ce	its commits are on main under the same subject
+gpu/ship3-aerial-lines-main	a	9ebff2af	its commits are on main under the same subject
+gpu/ship3-age-main	a	b18bf24b	its commits are on main under the same subject
+gpu/ship3-back-main2	a	423b2a48	its commits are on main under the same subject
+gpu/ship3-foamlook-b4	a	b8923d61	its commits are on main under the same subject
+gpu/ship3-foamlook-c	a	48c49b1d	its commits are on main under the same subject
+gpu/ship3-foamlook-c3m	a	b02530ff	its commits are on main under the same subject
+gpu/ship3-foamlook-r2	a	6b67d69f	its commits are on main under the same subject
+gpu/ship3-lip-cav2	a	71a91ad7	its commits are on main under the same subject
+gpu/ship3-lip-colour-m	a	0242e564	its commits are on main under the same subject
+gpu/ship3-peel-c-ship	a	4d699220	its commits are on main under the same subject
+gpu/ship3-reform	a	7085a6db	its commits are on main under the same subject
+gpu/ship3-reform-zm	a	e2931f49	its commits are on main under the same subject
+gpu/ship3-ride-grade-m	a	0eff851f	its commits are on main under the same subject
+gpu/ship3-sand-ship	a	f628f5cb	its commits are on main under the same subject
+gpu/ship3-sea-face-chop	a	5302f76a	its commits are on main under the same subject
+gpu/ship3-sea-face-chop4	a	cabaff59	its commits are on main under the same subject
+gpu/ship3-sea-rider-smear	a	9c68994a	its commits are on main under the same subject
+gpu/ship3-sea-seethrough	a	87bf8c72	its commits are on main under the same subject
+gpu/ship3-shoulder-rise-main	a	7f03ff7b	its commits are on main under the same subject
+gpu/ship3-sky-v1	a	ec6e97b8	its commits are on main under the same subject
+gpu/ship3-tube-s5m	a	2112c35c	its commits are on main under the same subject
+gpu/shoulder-rise-main	a	ed4b385b	8 of 8 added lines on main (was queued)
+gpu/shoulder-rise2	a	47174e01	14 of 14 added lines on main (was queued)
+gpu/sky-flare	a	b9c535fa	its commits are on main under the same subject
+gpu/sky-v1	a	6f2afa40	named as the source of a commit on main
+gpu/spray-r9b	a	4d9a262f	contained in gpu/ship-r7p (squashed to main)
+gpu/spray-r9c	a	103652d0	contained in gpu/ship-r7p (squashed to main)
+gpu/spray-r9d	a	f34e9013	contained in gpu/ship-r7p (squashed to main)
+gpu/spray-r9e-on-d2a	a	157dddca	contained in gpu/ship-r7p (squashed to main)
+gpu/spray-r9f	a	210eb206	named as the source of a commit on main
+gpu/tiles-worker	a	111cf717	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-base-8485c06	a	8485c06b	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-light-r8b	a	c0ca05aa	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9	a	21154e7d	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9-barrelc	a	05ac0bda	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9c	a	29e9e160	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9d	a	57bac8dd	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9e	a	c25b5a25	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9f	a	176b7e5b	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9g	a	46fe52ed	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9h	a	68c357a3	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9i	a	4975ed79	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9j	a	9454d4db	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9k	a	cdef996f	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9l	a	40d28a14	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9m-barrelc	a	5dca1da6	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9n-barrelc	a	b1354fd6	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9r-barrelc	a	d8cebd4c	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9u	a	0ad3d7d8	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9w	a	e4f9a32f	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-r9w-e	a	b6449270	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-s1	a	cd2de9a8	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-s2e	a	d3951c09	contained in gpu/ship-r7p (squashed to main)
+gpu/tube-s4	a	41439861	9 of 9 added lines on main
+gpu/tube-s4-check	a	4f67e1b5	9 of 9 added lines on main
+gpu/tube-s5m	a	ac06c1de	named as the source of a commit on main
+gpu/tube-s5m-check	a	32f3d1b7	23 of 23 added lines on main
+gpu/vivid-95	a	ea704f09	named as the source of a commit on main
+gpu/ww-base-main	a	c8df9f0a	tip is an ancestor of main
+gpu/ww-e3c	a	057e3e3c	47 of 48 added lines on main
+gpu/ww-e3c3	a	57e774b5	48 of 48 added lines on main
+gpu/ww-heap-main	a	d3f5332f	named as the source of a commit on main
+gpu/ww-l7h-k8	a	84e884c4	19 of 20 added lines on main
+gpu/ww-l7l-e2	a	394e1be4	1 of 1 added lines on main
+gpu/ww-l7l-e3	a	6cc6ea1b	2 of 2 added lines on main
+gpu/ww-l7l-e5	a	bd2e1d5c	1 of 1 added lines on main
+gpu/ww-l7m-c1	a	a107e54d	7 of 7 added lines on main
+gpu/ww-lace-a	a	c935e081	5 of 5 added lines on main
+gpu/ww-lobes7l	a	c6973862	contained in gpu/ship-r7p (squashed to main)
+gpu/ww-lobes7m	a	e6baf272	contained in gpu/ship-r7p (squashed to main)
+gpu/ww-massed	a	0c314579	contained in gpu/ship-r7p (squashed to main)
+gpu/ww-r9	a	5eac3a33	contained in gpu/ship-r7p (squashed to main)
+gpu/ww-r9e	a	30d3e96a	contained in gpu/ship-r7p (squashed to main)
+gpu/ww-r9f	a	2860f8bb	contained in gpu/ship-r7p (squashed to main)
+gpu/ww-r9h	a	3a544846	contained in gpu/ship-r7p (squashed to main)
+gpu/ww-r9n	a	a61a2d40	contained in gpu/ship-r7p (squashed to main)
+gpu/ww-r9w7g	a	77c866d9	contained in gpu/ship-r7p (squashed to main)
+gpu/ww-r9x2-7g	a	a72f4787	contained in gpu/ship-r7p (squashed to main)
+gpu/aerial-base-main-pose	c	b2044492	aerial force: trial
+gpu/aerial-base-pose	c	f5f04d25	aerial force: trial
+gpu/aerial-diag	c	1970487f	aerial force: trial
+gpu/aerial-lines	c	d48260e2	aerial force: on main as c252f003 (squashed with sea-backs), delete once main has it
+gpu/aerial-lines-film	c	883b4a88	aerial force: trial
+gpu/aerial-lines-main	c	c7e16e09	aerial force: on main as c252f003 (squashed with sea-backs), delete once main has it
+gpu/aerial-lines-main-pose	c	c305c53f	aerial force: trial
+gpu/aerial-lines-pose	c	370551b2	aerial force: trial
+gpu/aerial-seabacks-main-pose	c	46a01fc9	aerial force: trial
+gpu/aerial-v2-diag	c	d5c86908	aerial force: trial
+gpu/aerial-v2-film	c	22f57ef1	aerial force: trial
+gpu/block-probe-r9c	c	e8cbba14	trial, probe or measurement
+gpu/boot-d1-trace	c	1760adba	trial, probe or measurement
+gpu/boot-d1w-trace	c	f9444971	trial, probe or measurement
+gpu/boot-r1	c	209903ae	superseded by the e3 preview (ffec4d56) and later main
+gpu/boot-r1-compute	c	0d9605aa	superseded by the e3 preview (ffec4d56) and later main
+gpu/boot-r1-on-r11b	c	6bcdb59d	superseded by the e3 preview (ffec4d56) and later main
+gpu/boot-r1-trace	c	e21eaf13	trial, probe or measurement
+gpu/boot-trace	c	cd3b54bb	trial, probe or measurement
+gpu/bore-probe-r9	c	0883f410	trial, probe or measurement
+gpu/cinema-film-ids	c	aa3fc5bb	trial, probe or measurement
+gpu/cinema-frame-meas	c	8d136c20	camera builder: measurement only
+gpu/cinema-frame-meas-base	c	87b29934	camera builder: measurement only
+gpu/cinema-frame-meas3	c	40075275	camera builder: measurement only
+gpu/cinema-frame-meas4	c	5ba3829c	camera builder: measurement only
+gpu/cinema-frame-meas5	c	49db3d68	camera builder: measurement only
+gpu/cinema-pass-final	c	ddba624b	cinema critic: measurement only (film hooks), delete after the hand-over
+gpu/cinema-pass-mid	c	d41af845	cinema critic: measurement only (film hooks), delete after the hand-over
+gpu/dusk-main	c	478583cf	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/dusk-v1	c	0dcda3ff	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/dusk-v2	c	ba84d57b	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/early-approach	c	75a8a3a7	shape builder: flattens Zavial, not for main
+gpu/early-approach-film	c	89d67367	shape builder: flattens Zavial, not for main
+gpu/early-approach5	c	bbc2637f	shape builder: flattens Zavial, not for main
+gpu/early-approach5-film	c	e17080aa	shape builder: flattens Zavial, not for main
+gpu/expo-m0	c	ac3fdadd	trial, probe or measurement
+gpu/expo-m1x	c	8af01bbe	trial, probe or measurement
+gpu/expo-r7h	c	80808c7a	superseded by the e3 preview (ffec4d56) and later main
+gpu/expo-r7h-c2x	c	a3febc82	trial, probe or measurement
+gpu/expo-r7h-x	c	c4d0b256	trial, probe or measurement
+gpu/face-along-r9	c	eed11548	superseded by the e3 preview (ffec4d56) and later main
+gpu/face-dbg1-r7m	c	6712c1ad	trial, probe or measurement
+gpu/face-dbg10-r7o	c	5f104bf4	trial, probe or measurement
+gpu/face-dbg11-r7o	c	96554701	trial, probe or measurement
+gpu/face-dbg12a-r7o	c	78f4ba46	trial, probe or measurement
+gpu/face-dbg12b-r7o	c	053dabb6	trial, probe or measurement
+gpu/face-dbg12c-r7o	c	d1a900f3	trial, probe or measurement
+gpu/face-dbg13e-r7o	c	0dda633a	trial, probe or measurement
+gpu/face-dbg13f-r7o	c	8a76b748	trial, probe or measurement
+gpu/face-dbg13g-r7o	c	c2b0704a	trial, probe or measurement
+gpu/face-dbg13h-r7o	c	9834ad93	trial, probe or measurement
+gpu/face-dbg14-r7o	c	04ff7aca	trial, probe or measurement
+gpu/face-dbg15A-main	c	c9a5b446	trial, probe or measurement
+gpu/face-dbg15B-main	c	64e18744	trial, probe or measurement
+gpu/face-dbg15C-main	c	aaad707a	trial, probe or measurement
+gpu/face-dbg2-r7m	c	541bb8df	trial, probe or measurement
+gpu/face-dbg3-r7m	c	b2da3dc7	trial, probe or measurement
+gpu/face-dbg4-r7m	c	93a4dba0	trial, probe or measurement
+gpu/face-dbg5-r7m	c	38f37e77	trial, probe or measurement
+gpu/face-dbg6-r7m	c	c84a61e8	trial, probe or measurement
+gpu/face-dbg7-r7o	c	3004b0f6	trial, probe or measurement
+gpu/face-dbg8-r7o	c	e930a1a3	trial, probe or measurement
+gpu/face-dbg9-r7o	c	24c223c0	trial, probe or measurement
+gpu/face-local-r7f	c	0cd0a9ff	superseded by the e3 preview (ffec4d56) and later main
+gpu/face-off-r7f	c	30bdec24	trial, probe or measurement
+gpu/face-overturn-r9	c	eba2f07c	superseded by the e3 preview (ffec4d56) and later main
+gpu/face-sea-r7m	c	2524c3a6	superseded by the e3 preview (ffec4d56) and later main
+gpu/face-wall-r7o	c	9388f6ca	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/facets-main	c	f068e1b7	shape builder: parked, does not remove the stripes
+gpu/far-fade	c	beb9d3f3	superseded by the e3 preview (ffec4d56) and later main
+gpu/far-fade-a	c	3c987480	trial, probe or measurement
+gpu/far-fade-c	c	4a369007	trial, probe or measurement
+gpu/far-fade-log	c	d4a83f1d	superseded by the e3 preview (ffec4d56) and later main
+gpu/far-fade-r	c	eee9887f	trial, probe or measurement
+gpu/far-m0	c	c864309f	trial, probe or measurement
+gpu/far-neither	c	69e24504	trial, probe or measurement
+gpu/far-nohaze	c	321aeee7	trial, probe or measurement
+gpu/far-norefl	c	5505825a	trial, probe or measurement
+gpu/film-meas-main	c	04581e2d	sky builder: measurement only (the hooks live on in gpu/cinema-film)
+gpu/film-meas-main3	c	b31bb4b4	sky builder: measurement only (the hooks live on in gpu/cinema-film)
+gpu/film-meas-main4	c	fe363848	sky builder: measurement only (the hooks live on in gpu/cinema-film)
+gpu/film-meas-ride	c	05f5e7c3	sky builder: measurement only (the hooks live on in gpu/cinema-film)
+gpu/film-meas-ride2	c	333cfc8d	sky builder: measurement only (the hooks live on in gpu/cinema-film)
+gpu/film-meas-ride3	c	5204fdc8	sky builder: measurement only (the hooks live on in gpu/cinema-film)
+gpu/film-meas-ride4	c	5d5456ee	sky builder: measurement only (the hooks live on in gpu/cinema-film)
+gpu/film-meas-ride5	c	df64c695	sky builder: measurement only (the hooks live on in gpu/cinema-film)
+gpu/foam-c2-trial3	c	905d1361	trial, probe or measurement
+gpu/foam-camo-dbg	c	86228ef1	trial, probe or measurement
+gpu/foam-dark-lace-trial	c	cc83baff	trial, probe or measurement
+gpu/foam-e2-trial	c	aa727647	trial, probe or measurement
+gpu/foam-edge-trial	c	2584d196	trial, probe or measurement
+gpu/foam-face	c	12a584e6	trial, probe or measurement
+gpu/foam-feather	c	7935d747	superseded by the e3 preview (ffec4d56) and later main
+gpu/foam-feather-r4	c	19abaef0	superseded by the e3 preview (ffec4d56) and later main
+gpu/foam-land-trial	c	7626fa58	trial, probe or measurement
+gpu/foam-lean-trial	c	63a397a4	trial, probe or measurement
+gpu/foam-life-trial	c	b531554a	trial, probe or measurement
+gpu/foam-probe-r7d	c	b38a24e3	trial, probe or measurement
+gpu/foam-r7	c	ca16012c	superseded by the e3 preview (ffec4d56) and later main
+gpu/foam-r7-lace	c	ae50c275	trial, probe or measurement
+gpu/foam-r7-trial	c	02656564	trial, probe or measurement
+gpu/foam-r9	c	b5e62521	superseded by the e3 preview (ffec4d56) and later main
+gpu/foam-r9b-trial	c	2580d86a	trial, probe or measurement
+gpu/foam-r9c-trial	c	ed741af8	trial, probe or measurement
+gpu/foam-r9c-trial2	c	33231589	trial, probe or measurement
+gpu/foam-r9c-trial3	c	20c6f948	trial, probe or measurement
+gpu/foam-r9c-trial4	c	8a375a53	trial, probe or measurement
+gpu/foam-r9d-trial	c	6a1615dc	trial, probe or measurement
+gpu/foam-r9h	c	9c4757db	superseded by the e3 preview (ffec4d56) and later main
+gpu/foam-r9i	c	cb013494	superseded by the e3 preview (ffec4d56) and later main
+gpu/foam-r9j	c	d2733fe1	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foam-r9j-trial	c	c4ad734e	trial, probe or measurement
+gpu/foam-soft-sweep	c	0efe8621	trial, probe or measurement
+gpu/foam-soft-sweep2	c	abab1a9c	trial, probe or measurement
+gpu/foamlook-a	c	af785087	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-a2	c	fcb7ee47	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-a3	c	51f4ca92	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-b	c	2a00fd5c	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-b2	c	f4fcb2b9	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-b3	c	df01ccbc	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-c4	c	0e57a426	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-c4f	c	d5a26f85	trial, probe or measurement
+gpu/foamlook-f1	c	81a5ca9c	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-f2	c	3b234305	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-g1	c	76654c7a	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-g1f	c	a9599a92	trial, probe or measurement
+gpu/foamlook-g2	c	74edfd0f	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-g2f	c	9082be65	trial, probe or measurement
+gpu/foamlook-k1	c	821d6af5	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-k1f	c	901654b6	trial, probe or measurement
+gpu/foamlook-k2	c	be18d96c	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-k2f	c	d70e2aa0	trial, probe or measurement
+gpu/foamlook-k3	c	0af646fd	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/foamlook-k3f	c	e55be054	trial, probe or measurement
+gpu/foamlook-mf	c	a3e1d8c1	foam-look builder: film measure build
+gpu/foamlook-mf2	c	0e1949f7	foam-look builder: film measure build
+gpu/foamlook-rp0	c	678f1ea2	trial, probe or measurement
+gpu/foamlook-rp1	c	f641164d	trial, probe or measurement
+gpu/foamlook-rp2	c	299a996b	trial, probe or measurement
+gpu/foamlook-rp2l	c	c9c5adff	trial, probe or measurement
+gpu/foamlook-t37a	c	9515d060	trial, probe or measurement
+gpu/foamlook-t37d1	c	f19b5408	trial, probe or measurement
+gpu/foamlook-t37d2	c	710d1480	trial, probe or measurement
+gpu/foamlook-t37d3	c	84f210ec	trial, probe or measurement
+gpu/foamlook-t37d4	c	35b3060d	trial, probe or measurement
+gpu/foamlook-t37m	c	99f5cda5	trial, probe or measurement
+gpu/grey-meas	c	e7a0a174	sky builder: measurement only
+gpu/hill-h2	c	f40f186a	trial, probe or measurement
+gpu/hill-h3	c	ccae8740	trial, probe or measurement
+gpu/hill-h4	c	100aa355	trial, probe or measurement
+gpu/ids-bohr-main	c	f95530d6	trial, probe or measurement
+gpu/land-meas	c	d5c1b175	sky builder: measurement only
+gpu/light-meas	c	5aa55a75	sky builder: measurement only
+gpu/light-v1	c	2b943c6d	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/light-v1m	c	321eb7e8	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/light-v4	c	e084a3c5	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/light-v4b	c	1e58acab	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/lip-arc-ids	c	5bcf1261	lip builder: part-ID measurement only
+gpu/lip-arc2-ids	c	e4475beb	lip builder: part-ID measurement only
+gpu/lip-c2-lab	c	9b1f5e0a	trial, probe or measurement
+gpu/lip-cf-a	c	15b73195	lip builder: measurement only
+gpu/lip-cf-arc	c	12cf24f7	lip builder: measurement only
+gpu/lip-cf-arc-cav	c	916d7074	lip builder: measurement only
+gpu/lip-cf-arc-cav-ids	c	31d18655	lip builder: measurement only
+gpu/lip-cf-arc-ids	c	c683ab97	lip builder: measurement only
+gpu/lip-cf-arc2	c	4190149e	lip builder: measurement only
+gpu/lip-cf-arc2-ids	c	95c92038	lip builder: measurement only
+gpu/lip-cf-b	c	3efafac1	lip builder: measurement only
+gpu/lip-cf-cav	c	3b39b350	lip builder: measurement only
+gpu/lip-cf-cav-ids	c	853f9cb0	lip builder: measurement only
+gpu/lip-cf-cav2	c	59633dca	lip builder: measurement only
+gpu/lip-cf-cav2-ids	c	540ac33f	lip builder: measurement only
+gpu/lip-cf-clock	c	407ad3df	lip builder: measurement only
+gpu/lip-cf-curtain	c	7910f5fa	lip builder: measurement only
+gpu/lip-cf-curtain-ids	c	39ec24a6	lip builder: measurement only
+gpu/lip-cf-ids	c	cf0a32a4	lip builder: measurement only
+gpu/lip-cf-w	c	0a0b9525	lip builder: measurement only
+gpu/lip-cf-w-ids	c	a8d06532	lip builder: measurement only
+gpu/lip-cf-young-end	c	b1f44bff	lip builder: measurement only
+gpu/lip-clock-ids	c	e136a7cd	lip builder: part-ID measurement only
+gpu/lip-colour-g1	c	aa127ed9	lip-colour force: trials
+gpu/lip-colour-g2	c	57e39428	lip-colour force: trials
+gpu/lip-colour-g3	c	da28c0e5	lip-colour force: trials
+gpu/lip-colour-g4	c	4b9d397a	lip-colour force: trials
+gpu/lip-colour-sea-d1	c	acbb6df5	lip-colour force: trials, never rendered
+gpu/lip-colour-sea-d2	c	270c54c7	lip-colour force: trials, never rendered
+gpu/lip-colour-sea-s1	c	912087d7	lip-colour force: trials
+gpu/lip-colour-sea-s2	c	9551392c	lip-colour force: trials
+gpu/lip-colour-sea-s4	c	ee945239	lip-colour force: trials
+gpu/lip-colour-sea-u1	c	4a2fde6d	lip-colour force: trials, never rendered
+gpu/lip-colour-sea-u2	c	c991b697	lip-colour force: trials, never rendered
+gpu/lip-colour-tube-a	c	ab629b18	tube builder: tint trials, colour settled by fcb09397
+gpu/lip-colour-tube-b	c	da9a484f	tube builder: tint trials, colour settled by fcb09397
+gpu/lip-colour-tube-c	c	f186a930	tube builder: tint trials, colour settled by fcb09397
+gpu/lip-colour-tube-d	c	90a8fb07	tube builder: tint trials, colour settled by fcb09397
+gpu/lip-colour-tube-e1	c	83739f09	tube builder: tint trials, colour settled by fcb09397
+gpu/lip-colour-tube-e2	c	3912b642	tube builder: tint trials, colour settled by fcb09397
+gpu/lip-colour-tube-e3	c	ab511006	tube builder: tint trials, colour settled by fcb09397
+gpu/lip-eg-ids	c	265b37c9	lip builder: part-ID measurement only
+gpu/lip-flight-ids	c	69321dfa	lip builder: part-ID measurement only
+gpu/lip-lab	c	4d94e8f5	trial, probe or measurement
+gpu/lip-lab2	c	9e1511a8	trial, probe or measurement
+gpu/lip-lab3	c	8412a574	superseded by the e3 preview (ffec4d56) and later main
+gpu/lip-m-all-ids	c	d73f627b	lip builder: part-ID measurement only
+gpu/lip-m-ids	c	dbeb304c	lip builder: part-ID measurement only
+gpu/lip-m-peel-ids	c	dfdf3dca	lip builder: part-ID measurement only
+gpu/lip-main-ids3	c	94b7ce8f	lip builder: part-ID measurement only
+gpu/lip-one-r9f-ids	c	94431961	lip builder: part-ID measurement only
+gpu/lip-pane	c	5553b5d7	superseded by the e3 preview (ffec4d56) and later main
+gpu/lip-pane2	c	0f125242	superseded by the e3 preview (ffec4d56) and later main
+gpu/lip-pcs-ids	c	2a1a022a	lip builder: part-ID measurement only
+gpu/lip-shoulder-a-ids	c	8838d2d1	lip builder: part-ID measurement only
+gpu/lip-shoulder-b-ids	c	2b69ccc4	lip builder: part-ID measurement only
+gpu/lip-state-ids	c	0af5e878	lip builder: part-ID measurement only
+gpu/lip-tube	c	2149ae84	superseded by the e3 preview (ffec4d56) and later main
+gpu/lip-tube2	c	38ef3b16	superseded by the e3 preview (ffec4d56) and later main
+gpu/lip-two	c	6a5f655b	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/lip-two-b	c	f93f06ca	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/lip-two-b-ids	c	bae289cb	lip builder: part-ID measurement only
+gpu/lip-two-ids	c	92954f33	lip builder: part-ID measurement only
+gpu/lip-two-main	c	7e6be987	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/lip-two-main2	c	a5810fd4	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/lip-young-end-ids	c	a3e5cf0e	lip builder: part-ID measurement only
+gpu/nearfar-v2	c	2c6fb7f4	trial, probe or measurement
+gpu/peaks	c	d52a1574	superseded by the e3 preview (ffec4d56) and later main
+gpu/peaks-r6	c	760fef83	superseded by the e3 preview (ffec4d56) and later main
+gpu/peaks-r7	c	597b95e4	superseded by the e3 preview (ffec4d56) and later main
+gpu/peaks-r7-lip-tube	c	3344a746	superseded by the e3 preview (ffec4d56) and later main
+gpu/peaks-r7-lip-tube2	c	e3fa837b	superseded by the e3 preview (ffec4d56) and later main
+gpu/perf-live	c	2772b24a	trial, probe or measurement
+gpu/perf-r7e	c	389bb1b8	trial, probe or measurement
+gpu/perf-r7e-v0	c	59aa35b1	trial, probe or measurement
+gpu/perf-r7e-v1	c	34c0b732	trial, probe or measurement
+gpu/perf-r7e-v2	c	1daea780	trial, probe or measurement
+gpu/perf-r7e-v3	c	feffe634	trial, probe or measurement
+gpu/perf-r7e-v4	c	74680ce8	trial, probe or measurement
+gpu/perf-r9	c	6cbc1220	trial, probe or measurement
+gpu/render-r10-nodepth	c	c22fc667	superseded by the e3 preview (ffec4d56) and later main
+gpu/render-r11-meter	c	860f4bb1	superseded by the e3 preview (ffec4d56) and later main
+gpu/revert-main	c	9eb8d193	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/rows-a-r7o	c	a5723256	trial, probe or measurement
+gpu/rows-b-r7o	c	d083d1da	trial, probe or measurement
+gpu/rows-r7o	c	abb3666e	superseded by the e3 preview (ffec4d56) and later main
+gpu/s8-main	c	15185912	shape builder: parked, neutral
+gpu/sea-beads-sweep	c	2573a69c	trial, probe or measurement
+gpu/sea-diag-facetex	c	c85f6dd6	sea builder: diagnosis knobs, delete after the aerial force
+gpu/sea-diag-kept	c	87efe8ce	trial, probe or measurement
+gpu/sea-diag-shore	c	f6f18cab	trial, probe or measurement
+gpu/sea-diag-sweep	c	431649e9	trial, probe or measurement
+gpu/sea-face	c	e3b61cb2	superseded by the e3 preview (ffec4d56) and later main
+gpu/sea-face-chop5	c	33d8ebe4	sea builder: superseded by chop4
+gpu/sea-face-r9	c	c6a63249	superseded by the e3 preview (ffec4d56) and later main
+gpu/sea-face-r9f	c	d7556e61	superseded by the e3 preview (ffec4d56) and later main
+gpu/sea-face-r9f-sweep	c	fe39dc05	trial, probe or measurement
+gpu/sea-r9g	c	657271ec	superseded by the e3 preview (ffec4d56) and later main
+gpu/seam-audit	c	aa055c3b	trial, probe or measurement
+gpu/seam-audit-r7o	c	eaf3f168	trial, probe or measurement
+gpu/shape	c	340e0fb9	superseded by the e3 preview (ffec4d56) and later main
+gpu/shape-bars	c	05b59cf7	superseded by the e3 preview (ffec4d56) and later main
+gpu/shape-bend	c	8f1765c9	superseded by the e3 preview (ffec4d56) and later main
+gpu/shape-unheld	c	161b12ef	superseded by the e3 preview (ffec4d56) and later main
+gpu/ship-r4	c	430da940	trial, probe or measurement
+gpu/ship-r5	c	ac570c64	superseded by the e3 preview (ffec4d56) and later main
+gpu/ship-r6	c	16f6393a	superseded by the e3 preview (ffec4d56) and later main
+gpu/ship-r7a	c	d994293d	superseded by the e3 preview (ffec4d56) and later main
+gpu/ship-r7d-jetfix	c	a7a470b5	superseded by the e3 preview (ffec4d56) and later main
+gpu/ship-r7k	c	bc1f8ec0	trial, probe or measurement
+gpu/shoulder-ease	c	e6ef942b	shape builder: withdrawn, it flattens the face
+gpu/sky-meas	c	d8b387df	sky builder: measurement only
+gpu/spray	c	240c9ac8	superseded by the e3 preview (ffec4d56) and later main
+gpu/spray-r6	c	c118ab25	superseded by the e3 preview (ffec4d56) and later main
+gpu/spray-r7	c	99a7d43f	superseded by the e3 preview (ffec4d56) and later main
+gpu/spray-r9	c	fd38c079	superseded by the e3 preview (ffec4d56) and later main
+gpu/spray-r9-dense	c	d5a8cda3	trial, probe or measurement
+gpu/spray-r9-probe0	c	8f696a61	trial, probe or measurement
+gpu/spray-r9-probe1	c	aa39ea34	trial, probe or measurement
+gpu/spray-r9-probe2	c	ee830dcf	trial, probe or measurement
+gpu/spray-r9d-a09	c	d7112321	trial, probe or measurement
+gpu/spray-r9d-a18	c	3de10c6b	trial, probe or measurement
+gpu/spray-r9d-c60	c	de9c3c8c	trial, probe or measurement
+gpu/spray-r9d-fan	c	2d896457	superseded by the e3 preview (ffec4d56) and later main
+gpu/spray-r9d-flat	c	3bb176c9	trial, probe or measurement
+gpu/spray-r9d-off	c	845bab36	trial, probe or measurement
+gpu/spray-r9d-s12	c	fc7238af	trial, probe or measurement
+gpu/spray-r9d-s60	c	f0912186	trial, probe or measurement
+gpu/spray-r9e	c	8ab27cd5	superseded by the e3 preview (ffec4d56) and later main
+gpu/spray-r9e-d2a-off	c	2bad5948	trial, probe or measurement
+gpu/spray-r9f-k3	c	d6bfc3b0	trial, probe or measurement
+gpu/spray-r9f-off	c	73ff2677	trial, probe or measurement
+gpu/taper-main	c	41f1f9c3	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/tone-full	c	31e47a84	trial, probe or measurement
+gpu/tone-full-r11	c	70670e3f	trial, probe or measurement
+gpu/tube-cutA	c	191ec672	tube builder: superseded
+gpu/tube-cutA-check	c	b1fa7563	tube builder: check build
+gpu/tube-cutB	c	a566fed3	tube builder: superseded
+gpu/tube-cutB-check	c	3f671bf4	tube builder: check build
+gpu/tube-flap-g1	c	d00aeb83	tube builder: flap trials, measurement only
+gpu/tube-flap-g3	c	32de1293	tube builder: flap trials, measurement only
+gpu/tube-flap-g4	c	bf904f3c	tube builder: flap trials, measurement only
+gpu/tube-light-r4	c	79e610dc	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-light-r5	c	858fd42e	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-light-r6	c	a6c8865d	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-light-r7	c	6022ba69	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-light-r7a	c	6e57d6b6	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-light-r7t3	c	6c319ffa	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-light-r8	c	3649cad6	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-light-r8c	c	9ddaad0c	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-open	c	c9d74b13	shoulder force: withdrawn (the tube grows only 4-24 %)
+gpu/tube-open-40	c	2725b6ae	shoulder force: withdrawn (the tube grows only 4-24 %)
+gpu/tube-open-cf	c	c2bef6a4	shoulder force: withdrawn (the tube grows only 4-24 %)
+gpu/tube-open-cf-ids	c	c5e7d105	shoulder force: withdrawn (the tube grows only 4-24 %)
+gpu/tube-r9-barrel	c	08994faf	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9-barrelb	c	788124df	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9-dbg	c	f8600ad3	trial, probe or measurement
+gpu/tube-r9f-barrel	c	c087b264	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9g-barrel	c	3305e5f1	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9h-barrel	c	2fbd84a4	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9h-dbg	c	e3118a82	trial, probe or measurement
+gpu/tube-r9i-barrelb	c	c7d139a4	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9i-dbg	c	a0afe727	trial, probe or measurement
+gpu/tube-r9m-dbg	c	ed9e4fc2	trial, probe or measurement
+gpu/tube-r9o-barrelc2	c	4adbeef0	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9o-barrelc3	c	8a53f05e	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9p-barrelc	c	a5bfe599	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9q-barrelc	c	35d74b56	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9s-barrelc	c	3a286df3	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9t-b-barrelc	c	de926170	trial, probe or measurement
+gpu/tube-r9t-barrelc	c	abfb6377	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9t-dbg	c	4a59af0c	trial, probe or measurement
+gpu/tube-r9t-dbg2	c	45bdf485	trial, probe or measurement
+gpu/tube-r9u-check	c	aeae92d6	tube builder: check build
+gpu/tube-r9u-dbg	c	3b8b06c3	trial, probe or measurement
+gpu/tube-r9w-check	c	eddde061	tube builder: check build
+gpu/tube-r9x	c	b11b9d47	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-r9x-check	c	dc33a887	tube builder: check build
+gpu/tube-r9x-dbg	c	dc0e42a1	trial, probe or measurement
+gpu/tube-r9x-vB	c	d2e9055f	trial, probe or measurement
+gpu/tube-r9x-vC	c	e27f5cd2	trial, probe or measurement
+gpu/tube-r9x-vD	c	f81a09e0	trial, probe or measurement
+gpu/tube-r9x-vE	c	08b9f275	trial, probe or measurement
+gpu/tube-r9x-vF	c	927dbe5c	trial, probe or measurement
+gpu/tube-r9x2-check	c	c49ef695	tube builder: check build
+gpu/tube-r9y	c	142ae95a	tube builder: superseded
+gpu/tube-r9y-check	c	9491607e	tube builder: check build
+gpu/tube-s1-check	c	3e86e247	tube builder: check build
+gpu/tube-s1-dbg-check	c	3d59d2e1	tube builder: check build
+gpu/tube-s2	c	f5fa6948	superseded by the e3 preview (ffec4d56) and later main
+gpu/tube-s2-check	c	fcfa4b2c	tube builder: check build
+gpu/tube-s2e-check	c	fe4d7f41	tube builder: check build
+gpu/tube-s2f	c	7c558efd	tube builder: superseded
+gpu/tube-s2f-check	c	c0ce5c47	tube builder: check build
+gpu/tube-s2g	c	bbc28aa3	trial, probe or measurement
+gpu/tube-s2g-check	c	bdfdd0a7	tube builder: check build
+gpu/tube-s3	c	5399b9d7	tube builder: superseded
+gpu/tube-s3-check	c	cf3f7eb2	tube builder: check build
+gpu/tube-s5	c	736bc0e9	tube builder: superseded by tube-s5m
+gpu/tube-s5-check	c	52a5c1d9	tube builder: check build
+gpu/tube-s5-dbg	c	ab49b7d8	tube builder: debug build
+gpu/tube-s5-dbg2	c	5d3a283b	tube builder: debug build
+gpu/tube-slab-1	c	d7ff24f9	tube builder: slab trial
+gpu/tube-slab-2	c	235753ab	tube builder: slab trial
+gpu/tube-slabcav-1	c	b5a721ce	tube builder: slab trial
+gpu/tube-slabcav-2	c	75461ca2	tube builder: slab trial
+gpu/tube-slabfilm-1	c	4bcafcb0	tube builder: slab trial
+gpu/tube-slabfilm-2	c	732c6b62	tube builder: slab trial
+gpu/tube-slabfilm-main	c	f4c5ffe9	tube builder: slab trial
+gpu/tube-sweep	c	931f9f30	trial, probe or measurement
+gpu/tube-under-a	c	b7a4d09f	tube builder: flap trials, measurement only
+gpu/tube-under-b	c	50e26c04	tube builder: flap trials, measurement only
+gpu/tube-under-c	c	aa6f54ad	tube builder: flap trials, measurement only
+gpu/tube-under-dbg	c	96ca6a0d	tube builder: flap trials, measurement only
+gpu/tube-underfilm-a	c	03d12e62	tube builder: flap trials, measurement only
+gpu/tube-underfilm-b	c	e43c5686	tube builder: flap trials, measurement only
+gpu/tube-underfilm-c	c	4259c692	tube builder: flap trials, measurement only
+gpu/tube-underfilm-dbg	c	20bf03d5	tube builder: flap trials, measurement only
+gpu/ww-base-audit7o	c	eaf3f168	trial, probe or measurement
+gpu/ww-base-r9h	c	5e9a577c	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-body-after	c	2129e542	trial, probe or measurement
+gpu/ww-body-before	c	20368e26	trial, probe or measurement
+gpu/ww-check-new	c	890a6ed5	trial, probe or measurement
+gpu/ww-check-old	c	00790655	trial, probe or measurement
+gpu/ww-dbg-lumps	c	86dd37f6	trial, probe or measurement
+gpu/ww-e3b	c	0c22862d	earlier or parallel candidate, not shipped, not kept by its builder
+gpu/ww-e3b-ids	c	fddf432f	trial, probe or measurement
+gpu/ww-e3b-v1	c	f09c1a90	trial, probe or measurement
+gpu/ww-e3b-v2	c	a5cee0af	trial, probe or measurement
+gpu/ww-e3c-ids	c	d8f59997	trial, probe or measurement
+gpu/ww-edge7m	c	2bd5f0ac	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-edge7m-2	c	f18798f2	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-edge7m-3	c	f7112350	trial, probe or measurement
+gpu/ww-edge7m-w	c	669acc4e	trial, probe or measurement
+gpu/ww-fix	c	540bc4e3	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-fix-r6	c	2b7f1576	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-fur	c	cb9e54d3	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-fur-base	c	3b429990	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-fur2	c	771d43ae	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-l7h-a	c	0bce3783	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-l7h-b	c	b18fcafa	trial, probe or measurement
+gpu/ww-l7h-d	c	c2474904	trial, probe or measurement
+gpu/ww-l7h-e	c	9389a874	trial, probe or measurement
+gpu/ww-l7h-f	c	f479bbec	trial, probe or measurement
+gpu/ww-l7h-g	c	2ae80a08	trial, probe or measurement
+gpu/ww-l7h-h	c	5e33e49c	trial, probe or measurement
+gpu/ww-l7h-i	c	5786bcfc	trial, probe or measurement
+gpu/ww-l7h-k25	c	b2f8c145	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-l7l-e1	c	96b4feda	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-l7l-e4	c	d067b15a	trial, probe or measurement
+gpu/ww-l7m-c2	c	ab7510e1	trial, probe or measurement
+gpu/ww-l7m-teal	c	7f8c3470	trial, probe or measurement
+gpu/ww-lace-b	c	cbe8cad5	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-lobes7h	c	57feffd3	contained in claude/nifty-bohr-jind41-r7k (superseded trial line)
+gpu/ww-onebody7m	c	360cae12	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-outline7m	c	dfaf5ed5	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-outline7m-o2	c	683a5e0d	trial, probe or measurement
+gpu/ww-p-flat	c	6dd89aaf	trial, probe or measurement
+gpu/ww-p-noglow	c	e427625b	trial, probe or measurement
+gpu/ww-p-tex	c	80c01f17	trial, probe or measurement
+gpu/ww-p-unshaded	c	edd50e9c	trial, probe or measurement
+gpu/ww-probe-a	c	a1747fa4	trial, probe or measurement
+gpu/ww-probe-b	c	648dc196	trial, probe or measurement
+gpu/ww-q-noceil	c	0d791efd	trial, probe or measurement
+gpu/ww-q-oldbody	c	263f5fe4	trial, probe or measurement
+gpu/ww-q-sharp	c	98da0f4c	trial, probe or measurement
+gpu/ww-r7	c	5775471f	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9-nodrops	c	7c4c866c	trial, probe or measurement
+gpu/ww-r9-smooth2	c	b414ab5d	trial, probe or measurement
+gpu/ww-r9b	c	cc2f8733	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9b-tex	c	2d0fb814	trial, probe or measurement
+gpu/ww-r9c	c	3fe1dbe8	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9c-tex	c	8d3b24a7	trial, probe or measurement
+gpu/ww-r9d	c	957971ce	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9d-young	c	a9046b98	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9g	c	58575daf	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9h-p-faceslope	c	27e3c99e	trial, probe or measurement
+gpu/ww-r9h-p-foamdbg	c	3d1b01ae	trial, probe or measurement
+gpu/ww-r9h-p-norelief	c	3bc70ef7	trial, probe or measurement
+gpu/ww-r9h-p-noshade	c	508b3530	trial, probe or measurement
+gpu/ww-r9h-tex	c	93fce8b3	trial, probe or measurement
+gpu/ww-r9i	c	304561f9	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9j	c	6e879ac3	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9k	c	d5b118f6	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9l	c	4cacba33	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9m	c	b032929e	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9o	c	8df012cc	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9p	c	bf9c904d	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9q	c	8b7c9901	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9r	c	2bbb0573	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9s	c	b17ca8f8	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9s2	c	dab154c0	trial, probe or measurement
+gpu/ww-r9t	c	81cd6bc8	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9t7g	c	ae1c811b	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9u	c	93df1c67	trial, probe or measurement
+gpu/ww-r9u7g	c	2ec9d2c4	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9v	c	c8598192	trial, probe or measurement
+gpu/ww-r9v7g	c	de3e089f	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9x7g	c	2a7a2538	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9y7g	c	d1a32c97	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-r9z7g	c	f2d1676a	trial, probe or measurement
+gpu/ww-seams7m	c	031711b7	superseded by the e3 preview (ffec4d56) and later main
+gpu/ww-shade-probe	c	0692395a	trial, probe or measurement
+gpu/ww-tall	c	29594a01	trial, probe or measurement
+gpu/zloss-main	c	11fc5e92	earlier or parallel candidate, not shipped, not kept by its builder
+#
+# KEEP (b), 81 branches (not to delete; reason after the tab):
+#   gpu/barrel-ref-cine	209758d3	task force: real barrels (part-ID builds of the reference pass)
+#   gpu/barrel-ref-ids	eee126c9	task force: real barrels (part-ID builds of the reference pass)
+#   gpu/barrel-ref-ids2	4ffbc653	task force: real barrels (part-ID builds of the reference pass)
+#   gpu/cinema-film	d1cb5844	tool: film hooks film=1, ride=1, turn=N (measurement only, never for main)
+#   gpu/early-g	2f809382	first build of early-g-main (cea5e3eb)
+#   gpu/early-g-film	c9559ac3	task force (shape): the early face gathers before the break (early-g-main queued; early-gd-main 1567559f the next step)
+#   gpu/early-g-ids	c3bd3605	task force (shape): the early face gathers before the break (early-g-main queued; early-gd-main 1567559f the next step)
+#   gpu/early-g-main	7341686f	open: the early gather; failed the post-translation loop budget (vertex 73 K in one loop), next step in faults.md A1
+#   gpu/early-g-rise1	24603d52	task force (shape): the early face gathers before the break (early-g-main queued; early-gd-main 1567559f the next step)
+#   gpu/early-g-rise6	3ecf4b5e	task force (shape): the early face gathers before the break (early-g-main queued; early-gd-main 1567559f the next step)
+#   gpu/early-g-rise8	ea422f20	task force (shape): the early face gathers before the break (early-g-main queued; early-gd-main 1567559f the next step)
+#   gpu/early-gather	70750d50	task force (shape): the early face gathers before the break (early-g-main queued; early-gd-main 1567559f the next step)
+#   gpu/early-gd	64e9dfd7	task force (shape): the early face gathers before the break (early-g-main queued; early-gd-main 1567559f the next step)
+#   gpu/early-gd-main	1567559f	task force (shape): the early face gathers before the break (early-g-main queued; early-gd-main 1567559f the next step)
+#   gpu/field-rhythm	680054f4	planned: the rhythm at the foam field's birth (foam builder)
+#   gpu/field-rhythm-trial	1c7a0bd8	planned: the rhythm at the foam field's birth (foam builder)
+#   gpu/foam-along-trial	be4c8cc1	tool: knobs ac, as, af (foam builder)
+#   gpu/foam-front-trial	984c0813	tool: aerial pose knob used by the rhythm check (984c0813)
+#   gpu/foam-ids-trial	39b888ed	tool: parts=1, ly, lf0, lf1, fc, f0, f1, fs (foam builder)
+#   gpu/foam-r9k-trial	50f8bf88	tool: ao, at, rr, dq=12 false colour (foam builder)
+#   gpu/foam-ripe-lip2-trial	5d1def64	tool: ripe (foam builder)
+#   gpu/foam-wallshare-trial	6eed88b3	tool: ws, w0, w1, dq=13 false colour (foam builder)
+#   gpu/foamlook-r1	6b5b83b7	the heap rhythm at .7 (a8601204)
+#   gpu/lip-arc	a2d7bed5	record: curtain arc, no visible change
+#   gpu/lip-arc-cav	626f5869	record: arc + cav2
+#   gpu/lip-arc2	1be5d46e	record: curtain arc v2, no visible change
+#   gpu/lip-cavity	77930b08	record: cav2 plus spill/splash, pixel-identical
+#   gpu/lip-clock	c6cdb1ae	record: negative trial (lip builder)
+#   gpu/lip-colour-h	59bf143e	task force: lip too turquoise
+#   gpu/lip-holes	9beccab7	awaits proof job 007dn: no black holes at the lip's torn edge (9beccab7)
+#   gpu/lip-holes-pose	366191ab	aerial pose build for lip-holes' proof
+#   gpu/lip-m-all	ac8e326e	record (lip builder)
+#   gpu/lip-m-fast	6d6c6d89	record (lip builder)
+#   gpu/lip-m-part	e01796b1	open: landed sheet parts on the water (white plank)
+#   gpu/lip-m-peel	60e60761	record (lip builder)
+#   gpu/lip-peel-b	94e913c6	record: peel-front variant
+#   gpu/lip-peel-c	da2b6c39	record: peel-front variant
+#   gpu/lip-peel2	ec47d454	record: peel-front sheet end, TP2 worse
+#   gpu/lip-rhythm	6092b466	groundwork, kept off main: the rhythm at the lip's landing (6092b466)
+#   gpu/lip-shoulder-a	01d04095	task force: shoulder hole (negative results, kept as a record)
+#   gpu/lip-shoulder-b	b10f210d	task force: shoulder hole (negative results, kept as a record)
+#   gpu/lip-shoulder-c	580636c0	task force: shoulder hole (negative results, kept as a record)
+#   gpu/lip-shoulder-w	5cec25fd	task force: shoulder hole (negative results, kept as a record)
+#   gpu/lip-young-end	4fe16a98	record: negative trial (lip builder)
+#   gpu/main-ids-lip	64cfef0c	tool: part-ID colours, parts=1 (64cfef0c)
+#   gpu/peel-a	45736bd5	task force (shape): peel, not close-out
+#   gpu/peel-a-film	66eab0e7	task force (shape): peel, not close-out
+#   gpu/peel-b	e01b05c2	task force (shape): peel, not close-out
+#   gpu/peel-b-film	fe8b4406	task force (shape): peel, not close-out
+#   gpu/peel-c-base-film	acaf6a89	task force (shape): peel, not close-out
+#   gpu/peel-c-film	989ccba7	task force (shape): peel, not close-out
+#   gpu/peel-c-ship-film	d1f82e16	task force (shape): peel, not close-out
+#   gpu/peel-d	2c42d12d	task force (shape): peel, not close-out
+#   gpu/peel-d-film	319685aa	task force (shape): peel, not close-out
+#   gpu/peel-sections	13614e9b	gated on its own: each section peels from its top (ea25bff7)
+#   gpu/peel-sections-film	c9924ac4	task force (shape): peel, not close-out
+#   gpu/reform-split	37ac7c38	task force: waves that break, stop and break again
+#   gpu/sand	9ee000b8	sand in the wave (4c9b1915, knob sd), foam builder
+#   gpu/sea-diag-backs	10cb73c3	tool: aerial camera pose=pitch,range; backs=, mirror=
+#   gpu/ship3-early-g-main	91230924	lead's rebased ship branches
+#   gpu/shoulder	1238c971	task force: shoulder hole
+#   gpu/shoulder-69	4f5d922b	task force: shoulder hole
+#   gpu/shoulder-69rx	f7379099	task force: shoulder hole
+#   gpu/shoulder-base-film	b6292df7	task force: shoulder hole
+#   gpu/shoulder-ease-film	71c27648	task force: shoulder hole
+#   gpu/shoulder-film	acc01f64	task force: shoulder hole
+#   gpu/shoulder-film-ids	11ece397	task force: shoulder hole
+#   gpu/shoulder-fix-ids	3839b1c7	task force: shoulder hole
+#   gpu/shoulder-fix2-ids	520751bd	task force: shoulder hole
+#   gpu/shoulder-ids	84ce2dc9	task force: shoulder hole
+#   gpu/shoulder-rise	eb98bb21	first build of shoulder-rise-main (10f9e220)
+#   gpu/shoulder-rise-cf	9d5b6fa8	task force: shoulder hole
+#   gpu/shoulder-rise2-cf	40e45f9c	task force: shoulder hole
+#   gpu/shoulder-rise2-cf-ids	295803ed	task force: shoulder hole
+#   gpu/shoulder-rx-film	ce641ada	task force: shoulder hole
+#   gpu/tube-s5m-dbg2	9639df45	debug for the curtain stripes (R entry, G facing, B column), rerun at dpr 3
+#   gpu/tube-slab-dbg	491213da	tube builder: slab debug builds, keep only while someone continues the slab
+#   gpu/tube-slab-dbg2	61d6738f	tube builder: slab debug builds, keep only while someone continues the slab
+#   gpu/tube-slab-dbg3	84527f5e	tube builder: slab debug builds, keep only while someone continues the slab
+#   gpu/tube-slab-dbg4	927094c6	tube builder: slab debug builds, keep only while someone continues the slab
+#   gpu/tube-slab-dbg5	ee19fe3f	tube builder: slab debug builds, keep only while someone continues the slab
