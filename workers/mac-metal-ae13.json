@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:06:33Z",
- "free_gb": 148,
- "gpu_now": 29,
- "gpu_10min": 50,
+ "beat": "2027-01-02T00:07:11Z",
+ "free_gb": 147,
+ "gpu_now": 43,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
@@ -38,8 +38,8 @@
   {
    "id": "000-0005-barrel-ref-main00",
    "since": "2027-01-02T00:04:11Z",
-   "stage": "pictures",
-   "done": 19,
+   "stage": "shaders",
+   "done": 20,
    "total": 20,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "000-2221-lcol-g",
    "since": "2027-01-02T00:05:09Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 94,
    "large": true,
    "exclusive": false
@@ -65,18 +65,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-0005-lip-arc2",
-   "up": 0,
-   "parts": 6
-  },
-  {
-   "id": "000-0-1-2350-shoulder-rise",
-   "up": 20,
-   "parts": 24
-  },
-  {
    "id": "000-0-1-2351-ride-films-after",
-   "up": 1,
+   "up": 2,
    "parts": 5
   },
   {
