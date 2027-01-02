@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T10:24:21Z",
- "disk_free_gb": 119,
+ "updated": "2027-01-02T10:25:00Z",
+ "disk_free_gb": 118,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:24:21Z",
-   "free_gb": 119,
-   "gpu_now": 63,
-   "gpu_10min": 21,
+   "beat": "2027-01-02T10:25:00Z",
+   "free_gb": 118,
+   "gpu_now": 88,
+   "gpu_10min": 22,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-lip-base",
-   "since": "2027-01-02T10:23:54Z",
-   "stage": "pictures",
-   "done": 15,
-   "total": 28,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-films",
    "since": "2027-01-02T10:24:01Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 43,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-wedge-labs",
    "since": "2027-01-02T10:24:01Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -46,8 +36,27 @@
   }
  ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-lip-base",
+   "up": 0,
+   "parts": 2,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T10:24:54Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 60,
+   "ok": 28,
+   "total": 28,
+   "result": "28/28 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "0102-lip-base"
+  },
   {
    "at": "2027-01-02T10:23:30Z",
    "worker": "mac-metal-ae13",
@@ -554,19 +563,6 @@
    "uploaded": true,
    "commit": "ecc9c37d14e06974f167991efa71c106a9d29c15",
    "id": "000-0-1-0025-field-rhythm"
-  },
-  {
-   "at": "2027-01-02T00:35:55Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 38,
-   "ok": 16,
-   "total": 16,
-   "result": "16/16 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "d74a1ea413933360b73363c47f5a102aaac1cb4c",
-   "id": "000-2331-aerial-refs"
   }
  ]
 }
