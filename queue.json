@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:58:21Z",
+ "updated": "2027-01-02T22:58:56Z",
  "disk_free_gb": 147,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:58:21Z",
+   "beat": "2027-01-02T22:58:56Z",
    "free_gb": 147,
-   "gpu_now": 20,
-   "gpu_10min": 49,
+   "gpu_now": 53,
+   "gpu_10min": 50,
    "hold": null
   }
  ],
@@ -48,7 +48,7 @@
    "id": "0102-smooth-fold13",
    "since": "2027-01-02T22:57:33Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 19,
    "total": 28,
    "large": false,
    "exclusive": false,
@@ -63,14 +63,35 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-hook8",
+   "since": "2027-01-02T22:58:21Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
   {
-   "id": "0102-crater-hook8",
+   "id": "0102-white-sink",
    "kind": "pictures",
-   "total": 2,
-   "pictures": 2,
+   "total": 14,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-body-one4",
+   "kind": "pictures",
+   "total": 13,
+   "pictures": 13,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -78,20 +99,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "0102-camera-plate1",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-camera-plate2",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T22:58:15Z",
@@ -102,8 +110,9 @@
    "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "e032a0a7035da0f4e36cb9e6a0dd7f6076647d54",
    "id": "0102-camera-plate2"
   },
   {
@@ -115,8 +124,9 @@
    "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "614985147bf1a5617eaaaae4180cb0695c900f9d",
    "id": "0102-camera-plate1"
   },
   {
