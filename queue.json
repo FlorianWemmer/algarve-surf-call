@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:44:31Z",
+ "updated": "2027-01-02T00:45:17Z",
  "disk_free_gb": 132,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:44:31Z",
+   "beat": "2027-01-02T00:45:17Z",
    "free_gb": 132,
-   "gpu_now": 32,
-   "gpu_10min": 61,
+   "gpu_now": 77,
+   "gpu_10min": 58,
    "hold": null
   }
  ],
@@ -27,7 +27,7 @@
   {
    "id": "000-2335-peel-sections-gate",
    "since": "2027-01-02T00:35:58Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 66,
    "total": 66,
    "large": true,
@@ -38,7 +38,7 @@
    "id": "000-0-1-0048-foamlook-k",
    "since": "2027-01-02T00:38:14Z",
    "stage": "pictures",
-   "done": 124,
+   "done": 126,
    "total": 130,
    "large": true,
    "exclusive": false,
@@ -114,6 +114,17 @@
    "kind": "pictures",
    "total": 96,
    "pictures": 96,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-1-0050-field-rhythm2",
+   "kind": "pictures",
+   "total": 87,
+   "pictures": 87,
    "large": true,
    "exclusive": false,
    "needs": [

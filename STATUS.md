@@ -1,27 +1,28 @@
 # Render farm
 
-Written 2027-01-02 00:44 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:45 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:44 | 132 GB | 32 %, 61 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:45 | 132 GB | 77 %, 58 % | working |
 
 ## Running (6)
 
 - **000-2237-cinema-film-m2235** 21 of 21, commit, since 00:30, mac-metal-ae13
-- **000-2335-peel-sections-gate** 66 of 66 LARGE, pictures, since 00:35, mac-metal-ae13
-- **000-0-1-0048-foamlook-k** 124 of 130 LARGE, pictures, since 00:38, mac-metal-ae13
+- **000-2335-peel-sections-gate** 66 of 66 LARGE, shaders, since 00:35, mac-metal-ae13
+- **000-0-1-0048-foamlook-k** 126 of 130 LARGE, pictures, since 00:38, mac-metal-ae13
 - **000-2345-rise-f2** 21 of 21, shaders, since 00:38, mac-metal-ae13
 - **007dn-holes-proof** 21 of 43, pictures, since 00:40, mac-metal-ae13
 - **000-0045-aerial-split** 36 of 49, pictures, since 00:41, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (5), in order
 
 1. 000-0-0-004308-xl-sea-face-chop4: other
 2. 000-0-1-0042-early-gd: 84 pictures LARGE
 3. 000-0-1-0042-lip-young-end: 43 pictures
 4. 000-0-1-0043-tube-slab: 96 pictures LARGE
+5. 000-0-1-0050-field-rhythm2: 87 pictures LARGE
 
 ## Pictures going up
 
