@@ -1,27 +1,36 @@
 # Render farm
 
-Written 2027-01-02 17:05 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:06 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:05 | 158 GB | 73 %, 42 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:06 | 158 GB | 0 %, 42 % | working |
 
-## Running (1)
+## Running (4)
 
-- **000-0102-veil-time** 22 of 24, pictures, since 16:58, mac-metal-ae13, exclusive
+- **000-0102-strip-64** 0 of 4, pictures, since 17:06, mac-metal-ae13
+- **0102-strip-holes13** 0 of 28, pictures, since 17:06, mac-metal-ae13
+- **0102-closeout-white1** 0 of 16, pictures, since 17:06, mac-metal-ae13
+- **0102-crater-end1** 0 of 5, pictures, since 17:06, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (10), in order
 
-1. 000-0102-strip-64: 2 pictures
-2. 0102-strip-holes13: 26 pictures
-3. 0102-closeout-white1: 8 pictures
-4. 0102-crater-end1: 4 pictures
-5. 0102-closeout-white2: 8 pictures
+1. 000-sealight-tip: 10 pictures
+2. 000-0102-white-thin2: 5 pictures
+3. 000-0102-white-thin1: 10 pictures
+4. 000-0102-white-thin3: 7 pictures
+5. 000-0102-white-edge1: 9 pictures
+6. 0102-camera-dive4: 30 pictures
+7. 0102-sealight-seam2: 40 pictures
+8. 0102-veil-front1: 16 pictures
+9. 0102-closeout-white2: 8 pictures
+10. 0102-camera-dive5: 38 pictures
 
 ## Pictures going up
 
 - 000-0102-strip-63: 0 of 1 parts
+- 000-0102-veil-time: 0 of 6 parts
 - 0102-crater-crumble2: 47 of 57 parts
 - 0102-crater-eyes4: 0 of 54 parts
 - 0102-veil-gate5: 0 of 7 parts
@@ -142,6 +151,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-veil-time | 01-02 17:06 | 7 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 17.5 s | not yet |
 | 000-0102-strip-63 | 01-02 16:58 | 33 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 4.1 s | not yet |
 | 0102-white-big2 | 01-02 16:56 | 70 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s | not yet |
 | 0102-crater-fold1 | 01-02 16:56 | 3 min | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s; check: gpu/0102-one-body-next4 ok | not yet |
@@ -151,4 +161,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-veil-last10 | 01-02 16:56 | 2 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 13.2 s | not yet |
 | 0102-power-strips1 | 01-02 16:55 | 6 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s | not yet |
 | 000-0102-strip-62 | 01-02 16:54 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | yes |
-| 0102-wedge-foam4 | 01-02 16:53 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s | not yet |
