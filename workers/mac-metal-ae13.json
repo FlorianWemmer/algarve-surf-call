@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T19:12:12Z",
+ "beat": "2027-01-02T19:12:52Z",
  "free_gb": 167,
- "gpu_now": 55,
- "gpu_10min": 27,
+ "gpu_now": 59,
+ "gpu_10min": 29,
  "hold": null,
  "running": [
   {
    "id": "000-sealight-cut6",
    "since": "2027-01-02T19:11:01Z",
    "stage": "pictures",
-   "done": 26,
+   "done": 34,
    "total": 35,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-lip-read7",
    "since": "2027-01-02T19:11:01Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 8,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-smooth-rim3",
    "since": "2027-01-02T19:11:08Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 7,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-camera-body2",
    "since": "2027-01-02T19:11:08Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 7,
    "large": false,
    "exclusive": false
@@ -47,6 +47,15 @@
   {
    "id": "0102-white-weld11",
    "since": "2027-01-02T19:11:23Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-pass1",
+   "since": "2027-01-02T19:12:35Z",
    "stage": "pictures",
    "done": 0,
    "total": 5,
