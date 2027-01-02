@@ -1,0 +1,78 @@
+[22:19:42] 26 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-body-reel2
+[22:19:42] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:19:42] start auto-translate-0102-body-sweep-a (translate db8411b1df2a)
+[22:19:42] start auto-translate-0102-body-sweep-f (translate a18eb381f7bb)
+[22:20:35] auto-translate-0102-body-sweep-a: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:20:36] start few-r-arrifana (render db8411b1df2a)
+[22:20:39] start few-r-zavial-beach (render db8411b1df2a)
+[22:20:40] start few-r-ponta-ruiva (render db8411b1df2a)
+[22:20:50] not yet: few-r-arrifana lacks a shader of the guess, taken again
+[22:20:51] start few-r-praia-da-rocha (render db8411b1df2a)
+[22:20:52] not yet: few-r-zavial-beach lacks a shader of the guess, taken again
+[22:20:52] not yet: few-r-ponta-ruiva lacks a shader of the guess, taken again
+[22:20:52] start few-r-amado (render db8411b1df2a)
+[22:20:59] auto-translate-0102-body-sweep-f: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:21:02] not yet: few-r-praia-da-rocha lacks a shader of the guess, taken again
+[22:21:02] start even-r-arrifana (render a18eb381f7bb)
+[22:21:06] auto-translate-0102-body-sweep-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:21:08] not yet: few-r-amado lacks a shader of the guess, taken again
+[22:21:08] start even-r-praia-da-rocha (render a18eb381f7bb)
+[22:21:20] auto-translate-0102-body-sweep-f: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:21:21] not yet: even-r-arrifana lacks a shader of the guess, taken again
+[22:21:22] start even-r-ponta-ruiva (render a18eb381f7bb)
+[22:21:28] taken even-r-praia-da-rocha 20.3s, counts when the translation has its 49 programs
+[22:21:28] done auto-translate-0102-body-sweep-a 62.9s (1/26) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:21:29] start few-r-amado (render db8411b1df2a)
+[22:21:31] done auto-translate-0102-body-sweep-f 38s (2/26) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:21:31] done even-r-praia-da-rocha 20.3s (3/26)
+[22:21:31] a18eb381f7bb: 1 pictures of the guess count
+[22:21:36] taken even-r-ponta-ruiva 14.8s, counts when the translation has its 49 programs
+[22:21:36] done even-r-ponta-ruiva 14.8s (4/26)
+[22:21:36] a18eb381f7bb: 1 pictures of the guess count
+[22:21:36] start few-r-ponta-ruiva (render db8411b1df2a)
+[22:21:44] done few-r-ponta-ruiva 8.2s (5/26)
+[22:21:44] start few-r-zavial-beach (render db8411b1df2a)
+[22:21:47] done few-r-amado 17.9s (6/26)
+[22:21:47] start few-r-arrifana (render db8411b1df2a)
+[22:21:53] done few-r-zavial-beach 8.5s (7/26)
+[22:21:53] start few-r-cordoama (render db8411b1df2a)
+[22:21:56] done few-r-arrifana 9s (8/26)
+[22:21:56] start few-r-arrifana-point (render db8411b1df2a)
+[22:21:59] start few-r-praia-da-rocha (render db8411b1df2a)
+[22:22:01] done few-r-cordoama 7.7s (9/26)
+[22:22:01] start few-r-bordeira (render db8411b1df2a)
+[22:22:02] done few-r-arrifana-point 6.7s (10/26)
+[22:22:02] start few-r-beliche (render db8411b1df2a)
+[22:22:07] done few-r-bordeira 6.2s (11/26)
+[22:22:07] start few-r-vale-figueira (render db8411b1df2a)
+[22:22:08] done few-r-beliche 6.1s (12/26)
+[22:22:08] start few-r-tonel (render db8411b1df2a)
+[22:22:12] done few-r-praia-da-rocha 12.7s (13/26)
+[22:22:12] start few-r-castelejo (render db8411b1df2a)
+[22:22:12] done few-r-vale-figueira 5.1s (14/26)
+[22:22:12] start even-r-amado (render a18eb381f7bb)
+[22:22:16] done few-r-tonel 7.5s (15/26)
+[22:22:16] start even-r-cordoama (render a18eb381f7bb)
+[22:22:19] start even-r-arrifana (render a18eb381f7bb)
+[22:22:19] done few-r-castelejo 7.2s (16/26)
+[22:22:19] start even-r-arrifana-point (render a18eb381f7bb)
+[22:22:21] done even-r-amado 9.3s (17/26)
+[22:22:21] start even-r-bordeira (render a18eb381f7bb)
+[22:22:25] done even-r-cordoama 8.5s (18/26)
+[22:22:25] start even-r-beliche (render a18eb381f7bb)
+[22:22:27] done even-r-arrifana-point 7.5s (19/26)
+[22:22:27] start even-r-vale-figueira (render a18eb381f7bb)
+[22:22:30] done even-r-bordeira 8.7s (20/26)
+[22:22:30] start even-r-tonel (render a18eb381f7bb)
+[22:22:33] start even-r-zavial-beach (render a18eb381f7bb)
+[22:22:35] done even-r-beliche 10.8s (21/26)
+[22:22:35] start even-r-castelejo (render a18eb381f7bb)
+[22:22:37] done even-r-vale-figueira 10s (22/26)
+[22:22:41] done even-r-tonel 10.6s (23/26)
+[22:22:45] done even-r-castelejo 9.5s (24/26)
+[22:22:48] done even-r-arrifana 29.4s (25/26)
+[22:22:59] done even-r-zavial-beach 25.7s (26/26)
+[22:23:10] metrics.js: 24 pictures in 8.81 s: /Users/flo/surf-gpu-work/out/0102-body-reel2/metrics.json
+[22:23:33] sheet.js: sheets in 21.5 s
+[22:23:33] films: every tenth frame kept, 72 removed
+[22:23:33] 26 of 26 ok in 233 s: /Users/flo/surf-gpu-work/out/0102-body-reel2/results.json
