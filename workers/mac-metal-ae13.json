@@ -2,18 +2,45 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:46:16Z",
- "free_gb": 113,
- "gpu_now": 5,
- "gpu_10min": 47,
+ "beat": "2027-01-02T10:46:50Z",
+ "free_gb": 112,
+ "gpu_now": 61,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
    "id": "0102-foam-try2",
    "since": "2027-01-02T10:46:08Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 10,
    "total": 41,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-end1",
+   "since": "2027-01-02T10:46:16Z",
+   "stage": "pictures",
+   "done": 9,
+   "total": 78,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-labs3",
+   "since": "2027-01-02T10:46:16Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 110,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-foam-try2b",
+   "since": "2027-01-02T10:46:34Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 28,
    "large": false,
    "exclusive": false
   }
@@ -21,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-wedge-films",
-   "up": 64,
+   "up": 87,
    "parts": 88
   },
   {
