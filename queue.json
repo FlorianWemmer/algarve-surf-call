@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T00:29:20Z",
+ "updated": "2027-01-02T00:30:09Z",
  "disk_free_gb": 140,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:29:20Z",
+   "beat": "2027-01-02T00:30:09Z",
    "free_gb": 140,
-   "gpu_now": 11,
+   "gpu_now": 86,
    "gpu_10min": 58,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-0-1-0022-foamlook-t37diag",
-   "since": "2027-01-02T00:22:36Z",
-   "stage": "shaders",
-   "done": 9,
-   "total": 9,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "000-0-1-0025-field-rhythm",
    "since": "2027-01-02T00:24:43Z",
@@ -68,9 +58,19 @@
    "id": "000-0026-aerial-ship",
    "since": "2027-01-02T00:28:33Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 73,
    "total": 87,
    "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-0004-tube-slabdbg3",
+   "since": "2027-01-02T00:30:09Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 1,
+   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
@@ -168,12 +168,30 @@
  "uploading": [
   {
    "id": "000-2236-cinema-barrels-m2235",
-   "up": 15,
+   "up": 29,
    "parts": 79,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-0022-foamlook-t37diag",
+   "up": 0,
+   "parts": 16,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T00:30:06Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 451,
+   "ok": 9,
+   "total": 9,
+   "result": "9/9 ok, JOBS 6, adapter apple/metal-3, render mean 45.7 s",
+   "failed": null,
+   "parts": 16,
+   "uploaded": false,
+   "id": "000-0-1-0022-foamlook-t37diag"
+  },
   {
    "at": "2027-01-02T00:28:30Z",
    "worker": "mac-metal-ae13",
@@ -679,19 +697,6 @@
    "uploaded": true,
    "commit": "528959b74fc97b1d69b885138c561cd8afd82af7",
    "id": "000-0-0-233720-xl-ride-grade-m"
-  },
-  {
-   "at": "2027-01-01T23:43:41Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 802,
-   "ok": 66,
-   "total": 66,
-   "result": "66/66 ok, JOBS 6, adapter apple/metal-3, render mean 9.0 s",
-   "failed": null,
-   "parts": 78,
-   "uploaded": true,
-   "commit": "1d8fd82ec9465c72bba1194ad89b9d44e73472b6",
-   "id": "000-0-1-2318-peel-c-gate"
   }
  ]
 }
