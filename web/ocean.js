@@ -3567,7 +3567,7 @@ void main(){
   vec3 c=waterSeen(inner,bounce,fresnel);
 #ifndef JET
   // Keeps a face from turning black: about half the light of the level water before it, less into the sun.
-  float floorWeight=faceShare;
+  float floorWeight=max(faceShare,walled);      // also where the water mirrors the face
   if (floorWeight>0.) {
     vec2 ashore=(cameraPosition-world).xz;
     vec3 fromFront=normalize(vec3(ashore,0.).xzy*max(.2,1.-H/max(length(ashore),1.e-3))+vec3(0.,max(.01,cameraPosition.y+.2*H),0.));
