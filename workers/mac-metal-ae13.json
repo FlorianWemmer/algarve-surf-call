@@ -2,25 +2,25 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:46:20Z",
- "free_gb": 181,
- "gpu_now": 3,
- "gpu_10min": 53,
+ "beat": "2027-01-02T12:46:53Z",
+ "free_gb": 180,
+ "gpu_now": 33,
+ "gpu_10min": 52,
  "hold": null,
  "running": [
   {
    "id": "0102-closeout-survey5",
    "since": "2027-01-02T12:46:18Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 2,
+   "stage": "pictures",
+   "done": 3,
+   "total": 3,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-foam-now-films",
    "since": "2027-01-02T12:46:18Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 11,
    "large": false,
@@ -29,7 +29,7 @@
   {
    "id": "0102-foam-now-stills",
    "since": "2027-01-02T12:46:18Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 14,
    "large": false,
@@ -38,7 +38,7 @@
   {
    "id": "0102-foam-through1",
    "since": "2027-01-02T12:46:18Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 11,
    "large": false,
@@ -47,8 +47,8 @@
   {
    "id": "0102-sealight-q1",
    "since": "2027-01-02T12:46:18Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -57,7 +57,7 @@
  "uploading": [
   {
    "id": "0102-critic-side",
-   "up": 8,
+   "up": 15,
    "parts": 58
   },
   {

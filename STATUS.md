@@ -5,15 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:46 | 181 GB | 3 %, 53 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:46 | 180 GB | 33 %, 52 % | working |
 
 ## Running (5)
 
-- **0102-closeout-survey5** 0 of 2, prepare, since 12:46, mac-metal-ae13
-- **0102-foam-now-films** 0 of 11, prepare, since 12:46, mac-metal-ae13
-- **0102-foam-now-stills** 0 of 14, prepare, since 12:46, mac-metal-ae13
-- **0102-foam-through1** 0 of 11, prepare, since 12:46, mac-metal-ae13
-- **0102-sealight-q1** 0 of 5, prepare, since 12:46, mac-metal-ae13
+- **0102-closeout-survey5** 3 of 3, pictures, since 12:46, mac-metal-ae13
+- **0102-foam-now-films** 0 of 11, pictures, since 12:46, mac-metal-ae13
+- **0102-foam-now-stills** 0 of 14, pictures, since 12:46, mac-metal-ae13
+- **0102-foam-through1** 0 of 11, pictures, since 12:46, mac-metal-ae13
+- **0102-sealight-q1** 5 of 5, pictures, since 12:46, mac-metal-ae13
 
 ## Waiting (5), in order
 
@@ -25,7 +25,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-critic-side: 8 of 58 parts
+- 0102-critic-side: 15 of 58 parts
 - 0102-camera-wave2: 0 of 14 parts
 - 0102-foam-edge-gate3: 0 of 8 parts
 - 0102-closeout-above5: 0 of 39 parts
