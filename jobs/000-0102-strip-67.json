@@ -1,0 +1,53 @@
+{
+ "note": "Strip: the patch at Zavial from the beach, on next5, before and after",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t8",
+   "build": "origin/gpu/0102-one-strip-joint8-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t5",
+   "build": "origin/gpu/0102-one-body-meas5",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-joint8-meas",
+   "name": "zb-new",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/zb-new.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas5",
+   "name": "zb-old",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/zb-old.png"
+  }
+ ]
+}
