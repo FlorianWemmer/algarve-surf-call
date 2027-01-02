@@ -1,24 +1,25 @@
 # Render farm
 
-Written 2027-01-02 21:13 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 21:14 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:13 | 161 GB | 26 %, 35 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:14 | 160 GB | 22 %, 36 % | working |
 
 ## Running (5)
 
 - **0102-camera-trial1** 31 of 31, shaders, since 21:09, mac-metal-ae13
-- **0102-white-sway** 0 of 12, pictures, since 21:13, mac-metal-ae13
-- **0102-smooth-fold1** 0 of 10, pictures, since 21:13, mac-metal-ae13
+- **0102-white-sway** 3 of 12, pictures, since 21:13, mac-metal-ae13
+- **0102-smooth-fold1** 2 of 10, pictures, since 21:13, mac-metal-ae13
 - **0102-veil-final1** 0 of 28, pictures, since 21:13, mac-metal-ae13
 - **0102-crater-bedlow7** 0 of 10, pictures, since 21:13, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (3), in order
 
-1. 0102-veil-check20: check
-2. 0102-white-check10: check
+1. 000-0102-strip-133: 7 pictures
+2. 0102-veil-check20: check
+3. 0102-white-check10: check
 
 ## Pictures going up
 

@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:13:36Z",
- "free_gb": 161,
- "gpu_now": 26,
- "gpu_10min": 35,
+ "beat": "2027-01-02T21:14:10Z",
+ "free_gb": 160,
+ "gpu_now": 22,
+ "gpu_10min": 36,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-white-sway",
    "since": "2027-01-02T21:13:08Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-smooth-fold1",
    "since": "2027-01-02T21:13:08Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 10,
    "large": false,
    "exclusive": false
