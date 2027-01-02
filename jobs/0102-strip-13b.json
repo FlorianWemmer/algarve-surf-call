@@ -1,0 +1,74 @@
+{
+ "note": "The same with the painted white, and with the columns that follow the camera",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trl",
+   "build": "origin/gpu/0102-one-strip-lanes-meas",
+   "keep": true
+  },
+  {
+   "name": "white-70",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.25,
+   "out": "white-70.png"
+  },
+  {
+   "name": "white-84",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.74,
+   "out": "white-84.png"
+  },
+  {
+   "name": "white-91",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.985,
+   "out": "white-91.png"
+  },
+  {
+   "name": "lanes-70",
+   "build": "origin/gpu/0102-one-strip-lanes-meas",
+   "route": "arrifana?h=11&life=1&eye=side&white=0",
+   "clock": "2026-12-31T11:00",
+   "at": 1.25,
+   "out": "lanes-70.png"
+  },
+  {
+   "name": "lanes-84",
+   "build": "origin/gpu/0102-one-strip-lanes-meas",
+   "route": "arrifana?h=11&life=1&eye=side&white=0",
+   "clock": "2026-12-31T11:00",
+   "at": 1.74,
+   "out": "lanes-84.png"
+  },
+  {
+   "name": "lanes-tonel",
+   "build": "origin/gpu/0102-one-strip-lanes-meas",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.6,
+   "out": "lanes-tonel.png"
+  },
+  {
+   "name": "tonel",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.6,
+   "out": "tonel.png"
+  }
+ ]
+}
