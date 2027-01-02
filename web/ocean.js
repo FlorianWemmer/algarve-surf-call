@@ -2301,6 +2301,7 @@ varying vec4 spilled;
 // In the breaking wave: share of the sky it hides, share of the mirror it fills, metres of water under this place, metres along
 // the curve to the lip's edge (below 0: on the underside).
 varying vec4 tube;
+varying float showing;
 // Phase the shelf adds beyond 65 m. Must follow the same path as unfolded().
 float shelfPhase(float x,float d,float bow){
   if(d<=65.) return 0.;
@@ -2455,7 +2456,7 @@ void main() {
   vec3 upright=cross(dz,dx);
   float steepness=dot(upright,upright);
   swellNormal = steepness>1.e-16 ? upright*inversesqrt(steepness) : vec3(0.,1.,0.);
-  tube=vec4(0.,0.,9.,99.);
+  tube=vec4(0.,0.,9.,99.); showing=texelFetch(outlineNet,ivec2(63,0),0).b;
   if(own){
     vec4 shadow=lightAcross(row,weightAcross);
     vec3 mirrored=reflect(normalize(world-cameraPosition),swellNormal);
@@ -3960,6 +3961,7 @@ varying vec3 rest, swellNormal, follows;
 // tube: x share of the sky that lip and wall hide, y share of the mirror they fill, z metres of water under this place, w metres to the lip's
 // edge along the curve, below 0 on its underside.
 varying vec4 tube;
+varying float showing;
 #else
 varying vec3 jetNormal;
 const vec4 tube=vec4(0.,0.,9.,99.);
@@ -4943,6 +4945,8 @@ void main(){
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
 #ifndef JET
+  { int show=int(showing+.5); float old=-follows.x-4., own_=step(1.4,-follows.x)*step(-7.9,follows.x);
+    if(show>0) gl_FragColor=vec4(show==1 ? vec3(lipThin) : show==2 ? mix(vec3(.3),tube.w>=0. ? vec3(1.,.5*fract(2.*tube.w),0.) : vec3(0.,.5*fract(-2.*tube.w),1.),own_) : show==3 ? mix(vec3(.3),old<1. ? vec3(old,.5*old,0.) : vec3(0.,old-.9,.2),own_) : show==4 ? .5+.5*swellNormal : show==5 ? vec3(fract(2.*rest.x),own_,.3) : show==6 ? mix(vec3(.3),vec3(1.,follows.y,0.),own_) : show==9 ? vec3(fract(follows.z),fract(.1*follows.z),own_) : show==7 ? vec3(tube.x,own_*.3,0.) : vec3(.15*min(9.,tube.z)),1.); }
   // At the horizon the middle of a pixel can lie past the edge of the sea. Its place comes out far too distant or behind the camera.
   float inFront=dot(cameraPosition-world,vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
   if(inFront<0. || inFront>5.e4) gl_FragColor=vec4(farLight(inFront<0. ? v : -v)*sceneTint[0],1.);
