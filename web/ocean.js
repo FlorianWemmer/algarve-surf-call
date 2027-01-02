@@ -4072,19 +4072,16 @@ void main(){
       c=mix(c,bubblesRGB*(.80+.2*torn.z),torn.x);
     }
   }
-  // The falling lip turns milky toward its edge, in streaks along its fall, and ends in threads of uneven length. In the landed
-  // one the white of the splash takes over. Texture sizes are set by hand, so it may branch.
+  // The falling lip turns milky toward its edge, over an uneven width and in faint streaks along its fall. In the landed one the
+  // white of the splash takes over. Texture sizes are set by hand, so it may branch.
   float since=-follows.x-4., falls=smoothstep(.3,.95,since)*(1.-smoothstep(1.05,1.5,since)), rimAt=toTip/max(.5,H);
-  if(rimAt<.6 && follows.y*falls>.01){
+  if(rimAt<.8 && follows.y*falls>.01){
     float rimPixel=max(length(dFdx(world)),length(dFdy(world))), along=rest.x;
     float lobes=.6*grainAt(vec2(1.1*along,7.5),1.1*rimPixel)+.4*grainAt(vec2(4.3*along,19.5),4.3*rimPixel);
-    vec3 threads=vec3(grainAt(vec2(11.*along,1.1*tube.w),11.*rimPixel),grainAt(vec2(27.*along,2.3*tube.w+5.),27.*rimPixel),grainAt(vec2(61.*along,6.*tube.w+11.),61.*rimPixel));
-    // Both sides of the sheet end at the same place, so the cut asks for the place along the crest alone.
-    float ends=.6*grainAt(vec2(15.*along,31.5),15.*rimPixel)+.4*grainAt(vec2(37.*along,43.5),37.*rimPixel);
-    if(rimAt<.05*falls*smoothstep(.45,.7,ends)*(1.-smoothstep(.02,.05,rimPixel))) discard;
-    float milk=exp(-rimAt/mix(.03,.16,smoothstep(.35,.7,lobes)));
+    float threads=.34*grainAt(vec2(9.*along,1.8*tube.w),9.*rimPixel)+.33*grainAt(vec2(23.*along,4.6*tube.w+5.),23.*rimPixel)+.33*grainAt(vec2(47.*along,16.*tube.w+11.),47.*rimPixel);
+    float milk=.45*exp(-rimAt/mix(.06,.20,smoothstep(.35,.7,lobes)))+.9*exp(-rimAt/mix(.006,.03,smoothstep(.4,.7,lobes)));
     vec3 rimRGB=.95*foamLight(vec3(0.,1.,0.),sunDir,directSun,foamSun(directSun,shade,1.),1.);
-    c=mix(c,rimRGB,foamHides(falls*milk*(.10+1.1*dot(smoothstep(vec3(.42),vec3(.78),threads),vec3(.4,.35,.25)))));
+    c=mix(c,rimRGB,foamHides(falls*milk*(.25+1.5*smoothstep(.3,.75,threads))));
   }
 #endif
   c*=1.-.03*diffuseShade;
