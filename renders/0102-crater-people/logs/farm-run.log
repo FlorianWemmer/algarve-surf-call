@@ -1,0 +1,47 @@
+[20:35:23] 10 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-people
+[20:35:23] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:35:23] start auto-translate-1024ffa8cd6c (translate 1024ffa8cd6c)
+[20:35:23] start auto-translate-d81339f2147e (translate d81339f2147e)
+[20:35:26] auto-translate-d81339f2147e: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:35:26] start light-6 (render d81339f2147e)
+[20:35:26] start light-10 (render d81339f2147e)
+[20:35:26] start light-14 (render d81339f2147e)
+[20:35:28] start light-10bare (render d81339f2147e)
+[20:35:36] not yet: light-14 lacks a shader of the guess, taken again
+[20:35:36] not yet: light-10 lacks a shader of the guess, taken again
+[20:35:36] auto-translate-d81339f2147e: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:35:37] not yet: light-6 lacks a shader of the guess, taken again
+[20:35:38] auto-translate-1024ffa8cd6c: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:35:38] taken light-10bare 10.7s, counts when the translation has its 44 programs
+[20:35:38] start wait-10 (render 1024ffa8cd6c)
+[20:35:42] not yet: wait-10 lacks a shader of the guess, taken again
+[20:35:46] start wait-6 (render 1024ffa8cd6c)
+[20:35:50] start light-6 (render d81339f2147e)
+[20:35:50] done auto-translate-d81339f2147e 27s (1/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:35:50] done light-10bare 10.7s (2/10)
+[20:35:50] d81339f2147e: 1 pictures of the guess count
+[20:35:53] start light-10 (render d81339f2147e)
+[20:35:56] not yet: wait-6 lacks a shader of the guess, taken again
+[20:35:57] start light-14 (render d81339f2147e)
+[20:36:02] taken light-6 12.3s, counts when the translation has its 44 programs
+[20:36:02] done light-6 12.3s (3/10)
+[20:36:02] d81339f2147e: 1 pictures of the guess count
+[20:36:04] done light-10 11.9s (4/10)
+[20:36:09] done light-14 12.4s (5/10)
+[20:36:18] auto-translate-1024ffa8cd6c: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:36:23] start wait-6 (render 1024ffa8cd6c)
+[20:36:30] start wait-10 (render 1024ffa8cd6c)
+[20:36:31] done auto-translate-1024ffa8cd6c 58.7s (6/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:36:35] taken wait-6 12s, counts when the translation has its 45 programs
+[20:36:35] done wait-6 12s (7/10)
+[20:36:35] 1024ffa8cd6c: 1 pictures of the guess count
+[20:36:41] taken wait-10 11.4s, counts when the translation has its 45 programs
+[20:36:41] done wait-10 11.4s (8/10)
+[20:36:41] 1024ffa8cd6c: 1 pictures of the guess count
+[20:36:42] start wait-14 (render 1024ffa8cd6c)
+[20:36:50] done wait-14 8.7s (9/10)
+[20:37:38] start wait-10bare (render 1024ffa8cd6c)
+[20:37:47] done wait-10bare 8.9s (10/10)
+[20:37:54] metrics.js: 8 pictures in 4.7 s: /Users/flo/surf-gpu-work/out/0102-crater-people/metrics.json
+[20:38:05] sheet.js: sheets in 8.8 s
+[20:38:05] 10 of 10 ok in 162 s: /Users/flo/surf-gpu-work/out/0102-crater-people/results.json
