@@ -1,0 +1,37 @@
+{
+ "note": "power: the second break of wave 92 at Zavial point",
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "name": "base-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": true
+   },
+   "out": "base/zavial.png",
+   "build": "7c88df7d5b33addea8e8f6f6c60a2118590b569b"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "name": "mine-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": true
+   },
+   "out": "mine/zavial.png",
+   "build": "origin/gpu/0102-power-strips"
+  }
+ ]
+}
