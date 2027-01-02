@@ -1,0 +1,37 @@
+{
+ "gate": true,
+ "ok": true,
+ "builds": [
+  {
+   "build": "9d0c155057cf",
+   "commit": "9d0c155057cf015b686e17d6cbaeee8b0eda6d09",
+   "ok": true,
+   "checks": {
+    "facts": {
+     "ok": true,
+     "seconds": 4.9
+    },
+    "engine": {
+     "ok": true,
+     "seconds": 7.5
+    },
+    "people": {
+     "ok": true,
+     "seconds": 13.2
+    },
+    "ocean": {
+     "ok": true,
+     "seconds": 71.8
+    },
+    "page": {
+     "ok": true,
+     "seconds": 72.9
+    }
+   },
+   "lines": [],
+   "forecast": "2027-01-02T19:18:28Z",
+   "rebuild_s": 3.3,
+   "seconds": 90.4
+  }
+ ]
+}
