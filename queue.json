@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:20:54Z",
- "disk_free_gb": 193,
+ "updated": "2027-01-02T12:21:29Z",
+ "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:20:54Z",
-   "free_gb": 193,
-   "gpu_now": 28,
-   "gpu_10min": 40,
+   "beat": "2027-01-02T12:21:29Z",
+   "free_gb": 192,
+   "gpu_now": 61,
+   "gpu_10min": 43,
    "hold": null
   }
  ],
@@ -17,29 +17,9 @@
   {
    "id": "0102-closeout-gate4",
    "since": "2027-01-02T12:18:39Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 61,
    "total": 61,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-ridge2",
-   "since": "2027-01-02T12:18:41Z",
-   "stage": "commit",
-   "done": 6,
-   "total": 6,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-critic-probe",
-   "since": "2027-01-02T12:18:42Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,25 +28,34 @@
    "id": "0102-closeout-reel",
    "since": "2027-01-02T12:20:45Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-wave1",
+   "since": "2027-01-02T12:20:59Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 24,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-wavecheck4",
+   "since": "2027-01-02T12:20:59Z",
+   "stage": "wavecheck",
+   "done": 0,
+   "total": 0,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-closeout-wavecheck4",
-   "kind": "wavecheck",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-closeout-wavecheck4base",
    "kind": "wavecheck",
@@ -112,6 +101,17 @@
    ]
   },
   {
+   "id": "0102-foam-edge-mask",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-lip-day-film",
    "kind": "pictures",
    "total": 67,
@@ -148,7 +148,7 @@
  "uploading": [
   {
    "id": "0102-closeout-above4",
-   "up": 5,
+   "up": 19,
    "parts": 39,
    "worker": "mac-metal-ae13"
   },
@@ -157,9 +157,45 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-critic-probe",
+   "up": 0,
+   "parts": 22,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-ridge2",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T12:20:55Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 134,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-crater-ridge2"
+  },
+  {
+   "at": "2027-01-02T12:20:54Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 132,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s",
+   "failed": null,
+   "parts": 22,
+   "uploaded": false,
+   "id": "0102-critic-probe"
+  },
   {
    "at": "2027-01-02T12:20:41Z",
    "worker": "mac-metal-ae13",
@@ -651,32 +687,6 @@
    "uploaded": true,
    "commit": "c8823b7f156b19970376cf846ab6af0680188a05",
    "id": "0102-crater-face"
-  },
-  {
-   "at": "2027-01-02T11:57:06Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 303,
-   "ok": 24,
-   "total": 24,
-   "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 16.6 s",
-   "failed": null,
-   "parts": 56,
-   "uploaded": true,
-   "commit": "67b6e1165aaecb807e4e62df8e3ecd229d423cde",
-   "id": "0102-camera-try7"
-  },
-  {
-   "at": "2027-01-02T11:55:42Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 175,
-   "ok": 18,
-   "total": 18,
-   "result": "18/18 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "5ced435be708aa575c6c0443e1e945b5fbf951bb",
-   "id": "0102-sealight-try6"
   }
  ]
 }
