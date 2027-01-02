@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:46 | 150 GB | 71 %, 29 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:46 | 151 GB | 71 %, 29 % | working |
 
 ## Running (3)
 
-- **0102-veil-edge3** 2 of 6, pictures, since 22:44, mac-metal-ae13
-- **000-0102-strip-157** 2 of 9, pictures, since 22:44, mac-metal-ae13
-- **0102-closeout-fade** 2 of 8, pictures, since 22:45, mac-metal-ae13
+- **000-0102-strip-157** 9 of 9, pictures, since 22:44, mac-metal-ae13
+- **0102-closeout-fade** 6 of 8, pictures, since 22:45, mac-metal-ae13
+- **0102-crater-check-0396cfdd** 0 of 1, pictures, since 22:46, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -25,6 +25,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-edge3 | 01-02 22:46 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s | numbers, pictures here |
 | 0102-veil-edge2 | 01-02 22:45 | 66 s | 15/15 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s | numbers, pictures here |
 | 0102-veil-check26 | 01-02 22:44 | 65 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crestedge ok | yes |
 | 000-0102-strip-156 | 01-02 22:44 | 41 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | numbers, pictures here |
@@ -34,4 +35,3 @@ All up.
 | 0102-veil-edge1 | 01-02 22:42 | 3 min | 45/45 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | numbers, pictures here |
 | 000-0102-strip-154 | 01-02 22:42 | 6 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 8.2 s | numbers, pictures here |
 | 0102-crater-dots2 | 01-02 22:41 | 2 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.2 s | numbers, pictures here |
-| 0102-crater-dots1 | 01-02 22:39 | 59 s | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | numbers, pictures here |
