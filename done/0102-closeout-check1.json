@@ -7,5 +7,6 @@
  "result": "1/1 ok, JOBS 6, adapter ?/?; check: gpu/0102-closeout ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "316025558a43a106f0d14c0c6c5f17fa4cd52579"
 }
