@@ -5,14 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:23 | 156 GB | 26 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:23 | 156 GB | 26 %, 39 % | working |
 
-## Running (4)
+## Running (3)
 
-- **0102-white-five1** 8 of 19, pictures, since 17:21, mac-metal-ae13
-- **0102-veil-front3** 8 of 9, pictures, since 17:21, mac-metal-ae13
-- **000-0102-strip-69** 2 of 4, pictures, since 17:22, mac-metal-ae13
-- **0102-sealight-edge-check** 0 of 1, prepare, since 17:23, mac-metal-ae13
+- **0102-white-five1** 19 of 19, pictures, since 17:21, mac-metal-ae13
+- **000-0102-strip-69** 4 of 4, pictures, since 17:22, mac-metal-ae13
+- **0102-sealight-edge-check** 0 of 1, pictures, since 17:23, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -20,8 +19,7 @@ Nothing.
 
 ## Pictures going up
 
-- 000-sealight-edge3: 0 of 2 parts
-- 0102-veil-real7: 3 of 63 parts
+- 0102-veil-real7: 25 of 63 parts
 - 0102-one-white18: 0 of 25 parts
 - 0102-strip-check1: 0 of 1 parts
 - 0102-strip-film4: 0 of 24 parts
@@ -122,19 +120,20 @@ Nothing.
 - 0102-smooth-foot3: 0 of 1 parts
 - 0102-crater-next5: 0 of 8 parts
 - 0102-camera-dive7: 0 of 12 parts
+- 0102-veil-front3: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-front3 | 01-02 17:23 | 87 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s | not yet |
 | 0102-camera-dive7 | 01-02 17:22 | 77 s | 38/38 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s | not yet |
 | 0102-crater-next5 | 01-02 17:22 | 4 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 17.6 s; check: gpu/0102-one-body-next5 ok | not yet |
-| 000-sealight-edge3 | 01-02 17:21 | 47 s | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | not yet |
+| 000-sealight-edge3 | 01-02 17:21 | 47 s | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | yes |
 | 000-0102-strip-68 | 01-02 17:21 | 59 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 6.3 s | yes |
 | 0102-smooth-foot3 | 01-02 17:21 | 3 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-smooth-foot-next ok | not yet |
 | 0102-white-closed1 | 01-02 17:21 | 103 s | 15/15 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | not yet |
 | 0102-camera-dive6 | 01-02 17:21 | 57 s | 30/30 ok, JOBS 5, adapter apple/metal-3, render mean 6.2 s | not yet |
 | 0102-veil-front2 | 01-02 17:20 | 37 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s | not yet |
 | 0102-closeout-white4 | 01-02 17:19 | 76 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 12.8 s | not yet |
-| 000-0102-strip-67 | 01-02 17:19 | 73 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | yes |

@@ -2,27 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:23:03Z",
+ "beat": "2027-01-02T17:23:37Z",
  "free_gb": 156,
  "gpu_now": 26,
- "gpu_10min": 38,
+ "gpu_10min": 39,
  "hold": null,
  "running": [
   {
    "id": "0102-white-five1",
    "since": "2027-01-02T17:21:31Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 19,
    "total": 19,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-front3",
-   "since": "2027-01-02T17:21:55Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 9,
    "large": false,
    "exclusive": false
   },
@@ -30,7 +21,7 @@
    "id": "000-0102-strip-69",
    "since": "2027-01-02T17:22:18Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -38,7 +29,7 @@
   {
    "id": "0102-sealight-edge-check",
    "since": "2027-01-02T17:23:03Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 1,
    "large": false,
@@ -47,13 +38,8 @@
  ],
  "uploading": [
   {
-   "id": "000-sealight-edge3",
-   "up": 0,
-   "parts": 2
-  },
-  {
    "id": "0102-veil-real7",
-   "up": 3,
+   "up": 25,
    "parts": 63
   },
   {
@@ -555,6 +541,11 @@
    "id": "0102-camera-dive7",
    "up": 0,
    "parts": 12
+  },
+  {
+   "id": "0102-veil-front3",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
