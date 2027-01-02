@@ -1,0 +1,24 @@
+{
+ "note": "Tube builder, debug 4: the white slab (gpu/lip-cf-cav, frame 290): R half the sheet's luminance, G sun-through share, B passed backdrop share. Raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 295,
+    "step": 100
+   },
+   "name": "slabdbg4-film",
+   "build": [
+    "927094c629163a4658b705957fcc9f0f35205f87"
+   ],
+   "out": "slab4/phone/arrifana.png"
+  }
+ ]
+}
