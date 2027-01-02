@@ -99,23 +99,28 @@ function lullTable(data,cycle) {
 }
 // Wave height at a time, as a share of the face. Twin of groupHeight() in setShader.
 function groupHeight(time,omega,interval,plan,heights,lull,beat) {
+  return groupAlong(time,omega,interval,plan,heights)(lull,beat);
+}
+// The same for many places along one crest: lull and beat differ from place to place, the rest is worked out once.
+function groupAlong(time,omega,interval,plan,heights) {
   const cycle=plan[20];
   if (!cycle) {
-    const edge=Math.abs(time-interval*Math.round(time/interval))*omega;
-    return beat*(1+(lull-1)*softly(edge,4.7,11));
+    const between=softly(Math.abs(time-interval*Math.round(time/interval))*omega,4.7,11);
+    return (lull,beat)=>beat*(1+(lull-1)*between);
   }
   const waves=time*omega/(2*Math.PI);
-  const t=waves-cycle*Math.floor((waves+1)/cycle), j=Math.floor(t), [here,next]=lullWaves(j,cycle).map(q=>lullFace(q,lull,beat));
+  const t=waves-cycle*Math.floor((waves+1)/cycle), j=Math.floor(t), [here,next]=lullWaves(j,cycle);
   for (let i=0;i<10;i++) {
     const start=plan[2*i], end=plan[2*i+1];
     const edge=Math.max(start-t,t-end);
     if (edge>=1) continue;
     const u=Math.max(0,Math.min(end,t)-start), j=Math.min(2,Math.floor(u));
-    const a=4*i+j;
+    const a=4*i+j, off=softly(edge,0,1), beside=t>end ? next : here;
     const set=heights[a]+(heights[a+1]-heights[a])*softly(u-j,0,1);
-    return set+((t>end ? next : here)-set)*softly(edge,0,1);
+    return (lull,beat)=>set+(lullFace(beside,lull,beat)-set)*off;
   }
-  return here+(next-here)*softly(t-j,0,1);
+  const on=softly(t-j,0,1);
+  return (lull,beat)=>{ const a=lullFace(here,lull,beat); return a+(lullFace(next,lull,beat)-a)*on; };
 }
 // Height bands along a crest: amplitude, rad per metre, turn per wave phase, start. For crestLead() and barUneven().
 const crestBands=[[.40,.071,-.19,0],[.46,.19,0,.071*29-Math.PI/2],[.20,.038,0,.13*29-Math.PI/2]], crestCentre=20;
@@ -431,21 +436,23 @@ const strengthAt=(P,lip)=>{ const much=softly(lip,0,1), low=Math.min(P,lipEdge[0
 const throwLong=1.5, throwLeast=face=>Math.min(18,Math.max(1,Math.round(throwLong*face*(throwCells-1)/(2*throwHalf))));
 function wholeThrow(each,least) {
   const later=peelSlope*2*throwHalf/(throwCells-1), reach=(from,way)=>{ let last=0, first=0; for (let i=1;i-last<=least && last<2*least;i++) if (each(from+way*i)[1]>0) { last=i; first||=i; } return [last,first]; };
-  // When the breaking water to one side, i cells away or more, gets here as a shoulder, if that is before most
-  const followed=(way,i,most)=>{
-    for (;later*i-7<most;i++) if (each(way*i)[1]>=0) {
+  // When the breaking water on these sides, i cells away or more, gets here as a shoulder, if that is before most. All sides at once: the near one ends the search.
+  const followed=(sides,i,most)=>{
+    for (;sides.length && later*i-7<most;i++) sides=sides.filter(way=>{
+      if (each(way*i)[1]<0) return true;
       const long=each(way*i)[1]>0 ? reach(way*i,way)[0]+1 : 0, far=i+(long<least ? 0 : Math.min(least,long>>1));
-      return Math.min(most,each(way*far)[0]+later*far);
-    }
+      most=Math.min(most,each(way*far)[0]+later*far);
+      return false;
+    });
     return most;
   };
   const [run,own,tall,P]=each(0), [a,from]=reach(0,-1), [b,to]=reach(0,1);
   if ((own>0 || from && to && from+to-1<least) && a+b+1>=least) {
     const far=Math.min(least,(a+b+1)>>1), inside=a<far && each(-a-1)[1]<0 ? far-a : b<far && each(b+1)[1]<0 ? b-far : 0;
     const when=Math.min(lipCarry,each(inside)[0]+later*Math.abs(inside));
-    return [inside ? followed(-Math.sign(inside),(inside>0 ? a : b)+1,when) : when,1,tall,lipEdge[1]+Math.max(0,P-lipEdge[1])*softly(Math.min(a,b)+.5,0,least)];
+    return [inside ? followed([-Math.sign(inside)],(inside>0 ? a : b)+1,when) : when,1,tall,lipEdge[1]+Math.max(0,P-lipEdge[1])*softly(Math.min(a,b)+.5,0,least)];
   }
-  const when=own<0 ? followed(1,1,followed(-1,1,lipCarry)) : run;
+  const when=own<0 ? followed([-1,1],1,lipCarry) : run;
   return [when,0,tall,Math.min(P,lipEdge[0])];
 }
 const throwsWith=(H,push)=>heightPush(H)+push>=10*Math.max(0,throwLaw.least-H);
@@ -7776,6 +7783,11 @@ function makeRider(T,scene,sea,camera,volume) {
     return sea.face.value*groupHeight(elapsed,sea.omega.value,sea.interval.value,
                                       sea.setPlan.value,sea.setHeights.value,lull,beat);
   }
+  // waveHeight() of one wave at many places
+  function heightAlong(m) {
+    const along=groupAlong(m/sea.omega.value,sea.omega.value,sea.interval.value,sea.setPlan.value,sea.setHeights.value);
+    return x=>sea.face.value*along(sea.between.value*(1+.14*Math.cos(.39*m+x*.021)),.94+.06*Math.cos(.72*m+x*.037));
+  }
   // Counts changes of the sea. Plans, sections and lessons cached under an older number are made again.
   let seaState=0;
   const lastSea=[];
@@ -7813,8 +7825,8 @@ function makeRider(T,scene,sea,camera,volume) {
     const group=waveHeight(x,m/sea.omega.value,m)/sea.face.value;
     return [group,bankOf(x,group)];
   }
-  function throwAlone(x,m) {
-    return (.375-peelDrive(sea,x,m))/sea.peelGain.value+ownLine(sea,x,standing(x,m)[0]);
+  function throwAlone(x,m,height=heightAlong(m)) {
+    return (.375-peelDrive(sea,x,m))/sea.peelGain.value+ownLine(sea,x,height(x)/sea.face.value);
   }
   // CPU twin of the throw map: where cell c of wave n throws, how much of a lip, how high, how strong. Kept, as it stays the same while the wave lives.
   // throwEach() decides for each column alone, throwCell() for whole stretches.
@@ -7823,10 +7835,14 @@ function makeRider(T,scene,sea,camera,volume) {
     const key=n*throwCells+c;
     if (thrown.has(key)) return thrown.get(key);
     const x=throwHalf*(2*c/(throwCells-1)-1), m=tau*n, [group,bank]=standing(x,m);
-    let run=1e4, own=1e4;
-    for (let i=-peelAsides;i<=peelAsides;i++) {
-      const there=x+peelAside(i), from=Math.max(throwFirst(sea,there,m),throwAlone(there,m)), r=from+peelSlope*Math.abs(there-x);
-      if (r<run) { run=r; own=from; }
+    // From the middle outwards, and only while a place farther out could still be the first: none throws before -7 m.
+    const height=heightAlong(m);
+    let run=1e4, own=1e4, side=0;
+    for (let j=0;j<=peelAsides && peelSlope*peelAside(j)-7.001<run;j++) for (let i=-j;i<=j;i+=2*j || 1) {
+      const there=x+peelAside(i), late=peelSlope*Math.abs(there-x), alone=throwAlone(there,m,height);
+      if (alone+late>run) continue;
+      const from=Math.max(throwFirst(sea,there,m),alone), r=from+late;
+      if (r<run || r===run && i<side) { run=r; own=from; side=i; }
     }
     own=Math.min(own,run);
     const formed=Math.max(2,clamp(own,-7,lipRun)), gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,formed,group);
