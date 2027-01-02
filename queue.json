@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T19:20:02Z",
+ "updated": "2027-01-02T19:20:38Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:20:02Z",
+   "beat": "2027-01-02T19:20:38Z",
    "free_gb": 168,
-   "gpu_now": 46,
+   "gpu_now": 47,
    "gpu_10min": 41,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-veil-stay2",
    "since": "2027-01-02T19:19:00Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 10,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-smooth-rim4",
    "since": "2027-01-02T19:19:19Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 6,
    "total": 7,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-wedge-pass2",
    "since": "2027-01-02T19:19:24Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-lip-edge8",
    "since": "2027-01-02T19:19:24Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 10,
    "total": 20,
    "large": false,
    "exclusive": false,
@@ -56,6 +56,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-sealight-arredge8",
+   "kind": "pictures",
+   "total": 7,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-camera-time2",
    "kind": "pictures",
@@ -101,17 +112,6 @@
    ]
   },
   {
-   "id": "0102-veil-ends6",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "0102-camera-face1",
    "kind": "pictures",
    "total": 27,
@@ -136,6 +136,18 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:20:17Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 0,
+   "ok": 0,
+   "total": 12,
+   "result": "withdrawn",
+   "failed": "withdrawn before it started",
+   "parts": 0,
+   "uploaded": false,
+   "id": "0102-veil-ends6"
+  },
   {
    "at": "2027-01-02T19:19:25Z",
    "worker": "mac-metal-ae13",
@@ -676,20 +688,6 @@
    "uploaded": true,
    "commit": "90c71d1110f577f71eb9e34a47f7ae5f4ab19d01",
    "id": "000-sealight-foamshade-check"
-  },
-  {
-   "at": "2027-01-02T19:02:07Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 145,
-   "ok": 38,
-   "total": 38,
-   "result": "38/38 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "7334c37566cabc01c8b96bef70a3624d99f876e6",
-   "id": "0102-veil-stay1"
   }
  ]
 }
