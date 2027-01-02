@@ -1,35 +1,35 @@
 # Render farm
 
-Written 2027-01-02 17:12 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:13 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:12 | 157 GB | 46 %, 41 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:13 | 157 GB | 9 %, 41 % | working |
 
-## Running (5)
+## Running (6)
 
-- **000-0102-white-thin1** 13 of 14, pictures, since 17:10, mac-metal-ae13
-- **000-0102-white-thin3** 8 of 9, pictures, since 17:10, mac-metal-ae13
-- **000-0102-white-edge1** 8 of 12, pictures, since 17:10, mac-metal-ae13
-- **0102-camera-dive4** 14 of 30, pictures, since 17:10, mac-metal-ae13
-- **0102-power-strips3** 2 of 3, pictures, since 17:10, mac-metal-ae13
+- **000-0102-white-thin1** 14 of 14, pictures, since 17:10, mac-metal-ae13
+- **000-0102-white-thin3** 9 of 9, commit, since 17:10, mac-metal-ae13
+- **000-0102-white-edge1** 9 of 12, pictures, since 17:10, mac-metal-ae13
+- **0102-camera-dive4** 27 of 30, pictures, since 17:10, mac-metal-ae13
+- **0102-power-strips3** 3 of 3, shaders, since 17:10, mac-metal-ae13
+- **000-sealight-edge** 0 of 11, pictures, since 17:13, mac-metal-ae13
 
-## Waiting (9), in order
+## Waiting (8), in order
 
-1. 000-sealight-edge: 10 pictures
-2. 0102-closeout-white2: 8 pictures
-3. 0102-sealight-seam2: 40 pictures
-4. 0102-veil-front1: 16 pictures
-5. 0102-crater-next5: 2 pictures
-6. 0102-smooth-foot3: check
-7. 0102-camera-dive5: 38 pictures
-8. 0102-veil-front2: 12 pictures
-9. 0102-power-strips2: 20 pictures
+1. 0102-closeout-white2: 8 pictures
+2. 0102-sealight-seam2: 40 pictures
+3. 0102-veil-front1: 16 pictures
+4. 0102-crater-next5: 2 pictures
+5. 0102-smooth-foot3: check
+6. 0102-camera-dive5: 38 pictures
+7. 0102-veil-front2: 12 pictures
+8. 0102-power-strips2: 20 pictures
 
 ## Pictures going up
 
-- 0102-veil-real6: 0 of 28 parts
+- 0102-veil-real6: 22 of 28 parts
 - 0102-strip-holes8: 0 of 19 parts
 - 0102-crater-meet3: 0 of 17 parts
 - 0102-smooth-facet1: 0 of 4 parts

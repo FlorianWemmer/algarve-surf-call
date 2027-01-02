@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:12:59Z",
+ "beat": "2027-01-02T17:13:36Z",
  "free_gb": 157,
- "gpu_now": 46,
+ "gpu_now": 9,
  "gpu_10min": 41,
  "hold": null,
  "running": [
@@ -12,7 +12,7 @@
    "id": "000-0102-white-thin1",
    "since": "2027-01-02T17:10:19Z",
    "stage": "pictures",
-   "done": 13,
+   "done": 14,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -20,8 +20,8 @@
   {
    "id": "000-0102-white-thin3",
    "since": "2027-01-02T17:10:19Z",
-   "stage": "pictures",
-   "done": 8,
+   "stage": "commit",
+   "done": 9,
    "total": 9,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "000-0102-white-edge1",
    "since": "2027-01-02T17:10:23Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 9,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-camera-dive4",
    "since": "2027-01-02T17:10:26Z",
    "stage": "pictures",
-   "done": 14,
+   "done": 27,
    "total": 30,
    "large": false,
    "exclusive": false
@@ -47,9 +47,18 @@
   {
    "id": "0102-power-strips3",
    "since": "2027-01-02T17:10:48Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "shaders",
+   "done": 3,
    "total": 3,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-sealight-edge",
+   "since": "2027-01-02T17:13:27Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 11,
    "large": false,
    "exclusive": false
   }
@@ -57,7 +66,7 @@
  "uploading": [
   {
    "id": "0102-veil-real6",
-   "up": 0,
+   "up": 22,
    "parts": 28
   },
   {
