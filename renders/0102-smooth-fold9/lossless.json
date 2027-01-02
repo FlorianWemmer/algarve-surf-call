@@ -1,0 +1,61 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "0.film/no-surf.png": {
+   "file": "0.film/no-surf.webp",
+   "base": null,
+   "pixels": "0276c136483b68e9",
+   "bytes": 755672,
+   "png": 1859220
+  },
+  "0.film/no-water.png": {
+   "file": "0.film/no-water.webp",
+   "base": null,
+   "pixels": "9de22c2495d899f7",
+   "bytes": 710660,
+   "png": 1662346
+  },
+  "11.film/no-surf.png": {
+   "file": "11.film/no-surf.webp",
+   "base": null,
+   "pixels": "c6874c417cdf176e",
+   "bytes": 442020,
+   "png": 1214565
+  },
+  "11.film/no-water.png": {
+   "file": "11.film/no-water.webp",
+   "base": null,
+   "pixels": "f4b7ffa909939f41",
+   "bytes": 710370,
+   "png": 1664200
+  },
+  "0-2.0.film/no-surf.png": {
+   "file": "0-2.0.film/no-surf.webp",
+   "base": null,
+   "pixels": "b99248b66c032c0f",
+   "bytes": 753282,
+   "png": 1832336
+  },
+  "0-2.0.film/no-water.png": {
+   "file": "0-2.0.film/no-water.webp",
+   "base": null,
+   "pixels": "81917ff894999ef7",
+   "bytes": 710408,
+   "png": 1661878
+  },
+  "11-2.0.film/no-surf.png": {
+   "file": "11-2.0.film/no-surf.webp",
+   "base": null,
+   "pixels": "a479d136de3c74ce",
+   "bytes": 481036,
+   "png": 1288884
+  },
+  "11-2.0.film/no-water.png": {
+   "file": "11-2.0.film/no-water.webp",
+   "base": null,
+   "pixels": "81917ff894999ef7",
+   "bytes": 710408,
+   "png": 1661878
+  }
+ }
+}
