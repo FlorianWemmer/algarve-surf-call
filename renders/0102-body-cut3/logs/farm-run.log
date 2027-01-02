@@ -1,0 +1,90 @@
+[22:11:37] 21 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-body-cut3
+[22:11:37] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:11:37] start auto-translate-0102-body-sweep-a (translate 236274c03b40)
+[22:11:37] start auto-translate-0102-body-sweep-b (translate 0a1dbb475330)
+[22:11:37] start auto-translate-0102-body-sweep-f (translate 9c0e63b232a7)
+[22:11:40] build 236274c03b40 (origin/gpu/0102-body-sweep-a): page
+[22:11:40] build 0a1dbb475330 (origin/gpu/0102-body-sweep-b): page
+[22:11:40] build 9c0e63b232a7 (origin/gpu/0102-body-sweep-f): page
+[22:11:42] auto-translate-0102-body-sweep-a: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:11:42] start few-arrifana (render 236274c03b40)
+[22:11:42] start few-arrifana-point (render 236274c03b40)
+[22:11:42] start few-castelejo (render 236274c03b40)
+[22:11:42] start few-tonel (render 236274c03b40)
+[22:11:42] start few-zavial-point (render 236274c03b40)
+[22:11:42] auto-translate-0102-body-sweep-b: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:11:42] auto-translate-0102-body-sweep-f: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:11:59] not yet: few-zavial-point lacks a shader of the guess, taken again
+[22:11:59] start many-arrifana (render 0a1dbb475330)
+[22:12:00] auto-translate-0102-body-sweep-f: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:12:01] auto-translate-0102-body-sweep-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:12:01] not yet: few-tonel lacks a shader of the guess, taken again
+[22:12:01] start many-arrifana-point (render 0a1dbb475330)
+[22:12:03] not yet: few-arrifana-point lacks a shader of the guess, taken again
+[22:12:03] start many-castelejo (render 0a1dbb475330)
+[22:12:06] not yet: few-arrifana lacks a shader of the guess, taken again
+[22:12:06] start many-tonel (render 0a1dbb475330)
+[22:12:08] not yet: few-castelejo lacks a shader of the guess, taken again
+[22:12:08] start many-zavial-point (render 0a1dbb475330)
+[22:12:23] done auto-translate-0102-body-sweep-f 42.9s (1/21) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:12:24] taken many-arrifana-point 22.4s, counts when the translation has its 49 programs
+[22:12:24] start many-amado (render 0a1dbb475330)
+[22:12:24] done auto-translate-0102-body-sweep-b 43.5s (2/21) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:12:24] done many-arrifana-point 22.4s (3/21)
+[22:12:24] 0a1dbb475330: 1 pictures of the guess count
+[22:12:25] taken many-castelejo 21.7s, counts when the translation has its 49 programs
+[22:12:25] done many-castelejo 21.7s (4/21)
+[22:12:25] 0a1dbb475330: 1 pictures of the guess count
+[22:12:25] start even-arrifana (render 9c0e63b232a7)
+[22:12:42] taken many-zavial-point 34.6s, counts when the translation has its 49 programs
+[22:12:42] done many-zavial-point 34.6s (5/21)
+[22:12:42] 0a1dbb475330: 1 pictures of the guess count
+[22:12:42] start even-arrifana-point (render 9c0e63b232a7)
+[22:12:45] taken many-arrifana 46.2s, counts when the translation has its 49 programs
+[22:12:45] done many-arrifana 46.2s (6/21)
+[22:12:45] 0a1dbb475330: 1 pictures of the guess count
+[22:12:45] start even-castelejo (render 9c0e63b232a7)
+[22:12:51] taken many-amado 27.3s, counts when the translation has its 49 programs
+[22:12:51] done many-amado 27.3s (7/21)
+[22:12:51] 0a1dbb475330: 1 pictures of the guess count
+[22:12:51] start even-tonel (render 9c0e63b232a7)
+[22:12:53] taken many-tonel 47.4s, counts when the translation has its 49 programs
+[22:12:53] done many-tonel 47.4s (8/21)
+[22:12:53] 0a1dbb475330: 1 pictures of the guess count
+[22:12:53] start even-zavial-point (render 9c0e63b232a7)
+[22:12:58] auto-translate-0102-body-sweep-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:13:06] done even-castelejo 20.5s (9/21)
+[22:13:06] start few-castelejo (render 236274c03b40)
+[22:13:06] done even-arrifana-point 23.4s (10/21)
+[22:13:06] start few-arrifana (render 236274c03b40)
+[22:13:06] done even-arrifana 41.3s (11/21)
+[22:13:06] start few-arrifana-point (render 236274c03b40)
+[22:13:21] done even-zavial-point 27.3s (12/21)
+[22:13:21] start few-tonel (render 236274c03b40)
+[22:13:25] taken few-castelejo 19.1s, counts when the translation has its 49 programs
+[22:13:25] start few-zavial-point (render 236274c03b40)
+[22:13:30] taken few-arrifana-point 23.7s, counts when the translation has its 49 programs
+[22:13:30] start few-amado (render 236274c03b40)
+[22:13:31] done auto-translate-0102-body-sweep-a 110.3s (13/21) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:13:31] done few-castelejo 19.1s (14/21)
+[22:13:31] done few-arrifana-point 23.7s (15/21)
+[22:13:31] 236274c03b40: 2 pictures of the guess count
+[22:13:31] done even-tonel 40.4s (16/21)
+[22:13:31] start even-amado (render 9c0e63b232a7)
+[22:13:50] taken few-zavial-point 25.1s, counts when the translation has its 49 programs
+[22:13:50] done few-zavial-point 25.1s (17/21)
+[22:13:50] 236274c03b40: 1 pictures of the guess count
+[22:13:50] taken few-arrifana 44.4s, counts when the translation has its 49 programs
+[22:13:50] done few-arrifana 44.4s (18/21)
+[22:13:50] 236274c03b40: 1 pictures of the guess count
+[22:13:58] taken few-amado 27.9s, counts when the translation has its 49 programs
+[22:13:58] done few-amado 27.9s (19/21)
+[22:13:58] 236274c03b40: 1 pictures of the guess count
+[22:13:59] done even-amado 28s (20/21)
+[22:14:02] taken few-tonel 41.4s, counts when the translation has its 49 programs
+[22:14:02] done few-tonel 41.4s (21/21)
+[22:14:02] 236274c03b40: 1 pictures of the guess count
+[22:14:12] metrics.js: 18 pictures in 7.22 s: /Users/flo/surf-gpu-work/out/0102-body-cut3/metrics.json
+[22:14:58] sheet.js: sheets in 44.5 s
+[22:14:58] films: every tenth frame kept, 54 removed
+[22:14:58] 21 of 21 ok in 201 s: /Users/flo/surf-gpu-work/out/0102-body-cut3/results.json

@@ -1,0 +1,311 @@
+{
+ "note": "Riders the lip cuts on the riders' new line: 6 % and 40 % lying, and 40 % with the earlier takeoff",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "keep": true,
+   "name": "auto-translate-0102-body-sweep-a"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "keep": true,
+   "name": "auto-translate-0102-body-sweep-b"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-body-sweep-f",
+   "keep": true,
+   "name": "auto-translate-0102-body-sweep-f"
+  },
+  {
+   "name": "few-arrifana",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "arrifana?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-arrifana.png"
+  },
+  {
+   "name": "few-arrifana-point",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "arrifana-point?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-arrifana-point.png"
+  },
+  {
+   "name": "few-castelejo",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "castelejo?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-castelejo.png"
+  },
+  {
+   "name": "few-tonel",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "tonel?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-tonel.png"
+  },
+  {
+   "name": "few-zavial-point",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "zavial-point?h=15&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-zavial-point.png"
+  },
+  {
+   "name": "few-amado",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "amado?h=16&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-amado.png"
+  },
+  {
+   "name": "many-arrifana",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-arrifana.png"
+  },
+  {
+   "name": "many-arrifana-point",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana-point?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-arrifana-point.png"
+  },
+  {
+   "name": "many-castelejo",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "castelejo?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-castelejo.png"
+  },
+  {
+   "name": "many-tonel",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "tonel?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-tonel.png"
+  },
+  {
+   "name": "many-zavial-point",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "zavial-point?h=15&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-zavial-point.png"
+  },
+  {
+   "name": "many-amado",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "amado?h=16&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-amado.png"
+  },
+  {
+   "name": "even-arrifana",
+   "build": "origin/gpu/0102-body-sweep-f",
+   "route": "arrifana?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/even-arrifana.png"
+  },
+  {
+   "name": "even-arrifana-point",
+   "build": "origin/gpu/0102-body-sweep-f",
+   "route": "arrifana-point?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/even-arrifana-point.png"
+  },
+  {
+   "name": "even-castelejo",
+   "build": "origin/gpu/0102-body-sweep-f",
+   "route": "castelejo?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/even-castelejo.png"
+  },
+  {
+   "name": "even-tonel",
+   "build": "origin/gpu/0102-body-sweep-f",
+   "route": "tonel?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/even-tonel.png"
+  },
+  {
+   "name": "even-zavial-point",
+   "build": "origin/gpu/0102-body-sweep-f",
+   "route": "zavial-point?h=15&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/even-zavial-point.png"
+  },
+  {
+   "name": "even-amado",
+   "build": "origin/gpu/0102-body-sweep-f",
+   "route": "amado?h=16&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/even-amado.png"
+  }
+ ]
+}
