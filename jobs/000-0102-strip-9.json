@@ -1,0 +1,42 @@
+{
+ "note": "Strip: where the line and the sliver lie on the breaking wave",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 1.5,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trp",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "keep": true
+  },
+  {
+   "name": "line-age",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.955,
+   "out": "line-age.png"
+  },
+  {
+   "name": "sliver-age",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": -1.2,
+   "out": "sliver-age.png"
+  },
+  {
+   "name": "above-age",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "route": "arrifana?h=11&life=1&eye=above",
+   "clock": "2026-12-31T11:00",
+   "at": -0.955,
+   "out": "above-age.png"
+  }
+ ]
+}
