@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T19:33:52Z",
- "disk_free_gb": 167,
+ "updated": "2027-01-02T19:34:25Z",
+ "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:33:52Z",
-   "free_gb": 167,
-   "gpu_now": 95,
-   "gpu_10min": 30,
+   "beat": "2027-01-02T19:34:25Z",
+   "free_gb": 168,
+   "gpu_now": 0,
+   "gpu_10min": 33,
    "hold": "PAUSE: farm.py stop at 2027-01-02T19:31:51Z"
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-smooth-rim6",
    "since": "2027-01-02T19:31:19Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 6,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-crater-sweep1",
    "since": "2027-01-02T19:31:19Z",
    "stage": "pictures",
-   "done": 33,
+   "done": 39,
    "total": 41,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-camera-pass1",
    "since": "2027-01-02T19:31:19Z",
    "stage": "pictures",
-   "done": 50,
+   "done": 77,
    "total": 77,
    "large": true,
    "exclusive": false,
