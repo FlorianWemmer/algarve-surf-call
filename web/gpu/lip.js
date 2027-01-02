@@ -27,10 +27,12 @@ struct Slice{dt:f32,lag:f32};
 const G=9.81; const PUSH=.12;
 // A landed row sinks into the wave's foam over SINK seconds.
 const SINK=.25;
-// When a row leaves after the tip, in units of the time to impact. The rows lie closer near the tip, where it bends most.
+// When a row leaves after the tip, in units of the time to impact: the crest feeds the sheet until the tube
+// shuts. The rows lie closer near the tip, where it bends most.
+const LAST=1.25;
 fn leaves(row:i32)->f32{
   let q=1.-f32(row)/f32(ROWS-1);
-  return .75*q*(.5+.5*q);
+  return LAST*q*(.375+.625*q);
 }
 // A wedge: .056 of the height at the tip, thicker on small waves, .10 at the root, as thick as the cap of the sea's face.
 fn depthOf(row:i32,H:f32)->f32{
@@ -61,6 +63,17 @@ fn wander(x:f32,s:f32,H:f32,dx:f32)->f32{
 fn fine(period:f32,dx:f32)->f32{return smoothstep(3.,4.5,period/max(dx,.001));}
 // .88 to 1.12 of its thickness along the crest, or the light through it is flat as glass.
 fn streaks(x:f32,w:f32,H:f32,column:f32)->f32{return 1.+.12*clamp(wander(x,w*.37+41.,.5*H,lipDX(column)),-1.,1.);}
+// White water begins where the sheet comes down: on the cell it lands in and, at half, the eight around it. The jet's own
+// landing gives 2.5 times what its mass alone would, for it drives air into the water. carried: square metres x m/s.
+fn whiten(place:vec2f,carried:f32){
+  let cells=vec2i(sea.size.xy); let cell=vec2i(place*sea.size.xy);
+  if(any(cell<vec2i(1)) || any(cell>=cells-1)){return;}
+  let blow=min(1.,.09*carried*sea.size.x*sea.size.y/(sea.frame.z*sea.frame.w))*2.5;
+  for(var k=0;k<9;k++){
+    let o=vec2i(k%3-1,k/3-1);
+    atomicAdd(&landed[(cell.y+o.y)*cells.x+cell.x+o.x],u32(1024.*blow*select(.5,1.,k==4)));
+  }
+}
 @compute @workgroup_size(64) fn fly(@builtin(global_invocation_id) id:vec3u){
   let i=i32(id.x);
   if(i>=COLUMNS*ROWS){return;}
@@ -88,28 +101,28 @@ fn streaks(x:f32,w:f32,H:f32,column:f32)->f32{return 1.+.12*clamp(wander(x,w*.37
   }
   // A weaker throw is a smaller one. The tip leaves at .26 and lands near 1.
   let H=form.x*throws; let V=sqrt(G*H);
-  // It leaves the nose along the face's top and flies under the jet's own pull to the landing point of this plunge. Along
-  // a fixed direction that sets both the speed and the time, 1.25 to 1.28 sqrt(H/g).
-  let lean=LEAD.y/LEAD.x; let reach=spanOf(P)-LEAD.x;
-  let flight=sqrt(max(.25,(dropOf(P)-LEAD.y-lean*reach)/(.5*FALL-.5*lean*PUSH)));
+  // The tip leaves the nose, the rows after it further back along the top, from the crest at last, where the top is level.
+  // Each flies along the top there and under the jet's own pull to the landing point of this plunge. Along a fixed
+  // direction that sets both the speed and the time, 1.25 to 1.28 sqrt(H/g) for the tip.
+  let late=min(1.,leaves(row)/.75); let start=LEAD*(1.-late);
+  let lean=LEAD.y/LEAD.x*(1.-late); let reach=spanOf(P)-start.x;
+  let flight=sqrt(max(.25,(dropOf(P)-start.y-lean*reach)/(.5*FALL-.5*lean*PUSH)));
   let forth=(reach-.5*PUSH*flight*flight)/flight; let launch=vec2f(forth,-lean*forth);
   let jet=vec3f(0.,-FALL*G,PUSH*G);
   if(n.state<.5){
     let leaving=1.-.74*sw+sw*leaves(row);
-    // The last row never leaves: it ties the sheet to the crest. The others wait at the nose, all in one place.
-    if(row==0 || t<leaving){
+    // The rows wait at the nose, all in one place. The last ties the sheet to the crest until it leaves.
+    if(t<leaving){
       nodes[i]=Node(nose,0.,pace,1.,0.,form.y,0.,depthOf(0,Hw),0.);
       return;
     }
-    let ago=(t-leaving)*T; let late=leaves(row)/.75;
+    let ago=(t-leaving)*T;
     // So much that a plunger's landing wanders by .023 to .036 H, as real crest lines do.
     let wave=form.y*17.3; let x=root.x; let dx=lipDX(f32(column));
     let rough=mix(.075,.092,smoothstep(2.,11.,length(sea.wind.xy)));
     let ribs=wander(x,wave+1.6*late,H,dx);
     // Its leading rim leaves in fingers some .45 m apart, as waves on a stretched rim grow (Longuet-Higgins 1995).
     let finger=(lattice(vec2f(x/.45+13.,wave*1.3))-.5)*fine(.45,dx);
-    // Rows that leave later leave nearer the crest: along the top from the crest, then curving down to the tip, a roof over
-    // the tube and no plank from the crest to the landing.
     let ahead=launch.x*(1.+rough*ribs*(1.-.55*late))*(1.+.16*finger*(1.-smoothstep(0.,.12,late)));
     let up=-lean*ahead+.08*rough*wander(x,wave-2.1*late+7.7,H,dx);
     let aside=.12*rough*wander(x,wave+2.*late+13.,H,dx);
@@ -122,7 +135,7 @@ fn streaks(x:f32,w:f32,H:f32,column:f32)->f32{return 1.+.12*clamp(wander(x,w*.37
     // A hand's breadth of water does not hold together as a sheet, it leaves as spray.
     n.whole=smoothstep(.08,.5,H); n.wave=form.y; n.state=1.; n.since=ago;
     // It left between two steps, or long before the first one.
-    n.at=root+Hw*vec3f(0.,-LEAD.y,LEAD.x)*(1.-late)-pace*ago+n.speed*ago+.5*jet*ago*ago;
+    n.at=root+Hw*vec3f(0.,-start.y,start.x)-pace*ago+n.speed*ago+.5*jet*ago*ago;
     n.speed+=jet*ago;
     nodes[i]=n;
     return;
@@ -180,28 +193,29 @@ fn streaks(x:f32,w:f32,H:f32,column:f32)->f32{return 1.+.12*clamp(wander(x,w*.37
   let rim=smoothstep(.88,1.,f32(row)/f32(ROWS-1));
   let feather=smoothstep(1.,6.,-sea.wind.y)*smoothstep(.5,1.,f32(row)/f32(ROWS-1));
   let torn=max(max(1.-l.whole,1.-r.whole),max(1.-front.whole,select(0.,1.-back.whole,back.state==n.state)));
-  n.whole=max(0.,n.whole-dt*(5.5*thin*(.25+1.5*grain)+2.6*torn*torn*thin+rim*(.3+2.4*grain)+feather*(.2+1.6*grain)));
+  // When the tube shuts, what still flies comes apart in its collapse.
+  let shut=smoothstep(1.5*SHUT,2.3*SHUT,t-1.);
+  let held=n.whole;
+  n.whole=max(0.,n.whole-dt*(5.5*thin*(.25+1.5*grain)+2.6*torn*torn*thin+rim*(.3+2.4*grain)+feather*(.2+1.6*grain)+shut*(3.+9.*grain)));
   n.at+=n.speed*dt-.5*fall*dt*dt;
   // A thick sheet does not fold sharply.
   if(any(l.at!=was.at) && any(r.at!=was.at)){
     n.at+=vec3f(0.,.5,.5)*(1.-exp(-7.*dt))*(.5*(l.at+r.at)-was.at);
   }
   n.speed-=fall*dt;
-  // The face below, hollow under the lip.
+  // The face below. Where receiverAt() and overturned() hollow it, it lies deeper than the wave itself, over the whole
+  // height of the wave however small the throw is there.
   let place=uvOf(n.at.xz+vec2f(0.,pace.z*slice.lag)); let below=(n.at.z-root.z)/(spanOf(P)*H);
-  let ground=select(root.y-dropOf(P)*H*cavity(below,P,t),textureSampleLevel(waves,soft,place,0.).x,below>.5);
+  let even=textureSampleLevel(waves,soft,place,0.).x; let hollow=root.y-dropOf(P)*form.x*cavity(below*throws,P,t);
+  let ground=mix(even,select(min(even,hollow),hollow,below*throws<=.5),smoothstep(.25,.75,w)*(1.-smoothstep(1.2,2.,below)));
+  // What comes apart in the collapse falls where it is, and no longer lands with the sheet.
+  if(shut>0.){
+    let kept=n.whole/max(.001,held);
+    whiten(place,(1.-kept)*n.water*dx*length(n.speed-pace)); n.water*=kept;
+  }
   if(below>.12){aboves[i]=(n.at.y-ground)/max(.3,H);}
   if(n.at.y<ground && n.speed.y<0. && below>.12){
-    // White water begins where the sheet comes down: on the cell it lands in and, at half, the eight around it. The jet's
-    // own landing gives 2.5 times what its mass alone would, for it drives air into the water.
-    let cells=vec2i(sea.size.xy); let cell=vec2i(place*sea.size.xy);
-    if(all(cell>=vec2i(1)) && all(cell<cells-1)){
-      let blow=min(1.,.09*n.water*dx*length(n.speed-pace)*sea.size.x*sea.size.y/(sea.frame.z*sea.frame.w))*2.5;
-      for(var k=0;k<9;k++){
-        let o=vec2i(k%3-1,k/3-1);
-        atomicAdd(&landed[(cell.y+o.y)*cells.x+cell.x+o.x],u32(1024.*blow*select(.5,1.,k==4)));
-      }
-    }
+    whiten(place,n.water*dx*length(n.speed-pace));
     n.state=2.; n.since=0.; n.at.y=ground; aboves[i]=0.;
   }
   nodes[i]=n;
@@ -261,11 +275,12 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
   // The outer side of the sheet faces up and ahead, in a fold as well.
   let out=vec3f(0.,.707,.707);
   turned+=out*(max(.12,dot(turned,out))-dot(turned,out));
-  let reach=f32(cell.y)/f32(ROWS-1);
   let down=at(cell.x,ROWS-1);
-  // The tip is a round bead, a little thinner.
-  let thick=n.thick*(1.-.05*smoothstep(.9,1.,reach));
-  textureStore(places,cell,vec4f(n.at,thick));
+  // Metres along the sheet from its tip, for the froth on it, which so rides with the water.
+  var fromTip=0.;
+  for(var k=ROWS-1;k>cell.y;k--){fromTip+=distance(at(cell.x,k).at,at(cell.x,k-1).at);}
+  // Its two sides meet at the tip, or an open edge would be drawn twice.
+  textureStore(places,cell,vec4f(n.at,min(n.thick,.17*fromTip)));
   textureStore(normals,cell,vec4f(normalize(turned),n.whole));
   let flies=down.state>0.;
   // Metres along the crest to where the sheet ends, three at most: the shaders thin it there to a point,
@@ -280,9 +295,6 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
       }
     }
   }
-  // Metres along the sheet from its tip, for the froth on it, which so rides with the water.
-  var fromTip=0.;
-  for(var k=ROWS-1;k>cell.y;k--){fromTip+=distance(at(cell.x,k).at,at(cell.x,k-1).at);}
   // Landed rows are not painted: a flag that jumps from row to row draws a comb. The sheet fades out at the face, where
   // the foam it made takes over.
   textureStore(waters,cell,vec4f(lipX(f32(cell.x)),fromTip,end,min(n.state,1.)));
