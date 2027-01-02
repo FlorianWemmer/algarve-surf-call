@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T19:57:04Z",
+ "beat": "2027-01-02T19:57:40Z",
  "free_gb": 167,
- "gpu_now": 17,
+ "gpu_now": 14,
  "gpu_10min": 27,
  "hold": null,
  "running": [
   {
-   "id": "0102-lip-rimtest2",
-   "since": "2027-01-02T19:55:34Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-veil-crest4",
    "since": "2027-01-02T19:55:40Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 9,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-strip-128",
    "since": "2027-01-02T19:56:44Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 14,
    "large": false,
    "exclusive": false
