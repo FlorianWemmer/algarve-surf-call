@@ -4191,6 +4191,10 @@ void main(){
   float leaning=mix(1.5,1.3,wallSlope)*tiltAway;
   float below=smoothstep(.22,.62,v.y);
   leaning*=1.+1.3*below;
+#ifndef JET
+  if(trial==513. || trial==514.) leaning=0.;
+  vec3 wasBody=body;
+#endif
   body *= 1.-mix(.38,.21,sceneTint[8].x)*leaning/sqrt(1.+leaning*leaning);
 #ifndef JET
   // across: how far the eye's way leads through the crest. Only its run over the crest counts: along the crest it never comes out.
@@ -4200,7 +4204,8 @@ void main(){
   // The ripples shade the water around the mean of the face they stand on.
   vec3 waveSlope=normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
   body *= mix(1.04*(.74 + .3*n.y + .35*n.z)/(.74 + .3*waveSlope.y + .35*waveSlope.z),
-              1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore)*sqrt(mix(1.,faceLight,resolved));
+              trial==511. || trial==514. ? 1.04 : 1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore)*(trial==512. || trial==514. ? 1. : sqrt(mix(1.,faceLight,resolved)));
+  vec3 sidedBody=vec3(luma(wasBody),1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),faceLight);
 #else
   body *= mix(.74 + .3*n.y + .35*n.z,
               1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore);
@@ -4787,6 +4792,9 @@ void main(){
     float part=follows.y<.02 ? 0. : tube.w>=0. ? 1. : swellNormal.y<0. ? 2. : 3.;
     gl_FragColor=vec4((part+.5)/8.,cover,fract(follows.z/8.),1.);
   }
+  if(trial==307.) gl_FragColor=vec4(tube.z/3.,toTip/3.,lipH/4.,1.);
+  if(trial==308.) gl_FragColor=vec4(sidedBody*vec3(1.,.5,.5),1.);
+  if(trial==309.) gl_FragColor=vec4(.5+.5*swellNormal,1.);
   if(trial==305.) gl_FragColor=vec4(lipProbe,1.);
   if(trial==306.) gl_FragColor=vec4(clamp(.5+tube.w/4.,0.,1.),.5-.5*v.y,.5+.5*swellNormal.y,1.);
   if(trial==303.) gl_FragColor=vec4(fresnel,tube.y,lipThin,1.);
