@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:34:18Z",
+ "beat": "2027-01-02T18:34:54Z",
  "free_gb": 155,
  "gpu_now": 0,
- "gpu_10min": 49,
+ "gpu_10min": 44,
  "hold": "PAUSE: update of farm.py, about two minutes",
- "running": [
-  {
-   "id": "0102-crater-preview",
-   "since": "2027-01-02T18:30:44Z",
-   "stage": "commit",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
    "id": "000-0102-white-time6",
@@ -558,6 +548,11 @@
    "id": "0102-smooth-cells5",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-crater-preview",
+   "up": 0,
+   "parts": 121
   },
   {
    "id": "c2-check",
