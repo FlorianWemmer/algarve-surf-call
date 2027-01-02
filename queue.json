@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T10:48:34Z",
+ "updated": "2027-01-02T10:49:12Z",
  "disk_free_gb": 112,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:48:34Z",
+   "beat": "2027-01-02T10:49:12Z",
    "free_gb": 112,
-   "gpu_now": 47,
+   "gpu_now": 31,
    "gpu_10min": 51,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-foam-try2",
-   "since": "2027-01-02T10:46:08Z",
-   "stage": "pictures",
-   "done": 41,
-   "total": 41,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-lip-end1",
    "since": "2027-01-02T10:46:16Z",
    "stage": "pictures",
-   "done": 58,
+   "done": 77,
    "total": 78,
    "large": true,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-wedge-labs3",
    "since": "2027-01-02T10:46:16Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 22,
    "total": 110,
    "large": false,
    "exclusive": false,
@@ -53,23 +43,34 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "0102-wedge-throw",
-   "kind": "pictures",
+   "since": "2027-01-02T10:49:02Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 15,
-   "pictures": 14,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T10:48:57Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 169,
+   "ok": 41,
+   "total": 41,
+   "result": "41/41 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": true,
+   "commit": "117df0a43c84243793b12887e4dbe660ff551b43",
+   "id": "0102-foam-try2"
+  },
   {
    "at": "2027-01-02T10:45:57Z",
    "worker": "mac-metal-ae13",
@@ -576,19 +577,6 @@
    "uploaded": true,
    "commit": "f424ec2e8095b1855492de87c1ab1012dd6924e9",
    "id": "000-0-1-0052-foamlook-c4"
-  },
-  {
-   "at": "2027-01-02T00:55:47Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 230,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "a26ad511e71542e77336a7edcc98e9e36bd5e0f8",
-   "id": "000-0-0-005142-xl-aerial-lines-main"
   }
  ]
 }

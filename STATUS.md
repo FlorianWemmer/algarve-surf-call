@@ -1,22 +1,22 @@
 # Render farm
 
-Written 2027-01-02 10:48 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 10:49 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:48 | 112 GB | 47 %, 51 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:49 | 112 GB | 31 %, 51 % | working |
 
 ## Running (4)
 
-- **0102-foam-try2** 41 of 41, pictures, since 10:46, mac-metal-ae13
-- **0102-lip-end1** 58 of 78 LARGE, pictures, since 10:46, mac-metal-ae13
-- **0102-wedge-labs3** 9 of 110, pictures, since 10:46, mac-metal-ae13
+- **0102-lip-end1** 77 of 78 LARGE, pictures, since 10:46, mac-metal-ae13
+- **0102-wedge-labs3** 22 of 110, pictures, since 10:46, mac-metal-ae13
 - **0102-foam-try2b** 0 of 28, pictures, since 10:46, mac-metal-ae13
+- **0102-wedge-throw** 0 of 15, pictures, since 10:49, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (0), in order
 
-1. 0102-wedge-throw: 14 pictures
+Nothing.
 
 ## Pictures going up
 
@@ -26,6 +26,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-foam-try2 | 01-02 10:48 | 2 min | 41/41 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s | yes |
 | 0102-crater-film | 01-02 10:45 | 4 min | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 76.0 s | yes |
 | 0102-sealight-diag2 | 01-02 10:45 | 106 s | 79/79 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s | yes |
 | 0102-wedge-films | 01-02 10:44 | 20 min | 43/43 ok, JOBS 6, adapter apple/metal-3, render mean 18.5 s | yes |
@@ -35,4 +36,3 @@ All up.
 | 0102-crater-base2 | 01-02 10:41 | 35 s | 15/15 ok, JOBS 6, adapter apple/metal-3, render mean 5.9 s | yes |
 | 0102-wedge-labs2 | 01-02 10:41 | 13 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 0102-tools-films | 01-02 10:41 | 10 min | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 67.2 s | yes |
-| 0102-sealight-diag1 | 01-02 10:40 | 11 min | 103/103 ok, JOBS 6, adapter apple/metal-3, render mean 10.0 s | yes |
