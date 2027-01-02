@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:53:35Z",
- "free_gb": 110,
- "gpu_now": 75,
+ "beat": "2027-01-02T10:54:09Z",
+ "free_gb": 109,
+ "gpu_now": 88,
  "gpu_10min": 59,
  "hold": null,
  "running": [
-  {
-   "id": "0102-wedge-labs3",
-   "since": "2027-01-02T10:46:16Z",
-   "stage": "shaders",
-   "done": 110,
-   "total": 110,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-wedge-throw",
    "since": "2027-01-02T10:49:02Z",
