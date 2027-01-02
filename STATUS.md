@@ -1,26 +1,26 @@
 # Render farm
 
-Written 2027-01-02 16:43 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:44 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:43 | 160 GB | 1 %, 33 % | idle |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:44 | 160 GB | 10 %, 31 % | working |
 
-## Running (0)
+## Running (1)
 
-Nothing.
+- **0102-page-check-gate** gate, since 16:43, mac-metal-ae13, exclusive
 
 ## Waiting (12), in order
 
-1. 0102-page-check-gate: gate, exclusive
-2. 0102-veil-check10: check
-3. 0102-wedge-net1: 2 pictures
-4. 0102-closeout-next4-above: 3 pictures
-5. 0102-sealight-mirror: 6 pictures
-6. 0102-crater-bars3: 2 pictures
-7. 0102-strip-60: 7 pictures
-8. 0102-camera-dive2: 36 pictures
+1. 0102-veil-check10: check
+2. 0102-wedge-net1: 2 pictures
+3. 0102-closeout-next4-above: 3 pictures
+4. 0102-sealight-mirror: 6 pictures
+5. 0102-crater-bars3: 2 pictures
+6. 0102-strip-60: 7 pictures
+7. 0102-camera-dive2: 36 pictures
+8. 0102-power-strips1: 12 pictures
 9. 0102-veil-gate10: 66 pictures LARGE
 10. 0102-closeout-next4-meet: 3 pictures
 11. 0102-camera-dive3: 30 pictures
@@ -28,7 +28,7 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-wedge-one-white2: 48 of 83 parts
+- 0102-wedge-one-white2: 56 of 83 parts
 - 0102-striplip-17: 0 of 17 parts
 - 0102-crater-eyes1: 0 of 1 parts
 - 0102-power-bed: 0 of 2 parts
