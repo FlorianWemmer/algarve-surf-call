@@ -7,10 +7,19 @@ SURF_* environment, the version of Python, and the forecast pull and corrections
 is another key. A lazy run is never kept, nor one that changes what it was given. FORECAST_CACHE=0 switches it off,
 another value is the folder (default ~/.cache/surf-forecast-runs).
 """
-import hashlib, os, pickle, sys, tempfile
+import ctypes, hashlib, os, pickle, sys, tempfile
 from pathlib import Path
 
 KEEP = 40                                                       # newest results kept, a few MB each
+
+
+def first():
+    """This thread runs beside the browsers, not after them. On a Mac Chrome puts its threads in the highest class: a page build, 3 s of work, took 10 to 27 s."""
+    if sys.platform == "darwin":
+        try:
+            ctypes.CDLL(None).pthread_set_qos_class_self_np(0x21, 0)                # QOS_CLASS_USER_INTERACTIVE
+        except (OSError, AttributeError):
+            pass
 
 
 def plain(x):

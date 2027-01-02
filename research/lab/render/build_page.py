@@ -28,6 +28,9 @@ def dirty(checkout):
 
 
 def main(checkout):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import forecast_cache
+    forecast_cache.first()
     checkout = Path(checkout).resolve()
     run, now = os.environ.get("RUN", "2026-12-29T1250"), os.environ.get("NOW", "2026-12-31T12:00")
     latest = checkout / "data/raw/latest.json"
@@ -43,8 +46,6 @@ def main(checkout):
     sys.path.insert(0, str(checkout / "engine"))
     os.chdir(checkout)
     import model, session, trip
-    sys.path.insert(1, str(Path(__file__).resolve().parent))
-    import forecast_cache
     forecast_cache.install(model)
     if os.environ.get("WARNINGS") != "keep":
         # Official sea warnings (data/raw/warnings.json, fetched by `surf.py update`) are not in git either: without them

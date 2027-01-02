@@ -28,8 +28,6 @@ function step(cmd,args,to,more={},cwd,limit) {
     ch.on('close',code=>{ clearTimeout(timer); kill(ch.pid); running.delete(ch.pid); res(code ?? 137); });
   });
 }
-// Their browsers leave the processor to page builds, translations and checks, as run.js's do (YIELD there).
-const LOW=process.platform==='darwin' && env.YIELD!=='0' && fs.existsSync('/usr/sbin/taskpolicy') ? ['/usr/sbin/taskpolicy','-c',env.YIELD||'utility'] : [], low=(args,...more)=>{ const a=[...LOW,process.execPath,...args]; return step(a[0],a.slice(1),...more); };
 const end=code=>{ for (const pid of running) kill(pid); process.exit(code); };
 for (const x of ['SIGTERM','SIGINT','SIGHUP']) process.on(x,()=>end(143));
 
@@ -47,11 +45,11 @@ for (const x of ['SIGTERM','SIGINT','SIGHUP']) process.on(x,()=>end(143));
   const measure=(kind,c)=>{
     const [spot,day,hour]=c.split(':'), name=`${spot}-${day.slice(5,7)}${day.slice(8,10)}-${hour}`;
     if (kind==='wavecheck') { const log=path.join(WORK,name+'.log');
-      return async()=>{ const r=await low([path.join(TOOLS,'wavecheck.js'),path.join(WORK,name),spot,day,hour],log,page,undefined,LIMIT); if (!r) return null;
+      return async()=>{ const r=await step('node',[path.join(TOOLS,'wavecheck.js'),path.join(WORK,name),spot,day,hour],log,page,undefined,LIMIT); if (!r) return null;
         const t=text(log), no=/has no translation for program/.test(t);
         return {untranslated:no,line:`${name}: wavecheck failed (exit ${r}): ${t.split('\n').find(l=>/ERROR|ERR /.test(l)) || tail(log,2)}`}; }; }
     const log=path.join(WORK,`lab-${name}.log`);
-    return async()=>{ const r=await low(['lab/lab.js',path.join(WORK,'lab',name+'-fine'),`${spot}?d=${day}&h=${hour}`,'2026-12-31T12:00'],log,
+    return async()=>{ const r=await step('node',['lab/lab.js',path.join(WORK,'lab',name+'-fine'),`${spot}?d=${day}&h=${hour}`,'2026-12-31T12:00'],log,
       {...page,BUILD:'fine',WARM:env.LAB_WARM||path.join(WORK,'warm/lab-fine'),TN,TIMEOUT:'300'},KIT,LIMIT); return !r || /no throwing column/.test(text(log)) ? null : {line:`${name}: wave lab failed: ${tail(log,2)}`}; };
   };
   // The long ones first, so that the lanes end together.

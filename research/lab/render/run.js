@@ -90,16 +90,15 @@ function buildState(sha,name,local) {
 }
 const children=new Set();
 // Browsers leave the processor to checks, page builds and translations: pictures come by the hundred, and others wait for a check.
-// On a Mac that is not enough: Chrome asks for the highest class for its own threads (priority 47; a page build has 31), and nice does
-// not touch that. On 2 Jan 2027 a page build of 3 s of work took 10 to 27 s beside the browsers, a translation 72 s instead of 20.
-// taskpolicy caps the class for the program and all it starts. YIELD=0: as before.
-const YIELD=process.platform==='darwin' && env.YIELD!=='0' && fs.existsSync('/usr/sbin/taskpolicy') ? ['/usr/sbin/taskpolicy','-c',env.YIELD||'utility'] : [];
+// On a Mac nice reaches only part of it: Chrome asks for the highest class for its own threads (priority 47, others have 31). Capping
+// them (taskpolicy -c utility) halved the pictures, 37 a minute instead of 66 (2 Jan 2027); so page builds and translations, which
+// others wait for, ask for the same class instead (first() in forecast_cache.py).
 const behind=ch=>{ try { if (ch.pid) os.setPriority(ch.pid,10); } catch(_) {} return ch; };
 function run(cmd,args,opts,logFile,killAfter,wrap=false) {
   // A child in its own process group, so that a timeout also ends its browser. Resolves {code, out, seconds}.
   return new Promise(res=>{
-    const start=Date.now(), low=opts.behind || args.some(a=>/(scene|lab)\.js$/.test(a)) && !opts.env?.TRACE && !opts.env?.DRAWS, full=[...(low ? YIELD : []),...(wrap ? WRAP : []),cmd==='node' ? process.execPath : cmd,...args];
-    const ch=spawn(full[0],full.slice(1),{...opts,detached:true,stdio:['ignore','pipe','pipe']}); children.add(ch); ch.on('close',()=>children.delete(ch)); if (low) behind(ch);
+    const start=Date.now(), full=[...(wrap ? WRAP : []),cmd,...args];
+    const ch=spawn(full[0],full.slice(1),{...opts,detached:true,stdio:['ignore','pipe','pipe']}); children.add(ch); ch.on('close',()=>children.delete(ch)); if (opts.behind || args.some(a=>/scene\.js$/.test(a)) && !opts.env?.TRACE && !opts.env?.DRAWS) behind(ch);
     let out='', timer=null, killed=false;
     const log=logFile ? fs.createWriteStream(logFile) : null;
     ch.stdout.on('data',d=>{ out+=d; log?.write(d); });
@@ -240,8 +239,7 @@ class Browser {
   constructor(release) {
     this.release=release; this.kind=null; this.taken=0; this.buf=''; this.answer=null; this.tail='';
     const e={...env,WARM:env.WARM||path.join(CACHE,'warm','shared-'+C.MODE)}; for (const k of [...Object.values(KNOBS),'BASE']) delete e[k];
-    const go=[...YIELD,process.execPath,path.join(KIT,'scene.js'),'--serve'];
-    this.child=behind(spawn(go[0],go.slice(1),{cwd:ROOT,env:e,detached:true,stdio:['pipe','pipe','pipe']}));
+    this.child=behind(spawn('node',[path.join(KIT,'scene.js'),'--serve'],{cwd:ROOT,env:e,detached:true,stdio:['pipe','pipe','pipe']}));
     this.child.stdin.on('error',()=>{});
     this.child.stdout.on('data',d=>{ this.buf+=d; for (let n; (n=this.buf.indexOf('\n'))>=0;) { const l=this.buf.slice(0,n); this.buf=this.buf.slice(n+1);
       if (l.startsWith('{')) { try { const a=JSON.parse(l); this.answer?.(a); } catch(_) {} } else this.tail=(this.tail+l+'\n').slice(-4000); } });

@@ -121,6 +121,10 @@ def slang_cache(slangc):
 
 def main(checkout, three, slangc, check=False):
     start = time.time()
+    if str(KIT) not in sys.path:
+        sys.path.append(str(KIT))
+    from forecast_cache import first
+    first()
     script = Path(checkout).resolve() / "research/lab/gpu/wgsl.py"
     text = script.read_text(encoding="utf-8")
     walk = hashlib.sha1(text[text.index("BLIND = "):].encode("utf-8")).hexdigest()[:10] if "BLIND = " in text else "none"
