@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:58:44Z",
- "free_gb": 167,
- "gpu_now": 72,
- "gpu_10min": 35,
+ "beat": "2027-01-02T15:59:18Z",
+ "free_gb": 166,
+ "gpu_now": 56,
+ "gpu_10min": 34,
  "hold": null,
  "running": [
   {
@@ -29,8 +29,8 @@
   {
    "id": "0102-veil-gate8",
    "since": "2027-01-02T15:58:06Z",
-   "stage": "pictures",
-   "done": 49,
+   "stage": "shaders",
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "000-0102-white-film8",
    "since": "2027-01-02T15:58:36Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -47,7 +47,7 @@
   {
    "id": "000-sealight-blink3",
    "since": "2027-01-02T15:58:44Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 6,
    "large": false,
@@ -56,18 +56,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-veil-calm4",
-   "up": 1,
-   "parts": 4
-  },
-  {
-   "id": "0102-veil-big1",
-   "up": 0,
-   "parts": 8
-  },
-  {
    "id": "0102-white-film3",
-   "up": 0,
+   "up": 2,
    "parts": 23
   },
   {

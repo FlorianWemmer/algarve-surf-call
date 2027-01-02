@@ -1,30 +1,30 @@
 # Render farm
 
-Written 2027-01-02 15:58 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:59 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:58 | 167 GB | 72 %, 35 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:59 | 166 GB | 56 %, 34 % | working |
 
 ## Running (5)
 
 - **0102-smooth-next1** 25 of 25, checks, since 15:54, mac-metal-ae13
 - **000-0102-strip-45** 3 of 6, pictures, since 15:57, mac-metal-ae13
-- **0102-veil-gate8** 49 of 61, pictures, since 15:58, mac-metal-ae13
-- **000-0102-white-film8** 0 of 5, pictures, since 15:58, mac-metal-ae13
-- **000-sealight-blink3** 0 of 6, prepare, since 15:58, mac-metal-ae13
+- **0102-veil-gate8** 61 of 61, shaders, since 15:58, mac-metal-ae13
+- **000-0102-white-film8** 2 of 5, pictures, since 15:58, mac-metal-ae13
+- **000-sealight-blink3** 0 of 6, pictures, since 15:58, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (4), in order
 
 1. 000-0102-white-gate9: 72 pictures LARGE
-2. 0102-sealight-face-final: 10 pictures
+2. 000-0102-white-time2: 24 pictures, exclusive
+3. 0102-sealight-face-final: 10 pictures
+4. 0102-wedge-one-white3-fr: 10 pictures
 
 ## Pictures going up
 
-- 0102-veil-calm4: 1 of 4 parts
-- 0102-veil-big1: 0 of 8 parts
-- 0102-white-film3: 0 of 23 parts
+- 0102-white-film3: 2 of 23 parts
 - 0102-white-check3: 0 of 1 parts
 - 0102-smooth-step1: 0 of 7 parts
 - 0102-white-gate3: 0 of 5 parts
