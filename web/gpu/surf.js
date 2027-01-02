@@ -292,6 +292,20 @@ fn stream(p:vec2f)->f32{
   let uv=(vec2f(id.xy)+.5)/sea.size.xy;
   let p=sea.frame.xy+(uv-.5)*sea.frame.zw;
   let w=textureSampleLevel(waves,soft,uv,0.);
+  let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
+  let clump=lattice(vec2f(p.x*.42,p.y*.30-1.9*sea.time.x))*.6+lattice(vec2f(p.x*1.3+7.,p.y*.9-2.3*sea.time.x))*.4;
+  // The forecast wave lets go in straight sections with an even front. Real ones lean and overlap, and lobes
+  // run ahead, longer on a higher wave.
+  let lean=vec2f(9.*(lattice(vec2f(p.x*.11,p.y*.13+.35*sea.time.x))-.5+.45*(lattice(p*.41+31.)-.5)),-4.*min(1.5,sea.wind.z)*(clump-.3));
+  let born=max(w.y*smoothstep(.2,.9,w.y),textureSampleLevel(waves,soft,uv+lean/sea.frame.zw,0.).y);
+  // Much of the field is bare water, with no foam near enough to drift in.
+  let next=.9/sea.size.xy;
+  let near=textureSampleLevel(before,soft,uv+next,0.)+textureSampleLevel(before,soft,uv-next,0.)
+    +textureSampleLevel(before,soft,uv+next*vec2f(1.,-1.),0.)+textureSampleLevel(before,soft,uv-next*vec2f(1.,-1.),0.);
+  if(dt<.1 && born+drops<=0. && near.x+near.y<.001){
+    textureStore(after,vec2i(id.xy),vec4f(0.,0.,min(60.,.25*near.z+dt),1.));
+    return;
+  }
   let e=.35;
   let turn=vec2f(stream(p+vec2f(0.,e))-stream(p-vec2f(0.,e)),stream(p-vec2f(e,0.))-stream(p+vec2f(e,0.)))/(2.*e);
   let here=textureSampleLevel(before,soft,uv,0.);
@@ -304,12 +318,6 @@ fn stream(p:vec2f)->f32{
   // It thins out faster where there is little of it, and boils clear it sooner than threads. See LACE above.
   let life=sea.lip.w*mix(1.,2.5,smoothstep(.05,.5,lace))*mix(RULE.x,RULE.y,opening(p));
   lace*=exp(-dt/life);
-  let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
-  let clump=lattice(vec2f(p.x*.42,p.y*.30-1.9*sea.time.x))*.6+lattice(vec2f(p.x*1.3+7.,p.y*.9-2.3*sea.time.x))*.4;
-  // The forecast wave lets go in straight sections with an even front. Real ones lean and overlap, and lobes
-  // run ahead, longer on a higher wave.
-  let lean=vec2f(9.*(lattice(vec2f(p.x*.11,p.y*.13+.35*sea.time.x))-.5+.45*(lattice(p*.41+31.)-.5)),-4.*min(1.5,sea.wind.z)*(clump-.3));
-  let born=max(w.y*smoothstep(.2,.9,w.y),textureSampleLevel(waves,soft,uv+lean/sea.frame.zw,0.).y);
   // White builds within about .15 s, as long as a few centimetres of dense bubbles take to turn white, never at once.
   let birth=born*smoothstep(-.15,.55,clump+born-.45);
   fresh+=max(0.,birth-fresh)*(1.-exp(-dt/.15));
