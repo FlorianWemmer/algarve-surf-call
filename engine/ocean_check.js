@@ -1411,20 +1411,21 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
 // The breaking wave is one curve (outlineNet, overturned() in web/ocean.js)
 {
   const turn=(a,b)=>{ const d=b-a; return d-2*Math.PI*Math.round(d/(2*Math.PI)); };
-  for (const P of [0,.25,.5,.75,1]) for (let age=-1.4;age<=2.5;age+=.1) {
+  for (const P of [0,.2,.4,.45,.6,.8,1]) for (let age=-1.4;age<=2.5;age+=.1) {
     const at=`P ${P}, age ${age.toFixed(1)}`, pts=[]; for (let i=0;i<=600;i++) pts.push(waveOutline(i/600,age,P));
     const wall=pts.findIndex((q,i)=>i>.58*600 && pts[i+1]?.[0]>q[0]), ahead=pts.slice(Math.max(wall,.66*600|0));
     // Smooth in front: from the wall the floor only falls and only gets flatter, until it is level
     let low=Infinity;
-    // Once the lip has touched, the floor comes up under it, inside the water. From then on what counts is what one sees from above.
-    const seen=age<.95 ? ahead : Array.from({length:150},(_,i)=>{ const x=.02*i; let top=-9; for (let k=1;k<pts.length;k++) { const [a,b]=[pts[k-1],pts[k]]; if ((a[0]-x)*(b[0]-x)<=0 && a[0]!==b[0]) top=Math.max(top,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])); } return [x,top]; }).slice(5);
+    // Once the lip has touched, the floor comes up under it, inside the water, and a wave that only crumbles has its fold there from
+    // the start. Then what counts is what one sees from above.
+    const seen=age<(P<.45 ? .7 : .95) ? ahead : Array.from({length:150},(_,i)=>{ const x=.02*i; let top=-9; for (let k=1;k<pts.length;k++) { const [a,b]=[pts[k-1],pts[k]]; if ((a[0]-x)*(b[0]-x)<=0 && a[0]!==b[0]) top=Math.max(top,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])); } return [x,top]; }).slice(5);
     for (const q of seen) { assert.ok(q[1]<low+.004,`the water rises ahead of the wall, ${at}, ${q[0].toFixed(2)} H ahead`); low=Math.min(low,q[1]); }
     assert.ok(Math.abs(pts.at(-1)[1]+1)<.02 && pts.every(q=>q[1]<.02 && q[1]>-1.02),'the outline runs out level at the trough, '+at);
     // Behind the crest it falls at once: no plateau
     if (age<1) { const behind=pts.reduce((a,b)=>Math.abs(b[0]+1)<Math.abs(a[0]+1) ? b : a); assert.ok(behind[1]<-.15 && behind[1]>-.35,`${behind[1]} H at one H behind the crest, ${at}`); }
   }
-  for (const P of [.25,.5,.75,1]) {
-    // The tube stands open when the lip lands: an oval, its back always bending, no straight piece, no radius under .13 H
+  for (const P of [.45,.6,.8,1]) {
+    // Where the wave throws, the tube stands open when the lip lands: an oval, its back always bending, no straight piece, no radius under .13 H
     const pts=[]; for (let s=outlineAtS.under;s<=.8;s+=.0005) pts.push(waveOutline(s,1,P));
     let run=0, dir=null;
     for (let i=1;i<pts.length;i++) {
