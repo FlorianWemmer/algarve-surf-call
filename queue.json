@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:51:26Z",
+ "updated": "2027-01-02T16:52:01Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:51:26Z",
+   "beat": "2027-01-02T16:52:01Z",
    "free_gb": 159,
-   "gpu_now": 72,
-   "gpu_10min": 32,
+   "gpu_now": 34,
+   "gpu_10min": 31,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-veil-gate10",
    "since": "2027-01-02T16:48:46Z",
    "stage": "pictures",
-   "done": 19,
+   "done": 26,
    "total": 66,
    "large": true,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-strip-holes12",
    "since": "2027-01-02T16:50:50Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 20,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-white-flicker3",
    "since": "2027-01-02T16:51:06Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "0102-wedge-foam4",
    "since": "2027-01-02T16:51:14Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 16,
    "large": false,
    "exclusive": false,
@@ -71,6 +71,17 @@
    "kind": "pictures",
    "total": 1,
    "pictures": 1,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-smooth-foot2",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -103,7 +114,7 @@
  "uploading": [
   {
    "id": "0102-veil-real",
-   "up": 32,
+   "up": 38,
    "parts": 57,
    "worker": "mac-metal-ae13"
   },
@@ -812,6 +823,18 @@
  ],
  "done": [
   {
+   "at": "2027-01-02T16:52:00Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 0,
+   "ok": 0,
+   "total": 12,
+   "result": "withdrawn",
+   "failed": "withdrawn before it started",
+   "parts": 0,
+   "uploaded": false,
+   "id": "0102-white-big1"
+  },
+  {
    "at": "2027-01-02T16:51:15Z",
    "worker": "mac-metal-ae13",
    "seconds": 142,
@@ -1283,18 +1306,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-sealight-meia1"
-  },
-  {
-   "at": "2027-01-02T16:32:35Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 206,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.9 s",
-   "failed": null,
-   "parts": 13,
-   "uploaded": false,
-   "id": "0102-crater-after191"
   }
  ]
 }
