@@ -1,0 +1,54 @@
+[19:57:48] 12 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-sealight-side5
+[19:57:48] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:57:48] start shaders-origin-gpu-0102-sealight-n9 (translate 1f8aab3ba86a)
+[19:57:49] build 1f8aab3ba86a (origin/gpu/0102-sealight-n9): page
+[19:57:53] shaders-origin-gpu-0102-sealight-n9: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:57:54] start zs2-526 (render 1f8aab3ba86a)
+[19:57:54] start zs2-527 (render 1f8aab3ba86a)
+[19:57:55] start zs1-526 (render 1f8aab3ba86a)
+[19:58:01] start ztm-526 (render 1f8aab3ba86a)
+[19:58:03] start zt2-526 (render 1f8aab3ba86a)
+[19:58:05] not yet: zs2-526 lacks a shader of the guess, taken again
+[19:58:05] not yet: zs2-527 lacks a shader of the guess, taken again
+[19:58:07] not yet: zs1-526 lacks a shader of the guess, taken again
+[19:58:07] shaders-origin-gpu-0102-sealight-n9: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:58:07] start zs1-526 (render 1f8aab3ba86a)
+[19:58:07] start zs2-527 (render 1f8aab3ba86a)
+[19:58:07] start zs2-526 (render 1f8aab3ba86a)
+[19:58:10] taken ztm-526 9.2s, counts when the translation has its 44 programs
+[19:58:10] start ztm-527 (render 1f8aab3ba86a)
+[19:58:12] taken zt2-526 8.6s, counts when the translation has its 44 programs
+[19:58:12] start ton-526 (render 1f8aab3ba86a)
+[19:58:12] taken ztm-527 1.9s, counts when the translation has its 44 programs
+[19:58:12] start tons-526 (render 1f8aab3ba86a)
+[19:58:15] taken ton-526 2.8s, counts when the translation has its 44 programs
+[19:58:15] start arr-526 (render 1f8aab3ba86a)
+[19:58:15] taken tons-526 2.5s, counts when the translation has its 44 programs
+[19:58:15] start cloud-526 (render 1f8aab3ba86a)
+[19:58:16] taken zs1-526 8.8s, counts when the translation has its 44 programs
+[19:58:16] start car-526 (render 1f8aab3ba86a)
+[19:58:16] taken zs2-526 9.2s, counts when the translation has its 44 programs
+[19:58:17] done shaders-origin-gpu-0102-sealight-n9 26.5s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:58:17] done ztm-526 9.2s (2/12)
+[19:58:17] done zt2-526 8.6s (3/12)
+[19:58:17] done ztm-527 1.9s (4/12)
+[19:58:17] done ton-526 2.8s (5/12)
+[19:58:17] done tons-526 2.5s (6/12)
+[19:58:17] done zs1-526 8.8s (7/12)
+[19:58:17] done zs2-526 9.2s (8/12)
+[19:58:17] 1f8aab3ba86a: 7 pictures of the guess count
+[19:58:17] taken cloud-526 2.1s, counts when the translation has its 44 programs
+[19:58:17] done cloud-526 2.1s (9/12)
+[19:58:17] 1f8aab3ba86a: 1 pictures of the guess count
+[19:58:17] taken zs2-527 9.9s, counts when the translation has its 44 programs
+[19:58:17] done zs2-527 9.9s (10/12)
+[19:58:17] 1f8aab3ba86a: 1 pictures of the guess count
+[19:58:17] taken arr-526 2.2s, counts when the translation has its 44 programs
+[19:58:17] done arr-526 2.2s (11/12)
+[19:58:17] 1f8aab3ba86a: 1 pictures of the guess count
+[19:58:21] taken car-526 5.1s, counts when the translation has its 44 programs
+[19:58:21] done car-526 5.1s (12/12)
+[19:58:21] 1f8aab3ba86a: 1 pictures of the guess count
+[19:58:22] metrics.js: 11 pictures in 0.46 s: /Users/flo/surf-gpu-work/out/000-sealight-side5/metrics.json
+[19:58:23] sheet.js: sheets in 1.3 s
+[19:58:23] 12 of 12 ok in 35 s: /Users/flo/surf-gpu-work/out/000-sealight-side5/results.json
