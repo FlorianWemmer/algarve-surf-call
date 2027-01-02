@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T13:37:24Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 7,
+ "ok": 0,
+ "total": 1,
+ "result": "FAILED, see FAILED.txt",
+ "failed": "run.js rc=2, no results.json: run.js: unknown build: mine:",
+ "parts": 1,
+ "uploaded": false
+}
