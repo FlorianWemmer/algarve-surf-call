@@ -1,0 +1,46 @@
+{
+ "note": "Crater: next5, its farm check and a first look",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas5",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arr-front",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": -0.6,
+   "out": "n5/arr-front.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas5",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavial-front",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "at": -0.6,
+   "out": "n5/zavial-front.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-one-body-next5",
+   "name": "check-next5"
+  }
+ ]
+}
