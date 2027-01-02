@@ -1845,6 +1845,7 @@ float swollen(vec4 flows,float w,float x,float order,float lod){
 const foamTone='.64', foamWrap='.45', foamSky='vec3(.965,.99,1.015)';
 const frothKept='.8';
 const frothDay=`
+vec3 amongWhite(vec3 seen,vec3 sky,float albedo){ vec3 v=min(vec3(1.),seen*seen/(sky*sky)); return sky*sqrt(v/(1.-albedo*(1.-v))); }
 vec3 frothLit(vec3 sky,float open,float lit,float up,float facing){
   return daylit(sceneTint[11],sky*${foamSky},vec3(${foamTone})*mix(.35,1.,open),lit*max(0.,(facing+${foamWrap})/(1.+${foamWrap})),up,.06,facing);
 }
@@ -1867,12 +1868,13 @@ float frothEdge(float d,float w,vec2 q,float px){
 const frothLight=frothDay+`
 uniform vec3 sunDir;
 uniform float directSun;
-float frothSun=0.;
+float frothSun=0., frothAlbedo=0.;
 vec3 frothColourAt(vec3 n,vec3 place,vec3 shadeAt,float open,float relief){
   float lit=directSun, dark=0.;
   if(directSun>0.) dark=swellShade(shadeAt+vec3(0.,.35,0.));
   if(directSun>0.) lit*=1.-landShadow(place,vec3(0.,1.,0.));
-  vec3 c=mix(1.14,1.,directSun)*mix(vec3(.465,.49,.53),vec3(.725,.735,.765),smoothstep(-.35,1.,dot(n,normalize(sunDir+vec3(0.,1.3,0.)))))*mix(vec3(.45,.48,.525),vec3(1.),open)*sceneTint[6];
+  const vec3 sky=vec3(.725,.735,.765);
+  vec3 c=mix(1.14,1.,directSun)*amongWhite(mix(vec3(.465,.49,.53),sky,smoothstep(-.35,1.,dot(n,normalize(sunDir+vec3(0.,1.3,0.)))))*mix(vec3(.45,.48,.525),vec3(1.),open),sky,frothAlbedo)*sceneTint[6];
   lit=massedLight(c,lit,dark,1.);
   frothSun=lit;
   return frothLit(c,open,lit*relief,n.y,dot(n,sunDir));
@@ -2074,12 +2076,17 @@ vec4 alongCrest(vec2 at,float rate){
         vec4 here=twoPhase(heapFroth(flows.xy),heapFroth(flows.zw),phase,heapMean);
         float ahead=twoPhase(heapFroth(flows.xy+.40*u),heapFroth(flows.zw+.40*u),phase,heapMean).r;
         vec2 grad=${heapSteep.toFixed(1)}*(2.*here.ba-1.), slope=height*grad;
+        vec4 mid=twoPhase(heapFroth(flows.xy*3.1+2.7),heapFroth(flows.zw*3.1+2.7),phase,heapMean), fine=twoPhase(heapFroth(flows.yx*8.3+1.3),heapFroth(flows.wz*8.3+1.3),phase,heapMean);
+        float seenMid=1.-smoothstep(.08,.26,px), seenFine=1.-smoothstep(.03,.10,px);
+        slope+=foamTry[1].w*height*(seenMid*${heapSteep.toFixed(1)}*(2.*mid.ba-1.)+.7*seenFine*${heapSteep.toFixed(1)}*(2.*fine.ab-1.));
         slope*=mix(.35,1.15,max(detail,lobes))/(1.+.60*length(slope));
         slope*=mix(1.,.65,smoothstep(.25,.75,1.-abs(drawnUp.y)));
         vec3 n=normalize(across-slope.x*sideways-slope.y*along);
         float block=height*max(.5*dot(grad,u),(ahead-here.r)/.40)-rise;
         float relit=1.-smoothstep(0.,.80,block)*mix(.15,.55,max(detail,lobes));
         float open=1.-(.10+foamTry[1].z)*(1.-mix(.5,smoothstep(.25,.60,here.r),detail));
+        open*=1.-foamTry[2].y*(.6*seenMid*(1.-smoothstep(.40,.66,mid.r))+.4*seenFine*(1.-smoothstep(.40,.66,fine.r)));
+        frothAlbedo=foamTry[0].x;
         open*=1.-.10*smoothstep(.45,.85,fore);
         open*=1.-.16*foot;
         vec3 lightN=normalize(n+.65*(normalize(sunDir+vec3(0.,1.3,0.))-across)+vec3(0.,1.e-4,0.));
@@ -2947,7 +2954,7 @@ uniform sampler2D foamTile;
 vec3 frothFill(vec3 n,vec3 sun,float open){
   float up=dot(n,normalize(sun+vec3(0.,1.1,0.)));
   vec3 sky=vec3(.685,.69,.705), seen=mix(vec3(.36,.375,.405),sky,smoothstep(-.25,1.,up))*mix(vec3(.51,.53,.58),vec3(1.),open);
-  return sqrt(mix(seen*seen,sky*sky,foamTry[0].x));
+  return amongWhite(seen,sky,foamTry[0].x);
 }
 float patchOf(vec2 at,float layer){return 7.*noiseAt(at*.61+31.*layer+17.);}
 vec4 laid(vec2 at,vec2 dx,vec2 dy,float k,float layer){
@@ -3715,7 +3722,7 @@ void main(){
     }
     amount=max(amount,.34*drawnUp*smoothstep(.55,1.05,eddy)*gate*smoothstep(.02,.25,max(left_.r+left_.g,older)));
     float tatters=.6*curls+.4*noiseAt(mat2(.61,.79,-.79,.61)*pulled*1.9+21.)-.5;
-    float landing=smoothstep(.25,.70,impactFoam+foamTry[2].y*4.*tatters*impactFoam*(1.-impactFoam));
+    float landing=smoothstep(.25,.70,impactFoam+foamTry[0].z*4.*tatters*impactFoam*(1.-impactFoam));
     amount=max(amount,.97*smoothstep(.10,.80,impactFoam*mix(.40+.62*eddy+.55*(curls-.35),1.15,landing)));
     if(column<1.6){
       float cell=20.*bedFrame.w;
@@ -3767,7 +3774,7 @@ void main(){
     cover=mix(cover,max(cover,smoothstep(.45-steep,.85+steep,amount)),landing);
     cover=max(cover,.80*young*smoothstep(.20,.50,amount)*smoothstep(.10,.45,wall));
     vec2 rise=vec2(0.);
-    float near_=(1.-smoothstep(.10,.42,pixel))*(1.-wall);
+    float near_=(1.-smoothstep(.10,.42,pixel))*(1.-wall*(1.-foamTry[0].w*landing));
     if(near_>0. && f.over>-.25){
       float apart=max(.035,pixel);
       rise=vec2(frothAt(film+vec2(apart,0.),sheet,filmX,filmY,amount,young,sizes,rim).height,
@@ -3788,15 +3795,15 @@ void main(){
     float billowed=.9*fresher*(1.-smoothstep(.32,.63,pixel));
     if(billowed>0.){
       vec2 q=film/1.4;
-      float fine_=foamTry[2].z*(1.-smoothstep(.06,.16,pixel));
+      float fine_=0.;
       float h0=.65*noiseAt(q)+.35*noiseAt(2.1*q+vec2(37.,11.))+fine_*(noiseAt(5.3*q+vec2(3.,29.))-.5);
       float hx=.65*noiseAt(q+vec2(.2,0.))+.35*noiseAt(2.1*(q+vec2(.2,0.))+vec2(37.,11.))+fine_*(noiseAt(5.3*q+vec2(3.3,29.))-.5);
       float hy=.65*noiseAt(q+vec2(0.,.2))+.35*noiseAt(2.1*(q+vec2(0.,.2))+vec2(37.,11.))+fine_*(noiseAt(5.3*q+vec2(3.,29.3))-.5);
-      vec2 tilt=(1.+foamTry[0].z)*billowed*vec2(hx-h0,hy-h0)/.28;
+      vec2 tilt=billowed*vec2(hx-h0,hy-h0)/.28;
       tilt/=1.+.8*length(tilt);
       vec3 billow=foamN-tilt.x*vec3(1.,0.,0.)-tilt.y*vec3(0.,-n.z,n.y);
       foamN=dot(billow,billow)>1.e-8 ? normalize(billow) : foamN;
-      open*=1.-(.4+foamTry[0].w)*(1.-smoothstep(.30,.70,h0))*smoothstep(0.,.2,billowed);
+      open*=1.-.4*(1.-smoothstep(.30,.70,h0))*smoothstep(0.,.2,billowed);
     }
 #endif
     open=mix(open,.80+.20*open,smoothstep(.30,.80,impactFoam));
