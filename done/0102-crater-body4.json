@@ -7,5 +7,6 @@
  "result": "2/8 ok, JOBS 5, adapter apple/metal-3, render mean 20.7 s; check: gpu/0102-one-body NOT ok",
  "failed": "run.js rc=1 (results.json written; see logs/)",
  "parts": 30,
- "uploaded": false
+ "uploaded": true,
+ "commit": "51c111bf81a1c893e0368e2832a2df3a896bb2aa"
 }
