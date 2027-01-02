@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T22:26:23Z",
+ "beat": "2027-01-02T22:26:58Z",
  "free_gb": 153,
- "gpu_now": 14,
- "gpu_10min": 44,
+ "gpu_now": 34,
+ "gpu_10min": 43,
  "hold": null,
  "running": [
-  {
-   "id": "0102-strip-151",
-   "since": "2027-01-02T22:25:20Z",
-   "stage": "pictures",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-body-cut4",
    "since": "2027-01-02T22:26:16Z",
@@ -39,12 +30,27 @@
    "id": "0102-body-page3",
    "since": "2027-01-02T22:26:16Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 15,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-main1",
+   "since": "2027-01-02T22:26:50Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-strip-151",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }

@@ -5,27 +5,28 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:26 | 153 GB | 14 %, 44 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:26 | 153 GB | 34 %, 43 % | working |
 
 ## Running (4)
 
-- **0102-strip-151** 13 of 13, pictures, since 22:25, mac-metal-ae13
 - **0102-body-cut4** 0 of 14, pictures, since 22:26, mac-metal-ae13
 - **0102-body-falls3** 0 of 30, pictures, since 22:26, mac-metal-ae13
-- **0102-body-page3** 0 of 15, pictures, since 22:26, mac-metal-ae13
+- **0102-body-page3** 7 of 15, pictures, since 22:26, mac-metal-ae13
+- **0102-camera-main1** 0 of 7, pictures, since 22:26, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 0102-camera-open1: 24 pictures
 
 ## Pictures going up
 
-All up.
+- 0102-strip-151: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-strip-151 | 01-02 22:26 | 97 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 13.5 s | not yet |
 | 0102-body-reel2 | 01-02 22:25 | 5 min | 26/26 ok, JOBS 5, adapter apple/metal-3, render mean 11.2 s | numbers, pictures here |
 | 0102-body-page2 | 01-02 22:25 | 5 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | numbers, pictures here |
 | 0102-veil-check25 | 01-02 22:25 | 4 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crestfix ok | yes |
@@ -35,4 +36,3 @@ All up.
 | 0102-camera-longest4 | 01-02 22:24 | 4 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 20.3 s | numbers, pictures here |
 | 000-0102-strip-149 | 01-02 22:20 | 75 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 13.8 s | numbers, pictures here |
 | 0102-camera-clash3 | 01-02 22:20 | 56 s | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 4.6 s | numbers, pictures here |
-| 0102-camera-clash2 | 01-02 22:19 | 7 min | 57/57 ok, JOBS 5, adapter apple/metal-3, render mean 6.3 s | numbers, pictures here |
