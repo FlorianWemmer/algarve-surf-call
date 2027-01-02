@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T22:59:35Z",
+ "beat": "2027-01-02T23:00:14Z",
  "free_gb": 147,
- "gpu_now": 14,
- "gpu_10min": 49,
+ "gpu_now": 22,
+ "gpu_10min": 48,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-veil-paint2",
    "since": "2027-01-02T22:57:14Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -38,7 +38,7 @@
   {
    "id": "0102-camera-boards1",
    "since": "2027-01-02T22:57:41Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 5,
    "total": 5,
    "large": false,
@@ -48,8 +48,17 @@
    "id": "0102-crater-hook8",
    "since": "2027-01-02T22:58:21Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 3,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-sink",
+   "since": "2027-01-02T22:59:49Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
    "large": false,
    "exclusive": false
   }
