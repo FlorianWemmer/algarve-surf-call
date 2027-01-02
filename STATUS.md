@@ -5,31 +5,32 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:50 | 203 GB | 0 %, 31 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:50 | 209 GB | 0 %, 30 % | PAUSE: update of farm.py, about two minutes |
 
 ## Running (1)
 
 - **0102-smooth-lanes** 0 of 21, pictures, since 13:46, mac-metal-ae13
 
-## Waiting (13), in order
+## Waiting (14), in order
 
 1. 000-0102-strip-11: 6 pictures
 2. 0102-veil-check2: check
 3. 0102-white-check1: check
 4. 0102-sealight-water-dusk: 4 pictures
-5. 0102-crater-body3: 6 pictures
-6. 0102-power-one2: 8 pictures
-7. 0102-shade-s2: 10 pictures
-8. 0102-sheet-band3: 1 pictures
-9. 0102-striplip-6: 10 pictures
-10. 0102-white-film1: 6 pictures
-11. 0102-smooth-base2: 40 pictures
-12. 0102-white-gate1: 72 pictures LARGE
-13. 0102-smooth-lanes2: 20 pictures
+5. 0102-closeout-peel2-check: check
+6. 0102-crater-body3: 6 pictures
+7. 0102-power-one2: 8 pictures
+8. 0102-shade-s2: 10 pictures
+9. 0102-sheet-band3: 1 pictures
+10. 0102-striplip-6: 10 pictures
+11. 0102-white-film1: 6 pictures
+12. 0102-smooth-base2: 40 pictures
+13. 0102-white-gate1: 72 pictures LARGE
+14. 0102-smooth-lanes2: 20 pictures
 
 ## Pictures going up
 
-- 0102-foam-through-film3: 41 of 67 parts
+- 0102-foam-through-film3: 56 of 67 parts
 - 0102-foam-through-gate3: 0 of 8 parts
 - 0102-shade-b1: 0 of 11 parts
 - 0102-wedge-tall-riders: 0 of 29 parts
