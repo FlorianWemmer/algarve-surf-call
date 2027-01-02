@@ -391,10 +391,12 @@ def case_room():
         d = w.work / "wt" / n; git(w.clone, "worktree", "add", "-q", "--detach", str(d), "origin/main"); note[str(d)] = aged(d, h)
     (w.tools / "farm/worktrees.json").write_text(json.dumps(note)); here = lambda: {n for n in hours if (w.work / "wt" / n).exists()}
     w.start(); time.sleep(2); assert here() == set(hours), here(); (w.tools / "ROOM_GB").write_text("1000000"); until("the old ones go", lambda: here() == {"new"}); time.sleep(.6)
+    # in the kit's cache only run.js and the farm say when a checkout was used, git's index does not
+    k = w.kit / "research/lab/render/cache/wt/abc"; git(w.clone, "worktree", "add", "-q", "--detach", str(k), "origin/main"); o = time.time() - 9 * 3600; os.utime(k / ".git", (o, o)); until("the cached one goes", lambda: not k.exists())
     # too full to start a file: the cleaning goes on all the same
     d = w.work / "wt/late"; hours["late"] = 9; git(w.clone, "worktree", "add", "-q", "--detach", str(d), "origin/main"); t = aged(d, 9)
     (w.tools / "MIN_GB").write_text("1000000"); until("on hold", lambda: "on hold, disk" in w.log()); f = w.tools / "farm/worktrees.json"; f.write_text(json.dumps({**json.loads(f.read_text()), str(d): t})); until("late goes", lambda: here() == {"new"})
-    assert here() == {"new"} and [re.search(r"wt/(\w+): ", l)[1] for l in w.log().splitlines() if "cleaned " in l] == ["day", "seven", "late"], w.log()[-600:]
+    assert here() == {"new"} and [re.search(r"wt/(\w+): ", l)[1] for l in w.log().splitlines() if "cleaned " in l] == ["day", "seven", "abc", "late"], w.log()[-600:]
 
 def case_uporder():
     """ORDER on the jobs branch says whose pictures go up first, also between two parts of another file."""

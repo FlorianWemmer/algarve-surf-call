@@ -1338,10 +1338,11 @@ class Farm:
         threading.Thread(target=go, name="clean", daemon=True).start()
 
     def last_used(self, d, note):
-        """When a checkout was last used: our note, the date of its .git (run.js sets it), or git's index, whichever is latest."""
+        """When a checkout was last used: our note or the date of its .git (run.js sets it), whichever is later. In WT, where people work
+        too, also git's index; not in the kit's cache, where on 2 Jan 2027 one git command over all of them kept 45 GB alive."""
         try:
             g = d / ".git"; index = Path(g.read_text().partition("gitdir:")[2].strip()) / "index"
-            return max(when(note), g.stat().st_mtime, index.stat().st_mtime if index.exists() else 0)
+            return max(when(note), g.stat().st_mtime, index.stat().st_mtime if d.parent == WT and index.exists() else 0)
         except OSError: return max(when(note), d.stat().st_mtime) if d.exists() else 0
 
     def clean(self):
