@@ -3338,7 +3338,7 @@ void main(){
   float seenLevel=dot(rippleBase,v);
   tiltAway=(seen-seenLevel)/max(.2,sqrt(max(0.,1.-seenLevel*seenLevel)))*(1.-unresolved);
 #endif
-  float fresnel=waterFresnel(dot(n,v),sigma);
+  float fresnel=waterFresnel(dot(n,v),sigma), rippleShare=fresnel;
 #ifndef JET
   float calm=waterCalm(-rest.y,depth);
 #else
@@ -3549,7 +3549,7 @@ void main(){
 #ifdef JET
   body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.y);
 #else
-  body*=min(1.-hidden*across,1.-.5*tube.y);
+  body*=min(1.-hidden*(trial==210. ? 1. : across),1.-.5*tube.y);
 #endif
   bounce=mix(bounce,vec3(luma(bounce)),.14);
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
@@ -3594,9 +3594,15 @@ void main(){
 #endif
 #ifndef JET
   if(trial==201. || trial==203.) fresnel=0.;
+  float seaShare=waterFresnel(dot(plane,v),sqrt(.5*slopeVariance));
+  if(trial==204.) fresnel=rippleShare;
+  if(trial==205.) fresnel=seaShare;
 #endif
   vec3 c=waterSeen(inner,bounce,fresnel);
 #ifndef JET
+  if(trial==206.) c=vec3(sqrt(fresnel));
+  if(trial==207.) c=vec3(sqrt(seaShare));
+  if(trial==208.) c=vec3(sqrt(.06*(1.+floor(gl_FragCoord.x/120.))));
   // Keeps a face from turning black: about half the light of the level water before it, less into the sun.
   float floorWeight=max(faceShare,walled);      // also where the water mirrors the face
   if (floorWeight>0.) {
