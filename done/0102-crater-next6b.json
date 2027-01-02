@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T18:02:13Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 340,
+ "ok": 1,
+ "total": 1,
+ "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-one-body-next6 ok",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}
