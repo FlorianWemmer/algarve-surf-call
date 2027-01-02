@@ -5,32 +5,31 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:13 | 177 GB | 0 %, 38 % | stopped |
+| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:13 | 179 GB | None %, None % | working |
 
-## Running (0)
+## Running (6)
 
-Nothing.
+- **000-0102-strip-cut1** 0 of 3, prepare, since 13:13, mac-metal-ae13
+- **000-0102-strip-second** 0 of 6, prepare, since 13:13, mac-metal-ae13
+- **0102-crater-one1** 0 of 4, prepare, since 13:13, mac-metal-ae13
+- **0102-foam-lumps2** 0 of 21, prepare, since 13:13, mac-metal-ae13
+- **0102-sealight-q3** 0 of 4, prepare, since 13:13, mac-metal-ae13
+- **0102-sealight-q4** 0 of 5, prepare, since 13:13, mac-metal-ae13
 
-## Waiting (18), in order
+## Waiting (12), in order
 
-1. 000-0102-strip-cut1: other
-2. 000-0102-strip-second: 4 pictures
-3. 0102-crater-one1: 4 pictures
-4. 0102-foam-lumps2: 20 pictures
-5. 0102-foam-through-check2: check
-6. 0102-foam-through-film2: 8 pictures
-7. 0102-foam-through-gate2: 72 pictures LARGE
-8. 0102-one-sheet-cut3: other
-9. 0102-one-sheet-eye3: 6 pictures
-10. 0102-sealight-q3: 3 pictures
-11. 0102-sealight-q4: 4 pictures
-12. 0102-sealight-w1: 4 pictures
-13. 0102-shade-a1: 15 pictures
-14. 0102-strip-cut1: other
-15. 0102-strip-second: 3 pictures
-16. 0102-veil-t2: 20 pictures
-17. 0102-wedge-one-main-fp: 15 pictures
-18. 0102-wedge-one-today-fp: 15 pictures
+1. 0102-one-sheet-cut3: other
+2. 0102-shade-a1: 15 pictures
+3. 0102-strip-cut1: other
+4. 0102-veil-t2: 20 pictures
+5. 0102-wedge-one-main-fp: 15 pictures
+6. 0102-foam-through-check2: check
+7. 0102-one-sheet-eye3: 6 pictures
+8. 0102-strip-second: 3 pictures
+9. 0102-wedge-one-today-fp: 15 pictures
+10. 0102-foam-through-film2: 8 pictures
+11. 0102-sealight-w1: 4 pictures
+12. 0102-foam-through-gate2: 72 pictures LARGE
 
 ## Pictures going up
 

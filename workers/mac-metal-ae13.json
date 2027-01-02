@@ -1,13 +1,68 @@
 {
  "name": "mac-metal-ae13",
  "kind": "metal",
- "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T13:13:26Z",
- "free_gb": 177,
- "gpu_now": 0,
- "gpu_10min": 38,
- "hold": "stopped",
- "running": [],
+ "since": "2027-01-02T13:13:33Z",
+ "beat": "2027-01-02T13:13:34Z",
+ "free_gb": 179,
+ "gpu_now": null,
+ "gpu_10min": null,
+ "hold": null,
+ "running": [
+  {
+   "id": "000-0102-strip-cut1",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-second",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-one1",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-foam-lumps2",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 21,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-q3",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-q4",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  }
+ ],
  "uploading": [
   {
    "id": "0102-foam-through2",

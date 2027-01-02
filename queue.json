@@ -1,146 +1,86 @@
 {
- "updated": "2027-01-02T13:13:26Z",
- "disk_free_gb": 177,
+ "updated": "2027-01-02T13:13:34Z",
+ "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
-   "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:13:26Z",
-   "free_gb": 177,
-   "gpu_now": 0,
-   "gpu_10min": 38,
-   "hold": "stopped"
+   "since": "2027-01-02T13:13:33Z",
+   "beat": "2027-01-02T13:13:34Z",
+   "free_gb": 179,
+   "gpu_now": null,
+   "gpu_10min": null,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "000-0102-strip-cut1",
-   "kind": "other",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 3,
-   "pictures": 0,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "000-0102-strip-second",
-   "kind": "pictures",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 6,
-   "pictures": 4,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-crater-one1",
-   "kind": "pictures",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 4,
-   "pictures": 4,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-foam-lumps2",
-   "kind": "pictures",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 21,
-   "pictures": 20,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-foam-through-check2",
-   "kind": "check",
-   "total": 0,
-   "pictures": 0,
+   "id": "0102-sealight-q3",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-foam-through-film2",
-   "kind": "pictures",
-   "total": 9,
-   "pictures": 8,
+   "id": "0102-sealight-q4",
+   "since": "2027-01-02T13:13:34Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-foam-through-gate2",
-   "kind": "pictures",
-   "total": 73,
-   "pictures": 72,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
   {
    "id": "0102-one-sheet-cut3",
    "kind": "other",
    "total": 18,
    "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-one-sheet-eye3",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-sealight-q3",
-   "kind": "pictures",
-   "total": 4,
-   "pictures": 3,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-sealight-q4",
-   "kind": "pictures",
-   "total": 5,
-   "pictures": 4,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-sealight-w1",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 4,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -170,17 +110,6 @@
    ]
   },
   {
-   "id": "0102-strip-second",
-   "kind": "pictures",
-   "total": 4,
-   "pictures": 3,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "0102-veil-t2",
    "kind": "pictures",
    "total": 20,
@@ -203,11 +132,77 @@
    ]
   },
   {
+   "id": "0102-foam-through-check2",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
+  {
+   "id": "0102-one-sheet-eye3",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-strip-second",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 3,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-wedge-one-today-fp",
    "kind": "pictures",
    "total": 17,
    "pictures": 15,
    "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-foam-through-film2",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-w1",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-foam-through-gate2",
+   "kind": "pictures",
+   "total": 73,
+   "pictures": 72,
+   "large": true,
    "exclusive": false,
    "needs": [
     "metal"
