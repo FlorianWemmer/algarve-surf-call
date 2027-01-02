@@ -1,6 +1,6 @@
 {
- "made": "2027-01-02T00:32",
- "data": "2027-01-02T00:32",
+ "made": "2027-01-02T00:36",
+ "data": "2027-01-02T00:36",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,13 +23,13 @@
  "wind": [
   [
    22,
-   39,
-   285
+   38,
+   284
   ],
   [
-   23,
-   41,
-   281
+   24,
+   42,
+   282
   ],
   [
    24,
@@ -73,13 +73,13 @@
     18,
     9.2,
     0.53,
-    "Knee to waist, clean, moderate NW offshore. Low tide around 17:00. Too full before 13:00."
+    "Knee to waist, clean, moderate W offshore. Low tide around 17:00. Too full before 13:00."
    ],
    [
     "mareta",
     13,
     18,
-    6.3,
+    6.2,
     0.44,
     "Ankle to knee, mostly clean, moderate W cross-wind. Low tide around 17:00. Too full before 13:00."
    ],
@@ -113,10 +113,10 @@
   "advanced": [
    [
     "cabanas-velhas",
-    16,
+    15,
     18,
-    4.8,
-    1.42,
+    4.5,
+    1.41,
     "Shoulder to head high, bumpy, moderate NW cross-wind. Solid, lip may throw. Low tide around 17:00."
    ],
    [
@@ -135,7 +135,7 @@
     18,
     7.0,
     2.34,
-    "Overhead, mostly clean, sheltered from the NW wind. Heavy, lip likely throws. Low tide around 17:00. Too full before 13:00."
+    "Overhead, mostly clean, sheltered from the W wind. Heavy, lip likely throws. Low tide around 17:00. Too full before 13:00."
    ],
    [
     "zavial-beach",
@@ -151,7 +151,7 @@
  "gate": {
   "beginner": [
    "Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.1 m, or the surface is blown out (onshore wind 24 km/h or more).",
-   "Plan B: Mareta 14:00 to 17:35, 6.3/10."
+   "Plan B: Mareta 14:00 to 17:35, 6.2/10."
   ],
   "intermediate": [
    "Marginal at 3.7/10: go only if the check from the sand passes.",
@@ -159,9 +159,9 @@
    "No plan B within reach: rest and look again after the next update."
   ],
   "advanced": [
-   "Marginal at 4.8/10: go only if the check from the sand passes.",
-   "Check from the sand: leave it if sets are under 1.1 m or over 2.1 m, the surface is messy or worse (onshore wind 19 km/h or more), or 6 in 10 sets or more close out.",
-   "No plan B within reach: rest and look again after the next update."
+   "Marginal at 4.5/10: go only if the check from the sand passes.",
+   "Check from the sand: switch to Barranco if sets are under 1.1 m or over 2.1 m, the surface is messy or worse (onshore wind 20 km/h or more), or 6 in 10 sets or more close out.",
+   "Plan B: Barranco 16:00 to 17:35, 3.4/10."
   ],
   "expert": [
    "Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.5 m, the surface is messy or worse (onshore wind 20 km/h or more), or 8 in 10 sets or more close out.",
