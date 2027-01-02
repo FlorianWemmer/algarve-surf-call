@@ -1,0 +1,50 @@
+{
+ "note": "Smooth: mesh and normals",
+ "defaults": {
+  "raw": "only",
+  "timeout": 400,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-before2",
+   "build": "origin/gpu/0102-smooth-before2-meas",
+   "keep": true
+  },
+  {
+   "name": "before2-zb-film",
+   "build": "origin/gpu/0102-smooth-before2-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "before2/zb-film.png",
+   "film": {
+    "frames": 90,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "type": "translate",
+   "name": "tr-bend2",
+   "build": "origin/gpu/0102-smooth-bend2-meas",
+   "keep": true
+  },
+  {
+   "name": "bend2-zb-film",
+   "build": "origin/gpu/0102-smooth-bend2-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "bend2/zb-film.png",
+   "film": {
+    "frames": 90,
+    "step": 33.333,
+    "keep": true
+   }
+  }
+ ]
+}
