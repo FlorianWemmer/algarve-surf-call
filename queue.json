@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:01:46Z",
+ "updated": "2027-01-02T11:02:20Z",
  "disk_free_gb": 108,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T11:01:46Z",
+   "beat": "2027-01-02T11:02:20Z",
    "free_gb": 108,
-   "gpu_now": 8,
-   "gpu_10min": 63,
+   "gpu_now": 21,
+   "gpu_10min": 60,
    "hold": null
   }
  ],
@@ -17,9 +17,29 @@
   {
    "id": "0102-foam-air1",
    "since": "2027-01-02T11:01:46Z",
-   "stage": "claim",
-   "done": 0,
+   "stage": "pictures",
+   "done": 1,
    "total": 25,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-try2",
+   "since": "2027-01-02T11:01:53Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 66,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-try3",
+   "since": "2027-01-02T11:02:06Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 27,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
