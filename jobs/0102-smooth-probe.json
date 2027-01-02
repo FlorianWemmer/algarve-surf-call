@@ -1,0 +1,6 @@
+{"note":"Smooth: does the normal-only view work","defaults":{"raw":"only","size":"390x844","dpr":2,"timeout":300,"build":"origin/gpu/0102-smooth-main-meas","hide":"lip,heap,spray,riders,people"},
+"jobs":[
+{"name":"zp-clay","route":"zavial-point?h=15&life=1&eye=front&bare=clay","clock":"2027-01-01T15:00","at":0.2,"out":"zp-clay.png"},
+{"name":"zp-code","route":"zavial-point?h=15&life=1&eye=front&bare=code","clock":"2027-01-01T15:00","at":0.2,"out":"zp-code.png"},
+{"name":"zp-facet","route":"zavial-point?h=15&life=1&eye=front&bare=facet","clock":"2027-01-01T15:00","at":0.2,"out":"zp-facet.png"},
+{"name":"to-zebra","route":"tonel?h=16&life=1&eye=side&bare=zebra","clock":"2026-12-31T16:00","at":0.5,"out":"to-zebra.png"}]}
