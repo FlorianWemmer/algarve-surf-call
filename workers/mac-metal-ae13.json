@@ -2,58 +2,23 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:35:58Z",
- "beat": "2027-01-02T18:43:13Z",
+ "beat": "2027-01-02T18:43:50Z",
  "free_gb": 168,
- "gpu_now": 40,
- "gpu_10min": 48,
- "hold": null,
- "running": [
+ "gpu_now": 0,
+ "gpu_10min": 47,
+ "hold": "PAUSE: update of farm.py, about two minutes",
+ "running": [],
+ "uploading": [
   {
-   "id": "0102-veil-map7",
-   "since": "2027-01-02T18:40:23Z",
-   "stage": "pictures",
-   "done": 7,
-   "total": 8,
-   "large": false,
-   "exclusive": false
+   "id": "000-sealight-shade",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "0102-white-rim1",
-   "since": "2027-01-02T18:40:23Z",
-   "stage": "pictures",
-   "done": 16,
-   "total": 19,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-lip-read2",
-   "since": "2027-01-02T18:40:26Z",
-   "stage": "pictures",
-   "done": 7,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-sealight-shade",
-   "since": "2027-01-02T18:41:48Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-106",
-   "since": "2027-01-02T18:42:01Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 6,
-   "large": false,
-   "exclusive": false
+   "up": 0,
+   "parts": 1
   }
  ],
- "uploading": [],
  "upload_trouble": null
 }
