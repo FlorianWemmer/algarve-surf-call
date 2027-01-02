@@ -2881,6 +2881,8 @@ function whitewater(T,uniforms,{rows,clumps}) {
             if(abs(corner.w)<50.) at.xy=mix(corner.xy,at.xy,begun);
             at+=vec4(0.,D*(.05*(sheet-1.)+.06+.06*uneven1(x,.7*face,67.*f.w+19.*sheet,wide))*smoothstep(0.,.3,t),0.,0.);
             // It leaves flat and fast and stands up within .3 of its time. The three stand apart and differ in height.
+            // It thins out while it sinks, sooner than the layer on the water: low and still white it would lie there like a rope.
+            white*=1.-smoothstep(1.7,3.,t);
             float turn=.2+.75*(1.-exp(-t/.22))+.38*(sheet-2.), high=.8*(1.-exp(-pow(t/.8,1.2)))*(.60+.55*burst*burst+.40*finger*finger)*(sheet<1.5 ? .7 : sheet<2.5 ? 1. : .8);
             high=(high+.05)*(1.-smoothstep(1.9,3.5,t))*climb;
             float reaches=high/max(.45,sin(turn));
