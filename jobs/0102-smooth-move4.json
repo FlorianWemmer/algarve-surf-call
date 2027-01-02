@@ -1,0 +1,74 @@
+{
+ "note": "Smooth: mesh and normals",
+ "defaults": {
+  "raw": "only",
+  "timeout": 400,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-strip0",
+   "build": "origin/gpu/0102-smooth-strip0-meas",
+   "keep": true
+  },
+  {
+   "name": "strip0-zp-front",
+   "build": "origin/gpu/0102-smooth-strip0-meas",
+   "route": "zavial-point?h=15&life=1&eye=front&bare=code",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "strip0/zp-front.png",
+   "film": {
+    "frames": 90,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "strip0-vf-front",
+   "build": "origin/gpu/0102-smooth-strip0-meas",
+   "route": "vale-figueira?h=15&life=1&eye=front&bare=code",
+   "clock": "2026-12-31T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "strip0/vf-front.png",
+   "film": {
+    "frames": 90,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "strip0-zb-film",
+   "build": "origin/gpu/0102-smooth-strip0-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37&bare=code",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "strip0/zb-film.png",
+   "film": {
+    "frames": 90,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "strip0-vf-film",
+   "build": "origin/gpu/0102-smooth-strip0-meas",
+   "route": "vale-figueira?film=1&log=1&ride=1&bare=code",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "strip0/vf-film.png",
+   "film": {
+    "frames": 90,
+    "step": 33.333,
+    "keep": true
+   }
+  }
+ ]
+}
