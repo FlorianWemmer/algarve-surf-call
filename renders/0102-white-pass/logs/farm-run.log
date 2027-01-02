@@ -1,0 +1,22 @@
+[21:10:22] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-pass
+[21:10:22] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:10:22] start translate-passnow (translate 4938f7103d17)
+[21:10:22] start translate-pass (translate 6f1e68613575)
+[21:10:24] build 6f1e68613575 (6f1e68613575e205832e8243de9acf03eba8441e): page
+[21:10:34] translate-passnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:10:34] translate-pass: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:11:15] translate-passnow: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:11:26] done translate-passnow 61.5s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:11:46] translate-pass: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:11:55] done translate-pass 90.1s (2/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:12:55] start passnow-side (render 4938f7103d17)
+[21:12:55] start pass-front (render 6f1e68613575)
+[21:12:56] start passnow-front (render 4938f7103d17)
+[21:12:59] start pass-side (render 6f1e68613575)
+[21:13:01] done pass-front 5.7s (3/6)
+[21:13:01] done passnow-side 6s (4/6)
+[21:13:02] done passnow-front 6.3s (5/6)
+[21:13:04] done pass-side 5.1s (6/6)
+[21:13:05] metrics.js: 4 pictures in 0.64 s: /Users/flo/surf-gpu-work/out/0102-white-pass/metrics.json
+[21:13:06] sheet.js: sheets in 0.9 s
+[21:13:06] 6 of 6 ok in 164 s: /Users/flo/surf-gpu-work/out/0102-white-pass/results.json
