@@ -503,16 +503,27 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
         float gloss=.55, far=length(cameraPosition-point), fine=1.-smoothstep(60.,140.,far);
         if (part>4.) {
           float r=length(vec2(at.y-.31,at.z-glass));
-          float spoke=.5+.5*cos(5.*atan(at.y-.31,at.z-glass+1.e-4));
-          paint=r<.205 ? mix(vec3(.62),vec3(.10),smoothstep(.35,.75,spoke)*step(.05,r)*step(r,.185)) : vec3(.035);
-          gloss=r<.205 ? .4 : .05;
+          float angle=atan(at.y-.31,at.z-glass+1.e-4);
+          float spoke=.5+.5*cos(5.*angle+r*3.);
+          float opening=smoothstep(.30,.70,spoke)*smoothstep(.044,.065,r)*(1.-smoothstep(.17,.185,r));
+          float bolts=smoothstep(.8,.98,cos(5.*angle+3.14))*line(r-.036,.005);
+          float metal=1.-smoothstep(.198,.207,r);
+          vec3 alloy=mix(vec3(.64,.65,.66),vec3(.095,.09,.09),opening);
+          alloy*=1.+fine*(.25*line(r-.19,.004)-.75*bolts-.32*line(r-.023,.003));
+          float tread=smoothstep(.28,.304,r)*line(fract((abs(at.x)-shell.y)*24.)-.5,.08);
+          float bead=line(r-.22,.004)+line(r-.264,.003);
+          vec3 rubber=vec3(.074,.072,.070)*(1.+fine*(.22*bead-.36*tread));
+          paint=mix(rubber,alloy,metal);
+          gloss=mix(.11,.84-.67*opening,metal);
         } else if (part>1.5) {
           if (part>2.5) { paint=vec3(.035); gloss=.25; }
         } else {
           float side=smoothstep(.55,.80,abs(m.x)), nose=shell.x-at.z, tail=shell.x+at.z, wide=abs(at.x)/shell.y;
           paint=mix(paint,vec3(.055,.06,.065),1.-smoothstep(.29,.31,at.y-.09*step(min(nose,tail),.42)));
           float dirt=.5+.5*sin(at.z*3.1+tint.r*40.)*sin(at.z*7.7+at.y*9.);
-          paint=mix(paint,vec3(.40,.34,.26),(.20+.25*dirt)*(1.-smoothstep(.25,.75,at.y)));
+          float dust=(.20+.25*dirt)*(1.-smoothstep(.25,.75,at.y));
+          paint=mix(paint,vec3(.40,.34,.26),dust);
+          gloss*=1.-dust;
           float wheel=length(vec2(abs(at.z)-shell.z,at.y-.31));
           paint=mix(paint,vec3(.018),side*(1.-smoothstep(.365,.38,wheel)));
           float low=side*(1.-step(.02,part))*step(.32,at.y);
@@ -528,7 +539,12 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
           float rubber=side*step(.2,glass)*smoothstep(.02,.05,part)*(1.-smoothstep(.90,.93,part));
           paint=mix(paint,vec3(.03),max(rubber*(1.-line(at.z-shell.w+1.08,.03)*.3),0.)*fine);
           float seat=length(vec2(1.9*(fract((at.z-shell.w+.62)/.98)-.5),(part-.22)*.8))-.26;
-          paint=mix(paint,mix(vec3(.050,.066,.078),vec3(.016,.018,.02),pane*(1.-smoothstep(0.,.05,seat))),window);
+          // A shaded headliner, headrests and a lighter band of transmitted sky behind the seats.
+          float headrest=length(vec2(abs(at.x)-.37,at.y-shell.y-.23))-.14;
+          float cabin=max(pane*(1.-smoothstep(0.,.05,seat)),screen*(1.-smoothstep(0.,.04,headrest)));
+          float skylight=smoothstep(.04,.5,part)*(1.-smoothstep(.68,.91,part));
+          vec3 inside=mix(vec3(.044,.06,.07),vec3(.15,.215,.235),skylight*(1.-.48*step(at.z,shell.w-1.08)));
+          paint=mix(paint,mix(inside,vec3(.028,.032,.036),cabin),window);
           gloss=mix(gloss,1.,window);
           float front=step(.35,m.z), rear=step(m.z,-.35);
           float head=step(nose,.42)*step(.60,wide)*smoothstep(.56,.58,at.y)*(1.-smoothstep(.72,.74,at.y))*step(.12,m.z+.3*side);
@@ -552,10 +568,19 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
         float sun=visibilityAt(point,n)*directSun, up=.5+.5*n.y;
         vec3 c=paint*daylight(mix(vec3(.30,.29,.27),vec3(.62,.68,.76),up)*sceneTint[6],vec3(.76,.67,.54),sun*max(0.,dot(n,sunDir)),n.y,.20,dot(n,sunDir));
         vec3 bounce=reflect(-eye,n);
-        float rim=mix(.06,.15,step(.95,gloss))+.85*pow(1.-clamp(dot(n,eye),0.,1.),5.);
-        c+=gloss*mix(.35,1.,step(.95,gloss))*rim*mix(vec3(.22,.21,.19),horizonLight(bounce)*sceneTint[6]*1.1,smoothstep(-.12,.10,bounce.y));
-        c+=gloss*sceneTint[5]*sun*pow(max(0.,dot(bounce,sunDir)),220.)*2.2;
-        c*=mix(.45,1.,smoothstep(.05,.5,at.y));
+        // Clear coat and glass reflect the same horizon as the water. Mix in
+        // linear light, with a broader, dimmer reflection on dusty paint.
+        float edge=1.-clamp(dot(n,eye),0.,1.);
+        float fresnel=.04+.96*edge*edge*edge*edge*edge;
+        float blur=mix(.22,.025,gloss);
+        vec3 sky=mix(horizonLight(bounce),vec3(.38,.57,.77)*sceneTint[6],smoothstep(.02,.9,bounce.y)*(1.-sceneTint[8].x));
+        vec3 ground=mix(vec3(.31,.27,.22),vec3(.15,.17,.115),smoothstep(-.45,.0,bounce.y))*sceneTint[6];
+        vec3 environment=mix(ground,sky,smoothstep(-blur,blur,bounce.y));
+        float coat=gloss*fresnel;
+        c=sqrt(mix(c*c,environment*environment,coat));
+        float gleam=clamp(dot(bounce,sunDir),0.,1.);
+        c+=sceneTint[5]*sun*gloss*(.34*pow(gleam,34.)+1.85*pow(gleam,80.+440.*gloss));
+        c*=mix(.28,1.,smoothstep(.025,.55,at.y));
         gl_FragColor=vec4(air(c,point,1.)+shine,1.);
       }`)});
   const shells=carKinds.map(({length,width,axle,screen},kind)=>{
@@ -650,7 +675,14 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
         float blur=.04+.05*high, dark=1.-smoothstep(-blur,blur,nearest);
         // What stands still is in the shadow map already, so there this adds nothing.
         float sun=directSun*visibilityAt(point+vec3(0.,.06,0.),vec3(0.,1.,0.));
-        float veil=1.-(1.-.52*under*(1.-step(1.,size.z)))*(1.-.60*dark*sun);
+        // Car footprints have two axles, each about 63% of the half length
+        // from the centre. Keep contact dark even under an overcast sky.
+        float contact=.52*under*(1.-step(1.,size.z));
+        if(size.y>1.9 && size.z<1.){
+          vec2 tyre=(abs(at)-vec2(size.x-.065,.63*size.y))/vec2(.19,.24);
+          contact=max(contact,.84*(1.-smoothstep(.3,1.45,dot(tyre,tyre))));
+        }
+        float veil=1.-(1.-contact)*(1.-.60*dark*sun);
         float haze=exp(-length(cameraPosition-point)/2600.);
         gl_FragColor=vec4(vec3(.05,.06,.075)*sceneTint[0],veil*haze);
       }`)}),mostShades);
