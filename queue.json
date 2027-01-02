@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:04:49Z",
+ "updated": "2027-01-02T14:05:21Z",
  "disk_free_gb": 205,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:52:42Z",
-   "beat": "2027-01-02T14:04:49Z",
+   "beat": "2027-01-02T14:05:21Z",
    "free_gb": 205,
-   "gpu_now": 21,
-   "gpu_10min": 42,
+   "gpu_now": 78,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "000-0102-white-time",
    "since": "2027-01-02T14:00:27Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 18,
    "total": 38,
    "large": false,
    "exclusive": true,
