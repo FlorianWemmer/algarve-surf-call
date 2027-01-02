@@ -1,0 +1,204 @@
+{
+ "note": "Veil: last flicker test of the version that ships, and the angle",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "name": "base-late",
+   "build": "origin/gpu/0102-veil-cam-base",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "base/late.png"
+  },
+  {
+   "name": "base-early",
+   "build": "origin/gpu/0102-veil-cam-base",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "base/early.png"
+  },
+  {
+   "name": "f-late",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "f/late.png"
+  },
+  {
+   "name": "f-early",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "f/early.png"
+  },
+  {
+   "name": "ideal-late",
+   "build": "origin/gpu/0102-veil-cam-ideal",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "ideal/late.png"
+  },
+  {
+   "name": "ideal-early",
+   "build": "origin/gpu/0102-veil-cam-ideal",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "ideal/early.png"
+  },
+  {
+   "name": "f-turn0",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&pose=.42,0.16",
+   "clock": "2026-12-31T16:30",
+   "at": 1,
+   "size": "1280x720",
+   "dpr": 1,
+   "frames": 1,
+   "out": "f/turn0.png"
+  },
+  {
+   "name": "f-turn1",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&pose=.42,0.18",
+   "clock": "2026-12-31T16:30",
+   "at": 1,
+   "size": "1280x720",
+   "dpr": 1,
+   "frames": 1,
+   "out": "f/turn1.png"
+  },
+  {
+   "name": "f-turn2",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&pose=.42,0.20",
+   "clock": "2026-12-31T16:30",
+   "at": 1,
+   "size": "1280x720",
+   "dpr": 1,
+   "frames": 1,
+   "out": "f/turn2.png"
+  },
+  {
+   "name": "f-turn3",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&pose=.42,0.22",
+   "clock": "2026-12-31T16:30",
+   "at": 1,
+   "size": "1280x720",
+   "dpr": 1,
+   "frames": 1,
+   "out": "f/turn3.png"
+  },
+  {
+   "name": "f-turn4",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&pose=.42,0.24",
+   "clock": "2026-12-31T16:30",
+   "at": 1,
+   "size": "1280x720",
+   "dpr": 1,
+   "frames": 1,
+   "out": "f/turn4.png"
+  },
+  {
+   "name": "f-turn5",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&pose=.42,0.26",
+   "clock": "2026-12-31T16:30",
+   "at": 1,
+   "size": "1280x720",
+   "dpr": 1,
+   "frames": 1,
+   "out": "f/turn5.png"
+  },
+  {
+   "name": "f-turn6",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&pose=.42,0.28",
+   "clock": "2026-12-31T16:30",
+   "at": 1,
+   "size": "1280x720",
+   "dpr": 1,
+   "frames": 1,
+   "out": "f/turn6.png"
+  },
+  {
+   "name": "f-turn7",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&pose=.42,0.30",
+   "clock": "2026-12-31T16:30",
+   "at": 1,
+   "size": "1280x720",
+   "dpr": 1,
+   "frames": 1,
+   "out": "f/turn7.png"
+  },
+  {
+   "name": "f-turn8",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&pose=.42,0.32",
+   "clock": "2026-12-31T16:30",
+   "at": 1,
+   "size": "1280x720",
+   "dpr": 1,
+   "frames": 1,
+   "out": "f/turn8.png"
+  },
+  {
+   "name": "f-turn9",
+   "build": "origin/gpu/0102-veil-cam-f",
+   "route": "amado?h=16&pose=.42,0.34",
+   "clock": "2026-12-31T16:30",
+   "at": 1,
+   "size": "1280x720",
+   "dpr": 1,
+   "frames": 1,
+   "out": "f/turn9.png"
+  }
+ ]
+}
