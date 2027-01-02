@@ -1,0 +1,56 @@
+{
+ "note": "Strip: throw times along the crest where a lip ends",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tw",
+   "build": "origin/gpu/0102-wedge-pass-eye",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tg",
+   "build": "origin/gpu/0102-one-strip-gapw",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "1280x720",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "name": "bare",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side",
+   "build": "origin/gpu/0102-wedge-pass-eye",
+   "hide": "riders,people,heap,spray",
+   "out": "bare.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "1280x720",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "name": "gap",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&ends=1",
+   "build": "origin/gpu/0102-one-strip-gapw",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "gap.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "1280x720",
+   "clock": "2026-12-31T16:00",
+   "at": 0.7,
+   "name": "gapa",
+   "route": "arrifana?h=16&life=1&hold=80,1,32&eye=side&ends=1",
+   "build": "origin/gpu/0102-one-strip-gapw",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "gapa.png"
+  }
+ ]
+}
