@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:13:10Z",
+ "updated": "2027-01-02T11:13:51Z",
  "disk_free_gb": 123,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:11:21Z",
-   "beat": "2027-01-02T11:13:10Z",
+   "beat": "2027-01-02T11:13:51Z",
    "free_gb": 123,
-   "gpu_now": 67,
-   "gpu_10min": 64,
+   "gpu_now": 72,
+   "gpu_10min": 66,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "0102-foam-newmain",
    "since": "2027-01-02T11:11:23Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 44,
    "total": 44,
    "large": false,
@@ -28,7 +28,7 @@
    "id": "0102-sealight-try3",
    "since": "2027-01-02T11:11:23Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 55,
    "total": 63,
    "large": true,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-ship-a-gate",
    "since": "2027-01-02T11:11:23Z",
    "stage": "pictures",
-   "done": 31,
+   "done": 37,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -71,7 +71,7 @@
  "uploading": [
   {
    "id": "0102-wedge-check-crater",
-   "up": 0,
+   "up": 8,
    "parts": 34,
    "worker": "mac-metal-ae13"
   }
