@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T19:00:55Z",
- "free_gb": 168,
- "gpu_now": 45,
- "gpu_10min": 32,
+ "beat": "2027-01-02T19:01:32Z",
+ "free_gb": 167,
+ "gpu_now": 80,
+ "gpu_10min": 34,
  "hold": null,
  "running": [
   {
@@ -29,8 +29,8 @@
   {
    "id": "0102-veil-ends2",
    "since": "2027-01-02T18:59:13Z",
-   "stage": "pictures",
-   "done": 8,
+   "stage": "shaders",
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-veil-stay1",
    "since": "2027-01-02T18:59:42Z",
    "stage": "pictures",
-   "done": 14,
+   "done": 36,
    "total": 38,
    "large": false,
    "exclusive": false
@@ -48,8 +48,17 @@
    "id": "0102-white-seven1",
    "since": "2027-01-02T18:59:53Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 12,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-edge5",
+   "since": "2027-01-02T19:01:24Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 16,
    "large": false,
    "exclusive": false
   }
