@@ -4727,10 +4727,12 @@ void main(){
 #ifndef JET
   // The chop that rides up a face is steepened: the water converges on the front of a steep wave and
   // squeezes the short waves riding on it, which grow steeper by many times the long wave's own slope
-  // (Longuet-Higgins and Stewart 1960; Keller and Wright 1975 measured 5 to 15 times ka). Three times the
-  // sea's slopes on an upright wall: face texture .59 of the sea's in front at Tonel and .57 at Zavial
-  // (Mac 007cg J1, from .29 and .33), Amado's unchanged.
-  perturb*=1.+2.*wallSlope;
+  // (Longuet-Higgins and Stewart 1960; Keller and Wright 1975 measured 5 to 15 times ka, and a steep face has ka
+  // some .3 to .5). Four times the sea's slopes on an upright wall: face texture .65, .69 and .61 of the sea's in
+  // front at Tonel, Zavial and Amado (Mac 007cm N4, from .29, .33 and .33; photos .71 to 1.30). Three times left
+  // Zavial and Amado at .57 and .55 (007cg); five drew the chop up into stripes on Beliche's curls (007cp);
+  // raising the roughness below a pixel with it smoothed the face (007cj).
+  perturb*=1.+3.*wallSlope;
 #endif
   // The far side of a ripple hides behind its crest. Press slopes that lean
   // away from the eye together below the angle at which they would vanish or
