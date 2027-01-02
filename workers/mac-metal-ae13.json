@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:49:59Z",
- "free_gb": 171,
- "gpu_now": 77,
- "gpu_10min": 44,
+ "beat": "2027-01-02T15:50:33Z",
+ "free_gb": 170,
+ "gpu_now": 51,
+ "gpu_10min": 42,
  "hold": null,
  "running": [
-  {
-   "id": "0102-veil-gate7",
-   "since": "2027-01-02T15:46:46Z",
-   "stage": "pictures",
-   "done": 58,
-   "total": 60,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-crater-joint1",
    "since": "2027-01-02T15:47:31Z",
@@ -27,43 +18,37 @@
    "exclusive": false
   },
   {
-   "id": "0102-sealight-relief-c",
-   "since": "2027-01-02T15:48:26Z",
-   "stage": "shaders",
-   "done": 5,
-   "total": 5,
+   "id": "0102-strip-check1",
+   "since": "2027-01-02T15:49:59Z",
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-closeout-joint-meet",
-   "since": "2027-01-02T15:49:03Z",
+   "id": "0102-one-white18",
+   "since": "2027-01-02T15:50:07Z",
    "stage": "pictures",
-   "done": 4,
-   "total": 4,
+   "done": 0,
+   "total": 7,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-real7",
+   "since": "2027-01-02T15:50:11Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-white-film6",
-   "up": 41,
-   "parts": 46
-  },
-  {
-   "id": "0102-smooth-move4",
-   "up": 5,
-   "parts": 28
-  },
-  {
-   "id": "0102-sealight-lichen3",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-veil-calm3",
-   "up": 0,
+   "up": 1,
    "parts": 30
   },
   {
@@ -505,6 +490,21 @@
    "id": "0102-closeout-joint-above",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-sealight-relief-c",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-closeout-joint-meet",
+   "up": 0,
+   "parts": 12
+  },
+  {
+   "id": "0102-veil-gate7",
+   "up": 0,
+   "parts": 7
   },
   {
    "id": "c2-check",

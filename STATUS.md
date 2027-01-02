@@ -1,34 +1,28 @@
 # Render farm
 
-Written 2027-01-02 15:49 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:50 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:49 | 171 GB | 77 %, 44 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:50 | 170 GB | 51 %, 42 % | working |
 
 ## Running (4)
 
-- **0102-veil-gate7** 58 of 60, pictures, since 15:46, mac-metal-ae13
 - **0102-crater-joint1** 13 of 13, checks, since 15:47, mac-metal-ae13
-- **0102-sealight-relief-c** 5 of 5, shaders, since 15:48, mac-metal-ae13
-- **0102-closeout-joint-meet** 4 of 4, pictures, since 15:49, mac-metal-ae13
+- **0102-strip-check1** 1 of 1, checks, since 15:49, mac-metal-ae13
+- **0102-one-white18** 0 of 7, pictures, since 15:50, mac-metal-ae13
+- **0102-veil-real7** 0 of 5, pictures, since 15:50, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (3), in order
 
-1. 0102-strip-check1: check
-2. 0102-one-white18: 6 pictures
-3. 0102-smooth-where1: 6 pictures
-4. 0102-veil-real7: 4 pictures
-5. 0102-strip-film4: 3 pictures
-6. 0102-one-white-check3: check
+1. 0102-smooth-where1: 6 pictures
+2. 0102-strip-film4: 3 pictures
+3. 0102-one-white-check3: check
 
 ## Pictures going up
 
-- 000-0102-white-film6: 41 of 46 parts
-- 0102-smooth-move4: 5 of 28 parts
-- 0102-sealight-lichen3: 0 of 1 parts
-- 0102-veil-calm3: 0 of 30 parts
+- 0102-veil-calm3: 1 of 30 parts
 - 0102-striplip-13: 0 of 13 parts
 - 0102-strip-holes2: 0 of 3 parts
 - 0102-wedge-one-wfoam-fr: 0 of 17 parts
@@ -117,19 +111,22 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-crater-holes1: 0 of 19 parts
 - 0102-sealight-relief-b: 0 of 1 parts
 - 0102-closeout-joint-above: 0 of 1 parts
+- 0102-sealight-relief-c: 0 of 1 parts
+- 0102-closeout-joint-meet: 0 of 12 parts
+- 0102-veil-gate7: 0 of 7 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-closeout-joint-meet | 01-02 15:50 | 68 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 14.0 s | not yet |
+| 0102-veil-gate7 | 01-02 15:50 | 3 min | 60/60 ok, JOBS 5, adapter apple/metal-3, render mean 5.5 s | not yet |
+| 0102-sealight-relief-c | 01-02 15:50 | 96 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.0 s | not yet |
 | 0102-closeout-joint-above | 01-02 15:49 | 52 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | not yet |
 | 0102-smooth-bend2 | 01-02 15:49 | 3 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 21.1 s | not yet |
 | 0102-crater-holes1 | 01-02 15:49 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s | not yet |
 | 0102-sealight-relief-b | 01-02 15:49 | 60 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | not yet |
-| 000-0102-white-film6 | 01-02 15:48 | 3 min | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | not yet |
+| 000-0102-white-film6 | 01-02 15:48 | 3 min | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | yes |
 | 0102-strip-holes9 | 01-02 15:48 | 3 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | not yet |
 | 0102-sealight-cut3 | 01-02 15:46 | 104 s | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | not yet |
-| 000-0102-strip-42 | 01-02 15:46 | 53 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | yes |
-| 000-0102-white-gate7 | 01-02 15:46 | 114 s | 73/73 ok, JOBS 5, adapter apple/metal-3, render mean 3.5 s | yes |
-| 000-0102-white-check5 | 01-02 15:45 | 116 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-ship ok | yes |
