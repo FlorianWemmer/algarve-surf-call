@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T17:32:08Z",
+ "updated": "2027-01-02T17:32:43Z",
  "disk_free_gb": 154,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T17:32:08Z",
+   "beat": "2027-01-02T17:32:43Z",
    "free_gb": 154,
-   "gpu_now": 16,
-   "gpu_10min": 32,
+   "gpu_now": 44,
+   "gpu_10min": 30,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-veil-front9",
    "since": "2027-01-02T17:31:16Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-strip-holes14",
    "since": "2027-01-02T17:31:45Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 24,
    "large": false,
    "exclusive": false,
@@ -53,16 +53,43 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-74",
+   "since": "2027-01-02T17:32:19Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [
+ "waiting": [
   {
-   "id": "000-0102-strip-72",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
+   "id": "0102-white-heap3",
+   "kind": "pictures",
+   "total": 25,
+   "pictures": 19,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   },
+  {
+   "id": "0102-sealight-glow-check",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
+ "uploading": [
   {
    "id": "000-sealight-glow6",
    "up": 0,
@@ -77,7 +104,7 @@
   },
   {
    "id": "0102-wedge-one-main3-fr",
-   "up": 26,
+   "up": 48,
    "parts": 82,
    "worker": "mac-metal-ae13"
   },
@@ -716,7 +743,8 @@
    "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "f37b2209811a162b04cfa9abcb01d62ff2cce800",
    "id": "000-0102-strip-72"
   },
   {

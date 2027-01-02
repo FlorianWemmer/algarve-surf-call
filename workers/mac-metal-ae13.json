@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:32:08Z",
+ "beat": "2027-01-02T17:32:43Z",
  "free_gb": 154,
- "gpu_now": 16,
- "gpu_10min": 32,
+ "gpu_now": 44,
+ "gpu_10min": 30,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-veil-front9",
    "since": "2027-01-02T17:31:16Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 9,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-strip-holes14",
    "since": "2027-01-02T17:31:45Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 24,
    "large": false,
    "exclusive": false
@@ -43,14 +43,18 @@
    "total": 9,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-74",
+   "since": "2027-01-02T17:32:19Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "000-0102-strip-72",
-   "up": 0,
-   "parts": 2
-  },
   {
    "id": "000-sealight-glow6",
    "up": 0,
@@ -63,7 +67,7 @@
   },
   {
    "id": "0102-wedge-one-main3-fr",
-   "up": 26,
+   "up": 48,
    "parts": 82
   },
   {

@@ -5,25 +5,26 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:32 | 154 GB | 16 %, 32 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:32 | 154 GB | 44 %, 30 % | working |
 
-## Running (4)
+## Running (5)
 
 - **0102-smooth-stay1** 6 of 6, checks, since 17:30, mac-metal-ae13
-- **0102-veil-front9** 0 of 9, pictures, since 17:31, mac-metal-ae13
-- **0102-strip-holes14** 0 of 24, pictures, since 17:31, mac-metal-ae13
+- **0102-veil-front9** 7 of 9, pictures, since 17:31, mac-metal-ae13
+- **0102-strip-holes14** 3 of 24, pictures, since 17:31, mac-metal-ae13
 - **0102-veil-front10** 0 of 9, pictures, since 17:31, mac-metal-ae13
+- **000-0102-strip-74** 0 of 5, pictures, since 17:32, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (2), in order
 
-Nothing.
+1. 0102-white-heap3: 19 pictures
+2. 0102-sealight-glow-check: 8 pictures
 
 ## Pictures going up
 
-- 000-0102-strip-72: 0 of 2 parts
 - 000-sealight-glow6: 0 of 3 parts
 - 000-0102-strip-73: 0 of 1 parts
-- 0102-wedge-one-main3-fr: 26 of 82 parts
+- 0102-wedge-one-main3-fr: 48 of 82 parts
 - 0102-wedge-one-white3-fr: 0 of 82 parts
 - 0102-smooth-next2: 0 of 25 parts
 - 0102-veil-t10: 0 of 2 parts
@@ -131,7 +132,7 @@ Nothing.
 |---|---|---|---|---|
 | 000-0102-strip-73 | 01-02 17:31 | 36 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 8.9 s | not yet |
 | 000-sealight-glow6 | 01-02 17:31 | 45 s | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s | not yet |
-| 000-0102-strip-72 | 01-02 17:31 | 23 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s | not yet |
+| 000-0102-strip-72 | 01-02 17:31 | 23 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s | yes |
 | 0102-power-strips5 | 01-02 17:30 | 2 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | not yet |
 | 0102-veil-front8 | 01-02 17:30 | 23 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 5.0 s | not yet |
 | 000-sealight-glow5 | 01-02 17:30 | 77 s | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 3.4 s | yes |
