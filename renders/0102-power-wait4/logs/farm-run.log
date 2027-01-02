@@ -1,0 +1,4 @@
+[20:17:31] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-wait4
+[20:17:31] start auto-translate-0102-power-hold (translate 6a2b848aac1e)
+[20:19:05] done auto-translate-0102-power-hold 89.8s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[20:19:05] 1 of 1 ok in 94 s: /Users/flo/surf-gpu-work/out/0102-power-wait4/results.json

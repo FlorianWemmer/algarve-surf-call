@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-power-hold",
+   "commit": "6a2b848aac1e51748947aadd912fb9dc85dfa204",
+   "translated": true,
+   "shaders_commit": "041fdb0f30abee1bf0f852a9e68a944713697d99",
+   "programs": 61,
+   "compile_check": {
+    "ok": true,
+    "seconds": 43.8,
+    "log": "logs/compile_check-0102-power-hold.log",
+    "said": "All 5 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 60.0,
+    "log": "logs/ocean_check-0102-power-hold.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}

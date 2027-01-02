@@ -1,0 +1,10 @@
+{
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-power-hold",
+   "keep": false,
+   "name": "auto-translate-0102-power-hold"
+  }
+ ]
+}
