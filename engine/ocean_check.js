@@ -1428,13 +1428,13 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     if (age<1) { const behind=pts.reduce((a,b)=>Math.abs(b[0]+1)<Math.abs(a[0]+1) ? b : a); assert.ok(behind[1]<-.15 && behind[1]>-.35,`${behind[1]} H at one H behind the crest, ${at}`); }
   }
   for (const P of [.25,.5,.75,1]) {
-    // The tube stands open when the lip lands: an oval, its back wall always bending, no straight piece and no corner from the roof to the floor
+    // The tube stands open when the lip lands: an oval, its back always bending, no straight piece, no radius under .13 H
     const pts=[]; for (let s=outlineAtS.under;s<=.8;s+=.0005) pts.push(waveOutline(s,1,P));
     let run=0, dir=null;
     for (let i=1;i<pts.length;i++) {
       const [dx,dy]=[pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]], now=Math.atan2(dy,dx), step=Math.hypot(dx,dy);
       if (dir===null) dir=now;
-      assert.ok(i<2 || turn(Math.atan2(pts[i-1][1]-pts[i-2][1],pts[i-1][0]-pts[i-2][0]),now)<step/.085,`a corner in the tube at P ${P}, ${pts[i]}`);
+      assert.ok(i<2 || turn(Math.atan2(pts[i-1][1]-pts[i-2][1],pts[i-1][0]-pts[i-2][0]),now)<step/.13+1e-3,`a corner in the tube at P ${P}, ${pts[i]}`);
       run+=step; if (Math.abs(turn(dir,now))>3*Math.PI/180) { run=0; dir=now; }
       if (pts[i][1]>-.85) assert.ok(run<.15,`${run.toFixed(2)} H of straight wall at P ${P}, ${pts[i]}`);
     }

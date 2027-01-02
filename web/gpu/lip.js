@@ -197,9 +197,10 @@ fn whiten(place:vec2f,carried:f32){
     n.at+=vec3f(0.,.5,.5)*(1.-exp(-7.*dt))*(.5*(l.at+r.at)-was.at);
   }
   n.speed-=fall*dt;
-  // The sea below, as it is drawn.
+  // The sea below, as it is drawn. Under its own crest and roof, which the map from above shows, it is the tube's floor.
   let place=uvOf(n.at.xz+vec2f(0.,pace.z*slice.lag)); let below=(n.at.z-root.z)/(spanOf(P)*H);
-  let ground=textureSampleLevel(waves,soft,place,0.).x;
+  let seen=textureSampleLevel(waves,soft,place,0.).x;
+  let ground=mix(seen,min(seen,root.y-.9*form.x),smoothstep(.25,.75,w));
   // What comes apart in the collapse falls where it is, and no longer lands with the sheet.
   if(shut>0.){
     let kept=n.whole/max(.001,held);

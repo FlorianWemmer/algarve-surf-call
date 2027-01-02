@@ -1040,7 +1040,7 @@ uniform sampler2D outlinePoints;
 vec4 knots(float t){ float r=1.-t; return vec4(r*r*r,(3.*t-6.)*t*t+4.,(3.*r-6.)*r*r+4.,t*t*t)/6.; }
 vec2 outlineAt(float s,float age,float P){
   float u=mix(${outlineNet.start.toFixed(3)},${(outlineNet.wide-3).toFixed(1)},clamp(s,0.,1.)), i=min(${(outlineNet.wide-4).toFixed(1)},floor(u));
-  float v=clamp(((age>=-.5 ? age : -.5-.5*log(-2.*age))-(${outlineNet.first.toFixed(3)}))/${outlineNet.step.toFixed(4)},0.,${(outlineNet.ages-3).toFixed(1)}), n=min(${(outlineNet.ages-4).toFixed(1)},floor(v));
+  float v=clamp((max(age,-.5)-.5*log(max(1.,-2.*age))-(${outlineNet.first.toFixed(3)}))/${outlineNet.step.toFixed(4)},0.,${(outlineNet.ages-3).toFixed(1)}), n=min(${(outlineNet.ages-4).toFixed(1)},floor(v));
   float p=${outlineNet.layers.slice(1).map((b,i)=>`clamp((P-${outlineNet.layers[i].toFixed(3)})/${(b-outlineNet.layers[i]).toFixed(3)},0.,1.)`).join('+')}, l=min(${(outlineNet.layers.length-2).toFixed(1)},floor(p));
   vec4 along=knots(u-i), old=knots(v-n), sum=vec4(0.);
   for(int a=0;a<4;a++) for(int q=0;q<4;q++) sum+=old[a]*along[q]*texelFetch(outlinePoints,ivec2(int(i)+q,int(n+${outlineNet.ages.toFixed(1)}*l)+a),0);
@@ -1444,7 +1444,7 @@ vec3 overturned(vec3 p,vec3 C,vec4 j,float u){
   vec2 own=outlined(j,P);
   u/=H;
   if(own.x<=0. || u>4.5 || u<-14.) return p;
-  float trough=min(level,-.16*H), deep=C.y-trough, top=outlineAt(${outlineAtS.crest},t,own.y).y;
+  float trough=-.16*H, deep=C.y-trough, top=outlineAt(${outlineAtS.crest},t,own.y).y;
   if(u<0.){
     float fall=(p.y-C.y)/deep, arch=cosh(.6*u), under=max(0.,fall+1.-1./(arch*arch));
     return vec3(p.x,p.y+own.x*deep*(top-.5*under/(.5+under))*(1.-smoothstep(4.,14.,-u)),p.z);
@@ -1457,7 +1457,7 @@ vec3 overturned(vec3 p,vec3 C,vec4 j,float u){
   if(flies>0. && v>0. && v<1.) q=mix(q,hermite(outlineAt(${outlineAtS.top},t,own.y),vec2(.3,-.05),outlineAt(${outlineAtS.under},t,own.y),vec2(-.3,0.),v),flies);
   float ahead=smoothstep(1.9,2.9,u);
   turned=own.x*smoothstep(.1,.35,u)*(1.-smoothstep(.95,1.3,u));
-  return mix(p,mix(vec3(p.x,C.y+deep*q.y,C.z+H*q.x/max(.38,incidence.y)),vec3(p.x,trough,p.z),ahead),own.x*(1.-smoothstep(3.2,4.5,u)));
+  return mix(p,mix(vec3(p.x,C.y+deep*q.y,C.z+H*q.x/max(.38,incidence.y)),vec3(p.x,min(level,trough),p.z),ahead),own.x*(1.-smoothstep(3.2,4.5,u)));
 }
 vec3 surfaceAt(vec3 base, out vec4 crest) {
   float impact, d, H;
