@@ -4155,6 +4155,19 @@ function offshoreDistance(spot, tide, face) {
   }
   return 0;
 }
+// u, v and w split edges ab, bc and ca respectively. A missing split is zero.
+function splitFace(indices,a,b,c,u,v,w) {
+  if (u && v && w) indices.push(a,u,w,u,b,v,w,v,c,u,v,w);
+  else if (!u && !v && !w) indices.push(a,b,c);
+  else {
+    if (u && w) [a,b,c,u,v,w]=[c,a,b,w,u,v];
+    else if (!u && v) [a,b,c,u,v,w]=[b,c,a,v,w,u];
+    else if (!u) [a,b,c,u,v,w]=[c,a,b,w,u,v];
+    if (v) indices.push(a,u,c,u,v,c,u,b,v);
+    else indices.push(a,u,c,u,b,c);
+  }
+}
+
 // Splits steep dry triangles. Further out than 350 m the last time only at the foot, where sand meets rock: the
 // others would be a few pixels large. Neighbours share each midpoint, so there are no cracks. Survey points stay.
 function* refineCliffs(vertices,indices,step,n,samples,fine,schist) {
@@ -4209,15 +4222,7 @@ function* refineCliffs(vertices,indices,step,n,samples,fine,schist) {
       if (i%2400===0) yield;
       let a=triangles[i], b=triangles[i+1], c=triangles[i+2];
       let u=midpoint(a,b), v=midpoint(b,c), w=midpoint(c,a);
-      if (u && v && w) indices.push(a,u,w,u,b,v,w,v,c,u,v,w);
-      else if (!u && !v && !w) indices.push(a,b,c);
-      else {
-        if (u && w) [a,b,c,u,v,w]=[c,a,b,w,u,v];
-        else if (!u && v) [a,b,c,u,v,w]=[b,c,a,v,w,u];
-        else if (!u) [a,b,c,u,v,w]=[c,a,b,w,u,v];
-        if (v) indices.push(a,u,c,u,v,c,u,b,v);
-        else indices.push(a,u,c,u,b,c);
-      }
+      splitFace(indices,a,b,c,u,v,w);
     }
   }
   if (!fine) return;
@@ -4246,65 +4251,79 @@ function* refineCliffs(vertices,indices,step,n,samples,fine,schist) {
   }
 }
 
-// Insert broken beds into steep dry faces. Each group shares a dip, but adjacent
-// layers retreat by different amounts. Keep the original surface behind the joints.
+// Carve the surveyed mesh itself. A joint crosses many triangles, with schist
+// breaking into inclined plates and limestone into deep horizontal benches.
 function* fracturedRock(v,ix,streets,fine,slate,amado,s,c) {
-  const random=seeded(1987), end=ix.length, reserved=new Set();
-  const cell=(x,z)=>Math.floor(x/8)*1024+Math.floor(z/8);
+  const reserved=new Set(), cell=(x,z)=>Math.floor(x/8)*1024+Math.floor(z/8);
   for (const {rows,half} of streets?.roads ?? []) for (const row of rows) {
     if (!row.ok) continue;
-    const r=Math.ceil((half+row.edge+4)/8);
+    const r=Math.ceil((half+row.edge+3)/8);
     for(let a=-r;a<=r;a++) for(let b=-r;b<=r;b++) reserved.add(cell(row.x,row.z)+1024*a+b);
   }
-  for(let i=0;i<end;i+=3) {
-    if(i%6000===0) yield;
-    const a=ix[i]*3,b=ix[i+1]*3,d=ix[i+2]*3;
-    const y=(v[a+1]+v[b+1]+v[d+1])/3;
-    if(y<4.8) continue;
-    const x=(v[a]+v[b]+v[d])/3,z=(v[a+2]+v[b+2]+v[d+2])/3;
-    const range=x*x+(z+29)**2;
-    if(range>(fine ? 560**2 : 360**2) || reserved.has(cell(x,z))) continue;
-    const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2];
-    const wx=v[d]-v[a],wy=v[d+1]-v[a+1],wz=v[d+2]-v[a+2];
-    const nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;
-    const wall=Math.sqrt(nx*nx+nz*nz);
-    // Sample by projected wall area, independent of the survey's triangle density.
-    if(wall<=1.12*ny || ny<0 || random()*(fine ? 48 : 145)*(1+range/80000)>wall) continue;
-    const length=Math.sqrt(wall*wall+ny*ny), tx=nz/wall,tz=-nx/wall;
-    const schist=amado ? Math.min(1,Math.max(0,(s*x+c*(z+29)-160)/140)) : slate;
-    // Follow the same bedding direction as rockLayers in the material.
-    const dip=-(.09+.75*schist)*tx-(.035-.52*schist)*tz;
-    const width=(1.15+2.1*random())/(1+Math.abs(dip)), depth=.28+.67*random();
-    const beds=fine ? 2+Math.floor(3*random()) : 2, rise=(1.2+1.3*random())/beds;
-    // The centre of the group cuts the original triangle. Overlap neighbours at
-    // their roots, stepping back into the face at both ends of the fracture.
-    const lean=random()-.5;
-    for(let k=0;k<beds;k++) {
-      const half=width*(.66+.34*random()), centre=(k+.5-beds*.5)*rise;
-      const ledge=depth*(.4+.6*random()), split=.6*random()-.3;
-      const rim=[], root=[];
-      for(const [u,h] of [[-1,-.55],[split,-1],[.87,-.8],[1,.25],[split+.18,1],[-.85,.83]]) {
-        const across=half*u+centre*lean;
-        // Local axes along the contour, up the wall and out of the face.
-        const point=(riseOffset,t)=>{
-          const up=centre+riseOffset+dip*across;
-          return [x+tx*across+(tz*ny*up+t*nx)/length,
-                  y+(wall*up+t*ny)/length,
-                  z+tz*across+(-tx*ny*up+t*nz)/length];
-        };
-        rim.push(point(h*rise*.49,ledge*(1.08-1.25*Math.abs(u)+.33*(random()-.5))));
-        root.push(point(h*rise*.72,-depth));
-      }
-      // Separate vertices for the joint faces so the normal breaks at each lip.
-      const start=v.length/3;
-      for(const p of rim) v.push(...p);
-      // Split along the projecting crest, leaving two chipped wings.
-      ix.push(start,start+1,start+4,start,start+4,start+5,start+1,start+2,start+3,start+1,start+3,start+4);
-      for(let j=0;j<6;j++) {
-        const next=(j+1)%6, p=v.length/3;
-        v.push(...root[j],...root[next],...rim[next],...rim[j]);
-        ix.push(p,p+1,p+2,p,p+2,p+3);
-      }
+  for(let pass=0;pass<(fine ? 2 : 1);pass++) {
+    const count=v.length/3, edges=new Map(), cut=new Uint8Array(count);
+    const radius=pass ? 185 : fine ? 485 : 275;
+    const key=(a,b)=>a<b ? a*count+b : b*count+a;
+    function cleave(a,b,nx,nz) {
+      const k=key(a,b);
+      if(edges.has(k)) return;
+      const i=3*a,j=3*b;
+      let x=.5*(v[i]+v[j]), y=.5*(v[i+1]+v[j+1]), z=.5*(v[i+2]+v[j+2]);
+      if(y<3 || reserved.has(cell(x,z))) return;
+      const span=Math.hypot(v[j]-v[i],v[j+1]-v[i+1],v[j+2]-v[i+2]);
+      if(span<(pass ? 1.55 : 2.15)) return;
+      const slateHere=amado ? Math.min(1,Math.max(0,(s*x+c*(z+29)-160)/140)) : slate;
+      // Move the cut along the edge towards the nearest stratum. Keep it
+      // clear of the ends, where a tiny triangle would fold under displacement.
+      const east=.09+.75*slateHere, south=.035-.52*slateHere;
+      const dx=v[j]-v[i],dy=v[j+1]-v[i+1],dz=v[j+2]-v[i+2], cross=dy+east*dx+south*dz;
+      const level=y+east*x+south*z+.48*Math.sin(.23*x+.16*z);
+      const spacing=Math.PI/1.83;
+      const along=Math.abs(cross)<.4 ? 0 : Math.max(-.21,Math.min(.21,(spacing*(Math.round(level/spacing-.5)+.5)-level)/cross));
+      x+=along*dx; y+=along*dy; z+=along*dz;
+      if(y<3 || reserved.has(cell(x,z))) return;
+      const bed=level+along*cross;
+      const joint=.59*x-.73*z+.22*y+.61*Math.sin(.34*x+.43*z);
+      const crack=Math.abs(Math.sin(joint+.23*Math.sin(1.73*bed)));
+      const layer=Math.sin(1.83*bed+.48*Math.sin(.49*bed))+.36*Math.sin(4.9*bed);
+      const shelf=Math.max(-1,Math.min(1,2.6*layer));
+      const chip=Math.sin(3.4*x+1.27*y)*Math.sin(2.25*z-4.7*y);
+      const offset=pass ? .24*chip+.16*shelf-.24*(1-crack)**5
+                        : .52*shelf+.21*chip-.83*(1-crack)**4+.25*Math.sin(.65*bed);
+      const limit=Math.min(1.1,(.5-Math.abs(along))*.48*span);
+      const shift=Math.max(-limit,Math.min(limit,offset));
+      edges.set(k,v.length/3);
+      cut[a]=cut[b]=1;
+      v.push(x+nx*shift,y,z+nz*shift);
+    }
+    // A single midpoint on both sides of a seam. Preserve all original survey
+    // posts and stitch even a flat neighbour sharing just one of the cut edges.
+    for(let i=0;i<ix.length;i+=3) {
+      if(i%9000===0) yield;
+      const a=ix[i]*3,b=ix[i+1]*3,d=ix[i+2]*3;
+      if(Math.min(v[a+1],v[b+1],v[d+1])<2.5) continue;
+      const x=(v[a]+v[b]+v[d])/3,z=(v[a+2]+v[b+2]+v[d+2])/3;
+      if(x*x+(z+29)**2>radius*radius || reserved.has(cell(x,z))) continue;
+      const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2];
+      const wx=v[d]-v[a],wy=v[d+1]-v[a+1],wz=v[d+2]-v[a+2];
+      const nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;
+      const wall=Math.sqrt(nx*nx+nz*nz);
+      if(wall<=(pass ? 1.3 : .94)*Math.abs(ny)) continue;
+      const dx=nx/wall,dz=nz/wall;
+      cleave(ix[i],ix[i+1],dx,dz);
+      cleave(ix[i+1],ix[i+2],dx,dz);
+      cleave(ix[i+2],ix[i],dx,dz);
+    }
+    if(!edges.size) break;
+    const original=ix.length;
+    for(let i=0;i<original;i+=3) {
+      if(i%18000===0) yield;
+      const a=ix[i],b=ix[i+1],d=ix[i+2];
+      if(!cut[a] && !cut[b] && !cut[d]) continue;
+      const u=edges.get(key(a,b)),w=edges.get(key(b,d)),t=edges.get(key(d,a));
+      if(!u && !w && !t) continue;
+      splitFace(ix,a,b,d,u,w,t);
+      ix[i+2]=ix.pop(); ix[i+1]=ix.pop(); ix[i]=ix.pop();
     }
   }
 }
@@ -5327,7 +5346,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
 // Sun in each aerial photo: azimuth, elevation in degrees, share of sky light. Used to remove its shading.
 const photoSun={"arrifana":[220,35,1.3],"arrifana-point":[210,35,2.0],"vale-figueira":[230,35,1.3],"carrapateira-left":[150,35,2.0],"amado":[120,50,1.3],"cordoama":[100,70,1.3],"ponta-ruiva":[100,55,2.0],"telheiro":[170,60,0.6],"beliche":[230,40,0.6],"tonel":[220,55,0.15],"mareta":[220,55,0.15],"martinhal":[190,40,0.15],"barranco":[200,35,2.0],"ingrina":[200,35,0.9],"zavial-point":[190,35,0.9],"zavial-beach":[190,35,0.9],"salema":[210,45,0.25],"cabanas-velhas":[210,35,0.25],"burgau":[210,35,0.9],"luz-beach":[200,40,0.15],"porto-de-mos":[200,35,0.25],"vau":[230,35,0.25],"praia-da-rocha":[240,50,0.15]};
 // The land of a beach. Seen from the sand x runs right and -z out to sea. The map pin lies at z=-29.
-function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,clock,omega,k,face,incidence,rockTile,rockSlope,foamTile,
+function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,clock,omega,k,face,incidence,rockTile,rockSlope,cliffScan,cliffNormal,scanReady,foamTile,
                                           slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror},fine=false) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
@@ -5375,9 +5394,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
     yield* gradeRoads(vertices,indices,streets.roads,streets.size);
   }
   const slate={arrifana:1,'arrifana-point':1,'vale-figueira':1,cordoama:1,castelejo:1,'ponta-ruiva':.7}[spot.id] ?? 0;
-  const stackStart=vertices.length/3;
+  const cliffStart=vertices.length/3;
   yield* fracturedRock(vertices,indices,streets,fine,slate,spot.id==='amado',s,c);
-  const firstRockIndex=indices.length;
+  const stackStart=vertices.length/3, firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle,grid} of stacks) {
     if (grid) {
       surveyedStack(vertices,indices,grid,(x,h,y)=>vertices.push(c*x-s*y,h,-29-s*x-c*y));
@@ -5471,6 +5490,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
       stack[i]=Math.max(stack[i],1-T.MathUtils.smoothstep(d,reach,reach+step));
     }
   }
+  // Keep the new ledges rocky even where a horizontal tread faces the sky.
+  for(let i=cliffStart;i<stackStart;i++) stack[i]=Math.max(stack[i],.76);
   stack.fill(1,stackStart);
   stack.fill(2,quayStart);
   for(const i of apron) stack[i]=1;
@@ -5491,7 +5512,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   const [flownAzimuth,flownAltitude,flownSky]=photoSun[spot.id] ?? [0,90,0], turn=flownAzimuth*Math.PI/180-bearing, rise=flownAltitude*Math.PI/180;
   const flown=new T.Vector4(Math.sin(turn)*Math.cos(rise),Math.sin(rise),-Math.cos(turn)*Math.cos(rise),flownSky);
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    uniforms:{grain:{value:grain},rockTile,rockSlope,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
+    uniforms:{grain:{value:grain},rockTile,rockSlope,cliffScan,cliffNormal,scanReady,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},photoSun:{value:flown},
       figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
       slate:{value:slate},
@@ -5516,6 +5537,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
       uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
       uniform sampler2D ortho, rockTile, rockSlope, slopeTile, shoreMirror;
+      uniform sampler2D cliffScan, cliffNormal;
+      uniform float scanReady;
       uniform mat4 shoreMatrix;
       uniform float omega,k,face,shoreWeight;
       vec3 beds(vec2 wall,float dip,float fineness){
@@ -5783,6 +5806,33 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float knee=mix(.55,1.05,max(schist,redbed));
         tipped*=min(1.,(knee+.22*(steepest-knee))/max(steepest,1.e-4));
         n=normalize(n-tipped);
+        // Project a scanned rock face along the two horizontal axes. The vertical
+        // coordinate follows the same dipping seams across adjoining fragments.
+        float exposure=scanReady*(1.-sand)*(1.-step(1.5,feature))*smoothstep(.2,2.6,bed.y)
+                       *max(stone,1.-smoothstep(.65,.91,up));
+        #ifdef LOCAL_ROADS
+          exposure*=1.-lot.a;
+        #endif
+        vec3 mineral=vec3(1.);
+        if(exposure>.001){
+          vec2 axis=bed.zx+vec2(.27,-.27)*bed.xz;
+          float layer=bed.y+dot(bed.xz,vec2(.09,.035)+schist*vec2(.75,-.52));
+          layer+=1.6*(macro.g-.5)+.48*(ledge.g-.5)+.13*(chips.g-.5);
+          vec2 a=vec2(axis.x,layer)/vec2(13.,9.), b=vec2(axis.y,layer)/vec2(13.,9.);
+          float wx=sides.x;
+          vec3 face=mix(texture2D(cliffScan,b).rgb,texture2D(cliffScan,a).rgb,wx);
+          vec3 small=mix(texture2D(cliffScan,b*2.71+.31).rgb,texture2D(cliffScan,a*2.71+.31).rgb,wx);
+          vec3 scan=mix(face,small,.23+.44*smoothstep(.34,.69,ledge.b));
+          float value=dot(scan,vec3(.30,.59,.11));
+          // Retain fissures and stains but take the stone colour from the local geology.
+          mineral=mix(vec3(.87,.755,.565),vec3(.36,.355,.345),schist);
+          mineral=mix(mineral,vec3(.64,.345,.22),redbed);
+          mineral*=clamp(.98+2.65*(value-.405),.17,1.48)*(.79+.36*ledge.g+.17*(grit.r-.5));
+          mineral*=mix(.72,1.12,crag.y)*(1.-.26*cleft-.19*fissure)*(1.-.35*wet);
+          vec2 na=texture2D(cliffNormal,a).xy*2.-1., nb=texture2D(cliffNormal,b).xy*2.-1.;
+          vec3 bump=mix(vec3(nb,0.),vec3(0.,na.y,na.x),wx);
+          n=normalize(n+exposure*1.35*(bump-dot(n,bump)*n));
+        }
         float square=dot(n,sunDir), open=visibilityAt(point,flatN);
         float direct=directSun*open*mix(max(0.,square),.5*(square+sqrt(square*square+.0256)),earth);
         vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
@@ -5880,6 +5930,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           colour=mix(vec3(.42,.40,.38),cover,.78*photo)*(.74+.27*chips.g+.23*grit.r)*(1.-.46*wet);
         }
         colour*=mix(1.,mix(mix(.62,.50,schist),1.14,crag.y)*mix(mix(.84,.74,schist),mix(1.13,1.24,schist),smoothstep(.30,.66,crag.z))*mix(mix(.88,.52,schist),1.05,smoothstep(.10,.60,crag.w)),walled*(1.-.35*plants));
+        colour=mix(colour,mineral,.89*exposure);
         float levelness=smoothstep(.45,.9,up);
         colour*=1.-.16*schist*(1.-sand)*levelness;
         colour*=mix(mix(mix(.86,1.,slate),.80,levelness),.92,sand);
@@ -9041,7 +9092,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const localTint=hourLight(T,40,true,1);
   const mapTint=hourLight(T,40,true,1);
   const edgeProfile=profileTexture(1);
-  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},heapTile:{value:tiles.heap},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rockMap()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {...waveUniforms(T),cliffScan:{value:null},cliffNormal:{value:null},scanReady:{value:0},slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},heapTile:{value:tiles.heap},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rockMap()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
                     excursion:{value:0},alongshore:{value:0}};
   uniforms.lateral={value:0};
@@ -9912,6 +9963,17 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }
   const born=performance.now();
   let open=false, compiled=null, opens=0;
+  // Keep the procedural material until both maps are available. One pair serves the whole coast.
+  for(const [name,file] of [['cliffScan','cliff-side'],['cliffNormal','cliff-normal']]) {
+    load('land/'+file+'.jpg',map=>{
+      map.wrapS=map.wrapT=T.RepeatWrapping;
+      map.anisotropy=volume ? 8 : 2;
+      arrive(()=>{
+        uniforms[name].value=map;
+        if(uniforms.cliffScan.value && uniforms.cliffNormal.value) uniforms.scanReady.value=1;
+      },map);
+    });
+  }
   function ready(ms) {
     if (S.overview ? regional===false : !coast) return false;
     if (!compiled) {

@@ -112,7 +112,8 @@ H = height crest to trough, h = depth, c = crest speed [realism_targets, sea_pre
 ## 5. Licences and data sources
 
 **Credit due, and missing or incomplete in the top-level `README.md` and `data/geo/LICENSE.md`**
-- `web/land/`: [Ortofotos 2025](https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d). Fonte: Direção-Geral do Território (DGT), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped, resampled, masked, compressed and shaded.
+- `web/land/cliff-side.jpg` and `cliff-normal.jpg` use the 1K diffuse and OpenGL normal maps of [Cliff Side](https://polyhaven.com/a/cliff_side) by Dario Barresi, James Ray Cock and Jenelle van Heerden, Poly Haven (CC0). The scan provides surface detail, with geological colours and orientation selected per beach.
+- `web/land/*.webp`: [Ortofotos 2025](https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d). Fonte: Direção-Geral do Território (DGT), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped, resampled, masked, compressed and shaded.
 - `web/terrain.png`: [Mapzen terrain tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), produced using Copernicus data and information funded by the European Union (EU-DEM layers); land also from the 2011 LiDAR credited in `LICENSE.md`.
 - `web/algarve.jpg`: contains modified Copernicus Sentinel data 2025. Foam and sand studies: 2017-2026, via [Earth Search](https://earth-search.aws.element84.com/v1).
 - Set tests: [USACE Field Research Facility, Duck](https://chldata.erdc.dren.mil/thredds/catalog/frf/catalog.html), free with acknowledgement.

@@ -617,8 +617,8 @@ assert.equal(boxesTouch({x:0,z:0,yaw:0,kind:0},{x:1.9,z:0,yaw:.6,kind:0},0),true
     const xyz=posts.slice(), tri=[0,1,2];
     complete(page.fracturedRock(xyz,tri,streets,fine,1,false,0,1));
     assert.deepEqual(xyz.slice(0,9),posts);
-    assert.deepEqual(tri.slice(0,3),[0,1,2]);
-    for(let i=3;i<tri.length;i+=3) {
+    for(let k=0;k<3;k++) assert.ok(tri.includes(k));
+    for(let i=0;i<tri.length;i+=3) {
       const [a,b,c]=tri.slice(i,i+3).map(k=>3*k);
       const u=xyz[b]-xyz[a], v=xyz[b+1]-xyz[a+1], w=xyz[b+2]-xyz[a+2];
       const x=xyz[c]-xyz[a], y=xyz[c+1]-xyz[a+1], z=xyz[c+2]-xyz[a+2];
@@ -634,6 +634,27 @@ assert.equal(boxesTouch({x:0,z:0,yaw:0,kind:0},{x:1.9,z:0,yaw:.6,kind:0},0),true
     assert.equal(face(fine,null,1).length,0);
     assert.equal(face(fine,null,18,0).length,0);
   }
+}
+// A flat ledge and a wall share a seam, including after the fine second pass.
+for(const fine of [false,true]) {
+  const xyz=[-6,10,0, 6,10,0, 0,22,-4, 0,10,6], tri=[0,1,2,1,0,3];
+  complete(page.fracturedRock(xyz,tri,null,fine,0,false,0,1));
+  const edges=new Map();
+  for(let i=0;i<tri.length;i+=3) for(let j=0;j<3;j++) {
+    const a=tri[i+j],b=tri[i+(j+1)%3],k=Math.min(a,b)+','+Math.max(a,b);
+    const direction=a<b ? 1 : -1;
+    if(edges.has(k)) assert.equal(edges.get(k),-direction,'overlap '+k);
+    edges.set(k,(edges.get(k)??0)+direction);
+  }
+  // The two triangles form one disk. Neither a boundary split nor a second
+  // subdivision may introduce a hole or leave the middle edge unpaired.
+  assert.ok(tri.length>6);
+  assert.equal(xyz.length/3-edges.size+tri.length/3,1);
+  const perimeter=new Set();
+  for(const [key,balance] of edges) if(balance)
+    for(const i of key.split(',').map(Number)) perimeter.add(i);
+  const seam=Array.from({length:xyz.length/3-4},(_,i)=>i+4).filter(i=>xyz[3*i+1]===10 && Math.abs(xyz[3*i+2])<1.5);
+  assert.ok(seam.length>0 && seam.every(i=>!perimeter.has(i)));
 }
 // A road on a slope is cut in
 {
