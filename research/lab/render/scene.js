@@ -63,6 +63,13 @@ function job(o) {
     dpr:+(o.dpr||1),timeout:1000*(+o.timeout||C.DEFAULTS.timeout),zoom:o.zoom ? String(o.zoom).split(',').map(Number) : null,steady:!on(o.trace) && !on(o.draws) && o.steady!==false && o.steady!=='0'};
 }
 
+// The lines of a page's log that go into results.json: what ended the picture, then errors, then warnings. Lines that differ only in
+// their numbers stand there once, or six harmless ones hide the error behind them (2 Jan 2027, WebGPU had refused the sea's pipelines).
+function listed(log) {
+  const rank=l=>/^(PAGEERROR|error@)/.test(l) ? 1 : /^(warning|log|info|debug)@/.test(l) ? 2 : 0, same=new Map();
+  for (const l of log) { const k=l.replace(/\d+/g,'#'), s=same.get(k); if (s) s.n++; else same.set(k,{l,n:1}); }
+  return [...same.values()].sort((a,b)=>rank(a.l)-rank(b.l)).map(({l,n})=>n>1 ? `${l} (${n} like this)` : l);
+}
 async function picture(ctx,o,warm) {
  const t0=Date.now(), T=()=>((Date.now()-t0)/1000).toFixed(0)+'s', {out,w,h,at,hide}=o;
  fs.mkdirSync(path.dirname(path.resolve(out)),{recursive:true});
@@ -132,14 +139,14 @@ async function picture(ctx,o,warm) {
  if (!patched && built) patchError='oceanScene() is neither in index.html nor in ocean.js: nothing was patched';
  if (patchError) { built=false; log.unshift('PATCH '+patchError); }
  const first=(Date.now()-t0)/1000, only=o.raw==='only';
- let ms=-1, adapter=null, chrome=null, held=null;
+ let ms=-1, adapter=null, chrome=null, held=null, flat=null;
  try { [adapter,chrome,held]=await p.evaluate(()=>[window.__adapter||null,navigator.userAgent.match(/Chrome\/([\d.]+)/)?.[1]||null,window.__held||null]); } catch(_) {}
  // A frame that did not wait for everything is a picture that may not come out the same again.
  if (held?.late) log.unshift('NOT STEADY a frame was drawn while still waiting for '+held.late);
  if (built) {
    const shot=await p.evaluate(()=>window.__taken);
    if (!shot) built=false; else {
-     ms=shot.ms;
+     ms=shot.ms; flat=shot.flat; if (flat) log.unshift('ONE COLOUR the whole picture is '+flat);
      const stem=out.replace(/\.png$/,'')+'.raw.'; for (const e of ['png','webp']) fs.rmSync(stem+e,{force:true});
      if (on(o.raw)) fs.writeFileSync(stem+(shot.webp ? 'webp' : 'png'),Buffer.from(shot.webp||shot.png.split(',')[1],'base64'));
      if (!only) { await p.evaluate(async url=>{const i=new (window.__Image||Image)();i.src=url;await i.decode();const c=document.getElementById('ocean');c.style.background=`url(${url}) 0 0/100% 100%`;},shot.png);
@@ -152,10 +159,10 @@ async function picture(ctx,o,warm) {
    catch(e) { log.push('SCREENSHOT '+e.message.slice(0,200)); }
  }
  const asked=o.asked ? await p.evaluate(()=>[...window.__asked]).catch(()=>[]) : undefined;
- const errors=log.filter(l=>!/favicon|windy|webcam/.test(l));
+ const errors=listed(log.filter(l=>!/favicon|windy|webcam/.test(l)));
  const r={id:o.id,out,route:o.route,size:`${w}x${h}`,when,mode:C.MODE,built,warm,build_s:+first.toFixed(1),frame_ms:+(+ms).toFixed(C.GPU?2:0),
    total_s:+((Date.now()-t0)/1000).toFixed(1),adapter,software:adapter ? C.software(adapter) : null,chrome,three:from.three||null,at,zoom:o.zoom ? o.zoom.join(',') : null,hide:hide||null,
-   film:o.film ? {...o.film,masks,...await p.evaluate(()=>window.__filmed||null).catch(()=>null)} : undefined,frames:o.frames,font,steady:o.steady && !held?.late,asked,nowgsl,lipat,errors:errors.slice(0,on(o.debug)?12:6)};
+   film:o.film ? {...o.film,masks,...await p.evaluate(()=>window.__filmed||null).catch(()=>null)} : undefined,frames:o.frames,font,steady:o.steady && !held?.late,flat:flat||undefined,asked,nowgsl,lipat,errors:errors.slice(0,on(o.debug)?12:6)};
  await Promise.race([p.close().catch(()=>{}),new Promise(r=>setTimeout(r,1000*C.DEFAULTS.close))]);
  return {r,crashed};
 }
@@ -284,8 +291,9 @@ function OFFSCREEN() {
     const px=new Uint8ClampedArray(w*h*4);
     for (let y=0;y<h;y++) for (let x=0;x<w;x++) { const s=y*bpr+x*4, q=(y*w+x)*4; px[q]=src[s+(bgra?2:0)]; px[q+1]=src[s+1]; px[q+2]=src[s+(bgra?0:2)]; px[q+3]=255; }
     buf.unmap(); buf.destroy();
+    const P=new Uint32Array(px.buffer), flat=P.every(v=>v===P[0]) ? '#'+[...px.subarray(0,3)].map(v=>v.toString(16).padStart(2,'0')).join('') : null;
     const f=opt.pack && await window.__packed(px,w,h), c=document.createElement('canvas'); if (!f || !opt.only) { c.width=w; c.height=h; c.getContext('2d').putImageData(new ImageData(px,w,h),0,0); }
-    const shot={webp:f ? window.__b64(f) : null,png:f && opt.only ? null : c.toDataURL('image/png'),ms:await ms,width:w,height:h}; if (!opt.film) window.__taken=shot; return shot;
+    const shot={flat,webp:f ? window.__b64(f) : null,png:f && opt.only ? null : c.toDataURL('image/png'),ms:await ms,width:w,height:h}; if (!opt.film) window.__taken=shot; return shot;
   }
   // The picture, then the film: one frame after every frame that drew. The next waits until film.js has measured this one.
   function film() {

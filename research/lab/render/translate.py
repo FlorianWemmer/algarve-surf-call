@@ -175,7 +175,7 @@ class Walker:
         return self.found
 
 
-def main(checkout, three, slangc, check=False):
+def main(checkout, three, slangc, check=False, only_page=False):
     start = time.time()
     if str(KIT) not in sys.path:
         sys.path.append(str(KIT))
@@ -228,8 +228,12 @@ def main(checkout, three, slangc, check=False):
         name = "pages/" + inputs(root, "engine", "data", "shared", "web", "research/lab/replay.py", but={f"web/{m}" for m in collect.MODULES} | {"web/gpu/shaders.json", "web/survey.json", "web/index.html"}) + ".json"
         have = json.loads(kept(name) or "null")
         if not have:
-            with turn(name[6:22]):                  # several builds of one main at once: the first makes the page, the others take it
+            with contextlib.nullcontext() if only_page else turn(name[6:22]):      # several builds of one main at once: the first makes the page, the others take it
                 have = json.loads(kept(name) or "null")
+                if not have and not only_page:
+                    # In a process of its own: while replay.py builds, Path.write_text does nothing in all of its process, and a guess writes files.
+                    subprocess.run([sys.executable, __file__, str(checkout), three, slangc, "--page"])
+                    have = json.loads(kept(name) or "null")
                 if not have:
                     made = archived_page()
                     if survey.is_file():
@@ -250,12 +254,13 @@ def main(checkout, three, slangc, check=False):
 
     def guesses(walker):
         """Writes one guess after the other until the walk is through; then what it found."""
-        made, folder = {}, tempfile.mkdtemp()
+        made, wrong, folder = {}, [], tempfile.mkdtemp()
 
         def translated(item):
             try:
                 return wgsl.translate(item, slangc, folder)
-            except (Exception, SystemExit):               # a program that was guessed wrong, or one for the end to complain about
+            except (Exception, SystemExit) as e:          # a program that was guessed wrong, or one for the end to complain about
+                wrong.append(f"{type(e).__name__}: {str(e)[:160]}")
                 return item[0], None
 
         def rough(programs):
@@ -269,7 +274,7 @@ def main(checkout, three, slangc, check=False):
             shutil.copyfile(web / "gpu/shaders.json", os.environ["ROUGH"] + ".part")
             os.replace(os.environ["ROUGH"] + ".part", os.environ["ROUGH"])
             print(f"ROUGH {len(good)}", flush=True)
-            print(f"translate: a guess of {len(good)} programs after {time.time() - start:.1f} s, the walk goes on", file=sys.stderr)
+            print(f"translate: a guess of {len(good)} programs after {time.time() - start:.1f} s, page and walk go on{f'; {len(wrong)} did not translate, the first: {wrong[0]}' if wrong else ''}", file=sys.stderr)
 
         def attempt(make):
             try:
@@ -287,37 +292,38 @@ def main(checkout, three, slangc, check=False):
                 return found
             attempt(lambda: collect.keys(wgsl, [(v, f, d) for v, f, d in programs]))
 
+    def collected(module, early=None):
+        """The programs of this page: put together from an earlier walk, or walked."""
+        html, parts = page(), apart
+        if not parts or "function oceanScene(" in html or not survey.is_file():
+            with turn("walk", WALKS):
+                return collect.collect(wgsl, module, html)
+        # Everything the page runs or reads, but the text of its GLSL. Of the photos of the land only which there are.
+        files = sorted(f for f in web.rglob("*") if f.is_file() and f.parent.name != "gpu" and f.name not in (*collect.MODULES, "index.html", "template.html"))
+        name = "walks/" + sha(re.sub(r"\?v=\w+", "", html), *(x for m in collect.MODULES for x in (m, collect.hollow(parts[0][m]))), wgsl.BLIND, (KIT.parent / "gpu/collect.py").read_bytes(), Path(module).read_bytes(),
+                              *(x for f in files for x in (f.relative_to(web).as_posix(), b"" if "land" in f.parts else f.read_bytes()))) + ".json"
+
+        def known():
+            made = None if os.environ.get("TRANSLATE_WALK") else json.loads(kept(name) or "null")
+            if made:
+                print("translate: the page differs from one walked before only in the text of its GLSL", file=sys.stderr)
+                return collect.keys(wgsl, collect.composed(made, parts[1]))
+
+        def keep(made):
+            kept(name, json.dumps(made), 300)
+            kept("guess/" + name.rpartition("/")[2], json.dumps({"texts": parts[1], "made": made}), 16)
+
+        if found := known():
+            return found
+        with turn(name[6:22]):                       # the same page in another translation: its walk serves both
+            if found := known():
+                return found
+            with turn("walk", WALKS):
+                return collect.collect(wgsl, module, html, apart=parts, keep=keep, early=early)
+
     def fast(module):
-        nonlocal apart
-        html = page()
-        name = have = None
-        if apart and "function oceanScene(" not in html and survey.is_file():
-            # Everything the page runs or reads, but the text of its GLSL. Of the photos of the land only which there are.
-            files = sorted(f for f in web.rglob("*") if f.is_file() and f.parent.name != "gpu" and f.name not in (*collect.MODULES, "index.html", "template.html"))
-            name = "walks/" + sha(re.sub(r"\?v=\w+", "", html), *(x for m in collect.MODULES for x in (m, collect.hollow(apart[0][m]))), wgsl.BLIND, (KIT.parent / "gpu/collect.py").read_bytes(), Path(module).read_bytes(),
-                                  *(x for f in files for x in (f.relative_to(web).as_posix(), b"" if "land" in f.parts else f.read_bytes()))) + ".json"
-            have = None if os.environ.get("TRANSLATE_WALK") else json.loads(kept(name) or "null")
-        else:
-            apart = None
-        if have:
-            found = collect.keys(wgsl, collect.composed(have, apart[1]))
-            print("translate: the page differs from one walked before only in the text of its GLSL", file=sys.stderr)
-        else:
-            def keep(made):
-                kept(name, json.dumps(made), 300)
-                kept("guess/" + name.rpartition("/")[2], json.dumps({"texts": apart[1], "made": made}), 16)
-            def walk(early=None):
-                with turn(name[6:22]) if name else contextlib.nullcontext():      # the same page in another translation: its walk serves both
-                    made = name and not os.environ.get("TRANSLATE_WALK") and json.loads(kept(name) or "null")
-                    if made:
-                        return collect.keys(wgsl, collect.composed(made, apart[1]))
-                    with turn("walk", WALKS):
-                        return collect.collect(wgsl, module, html, apart=apart, keep=keep, early=early)
-            if apart and os.environ.get("ROUGH") and not check:
-                walker = Walker(walk)
-                found = guesses(walker)
-            else:
-                found = walk()
+        # A guess needs only the text of the GLSL. The page, which a new main builds again (20 s on a busy Mac), and the walk go on beside it.
+        found = guesses(Walker(lambda early: collected(module, early))) if apart and os.environ.get("ROUGH") and not check else collected(module)
         print(f"translate: {len(found)} programs collected in {time.time() - start:.1f} s", file=sys.stderr)
         if check:
             old = slow(module)
@@ -329,6 +335,9 @@ def main(checkout, three, slangc, check=False):
 
     # Only for a page that loads the scene's scripts as modules; until 2 Jan 2027 they were written into index.html.
     apart = collect.taken_apart(web) if "import('./ocean.js')" in (web / "app.js").read_text(encoding="utf-8") else None
+    if only_page:
+        page()
+        return
     wgsl.collect = fast
     sys.argv = [str(script), three, slangc]
     try:
@@ -342,7 +351,7 @@ def main(checkout, three, slangc, check=False):
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--check"]
+    args = [a for a in sys.argv[1:] if a not in ("--check", "--page")]
     if len(args) != 3:
         raise SystemExit(__doc__)
-    main(*args, check="--check" in sys.argv)
+    main(*args, check="--check" in sys.argv, only_page="--page" in sys.argv)
