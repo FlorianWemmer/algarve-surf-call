@@ -1,0 +1,5 @@
+{
+ "type": "check",
+ "build": "origin/gpu/0102-lip-edge",
+ "note": "Irregular edge of the lip"
+}
