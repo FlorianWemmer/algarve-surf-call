@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-veil-crestedge",
+   "commit": "45696fb947a60505acc4ebeebaee58a40e0e059c",
+   "translated": true,
+   "shaders_commit": "3d66cdaf89a02fcc6c447043ebda6464de186b8e",
+   "programs": 66,
+   "compile_check": {
+    "ok": true,
+    "seconds": 11.7,
+    "log": "logs/compile_check-0102-veil-crestedge.log",
+    "said": "All 7 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 25.1,
+    "log": "logs/ocean_check-0102-veil-crestedge.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}
