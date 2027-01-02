@@ -2811,6 +2811,16 @@ vec4 alongCrest(vec2 at,float rate){
         end=columnX(end,float(last+1))-.04*float(side);
         return vec4(meet,end,float(side)*(end-x));
       }
+      // Where the floor of the tube ends at the lip, where acrossAt() stands: s, height and place. 0 without a tube.
+      vec3 meetsInside(){
+        vec4 sum=vec4(0.);
+        float R=float(textureSize(sweptPlaces,0).y/2);
+        for(int k=0;k<4;k++){
+          vec4 at=texelFetch(metPlaces,ivec2(firstAcross+k,3),0);
+          sum+=max(0.,weightAcross[k])*step(1.e-3,at.w)*vec4(sweptS(texelFetch(metPlaces,ivec2(firstAcross+k,2),0).y,R,outlineTip()),at.xy,1.);
+        }
+        return sum.w>1.e-4 ? sum.xyz/sum.w : vec3(0.);
+      }
       // Place on the swept surface at s, where acrossAt() stands, and how it runs on along the curve.
       vec4 onSwept(float s,int onwards){
         int R=textureSize(sweptPlaces,0).y/2;
@@ -2894,26 +2904,30 @@ vec4 alongCrest(vec2 at,float rate){
               float most=(onSwept(.96,0).w-onSwept(s,0).w)/D*(.85+.15*uneven1(x,.5*face,61.*f.w,wide));
               front=most*(1.-exp(-front/max(.05,most)));
             }
-            far=inside ? -.55*smoothstep(.3,1.5,t)*uneven*q : lip ? (q/.3-1.)*back : (q-.3)/.7*front;
+            far=inside ? -(.12*begun+.50*smoothstep(0.,1.2,t))*uneven*q : lip ? (q/.3-1.)*back : (q-.3)/.7*front;
+            // Inside the tube it starts where the lip goes into the floor.
+            vec3 root=inside ? meetsInside() : vec3(0.);
+            if(inside && root.x>0.) s=root.x;
             // Searched once, its neighbours lie at the same s.
-            if(i==0){ s=sweptFrom(s,far*D,lip ? 0 : 1,lip ? .05 : inside ? .70 : met.y,lip ? met.x : inside ? met.y : .96,D); found=s; }
-            else if(i==3) s=found+.02*(inside ? -.55*smoothstep(.3,1.5,t)*uneven : lip ? back/.3 : front/.7)*D/max(2.5*D,length(onSwept(found,1).xy));
+            if(i==0){ s=sweptFrom(s,far*D,lip ? 0 : 1,lip ? .05 : inside ? min(.70,s) : met.y,lip ? met.x : inside ? s : .96,D); found=s; }
+            else if(i==3) s=found+.02*(inside ? -(.12*begun+.50*smoothstep(0.,1.2,t))*uneven : lip ? back/.3 : front/.7)*D/max(2.5*D,length(onSwept(found,1).xy));
             else s=found;
             at=onSwept(s,0); on=onSwept(s,1);
             // Flat in the corner at first: read between columns the curves of lip and floor miss each other there, and white would hang
             // from one to the other like a curtain.
             if(abs(corner.w)<50.) at.xy=mix(corner.xy,at.xy,begun);
+            if(inside && root.x>0.) at.xy+=(root.yz-onSwept(root.x,0).xy)*(1.-smoothstep(0.,.3,-far));
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
             // Once the tube is shut, its floor lies close under the lip and would show through it. Later there is no tube any more.
-            if(inside) white*=smoothstep(.04,.18,met.z/D)*(1.-smoothstep(1.,1.5,t));
+            if(inside) white*=step(1.e-3,root.x)*smoothstep(.03,.12,met.z/D)*(1.-smoothstep(1.6,2.3,t));
             vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
             // Up the lip it thins out to threads and wet sheen. It lies close to the water at the line, or its lift would show as a ledge.
-            thick=(.08+.08*smoothstep(0.,.8,t))*(lip || inside ? .6*edge*edge : edge);
+            thick=(.08+.08*smoothstep(0.,.8,t))*(lip ? .6*edge*edge : inside ? 1.5*edge : edge);
             // Ahead it stays closed along the line and tears further out, or its holes would line up as a dark seam.
             edge*=lip || inside ? .75 : .75*(2.-edge);
-            to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D*smoothstep(0.,.35,1.-edge/.75))*vec3(0.,up);
+            to=vec3(x,at.x+e.y,at.y)+(.01+(inside ? .8 : .3)*thick*D*smoothstep(0.,.35,1.-edge/.75))*vec3(0.,up);
             // Ahead of the landing the sea has its own chop again, which this layer does not know.
-            nearer=inside ? 0. : lip ? .35 : .35+min(1.2,.9*far*D);
+            nearer=inside ? .05 : lip ? .35 : .35+min(1.2,.9*far*D);
             if(!inside && !lip) least=nearer;
           } else {
             // No two stand on one line, or it would show as a crease in the white.
