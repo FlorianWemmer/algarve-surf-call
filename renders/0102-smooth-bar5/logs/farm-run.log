@@ -1,0 +1,34 @@
+[19:53:57] 7 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-bar5
+[19:53:57] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:53:57] start auto-translate-0102-smooth-bar5-meas (translate 789c543b091a)
+[19:53:59] build 789c543b091a (origin/gpu/0102-smooth-bar5-meas): page
+[19:54:07] auto-translate-0102-smooth-bar5-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:54:07] start le0 (render 789c543b091a)
+[19:54:08] start le1 (render 789c543b091a)
+[19:54:18] not yet: le1 lacks a shader of the guess, taken again
+[19:54:18] start le5 (render 789c543b091a)
+[19:54:19] not yet: le0 lacks a shader of the guess, taken again
+[19:54:19] start to0 (render 789c543b091a)
+[19:54:31] not yet: le5 lacks a shader of the guess, taken again
+[19:54:31] not yet: to0 lacks a shader of the guess, taken again
+[19:54:33] auto-translate-0102-smooth-bar5-meas: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:54:33] start to0-.6 (render 789c543b091a)
+[19:54:39] start le1 (render 789c543b091a)
+[19:54:44] done auto-translate-0102-smooth-bar5-meas 43.8s (1/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:54:44] start le5 (render 789c543b091a)
+[19:54:46] taken to0-.6 13.4s, counts when the translation has its 44 programs
+[19:54:46] done to0-.6 13.4s (2/7)
+[19:54:46] 789c543b091a: 1 pictures of the guess count
+[19:54:46] start tf0-.6 (render 789c543b091a)
+[19:54:49] done tf0-.6 2.6s (3/7)
+[19:54:51] taken le1 12.5s, counts when the translation has its 44 programs
+[19:54:51] done le1 12.5s (4/7)
+[19:54:51] 789c543b091a: 1 pictures of the guess count
+[19:54:52] start to0 (render 789c543b091a)
+[19:54:56] done le5 11.9s (5/7)
+[19:54:57] start le0 (render 789c543b091a)
+[19:55:03] done to0 10.4s (6/7)
+[19:55:07] done le0 10.4s (7/7)
+[19:55:12] metrics.js: 6 pictures in 2.2 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar5/metrics.json
+[19:55:20] sheet.js: sheets in 8.0 s
+[19:55:20] 7 of 7 ok in 85 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar5/results.json
