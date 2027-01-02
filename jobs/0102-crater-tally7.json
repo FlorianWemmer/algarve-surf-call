@@ -1,0 +1,53 @@
+{
+ "note": "Crater: dive under a lip, sitting and under way",
+ "jobs": [
+  {
+   "name": "arrifana-both",
+   "build": "origin/gpu/0102-crater-tally-both",
+   "route": "arrifana?h=11&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "both/arrifana.png"
+  },
+  {
+   "name": "zavial-both",
+   "build": "origin/gpu/0102-crater-tally-both",
+   "route": "zavial-point?h=15&life=1&eye=side&tally=3600",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "both/zavial.png"
+  },
+  {
+   "name": "tonel-both",
+   "build": "origin/gpu/0102-crater-tally-both",
+   "route": "tonel?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "both/tonel.png"
+  },
+  {
+   "name": "amado-both",
+   "build": "origin/gpu/0102-crater-tally-both",
+   "route": "amado?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "both/amado.png"
+  }
+ ]
+}
