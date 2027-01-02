@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 11:24 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 11:25 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:23 | 11:24 | 203 GB | 67 %, 64 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:23 | 11:25 | 203 GB | 37 %, 63 % | working |
 
 ## Running (5)
 
 - **0102-camera-try3** 22 of 22, pictures, since 11:23, mac-metal-ae13
 - **0102-closeout-check1** 1 of 1, checks, since 11:23, mac-metal-ae13
-- **0102-crater-z37** 1 of 3, pictures, since 11:23, mac-metal-ae13
-- **0102-lip-slab3** 24 of 57, pictures, since 11:23, mac-metal-ae13
-- **0102-wedge-floor** 1 of 4, pictures, since 11:23, mac-metal-ae13
+- **0102-crater-z37** 2 of 3, pictures, since 11:23, mac-metal-ae13
+- **0102-lip-slab3** 28 of 57, pictures, since 11:23, mac-metal-ae13
+- **0102-wedge-floor** 4 of 4, pictures, since 11:23, mac-metal-ae13
 
 ## Waiting (2), in order
 
@@ -22,7 +22,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-crater-gate: 0 of 14 parts
+- 0102-crater-gate: 12 of 14 parts
 
 ## Last 10 finished
 
