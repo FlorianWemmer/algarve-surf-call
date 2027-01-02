@@ -1,0 +1,187 @@
+{
+ "note": "Steady peel against main, the same wave held: 8 s at real speed from the sand, the second half from above",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-new",
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-old",
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "keep": true
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "arrifana-top-old",
+   "route": "arrifana?h=11&life=1&hold=93,1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": 4.8,
+   "film": {
+    "frames": 30,
+    "step": 400,
+    "keep": true
+   },
+   "out": "film/arrifana-top-old.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "arrifana-sand-old",
+   "route": "arrifana?h=11&life=1&hold=93,1&cam=6,3,6,0,1,-45,40,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": 0.8,
+   "film": {
+    "frames": 240,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/arrifana-sand-old.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "tonel-top-old",
+   "route": "tonel?h=11&life=1&hold=91,1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": 8,
+   "film": {
+    "frames": 30,
+    "step": 400,
+    "keep": true
+   },
+   "out": "film/tonel-top-old.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "tonel-sand-old",
+   "route": "tonel?h=11&life=1&hold=91,1&cam=6,3,6,0,1,-45,40,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": 4,
+   "film": {
+    "frames": 240,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/tonel-sand-old.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "09518f1eacc1d45f5431b49ce54e6e9d1b96e53d",
+   "name": "zavialb-top-old",
+   "route": "zavial-beach?h=11&life=1&hold=231,-1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": 5,
+   "film": {
+    "frames": 30,
+    "step": 400,
+    "keep": true
+   },
+   "out": "film/zavialb-top-old.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "arrifana-top-new",
+   "route": "arrifana?h=11&life=1&hold=93,1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": 4.8,
+   "film": {
+    "frames": 30,
+    "step": 400,
+    "keep": true
+   },
+   "out": "film/arrifana-top-new.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "arrifana-sand-new",
+   "route": "arrifana?h=11&life=1&hold=93,1&cam=6,3,6,0,1,-45,40,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": 0.8,
+   "film": {
+    "frames": 240,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/arrifana-sand-new.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "tonel-top-new",
+   "route": "tonel?h=11&life=1&hold=91,1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": 8,
+   "film": {
+    "frames": 30,
+    "step": 400,
+    "keep": true
+   },
+   "out": "film/tonel-top-new.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "tonel-sand-new",
+   "route": "tonel?h=11&life=1&hold=91,1&cam=6,3,6,0,1,-45,40,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": 4,
+   "film": {
+    "frames": 240,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/tonel-sand-new.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "build": "a9c3e51a24d2ff99e1d5a82c8988e84006b7f8a9",
+   "name": "zavialb-top-new",
+   "route": "zavial-beach?h=11&life=1&hold=231,-1&cam=0,60,45,0,0,-50,50,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": 5,
+   "film": {
+    "frames": 30,
+    "step": 400,
+    "keep": true
+   },
+   "out": "film/zavialb-top-new.png"
+  }
+ ]
+}
