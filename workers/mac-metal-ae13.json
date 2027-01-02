@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T12:57:53Z",
+ "beat": "2027-01-02T12:58:29Z",
  "free_gb": 170,
- "gpu_now": 89,
- "gpu_10min": 49,
+ "gpu_now": 61,
+ "gpu_10min": 50,
  "hold": null,
  "running": [
   {
@@ -57,7 +57,7 @@
    "id": "0102-wedge-one-main",
    "since": "2027-01-02T12:55:03Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 30,
    "total": 31,
    "large": false,
    "exclusive": false
