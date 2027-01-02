@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-02 13:08 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:09 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:08 | 173 GB | 0 %, 33 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:09 | 173 GB | 70 %, 34 % | PAUSE: update of farm.py, about two minutes |
 
 ## Running (1)
 
-- **0102-foam-through-trace** 14 of 25, pictures, since 13:04, mac-metal-ae13, exclusive
+- **0102-foam-through-trace** 15 of 25, pictures, since 13:04, mac-metal-ae13, exclusive
 
-## Waiting (11), in order
+## Waiting (13), in order
 
 1. 0102-crater-one1: 4 pictures
 2. 0102-foam-lumps2: 20 pictures
@@ -22,12 +22,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 7. 0102-one-sheet-eye3: 6 pictures
 8. 0102-sealight-q3: 3 pictures
 9. 0102-sealight-q4: 4 pictures
-10. 0102-strip-second: 3 pictures
-11. 0102-veil-t2: 20 pictures
+10. 0102-shade-a1: 15 pictures
+11. 0102-strip-cut1: other
+12. 0102-strip-second: 3 pictures
+13. 0102-veil-t2: 20 pictures
 
 ## Pictures going up
 
-- 0102-critic-home: 25 of 74 parts
+- 0102-critic-home: 55 of 74 parts
 - 0102-foam-edge-trace: 0 of 2 parts
 - 0102-closeout-survey5: 0 of 2 parts
 - 0102-sealight-q1: 0 of 3 parts

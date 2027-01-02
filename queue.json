@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-02T13:08:50Z",
+ "updated": "2027-01-02T13:09:23Z",
  "disk_free_gb": 173,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:08:50Z",
+   "beat": "2027-01-02T13:09:23Z",
    "free_gb": 173,
-   "gpu_now": 0,
-   "gpu_10min": 33,
-   "hold": null
+   "gpu_now": 70,
+   "gpu_10min": 34,
+   "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
  "running": [
@@ -18,7 +18,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 14,
+   "done": 15,
    "total": 25,
    "large": false,
    "exclusive": true,
@@ -126,6 +126,28 @@
    ]
   },
   {
+   "id": "0102-shade-a1",
+   "kind": "pictures",
+   "total": 16,
+   "pictures": 15,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-strip-cut1",
+   "kind": "other",
+   "total": 3,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-strip-second",
    "kind": "pictures",
    "total": 4,
@@ -151,7 +173,7 @@
  "uploading": [
   {
    "id": "0102-critic-home",
-   "up": 25,
+   "up": 55,
    "parts": 74,
    "worker": "mac-metal-ae13"
   },
