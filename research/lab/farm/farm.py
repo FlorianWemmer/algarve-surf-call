@@ -18,6 +18,7 @@ New: claude/farm-state (written only by the farm):
                       claude/gpu-jobs itself, for everybody to see. --wait returns when it is done: 0 good, 1 not; says where the
                       pictures are. Several files at once are fine; the id is the file's name
   farm.py wait ID     the same for a file that is queued already
+  farm.py withdraw ID take a file that still waits out of the queue (yours; requeue brings it back)
   farm.py requeue ID  run this file again
   farm.py post ID     commit the translations and publish an out folder that already ran (no browser)
   farm.py stop        PAUSE, let the running files finish and their pictures go up, then end the loop
@@ -421,15 +422,25 @@ def translations_needed(raw, checks, notes):
 
 
 # ---------- what starts next ----------
+def turns(waiting, running, now=0.0):
+    """The waiting files in the order in which they get a place: by lane (the first three characters), and there one file of every topic
+    (sealight in 0102-sealight-t11) after the other, what runs counted in; of one topic the first that came. Until 2 Jan 2027 it went
+    by name, and with twelve agents at work "sealight" waited 32 minutes. An exclusive file that has waited PATIENCE goes to the head."""
+    lane, topic = lambda w: w["id"][:3], lambda w: (re.match(r"\d+-([A-Za-z]+)", w["id"]) or ("", ""))[1]
+    have, turn = {}, {}
+    for w in [*running, *sorted(waiting, key=lambda w: (w.get("since", now), w["id"]))]:
+        k = lane(w), topic(w); turn[w["id"]] = have[k] = have.get(k, -1) + 1
+    return sorted(waiting, key=lambda w: (lane(w), not (w["exclusive"] and now - w.get("since", now) > PATIENCE), turn[w["id"]], w.get("since", now), w["id"]))
+
 def choose(waiting, running, files, others_first=False, now=0.0, spare=0):
-    """The waiting files to start now. Name order; an exclusive file waits until nothing runs, and nothing that comes after it
+    """The waiting files to start now, in the order of turns(). An exclusive file waits until nothing runs, and nothing that comes after it
     starts meanwhile, so it gets its turn. After an exclusive file the others of its lane (same first three characters: 000
     are ship candidates, 007 sweeps) get one round before the next exclusive one. An exclusive file that has waited PATIENCE
     goes to the head of its lane, whatever arrives with an earlier name. Small files may take `spare` places beyond `files`.
     A running file whose pictures are done ("shown": checks, commit) needs no place any more; an exclusive one still waits for it."""
     if not waiting or any(r["exclusive"] for r in running): return []
     lane = lambda w: w["id"][:3]
-    order = sorted(waiting, key=lambda w: (lane(w), not (w["exclusive"] and now - w.get("since", now) > PATIENCE), w["id"]))
+    order = turns(waiting, running, now)
     start = []
     for w in order:
         if w["exclusive"]:
@@ -585,6 +596,8 @@ class State:
             if not set(q["needs"]) <= able: notes.append(f"needs {', '.join(q['needs'])}: no such worker")
             if t: notes.append(f"try {t.get('n', 0) + 1}, after: {t.get('why', '')[:120]}")
             waiting.append({**{k: q[k] for k in ("id", "kind", "total", "pictures", "large", "exclusive", "needs")}, **({"note": "; ".join(notes)} if notes else {})})
+        place = {w["id"]: n for n, w in enumerate(turns([{"id": q["id"], "exclusive": q["exclusive"], "since": f.seen_at.get(q["id"], time.monotonic())} for q in waiting], running, time.monotonic()))}
+        waiting.sort(key=lambda q: place[q["id"]])
         last = sorted(((id, d) for id, d in done.items() if d.get("at")), key=lambda x: x[1]["at"], reverse=True)
         v.put("queue.json", {"updated": stamp(now), "disk_free_gb": min((w.get("free_gb", 0) for w in workers.values() if now - when(w.get("beat")) < CLAIM_TTL), default=None),
                              "workers": [{k: w.get(k) for k in ("name", "kind", "since", "beat", "free_gb", "gpu_now", "gpu_10min", "hold")} for w in workers.values()],
@@ -1437,6 +1450,18 @@ class Farm:
     def requests(self):
         for p in sorted((S / "requests").glob("post-*")):
             p.unlink(); self.post(p.name[5:])
+        for p in sorted((S / "requests").glob("withdraw-*")):
+            p.unlink(); said = self.withdraw(p.name[9:]); write(S / "requests" / f"answer-{p.name[9:]}", said)
+
+    def withdraw(self, id):
+        """Takes a waiting file out of the queue. One that runs goes on: its pictures are half made, and somebody may look at them."""
+        with self.mu:
+            if id in self.running: return "it runs already, left alone"
+            if id in self.finished: return "it is done already"
+            if id not in self.known(): return "no file of this name waits"
+            end = {"at": stamp(), "worker": self.worker, "seconds": 0, "ok": 0, "total": self.known()[id].get("total", 0), "result": "withdrawn", "failed": "withdrawn before it started", "parts": 0, "uploaded": False}
+            e = read_json(S / "ended.json", {}); e[id] = end; write(S / "ended.json", json.dumps(dict(list(e.items())[-400:]), indent=0))
+            self.add_done([id]); self.finished.add(id); self.state.op("done", id, **end); log(f"{id}: withdrawn"); return "withdrawn"
 
     def post(self, id):
         r = Run({"id": id, "total": 0, "large": False, "exclusive": False})
@@ -1575,7 +1600,7 @@ def main(a):
     if what == "status": return status()
     if what == "watch": return watch()
     if what in ("submit", "wait"): return submit(a)
-    if what in ("requeue", "post") and not NAME.fullmatch(id): print(f"farm.py {what} <id>"); return 2
+    if what in ("requeue", "post", "withdraw") and not NAME.fullmatch(id): print(f"farm.py {what} <id>"); return 2
     if what == "requeue":
         if id not in (read(DONE) or "").split(): print(f"{id} is not in done.txt: it waits or runs already"); return 1
         drop_done({id}); print(f"{id} runs again"); return 0
@@ -1587,6 +1612,11 @@ def main(a):
         os.kill(int(read(T / "farm.pid")), signal.SIGTERM)
         while not (l := single("farm.lock")): time.sleep(.5)
         l.close(); print("stopped. To go on: remove PAUSE, and farm.py watch starts it"); return 0
+    if what == "withdraw":
+        if l := single("farm.lock"): l.close(); print("the farm is not running here: start it first"); return 2
+        answer = S / "requests" / f"answer-{id}"; answer.unlink(missing_ok=True); write(S / "requests" / f"withdraw-{id}", ""); end = time.monotonic() + 60
+        while not answer.exists() and time.monotonic() < end: time.sleep(.1)
+        said = read(answer) or "no answer from the farm within a minute, it will still do it"; answer.unlink(missing_ok=True); print(f"{id}: {said}"); return 0 if said == "withdrawn" else 1
     me = single("farm.lock")
     if what == "post":
         if not me: write(S / "requests" / f"post-{id}", ""); print("the running farm does it"); return 0

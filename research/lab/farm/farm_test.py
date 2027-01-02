@@ -165,6 +165,10 @@ def case_choose():
     q = lambda i, x=False, since=0: {"id": i, "exclusive": x, "since": since}; ids = lambda l: [w["id"] for w in l]
     assert ids(farm.choose([q("007b"), q("0001-ship"), q("007a")], [], 2)) == ["0001-ship", "007a"]
     assert ids(farm.choose([q("007a")], [q("x"), q("y")], 2)) == []
+    names = lambda *l, run=(): ids(farm.turns([q(f"0102-{n}", since=s) for n, s in l], [q(f"0102-{r}") for r in run], 10))
+    assert names(("crater-1", 1), ("crater-2", 1), ("foam-1", 2), ("sealight-9", 3)) == ["0102-crater-1", "0102-foam-1", "0102-sealight-9", "0102-crater-2"], "one of every topic"
+    assert names(("crater-3", 1), ("foam-1", 2), run=["crater-1"]) == ["0102-foam-1", "0102-crater-3"], "what runs counts"
+    assert names(("foam-b", 1), ("foam-a", 2)) == ["0102-foam-b", "0102-foam-a"], "of one topic the first that came"
     shown = {**q("x"), "shown": True}; assert ids(farm.choose([q("007a"), q("007b")], [shown, q("y")], 2)) == ["007a"], "pictures done: its place is free"
     assert ids(farm.choose([q("007a", True)], [shown], 2)) == [], "but nothing exclusive beside its checks"
     assert ids(farm.choose([q("007a", True), q("007b")], [], 4)) == ["007a"], "alone"
@@ -204,6 +208,15 @@ def case_submit():
     until("the inbox is empty", lambda: not list((w.tools / "farm/inbox").glob("*.json"))); b.jobs(**{"0102-g": 1}); until("up", lambda: b.up("0102-a", "0102-b", "0102-c", "0102-g", "007z")); b.complete("0102-a", "0102-c", "0102-g", "007z")
     assert sorted(b.starts()) == ["007z", "0102-a", "0102-b", "0102-c", "0102-g"], b.starts()
     w.term(); o = w.cmd("submit", f("0102-h", [{"name": "p"}])); assert o.returncode == 0 and "not running" in o.stdout; w.start(); until("it waited", lambda: b.up("0102-h")); assert w.cmd("wait", "0102-h").returncode == 0
+
+def case_withdraw():
+    """A waiting file is taken out of the queue, never runs, and can come back; one that runs or is done stays."""
+    b = Bed("withdraw", FILES=1); w = b.worker(); b.jobs(**{"007a": {"jobs": [{"name": f"p{i}", "sleep": 1200} for i in range(5)]}, "007b": 1, "007c": 1}); w.start(); until("a runs", lambda: b.starts() == ["007a"])
+    for id, code, why in (("007b", 0, "withdrawn"), ("007b", 1, "done already"), ("007a", 1, "runs already"), ("007x", 1, "no file")):
+        o = w.cmd("withdraw", id); assert o.returncode == code and why in o.stdout, (id, o.stdout, o.stderr)
+    o = w.cmd("wait", "007b"); assert o.returncode == 1 and "withdrawn" in o.stdout, o.stdout
+    until("a and c", lambda: b.up("007a", "007c")); time.sleep(1); assert b.starts() == ["007a", "007c"] and "withdrawn" in str(b.state("done/007b.json")), b.starts()
+    assert w.cmd("requeue", "007b").returncode == 0; until("b after all", lambda: b.up("007b")); b.complete("007a", "007b", "007c")
 
 def case_order():
     """Name order, two at once, results in parts with the numbers first, ship candidates up first, the status branch."""
