@@ -319,9 +319,14 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
   near(share(crowd(1),w=>w.female),.42,.06);
   assert.ok(share(crowd(.6),w=>w.kind==='soft')>.05 && share(crowd(2.5),w=>w.kind==='soft')===0);
   assert.ok(crowd(1).every(w=>w.skill>=0 && w.skill<=1 && boardKinds[w.kind]));
-  // One in sixteen lies on a bodyboard, spread evenly, but nobody who learns
+  // Four in ten lie on a bodyboard, spread evenly, men and women, in all colours, but nobody who learns
   const flat=w=>w.kind==='body';
-  for (let n=0;n<400;n+=50) near(Array.from({length:50},(_,i)=>surferOf(n+i,1.2)).filter(flat).length,3,1.01);
+  for (let n=0;n<400;n+=50) {
+    const lying=Array.from({length:50},(_,i)=>surferOf(n+i,1.2)).filter(flat);
+    near(lying.length,20,1.01);
+    near(share(lying,w=>w.female),.42,.17);
+    assert.equal(new Set(lying.map(w=>w.paint)).size,8);
+  }
   assert.ok(crowd(1).filter(flat).every(w=>!w.goofy) && !Array.from({length:400},(_,n)=>surferOf(n,1,true)).some(flat));
   // The wave breaks first at 0 and peels to both sides, to the left three times as fast
   const front=foamFront((x,t)=>t>=(x>0 ? x/4 : -x/12) ? 1 : 0), spots=takeoffs(front,{reach:45,ways:[1,-1],fast:6});
@@ -349,7 +354,7 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
   // Nearly every ride ends in the water, most of them on purpose, and hardly anybody turns out on his feet
   {
     const ends={}, tops=[0,0,0], count=[0,0,0];
-    for (let n=0;n<600;n++) {
+    for (let n=0;n<3000;n++) {
       const who=surferOf(n,1.5), line=rideLine(front,(x,t)=>({d:29-5*t,height:1.5}),spots[0],who,{speed:5}), level=who.skill<.4 ? 0 : who.skill<.7 ? 1 : 2;
       if (who.kind==='body') { assert.ok(!line.exit); continue; }
       assert.equal(line.end==='off',!!line.exit);
@@ -774,6 +779,28 @@ for(const fine of [false,true]) {
   assert.ok(blocks(4,false)>0);
   assert.equal(blocks(4,true),0);
   assert.equal(blocks(1,false),0);
+  const toe=(cliff,road,y)=>{
+    const xyz=[0,y,0, 0,y,16, 16,y,0], tri=[0,1,2];
+    complete(page.scree(xyz,tri,fine,1,()=>road,()=>cliff));
+    return (tri.length-3)/3;
+  };
+  // A broad, flat toe catches small stones beyond the single parent
+  // boulder (32 faces) and its one or three 12-face companions.
+  assert.ok(toe(true,false,2.5)>32+(fine ? 3 : 1)*12);
+  assert.ok(!toe(false,false,2.5) && !toe(true,true,2.5) && !toe(true,false,1));
+
+  // A measured reef may gain texture, never a new footprint or summit.
+  const reef=(peak,y)=>{
+    const xyz=[0,y,0, 0,y,6, 6,y,0], tri=[0,1,2];
+    page.reefBlocks(xyz,tri,0,peak,1,fine,()=>.2);
+    for(let i=9;i<xyz.length;i+=3) {
+      const [x,h,z]=xyz.slice(i,i+3);
+      assert.ok(x>=0 && z>=0 && x+z<=6 && h<=peak);
+    }
+    return tri.length>3;
+  };
+  assert.ok(reef(1,0));
+  assert.ok(!reef(0,0) && !reef(4,3));
 }
 // Hillside properties still get wall fixtures, but a road rules out the terrace.
 {
