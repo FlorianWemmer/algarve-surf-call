@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:47:41Z",
- "disk_free_gb": 191,
+ "updated": "2027-01-02T14:48:20Z",
+ "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:47:41Z",
-   "free_gb": 191,
-   "gpu_now": 40,
-   "gpu_10min": 33,
+   "beat": "2027-01-02T14:48:20Z",
+   "free_gb": 190,
+   "gpu_now": 22,
+   "gpu_10min": 34,
    "hold": null
   }
  ],
@@ -27,8 +27,8 @@
   {
    "id": "0102-shade-check2",
    "since": "2027-01-02T14:46:54Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-one-white15",
    "since": "2027-01-02T14:47:03Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 5,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-crater-pink1",
    "since": "2027-01-02T14:47:14Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 7,
    "large": false,
    "exclusive": false,
@@ -77,10 +77,32 @@
  ],
  "waiting": [
   {
+   "id": "000-0102-strip-21",
+   "kind": "pictures",
+   "total": 3,
+   "pictures": 2,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-striplip-solid",
    "kind": "pictures",
    "total": 12,
    "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-power-end3",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 8,
    "large": false,
    "exclusive": false,
    "needs": [

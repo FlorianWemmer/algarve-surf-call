@@ -1,26 +1,28 @@
 # Render farm
 
-Written 2027-01-02 14:47 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 14:48 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:47 | 191 GB | 40 %, 33 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:48 | 190 GB | 22 %, 34 % | working |
 
 ## Running (6)
 
 - **0102-smooth-move3** 2 of 15, pictures, since 14:46, mac-metal-ae13
-- **0102-shade-check2** 0 of 1, pictures, since 14:46, mac-metal-ae13
-- **0102-one-white15** 4 of 6, pictures, since 14:47, mac-metal-ae13
-- **0102-crater-pink1** 0 of 7, pictures, since 14:47, mac-metal-ae13
+- **0102-shade-check2** 1 of 1, checks, since 14:46, mac-metal-ae13
+- **0102-one-white15** 5 of 6, pictures, since 14:47, mac-metal-ae13
+- **0102-crater-pink1** 6 of 7, pictures, since 14:47, mac-metal-ae13
 - **0102-sealight-lichen2** 0 of 4, pictures, since 14:47, mac-metal-ae13
 - **0102-sealight-lichen3** 0 of 2, pictures, since 14:47, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (5), in order
 
-1. 0102-striplip-solid: 12 pictures
-2. 0102-shade-f1: 20 pictures
-3. 0102-one-white-check2: check
+1. 000-0102-strip-21: 2 pictures
+2. 0102-striplip-solid: 12 pictures
+3. 0102-power-end3: 8 pictures
+4. 0102-shade-f1: 20 pictures
+5. 0102-one-white-check2: check
 
 ## Pictures going up
 
