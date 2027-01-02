@@ -1,0 +1,75 @@
+{
+ "note": "Landing white: which edge of the grid stands in the air (Amado .9 s, Zavial)",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "869a9090008b0694ae64a14dc362f852bbbe723d",
+   "keep": true,
+   "name": "translate-tell"
+  },
+  {
+   "name": "see-amado",
+   "build": "ce7e1279fd6db9335596d3924baeb6063608a115",
+   "route": "amado?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "size": "720x900",
+   "dpr": 1,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "out": "see/amado.png"
+  },
+  {
+   "name": "see-zavial",
+   "build": "ce7e1279fd6db9335596d3924baeb6063608a115",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.5,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 6,
+    "step": 100,
+    "keep": true
+   },
+   "out": "see/zavial.png"
+  },
+  {
+   "name": "tell-amado",
+   "build": "869a9090008b0694ae64a14dc362f852bbbe723d",
+   "route": "amado?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "size": "720x900",
+   "dpr": 1,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "out": "tell/amado.png"
+  },
+  {
+   "name": "tell-zavial",
+   "build": "869a9090008b0694ae64a14dc362f852bbbe723d",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.5,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 6,
+    "step": 100,
+    "keep": true
+   },
+   "out": "tell/zavial.png"
+  }
+ ]
+}
