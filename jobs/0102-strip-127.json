@@ -1,0 +1,156 @@
+{
+ "note": "Strip: stairs and fold where a lip ends, Arrifana",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tnow",
+   "build": "origin/gpu/0102-one-strip-meas7",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tway",
+   "build": "origin/gpu/0102-one-strip-way7",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tshow",
+   "build": "origin/gpu/0102-one-strip-show7",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tgap",
+   "build": "origin/gpu/0102-one-strip-gapw",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people,heap,spray",
+   "size": "1280x720",
+   "dpr": 1,
+   "name": "now-end",
+   "build": "origin/gpu/0102-one-strip-meas7",
+   "route": "arrifana?h=16&life=1&hold=80,1,32&eye=front",
+   "at": 0.5,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/now-end.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people,heap,spray",
+   "name": "now-phone",
+   "build": "origin/gpu/0102-one-strip-meas7",
+   "route": "arrifana?h=16&life=1&eye=front",
+   "size": "390x844",
+   "dpr": 2,
+   "at": 0.5,
+   "out": "now-phone.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people,heap,spray",
+   "size": "1280x720",
+   "dpr": 1,
+   "name": "way-end",
+   "build": "origin/gpu/0102-one-strip-way7",
+   "route": "arrifana?h=16&life=1&hold=80,1,32&eye=front",
+   "at": 0.5,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/way-end.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people,heap,spray",
+   "name": "way-phone",
+   "build": "origin/gpu/0102-one-strip-way7",
+   "route": "arrifana?h=16&life=1&eye=front",
+   "size": "390x844",
+   "dpr": 2,
+   "at": 0.5,
+   "out": "way-phone.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people,heap,spray",
+   "size": "1280x720",
+   "dpr": 1,
+   "name": "thin",
+   "build": "origin/gpu/0102-one-strip-show7",
+   "route": "arrifana?h=16&life=1&hold=80,1,32&eye=front&show=1",
+   "at": 0.8,
+   "out": "thin.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people,heap,spray",
+   "size": "1280x720",
+   "dpr": 1,
+   "name": "share",
+   "build": "origin/gpu/0102-one-strip-show7",
+   "route": "arrifana?h=16&life=1&hold=80,1,32&eye=front&show=2",
+   "at": 0.8,
+   "out": "share.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people,heap,spray",
+   "size": "1280x720",
+   "dpr": 1,
+   "name": "slope",
+   "build": "origin/gpu/0102-one-strip-show7",
+   "route": "arrifana?h=16&life=1&hold=80,1,32&eye=front&show=4",
+   "at": 0.8,
+   "out": "slope.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people,heap,spray",
+   "size": "1280x720",
+   "dpr": 1,
+   "name": "sea",
+   "build": "origin/gpu/0102-one-strip-show7",
+   "route": "arrifana?h=16&life=1&hold=80,1,32&eye=front&strip=0",
+   "at": 0.8,
+   "out": "sea.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "sky,land,heap,spray,riders,people",
+   "size": "1280x720",
+   "dpr": 1,
+   "name": "gap",
+   "build": "origin/gpu/0102-one-strip-gapw",
+   "route": "arrifana?h=16&life=1&hold=80,1,32&eye=front",
+   "at": 0.8,
+   "out": "gap.png"
+  }
+ ]
+}
