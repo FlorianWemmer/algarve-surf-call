@@ -1,0 +1,79 @@
+{
+ "note": "Ride grade holding each shot's exposure (sky builder, for the lead): gpu/film-meas-ride5 = film-meas-ride4 + one JS line. Before/after: 000-0-1-2340 / 000-0-1-2351.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "rides-hold-zavial-beach",
+   "build": [
+    "origin/gpu/film-meas-ride5"
+   ],
+   "route": "zavial-beach?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "hold/zavial-beach.png"
+  },
+  {
+   "name": "rides-hold-arrifana",
+   "build": [
+    "origin/gpu/film-meas-ride5"
+   ],
+   "route": "arrifana?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "hold/arrifana.png"
+  },
+  {
+   "name": "rides-hold-amado",
+   "build": [
+    "origin/gpu/film-meas-ride5"
+   ],
+   "route": "amado?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "hold/amado.png"
+  },
+  {
+   "name": "rides-hold-ponta-ruiva",
+   "build": [
+    "origin/gpu/film-meas-ride5"
+   ],
+   "route": "ponta-ruiva?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "hold/ponta-ruiva.png"
+  },
+  {
+   "name": "rides-hold-praia-da-rocha",
+   "build": [
+    "origin/gpu/film-meas-ride5"
+   ],
+   "route": "praia-da-rocha?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "hold/praia-da-rocha.png"
+  }
+ ]
+}
