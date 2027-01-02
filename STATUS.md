@@ -1,20 +1,19 @@
 # Render farm
 
-Written 2027-01-02 20:34 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 20:35 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:34 | 164 GB | 17 %, 24 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:35 | 165 GB | 23 %, 25 % | working |
 
-## Running (6)
+## Running (5)
 
-- **0102-white-sheets** 10 of 12, pictures, since 20:29, mac-metal-ae13
-- **0102-veil-crest19** 25 of 27, pictures, since 20:31, mac-metal-ae13
-- **0102-strip-129** 7 of 10, pictures, since 20:32, mac-metal-ae13
+- **0102-veil-crest19** 27 of 27, pictures, since 20:31, mac-metal-ae13
+- **0102-strip-129** 10 of 10, shaders, since 20:32, mac-metal-ae13
 - **0102-power-tally0** 6 of 6, shaders, since 20:32, mac-metal-ae13
-- **0102-camera-who1** 2 of 4, pictures, since 20:32, mac-metal-ae13
-- **0102-white-chop** 0 of 6, pictures, since 20:34, mac-metal-ae13
+- **0102-camera-who1** 4 of 4, shaders, since 20:32, mac-metal-ae13
+- **0102-white-chop** 3 of 6, pictures, since 20:34, mac-metal-ae13
 
 ## Waiting (4), in order
 
@@ -31,6 +30,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-white-sheets | 01-02 20:34 | 5 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | numbers, pictures here |
 | 0102-white-gap22 | 01-02 20:32 | 2 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.8 s | numbers, pictures here |
 | 0102-lip-edge19 | 01-02 20:32 | 2 min | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 8.5 s | numbers, pictures here |
 | 000-sealight-power | 01-02 20:31 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | numbers, pictures here |
@@ -40,4 +40,3 @@ All up.
 | 0102-crater-wait | 01-02 20:28 | 50 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 4.5 s | numbers, pictures here |
 | 0102-veil-crest17 | 01-02 20:28 | 67 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s | numbers, pictures here |
 | 0102-power-wait8 | 01-02 20:27 | 44 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | numbers, pictures here |
-| 0102-crater-check-eccca2c0 | 01-02 20:27 | 94 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-eccca2c0 ok | yes |

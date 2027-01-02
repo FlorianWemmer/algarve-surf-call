@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T20:34:40Z",
- "disk_free_gb": 164,
+ "updated": "2027-01-02T20:35:15Z",
+ "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:34:40Z",
-   "free_gb": 164,
-   "gpu_now": 17,
-   "gpu_10min": 24,
+   "beat": "2027-01-02T20:35:15Z",
+   "free_gb": 165,
+   "gpu_now": 23,
+   "gpu_10min": 25,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-white-sheets",
-   "since": "2027-01-02T20:29:56Z",
-   "stage": "pictures",
-   "done": 10,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-crest19",
    "since": "2027-01-02T20:31:23Z",
    "stage": "pictures",
-   "done": 25,
+   "done": 27,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -37,8 +27,8 @@
   {
    "id": "0102-strip-129",
    "since": "2027-01-02T20:32:09Z",
-   "stage": "pictures",
-   "done": 7,
+   "stage": "shaders",
+   "done": 10,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -57,8 +47,8 @@
   {
    "id": "0102-camera-who1",
    "since": "2027-01-02T20:32:55Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "shaders",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -68,7 +58,7 @@
    "id": "0102-white-chop",
    "since": "2027-01-02T20:34:30Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -123,6 +113,20 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:34:59Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 303,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "b9e940e00f8b0fefdee19faf827633384226865a",
+   "id": "0102-white-sheets"
+  },
   {
    "at": "2027-01-02T20:32:45Z",
    "worker": "mac-metal-ae13",
@@ -663,20 +667,6 @@
    "here": true,
    "commit": "a353d4a61502c6a3a207ed7a66baac0ee50ad32b",
    "id": "000-sealight-line"
-  },
-  {
-   "at": "2027-01-02T20:11:28Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 94,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 10.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "a0d266976b3f566426c4803ed1134b2af8cfed52",
-   "id": "0102-veil-crest8"
   }
  ]
 }
