@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T00:07:54Z",
- "disk_free_gb": 147,
+ "updated": "2027-01-02T00:08:42Z",
+ "disk_free_gb": 146,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:07:54Z",
-   "free_gb": 147,
-   "gpu_now": 57,
-   "gpu_10min": 50,
+   "beat": "2027-01-02T00:08:42Z",
+   "free_gb": 146,
+   "gpu_now": 38,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-0-1-2355-early-approach",
-   "since": "2027-01-01T23:58:43Z",
-   "stage": "commit",
-   "done": 90,
-   "total": 90,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "000-0-2300-shoulder-cuts2",
    "since": "2027-01-02T00:03:28Z",
@@ -35,20 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0005-barrel-ref-main00",
-   "since": "2027-01-02T00:04:11Z",
-   "stage": "shaders",
-   "done": 20,
-   "total": 20,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-2221-lcol-g",
    "since": "2027-01-02T00:05:09Z",
    "stage": "pictures",
-   "done": 24,
+   "done": 29,
    "total": 94,
    "large": true,
    "exclusive": false,
@@ -68,36 +48,34 @@
    "id": "000-0-1-0001-tube-underdbg",
    "since": "2027-01-02T00:07:30Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2227-foamlook-8",
+   "since": "2027-01-02T00:08:24Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 135,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2236-cinema-barrels-m2235",
+   "since": "2027-01-02T00:08:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-2227-foamlook-8",
-   "kind": "pictures",
-   "total": 135,
-   "pictures": 132,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-2236-cinema-barrels-m2235",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-2237-cinema-film-m2235",
    "kind": "pictures",
@@ -220,8 +198,40 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0-1-2355-early-approach",
+   "up": 14,
+   "parts": 48,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T00:08:29Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 258,
+   "ok": 20,
+   "total": 20,
+   "result": "20/20 ok, JOBS 6, adapter apple/metal-3, render mean 14.7 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "968fa169ce91eb4f1132fe0a221356eadde2a618",
+   "id": "000-0005-barrel-ref-main00"
+  },
+  {
+   "at": "2027-01-02T00:08:21Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 578,
+   "ok": 84,
+   "total": 90,
+   "result": "84/90 ok, JOBS 6, adapter apple/metal-3, render mean 7.9 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 48,
+   "uploaded": false,
+   "id": "000-0-1-2355-early-approach"
+  },
   {
    "at": "2027-01-02T00:07:27Z",
    "worker": "mac-metal-ae13",
@@ -715,32 +725,6 @@
    "uploaded": true,
    "commit": "b9d283c9448bd3385d35a5fb7bfe0ca627d3942c",
    "id": "000-0-1-2248-lip-crater"
-  },
-  {
-   "at": "2027-01-01T23:18:34Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 624,
-   "ok": 35,
-   "total": 35,
-   "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 9.1 s",
-   "failed": null,
-   "parts": 27,
-   "uploaded": true,
-   "commit": "7d87a66f2dc5dab713176479c5cdeb943a464bfc",
-   "id": "000-0-1-2249-lip-cavity"
-  },
-  {
-   "at": "2027-01-01T23:18:19Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 433,
-   "ok": 133,
-   "total": 133,
-   "result": "133/133 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s",
-   "failed": null,
-   "parts": 17,
-   "uploaded": true,
-   "commit": "a4f2bb9f18470695b481c29a1af1fb5647db24ac",
-   "id": "000-0-2258-aerial-v2"
   }
  ]
 }

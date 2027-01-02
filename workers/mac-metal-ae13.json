@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:07:54Z",
- "free_gb": 147,
- "gpu_now": 57,
- "gpu_10min": 50,
+ "beat": "2027-01-02T00:08:42Z",
+ "free_gb": 146,
+ "gpu_now": 38,
+ "gpu_10min": 51,
  "hold": null,
  "running": [
-  {
-   "id": "000-0-1-2355-early-approach",
-   "since": "2027-01-01T23:58:43Z",
-   "stage": "commit",
-   "done": 90,
-   "total": 90,
-   "large": true,
-   "exclusive": false
-  },
   {
    "id": "000-0-2300-shoulder-cuts2",
    "since": "2027-01-02T00:03:28Z",
@@ -27,19 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "000-0005-barrel-ref-main00",
-   "since": "2027-01-02T00:04:11Z",
-   "stage": "shaders",
-   "done": 20,
-   "total": 20,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-2221-lcol-g",
    "since": "2027-01-02T00:05:09Z",
    "stage": "pictures",
-   "done": 24,
+   "done": 29,
    "total": 94,
    "large": true,
    "exclusive": false
@@ -57,12 +39,36 @@
    "id": "000-0-1-0001-tube-underdbg",
    "since": "2027-01-02T00:07:30Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-2227-foamlook-8",
+   "since": "2027-01-02T00:08:24Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 135,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-2236-cinema-barrels-m2235",
+   "since": "2027-01-02T00:08:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0-1-2355-early-approach",
+   "up": 14,
+   "parts": 48
+  }
+ ],
  "upload_trouble": null
 }
