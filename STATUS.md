@@ -1,28 +1,30 @@
 # Render farm
 
-Written 2027-01-02 15:50 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:51 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:50 | 170 GB | 51 %, 42 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:51 | 170 GB | 63 %, 41 % | working |
 
 ## Running (4)
 
 - **0102-crater-joint1** 13 of 13, checks, since 15:47, mac-metal-ae13
 - **0102-strip-check1** 1 of 1, checks, since 15:49, mac-metal-ae13
-- **0102-one-white18** 0 of 7, pictures, since 15:50, mac-metal-ae13
-- **0102-veil-real7** 0 of 5, pictures, since 15:50, mac-metal-ae13
+- **0102-one-white18** 7 of 7, pictures, since 15:50, mac-metal-ae13
+- **0102-veil-real7** 5 of 5, pictures, since 15:50, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (5), in order
 
 1. 0102-smooth-where1: 6 pictures
-2. 0102-strip-film4: 3 pictures
-3. 0102-one-white-check3: check
+2. 0102-sealight-cut4: 18 pictures
+3. 0102-strip-film4: 3 pictures
+4. 0102-one-white-check3: check
+5. 0102-sealight-face-gate2: 60 pictures
 
 ## Pictures going up
 
-- 0102-veil-calm3: 1 of 30 parts
+- 0102-veil-calm3: 9 of 30 parts
 - 0102-striplip-13: 0 of 13 parts
 - 0102-strip-holes2: 0 of 3 parts
 - 0102-wedge-one-wfoam-fr: 0 of 17 parts

@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T15:50:33Z",
+ "updated": "2027-01-02T15:51:08Z",
  "disk_free_gb": 170,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:50:33Z",
+   "beat": "2027-01-02T15:51:08Z",
    "free_gb": 170,
-   "gpu_now": 51,
-   "gpu_10min": 42,
+   "gpu_now": 63,
+   "gpu_10min": 41,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "0102-one-white18",
    "since": "2027-01-02T15:50:07Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 7,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-veil-real7",
    "since": "2027-01-02T15:50:11Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -61,6 +61,17 @@
    "kind": "pictures",
    "total": 7,
    "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-cut4",
+   "kind": "pictures",
+   "total": 19,
+   "pictures": 18,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -88,12 +99,23 @@
    "needs": [
     "cpu"
    ]
+  },
+  {
+   "id": "0102-sealight-face-gate2",
+   "kind": "pictures",
+   "total": 61,
+   "pictures": 60,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-veil-calm3",
-   "up": 1,
+   "up": 9,
    "parts": 30,
    "worker": "mac-metal-ae13"
   },
