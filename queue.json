@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T13:17:08Z",
+ "updated": "2027-01-02T13:17:43Z",
  "disk_free_gb": 176,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:17:08Z",
+   "beat": "2027-01-02T13:17:43Z",
    "free_gb": 176,
-   "gpu_now": 40,
+   "gpu_now": 17,
    "gpu_10min": 39,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-one-sheet-cut3",
-   "since": "2027-01-02T13:15:01Z",
-   "stage": "pictures",
-   "done": 18,
-   "total": 19,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-one-main-fp",
    "since": "2027-01-02T13:15:35Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 15,
    "total": 15,
    "large": false,
    "exclusive": false,
@@ -47,26 +37,35 @@
   {
    "id": "0102-foam-through-film2",
    "since": "2027-01-02T13:15:56Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 9,
    "total": 9,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-one-today-fp",
+   "since": "2027-01-02T13:17:20Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 17,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-3",
+   "since": "2027-01-02T13:17:21Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-wedge-one-today-fp",
-   "kind": "pictures",
-   "total": 17,
-   "pictures": 15,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-foam-through-gate2",
    "kind": "pictures",
@@ -81,14 +80,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-foam-through2",
-   "up": 137,
-   "parts": 141,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-one-sheet-cut1",
-   "up": 0,
+   "up": 6,
    "parts": 10,
    "worker": "mac-metal-ae13"
   },
@@ -217,9 +210,27 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-one-sheet-cut3",
+   "up": 0,
+   "parts": 11,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:17:28Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 148,
+   "ok": 19,
+   "total": 19,
+   "result": "19/19 ok, JOBS 5, adapter apple/metal-3",
+   "failed": null,
+   "parts": 11,
+   "uploaded": false,
+   "id": "0102-one-sheet-cut3"
+  },
   {
    "at": "2027-01-02T13:16:41Z",
    "worker": "mac-metal-ae13",
@@ -543,7 +554,8 @@
    "result": "31/31 ok, JOBS 5, adapter apple/metal-3, render mean 18.3 s",
    "failed": null,
    "parts": 141,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "6e432b1024adde39243a6c7e6e7b1bab0f20cacc",
    "id": "0102-foam-through2"
   },
   {
@@ -701,19 +713,6 @@
    "uploaded": true,
    "commit": "626d08041918776e8a1445978374b40ff49ce222",
    "id": "0102-critic-home"
-  },
-  {
-   "at": "2027-01-02T12:44:37Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 284,
-   "ok": 18,
-   "total": 18,
-   "result": "18/18 ok, JOBS 5, adapter apple/metal-3, render mean 13.7 s",
-   "failed": null,
-   "parts": 110,
-   "uploaded": true,
-   "commit": "2f9c3ac3a574c3e79216ab1c2062e3e123182f2f",
-   "id": "0102-critic-air"
   }
  ]
 }
