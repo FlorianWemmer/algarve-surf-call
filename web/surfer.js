@@ -205,8 +205,9 @@ function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,st
     // Whoever is good falls where he tries the most, in the turn at the lip.
     if (t>=slip && (flair<.5 || t<pop+.9 || atLip || t>slip+2) || atLip && stake && luck(.45+1.3*turns)<stake) { end='fall'; break; }
     if (lost>.25+.5*skill && t>.5*pop) { end=luck(.2)<.70-.50*skill ? 'fall' : 'caught'; break; }
-    if (face<.85*leastWave(who,0) || !room(x,now)) { end='off'; break; }
-    if (face<leastWave(who,0) || t>7+9*skill+4*luck(.8)) leaves=true;
+    // On his feet he gets along on less than he needs to catch a wave.
+    if (face<.55*leastWave(who,0) || !room(x,now)) { end='off'; break; }
+    if (face<.7*leastWave(who,0) || t>7+9*skill+4*luck(.8)) leaves=true;
     if (u>=1-1e-6 ? !next() : leaves && !shut && !sunk && lift>.8 && begun.name!=='up') { end=shut ? 'caught' : 'over'; break; }
   }
   // Nearly every ride ends in the water. A kick out over the back of the wave is rare, a few let the foam carry them in,

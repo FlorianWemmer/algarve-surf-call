@@ -6947,7 +6947,9 @@ function makeRider(T,scene,sea,camera,volume) {
     const {height,roller,bank,run,peel,group,seam}=sectionAt(x,d,time,peak), data=profileRoller.value.image.data;
     const inside=roller*(1-smooth((d-bank)/Math.max(1,.21*excursion.value),-10,0));
     const fill=clamp(4*group-1,0,1)*profileAt(data,x,bank-d-offshoreShift(data,x,group),Math.min(1,group)-.25);
-    return {d,height,white:smooth(inside*lerp(peel,1,fill*smooth(Math.min(run,(seam-.375)/sea.peelGain.value),0,16)),.1,.45)};
+    // What unfolded() draws of the height as a face: inside the bank the open shoulder flattens into swell.
+    const steep=height*(1-.7*smooth(bank-d,10,35));
+    return {d,height,steep,white:smooth(inside*lerp(peel,1,fill*smooth(Math.min(run,(seam-.375)/sea.peelGain.value),0,16)),.1,.45)};
   }
   function shoulderOf({x,right,wave}) {
     const {face,clock}=sea, way=right ? 1 : -1;
@@ -7177,7 +7179,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const eased=(a,b,t)=>{ const u=clamp((t-a)/(b-a),0,1); return (b-a)*u*u*u*(1-.5*u)+Math.max(0,t-b); };
   // One whole turn: seat, paddle out, sprint, ride, fall or exit, way home. Null if any part is not possible.
   function turnOn(route,wave,zero,front,spot,base,speed) {
-    const {who}=base, {centre}=route, crest=(x,t)=>crestAt(centre+x,zero+t,wave);
+    const {who}=base, {centre}=route, crest=(x,t)=>{ const c=crestAt(centre+x,zero+t,wave); return {d:c.d,height:c.steep}; };
     const steep=clamp(.6/sea.k.value/4.8,.35,1);
     const line=rideLine(front,crest,spot,who,{speed,steep,room:(x,t)=>{ const d=crest(x,t).d; return route.clear(centre+x,d-1) && free(route,base,centre+x,d-2,2.4); }});
     if (line.height<leastWave(who,sea.face.value) || line.time<(line.end==='fall' ? .55*line.pop : line.pop+(spot.shut && who.skill<.7 ? .25 : spot.shut ? .6 : 1.1))) return null;
@@ -7241,7 +7243,7 @@ function makeRider(T,scene,sea,camera,volume) {
     if (route.limit>0) for (let c=from;c<to;c+=4) for (const base of route.bases) {
       if (base.pupil || base.who.kind==='body') continue;
       const turn=turnAt(base.route ?? route,base,c), line=turn?.line;
-      if (!line || line.time<line.pop+2.6 || turn.pops<from || found.some(r=>r.turn.base===base && Math.abs(r.pops-turn.pops)<1)) continue;
+      if (!line || line.time<line.pop+2 || turn.pops<from || found.some(r=>r.turn.base===base && Math.abs(r.pops-turn.pops)<1)) continue;
       const trip=base.trip && roundAt(base,turn.pops);
       if (trip && trip.person?.sit!==1) continue;
       const room=found.length, points=[0,.25,.5,.75,1].map(u=>onWave(turn,u*line.time)), halfway=points[2];

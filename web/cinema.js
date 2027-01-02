@@ -41,15 +41,6 @@ function reelLean(s,ride) {
   const face=.34*Math.min(1,line.height/1.3)*Math.sin(Math.PI*Math.min(.92,Math.max(.08,lift)))*Math.sin(s.yaw)*reelEase(.6*pop,pop+.6,t)*(1-reelEase(0,.8,t-line.time));
   return s.bank+.25*face;
 }
-// How long the ride is worth filming: until a moment after he last got along the wave at a metre a second. Then he only
-// goes straight in on water that reads as flat.
-function reelRidden(ride) {
-  const line=ride.turn?.line, points=line?.points, step=.05, span=Math.round(.5/step);
-  if (!points?.length) return ride.time;
-  let last=0;
-  for (let i=span;i<points.length;i++) if (Math.abs(points[i].x-points[i-span].x)>=.5) last=i*step;
-  return Math.min(ride.time,Math.max(last+.6,(line.pop ?? 1)+1.5));
-}
 
 // Shots of the place, eight seconds each: `u` runs from 0 to 1, `t` are seconds since the cut.
 // hand, air, afloat: how much the camera shakes in a hand or the air and goes with the water.
@@ -128,7 +119,7 @@ function reelAt(set,turn) {
   return [...before,...ride ? reelRide(ride,turn) : [],...after];
 }
 function reelRide(ride,turn) {
-  const ridden=reelRidden(ride), falls=(ride.end==='fall' || ride.end==='off') && ridden>=ride.time;
+  const ridden=ride.time, falls=ride.end==='fall' || ride.end==='off';
   const list=reelCuts[2*turn%reelCuts.length], cuts=ridden<5.5 && list.length>2 ? [[list[0][0],.45],[list[1+turn%2][0],1]] : list;
   // Nobody films a fall from the head of who falls: the surfer's own view ends .3 s before it. Where that would leave it
   // under a second and a half the camera that leads him films the fall instead.
