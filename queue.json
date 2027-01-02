@@ -1,19 +1,50 @@
 {
- "updated": "2027-01-02T10:23:46Z",
- "disk_free_gb": 120,
+ "updated": "2027-01-02T10:24:21Z",
+ "disk_free_gb": 119,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:23:46Z",
-   "free_gb": 120,
-   "gpu_now": 41,
-   "gpu_10min": 22,
+   "beat": "2027-01-02T10:24:21Z",
+   "free_gb": 119,
+   "gpu_now": 63,
+   "gpu_10min": 21,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "0102-lip-base",
+   "since": "2027-01-02T10:23:54Z",
+   "stage": "pictures",
+   "done": 15,
+   "total": 28,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-films",
+   "since": "2027-01-02T10:24:01Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 43,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-labs",
+   "since": "2027-01-02T10:24:01Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 31,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [],
  "done": [
