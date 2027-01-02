@@ -489,6 +489,29 @@ def case_shaders():
     o = json.loads(b.text("renders/0005-check/checks.json")); assert sys.platform != "darwin" or o["ok"] is None and o["builds"][0]["compile_check"]["said"].startswith("not run"), o
     assert json.loads(b.text("renders/007w/wc/summary.json")) == {"a": 1, "b": 2} and "renders/007w/x.png" in b.files() and "no valid build" in b.text("renders/007m/FAILED.txt") and "must be a gpu/* branch" in b.text("renders/007n/FAILED.txt")
 
+def case_gate():
+    """A commit through rebuild and engine/checks.py, alone: good, not good, a rebuild that breaks, a commit that is not pushed yet, and one that does not exist."""
+    b = Bed("gate", FILES=3); surf = "import json, os, pathlib, sys\nassert sys.argv[1:] == ['rebuild'] and not pathlib.Path('left.txt').exists(); pathlib.Path('left.txt').write_text('x')\n%sf = json.load(open('data/raw/latest.json')); json.dump(f, open('data/today.json', 'w')); print('page of', f)\n"
+    checks = f"""import json, os, pathlib, sys, time
+json.load(open('data/today.json')); t = time.time(); time.sleep(1.2); bad = pathlib.Path('BAD').exists()
+open({str(b.dir / 'gates.txt')!r}, 'a').write(f"{{t}} {{time.time()}}\\n"); print('ok   engine     1.2 s', flush=True); print(('FAIL' if bad else 'ok  ') + ' page       0.5 s')
+print('\\n--- page: the start page in Chrome\\nError: no beach on the start page\\n\\nNOT GOOD: page' if bad else '\\nall good'); sys.exit(bad)
+"""
+    b.put("main", {"surf.py": surf % "", "engine/checks.py": checks, ".gitignore": "data/raw/\ndata/today.json\n"}); b.put("ship", {"surf.py": surf % "", "engine/checks.py": checks, "BAD": "x"}); b.put("broken", {"surf.py": surf % "raise ValueError('trip.json')\n", "engine/checks.py": checks}); w = b.worker()
+    old, new = w.clone / "data/raw", b.dir / "fresh/raw"
+    for d, text, at in ((old, '"old"', time.time() - 9999), (new, '"new"', time.time())): d.mkdir(parents=True); (d / "latest.json").write_text(text); os.utime(d / "latest.json", (at, at))
+    (w.tools / "FORECAST").write_text(f"{new.parent}\n"); long = {"jobs": [{"name": "p", "sleep": 1500}]}
+    b.jobs(**{"007a": long, "007b": long, "007-gate": {"type": "gate", "build": "main"}, "008-gate": {"type": "gate", "build": ["origin/ship", "broken"]}, "009-gate": {"type": "gate", "build": "1234567890abcdef"}, "009c": long}); w.start(); ids = ["007a", "007b", "007-gate", "008-gate", "009-gate", "009c"]; until("all up", lambda: b.up(*ids), 40)
+    c = json.loads(b.text("renders/007-gate/checks.json")); x = c["builds"][0]; assert c["ok"] is True and x["checks"] == {"engine": {"ok": True, "seconds": 1.2}, "page": {"ok": True, "seconds": .5}} and "page of new" in b.text("renders/007-gate/logs/gate-" + x["commit"][:10] + "-rebuild.log") and "renders/007-gate/FAILED.txt" not in b.files(), c
+    c = json.loads(b.text("renders/008-gate/checks.json")); ship, broken = c["builds"]; why = b.text("renders/008-gate/FAILED.txt"); assert c["ok"] is False and ship["said"] == "failed: page" and "Error: no beach on the start page" in ship["lines"] and not ship["checks"]["page"]["ok"] and ship["checks"]["engine"]["ok"], c
+    assert broken["said"] == "rebuild failed" and any("trip.json" in l for l in broken["lines"]) and "no beach on the start page" in why and "trip.json" in why, (broken, why); assert "no such commit" in b.text("renders/009-gate/FAILED.txt")
+    for s, e in [map(float, l.split()) for l in (b.dir / "gates.txt").read_text().splitlines()]: assert not [i for i, p, q in b.spans() if p < e * (1000 if p > 1e11 else 1) and q > s * (1000 if p > 1e11 else 1)], "something ran beside the gate"
+    # from somebody's own checkout, with a commit that is nowhere else
+    mine = b.dir / "mine"; subprocess.run(["git", "clone", "-q", str(b.remote), str(mine)], check=True); me = ["-c", "user.name=t", "-c", "user.email=t@example.com"]; go = lambda *a: subprocess.run([sys.executable, str(HERE / "farm.py"), "gate", *a], cwd=mine, env=w.env, capture_output=True, text=True, timeout=60)
+    (mine / "note.txt").write_text("x"); git(mine, "add", "note.txt"); git(mine, *me, "commit", "-q", "-m", "good"); good = git(mine, "rev-parse", "HEAD"); (mine / "note.txt").write_text("y"); r = go(); assert r.returncode == 0 and "all good" in r.stdout and "1 changed file(s) here are not committed" in r.stdout and "ok   page" in r.stdout, r.stdout + r.stderr
+    (mine / "BAD").write_text("x"); git(mine, "add", "BAD"); git(mine, *me, "commit", "-q", "-m", "bad"); r = go(); assert r.returncode == 1 and "Error: no beach on the start page" in r.stdout and "NOT GOOD" in r.stdout, r.stdout + r.stderr
+    r = go(good); assert r.returncode == 0 and f"000-gate-{good[:10]}-2" in r.stdout, r.stdout + r.stderr; assert go("nothing").returncode == 2 and not git(w.clone, "for-each-ref", "refs/farm/gate/") and git(mine, "status", "--porcelain") == "M note.txt", git(mine, "status", "--porcelain")
+
 def case_stop():
     """SIGTERM puts the running file back; PAUSE, stop, requeue, post, done.txt by hand; the watchdog starts it again."""
     b = Bed("stop", FILES=1); w = b.worker(); b.jobs(**{"007a": {"jobs": [{"name": "p", "sleep": 2500}]}}); w.start(); until("runs", lambda: b.seen()); pid = b.seen()[0]["pid"]; t = time.monotonic(); w.term(); took = time.monotonic() - t

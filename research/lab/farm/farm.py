@@ -18,6 +18,8 @@ New: claude/farm-state (written only by the farm):
                       claude/gpu-jobs itself, for everybody to see. --wait returns when it is done: 0 good, 1 not; says where the
                       pictures are. Several files at once are fine; the id is the file's name
   farm.py wait ID     the same for a file that is queued already
+  farm.py gate [REF]  in any checkout on this machine: that commit (HEAD) through the gate, see "type": "gate". It need not be pushed.
+                      Waits, prints each check and the failing lines; 0 good, 1 not good, 2 not asked
   farm.py withdraw ID take a file that still waits out of the queue (yours; requeue brings it back)
   farm.py requeue ID  run this file again
   farm.py post ID     commit the translations and publish an out folder that already ran (no browser)
@@ -27,6 +29,8 @@ A job file is a list for run.js (research/lab/render/README.md), or {"defaults":
   "type": "wavecheck", "build": "origin/gpu/b"   research/lab/wavecheck of that build, into wc/ (whole file, or one of its jobs)
   "type": "check", "build": "origin/gpu/b"       translate when needed, then engine/ocean_check.js and
                       research/lab/gpu/compile_check.js at the same time; logs/ and checks.json; shaders pushed as above
+  "type": "gate", "build": "<commit or branch>"  a whole file: `surf.py rebuild` and all of engine/checks.py for that commit, alone on
+                      the machine, as GitHub does before it publishes; checks.json, and FAILED.txt with the failing lines
   "exclusive": true   nothing else runs meanwhile, for timings. Also: any job with trace or draws, and ids with
                       perf, cost, boot, grid or depth in them ("exclusive": false for the file overrules that)
   "needs": "vulkan"   which machine: metal, vulkan, gpu (any card), cpu. Pictures without it run on Metal only, as all
@@ -61,7 +65,7 @@ Environment only: FARM_TOOLS, FARM_CLONE, FARM_KIT, FARM_WORK (folders), KIND (m
 times below. A second machine: clone with --filter=blob:none, so that it does not get the other machines' pictures.
 Never main, never a force push, never a branch deleted. Tests: farm_test.py.
 """
-import ast, contextlib, ctypes, faulthandler, fcntl, hashlib, json, os, random, re, shutil, signal, socket, struct, subprocess, sys, threading, time, traceback, uuid
+import ast, contextlib, ctypes, faulthandler, fcntl, hashlib, json, os, random, re, shutil, signal, socket, struct, subprocess, sys, tempfile, threading, time, traceback, uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -359,6 +363,7 @@ def blobs(ids):
 # ---------- job files ----------
 def split(raw):
     """What is in a job file: (wavecheck builds, check builds, the rest for run.js or None)."""
+    if gates(raw): return [], [], None
     if isinstance(raw, dict) and raw.get("type") in ("wavecheck", "check"):
         bs = [str(b or "") for b in aslist(raw.get("build"))]
         return (bs, [], None) if raw["type"] == "wavecheck" else ([], bs, None)
@@ -367,9 +372,12 @@ def split(raw):
     found, rest, d = {"wavecheck": [], "check": []}, [], defaults(raw)
     for j in jobs:
         t = j.get("type")
+        if t == "gate": raise JobFault('"type": "gate" is a file of its own: {"type": "gate", "build": "<commit>"}')
         if t in found: found[t] += [str(b or "") for b in aslist(j.get("build") or d.get("build"))]
         else: rest.append(j)
     return found["wavecheck"], found["check"], (rest if isinstance(raw, list) else dict(raw, jobs=rest)) if rest else None
+
+def gates(raw): return [str(b or "") for b in aslist(raw.get("build"))] if isinstance(raw, dict) and raw.get("type") == "gate" else []
 
 def defaults(raw): return (raw.get("defaults") or {}) if isinstance(raw, dict) else {}
 
@@ -382,12 +390,12 @@ def describe(id, raw):
     """What the queue needs to know about a file, before it runs."""
     wc, ck, rest = split(raw); jobs = expand(rest); flag = raw.get("exclusive") if isinstance(raw, dict) else None
     pictures = sum(j.get("type") in (None, "render") for j in jobs)
-    quiet = flag if flag is not None else bool(re.search(r"perf|cost|boot|grid|depth", id, re.I) or any(j.get("trace") or j.get("draws") or j.get("exclusive") for j in jobs))
+    quiet = flag if flag is not None else bool(gates(raw) or re.search(r"perf|cost|boot|grid|depth", id, re.I) or any(j.get("trace") or j.get("draws") or j.get("exclusive") for j in jobs))
     needs = (raw.get("needs") if isinstance(raw, dict) else None) or next((j["needs"] for j in jobs if j.get("needs")), None)
-    if not needs: needs = "metal" if wc or any(j.get("type") != "translate" for j in jobs) else "cpu"
+    if not needs: needs = "metal" if wc or gates(raw) or any(j.get("type") != "translate" for j in jobs) else "cpu"
     frames = max([f.get("frames") or 0 for j in jobs if isinstance(f := j.get("film"), dict)], default=0)
     return {"id": id, "total": len(jobs), "pictures": pictures, "large": pictures > LARGE, "exclusive": bool(quiet), "small": 0 < pictures <= 4 and frames <= 60 and not wc and not ck, "needs": [str(n) for n in aslist(needs)],
-            "kind": "check" if ck and not pictures else "wavecheck" if wc and not pictures else "pictures" if pictures else "other"}
+            "kind": "gate" if gates(raw) else "check" if ck and not pictures else "wavecheck" if wc and not pictures else "pictures" if pictures else "other"}
 
 CONSTS = (r"^const [^\n]*(?:\n[ \t}\])][^\n]*)*",      # digest() in research/lab/gpu/wgsl.py since 1 Jan 2027: a const counts whole, over several lines
           r"^const [^\n]*;$")                          # before: one line each. A build counts as translated if either fingerprint matches.
@@ -678,6 +686,7 @@ def our_files(out):
 def summary(out):
     r = read_json(out / "results.json"); c = read_json(out / "checks.json")
     if c: said = ", ".join(f"{b['build']} {'ok' if b['ok'] else 'NOT ok' if b['ok'] is False else 'not all run'}" for b in c["builds"])
+    if c and c.get("gate"): return f"gate: {said}"
     if not r: return f"check: {said}" if c else f"wavecheck, {len(read_json(out / 'wc/summary.json'))} cases" if read_json(out / "wc/summary.json") else "FAILED, see FAILED.txt"
     js = r.get("jobs", []); ad = (r.get("settings", {}).get("probe") or {}).get("adapter") or {}; s = [j.get("seconds") or 0 for j in js if j.get("type") == "render"]
     return f"{sum(bool(j.get('ok')) for j in js)}/{len(js)} ok, JOBS {r.get('settings', {}).get('jobs')}, adapter {ad.get('vendor', '?')}/{ad.get('architecture', '?')}" + (
@@ -1069,7 +1078,7 @@ class Farm:
         """FAILED.txt for the builders, who cannot see this machine."""
         r.why.append(why); (r.out / "logs").mkdir(parents=True, exist_ok=True)
         tail = "\n".join((read(r.out / "logs/farm-run.log") or "").splitlines()[-80:])
-        write(r.out / "FAILED.txt", f"{r.id}: " + "\n".join(r.why) + f"\n\n--- last 80 lines of logs/farm-run.log ---\n{tail}\n"); log(f"{r.id} FAILED: {why}")
+        write(r.out / "FAILED.txt", f"{r.id}: " + "\n".join(r.why) + f"\n\n--- last 80 lines of logs/farm-run.log ---\n{tail}\n"); log(f"{r.id} FAILED: {brief(why, 300)}")
 
     def render(self, r, claim):
         out, logs = r.out, r.out / "logs"
@@ -1079,7 +1088,7 @@ class Farm:
         try: raw = json.loads(r.q["text"])
         except ValueError as e: raise JobFault(f"jobs/{r.id}.json is not JSON: {e}")
         wc, ck, rest = split(raw); r.more = bool(ck)                              # something comes after the pictures
-        self.fetch_builds(r, [*wc, *ck, *(str(j["build"]) for j in expand(rest) if j.get("build"))])
+        self.fetch_builds(r, [*wc, *ck, *gates(raw), *(str(j["build"]) for j in expand(rest) if j.get("build"))])
         notes = []; add = translations_needed(rest, ck, notes); write(logs / "prepare.log", "".join(x + "\n" for x in notes))
         if add: log(f"{r.id}: shaders out of date, translating first: {' '.join(a['build'] for a in add)}")
         self.need(r, claim); point("claimed")
@@ -1088,6 +1097,7 @@ class Farm:
             run = add + rest if isinstance(rest, list) else {**(rest or {}), "jobs": add + (rest or {"jobs": []})["jobs"]}
             write(OUTS / f"{r.id}.jobs.json", json.dumps(run, indent=1)); r.total = len(expand(run)); self.pictures(r, n)
         if ck: self.checks(r, ck)
+        if gates(raw): self.gate(r, gates(raw))
 
     def fetch_builds(self, r, names):
         """Every build of the file, by name. run.js then needs no fetch (FETCH=0)."""
@@ -1101,6 +1111,11 @@ class Farm:
             if len(s) == 40 and not rev(s): call([*GIT, "-C", C, "fetch", "-q", "--no-tags", "--no-write-fetch-head", "origin", s], env=GIT_ENV, timeout=300)
         for b in missing: log(f"{b}: no such branch on the remote")
 
+    def say_beside(self, r):
+        if r.beside:                                       # the farm cannot keep others still, but it can say that they were not
+            most = {k: max(b.get(k, 0) for b in r.beside) for k in {k for b in r.beside for k in b}}; loud = {k: v for k, v in most.items() if v >= 50 and k != "other programs"}
+            log(f"{r.id}: " + ("beside it, from outside the farm (at most, % of one core): " + ", ".join(f"{k} {v}" for k, v in sorted(loud.items(), key=lambda x: -x[1])) + "; when: logs/beside.log" if loud else "nothing of weight ran beside it"))
+
     def pictures(self, r, n):
         out = r.out; to = out / "logs/farm-run.log"; py = T / "venv/bin/python"; r.gpu = []; self.at(r, "pictures"); t = time.monotonic()
         env = dict(ENV, OUT=str(out), JOBS=str(n), PYTHON=str(py if py.exists() else "python3"), FETCH="0", SLOTS=ENV.get("SLOTS") or str(S / "slots"), PRIO=r.id,
@@ -1108,9 +1123,7 @@ class Farm:
         if self.kind != "cpu": env.update(GPU="1", CHROME=ENV.get("CHROME", "chrome"))
         rc = self.spawn(r, ["node", "run.js", OUTS / f"{r.id}.jobs.json"], to, R, env); point("ran"); g, r.gpu = r.gpu, None
         log(f"run {r.id} rc={rc} in {time.monotonic() - t:.0f} s, GPU busy " + (f"{sum(g) / len(g):.0f}% mean, {max(g)}% max" if g else "not measured"))
-        if r.beside:                                       # the farm cannot keep others still, but it can say that they were not
-            most = {k: max(b.get(k, 0) for b in r.beside) for k in {k for b in r.beside for k in b}}; loud = {k: v for k, v in most.items() if v >= 50 and k != "other programs"}
-            log(f"{r.id}: " + ("beside it, from outside the farm (at most, % of one core): " + ", ".join(f"{k} {v}" for k, v in sorted(loud.items(), key=lambda x: -x[1])) + "; when: logs/beside.log" if loud else "nothing of weight ran beside it"))
+        self.say_beside(r)
         for b in read_json(out / "results.json", {}).get("builds", {}).values():
             if str(b.get("dir") or "").startswith("research/lab/render/cache/wt/"): self.used(K / b["dir"])
         if rc == 0: return
@@ -1224,6 +1237,39 @@ class Farm:
         with ThreadPoolExecutor(2) as pool: rows = list(pool.map(one, dict.fromkeys(builds)))
         write(r.out / "checks.json", json.dumps({"ok": False if any(x["ok"] is False for x in rows) else None if any(x["ok"] is None for x in rows) else True, "builds": rows}, indent=1))
         log(f"{r.id}: {summary(r.out)}")
+
+    def forecast(self, wt):
+        """The newest forecast on this machine into a checkout: the clone's, or that of the folder named in the file FORECAST (a data/ that somebody keeps up to date)."""
+        have = [d for d in (C / "data", Path((read(T / "FORECAST") or "").strip() or C / "data")) if (d / "raw/latest.json").exists()]
+        if not have: return None
+        d = max(have, key=lambda d: (d / "raw/latest.json").stat().st_mtime); shutil.rmtree(wt / "data/raw", ignore_errors=True); shutil.copytree(d / "raw", wt / "data/raw"); (wt / "data/today.json").unlink(missing_ok=True)
+        return stamp((d / "raw/latest.json").stat().st_mtime)
+
+    def gate(self, r, builds):
+        """{"type": "gate"}: what GitHub does before it publishes. Its page check draws the 3D scene in software on all cores: 443 s beside a busy farm on 2 Jan 2027."""
+        self.at(r, "gate"); rows = []; r.gpu = []
+        for b in dict.fromkeys(builds):
+            sha = rev(b) if re.fullmatch(r"[0-9a-fA-F]{7,40}", b) else rev("origin/" + re.sub(r"^origin/", "", b)) if b else None
+            if not sha: rows.append({"build": b, "ok": False, "said": "no such commit here or on the remote"}); self.fail(r, f"gate: {b or 'no build'}: no such commit here or on the remote"); continue
+            row = {"build": b[:12] if sha.startswith(b) else b, "commit": sha, "ok": False, "checks": {}, "lines": []}; rows.append(row); t = time.monotonic(); n = sha[:10]
+            with lock("wt:gate"):
+                wt = self.worktree("gate", sha); git("clean", "-qfd", cwd=wt); row["forecast"] = self.forecast(wt); env = dict(ENV, SURF_NAME="farm", SURF_NO_RUNS="1")
+                mac = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+                if os.path.exists(mac): env.setdefault("CHROME", mac)
+                for what, cmd in (("rebuild", ["surf.py", "rebuild"]), ("checks", ["engine/checks.py"])):
+                    to = r.out / f"logs/gate-{n}-{what}.log"; begun = time.monotonic(); rc = self.spawn(r, [sys.executable, *cmd], to, wt, env, limit=1200)
+                    if rc < 0 or rc in (137, 143): raise Machine("killed", f"{cmd[0]} was killed (signal {-rc if rc < 0 else rc - 128})")
+                    said = [l.rstrip().replace(str(wt) + "/", "").replace(str(Path.home()), "~") for l in (read(to) or "").splitlines() if l.strip()]
+                    if what == "rebuild": row["rebuild_s"] = round(time.monotonic() - begun, 1)
+                    for l in said:
+                        if what == "checks" and (m := re.match(r"(ok|FAIL)\s+(\w+)\s+([\d.]+) s$", l)): row["checks"][m[2]] = {"ok": m[1] == "ok", "seconds": float(m[3])}
+                    if rc:
+                        first = next((i for i, l in enumerate(said) if l.startswith("--- ")), max(0, len(said) - 30)); row["lines"] = [l for l in said[first:] if not l.startswith("NOT GOOD")][:120] or [f"{cmd[0]}: exit {rc}"]
+                        row["said"] = ("rebuild failed" if what == "rebuild" else "failed: " + ", ".join(k for k, v in row["checks"].items() if not v["ok"])); break
+                else: row["ok"] = True
+            row["seconds"] = round(time.monotonic() - t, 1); log(f"{r.id}: gate of {n} {'ok' if row['ok'] else row['said']} in {row['seconds']:.0f} s: " + ", ".join(f"{k} {v['seconds']:.0f}" for k, v in row["checks"].items()))
+            if not row["ok"]: self.fail(r, f"gate of {n}, {row['said']}\n" + "\n".join(row["lines"]))
+        r.gpu = None; self.say_beside(r); write(r.out / "checks.json", json.dumps({"gate": True, "ok": all(x["ok"] for x in rows), "builds": rows}, indent=1))
 
     # ----- a wave check of one build (research/lab/wavecheck, from main)
     def wavecheck(self, r, b, wc):
@@ -1648,12 +1694,33 @@ def submit(a):
         if left: time.sleep(.2)
     return 1 if bad else 0
 
+def gate(a):
+    """farm.py gate [REF]: a commit of the checkout in which it is called, pushed or not. The commit alone goes into the farm's clone, nothing into the checkout."""
+    ref = a[1] if len(a) > 1 else "HEAD"; here_ = os.getcwd(); ask = lambda *x: subprocess.run(["git", "-C", here_, *x], capture_output=True, text=True)
+    sha = ask("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}").stdout.strip()
+    if not sha: print(f"gate: no commit '{ref}' in {here_}"); return 2
+    if ref == "HEAD" and (n := len(ask("status", "--porcelain", "-uno").stdout.splitlines())): print(f"gate: {n} changed file(s) here are not committed, and so not in this check", flush=True)
+    i = f"000-gate-{sha[:10]}"; known = (read(DONE) or "").split(); k = 2
+    while i in known or (INBOX / f"{i}.json").exists() or show(f"origin/{QUEUE}:jobs/{i}.json") is not None: i = f"000-gate-{sha[:10]}-{k}"; k += 1
+    if not rev(sha):
+        p = ask("push", "--no-verify", "-q", str(C), f"{sha}:refs/farm/gate/{sha}")
+        if p.returncode: print(f"gate: the commit could not be handed over: {p.stderr.strip()[:400]}"); return 2
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d, f"{i}.json"); f.write_text(json.dumps({"type": "gate", "build": sha})); t = time.monotonic(); rc = submit(["submit", str(f), "--wait"])
+    c = read_json(OUTS / i / "checks.json", {})
+    for b in c.get("builds", []):
+        print("".join(f"{'ok  ' if v['ok'] else 'FAIL'} {k:8}{v['seconds']:6.1f} s\n" for k, v in b.get("checks", {}).items()) + "\n".join(b.get("lines", [])))
+        print(f"{'all good' if b['ok'] else 'NOT GOOD, ' + str(b.get('said'))}: {sha[:10]}, {b.get('seconds')} s alone on the Mac, {time.monotonic() - t:.0f} s with the wait; forecast of {b.get('forecast')}")
+    git("update-ref", "-d", f"refs/farm/gate/{sha}", check=False)
+    return 0 if c.get("ok") and not rc else 1
+
 def main(a):
     what, id = a[0] if a else "run", a[1] if len(a) > 1 else ""
     if what in ("-h", "--help", "help"): print(__doc__); return 0
     if what == "status": return status()
     if what == "watch": return watch()
     if what in ("submit", "wait"): return submit(a)
+    if what == "gate": return gate(a)
     if what in ("requeue", "post", "withdraw") and not NAME.fullmatch(id): print(f"farm.py {what} <id>"); return 2
     if what == "requeue":
         if id not in (read(DONE) or "").split(): print(f"{id} is not in done.txt: it waits or runs already"); return 1
