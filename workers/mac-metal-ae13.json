@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:41:00Z",
+ "beat": "2027-01-02T12:41:38Z",
  "free_gb": 183,
- "gpu_now": 84,
- "gpu_10min": 55,
+ "gpu_now": 97,
+ "gpu_10min": 57,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-camera-wave4",
    "since": "2027-01-02T12:39:02Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 16,
    "total": 20,
    "large": false,
    "exclusive": false
