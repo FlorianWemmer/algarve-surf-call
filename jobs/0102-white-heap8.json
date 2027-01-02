@@ -1,0 +1,174 @@
+{
+ "note": "Heap, eighth version, all views",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "keep": true,
+   "name": "translate-all"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "all-amado-front",
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "all/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "all-arrifana-beach",
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "all/arrifana-beach.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "name": "all-cordoama",
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "all/cordoama.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "name": "all-arr191",
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "hide": "riders,people",
+   "film": {
+    "frames": 16,
+    "step": 80,
+    "keep": true
+   },
+   "out": "all/arr191.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "all-tonel-side",
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "out": "all/tonel-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "all-zavial-side",
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 60,
+    "keep": true
+   },
+   "out": "all/zavial-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 48,
+    "step": 40,
+    "keep": true
+   },
+   "name": "all-rocha",
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.1,
+   "out": "all/rocha.png"
+  },
+  {
+   "route": "amado?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "size": "720x900",
+   "dpr": 1,
+   "film": {
+    "frames": 10,
+    "step": 100,
+    "keep": true
+   },
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "name": "all-amado-side",
+   "out": "all/amado-side.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.42,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 16,
+    "step": 40,
+    "keep": true
+   },
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "name": "all-lobe",
+   "out": "all/lobe.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4",
+   "clock": "2027-01-01T15:00",
+   "at": 10.7,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   },
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "name": "all-far",
+   "out": "all/far.png"
+  }
+ ]
+}
