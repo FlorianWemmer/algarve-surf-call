@@ -5,18 +5,17 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:09 | 189 GB | 16 %, 20 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:09 | 189 GB | 59 %, 22 % | working |
 
-## Running (6)
+## Running (5)
 
 - **000-0102-white-film5** 5 of 5, commit, since 15:07, mac-metal-ae13
-- **0102-crater-body8** 2 of 16, pictures, since 15:07, mac-metal-ae13
-- **0102-strip-holes4** 10 of 10, commit, since 15:07, mac-metal-ae13
-- **0102-sealight-lichen-gate** 17 of 61, pictures, since 15:08, mac-metal-ae13
-- **0102-smooth-step2** 0 of 9, pictures, since 15:08, mac-metal-ae13
+- **0102-crater-body8** 8 of 16, pictures, since 15:07, mac-metal-ae13
+- **0102-sealight-lichen-gate** 18 of 61, pictures, since 15:08, mac-metal-ae13
+- **0102-smooth-step2** 2 of 9, pictures, since 15:08, mac-metal-ae13
 - **000-0102-strip-26** 0 of 5, pictures, since 15:08, mac-metal-ae13
 
-## Waiting (9), in order
+## Waiting (10), in order
 
 1. 0102-veil-big2: 8 pictures
 2. 0102-power-fin3: 18 pictures
@@ -26,11 +25,12 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 6. 0102-one-white17: 6 pictures
 7. 0102-crater-crumble1: 8 pictures
 8. 0102-wedge-one-white2: 16 pictures
-9. 0102-crater-check9: check
+9. 0102-sealight-dark5: 7 pictures
+10. 0102-crater-check9: check
 
 ## Pictures going up
 
-- 0102-wedge-one-base-b: 2 of 25 parts
+- 0102-wedge-one-base-b: 9 of 25 parts
 - 0102-one-white10: 0 of 1 parts
 - 0102-shade-still3: 0 of 53 parts
 - 0102-smooth-move1: 0 of 40 parts
@@ -97,12 +97,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-sealight-dark4: 0 of 1 parts
 - 0102-shade-base1: 0 of 39 parts
 - 0102-striplip-15: 0 of 14 parts
+- 0102-strip-holes4: 0 of 9 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-strip-holes4 | 01-02 15:09 | 103 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 10.0 s | not yet |
 | 0102-shade-base1 | 01-02 15:08 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 19.7 s | not yet |
 | 000-0102-white-check4 | 01-02 15:08 | 67 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-ship ok | yes |
 | 0102-striplip-15 | 01-02 15:07 | 2 min | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 6.0 s | not yet |
@@ -112,4 +114,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-power-fin2 | 01-02 15:06 | 0 s | withdrawn before it started | not yet |
 | 0102-white-gate3 | 01-02 15:05 | 9 min | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-smooth-step1 | 01-02 15:01 | 87 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | not yet |
-| 000-0102-main-fix | 01-02 15:01 | 0 s | withdrawn before it started | not yet |
