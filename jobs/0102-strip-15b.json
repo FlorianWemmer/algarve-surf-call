@@ -1,0 +1,58 @@
+{
+ "note": "The same state: ages, Tonel, Zavial a little later, and the line at the front end",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trp",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "keep": true
+  },
+  {
+   "name": "age-84",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.74,
+   "out": "age-84.png"
+  },
+  {
+   "name": "tonel",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.6,
+   "out": "tonel.png"
+  },
+  {
+   "name": "zavial-2",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&eye=side&white=0",
+   "clock": "2027-01-01T15:00",
+   "at": 2.2,
+   "out": "zavial-2.png"
+  },
+  {
+   "name": "line",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.955,
+   "out": "line.png"
+  },
+  {
+   "name": "sliver",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": -1.2,
+   "out": "sliver.png"
+  }
+ ]
+}
