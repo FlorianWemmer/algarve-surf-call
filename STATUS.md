@@ -1,29 +1,28 @@
 # Render farm
 
-Written 2027-01-02 00:34 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:35 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:34 | 125 GB | 85 %, 65 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:35 | 122 GB | 83 %, 65 % | working |
 
 ## Running (6)
 
 - **000-0-1-0025-field-rhythm** 78 of 78 LARGE, pictures, since 00:24, mac-metal-ae13
-- **000-0026-aerial-ship** 87 of 87 LARGE, shaders, since 00:28, mac-metal-ae13
-- **000-2237-cinema-film-m2235** 18 of 21, pictures, since 00:30, mac-metal-ae13
-- **000-0-1-0037-early-pre** 46 of 46, pictures, since 00:32, mac-metal-ae13
-- **000-0-1-0040-lip-flight** 4 of 4, pictures, since 00:32, mac-metal-ae13
-- **000-0-1-0040-critic-mid** 0 of 3, pictures, since 00:33, mac-metal-ae13
+- **000-0026-aerial-ship** 87 of 87 LARGE, commit, since 00:28, mac-metal-ae13
+- **000-2237-cinema-film-m2235** 21 of 21, pictures, since 00:30, mac-metal-ae13
+- **000-0-1-0040-lip-flight** 4 of 4, shaders, since 00:32, mac-metal-ae13
+- **000-0-1-0040-critic-mid** 2 of 3, pictures, since 00:33, mac-metal-ae13
+- **000-2325-aerial-v2-film** 0 of 12, pictures, since 00:34, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (5), in order
 
-1. 000-2325-aerial-v2-film: 12 pictures
-2. 000-2331-aerial-refs: 16 pictures
-3. 000-2335-peel-sections-gate: 64 pictures LARGE
-4. 000-2338-aerial-v2-gate: 90 pictures LARGE
-5. 000-2345-rise-f2: 18 pictures
-6. 007dn-holes-proof: 42 pictures
+1. 000-2331-aerial-refs: 16 pictures
+2. 000-2335-peel-sections-gate: 64 pictures LARGE
+3. 000-2338-aerial-v2-gate: 90 pictures LARGE
+4. 000-2345-rise-f2: 18 pictures
+5. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
@@ -33,6 +32,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0-1-0037-early-pre | 01-02 00:34 | 2 min | 46/46 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s | yes |
 | 000-0-1-0005-tube-slabdbg4 | 01-02 00:33 | 2 min | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 33.9 s | yes |
 | 000-2310-barrel-ref-fine | 01-02 00:32 | 91 s | 11/11 ok, JOBS 6, adapter apple/metal-3 | yes |
 | 000-0-1-0004-tube-slabdbg3 | 01-02 00:32 | 113 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 43.8 s | yes |
@@ -42,4 +42,3 @@ All up.
 | 000-0-1-0022-foamlook-t37diag | 01-02 00:30 | 7 min | 9/9 ok, JOBS 6, adapter apple/metal-3, render mean 45.7 s | yes |
 | 000-2236-cinema-barrels-m2235 | 01-02 00:28 | 20 min | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 77.4 s | yes |
 | 000-0-1-0018-early-g | 01-02 00:26 | 9 min | 78/78 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | yes |
-| 000-0-1-0003-tube-slabdbg2 | 01-02 00:26 | 2 min | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 21.4 s | yes |
