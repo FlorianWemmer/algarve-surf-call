@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T22:37:51Z",
- "disk_free_gb": 152,
+ "updated": "2027-01-02T22:38:28Z",
+ "disk_free_gb": 151,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:37:51Z",
-   "free_gb": 152,
-   "gpu_now": 1,
+   "beat": "2027-01-02T22:38:28Z",
+   "free_gb": 151,
+   "gpu_now": 0,
    "gpu_10min": 29,
    "hold": null
   }
@@ -28,8 +28,18 @@
    "id": "0102-body-film2",
    "since": "2027-01-02T22:37:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 14,
    "total": 14,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-dots1",
+   "since": "2027-01-02T22:38:14Z",
+   "stage": "pictures",
+   "done": 3,
+   "total": 20,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
