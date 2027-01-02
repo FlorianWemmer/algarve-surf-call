@@ -5,14 +5,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 11:08 | 105 GB | 56 %, 48 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 11:08 | 104 GB | 73 %, 48 % | PAUSE: update of the kit and farm.py |
 
 ## Running (4)
 
-- **0102-lip-slab1** 24 of 62, pictures, since 11:06, mac-metal-ae13
-- **0102-wedge-check-crater** 20 of 104 LARGE, pictures, since 11:06, mac-metal-ae13
-- **0102-camera-try1** 1 of 4, pictures, since 11:06, mac-metal-ae13
-- **0102-foam-try4** 0 of 24, pictures, since 11:07, mac-metal-ae13
+- **0102-lip-slab1** 39 of 62, pictures, since 11:06, mac-metal-ae13
+- **0102-wedge-check-crater** 22 of 104 LARGE, pictures, since 11:06, mac-metal-ae13
+- **0102-camera-try1** 4 of 4, pictures, since 11:06, mac-metal-ae13
+- **0102-foam-try4** 14 of 24, pictures, since 11:07, mac-metal-ae13
 
 ## Waiting (0), in order
 

@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T11:08:18Z",
- "free_gb": 105,
- "gpu_now": 56,
+ "beat": "2027-01-02T11:08:55Z",
+ "free_gb": 104,
+ "gpu_now": 73,
  "gpu_10min": 48,
- "hold": null,
+ "hold": "PAUSE: update of the kit and farm.py",
  "running": [
   {
    "id": "0102-lip-slab1",
    "since": "2027-01-02T11:06:45Z",
    "stage": "pictures",
-   "done": 24,
+   "done": 39,
    "total": 62,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-wedge-check-crater",
    "since": "2027-01-02T11:06:48Z",
    "stage": "pictures",
-   "done": 20,
+   "done": 22,
    "total": 104,
    "large": true,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-camera-try1",
    "since": "2027-01-02T11:06:56Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-foam-try4",
    "since": "2027-01-02T11:07:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 14,
    "total": 24,
    "large": false,
    "exclusive": false
