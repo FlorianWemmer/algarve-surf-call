@@ -331,11 +331,16 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
   let out=vec3f(0.,.707,.707);
   turned+=out*(max(.12,dot(turned,out))-dot(turned,out));
   let reach=f32(cell.y)/f32(ROWS-1);
-  // Once its tip is down, the curtain turns white from the landing line up to the crest, row by row, over .75 s,
-  // unevenly along the crest: never all at once (critics, 31 Dec 2026: real curtains whiten upward from the
-  // landing over .5 to 1 s, and hold as a wall till the tube closes).
+  // Once its tip is down, the curtain turns white from the landing line up, row by row, unevenly along the crest: never
+  // all at once (critics, 31 Dec 2026: real curtains whiten upward from the landing over .5 to 1 s, and hold as a wall
+  // till the tube closes). First only near the landing, the lower .4 of the sheet in .3 s; the curtain above stays a
+  // clear sheet while the tube stands (the lead and the reference photos, 1 Jan 2027: whitened to the crest in .75 s,
+  // it hung as a flat white slab and bag over the tube, cinema critic 2, 1b). From .6 s on the white climbs on and
+  // reaches the crest a second after the landing, so the sheet still ends white and breaks up as before.
   let down=at(cell.x,ROWS-1);
-  let climb=select(-1.,down.since/.75,down.state>=2.)+.24*(lattice(vec2f(lipX(f32(cell.x))/max(1.43,3.*lipDX(f32(cell.x))),n.wave*3.1))-.5);
+  let rise=select(-1.,down.since/.75,down.state>=2.);
+  let jitter=.24*(lattice(vec2f(lipX(f32(cell.x))/max(1.43,3.*lipDX(f32(cell.x))),n.wave*3.1))-.5);
+  let climb=min(rise,.4)+1.5*max(0.,rise-.8)+jitter;
   let aerated=1.-smoothstep(climb-.18,climb,1.-reach);
   // The tip is a round bead, a little thinner, never under .042 H (the barrel critic's pass test: .04 H). From its
   // first moment the sheet is as thick as the cap of the face it leaves (the sea's overturned face), so it need not
@@ -372,7 +377,8 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
   // And the seconds since this row began to turn white (from the landing line up, as above) or since its node landed,
   // whichever came first; below zero before. The shaders break the whitened curtain up with it into froth and spray,
   // as a landing lip goes into its splash (the lead, 1 Jan 2027: at Zavial it stood as a smooth grey dome).
-  let whitened=.75*(climb-(1.-reach));
+  let level=1.-reach-jitter; let passed=select(.8+(level-.4)/1.5,level,level<=.4);
+  let whitened=.75*(rise-passed);
   let age=max(whitened,select(-1.,n.since,n.state==2.));
   textureStore(above,cell,vec4f(aboves[cell.y*COLUMNS+cell.x],age,0.,0.));
 }`;

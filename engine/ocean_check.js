@@ -1528,7 +1528,7 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     assert.ok(lip.includes('tapered[column]=throws*smoothstep(1.,3.,sum/max(strongest,.05)/H);') && lip.includes('if(away>3.*H || !open){break;}'));
     assert.ok(lip.includes('throws=min(throws,beside+away/reach);') && lip.includes('let reach=2.*max(.6,form.x);')
       && lip.includes('let throws=select(0.,tapered[column],edge.w>=.05);') && !lip.includes('for(var k=-8;k<=8;k++)')
-      && lip.includes('let climb=select(-1.,down.since/.75,down.state>=2.)') && lip.includes('textureStore(waters,cell,vec4f(lipX(f32(cell.x)),fromTip,end,max(n.state,2.*aerated)));')
+      && lip.includes('let rise=select(-1.,down.since/.75,down.state>=2.);') && lip.includes('let climb=min(rise,.4)+1.5*max(0.,rise-.8)+jitter;') && lip.includes('textureStore(waters,cell,vec4f(lipX(f32(cell.x)),fromTip,end,max(n.state,2.*aerated)));')
       && ocean.includes('if(alpha<.03 || jetHere<.02) discard;') && ocean.includes('alpha*=smoothstep(.02,.5,jetHere);') && !ocean.includes('jetHere<.999')
       && ocean.includes('float tornWhite=frayed*max(strung,mix(rimmed,.86+.14*strands,dense));')); }
   // Inside the tube the back wall stays green and open until the tube closes, .45 of the throw's time after the
