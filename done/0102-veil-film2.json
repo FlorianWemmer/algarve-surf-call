@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T13:33:47Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 4,
+ "ok": 0,
+ "total": 5,
+ "result": "FAILED, see FAILED.txt",
+ "failed": "run.js rc=2, no results.json: run.js: two jobs write the same out: arrifana-close.png, amado-above.png",
+ "parts": 1,
+ "uploaded": false
+}
