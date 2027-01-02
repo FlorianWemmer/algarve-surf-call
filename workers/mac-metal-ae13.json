@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:49:56Z",
+ "beat": "2027-01-02T20:50:29Z",
  "free_gb": 163,
- "gpu_now": 85,
- "gpu_10min": 32,
+ "gpu_now": 60,
+ "gpu_10min": 34,
  "hold": null,
  "running": [
-  {
-   "id": "0102-crater-tubesince2",
-   "since": "2027-01-02T20:47:33Z",
-   "stage": "pictures",
-   "done": 21,
-   "total": 22,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-veil-gate15",
    "since": "2027-01-02T20:48:49Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 45,
    "total": 50,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-camera-sweep2",
    "since": "2027-01-02T20:49:12Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false
@@ -38,19 +29,22 @@
   {
    "id": "0102-white-slant",
    "since": "2027-01-02T20:49:56Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 14,
    "large": false,
    "exclusive": false
-  }
- ],
- "uploading": [
+  },
   {
-   "id": "0102-lip-edge22",
-   "up": 0,
-   "parts": 1
+   "id": "0102-lip-edgefilm22",
+   "since": "2027-01-02T20:50:11Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false
   }
  ],
+ "uploading": [],
  "upload_trouble": null
 }

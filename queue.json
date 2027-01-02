@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T20:49:56Z",
+ "updated": "2027-01-02T20:50:29Z",
  "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:49:56Z",
+   "beat": "2027-01-02T20:50:29Z",
    "free_gb": 163,
-   "gpu_now": 85,
-   "gpu_10min": 32,
+   "gpu_now": 60,
+   "gpu_10min": 34,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-tubesince2",
-   "since": "2027-01-02T20:47:33Z",
-   "stage": "pictures",
-   "done": 21,
-   "total": 22,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-gate15",
    "since": "2027-01-02T20:48:49Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 45,
    "total": 50,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-camera-sweep2",
    "since": "2027-01-02T20:49:12Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false,
@@ -47,36 +37,41 @@
   {
    "id": "0102-white-slant",
    "since": "2027-01-02T20:49:56Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "0102-lip-edgefilm22",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
+   "since": "2027-01-02T20:50:11Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  }
- ],
- "uploading": [
-  {
-   "id": "0102-lip-edge22",
-   "up": 0,
-   "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:50:10Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 157,
+   "ok": 22,
+   "total": 22,
+   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 10.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "945f5e787b40348bfef01da0b0ca5a03d9dc9b05",
+   "id": "0102-crater-tubesince2"
+  },
   {
    "at": "2027-01-02T20:49:50Z",
    "worker": "mac-metal-ae13",
@@ -86,8 +81,9 @@
    "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "e004ddce31f696365285b84ea4b8970ac8933bb7",
    "id": "0102-lip-edge22"
   },
   {
@@ -617,20 +613,6 @@
    "here": true,
    "commit": "51453aa100ee842c5f255a284fa8fe888f99d8aa",
    "id": "0102-lip-edge17"
-  },
-  {
-   "at": "2027-01-02T20:24:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 63,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "eb9ac810e0ed51868a5f4369ad973213409c0fd2",
-   "id": "000-sealight-car8"
   }
  ]
 }
