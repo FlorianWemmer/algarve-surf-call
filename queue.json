@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T13:02:04Z",
- "disk_free_gb": 171,
+ "updated": "2027-01-02T13:02:39Z",
+ "disk_free_gb": 170,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:02:04Z",
-   "free_gb": 171,
-   "gpu_now": 48,
+   "beat": "2027-01-02T13:02:39Z",
+   "free_gb": 170,
+   "gpu_now": 14,
    "gpu_10min": 41,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-one-sheet-cut2",
-   "since": "2027-01-02T13:00:08Z",
-   "stage": "commit",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-foam-through-check",
    "since": "2027-01-02T13:00:38Z",
@@ -38,7 +28,7 @@
    "id": "0102-foam-lumps1",
    "since": "2027-01-02T13:01:39Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 21,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -57,7 +47,7 @@
   {
    "id": "0102-foam-through-gate",
    "since": "2027-01-02T13:02:04Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 73,
    "large": true,
@@ -222,9 +212,27 @@
    "up": 0,
    "parts": 2,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-one-sheet-cut2",
+   "up": 0,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:02:31Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 143,
+   "ok": 13,
+   "total": 13,
+   "result": "13/13 ok, JOBS 5, adapter apple/metal-3",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "0102-one-sheet-cut2"
+  },
   {
    "at": "2027-01-02T13:01:50Z",
    "worker": "mac-metal-ae13",
@@ -707,19 +715,6 @@
    "uploaded": true,
    "commit": "b9c2e0b70ba6e6e1f5c65446870a57dc30f243f4",
    "id": "0102-foam-edge-film2"
-  },
-  {
-   "at": "2027-01-02T12:27:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 146,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "7b3a01b41aeafbbf6414dbdde05db1f656d7e0db",
-   "id": "0102-foam-edge-mask2"
   }
  ]
 }

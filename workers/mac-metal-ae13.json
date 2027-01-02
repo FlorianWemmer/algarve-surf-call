@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T13:02:04Z",
- "free_gb": 171,
- "gpu_now": 48,
+ "beat": "2027-01-02T13:02:39Z",
+ "free_gb": 170,
+ "gpu_now": 14,
  "gpu_10min": 41,
  "hold": null,
  "running": [
-  {
-   "id": "0102-one-sheet-cut2",
-   "since": "2027-01-02T13:00:08Z",
-   "stage": "commit",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-foam-through-check",
    "since": "2027-01-02T13:00:38Z",
@@ -30,7 +21,7 @@
    "id": "0102-foam-lumps1",
    "since": "2027-01-02T13:01:39Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 21,
    "total": 21,
    "large": false,
    "exclusive": false
@@ -47,7 +38,7 @@
   {
    "id": "0102-foam-through-gate",
    "since": "2027-01-02T13:02:04Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 73,
    "large": true,
@@ -174,6 +165,11 @@
    "id": "0102-veil-t1",
    "up": 0,
    "parts": 2
+  },
+  {
+   "id": "0102-one-sheet-cut2",
+   "up": 0,
+   "parts": 6
   }
  ],
  "upload_trouble": null
