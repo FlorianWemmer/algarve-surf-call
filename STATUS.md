@@ -5,22 +5,22 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:15 | 144 GB | 93 %, 62 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:15 | 140 GB | 91 %, 65 % | working |
 
 ## Running (6)
 
 - **000-0-2300-shoulder-cuts2** 29 of 31, pictures, since 00:03, mac-metal-ae13
 - **000-2221-lcol-g** 94 of 94 LARGE, shaders, since 00:05, mac-metal-ae13
-- **000-2226-grey-meas** 30 of 30, commit, since 00:05, mac-metal-ae13
-- **000-2227-foamlook-8** 16 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
-- **000-2236-cinema-barrels-m2235** 0 of 12, pictures, since 00:08, mac-metal-ae13
+- **000-2227-foamlook-8** 19 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
+- **000-2236-cinema-barrels-m2235** 1 of 12, pictures, since 00:08, mac-metal-ae13
 - **000-0-1-0010-sand4** 14 of 14, shaders, since 00:11, mac-metal-ae13
+- **000-0-1-0015-ride-films-hold** 0 of 5, pictures, since 00:15, mac-metal-ae13
 
 ## Waiting (12), in order
 
-1. 000-0-1-0015-ride-films-hold: 5 pictures
-2. 000-0-1-0020-lip-hang-early: 12 pictures
-3. 000-0010-rise-main-gate: 60 pictures
+1. 000-0-1-0020-lip-hang-early: 12 pictures
+2. 000-0010-rise-main-gate: 60 pictures
+3. 000-0018-early-g: 67 pictures LARGE
 4. 000-2237-cinema-film-m2235: 21 pictures
 5. 000-2310-barrel-ref-fine: other
 6. 000-2325-aerial-v2-film: 12 pictures
@@ -39,6 +39,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-2226-grey-meas | 01-02 00:15 | 9 min | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 3.1 s | yes |
 | 000-0-0-000925-xl-reform | 01-02 00:11 | 64 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-1-0001-tube-underdbg | 01-02 00:10 | 2 min | 6/6 ok, JOBS 6, adapter apple/metal-3, render mean 13.7 s | yes |
 | 000-0005-barrel-ref-main00 | 01-02 00:08 | 4 min | 20/20 ok, JOBS 6, adapter apple/metal-3, render mean 14.7 s | yes |
@@ -48,4 +49,3 @@ All up.
 | 000-0-1-2350-shoulder-rise | 01-02 00:05 | 11 min | 42/42 ok, JOBS 6, adapter apple/metal-3, render mean 10.1 s | yes |
 | 000-0-1-2357-cinema-eyes5 | 01-02 00:04 | 2 min | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 23.5 s | yes |
 | 000-0-0-235600-xl-lip-colour-m | 01-02 00:03 | 6 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
-| 000-0-1-2346-reform-zavial | 01-02 00:03 | 11 min | 37/37 ok, JOBS 6, adapter apple/metal-3, render mean 6.9 s | yes |
