@@ -2,59 +2,58 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:11:07Z",
+ "beat": "2027-01-02T18:11:42Z",
  "free_gb": 155,
- "gpu_now": 30,
- "gpu_10min": 29,
+ "gpu_now": 55,
+ "gpu_10min": 28,
  "hold": null,
  "running": [
-  {
-   "id": "0102-strip-holes15",
-   "since": "2027-01-02T18:09:24Z",
-   "stage": "commit",
-   "done": 24,
-   "total": 24,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-93",
-   "since": "2027-01-02T18:10:36Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-smooth-cells4",
    "since": "2027-01-02T18:10:39Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 11,
    "total": 20,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-map6",
+   "since": "2027-01-02T18:11:13Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-real14",
+   "since": "2027-01-02T18:11:19Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-check7",
+   "since": "2027-01-02T18:11:22Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 2,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-91",
+   "id": "000-0102-strip-93",
    "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-trystrip2",
-   "up": 17,
-   "parts": 24
-  },
-  {
-   "id": "0102-smooth-foot2",
-   "up": 0,
-   "parts": 13
+   "parts": 6
   },
   {
    "id": "0102-white-big2",
-   "up": 0,
+   "up": 4,
    "parts": 41
   },
   {
@@ -531,6 +530,11 @@
    "id": "0102-smooth-cells3",
    "up": 0,
    "parts": 14
+  },
+  {
+   "id": "0102-strip-holes15",
+   "up": 0,
+   "parts": 29
   },
   {
    "id": "c2-check",
