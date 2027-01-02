@@ -2,36 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T11:58:43Z",
+ "beat": "2027-01-02T11:59:18Z",
  "free_gb": 197,
- "gpu_now": 48,
- "gpu_10min": 54,
+ "gpu_now": 16,
+ "gpu_10min": 52,
  "hold": null,
  "running": [
-  {
-   "id": "0102-closeout-check3",
-   "since": "2027-01-02T11:57:38Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-crater-facelight",
    "since": "2027-01-02T11:57:38Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 6,
    "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-foam-torn1",
-   "since": "2027-01-02T11:57:38Z",
-   "stage": "pictures",
-   "done": 13,
-   "total": 13,
    "large": false,
    "exclusive": false
   },
@@ -39,8 +21,17 @@
    "id": "0102-lip-slab7",
    "since": "2027-01-02T11:57:38Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 20,
    "total": 24,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-try7",
+   "since": "2027-01-02T11:59:03Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 11,
    "large": false,
    "exclusive": false
   }
@@ -48,7 +39,7 @@
  "uploading": [
   {
    "id": "0102-camera-try7",
-   "up": 39,
+   "up": 45,
    "parts": 56
   },
   {
@@ -70,6 +61,16 @@
    "id": "0102-farm-time3",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-closeout-check3",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-foam-torn1",
+   "up": 0,
+   "parts": 2
   }
  ],
  "upload_trouble": null
