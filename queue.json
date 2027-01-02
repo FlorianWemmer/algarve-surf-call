@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T20:21:26Z",
- "disk_free_gb": 165,
+ "updated": "2027-01-02T20:22:03Z",
+ "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:21:26Z",
-   "free_gb": 165,
-   "gpu_now": 0,
-   "gpu_10min": 22,
+   "beat": "2027-01-02T20:22:03Z",
+   "free_gb": 166,
+   "gpu_now": 22,
+   "gpu_10min": 21,
    "hold": null
   }
  ],
@@ -28,18 +28,8 @@
    "id": "0102-power-wait5",
    "since": "2027-01-02T20:20:35Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 22,
    "total": 22,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-power-wait6",
-   "since": "2027-01-02T20:20:35Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,6 +37,16 @@
   {
    "id": "0102-lip-paint1",
    "since": "2027-01-02T20:21:05Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-paint1",
+   "since": "2027-01-02T20:21:56Z",
    "stage": "pictures",
    "done": 0,
    "total": 8,
@@ -58,6 +58,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:21:43Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 68,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 16.7 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "5b0dc7774aa5e95292c468999090893fc8f3c652",
+   "id": "0102-power-wait6"
+  },
   {
    "at": "2027-01-02T20:21:06Z",
    "worker": "mac-metal-ae13",
@@ -599,20 +613,6 @@
    "here": true,
    "commit": "1e491359a46f8f93c06b63a863485519df957fda",
    "id": "000-sealight-side5"
-  },
-  {
-   "at": "2027-01-02T19:58:24Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 101,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "14c21589c9bf243b832a56d5021534c9dee9c7af",
-   "id": "0102-strip-128"
   }
  ]
 }
