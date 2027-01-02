@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:50:05Z",
+ "beat": "2027-01-02T16:50:43Z",
  "free_gb": 160,
- "gpu_now": 14,
+ "gpu_now": 25,
  "gpu_10min": 31,
  "hold": null,
  "running": [
@@ -12,25 +12,16 @@
    "id": "0102-veil-gate10",
    "since": "2027-01-02T16:48:46Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 66,
    "large": true,
-   "exclusive": false
-  },
-  {
-   "id": "0102-camera-dive3",
-   "since": "2027-01-02T16:48:46Z",
-   "stage": "pictures",
-   "done": 28,
-   "total": 31,
-   "large": false,
    "exclusive": false
   },
   {
    "id": "0102-power-strips1",
    "since": "2027-01-02T16:48:53Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 12,
    "total": 13,
    "large": false,
    "exclusive": false
@@ -48,7 +39,7 @@
    "id": "0102-closeout-early2",
    "since": "2027-01-02T16:49:56Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false
@@ -57,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-veil-real",
-   "up": 7,
+   "up": 16,
    "parts": 57
   },
   {
@@ -624,6 +615,11 @@
    "id": "0102-white-ribbon1",
    "up": 0,
    "parts": 14
+  },
+  {
+   "id": "0102-camera-dive3",
+   "up": 0,
+   "parts": 2
   },
   {
    "id": "c2-check",
