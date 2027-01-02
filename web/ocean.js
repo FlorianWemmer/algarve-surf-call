@@ -9984,7 +9984,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const sit=lineup.bases.filter(b=>!b.pupil).map(b=>[b.x,riderZ(uniforms,b.x,b.z)]), near=([x,z])=>sit.filter(([u,v])=>Math.hypot(u-x,v-z)<11);
     const pack=sit.map(near).sort((a,b)=>b.length-a.length)[0] ?? [[0,-38]], mean=k=>pack.reduce((sum,p)=>sum+p[k],0)/pack.length;
     const middle={x:clamp(mean(0),-60,60),z:-29};
-    return {middle,pack:{x:mean(0),z:mean(1)},
+    return {middle,pack:{x:mean(0),z:mean(1)},seats:sit,
       lookout(side) {
         let best=null;
         for (let x=-260;x<=260;x+=10) for (let z=-120;z<=260;z+=10) {
@@ -10003,6 +10003,20 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         return null;
       }};
   }
+  // When the lip of a wave is halfway down, every 3 m along its crest, where it throws: {x, time, height}.
+  function throwsAlong(wave) {
+    const front=[], crest=wave*2*Math.PI/uniforms.omega.value+2;
+    for (let x=-90;x<=90;x+=3) {
+      let time=front.at(-1)?.time ?? crest, lip=null;
+      for (let i=0;i<4;i++) {
+        lip=throwAt(x,wave,time);
+        if (!lip || Math.abs(lip.t-.63)<.02) break;
+        time+=(.63-lip.t)*lipTime(lip.P)*Math.sqrt(Math.max(.1,lip.H)/9.81);
+      }
+      if (lip && lip.w>.5 && Math.abs(lip.t-.63)<.1) front.push({x,time,height:lip.H});
+    }
+    return front;
+  }
   const cinema=direct({
     uniforms,hold,ground:landAt,
     prepare:id=>prepare(overview.locations.find(m=>m.spot.id===id).spot),
@@ -10010,12 +10024,34 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     announce(name) { const title=$('filmed'); title.textContent=name; title.getAnimations().forEach(a=>{ a.cancel(); a.play(); }); },
     nextWave:()=>nextSet()+setApproach,
     water:waterOver,
+    // paddle() tells the rides the ground and the peaks of the beach the film has just come to.
     rides() {
-      const [first,...rest]=ridesOf(lineup,20,900), second=rest.find(r=>r.who!==first.who && Math.abs(r.pops-first.pops)>20);
-      return [first,second].filter(Boolean);
+      paddle(lineup);
+      return ridesOf(lineup,20,900);
     },
-    surfer(ride,t) {
-      const s=aboard(ride,t), f=answer([s.x,s.z,s.yaw]), lie=f ? f.bow.map((v,i)=>v-f.tail[i]) : [Math.sin(s.yaw),0,Math.cos(s.yaw)];
+    // Of the waves of a quarter of an hour those that throw: the ones asked for and the six tallest others.
+    throwing(asked) {
+      const period=2*Math.PI/uniforms.omega.value, waves=[], tall=wave=>throwAt(0,wave,wave*period+2)?.H ?? 0;
+      for (let wave=Math.ceil(20/period);wave*period<900;wave++) if (throwsAt(uniforms,wave)) waves.push(wave);
+      const others=waves.filter(w=>!asked.includes(w)).map(w=>[tall(w),w]).sort((a,b)=>b[0]-a[0]).slice(0,6).map(o=>o[1]);
+      return [...waves.filter(w=>asked.includes(w)),...others].map(wave=>({wave,front:throwsAlong(wave)})).filter(w=>w.front.length);
+    },
+    // The crest of a wave at a place along the beach: where it stands, the height of its face and how white it is.
+    crest(x,time,wave) {
+      const {d,steep,white}=crestAt(x,time,wave);
+      return {z:riderZ(uniforms,x,-d),height:steep,white};
+    },
+    // Where everybody in the water is at a moment. Null for who is on land.
+    people(time) {
+      const kept=uniforms.clock.value;
+      uniforms.clock.value=time;
+      paddle(lineup);
+      uniforms.clock.value=kept;
+      return lineup.people.map(p=>p.ashore ? null : [p.x,riderZ(uniforms,p.x,p.z)]);
+    },
+    // `ahead`: for a plan, without asking for the water under him.
+    surfer(ride,t,ahead) {
+      const s=aboard(ride,t), f=ahead ? null : answer([s.x,s.z,s.yaw]), lie=f ? f.bow.map((v,i)=>v-f.tail[i]) : [Math.sin(s.yaw),0,Math.cos(s.yaw)];
       const fore=new T.Vector3(...lie).normalize(), side=new T.Vector3(0,1,0).cross(fore).normalize(), up=fore.clone().cross(side);
       const at=new T.Vector3(s.x,0,riderZ(uniforms,s.x,s.z));
       if (f) at.set(s.x+f.middle[0]-f.asked[0],f.middle[1],s.z+f.middle[2]-f.asked[1]);

@@ -54,11 +54,12 @@ const reelViews={
     const top=lookout(side), far=top && Math.hypot(top.x-x,top.z-z);
     return top && (u=>({eye:[top.x+side*5*(u-.5),top.y+reelMix(2.2,8,reelEase(0,1,u)),top.z],look:[x+side*reelMix(20,-10,u),2,z],lens:Math.min(46,Math.max(28,6400/far)),hand:.5}));
   },
-  // Low in the water beside those who wait. They sit in a row along the beach: seen from inside and along that row,
-  // several stand one behind the other, the set coming in behind them. High enough that the swell seldom hides them.
-  waiting:({pack:{x,z}},side)=>u=>{
-    const turn=side*reelMix(1.30,1.20,u), far=reelMix(30,27,u);
-    return {eye:[x+far*Math.sin(turn),1.55,z+far*Math.cos(turn)],look:[x-side*5,.5,z-2.5],lens:16,afloat:.55,hand:1};
+  // Low in the water beside those who wait, who sit in a row along the beach: from inside, where most of them stand one
+  // behind the other. The camera floats as they do. The wave comes in behind them and has not reached it when the shot ends.
+  waiting:({pack,seats},side)=>{
+    const {eye:[x,z],way}=reelAlong(pack,seats ?? [[pack.x,pack.z]],side);
+    const at=u=>({eye:[x+3*u*Math.sin(way),1.25,z+3*u*Math.cos(way)],look:[x+30*Math.sin(way),.5,z+30*Math.cos(way)],lens:19,afloat:1,hand:1});
+    return Object.assign(at,{ahead:[x,z]});
   },
   // Down on the lines of foam, steep but not straight, which would show the grain of the water in rings round the eye.
   above:({middle:{x,z}},side)=>u=>({eye:[x+side*reelMix(-22,20,u),reelMix(62,48,u),z+reelMix(46,36,u)],look:[x+side*reelMix(-26,24,u),0,z+2],lens:40,roll:side*.16*(u-.5),air:.6}),
@@ -69,7 +70,7 @@ const reelViews={
     const far=Math.hypot(beach.x-x,beach.z-z) || 1, toward=[(beach.x-x)/far,(beach.z-z)/far];
     return u=>{
       const out=Math.min(far-20,reelMix(42,60,u)), aside=side*reelMix(6,2,u);
-      return {eye:[x+out*toward[0]+aside,reelMix(7,9,u),z+out*toward[1]],look:[x+side*reelMix(3,-3,u),1,z-3],lens:15,hand:.3};
+      return {eye:[x+out*toward[0]+aside,reelMix(7,9,u),z+out*toward[1]],look:[x+side*reelMix(3,-3,u),1,z-3],lens:18,hand:.3};
     };
   }
 };
@@ -86,48 +87,157 @@ const reelRides={
   lead:(s,u)=>({eye:[s.calm.x+s.way*reelMix(13,10,u),s.calm.y+reelMix(2.8,2.2,u),s.calm.z+7.5],look:[s.calm.x-s.way*1.2,s.calm.y+.7,s.calm.z-.3],lens:30,air:.5}),
   // High above: the board draws its line on the face.
   over:(s,u)=>({eye:[s.calm.x+s.way*reelMix(5,1,u),s.calm.y+reelMix(19,14,u),s.calm.z+reelMix(13,10,u)],look:[s.calm.x+s.way*1.5,0,s.calm.z-.5],lens:40,roll:s.way*.10,air:.4}),
-  // A camera on the nose of the board looks back at the surfer, the wave behind him.
-  nose:s=>({eye:s.on(0,.45,1.25),look:s.on(0,reelMix(.42,.84,s.stands),-.25),lens:80,mount:1,roll:.2*s.bank,close:true}),
+  // A camera on an arm at the nose, out on the side of the beach, looks back at the surfer, the wave behind him. Over the
+  // nose itself the white deck would fill a fifth of a narrow picture.
+  nose:s=>({eye:s.on(-.9*s.way,.6,1.5),look:s.on(0,reelMix(.42,.80,s.stands),-.3),lens:66,mount:1,roll:.2*s.bank,close:true}),
   // What he sees himself. The eye is just above and before his head, which is not drawn for him: to the side of his toes,
-  // lower when he lies, further forward on a long board. His body leans, his head stays nearly level: a fifth of the
+  // lower when he lies, further forward on a long board. His body leans, his head stays nearly level: .15 of the
   // lean, and minus, as the camera turns the other way round than the board in ocean.js.
   eyes:(s,u,ride)=>{
     const who=ride?.who ?? {}, m=who.goofy ? -1 : 1, up=s.stands, lean=reelLean(s,ride), c=Math.cos(lean), n=Math.sin(lean);
     const [a,b,f]=[reelMix(0,-.11*m,up),reelMix(.50,1.30,up)+.08,reelMix(.30,reelHeads[who.kind] ?? -.1,up)];
     const ahead=s.yaw+.95*(s.way*1.76-s.yaw)*up, at=s.on(a*c-b*n,a*n+b*c,f), forward=reelMix(.12,.18,up);
     const eye=[at[0]+forward*Math.sin(ahead),at[1],at[2]+forward*Math.cos(ahead)], down=reelMix(.14,.34,up)-.5*s.fore[1];
-    return {eye,look:[eye[0]+4*Math.sin(ahead),eye[1]-4*down,eye[2]+4*Math.cos(ahead)],lens:90,mount:1,roll:-.2*lean,close:true,blind:true};
+    return {eye,look:[eye[0]+4*Math.sin(ahead),eye[1]-4*down,eye[2]+4*Math.cos(ahead)],lens:90,mount:1,roll:-.15*lean,close:true,blind:true};
   },
   // Afloat in the flat water where he will pass, the camera only turns after him.
   pass:(s,u,{passing:{x,z}})=>({eye:[x,.9,z],look:[s.calm.x,s.calm.y+.7,s.calm.z],lens:Math.min(50,Math.max(15,480/Math.hypot(s.calm.x-x,s.calm.z-z))),afloat:.6,hand:1})
 };
+// Shots of a wave that throws, whoever is on it. `x` is where the lip falls at the moment, `z` the crest there, `tall` its
+// face in metres, `way` the side it peels to, `ahead` the crest where the camera is. Both look from the open shoulder back
+// into the tube, which lies about a wave's height behind the falling lip.
+const reelBarrels={
+  // A photographer on a ski before the face goes along with the lip.
+  barrel:({way})=>(u,{x,z,tall,ahead})=>({eye:[x+way*reelMix(10,8,u),1.1,Math.max(z+reelMix(5.5,4.5,u),ahead+5)],look:[x-way*tall,.45*tall,z+.6],lens:38,afloat:.8,hand:1}),
+  // From a boat in the channel with a long lens. It lies where the peel leads and where the wave stands when the shot ends.
+  channel:({way,end})=>{
+    const eye=[end.x+way*20,2.6,Math.max(end.z+10,end.ahead+6)];
+    return (u,{x,z,tall})=>({eye,look:[x-way*tall,.45*tall,z+.6],lens:16,afloat:.5,hand:1});
+  }
+};
+// Where a wave peels: the longest stretch of its crest where the lip falls from place to place, at 4 to 22 m/s. Faster
+// than that the whole wall comes down at once. `front` tells when the lip falls, every 3 m along the crest.
+function reelPeel({wave,front}) {
+  let best=null;
+  for (const way of [1,-1]) {
+    let run=[];
+    const ends=()=>{
+      const from=run[0]?.time, to=run.at(-1)?.time, height=Math.max(0,...run.map(f=>f.height)), score=height*Math.min(3,to-from);
+      if (run.length>2 && to-from>.8 && !(best?.score>=score)) best={wave,way,points:run,height,score,from,to};
+      run=[];
+    };
+    for (const f of way>0 ? front : [...front].reverse()) {
+      const last=run.at(-1), step=last && (f.time-last.time)/Math.abs(f.x-last.x);
+      if (last && !(Math.abs(f.x-last.x)<4 && step>1/22 && step<1/4)) ends();
+      run.push(f);
+    }
+    ends();
+  }
+  return best;
+}
+// Where the lip falls at a moment, evened out over a second. Before the first throw and after the last it goes on as fast.
+function reelFalls({points,way,from,to},time) {
+  const pace=Math.abs(points.at(-1).x-points[0].x)/(to-from), at=t=>{
+    if (t<=from) return points[0].x-way*pace*(from-t);
+    const i=points.findIndex(f=>f.time>=t);
+    return i<0 ? points.at(-1).x+way*pace*(t-to) : reelMix(points[i-1].x,points[i].x,(t-points[i-1].time)/(points[i].time-points[i-1].time));
+  };
+  return [-.5,-.25,0,.25,.5].reduce((sum,d)=>sum+at(time+d)/5,0);
+}
+// Where along the beach a surfer is, t seconds after the pop.
+function reelPlace({turn:{x0,line:{points}}},t) {
+  return x0-points[0].x+points[Math.min(points.length-1,Math.round(t/.05))].x;
+}
+// How long a ride is worth filming: until the face before the surfer has sunk to half its height or broken.
+function reelWorth(ride,crest) {
+  const {turn,pops,time,way}=ride, face=[];
+  for (let t=0;t<=time;t+=.1) { const {height,white}=crest(reelPlace(ride,t)+3*way,pops+t,turn.wave); face.push(white>.5 ? 0 : height); }
+  const half=.5*Math.max(...face), last=face.findLastIndex(h=>h>=half)/10;
+  return last>time-.5 ? time : Math.max(last,Math.min(time,(turn.line.pop ?? 1)+1.5));
+}
+// From when to when of a ride, in seconds since the pop, the lip falls at most 9 m behind the surfer. Null for under half a second.
+function reelLip(ride,front) {
+  const {pops,time,way}=ride;
+  let from=null, to=null;
+  for (let t=0;t<=time;t+=.1) {
+    const x=reelPlace(ride,t);
+    if (front.some(f=>{ const gap=(x-f.x)*way; return gap>.5 && gap<9 && Math.abs(pops+t-f.time)<.45; })) { from??=t; to=t; }
+  }
+  return from==null || to-from<.5 ? null : [from,to];
+}
+// The two rides to film, a lip behind the surfer before all else, and the other waves that peel best.
+function reelWaves(stage) {
+  const rides=stage.rides(), throwing=stage.throwing(rides.map(r=>r.turn.wave)), fronts=new Map(throwing.map(w=>[w.wave,w.front]));
+  const all=rides.map(ride=>{ const lip=reelLip(ride,fronts.get(ride.turn.wave) ?? []); return {...ride,lip,worth:reelWorth(ride,stage.crest),score:ride.score+(lip ? 8*Math.min(1,(lip[1]-lip[0])/1.5) : 0)}; }).sort((a,b)=>b.score-a.score);
+  const [first]=all, second=all.find(r=>r.who!==first.who && Math.abs(r.pops-first.pops)>20), two=[first,second].filter(Boolean);
+  return {rides:two,barrels:throwing.filter(w=>!two.some(r=>r.turn.wave===w.wave)).map(reelPeel).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,4)};
+}
+// A place 29 m from those who wait, inside of them, and the way to look from there so that the most of them are within
+// the 6 degrees to each side that a narrow picture shows.
+function reelAlong({x,z},seats,side) {
+  let best=null;
+  for (let turn=.95;turn<1.56;turn+=.05) for (const hand of [side,-side]) {
+    const eye=[x+29*Math.sin(hand*turn),z+29*Math.cos(turn)], seen=seats.map(([u,v])=>({way:Math.atan2(u-eye[0],v-eye[1]),far:Math.hypot(u-eye[0],v-eye[1])}));
+    if (seen.some(s=>s.far<12)) continue;
+    for (const {way} of seen) {
+      const inside=seen.filter(s=>s.far<60 && Math.abs(Math.atan2(Math.sin(s.way-way-.09),Math.cos(s.way-way-.09)))<.1), score=inside.length+(hand===side ? .5 : 0)-.3*Math.abs(turn-1.25);
+      if (!best || score>best.score) best={score,eye,way:way+.09};
+    }
+  }
+  return best ?? {eye:[x+side*28,z+9],way:Math.atan2(-side*28,-9)};
+}
 // The view before the wave and the one after it, by turns.
 const reelFrames=[['arrive','waiting'],['along','shore'],['cliff','waiting'],['arrive','above'],['cliff','along']];
-// Cuts within one ride: the shot and until which share of it. Every ride takes the next list, a short one without its middle.
-const reelCuts=[[['lead',.36],['eyes',.68],['chase',1]],[['water',.42],['nose',.72],['over',1]],[['chase',.34],['nose',.60],['lead',1]],[['pass',.55],['eyes',1]],[['over',.34],['water',.70],['eyes',1]]];
-
-
 // The order of the shots at one beach: the place, a wave, its people or the place again, and on to the next beach after
 // half a minute. Every round along the coast has other shots, other light and another wave.
 const reelRound=turn=>turn+Math.floor(turn/reelPlaces.length);
 function reelAt(set,turn) {
   turn=reelRound(turn);
-  const side=turn%2 ? 1 : -1, [before,after]=reelFrames[turn%5].map(name=>({name,length:8,fade:1100,at:reelViews[name](set,side)})).map(shot=>shot.at ? [shot] : []);
+  const side=turn%2 ? 1 : -1, [before,after]=reelFrames[turn%5].map(name=>({name,length:name==='shore' ? 4.5 : 8,fade:1100,at:reelViews[name](set,side)})).map(shot=>shot.at ? [shot] : []);
   const ride=set.rides[set.rides.length>1 ? Math.floor(turn/reelPlaces.length)%2 : 0];
-  return [...before,...ride ? reelRide(ride,turn) : [],...after];
+  // Where the film has no ride before a lip it shows a wave that throws by itself, and two where it has no ride at all.
+  const barrels=ride?.lip ? [] : (set.barrels ?? []).slice(0,ride ? 1 : 2);
+  const empty=barrels.flatMap((peel,i)=>reelBarrel(set,peel,['channel','barrel'][(turn+i)%2]));
+  const ridden=ride ? reelRide(ride,turn) : [], other=set.rides.find(r=>r!==ride);
+  // A short ride is followed by the other one, if that lasts. The camera on the arm comes once.
+  if (ride && ridden.reduce((sum,s)=>sum+s.length,0)<8 && (other?.worth ?? 0)>3.5) ridden.push(...reelRide(other,turn+1,!ridden.some(s=>s.name==='nose')));
+  return [...before,...empty,...ridden,...after];
 }
-function reelRide(ride,turn) {
-  const ridden=ride.time, falls=ride.end==='fall' || ride.end==='off';
-  const list=reelCuts[2*turn%reelCuts.length], cuts=ridden<5.5 && list.length>2 ? [[list[0][0],.45],[list[1+turn%2][0],1]] : list;
-  // Nobody films a fall from the head of who falls: the surfer's own view ends .3 s before it. Where that would leave it
-  // under a second and a half the camera that leads him films the fall instead.
-  const close=['eyes','nose'].includes(cuts.at(-1)[0]), from=-2.2, before=ride.time-.3;
-  const keep=falls && close && (1-cuts.at(-2)[1])*(before-from)>=1.5, to=keep ? before : ridden+(falls ? 1.4 : close ? .15 : .9);
-  let last=0;
-  return cuts.map(([name,until])=>{
-    const seen=falls && until===1 && close && !keep ? 'lead' : name, start=reelMix(from,to,last), end=reelMix(from,to,until), fade=last ? 0 : 700;
-    last=until;
-    return {name:seen,ride,start,length:end-start,fade,shot:reelRides[seen]};
+// From a second and a half before the lip first falls until it has run for three.
+function reelBarrel(set,peel,name) {
+  const from=peel.from-1.5, to=Math.min(peel.to,peel.from+3.2)+.6, crest=(x,time)=>set.crest(x,time,peel.wave).z;
+  const place=time=>{ const x=reelFalls(peel,time); return {x,z:crest(x,time),ahead:crest(x+peel.way*(name==='channel' ? 20 : 9),time),tall:peel.height}; };
+  const shot=reelBarrels[name]({way:peel.way,end:place(to)});
+  return [{name,clock:from,length:to-from,fade:700,at:(u,time)=>shot(u,place(time))}];
+}
+// Seconds from the cut to the pop: the last strokes.
+const reelStart=-1.8;
+// A ride told as one story: from outside, the surfer's face from the arm on his board, from outside again. The arm comes
+// where the lip has just fallen behind him, or as soon as he stands, and only if he stands long enough for it: `nose` false
+// leaves it out. Gives each camera and the second since the pop at which it ends, none under 1.8 s.
+function reelStory({lip,turn:taken,worth,time,end},turn,nose) {
+  const least=1.8, last=worth ?? time, falls=last===time && (end==='fall' || end==='off'), stood=(taken?.line.pop ?? .8)+.6;
+  // How long there is something to see from outside, and from a camera on the board: nobody films a fall from there.
+  const out=last+(falls ? 1.4 : .9), aboard=last+(falls ? -.3 : .15);
+  const facing=lip ? ['water','pass','lead'] : ['lead','water','chase','pass'], [a,b]=[0,1].map(i=>facing[(turn+i)%facing.length]), [c,d]=(a==='lead' || a==='chase' ? [['eyes','over'],['over','eyes']] : [['chase','lead'],['lead','eyes']])[(turn>>1)%2];
+  // Where no other camera follows, the first is one that goes along with him.
+  const alone=a==='lead' || a==='chase' ? [a,b] : ['lead',a];
+  const outside=(from,to,[x,y])=>to-from>5 ? [[x,(from+to)/2],[y,to]] : [[x,to]];
+  // What follows at a moment until the end. The surfer's own view ends before a fall, or another camera films it.
+  const rest=from=>outside(from,out,[c,d]).map(([name,to],i,all)=>name!=='eyes' || i<all.length-1 ? [name,to] : aboard-(i ? all[0][1] : from)>=least ? [name,aboard] : [a==='lead' ? 'over' : 'lead',to]);
+  const before=lip ? Math.max(stood,lip[1]+.3) : stood;
+  for (const at of nose ? [...new Set([before,stood])] : []) {
+    if (out-at>=2*least) { const to=at+Math.min(2.5,out-least-at); return [...outside(reelStart,at,[a,b]),['nose',to],...rest(to)]; }
+    if (aboard-at>=least) return [...outside(reelStart,at,alone),['nose',aboard]];
+  }
+  return out-before>=least ? [...outside(reelStart,before,[a,b]),...rest(before)] : outside(reelStart,out,alone);
+}
+function reelRide(ride,turn,nose=true) {
+  let start=reelStart;
+  return reelStory(ride,turn,nose).map(([name,end],i)=>{
+    const shot={name,ride,start,length:end-start,fade:i ? 0 : 700,shot:reelRides[name]};
+    start=end;
+    return shot;
   });
 }
 
@@ -144,10 +254,14 @@ function direct(stage) {
     for (let tried=1;;tried++) {
       const [id,height,period]=reelPlaces[turn%reelPlaces.length];
       set=stage.go(id,height,period,reelLights[reelRound(turn)%reelLights.length]);
-      set.rides=still ? [] : stage.rides();
+      Object.assign(set,{crest:stage.crest},still ? {rides:[],barrels:[]} : reelWaves(stage));
       shots=reelAt(set,turn);
       if (shots.length || tried>=reelPlaces.length) break;
       turn++;
+    }
+    for (const shot of shots) {
+      if (shot.at?.ahead) shot.clock=before(...shot.at.ahead,shot.length+1.5);
+      shot.aside=still ? [0,0] : aside(shot);
     }
     next=0; shot=null;
     if (!shots.length) { dark=Infinity; return; }
@@ -160,12 +274,41 @@ function direct(stage) {
     const soon=set.rides.some(r=>clock.value>r.pops-7 && clock.value<r.pops+1);
     if (!soon) clock.value=set.rides.length ? set.rides[next%set.rides.length].pops-4 : stage.nextWave();
   }
+  // The clock so many seconds before the next big wave stands at a place.
+  function before(x,z,seconds) {
+    const period=2*Math.PI/uniforms.omega.value, wave=set.rides[0]?.turn.wave ?? Math.round(stage.nextWave()/period);
+    let time=wave*period-10;
+    while (time<wave*period+20 && stage.crest(x,time,wave).z<z) time+=.25;
+    return time-seconds;
+  }
+  // A low camera keeps 3 m from everybody in the water, for the whole shot and with the smallest step that does: along the
+  // beach or toward it, away from the wave.
+  function aside({ride,start,clock:at,at:place,shot:film,length}) {
+    const from=ride ? ride.pops+start : at, path=[];
+    if (from==null) return [0,0];
+    for (let s=0;s<=length;s+=.5) {
+      const surfer=ride && stage.surfer(ride,start+s,true), {eye,close}=ride ? film({...surfer,t:start+s,calm:{...surfer.calm,y:0}},s/length,ride) : place(s/length,from+s);
+      if (close || eye[1]>4) return [0,0];
+      path.push(stage.people(from+s).map(p=>p && [p[0]-eye[0],p[1]-eye[2]]));
+    }
+    // The nearest that anybody comes between two looks half a second apart.
+    const ways=path.slice(1).flatMap((now,i)=>now.map((p,j)=>p && path[i][j] && [path[i][j],p]).filter(Boolean));
+    const gap=([x,z])=>ways.reduce((least,[[a,b],[c,d]])=>{ const u=Math.min(1,Math.max(0,((x-a)*(c-a)+(z-b)*(d-b))/((c-a)**2+(d-b)**2 || 1))); return Math.min(least,Math.hypot(a+u*(c-a)-x,b+u*(d-b)-z)); },99);
+    let best=[0,0], most=gap(best);
+    for (let far=1;far<=7;far++) for (const turn of [0,1,.25,.75,.5]) {
+      if (most>=3) return best;
+      const step=[far*Math.cos(Math.PI*turn),far*Math.sin(Math.PI*turn)], free=gap(step);
+      if (free>most) { best=step; most=free; }
+    }
+    return best;
+  }
   function cut() {
     const last=shot;
     shot=shots[next++];
     age=0;
     if (shot.fade && last) stage.hold(shot.fade);
-    if (!shot.ride) wave();
+    if (shot.clock!=null) clock.value=shot.clock;
+    else if (!shot.ride) wave();
     else if (shot.ride!==last?.ride) { clock.value=shot.ride.pops+shot.start; calmed=null; }
     level=rise=null;
     if (next===2) stage.prepare(reelPlaces[(turn+1)%reelPlaces.length][0]);
@@ -179,8 +322,8 @@ function direct(stage) {
       const t=now-shot.ride.pops, surfer=stage.surfer(shot.ride,t);
       if (surfer.y!=null) calmed=follow(calmed,surfer.y,dt,.45);
       view=shot.shot({...surfer,t,calm:{...surfer.calm,y:calmed ?? 0}},u,shot.ride);
-    } else view=shot.at(u);
-    const {eye:[x,height,z],look,lens,roll=0,hand=0,air=0,mount=0,afloat,close=false,blind}=view, water=stage.water(x,z);
+    } else view=shot.at(u,now);
+    const {eye,look,lens,roll=0,hand=0,air=0,mount=0,afloat,close=false,blind}=view, height=eye[1], x=eye[0]+shot.aside[0], z=eye[2]+shot.aside[1], water=stage.water(x,z);
     let y=height;
     if (afloat) {
       // Head and arms of a swimmer give way a little later than the water.
@@ -191,7 +334,7 @@ function direct(stage) {
     if (water!=null) {
       const hidden=(blind ? [] : [.2,.4,.6]).map(f=>((stage.water(reelMix(x,look[0],f),reelMix(z,look[2],f)) ?? -9)+.3-f*look[1])/(1-f)-y);
       rise=follow(rise,Math.max(0,...hidden),dt,.7);
-      y=Math.max(y+rise,water+(afloat || mount ? .35 : .9));
+      y=Math.max(y+rise,water+(afloat || mount ? .55 : .9));
     }
     y=Math.max(y,stage.ground(x,z)+.9);
     const shake=hand*.0035*lens/40+air*.0022+mount*.006, rate=mount ? 2.2 : 1;

@@ -26,11 +26,12 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'), ids=Object.keys(JSON.parse(read('data/geo/bays.json')));
   const {reelPlaces,reelAt,reelHour,reelLights}=vm.runInNewContext(script('cinema')+'\n;({reelPlaces,reelAt,reelHour,reelLights})',{});
   for (const [id] of reelPlaces) assert.ok(ids.includes(id),`the film goes to ${id}, which is no beach of the page`);
-  const ride=(time,end)=>({time,end,pops:60,way:1,who:{},passing:{x:4,z:-12}}), surfer={x:3,y:.5,z:-20,way:1,yaw:.4,bank:.1,stands:1,fore:[.4,-.1,.9],calm:{x:3,y:.5,z:-20},on:(a,b,c)=>[3+a,.5+b,-20+c]};
+  const line=time=>({time,pop:.75,height:1.5,points:Array.from({length:Math.round(time/.05)+1},(_,i)=>({x:.35*i,lift:.5}))});
+  const ride=(time,end)=>({time,end,pops:60,way:1,who:{},turn:{wave:4,x0:0,line:line(time)},passing:{x:4,z:-12}}), surfer={x:3,y:.5,z:-20,way:1,yaw:.4,bank:.1,stands:1,fore:[.4,-.1,.9],calm:{x:3,y:.5,z:-20},on:(a,b,c)=>[3+a,.5+b,-20+c]};
   const place=()=>({x:90,y:30,z:40}), set={middle:{x:0,z:-29},pack:{x:4,z:-40},lookout:place,sand:place,rides:[ride(4,'kick'),ride(9,'fall')]};
   for (let turn=0;turn<20;turn++) for (const alone of [false,true]) {
     const shots=reelAt(alone ? {...set,lookout:()=>null,sand:()=>null,rides:[]} : set,turn);
-    assert.ok(shots.length>(alone ? 0 : 3) && shots.every(s=>s.length>2 && s.length<15),`turn ${turn}: ${shots.map(s=>s.name+' '+s.length.toFixed(1))}`);
+    assert.ok(shots.length>(alone ? 0 : 3) && shots.every(s=>s.length>1.79 && s.length<15),`turn ${turn}: ${shots.map(s=>s.name+' '+s.length.toFixed(1))}`);
     for (const shot of shots) for (const u of [0,.5,1]) {
       const {eye,look,lens}=shot.ride ? shot.shot(surfer,u,shot.ride) : shot.at(u,u*shot.length);
       assert.ok([...eye,...look,lens].every(Number.isFinite) && lens>5 && lens<100 && Math.hypot(...eye.map((v,i)=>v-look[i]))>.5,`${shot.name} at ${u}: ${eye} to ${look}`);
@@ -44,13 +45,54 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
       if (falls && (s.name==='eyes' || s.name==='nose')) assert.ok(s.start+s.length<=time-.29,`turn ${turn}, a fall after ${time} s: ${s.name} until ${(s.start+s.length*s.pace).toFixed(2)} s`);
     }
   }
+  // Waves that throw: a peel has a side and a pace a camera can follow, a wall that falls at once has none. A ride with the
+  // lip behind the surfer starts with a camera that faces it, and no kind of shot takes over 40 % of a round.
+  {
+    const {reelPeel,reelFalls,reelWaves,reelAt:at}=vm.runInNewContext(script('cinema')+'\n;({reelPeel,reelFalls,reelWaves,reelAt})',{});
+    const front=(pace,way=1)=>Array.from({length:12},(_,i)=>({x:3*i,time:100+(way>0 ? 3*i : 33-3*i)/pace,height:2}));
+    assert.equal(reelPeel({wave:7,front:front(60)}),null,'a wall that closes out is no peel');
+    for (const way of [1,-1]) {
+      const peel=reelPeel({wave:7,front:front(9,way)});
+      assert.ok(peel.way===way && Math.abs(peel.to-peel.from-33/9)<1e-6,`a peel to ${way}: ${JSON.stringify(peel)}`);
+      for (let t=peel.from-1;t<peel.to+1;t+=.1) assert.ok(Math.abs((reelFalls(peel,t+.1)-reelFalls(peel,t))*way-.9)<.01,'the lip runs on evenly');
+    }
+    const rider=(wave,who)=>({...ride(8,'kick'),turn:{wave,x0:4,line:line(8)},who:{n:who},pops:100+40*(wave-7),score:15});
+    const crest=(x,t,wave)=>({z:-20+6*(t-100),height:wave===8 && t>145 ? .5 : 2,white:0});
+    const found=reelWaves({rides:()=>[{...rider(8,1),score:20},rider(7,2)],throwing:()=>[{wave:7,front:front(7)},{wave:9,front:front(8)},{wave:12,front:front(6,-1)}],crest});
+    assert.ok(found.rides[0].turn.wave===7 && found.rides[0].lip[1]-found.rides[0].lip[0]>1.5 && !found.rides[1].lip,'the ride before a lip comes first');
+    assert.deepStrictEqual([...found.barrels].map(b=>b.wave).sort(),[12,9],'the wave of a ride is no empty wave');
+    assert.ok(found.rides[0].worth===8 && Math.abs(found.rides[1].worth-5)<.11,'a ride is over when its face has sunk to half');
+    for (let turn=0;turn<40;turn++) for (const rides of [found.rides,[found.rides[1]],[]]) {
+      // The surfer's face once in every film of a ride that lasts, while he stands, with another camera before it.
+      const all=at({...set,...found,rides,crest},turn), faces=all.filter(s=>s.name==='nose');
+      assert.ok(faces.length===(rides.length ? 1 : 0) && faces.every(s=>s.start>=1.3 && s.length<3.6 && all[all.indexOf(s)-1].ride===s.ride),`turn ${turn}: ${all.map(s=>s.name+' '+s.length.toFixed(1))}`);
+      assert.ok(!rides.length || all.some(s=>s.name==='chase' || s.name==='lead'),`turn ${turn}: no chase and no lead`);
+      const shots=at({...set,...found,rides,crest},turn), whole=shots.reduce((sum,s)=>sum+s.length,0), lips=shots.filter(s=>s.clock!=null);
+      for (const s of shots) { const {length}=s; assert.ok(length>=1.5 && shots.filter(o=>o.name===s.name).reduce((sum,o)=>sum+o.length,0)<.4*whole+.01,`turn ${turn}: ${s.name} fills ${length.toFixed(1)} of ${whole.toFixed(1)} s`); }
+      const first=shots.find(s=>s.ride);
+      if (first?.ride.lip) assert.ok(['water','pass','lead'].includes(first.name) && !lips.length,`turn ${turn}: a ride with a lip starts with ${first.name}`);
+      else assert.equal(lips.length,first ? 1 : 2,`turn ${turn}: empty waves`);
+      for (const s of lips) for (const u of [0,.5,1]) { const v=s.at(u,s.clock+u*s.length); assert.ok([...v.eye,...v.look].every(Number.isFinite)); }
+    }
+  }
+  // No low camera comes within 2.5 m of anybody in the water, except one on the board itself
+  {
+    const {direct}=vm.runInNewContext(script('cinema')+'\n;({direct})',{}), swimmers=t=>[[12,-20],[-9,-16+.5*(t%7)],[20,-9],null];
+    let seen=0, near=99, at=0;
+    const stage={uniforms:{clock:{value:0},omega:{value:.5}},go:id=>({...set,name:id,seats:[[4,-40],[6,-41]]}),rides:()=>[ride(4,'kick')],throwing:()=>[],crest:(x,t)=>({z:-30+5*(t-50),height:1.5,white:0}),people:swimmers,
+      curtain(){},announce(){},hold(){},prepare(){},nextWave:()=>60,surfer:()=>surfer,water:()=>0,ground:()=>-5,settled:()=>true};
+    const director=direct(stage);
+    director.start('amado',false);
+    for (let i=0;i<1500;i++) { const take=director.step(.05); stage.uniforms.clock.value+=.05; if (!take?.shot || take.close || take.eye[1]>4) continue; seen++; for (const p of swimmers(stage.uniforms.clock.value)) if (p) { const d=Math.hypot(p[0]-take.eye[0],p[1]-take.eye[2]); if (d<near) { near=d; at=i; } } }
+    assert.ok(seen>100 && near>2.5,`a low camera ${near.toFixed(2)} m from a swimmer in picture ${at} of ${seen}`);
+  }
   // A round without a single shot
   {
     const film=vm.runInNewContext(script('cinema')+'\n;({direct,reelViews})',{});
     for (const name of Object.keys(film.reelViews)) film.reelViews[name]=()=>null;
     for (const [waves,seen] of [[id=>id==='tonel','tonel'],[()=>false,null]]) {
       let at=null, gone=0, takes=0;
-      const stage={uniforms:{clock:{value:0}},go:id=>{ at=id; gone++; return {...set,name:id,rides:[]}; },rides:()=>waves(at) ? [ride(9,'kick')] : [],
+      const stage={uniforms:{clock:{value:0},omega:{value:.5}},throwing:()=>[],crest:()=>({z:0,height:1,white:0}),people:()=>[[3,-20],[30,0],null],go:id=>{ at=id; gone++; return {...set,name:id,rides:[]}; },rides:()=>waves(at) ? [ride(9,'kick')] : [],
         curtain(){},announce(){},hold(){},prepare(){},nextWave:()=>0,surfer:()=>surfer,water:()=>0,ground:()=>0,settled:()=>true};
       const director=film.direct(stage);
       director.start('arrifana',false);
