@@ -1,0 +1,59 @@
+{
+ "note": "One water, pairs: swell from the side, and from above",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 600,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-pair-base",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-pair-new",
+   "keep": true
+  },
+  {
+   "name": "zav-side-base",
+   "build": "origin/gpu/0102-sealight-pair-base",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "out": "zav-side/base.png"
+  },
+  {
+   "name": "zav-side-new",
+   "build": "origin/gpu/0102-sealight-pair-new",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "out": "zav-side/new.png"
+  },
+  {
+   "name": "bel54-base",
+   "build": "origin/gpu/0102-sealight-pair-base",
+   "route": "beliche?pose=.94,1.3",
+   "clock": "2026-12-31T12:00",
+   "at": -1.5,
+   "out": "bel54/base.png",
+   "size": "1280x720",
+   "dpr": 1
+  },
+  {
+   "name": "bel54-new",
+   "build": "origin/gpu/0102-sealight-pair-new",
+   "route": "beliche?pose=.94,1.3",
+   "clock": "2026-12-31T12:00",
+   "at": -1.5,
+   "out": "bel54/new.png",
+   "size": "1280x720",
+   "dpr": 1
+  }
+ ]
+}

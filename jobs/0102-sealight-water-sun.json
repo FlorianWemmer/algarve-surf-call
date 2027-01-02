@@ -1,0 +1,63 @@
+{
+ "note": "One water, pairs: against the sun, and from straight above in the afternoon",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 600,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-pair-base",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-pair-new",
+   "keep": true
+  },
+  {
+   "name": "bel-sun-base",
+   "build": "origin/gpu/0102-sealight-pair-base",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "at": -1.5,
+   "out": "bel-sun/base.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "bel-sun-new",
+   "build": "origin/gpu/0102-sealight-pair-new",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "at": -1.5,
+   "out": "bel-sun/new.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "arr83-base",
+   "build": "origin/gpu/0102-sealight-pair-base",
+   "route": "arrifana?h=16&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "out": "arr83/base.png",
+   "size": "1280x720",
+   "dpr": 1
+  },
+  {
+   "name": "arr83-new",
+   "build": "origin/gpu/0102-sealight-pair-new",
+   "route": "arrifana?h=16&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "out": "arr83/new.png",
+   "size": "1280x720",
+   "dpr": 1
+  }
+ ]
+}

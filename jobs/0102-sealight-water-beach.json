@@ -1,0 +1,63 @@
+{
+ "note": "One water, pairs: open sea from the beach",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 600,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-pair-base",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-pair-new",
+   "keep": true
+  },
+  {
+   "name": "arr-beach-base",
+   "build": "origin/gpu/0102-sealight-pair-base",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.5,
+   "out": "arr-beach/base.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "arr-beach-new",
+   "build": "origin/gpu/0102-sealight-pair-new",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.5,
+   "out": "arr-beach/new.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "meia-beach-base",
+   "build": "origin/gpu/0102-sealight-pair-base",
+   "route": "meia-praia?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": -1.5,
+   "out": "meia-beach/base.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "meia-beach-new",
+   "build": "origin/gpu/0102-sealight-pair-new",
+   "route": "meia-praia?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": -1.5,
+   "out": "meia-beach/new.png",
+   "size": "1440x900",
+   "dpr": 1
+  }
+ ]
+}
