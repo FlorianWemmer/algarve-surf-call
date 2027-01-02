@@ -1,0 +1,48 @@
+{
+ "note": "What the white ledge at Amado is",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate-red",
+   "build": "a5f14d2a251de00d54d45f029a65b32dfee27c2a",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "translate-b",
+   "build": "1fc90451dc38c8117ca24d428642b1341b472902",
+   "keep": true
+  },
+  {
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 1.98,
+   "name": "with",
+   "build": "1fc90451dc38c8117ca24d428642b1341b472902",
+   "out": "with.png"
+  },
+  {
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 1.98,
+   "name": "bare",
+   "build": "1fc90451dc38c8117ca24d428642b1341b472902",
+   "out": "bare.png",
+   "hide": "heap"
+  },
+  {
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 1.98,
+   "name": "red",
+   "build": "a5f14d2a251de00d54d45f029a65b32dfee27c2a",
+   "out": "red.png"
+  }
+ ]
+}
