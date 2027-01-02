@@ -7,5 +7,6 @@
  "result": "2/2 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-next6 ok, gpu/0102-white-pair6 ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "14a61d8eb7b0e8a89d0044ec5937ef951344ee6a"
 }

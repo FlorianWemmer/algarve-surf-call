@@ -7,5 +7,6 @@
  "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s; check: gpu/0102-smooth-cells NOT ok",
  "failed": null,
  "parts": 30,
- "uploaded": false
+ "uploaded": true,
+ "commit": "550f132e3279c756404f4bbb7d0b00452d2147bc"
 }

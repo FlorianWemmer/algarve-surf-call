@@ -7,5 +7,6 @@
  "result": "check: gpu/0102-smooth-cells ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "21c65a9efa8b8902b177bbae55296cc02e900f07"
 }
