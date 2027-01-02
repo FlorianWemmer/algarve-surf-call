@@ -1,0 +1,14 @@
+{
+ "defaults": {"build": "origin/gpu/0102-meas", "size": "390x844", "dpr": 2, "raw": "only"},
+ "jobs": [
+  {"name": "film-arrifana", "route": "arrifana?film=1", "clock": "2026-12-31T11:00", "film": {"frames": 300, "step": 100, "keep": true}, "timeout": 600, "out": "film/arrifana.png"},
+  {"name": "ride-turn1", "route": "zavial-beach?film=1&ride=1&turn=1", "clock": "2026-12-31T11:00", "film": {"frames": 120, "step": 35, "keep": true}, "timeout": 600, "out": "film/zavial-turn1.png"},
+  {"name": "ride-turn37", "route": "zavial-beach?film=1&ride=1&turn=37", "clock": "2026-12-31T11:00", "film": {"frames": 120, "step": 35, "keep": true}, "timeout": 600, "out": "film/zavial-turn37.png"},
+  {"name": "pose", "route": "zavial-point?h=15&pose=1.45,1.6", "clock": "2027-01-01T15:00", "at": -0.5, "out": "pose/zavial-point.png"},
+  {"name": "parts", "route": "zavial-point?h=15&parts=1", "clock": "2027-01-01T15:00", "at": -0.5, "frames": 2, "step": 400, "out": "parts/zavial-point.png"},
+  {"name": "parts-close", "route": "zavial-point?h=15&parts=1", "clock": "2027-01-01T15:00", "at": -0.5, "size": "1280x720", "dpr": 1, "frames": 2, "step": 400, "out": "parts/zavial-close.png"},
+  {"name": "plain", "build": ["9b8b77846e242c6b791252fd85272135b7f7eea7", "origin/gpu/0102-meas"], "route": "zavial-point?h=15", "clock": "2027-01-01T15:00", "at": -0.5, "frames": 2, "step": 400, "out": "plain/zavial-point.png"},
+  {"name": "plain-close", "build": ["9b8b77846e242c6b791252fd85272135b7f7eea7", "origin/gpu/0102-meas"], "route": "zavial-point?h=15", "clock": "2027-01-01T15:00", "at": -0.5, "size": "1280x720", "dpr": 1, "frames": 2, "step": 400, "out": "plain/zavial-close.png"}
+ ],
+ "note": "Measurement hooks on today's page: film, ride, turn, pose, parts"
+}
