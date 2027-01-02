@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:49:33Z",
+ "beat": "2027-01-02T00:50:13Z",
  "free_gb": 130,
- "gpu_now": 56,
- "gpu_10min": 53,
+ "gpu_now": 57,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
-  {
-   "id": "000-2335-peel-sections-gate",
-   "since": "2027-01-02T00:35:58Z",
-   "stage": "commit",
-   "done": 66,
-   "total": 66,
-   "large": true,
-   "exclusive": false
-  },
   {
    "id": "000-0-1-0048-foamlook-k",
    "since": "2027-01-02T00:38:14Z",
@@ -30,7 +21,7 @@
    "id": "000-0-1-0042-early-gd",
    "since": "2027-01-02T00:47:31Z",
    "stage": "pictures",
-   "done": 71,
+   "done": 92,
    "total": 92,
    "large": true,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "000-0-1-0042-lip-young-end",
    "since": "2027-01-02T00:47:37Z",
    "stage": "pictures",
-   "done": 18,
+   "done": 43,
    "total": 43,
    "large": false,
    "exclusive": false
@@ -57,12 +48,27 @@
    "id": "000-0-1-0050-field-rhythm2",
    "since": "2027-01-02T00:48:36Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 14,
    "total": 87,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-0052-foamlook-c4",
+   "since": "2027-01-02T00:50:06Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 64,
    "large": true,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-2335-peel-sections-gate",
+   "up": 4,
+   "parts": 60
+  }
+ ],
  "upload_trouble": null
 }
