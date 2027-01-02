@@ -774,6 +774,28 @@ for(const fine of [false,true]) {
   assert.ok(blocks(4,false)>0);
   assert.equal(blocks(4,true),0);
   assert.equal(blocks(1,false),0);
+  const toe=(cliff,road,y)=>{
+    const xyz=[0,y,0, 0,y,16, 16,y,0], tri=[0,1,2];
+    complete(page.scree(xyz,tri,fine,1,()=>road,()=>cliff));
+    return (tri.length-3)/3;
+  };
+  // A broad, flat toe catches small stones beyond the single parent
+  // boulder (32 faces) and its one or three 12-face companions.
+  assert.ok(toe(true,false,2.5)>32+(fine ? 3 : 1)*12);
+  assert.ok(!toe(false,false,2.5) && !toe(true,true,2.5) && !toe(true,false,1));
+
+  // A measured reef may gain texture, never a new footprint or summit.
+  const reef=(peak,y)=>{
+    const xyz=[0,y,0, 0,y,6, 6,y,0], tri=[0,1,2];
+    page.reefBlocks(xyz,tri,0,peak,1,fine,()=>.2);
+    for(let i=9;i<xyz.length;i+=3) {
+      const [x,h,z]=xyz.slice(i,i+3);
+      assert.ok(x>=0 && z>=0 && x+z<=6 && h<=peak);
+    }
+    return tri.length>3;
+  };
+  assert.ok(reef(1,0));
+  assert.ok(!reef(0,0) && !reef(4,3));
 }
 // Hillside properties still get wall fixtures, but a road rules out the terrace.
 {
