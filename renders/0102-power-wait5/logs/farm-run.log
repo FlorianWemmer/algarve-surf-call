@@ -1,0 +1,68 @@
+[20:20:39] 22 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-wait5
+[20:20:39] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:20:39] start tnow (translate 61f18ff3a2c7)
+[20:20:39] start twait (translate 992a5c3ffe85)
+[20:21:08] tnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:21:08] start ca-now (render 61f18ff3a2c7)
+[20:21:08] start cf-now (render 61f18ff3a2c7)
+[20:21:08] start bo-now (render 61f18ff3a2c7)
+[20:21:08] twait: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:21:11] start bf-now (render 61f18ff3a2c7)
+[20:21:12] start te-now (render 61f18ff3a2c7)
+[20:21:22] not yet: bo-now lacks a shader of the guess, taken again
+[20:21:22] start ca-wait (render 992a5c3ffe85)
+[20:21:22] twait: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:21:22] not yet: cf-now lacks a shader of the guess, taken again
+[20:21:22] start cf-wait (render 992a5c3ffe85)
+[20:21:22] not yet: ca-now lacks a shader of the guess, taken again
+[20:21:22] start bo-wait (render 992a5c3ffe85)
+[20:21:23] tnow: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:21:27] taken bf-now 15.3s, counts when the translation has its 43 programs
+[20:21:28] taken te-now 15.5s, counts when the translation has its 43 programs
+[20:21:31] taken ca-wait 9.4s, counts when the translation has its 44 programs
+[20:21:31] taken cf-wait 8.9s, counts when the translation has its 44 programs
+[20:21:32] start bo-now (render 61f18ff3a2c7)
+[20:21:32] taken bo-wait 9.5s, counts when the translation has its 44 programs
+[20:21:34] done twait 26.8s (1/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:21:34] done ca-wait 9.4s (2/22)
+[20:21:34] done cf-wait 8.9s (3/22)
+[20:21:34] done bo-wait 9.5s (4/22)
+[20:21:34] 992a5c3ffe85: 3 pictures of the guess count
+[20:21:34] done tnow 27.4s (5/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:21:34] done bf-now 15.3s (6/22)
+[20:21:34] done te-now 15.5s (7/22)
+[20:21:34] 61f18ff3a2c7: 2 pictures of the guess count
+[20:21:35] start bf-wait (render 992a5c3ffe85)
+[20:21:36] start te-wait (render 992a5c3ffe85)
+[20:21:39] taken bo-now 7.4s, counts when the translation has its 43 programs
+[20:21:39] done bo-now 7.4s (8/22)
+[20:21:39] 61f18ff3a2c7: 1 pictures of the guess count
+[20:21:39] start tf-now (render 61f18ff3a2c7)
+[20:21:41] start ca-now (render 61f18ff3a2c7)
+[20:21:41] done tf-now 2.1s (9/22)
+[20:21:41] start tf-wait (render 992a5c3ffe85)
+[20:21:44] done tf-wait 3s (10/22)
+[20:21:45] done bf-wait 9.9s (11/22)
+[20:21:45] start cf-now (render 61f18ff3a2c7)
+[20:21:46] start zd-wait (render 992a5c3ffe85)
+[20:21:47] done te-wait 11s (12/22)
+[20:21:47] start zf-now (render 61f18ff3a2c7)
+[20:21:49] done zf-now 2.1s (13/22)
+[20:21:49] start zf-wait (render 992a5c3ffe85)
+[20:21:49] done ca-now 8.5s (14/22)
+[20:21:49] start ar-now (render 61f18ff3a2c7)
+[20:21:51] done zf-wait 1.9s (15/22)
+[20:21:51] start ar-wait (render 992a5c3ffe85)
+[20:21:51] done ar-now 2.1s (16/22)
+[20:21:51] start to-now (render 61f18ff3a2c7)
+[20:21:53] done cf-now 7.3s (17/22)
+[20:21:53] start to-wait (render 992a5c3ffe85)
+[20:21:53] done ar-wait 2.2s (18/22)
+[20:21:54] done zd-wait 8.1s (19/22)
+[20:21:54] start zd-now (render 61f18ff3a2c7)
+[20:21:54] done to-now 2.7s (20/22)
+[20:21:55] done to-wait 2.5s (21/22)
+[20:22:00] done zd-now 5.9s (22/22)
+[20:22:03] metrics.js: 20 pictures in 2.51 s: /Users/flo/surf-gpu-work/out/0102-power-wait5/metrics.json
+[20:22:05] sheet.js: sheets in 1.6 s
+[20:22:05] 22 of 22 ok in 86 s: /Users/flo/surf-gpu-work/out/0102-power-wait5/results.json
