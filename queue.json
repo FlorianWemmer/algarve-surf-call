@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T11:09:30Z",
- "disk_free_gb": 104,
+ "updated": "2027-01-02T11:10:06Z",
+ "disk_free_gb": 106,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T11:09:30Z",
-   "free_gb": 104,
-   "gpu_now": 47,
+   "beat": "2027-01-02T11:10:06Z",
+   "free_gb": 106,
+   "gpu_now": 55,
    "gpu_10min": 48,
    "hold": "PAUSE: update of the kit and farm.py"
   }
@@ -18,7 +18,7 @@
    "id": "0102-lip-slab1",
    "since": "2027-01-02T11:06:45Z",
    "stage": "pictures",
-   "done": 61,
+   "done": 62,
    "total": 62,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-wedge-check-crater",
    "since": "2027-01-02T11:06:48Z",
    "stage": "pictures",
-   "done": 28,
+   "done": 74,
    "total": 104,
    "large": true,
    "exclusive": false,
@@ -43,21 +43,24 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-try4",
-   "since": "2027-01-02T11:07:10Z",
-   "stage": "commit",
-   "done": 24,
-   "total": 24,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T11:09:40Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 150,
+   "ok": 24,
+   "total": 24,
+   "result": "24/24 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": true,
+   "commit": "1969848f2c26277679da3e3da62516931c42c7e3",
+   "id": "0102-foam-try4"
+  },
   {
    "at": "2027-01-02T11:06:45Z",
    "worker": "mac-metal-ae13",
@@ -564,19 +567,6 @@
    "uploaded": true,
    "commit": "4e158dc8399a2e8c25490c82d5be40fe77f8a494",
    "id": "000-0-0-014550-xl-aerial-foot"
-  },
-  {
-   "at": "2027-01-02T01:42:24Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 61,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "aed4f32ff4ba1688ac4c55dbf378b8e8e45c91a2",
-   "id": "000-0-0-014114-xl-shoulder-rise-main"
   }
  ]
 }
