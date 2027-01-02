@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:07:11Z",
+ "updated": "2027-01-02T00:07:54Z",
  "disk_free_gb": 147,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:07:11Z",
+   "beat": "2027-01-02T00:07:54Z",
    "free_gb": 147,
-   "gpu_now": 43,
-   "gpu_10min": 49,
+   "gpu_now": 57,
+   "gpu_10min": 50,
    "hold": null
   }
  ],
@@ -17,20 +17,10 @@
   {
    "id": "000-0-1-2355-early-approach",
    "since": "2027-01-01T23:58:43Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 90,
    "total": 90,
    "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-2358-early-gather",
-   "since": "2027-01-02T00:01:55Z",
-   "stage": "shaders",
-   "done": 9,
-   "total": 9,
-   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
@@ -58,7 +48,7 @@
    "id": "000-2221-lcol-g",
    "since": "2027-01-02T00:05:09Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 24,
    "total": 94,
    "large": true,
    "exclusive": false,
@@ -73,20 +63,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-0001-tube-underdbg",
+   "since": "2027-01-02T00:07:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-0001-tube-underdbg",
-   "kind": "pictures",
-   "total": 4,
-   "pictures": 4,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-2227-foamlook-8",
    "kind": "pictures",
@@ -231,27 +220,21 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-0-1-2351-ride-films-after",
-   "up": 2,
-   "parts": 5,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-0-235600-xl-lip-colour-m",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-2357-cinema-eyes5",
-   "up": 0,
-   "parts": 10,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T00:07:27Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 331,
+   "ok": 7,
+   "total": 9,
+   "result": "7/9 ok, JOBS 6, adapter apple/metal-3",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 1,
+   "uploaded": true,
+   "commit": "ba4712ad502a6afadb93a7e3b494e86699358689",
+   "id": "000-0-1-2358-early-gather"
+  },
   {
    "at": "2027-01-02T00:05:54Z",
    "worker": "mac-metal-ae13",
@@ -287,7 +270,8 @@
    "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 23.5 s",
    "failed": null,
    "parts": 10,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c0633124f0bdc1bd1ca755bc26d07ce8ecdc1fc2",
    "id": "000-0-1-2357-cinema-eyes5"
   },
   {
@@ -299,7 +283,8 @@
    "result": "1/1 ok, JOBS 6, adapter ?/?",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "e21dc961819368f8c426c8954785c8b282e5b887",
    "id": "000-0-0-235600-xl-lip-colour-m"
   },
   {
@@ -350,7 +335,8 @@
    "result": "5/5 ok, JOBS 6, adapter apple/metal-3, render mean 47.0 s",
    "failed": null,
    "parts": 5,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "8a38bad2aa4f6a90f924ed8222cfa90663d4fd5f",
    "id": "000-0-1-2351-ride-films-after"
   },
   {
@@ -755,19 +741,6 @@
    "uploaded": true,
    "commit": "a4f2bb9f18470695b481c29a1af1fb5647db24ac",
    "id": "000-0-2258-aerial-v2"
-  },
-  {
-   "at": "2027-01-01T23:18:12Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 167,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "8da7b6cf2887988fb3ba2407322610044e49042f",
-   "id": "000-0-0-231500-xl-foamlook-c3m"
   }
  ]
 }
