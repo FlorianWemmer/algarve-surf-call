@@ -1,0 +1,107 @@
+{
+ "note": "Light through the crest: foot as on main, weighed by the eye's way across the crest",
+ "defaults": {
+  "build": "origin/gpu/0102-sealight-try7-meas",
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-try7-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-try7-37",
+   "keep": true
+  },
+  {
+   "name": "arrD-new",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "arrD/new.png",
+   "build": "origin/gpu/0102-sealight-try7-meas"
+  },
+  {
+   "name": "belD-new",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "belD/new.png",
+   "build": "origin/gpu/0102-sealight-try7-meas"
+  },
+  {
+   "name": "amaS-new",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "amaS/new.png",
+   "build": "origin/gpu/0102-sealight-try7-meas"
+  },
+  {
+   "name": "zavC-new",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "zavC/new.png",
+   "build": "origin/gpu/0102-sealight-try7-meas"
+  },
+  {
+   "name": "amaC-new",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "amaC/new.png",
+   "build": "origin/gpu/0102-sealight-try7-meas"
+  },
+  {
+   "name": "zav83-new",
+   "route": "zavial-point?h=15&pose=1.45,1.6",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -2,
+   "out": "zav83/new.png",
+   "build": "origin/gpu/0102-sealight-try7-meas"
+  },
+  {
+   "name": "bel54-new",
+   "route": "beliche?pose=.94,1.3",
+   "clock": "2026-12-31T12:00",
+   "size": "1280x720",
+   "at": -2,
+   "out": "bel54/new.png",
+   "build": "origin/gpu/0102-sealight-try7-meas"
+  },
+  {
+   "name": "arrC10-new",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "at": -1,
+   "out": "arrC10/new.png",
+   "zoom": "540,312,1,0",
+   "build": "origin/gpu/0102-sealight-try7-meas"
+  },
+  {
+   "name": "z37-new",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "film": {
+    "frames": 92,
+    "step": 35
+   },
+   "out": "z37/new.png",
+   "build": "origin/gpu/0102-sealight-try7-37"
+  }
+ ]
+}
