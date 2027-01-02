@@ -5,12 +5,12 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:37 | 157 GB | 48 %, 57 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:37 | 158 GB | 34 %, 53 % | working |
 
 ## Running (4)
 
-- **0102-smooth-fold7** 10 of 11, pictures, since 21:35, mac-metal-ae13
-- **0102-body-census2** 5 of 21, pictures, since 21:35, mac-metal-ae13
+- **0102-smooth-fold7** 11 of 11, checks, since 21:35, mac-metal-ae13
+- **0102-body-census2** 21 of 21, pictures, since 21:35, mac-metal-ae13
 - **0102-camera-film1** 0 of 25, pictures, since 21:36, mac-metal-ae13
 - **0102-veil-check22** 0 of 1, pictures, since 21:36, mac-metal-ae13
 
@@ -20,13 +20,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-strip-139: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-strip-139 | 01-02 21:36 | 2 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s | not yet |
+| 0102-strip-139 | 01-02 21:36 | 2 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s | numbers, pictures here |
 | 0102-veil-limit2 | 01-02 21:36 | 6 min | 23/23 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s | numbers, pictures here |
 | 0102-closeout-crest6 | 01-02 21:35 | 5 min | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 16.4 s | numbers, pictures here |
 | 0102-body-cut1 | 01-02 21:35 | 4 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 30.5 s | numbers, pictures here |
