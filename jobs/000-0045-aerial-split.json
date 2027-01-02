@@ -1,0 +1,400 @@
+{
+ "note": "Aerial lines on main f67ec76a: main vs main+sea-backs vs main+sea-backs+fix from above (pose trial branches), six place-hours, fc2 geometry. Raw only.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "keep": true
+  },
+  {
+   "name": "seabacks-top-zavial15",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "zavial-point?h=15&pose=1.45,1.6",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "seabacks/top/zavial15.png"
+  },
+  {
+   "name": "seabacks-mid-zavial15",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "zavial-point?h=15&pose=0.9,1.0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "seabacks/mid/zavial15.png"
+  },
+  {
+   "name": "seabacks-top-arrifana16",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "arrifana?h=16&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "seabacks/top/arrifana16.png"
+  },
+  {
+   "name": "seabacks-mid-arrifana16",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "arrifana?h=16&pose=0.9,1.0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "seabacks/mid/arrifana16.png"
+  },
+  {
+   "name": "seabacks-top-pruiva12",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "ponta-ruiva?h=12&pose=1.35,1.5",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "seabacks/top/pruiva12.png"
+  },
+  {
+   "name": "seabacks-mid-pruiva12",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "ponta-ruiva?h=12&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "seabacks/mid/pruiva12.png"
+  },
+  {
+   "name": "seabacks-top-amado16",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "amado?h=16&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "seabacks/top/amado16.png"
+  },
+  {
+   "name": "seabacks-mid-amado16",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "amado?h=16&pose=0.9,1.0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "seabacks/mid/amado16.png"
+  },
+  {
+   "name": "seabacks-top-arrifana12",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "arrifana?h=12&pose=1.25,1.3",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "seabacks/top/arrifana12.png"
+  },
+  {
+   "name": "seabacks-mid-arrifana12",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "arrifana?h=12&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "seabacks/mid/arrifana12.png"
+  },
+  {
+   "name": "seabacks-top-zavial12",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "zavial-point?h=12&pose=1.45,1.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "seabacks/top/zavial12.png"
+  },
+  {
+   "name": "seabacks-mid-zavial12",
+   "build": "origin/gpu/aerial-seabacks-main-pose",
+   "route": "zavial-point?h=12&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "seabacks/mid/zavial12.png"
+  },
+  {
+   "name": "base-top-zavial15",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "zavial-point?h=15&pose=1.45,1.6",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "base/top/zavial15.png"
+  },
+  {
+   "name": "base-mid-zavial15",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "zavial-point?h=15&pose=0.9,1.0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "base/mid/zavial15.png"
+  },
+  {
+   "name": "base-top-arrifana16",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "arrifana?h=16&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "base/top/arrifana16.png"
+  },
+  {
+   "name": "base-mid-arrifana16",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "arrifana?h=16&pose=0.9,1.0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "base/mid/arrifana16.png"
+  },
+  {
+   "name": "base-top-pruiva12",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "ponta-ruiva?h=12&pose=1.35,1.5",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "base/top/pruiva12.png"
+  },
+  {
+   "name": "base-mid-pruiva12",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "ponta-ruiva?h=12&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "base/mid/pruiva12.png"
+  },
+  {
+   "name": "base-top-amado16",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "amado?h=16&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "base/top/amado16.png"
+  },
+  {
+   "name": "base-mid-amado16",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "amado?h=16&pose=0.9,1.0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "base/mid/amado16.png"
+  },
+  {
+   "name": "base-top-arrifana12",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "arrifana?h=12&pose=1.25,1.3",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "base/top/arrifana12.png"
+  },
+  {
+   "name": "base-mid-arrifana12",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "arrifana?h=12&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "base/mid/arrifana12.png"
+  },
+  {
+   "name": "base-top-zavial12",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "zavial-point?h=12&pose=1.45,1.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "base/top/zavial12.png"
+  },
+  {
+   "name": "base-mid-zavial12",
+   "build": "origin/gpu/aerial-base-main-pose",
+   "route": "zavial-point?h=12&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "base/mid/zavial12.png"
+  },
+  {
+   "name": "fix-top-zavial15",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "zavial-point?h=15&pose=1.45,1.6",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "fix/top/zavial15.png"
+  },
+  {
+   "name": "fix-mid-zavial15",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "zavial-point?h=15&pose=0.9,1.0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "fix/mid/zavial15.png"
+  },
+  {
+   "name": "fix-top-arrifana16",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "arrifana?h=16&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "fix/top/arrifana16.png"
+  },
+  {
+   "name": "fix-mid-arrifana16",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "arrifana?h=16&pose=0.9,1.0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "fix/mid/arrifana16.png"
+  },
+  {
+   "name": "fix-top-pruiva12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "ponta-ruiva?h=12&pose=1.35,1.5",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fix/top/pruiva12.png"
+  },
+  {
+   "name": "fix-mid-pruiva12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "ponta-ruiva?h=12&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fix/mid/pruiva12.png"
+  },
+  {
+   "name": "fix-top-amado16",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "amado?h=16&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "fix/top/amado16.png"
+  },
+  {
+   "name": "fix-mid-amado16",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "amado?h=16&pose=0.9,1.0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "fix/mid/amado16.png"
+  },
+  {
+   "name": "fix-top-arrifana12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "arrifana?h=12&pose=1.25,1.3",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fix/top/arrifana12.png"
+  },
+  {
+   "name": "fix-mid-arrifana12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "arrifana?h=12&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fix/mid/arrifana12.png"
+  },
+  {
+   "name": "fix-top-zavial12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "zavial-point?h=12&pose=1.45,1.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fix/top/zavial12.png"
+  },
+  {
+   "name": "fix-mid-zavial12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "zavial-point?h=12&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fix/mid/zavial12.png"
+  },
+  {
+   "name": "fc2-top-zavial15",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "zavial-point?h=15&pose=1.45,1.6&fc=1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "fc2/top/zavial15.png"
+  },
+  {
+   "name": "fc2-mid-zavial15",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "zavial-point?h=15&pose=0.9,1.0&fc=1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "fc2/mid/zavial15.png"
+  },
+  {
+   "name": "fc2-top-arrifana16",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "arrifana?h=16&pose=1.25,1.3&fc=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "fc2/top/arrifana16.png"
+  },
+  {
+   "name": "fc2-mid-arrifana16",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "arrifana?h=16&pose=0.9,1.0&fc=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "fc2/mid/arrifana16.png"
+  },
+  {
+   "name": "fc2-top-pruiva12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "ponta-ruiva?h=12&pose=1.35,1.5&fc=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fc2/top/pruiva12.png"
+  },
+  {
+   "name": "fc2-mid-pruiva12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "ponta-ruiva?h=12&pose=0.9,1.0&fc=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fc2/mid/pruiva12.png"
+  },
+  {
+   "name": "fc2-top-amado16",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "amado?h=16&pose=1.25,1.3&fc=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "fc2/top/amado16.png"
+  },
+  {
+   "name": "fc2-mid-amado16",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "amado?h=16&pose=0.9,1.0&fc=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "fc2/mid/amado16.png"
+  },
+  {
+   "name": "fc2-top-arrifana12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "arrifana?h=12&pose=1.25,1.3&fc=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fc2/top/arrifana12.png"
+  },
+  {
+   "name": "fc2-mid-arrifana12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "arrifana?h=12&pose=0.9,1.0&fc=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fc2/mid/arrifana12.png"
+  },
+  {
+   "name": "fc2-top-zavial12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "zavial-point?h=12&pose=1.45,1.6&fc=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fc2/top/zavial12.png"
+  },
+  {
+   "name": "fc2-mid-zavial12",
+   "build": "origin/gpu/aerial-lines-main-pose",
+   "route": "zavial-point?h=12&pose=0.9,1.0&fc=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "fc2/mid/zavial12.png"
+  }
+ ]
+}
