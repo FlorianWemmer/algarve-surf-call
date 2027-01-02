@@ -2686,7 +2686,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
       }
       float contactIn(int c){ return step(1.e-3,texelFetch(metPlaces,ivec2(c,1),0).z); }
       // Where the contact of lip and water ends along the crest, seen from x, where acrossAt() stands: its height and place, its x, and how many
-      // metres x lies behind it, below 0 ahead of it. Far from an end 99, without contact -99. The end runs on between the columns: to where
+      // metres x lies behind it, below 0 ahead of it. Within a column behind it the height and place are those at x. Far from an end 99, without contact -99. The end runs on between the columns: to where
       // the lip's edge stands more than close above the water.
       vec4 cornerNear(float x,float close){
         int c=firstAcross+1, last=textureSize(metPlaces,0).x-1, on=-1, side=1, edge=int(floor(${sweptTip}*float(textureSize(sweptPlaces,0).y/2)));
@@ -2707,6 +2707,9 @@ function whitewater(T,uniforms,{rows,clumps}) {
           if(over>close){ end+=float(side)*(close-before)/(over-before); break; }
           end+=float(side); before=over;
         }
+        // Lip and water meet on a slant: between the last contact and the end it runs on as in the column before.
+        int from=clamp(on-side,0,last);
+        if(contactIn(from)>.5) meet+=(meet-texelFetch(metPlaces,ivec2(from,0),0).xy)*clamp(float(side)*(columnOf(x,float(last+1))-float(on)),-1.,float(side)*(end-float(on)));
         end=columnX(end,float(last+1))-.02*float(side);
         return vec4(meet,end,float(side)*(end-x));
       }
@@ -2800,7 +2803,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
             // Near the corner the curves of lip and floor, read between columns, miss each other, and white would hang from one to the other like
             // a curtain: both start in the contact. At the corner itself all lies flat in it.
             if(abs(corner.w)<50.){
-              if(!inside) at.xy+=(contactAt(corner.xy)-onSwept(lip ? met.x : met.y,0).xy)*(1.-smoothstep(0.,.3,abs(far)))*(1.-old);
+              if(!inside) at.xy+=(mix(corner.xy,contactAt(corner.xy),smoothstep(.05,.25,behind))-onSwept(lip ? met.x : met.y,0).xy)*(1.-smoothstep(0.,.3,abs(far)))*(1.-old);
               at.xy=mix(corner.xy,at.xy,begun);
             }
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
