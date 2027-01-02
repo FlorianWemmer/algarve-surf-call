@@ -1,0 +1,38 @@
+[20:02:37] 7 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-sealight-arredge11
+[20:02:37] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:02:37] start shaders-origin-gpu-0102-sealight-n11 (translate 3c9ff55b0c2c)
+[20:02:39] build 3c9ff55b0c2c (origin/gpu/0102-sealight-n11): page
+[20:02:42] shaders-origin-gpu-0102-sealight-n11: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:02:42] start see (render 3c9ff55b0c2c)
+[20:02:42] start thin (render 3c9ff55b0c2c)
+[20:02:42] start part (render 3c9ff55b0c2c)
+[20:02:42] start place (render 3c9ff55b0c2c)
+[20:02:42] start see9 (render 3c9ff55b0c2c)
+[20:02:52] not yet: see lacks a shader of the guess, taken again
+[20:02:52] not yet: part lacks a shader of the guess, taken again
+[20:02:52] not yet: see9 lacks a shader of the guess, taken again
+[20:02:53] not yet: place lacks a shader of the guess, taken again
+[20:02:53] not yet: thin lacks a shader of the guess, taken again
+[20:02:55] shaders-origin-gpu-0102-sealight-n11: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:03:04] start thin (render 3c9ff55b0c2c)
+[20:03:04] start place (render 3c9ff55b0c2c)
+[20:03:04] start see9 (render 3c9ff55b0c2c)
+[20:03:05] done shaders-origin-gpu-0102-sealight-n11 25.5s (1/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:03:11] taken thin 7s, counts when the translation has its 44 programs
+[20:03:11] done thin 7s (2/7)
+[20:03:11] 3c9ff55b0c2c: 1 pictures of the guess count
+[20:03:11] start thin9 (render 3c9ff55b0c2c)
+[20:03:11] taken see9 7.2s, counts when the translation has its 44 programs
+[20:03:11] done see9 7.2s (3/7)
+[20:03:11] 3c9ff55b0c2c: 1 pictures of the guess count
+[20:03:12] taken place 7.9s, counts when the translation has its 44 programs
+[20:03:12] done place 7.9s (4/7)
+[20:03:12] 3c9ff55b0c2c: 1 pictures of the guess count
+[20:03:13] start part (render 3c9ff55b0c2c)
+[20:03:13] done thin9 2.9s (5/7)
+[20:03:14] start see (render 3c9ff55b0c2c)
+[20:03:23] done part 10.1s (6/7)
+[20:03:25] done see 10.7s (7/7)
+[20:03:27] metrics.js: 6 pictures in 0.69 s: /Users/flo/surf-gpu-work/out/000-sealight-arredge11/metrics.json
+[20:03:30] sheet.js: sheets in 2.3 s
+[20:03:30] 7 of 7 ok in 54 s: /Users/flo/surf-gpu-work/out/000-sealight-arredge11/results.json

@@ -1,0 +1,2 @@
+7 pictures (3 MB) are on the machine that made them, in out/000-sealight-arredge11, and not on this branch: GitHub's size quota.
+`farm.py send 000-sealight-arredge11` there sends them up, as does "upload": true in a job file.
