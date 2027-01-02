@@ -4574,8 +4574,9 @@ void main(){
     float backLit=smoothstep(-.15,.25,-dot(n,sunDir))*mix(.5,max(0.,-dot(n,sunDir)),.4);
     bubblesRGB=sqrt(bubblesRGB*bubblesRGB+sceneTint[11].y*lipSun*backLit*frothThrough*sunLight*sunLight);
 #endif
-    // The lace floats on the water and throws a faint soft shade beside itself, as the sun comes in from the side.
-    c*=1.-.20*shaded*directSun*(1.-shade)*(1.-cover);
+    // The lace floats on the water and throws a faint soft shade beside itself, as the sun comes in from the side. Not on a face
+    // turned away from the sun.
+    c*=1.-.20*shaded*directSun*(1.-shade)*(1.-cover)*smoothstep(0.,.2,dot(rippleBase,sunDir));
     }
     c=mix(c,bubblesRGB,cover);
 #ifdef JET
