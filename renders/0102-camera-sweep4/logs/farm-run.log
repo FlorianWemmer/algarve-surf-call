@@ -1,0 +1,31 @@
+[20:53:48] 12 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-sweep4
+[20:53:48] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:53:50] build a000da10bc5d (origin/gpu/0102-camera-bench-a): page
+[20:53:50] start new-arrifana (render e1a691e754e4)
+[20:53:50] start new-arrifana-point (render e1a691e754e4)
+[20:53:50] start main-arrifana (render a000da10bc5d)
+[20:53:50] start main-arrifana-point (render a000da10bc5d)
+[20:53:50] start main-castelejo (render a000da10bc5d)
+[20:54:09] done main-castelejo 19.4s (1/12)
+[20:54:10] start new-castelejo (render e1a691e754e4)
+[20:54:10] done main-arrifana-point 20.4s (2/12)
+[20:54:11] start main-tonel (render a000da10bc5d)
+[20:54:13] done new-arrifana-point 23.8s (3/12)
+[20:54:13] start new-tonel (render e1a691e754e4)
+[20:54:24] done main-arrifana 34.2s (4/12)
+[20:54:24] start main-zavial-point (render a000da10bc5d)
+[20:54:30] done new-castelejo 20.2s (5/12)
+[20:54:30] start new-zavial-point (render e1a691e754e4)
+[20:54:31] done new-arrifana 41.4s (6/12)
+[20:54:31] start main-amado (render a000da10bc5d)
+[20:54:37] done main-tonel 26.3s (7/12)
+[20:54:37] start new-amado (render e1a691e754e4)
+[20:54:45] done main-zavial-point 20.8s (8/12)
+[20:54:52] done main-amado 20.7s (9/12)
+[20:54:57] done new-tonel 43.6s (10/12)
+[20:54:59] done new-zavial-point 28.9s (11/12)
+[20:55:01] done new-amado 24.4s (12/12)
+[20:55:11] metrics.js: 12 pictures in 3.55 s: /Users/flo/surf-gpu-work/out/0102-camera-sweep4/metrics.json
+[20:55:32] sheet.js: sheets in 20.3 s
+[20:55:32] films: every tenth frame kept, 36 removed
+[20:55:32] 12 of 12 ok in 105 s: /Users/flo/surf-gpu-work/out/0102-camera-sweep4/results.json

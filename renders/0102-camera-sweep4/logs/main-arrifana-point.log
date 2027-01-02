@@ -1,0 +1,7 @@
+{"id":2,"out":"/Users/flo/surf-gpu-work/out/0102-camera-sweep4/s/main-arrifana-point.png","route":"arrifana-point?h=11&sweep=3600","size":"390x844","when":"2026-12-31T11:00","mode":"gpu","built":true,"warm":true,"build_s":16.2,"frame_ms":10.96,"total_s":16.3,"adapter":{"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false,"features":27},"software":false,"chrome":"159.0.0.0","three":"cdn 0.172.0","at":0,"zoom":null,"hide":null,"film":{"frames":170,"step":40,"masks":true,"step_min":40,"step_max":40,"cuts":[27]},"frames":0,"font":"Instrument Sans","steady":true,"nowgsl":[],"lipat":{"left":0,"total":66.6,"face":1.28,"omega":0.515,"tide":-0.29,"people":4,"T":{"rides":685,"near":15},"rides":27,"cut":[]},"errors":[],"shared":1}
+2s LIPAT {"wave":95,"group":1.218,"shift":7.74,"c":3.98,"T":0.645,"face":1.28,"pitching":0.36559992267497016,"half":-3.12}
+9s LIPAT {"left":18,"total":66.6,"face":1.28,"omega":0.515,"tide":-0.29,"people":4,"T":{"rides":200,"near":7},"rides":9,"cut":[]}
+10s LIPAT {"left":13,"total":66.6,"face":1.28,"omega":0.515,"tide":-0.29,"people":4,"T":{"rides":400,"near":7},"rides":15,"cut":[]}
+11s LIPAT {"left":4,"total":66.6,"face":1.28,"omega":0.515,"tide":-0.29,"people":4,"T":{"rides":600,"near":15},"rides":24,"cut":[]}
+12s LIPAT {"left":0,"total":66.6,"face":1.28,"omega":0.515,"tide":-0.29,"people":4,"T":{"rides":685,"near":15},"rides":27,"cut":[]}
+12s LIPAT {"left":0,"total":66.6,"face":1.28,"omega":0.515,"tide":-0.29,"people":4,"T":{"rides":685,"near":15},"rides":27,"cut":[]}
