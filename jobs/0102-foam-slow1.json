@@ -1,0 +1,46 @@
+{
+ "note": "Heap: old froth slides more slowly",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 75,
+   "step": 40,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "aa49faf9603c631f631f525bd4f67c074638f21e",
+   "keep": true,
+   "name": "translate-slow"
+  },
+  {
+   "build": "aa49faf9603c631f631f525bd4f67c074638f21e",
+   "name": "slow-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 0.9,
+   "out": "slow/rocha.png"
+  },
+  {
+   "build": "aa49faf9603c631f631f525bd4f67c074638f21e",
+   "name": "slow-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 0.9,
+   "out": "slow/amado.png"
+  },
+  {
+   "build": "aa49faf9603c631f631f525bd4f67c074638f21e",
+   "name": "slow-amadohome",
+   "route": "amado?h=16&life=1",
+   "clock": "2026-12-31T16:30",
+   "at": 0.5,
+   "out": "slow/amadohome.png"
+  }
+ ]
+}
