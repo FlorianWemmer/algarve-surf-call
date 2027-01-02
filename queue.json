@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T21:17:10Z",
- "disk_free_gb": 159,
+ "updated": "2027-01-02T21:17:44Z",
+ "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:17:10Z",
-   "free_gb": 159,
-   "gpu_now": 76,
+   "beat": "2027-01-02T21:17:44Z",
+   "free_gb": 160,
+   "gpu_now": 25,
    "gpu_10min": 34,
    "hold": null
   }
@@ -45,21 +45,21 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-smooth-fold2",
-   "since": "2027-01-02T21:16:31Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 10,
+   "id": "0102-crater-check-4bffb861",
+   "since": "2027-01-02T21:17:00Z",
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-crater-check-4bffb861",
-   "since": "2027-01-02T21:17:00Z",
+   "id": "000-0102-strip-134",
+   "since": "2027-01-02T21:17:29Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 7,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -91,6 +91,20 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T21:17:31Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 60,
+   "ok": 10,
+   "total": 10,
+   "result": "10/10 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "7432a95d4aa4e21df45c4321c1b25b162d5a31fc",
+   "id": "0102-smooth-fold2"
+  },
   {
    "at": "2027-01-02T21:16:56Z",
    "worker": "mac-metal-ae13",
@@ -626,20 +640,6 @@
    "here": true,
    "commit": "dc195c001bcd7a7599cfc02c2d8e46c0080284cf",
    "id": "0102-veil-layer1"
-  },
-  {
-   "at": "2027-01-02T20:55:57Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 111,
-   "ok": 7,
-   "total": 7,
-   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 5.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "2663a00b781db852527cc9292b4a85d22f03c04e",
-   "id": "0102-veil-band3"
   }
  ]
 }
