@@ -1,0 +1,125 @@
+{
+ "note": "Height of the waves beside standing riders, as the page opens, 7 s at eight beaches",
+ "jobs": [
+  {
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "name": "arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "film": {
+    "frames": 14,
+    "step": 500,
+    "keep": true
+   },
+   "out": "arrifana.png"
+  },
+  {
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "name": "amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1440x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "film": {
+    "frames": 14,
+    "step": 500,
+    "keep": true
+   },
+   "out": "amado.png"
+  },
+  {
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "name": "zavial-point",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "film": {
+    "frames": 14,
+    "step": 500,
+    "keep": true
+   },
+   "out": "zavial-point.png"
+  },
+  {
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "name": "tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1440x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "film": {
+    "frames": 14,
+    "step": 500,
+    "keep": true
+   },
+   "out": "tonel.png"
+  },
+  {
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "name": "cordoama",
+   "route": "cordoama?h=9",
+   "clock": "2026-12-31T09:00",
+   "size": "1440x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "film": {
+    "frames": 14,
+    "step": 500,
+    "keep": true
+   },
+   "out": "cordoama.png"
+  },
+  {
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "name": "beliche",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "film": {
+    "frames": 14,
+    "step": 500,
+    "keep": true
+   },
+   "out": "beliche.png"
+  },
+  {
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "name": "meia-praia",
+   "route": "meia-praia?h=10",
+   "clock": "2027-01-01T10:00",
+   "size": "1440x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "film": {
+    "frames": 14,
+    "step": 500,
+    "keep": true
+   },
+   "out": "meia-praia.png"
+  },
+  {
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "name": "praia-da-rocha",
+   "route": "praia-da-rocha?h=12",
+   "clock": "2027-01-01T12:00",
+   "size": "1440x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "film": {
+    "frames": 14,
+    "step": 500,
+    "keep": true
+   },
+   "out": "praia-da-rocha.png"
+  }
+ ]
+}
