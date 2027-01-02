@@ -1,0 +1,17 @@
+[22:18:50] 2 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-148
+[22:18:50] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:18:50] start tl (translate 591ae4fc9290)
+[22:18:51] build 591ae4fc9290 (origin/gpu/0102-one-strip-lanes): page
+[22:18:56] tl: pictures go on with a guess of 34 programs, each is checked against the translation
+[22:18:56] start lanes (render 591ae4fc9290)
+[22:19:04] tl: pictures go on with a guess of 66 programs, each is checked against the translation
+[22:19:04] not yet: lanes lacks a shader of the guess, taken again
+[22:19:04] start lanes (render 591ae4fc9290)
+[22:19:11] taken lanes 6.2s, counts when the translation has its 45 programs
+[22:19:13] done tl 21.5s (1/2) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:19:13] done lanes 6.2s (2/2)
+[22:19:13] 591ae4fc9290: 1 pictures of the guess count
+[22:19:13] metrics.js: 1 pictures in 0.26 s: /Users/flo/surf-gpu-work/out/000-0102-strip-148/metrics.json
+[22:19:14] sheet.js: sheets in 0.8 s
+[22:19:15] lossless.js: 2 pictures (0 as differences) 1.7 -> 0.3 MB (17.1 %), pixels checked, in 0.2 s
+[22:19:15] 2 of 2 ok in 25 s: /Users/flo/surf-gpu-work/out/000-0102-strip-148/results.json
