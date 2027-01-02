@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T20:14:51Z",
- "disk_free_gb": 166,
+ "updated": "2027-01-02T20:15:26Z",
+ "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:14:51Z",
-   "free_gb": 166,
-   "gpu_now": 26,
-   "gpu_10min": 29,
+   "beat": "2027-01-02T20:15:26Z",
+   "free_gb": 165,
+   "gpu_now": 44,
+   "gpu_10min": 30,
    "hold": null
   }
  ],
@@ -20,16 +20,6 @@
    "stage": "checks",
    "done": 1,
    "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-power-wait1",
-   "since": "2027-01-02T20:13:45Z",
-   "stage": "shaders",
-   "done": 10,
-   "total": 10,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,7 +38,7 @@
    "id": "0102-lip-edge15",
    "since": "2027-01-02T20:14:08Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 16,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -80,6 +70,20 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:14:59Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 75,
+   "ok": 10,
+   "total": 10,
+   "result": "10/10 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "db2c49947b26d54c4e9396f54b442fe302455c89",
+   "id": "0102-power-wait1"
+  },
   {
    "at": "2027-01-02T20:13:50Z",
    "worker": "mac-metal-ae13",
@@ -622,20 +626,6 @@
    "here": true,
    "commit": "b555cb88c3c4289a68a3f6984b0b0faf21216116",
    "id": "0102-veil-band1"
-  },
-  {
-   "at": "2027-01-02T19:52:45Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 108,
-   "ok": 24,
-   "total": 24,
-   "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 6.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "727e19dbd23fe7a1340ad08e5ed42dc15ceda181",
-   "id": "0102-crater-corner"
   }
  ]
 }
