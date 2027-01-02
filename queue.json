@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T19:07:52Z",
+ "updated": "2027-01-02T19:08:26Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:07:52Z",
+   "beat": "2027-01-02T19:08:26Z",
    "free_gb": 167,
-   "gpu_now": 39,
-   "gpu_10min": 29,
+   "gpu_now": 10,
+   "gpu_10min": 30,
    "hold": null
   }
  ],
@@ -28,18 +28,8 @@
    "id": "0102-sealight-ama16",
    "since": "2027-01-02T19:06:55Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 9,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-smooth-rim2",
-   "since": "2027-01-02T19:06:55Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 10,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,7 +38,7 @@
    "id": "0102-strip-113",
    "since": "2027-01-02T19:06:58Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 7,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -76,10 +66,41 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-white-mapcheck1",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-smooth-rim2",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T19:08:26Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 92,
+   "ok": 10,
+   "total": 10,
+   "result": "10/10 ok, JOBS 5, adapter apple/metal-3, render mean 10.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "here": true,
+   "id": "0102-smooth-rim2"
+  },
   {
    "at": "2027-01-02T19:06:56Z",
    "worker": "mac-metal-ae13",
@@ -624,20 +645,6 @@
    "here": true,
    "commit": "db680ebe0ef1ec205f15a9b1a08a472afadee09b",
    "id": "000-0102-strip-106"
-  },
-  {
-   "at": "2027-01-02T18:43:42Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 199,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "f7fd95eadad5a44c400dcede7d9a66d7ca15ff8d",
-   "id": "0102-veil-map7"
   }
  ]
 }
