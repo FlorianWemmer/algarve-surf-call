@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:11:21Z",
- "beat": "2027-01-02T11:12:35Z",
- "free_gb": 120,
- "gpu_now": 71,
- "gpu_10min": 66,
+ "beat": "2027-01-02T11:13:10Z",
+ "free_gb": 123,
+ "gpu_now": 67,
+ "gpu_10min": 64,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-sealight-try3",
    "since": "2027-01-02T11:11:23Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 16,
    "total": 63,
    "large": true,
    "exclusive": false
@@ -29,7 +29,7 @@
   {
    "id": "0102-ship-a-check",
    "since": "2027-01-02T11:11:23Z",
-   "stage": "pictures",
+   "stage": "checks",
    "done": 1,
    "total": 1,
    "large": false,
@@ -39,7 +39,7 @@
    "id": "0102-ship-a-gate",
    "since": "2027-01-02T11:11:23Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 31,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -52,5 +52,5 @@
    "parts": 34
   }
  ],
- "upload_trouble": "git var: Committer identity unknown *** Please tell me who you are. Run git config --global user.email \"you@example.com\" git config --global user.name \"Your Name\" to set your account's default identit"
+ "upload_trouble": null
 }
