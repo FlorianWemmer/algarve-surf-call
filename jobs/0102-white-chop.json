@@ -1,0 +1,75 @@
+{
+ "note": "The dark strip between landing white and the lip's foot: does it come from two different chops",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "keep": true,
+   "name": "translate-now"
+  },
+  {
+   "type": "translate",
+   "build": "5e0369c9c4143280b409ce2d07eb00e529667a4b",
+   "keep": true,
+   "name": "translate-chop"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "name": "now-w22",
+   "out": "now/w22.png"
+  },
+  {
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "name": "now-amado",
+   "out": "now/amado.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "5e0369c9c4143280b409ce2d07eb00e529667a4b",
+   "name": "chop-w22",
+   "out": "chop/w22.png"
+  },
+  {
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "5e0369c9c4143280b409ce2d07eb00e529667a4b",
+   "name": "chop-amado",
+   "out": "chop/amado.png"
+  }
+ ]
+}
