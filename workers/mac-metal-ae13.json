@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:21:14Z",
+ "beat": "2027-01-02T21:21:52Z",
  "free_gb": 159,
- "gpu_now": 99,
- "gpu_10min": 47,
+ "gpu_now": 95,
+ "gpu_10min": 51,
  "hold": null,
  "running": [
   {
    "id": "0102-smooth-fold3",
    "since": "2027-01-02T21:18:17Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 2,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-camera-trial2",
    "since": "2027-01-02T21:18:17Z",
    "stage": "pictures",
-   "done": 24,
+   "done": 29,
    "total": 31,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-crater-rim7",
    "since": "2027-01-02T21:18:30Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 4,
    "total": 7,
    "large": false,
    "exclusive": false
@@ -38,18 +38,9 @@
   {
    "id": "0102-white-check11",
    "since": "2027-01-02T21:19:41Z",
-   "stage": "checks",
+   "stage": "commit",
    "done": 1,
    "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-135",
-   "since": "2027-01-02T21:20:40Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 4,
    "large": false,
    "exclusive": false
   }
