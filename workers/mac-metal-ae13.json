@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:16:31Z",
- "free_gb": 160,
- "gpu_now": 77,
- "gpu_10min": 35,
+ "beat": "2027-01-02T21:17:10Z",
+ "free_gb": 159,
+ "gpu_now": 76,
+ "gpu_10min": 34,
  "hold": null,
  "running": [
   {
@@ -14,24 +14,6 @@
    "stage": "shaders",
    "done": 31,
    "total": 31,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-final1",
-   "since": "2027-01-02T21:13:23Z",
-   "stage": "pictures",
-   "done": 28,
-   "total": 28,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-133",
-   "since": "2027-01-02T21:14:52Z",
-   "stage": "shaders",
-   "done": 10,
-   "total": 10,
    "large": false,
    "exclusive": false
   },
@@ -47,18 +29,27 @@
   {
    "id": "0102-white-check10",
    "since": "2027-01-02T21:16:31Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 0,
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-smooth-fold2",
    "since": "2027-01-02T21:16:31Z",
-   "stage": "prepare",
+   "stage": "pictures",
+   "done": 6,
+   "total": 10,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-check-4bffb861",
+   "since": "2027-01-02T21:17:00Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 9,
+   "total": 1,
    "large": false,
    "exclusive": false
   }
