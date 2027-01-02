@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:42:16Z",
- "free_gb": 182,
- "gpu_now": 39,
+ "beat": "2027-01-02T12:42:53Z",
+ "free_gb": 183,
+ "gpu_now": 55,
  "gpu_10min": 57,
  "hold": null,
  "running": [
@@ -30,7 +30,7 @@
    "id": "0102-critic-air",
    "since": "2027-01-02T12:39:54Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 16,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-critic-home",
    "since": "2027-01-02T12:39:54Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 4,
    "total": 17,
    "large": false,
    "exclusive": false
