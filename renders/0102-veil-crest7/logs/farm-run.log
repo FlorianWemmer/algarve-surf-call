@@ -1,0 +1,65 @@
+[20:08:32] 14 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest7
+[20:08:32] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:08:32] start translate-g (translate 6eb8847bb5e1)
+[20:08:33] build 6eb8847bb5e1 (6eb8847bb5e1814d6aaf50fe44774505bad8548c): page
+[20:08:34] translate-g: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:08:34] start g-meia1 (render 6eb8847bb5e1)
+[20:08:34] start g-meia2 (render 6eb8847bb5e1)
+[20:08:34] start g-meia4 (render 6eb8847bb5e1)
+[20:08:34] start g-luz2 (render 6eb8847bb5e1)
+[20:08:34] start g-luz4 (render 6eb8847bb5e1)
+[20:08:38] not yet: g-meia4 lacks a shader of the guess, taken again
+[20:08:38] not yet: g-meia2 lacks a shader of the guess, taken again
+[20:08:38] not yet: g-luz2 lacks a shader of the guess, taken again
+[20:08:38] not yet: g-meia1 lacks a shader of the guess, taken again
+[20:08:38] not yet: g-luz4 lacks a shader of the guess, taken again
+[20:08:47] translate-g: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:08:47] start g-luz4 (render 6eb8847bb5e1)
+[20:08:47] start g-meia1 (render 6eb8847bb5e1)
+[20:08:47] start g-luz2 (render 6eb8847bb5e1)
+[20:08:47] start g-meia2 (render 6eb8847bb5e1)
+[20:08:47] start g-meia4 (render 6eb8847bb5e1)
+[20:08:55] taken g-meia1 8.2s, counts when the translation has its 44 programs
+[20:08:55] start g-salema05 (render 6eb8847bb5e1)
+[20:08:55] taken g-meia2 8.3s, counts when the translation has its 44 programs
+[20:08:55] start g-mos2 (render 6eb8847bb5e1)
+[20:08:55] taken g-luz4 8.4s, counts when the translation has its 44 programs
+[20:08:55] start g-bordeira4 (render 6eb8847bb5e1)
+[20:08:56] taken g-luz2 8.8s, counts when the translation has its 44 programs
+[20:08:56] start g-arr (render 6eb8847bb5e1)
+[20:08:56] taken g-meia4 9.3s, counts when the translation has its 44 programs
+[20:08:56] start g-salema15 (render 6eb8847bb5e1)
+[20:08:57] taken g-mos2 2s, counts when the translation has its 44 programs
+[20:08:57] start g-cor3.7 (render 6eb8847bb5e1)
+[20:08:57] taken g-bordeira4 2s, counts when the translation has its 43 programs
+[20:08:57] start g-cor4.15 (render 6eb8847bb5e1)
+[20:08:57] taken g-salema05 2.3s, counts when the translation has its 44 programs
+[20:08:57] start g-cor4.6 (render 6eb8847bb5e1)
+[20:08:59] taken g-salema15 2.7s, counts when the translation has its 44 programs
+[20:08:59] done translate-g 26.3s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:08:59] done g-meia1 8.2s (2/14)
+[20:08:59] done g-meia2 8.3s (3/14)
+[20:08:59] done g-luz4 8.4s (4/14)
+[20:08:59] done g-luz2 8.8s (5/14)
+[20:08:59] done g-meia4 9.3s (6/14)
+[20:08:59] done g-mos2 2s (7/14)
+[20:08:59] done g-bordeira4 2s (8/14)
+[20:08:59] done g-salema05 2.3s (9/14)
+[20:08:59] done g-salema15 2.7s (10/14)
+[20:08:59] 6eb8847bb5e1: 9 pictures of the guess count
+[20:09:00] taken g-arr 4.5s, counts when the translation has its 44 programs
+[20:09:00] done g-arr 4.5s (11/14)
+[20:09:00] 6eb8847bb5e1: 1 pictures of the guess count
+[20:09:04] taken g-cor3.7 6.4s, counts when the translation has its 45 programs
+[20:09:04] done g-cor3.7 6.4s (12/14)
+[20:09:04] 6eb8847bb5e1: 1 pictures of the guess count
+[20:09:04] taken g-cor4.6 6.4s, counts when the translation has its 45 programs
+[20:09:04] done g-cor4.6 6.4s (13/14)
+[20:09:04] 6eb8847bb5e1: 1 pictures of the guess count
+[20:09:04] taken g-cor4.15 6.9s, counts when the translation has its 45 programs
+[20:09:04] done g-cor4.15 6.9s (14/14)
+[20:09:04] 6eb8847bb5e1: 1 pictures of the guess count
+[20:09:05] metrics.js: 13 pictures in 0.38 s: /Users/flo/surf-gpu-work/out/0102-veil-crest7/metrics.json
+[20:09:06] sheet.js: sheets in 0.9 s
+[20:09:06] lossless.js: 2 pictures (0 as differences) 3.1 -> 1.2 MB (39.1 %), pixels checked, in 0.2 s
+[20:09:06] 14 of 14 ok in 34 s: /Users/flo/surf-gpu-work/out/0102-veil-crest7/results.json
