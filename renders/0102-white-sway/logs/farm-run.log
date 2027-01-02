@@ -1,0 +1,53 @@
+[21:13:14] 12 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-sway
+[21:13:14] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:13:14] start translate-closed (translate cdf4c5e90a46)
+[21:13:14] start translate-sway (translate 72d0ad001466)
+[21:13:15] build 72d0ad001466 (72d0ad001466ceef0181dda8a3ea8b905c0a9796): page
+[21:13:16] translate-closed: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:13:16] start closed-ton (render cdf4c5e90a46)
+[21:13:16] start closed-zav (render cdf4c5e90a46)
+[21:13:16] translate-sway: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:13:16] start sway-ton (render 72d0ad001466)
+[21:13:16] start sway-zav (render 72d0ad001466)
+[21:13:16] start sway-carr (render 72d0ad001466)
+[21:13:31] translate-closed: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:13:32] not yet: closed-ton lacks a shader of the guess, taken again
+[21:13:32] not yet: closed-zav lacks a shader of the guess, taken again
+[21:13:32] start closed-ton (render cdf4c5e90a46)
+[21:13:32] not yet: sway-carr lacks a shader of the guess, taken again
+[21:13:33] not yet: sway-ton lacks a shader of the guess, taken again
+[21:13:33] not yet: sway-zav lacks a shader of the guess, taken again
+[21:13:34] start closed-zav (render cdf4c5e90a46)
+[21:13:45] done translate-closed 29.7s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:13:45] taken closed-ton 13s, counts when the translation has its 45 programs
+[21:13:45] done closed-ton 13s (2/12)
+[21:13:45] cdf4c5e90a46: 1 pictures of the guess count
+[21:13:46] taken closed-zav 12.6s, counts when the translation has its 45 programs
+[21:13:46] done closed-zav 12.6s (3/12)
+[21:13:46] cdf4c5e90a46: 1 pictures of the guess count
+[21:14:31] translate-sway: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:14:37] start sway-afront (render 72d0ad001466)
+[21:14:37] start sway-zav (render 72d0ad001466)
+[21:14:38] done translate-sway 83.4s (4/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:14:47] taken sway-afront 9.9s, counts when the translation has its 45 programs
+[21:14:47] done sway-afront 9.9s (5/12)
+[21:14:47] 72d0ad001466: 1 pictures of the guess count
+[21:14:49] taken sway-zav 11.3s, counts when the translation has its 45 programs
+[21:14:49] done sway-zav 11.3s (6/12)
+[21:14:49] 72d0ad001466: 1 pictures of the guess count
+[21:14:49] start sway-ton (render 72d0ad001466)
+[21:14:50] start sway-carr (render 72d0ad001466)
+[21:14:59] done sway-ton 10.5s (7/12)
+[21:15:00] start sway-tside (render 72d0ad001466)
+[21:15:03] done sway-carr 13.4s (8/12)
+[21:15:16] done sway-tside 15.5s (9/12)
+[21:15:31] start sway-z187 (render 72d0ad001466)
+[21:15:32] start sway-w22 (render 72d0ad001466)
+[21:15:47] done sway-w22 15.2s (10/12)
+[21:15:47] done sway-z187 16.5s (11/12)
+[21:15:49] start sway-amado (render 72d0ad001466)
+[21:16:03] done sway-amado 14s (12/12)
+[21:16:19] metrics.js: 10 pictures in 13.77 s: /Users/flo/surf-gpu-work/out/0102-white-sway/metrics.json
+[21:16:24] sheet.js: sheets in 4.4 s
+[21:16:28] lossless.js: 20 pictures (0 as differences) 31.6 -> 13.0 MB (41.2 %), pixels checked, in 3.4 s
+[21:16:28] 12 of 12 ok in 195 s: /Users/flo/surf-gpu-work/out/0102-white-sway/results.json

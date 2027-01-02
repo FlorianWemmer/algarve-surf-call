@@ -1,0 +1,172 @@
+{
+ "note": "Bursts lean gently: no fold, no upright side at Tonel and Zavial, and the places that must stay",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "cdf4c5e90a46f0fda0c08f1d933d486f432a613b",
+   "keep": true,
+   "name": "translate-closed"
+  },
+  {
+   "type": "translate",
+   "build": "72d0ad001466ceef0181dda8a3ea8b905c0a9796",
+   "keep": true,
+   "name": "translate-sway"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 12,
+    "step": 80,
+    "keep": true
+   },
+   "build": "cdf4c5e90a46f0fda0c08f1d933d486f432a613b",
+   "name": "closed-ton",
+   "out": "closed/ton.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "film": {
+    "frames": 12,
+    "step": 80,
+    "keep": true
+   },
+   "build": "cdf4c5e90a46f0fda0c08f1d933d486f432a613b",
+   "name": "closed-zav",
+   "out": "closed/zav.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 12,
+    "step": 80,
+    "keep": true
+   },
+   "build": "72d0ad001466ceef0181dda8a3ea8b905c0a9796",
+   "name": "sway-ton",
+   "out": "sway/ton.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "film": {
+    "frames": 12,
+    "step": 80,
+    "keep": true
+   },
+   "build": "72d0ad001466ceef0181dda8a3ea8b905c0a9796",
+   "name": "sway-zav",
+   "out": "sway/zav.png"
+  },
+  {
+   "route": "carrapateira-left?h=9&life=1&fix=92,38,1,1355.9,5.03&eye=front",
+   "clock": "2027-01-01T09:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "film": {
+    "frames": 39,
+    "step": 50,
+    "keep": true
+   },
+   "build": "72d0ad001466ceef0181dda8a3ea8b905c0a9796",
+   "name": "sway-carr",
+   "out": "sway/carr.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "72d0ad001466ceef0181dda8a3ea8b905c0a9796",
+   "name": "sway-afront",
+   "out": "sway/afront.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 15,
+    "step": 100,
+    "keep": true
+   },
+   "build": "72d0ad001466ceef0181dda8a3ea8b905c0a9796",
+   "name": "sway-tside",
+   "out": "sway/tside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "at": 1.0,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "72d0ad001466ceef0181dda8a3ea8b905c0a9796",
+   "name": "sway-z187",
+   "out": "sway/z187.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "at": 1.7,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "build": "72d0ad001466ceef0181dda8a3ea8b905c0a9796",
+   "name": "sway-w22",
+   "out": "sway/w22.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "72d0ad001466ceef0181dda8a3ea8b905c0a9796",
+   "name": "sway-amado",
+   "out": "sway/amado.png"
+  }
+ ]
+}
