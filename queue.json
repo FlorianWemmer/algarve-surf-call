@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T13:27:16Z",
- "disk_free_gb": 212,
+ "updated": "2027-01-02T13:27:50Z",
+ "disk_free_gb": 215,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:27:16Z",
-   "free_gb": 212,
-   "gpu_now": 0,
+   "beat": "2027-01-02T13:27:50Z",
+   "free_gb": 215,
+   "gpu_now": 39,
    "gpu_10min": 36,
    "hold": null
   }
@@ -17,8 +17,8 @@
   {
    "id": "0102-foam-slow1",
    "since": "2027-01-02T13:27:14Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 3,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -27,8 +27,8 @@
   {
    "id": "0102-sealight-q10",
    "since": "2027-01-02T13:27:14Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "shaders",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -37,9 +37,9 @@
   {
    "id": "0102-veil-t4",
    "since": "2027-01-02T13:27:14Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 24,
+   "stage": "pictures",
+   "done": 3,
+   "total": 25,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,9 +47,19 @@
   {
    "id": "0102-sealight-q9",
    "since": "2027-01-02T13:27:14Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 3,
    "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-5",
+   "since": "2027-01-02T13:27:38Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -59,7 +69,7 @@
  "uploading": [
   {
    "id": "0102-foam-through-film",
-   "up": 15,
+   "up": 30,
    "parts": 67,
    "worker": "mac-metal-ae13"
   },

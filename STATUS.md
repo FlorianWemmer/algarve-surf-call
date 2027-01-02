@@ -5,14 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:27 | 212 GB | 0 %, 36 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:27 | 215 GB | 39 %, 36 % | working |
 
-## Running (4)
+## Running (5)
 
-- **0102-foam-slow1** 0 of 4, prepare, since 13:27, mac-metal-ae13
-- **0102-sealight-q10** 0 of 4, prepare, since 13:27, mac-metal-ae13
-- **0102-veil-t4** 0 of 24, prepare, since 13:27, mac-metal-ae13
-- **0102-sealight-q9** 0 of 5, prepare, since 13:27, mac-metal-ae13
+- **0102-foam-slow1** 3 of 4, pictures, since 13:27, mac-metal-ae13
+- **0102-sealight-q10** 4 of 4, shaders, since 13:27, mac-metal-ae13
+- **0102-veil-t4** 3 of 25, pictures, since 13:27, mac-metal-ae13
+- **0102-sealight-q9** 3 of 5, pictures, since 13:27, mac-metal-ae13
+- **000-0102-strip-5** 0 of 6, pictures, since 13:27, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -20,7 +21,7 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-foam-through-film: 15 of 67 parts
+- 0102-foam-through-film: 30 of 67 parts
 - 0102-foam-through-gate: 0 of 7 parts
 - 0102-foam-through-check: 0 of 1 parts
 - 0102-foam-through-trace: 0 of 6 parts
