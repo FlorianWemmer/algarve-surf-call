@@ -5,26 +5,27 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:41 | 194 GB | 22 %, 29 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:41 | 194 GB | 17 %, 31 % | working |
 
-## Running (4)
+## Running (5)
 
-- **0102-veil-calm1** 9 of 9, shaders, since 14:38, mac-metal-ae13
+- **0102-veil-calm1** 9 of 9, commit, since 14:38, mac-metal-ae13
 - **0102-shade-wide1** 31 of 31, pictures, since 14:38, mac-metal-ae13
 - **0102-sealight-lichen1** 0 of 4, pictures, since 14:40, mac-metal-ae13
-- **0102-power-end1** 0 of 9, pictures, since 14:40, mac-metal-ae13
+- **0102-power-end1** 9 of 9, pictures, since 14:40, mac-metal-ae13
+- **0102-smooth-dense1** 0 of 13, pictures, since 14:41, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (5), in order
 
-1. 0102-smooth-dense1: 12 pictures
+1. 0102-one-white13: 5 pictures
 2. 0102-shade-wide2: 26 pictures
 3. 0102-sealight-dark3: 8 pictures
 4. 0102-smooth-move2: 8 pictures
+5. 0102-one-white-check1: check
 
 ## Pictures going up
 
-- 0102-white-film2: 42 of 52 parts
-- 0102-sealight-water-gate2: 0 of 7 parts
+- 0102-sealight-water-gate2: 5 of 7 parts
 - 0102-crater-tally: 0 of 1 parts
 - 0102-wedge-one-base: 0 of 84 parts
 - 0102-sealight-w5: 0 of 1 parts

@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:41:06Z",
+ "updated": "2027-01-02T14:41:39Z",
  "disk_free_gb": 194,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:41:06Z",
+   "beat": "2027-01-02T14:41:39Z",
    "free_gb": 194,
-   "gpu_now": 22,
-   "gpu_10min": 29,
+   "gpu_now": 17,
+   "gpu_10min": 31,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "0102-veil-calm1",
    "since": "2027-01-02T14:38:24Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 9,
    "total": 9,
    "large": false,
@@ -48,8 +48,18 @@
    "id": "0102-power-end1",
    "since": "2027-01-02T14:40:49Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 9,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-smooth-dense1",
+   "since": "2027-01-02T14:41:12Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 13,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -57,10 +67,10 @@
  ],
  "waiting": [
   {
-   "id": "0102-smooth-dense1",
+   "id": "0102-one-white13",
    "kind": "pictures",
-   "total": 13,
-   "pictures": 12,
+   "total": 6,
+   "pictures": 5,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -99,18 +109,23 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-one-white-check1",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
   }
  ],
  "uploading": [
   {
-   "id": "0102-white-film2",
-   "up": 42,
-   "parts": 52,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-sealight-water-gate2",
-   "up": 0,
+   "up": 5,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
