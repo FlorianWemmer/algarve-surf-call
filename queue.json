@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T20:34:02Z",
+ "updated": "2027-01-02T20:34:40Z",
  "disk_free_gb": 164,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:34:02Z",
+   "beat": "2027-01-02T20:34:40Z",
    "free_gb": 164,
-   "gpu_now": 12,
-   "gpu_10min": 22,
+   "gpu_now": 17,
+   "gpu_10min": 24,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-white-sheets",
    "since": "2027-01-02T20:29:56Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 10,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-veil-crest19",
    "since": "2027-01-02T20:31:23Z",
    "stage": "pictures",
-   "done": 21,
+   "done": 25,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-strip-129",
    "since": "2027-01-02T20:32:09Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 7,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -47,8 +47,8 @@
   {
    "id": "0102-power-tally0",
    "since": "2027-01-02T20:32:15Z",
-   "stage": "pictures",
-   "done": 4,
+   "stage": "shaders",
+   "done": 6,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -58,8 +58,18 @@
    "id": "0102-camera-who1",
    "since": "2027-01-02T20:32:55Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-white-chop",
+   "since": "2027-01-02T20:34:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -72,6 +82,39 @@
    "total": 8,
    "pictures": 8,
    "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-lip-edge20",
+   "kind": "pictures",
+   "total": 20,
+   "pictures": 20,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-power-tally-now",
+   "kind": "pictures",
+   "total": 95,
+   "pictures": 94,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-power-tally-wait",
+   "kind": "pictures",
+   "total": 95,
+   "pictures": 94,
+   "large": true,
    "exclusive": false,
    "needs": [
     "metal"

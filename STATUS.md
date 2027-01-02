@@ -5,19 +5,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:34 | 164 GB | 12 %, 22 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:34 | 164 GB | 17 %, 24 % | working |
 
-## Running (5)
+## Running (6)
 
-- **0102-white-sheets** 7 of 12, pictures, since 20:29, mac-metal-ae13
-- **0102-veil-crest19** 21 of 27, pictures, since 20:31, mac-metal-ae13
-- **0102-strip-129** 4 of 10, pictures, since 20:32, mac-metal-ae13
-- **0102-power-tally0** 4 of 6, pictures, since 20:32, mac-metal-ae13
-- **0102-camera-who1** 0 of 4, pictures, since 20:32, mac-metal-ae13
+- **0102-white-sheets** 10 of 12, pictures, since 20:29, mac-metal-ae13
+- **0102-veil-crest19** 25 of 27, pictures, since 20:31, mac-metal-ae13
+- **0102-strip-129** 7 of 10, pictures, since 20:32, mac-metal-ae13
+- **0102-power-tally0** 6 of 6, shaders, since 20:32, mac-metal-ae13
+- **0102-camera-who1** 2 of 4, pictures, since 20:32, mac-metal-ae13
+- **0102-white-chop** 0 of 6, pictures, since 20:34, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (4), in order
 
 1. 0102-crater-people: 8 pictures
+2. 0102-lip-edge20: 20 pictures
+3. 0102-power-tally-now: 94 pictures LARGE
+4. 0102-power-tally-wait: 94 pictures LARGE
 
 ## Pictures going up
 
