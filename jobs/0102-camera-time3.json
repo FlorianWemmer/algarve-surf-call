@@ -1,0 +1,90 @@
+{
+ "note": "GPU time of the footings and the swell shadow by its own clock: without boards as one body (a), with (c)",
+ "exclusive": true,
+ "jobs": [
+  {
+   "name": "a-1",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "castelejo?h=11&bench=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 3,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 400,
+   "step": 4,
+   "out": "a/1.png"
+  },
+  {
+   "name": "c-1",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "castelejo?h=11&bench=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 3,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 400,
+   "step": 4,
+   "out": "c/1.png"
+  },
+  {
+   "name": "c-2",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "castelejo?h=11&bench=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 3,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 400,
+   "step": 4,
+   "out": "c/2.png"
+  },
+  {
+   "name": "a-2",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "castelejo?h=11&bench=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 3,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 400,
+   "step": 4,
+   "out": "a/2.png"
+  },
+  {
+   "name": "a-3",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "castelejo?h=11&bench=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 3,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 400,
+   "step": 4,
+   "out": "a/3.png"
+  },
+  {
+   "name": "c-3",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "castelejo?h=11&bench=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "390x844",
+   "dpr": 3,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 400,
+   "step": 4,
+   "out": "c/3.png"
+  }
+ ]
+}
