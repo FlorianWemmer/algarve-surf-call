@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T12:32:08Z",
+ "updated": "2027-01-02T12:32:44Z",
  "disk_free_gb": 188,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:32:08Z",
+   "beat": "2027-01-02T12:32:44Z",
    "free_gb": 188,
-   "gpu_now": 57,
-   "gpu_10min": 59,
+   "gpu_now": 78,
+   "gpu_10min": 58,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-foam-edge-gate3",
-   "since": "2027-01-02T12:28:20Z",
-   "stage": "commit",
-   "done": 78,
-   "total": 78,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-lip-day-film",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 35,
+   "done": 52,
    "total": 68,
    "large": true,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-lip-day-gate",
    "since": "2027-01-02T12:28:56Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 11,
    "total": 85,
    "large": true,
    "exclusive": false,
@@ -48,25 +38,24 @@
    "id": "0102-closeout-above5",
    "since": "2027-01-02T12:30:46Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 7,
    "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-check5",
+   "since": "2027-01-02T12:32:16Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-closeout-check5",
-   "kind": "check",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
   {
    "id": "0102-closeout-gate5",
    "kind": "pictures",
@@ -159,7 +148,7 @@
  "uploading": [
   {
    "id": "0102-critic-front",
-   "up": 15,
+   "up": 20,
    "parts": 53,
    "worker": "mac-metal-ae13"
   },
@@ -186,9 +175,27 @@
    "up": 0,
    "parts": 14,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-edge-gate3",
+   "up": 0,
+   "parts": 8,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T12:32:15Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 236,
+   "ok": 78,
+   "total": 78,
+   "result": "78/78 ok, JOBS 5, adapter apple/metal-3, render mean 3.8 s",
+   "failed": null,
+   "parts": 8,
+   "uploaded": false,
+   "id": "0102-foam-edge-gate3"
+  },
   {
    "at": "2027-01-02T12:30:44Z",
    "worker": "mac-metal-ae13",
@@ -690,19 +697,6 @@
    "uploaded": true,
    "commit": "5aa65a87376f48df80cc1b76dc1b5ee9b9d62f82",
    "id": "0102-closeout-gate"
-  },
-  {
-   "at": "2027-01-02T12:06:39Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 281,
-   "ok": 28,
-   "total": 28,
-   "result": "28/28 ok, JOBS 5, adapter apple/metal-3, render mean 18.0 s",
-   "failed": null,
-   "parts": 73,
-   "uploaded": true,
-   "commit": "9691c000796488e5a8a2c4d89f7a7708a60eb6c1",
-   "id": "0102-camera-try8"
   }
  ]
 }
