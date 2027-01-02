@@ -1,0 +1,33 @@
+[20:32:25] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-tally0
+[20:32:25] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:32:25] start tnow (translate 927c38a66234)
+[20:32:25] start twait (translate aefe0c045b7c)
+[20:32:30] build 927c38a66234 (origin/gpu/0102-power-tally-now-meas): page
+[20:32:30] build aefe0c045b7c (origin/gpu/0102-power-tally-wait-meas): page
+[20:32:49] twait: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:32:54] start t-arrifana_2026-12-31_11-wait (render aefe0c045b7c)
+[20:33:00] tnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:33:04] start t-arrifana_2026-12-31_11-now (render 927c38a66234)
+[20:33:05] not yet: t-arrifana_2026-12-31_11-wait lacks a shader of the guess, taken again
+[20:33:05] start t-zavial-point_2027-01-01_15-now (render 927c38a66234)
+[20:33:07] twait: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:33:16] not yet: t-arrifana_2026-12-31_11-now lacks a shader of the guess, taken again
+[20:33:16] start t-zavial-point_2027-01-01_15-wait (render aefe0c045b7c)
+[20:33:17] not yet: t-zavial-point_2027-01-01_15-now lacks a shader of the guess, taken again
+[20:33:19] tnow: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:33:21] done twait 39.2s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:33:33] start t-zavial-point_2027-01-01_15-now (render 927c38a66234)
+[20:33:35] done tnow 38.9s (2/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:33:39] taken t-zavial-point_2027-01-01_15-wait 23.7s, counts when the translation has its 45 programs
+[20:33:39] done t-zavial-point_2027-01-01_15-wait 23.7s (3/6)
+[20:33:39] aefe0c045b7c: 1 pictures of the guess count
+[20:33:40] start t-arrifana_2026-12-31_11-now (render 927c38a66234)
+[20:33:43] start t-arrifana_2026-12-31_11-wait (render aefe0c045b7c)
+[20:33:54] taken t-zavial-point_2027-01-01_15-now 21.7s, counts when the translation has its 44 programs
+[20:33:54] done t-zavial-point_2027-01-01_15-now 21.7s (4/6)
+[20:33:54] 927c38a66234: 1 pictures of the guess count
+[20:34:04] done t-arrifana_2026-12-31_11-now 23.3s (5/6)
+[20:34:08] done t-arrifana_2026-12-31_11-wait 24.8s (6/6)
+[20:34:13] metrics.js: 4 pictures in 1.39 s: /Users/flo/surf-gpu-work/out/0102-power-tally0/metrics.json
+[20:34:21] sheet.js: sheets in 5.6 s
+[20:34:21] 6 of 6 ok in 116 s: /Users/flo/surf-gpu-work/out/0102-power-tally0/results.json
