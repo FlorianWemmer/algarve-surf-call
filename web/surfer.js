@@ -108,8 +108,8 @@ const inSteps=seconds=>rideStep*Math.max(4,Math.round(seconds/rideStep));
 // every metre he climbs. The push of the wave restores it, turns use it up.
 function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,steep=1}) {
   const {skill}=who, lies=who.kind==='body', pop=lies ? slideTime : popTime(skill), high=lies ? .94 : .88, out=[], least=planes[who.kind];
-  // On the feet, or nearly, when the foam reaches the place of the takeoff.
-  const start=time-(lies ? .15+.25*skill : .40+.75*skill)*Math.min(1,.4+open/3), at0=crest(peak,start), most=3.6*Math.sqrt(Math.max(.7,at0.height))*steep;
+  // On the feet, or nearly, when the foam reaches the place of the takeoff. Who lies goes a little later, but is on his way before the foam.
+  const start=time-(lies ? .30+.55*skill : .40+.75*skill)*Math.min(1,.4+open/3), at0=crest(peak,start), most=3.6*Math.sqrt(Math.max(.7,at0.height))*steep;
   const leadAt=lift=>most*(1-.86*lift), size=Math.hypot(most,at0.height)/most;
   const luck=j=>hashed(3.7*who.n+1.31*Math.round(peak)+.17*Math.round(10*time)+j);
   const risk=(.44*(1-skill)**1.2+.07)*(.8+.4*softly(at0.height,.8,2.2))*(lies ? .7 : 1);
@@ -233,7 +233,8 @@ function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,st
     slower=t>pop && ground<speed ? slower+4*rideStep : t>pop+.4 && through(now)<least ? slower+rideStep : 0;
     // Whoever is good falls where he tries the most, in the turn at the lip.
     if (t>=slip && (flair<.5 || t<pop+.9 || atLip || t>slip+2) || atLip && stake && luck(.45+1.3*turns)<stake) { end='fall'; break; }
-    if (lost>.25+.5*skill && t>.5*pop) { end=luck(.2)<.70-.50*skill ? 'fall' : 'caught'; break; }
+    // The foam throws off whoever stands three times as often as somebody who lies.
+    if (lost>.25+.5*skill && t>.5*pop) { end=luck(.2)<(.70-.50*skill)*(lies ? .3 : 1) ? 'fall' : 'caught'; break; }
     // On his feet he gets along on less than he needs to catch a wave, but not where the face is flat.
     if (face<flat || !room(x,clock)) { end='off'; break; }
     if (t>7+9*skill+4*luck(.8)) leaves=true;
