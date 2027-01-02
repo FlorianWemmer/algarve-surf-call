@@ -1,64 +1,61 @@
 {
- "updated": "2027-01-02T18:45:28Z",
- "disk_free_gb": 168,
+ "updated": "2027-01-02T18:46:06Z",
+ "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:35:58Z",
-   "beat": "2027-01-02T18:45:28Z",
-   "free_gb": 168,
-   "gpu_now": 0,
-   "gpu_10min": 39,
-   "hold": "PAUSE: update of farm.py, about two minutes"
+   "beat": "2027-01-02T18:46:06Z",
+   "free_gb": 167,
+   "gpu_now": 11,
+   "gpu_10min": 37,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "000-0102-strip-107",
-   "kind": "pictures",
+   "since": "2027-01-02T18:45:56Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 3,
-   "pictures": 2,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "000-sealight-shade2",
-   "kind": "pictures",
+   "since": "2027-01-02T18:45:56Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 16,
-   "pictures": 15,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "000-0102-white-weld1",
-   "kind": "pictures",
-   "total": 10,
-   "pictures": 8,
+   "since": "2027-01-02T18:45:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 11,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-strip-99",
-   "kind": "pictures",
+   "since": "2027-01-02T18:45:56Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 7,
-   "pictures": 6,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
   {
    "id": "0102-crater-dark1",
    "kind": "pictures",
