@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:22:26Z",
- "disk_free_gb": 200,
+ "updated": "2027-01-02T14:23:01Z",
+ "disk_free_gb": 199,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:52:42Z",
-   "beat": "2027-01-02T14:22:26Z",
-   "free_gb": 200,
-   "gpu_now": 8,
-   "gpu_10min": 41,
+   "beat": "2027-01-02T14:23:01Z",
+   "free_gb": 199,
+   "gpu_now": 2,
+   "gpu_10min": 39,
    "hold": null
   }
  ],
@@ -18,18 +18,8 @@
    "id": "0102-smooth-body1",
    "since": "2027-01-02T14:19:25Z",
    "stage": "pictures",
-   "done": 13,
+   "done": 14,
    "total": 38,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-white-four1",
-   "since": "2027-01-02T14:19:25Z",
-   "stage": "commit",
-   "done": 11,
-   "total": 11,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,37 +37,94 @@
   {
    "id": "0102-striplip-9",
    "since": "2027-01-02T14:22:26Z",
-   "stage": "prepare",
+   "stage": "pictures",
+   "done": 15,
+   "total": 15,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-one-white7",
+   "since": "2027-01-02T14:22:28Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 14,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-w7",
+   "since": "2027-01-02T14:22:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-w8",
+   "since": "2027-01-02T14:22:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-crater-band",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-shade-still2",
+   "kind": "pictures",
+   "total": 56,
+   "pictures": 54,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-crater-tally3",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-crater-body5",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
-   "id": "0102-veil-gate",
-   "up": 2,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sheet-band",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-water-gate",
-   "up": 0,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-body1",
-   "up": 0,
+   "up": 11,
    "parts": 32,
    "worker": "mac-metal-ae13"
   },
@@ -340,6 +387,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-white-four1",
+   "up": 0,
+   "parts": 91,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -347,6 +400,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T14:22:53Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 209,
+   "ok": 11,
+   "total": 11,
+   "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 17.4 s",
+   "failed": null,
+   "parts": 91,
+   "uploaded": false,
+   "id": "0102-white-four1"
+  },
   {
    "at": "2027-01-02T14:22:13Z",
    "worker": "mac-metal-ae13",
@@ -818,18 +883,6 @@
    "uploaded": true,
    "commit": "2b92c321c70298743a2bb86e2607b2639436fe42",
    "id": "000-0102-strip-11"
-  },
-  {
-   "at": "2027-01-02T13:53:36Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 0,
-   "ok": 0,
-   "total": 0,
-   "result": "withdrawn",
-   "failed": "withdrawn before it started",
-   "parts": 0,
-   "uploaded": false,
-   "id": "0102-white-check1"
   }
  ]
 }
