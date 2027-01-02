@@ -1,0 +1,55 @@
+{
+ "note": "The mirrored wall with the wall's light: critic's side view at Arrifana and Cordoama",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-wall-base",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-wall-new",
+   "keep": true
+  },
+  {
+   "name": "arr-base",
+   "build": "origin/gpu/0102-sealight-wall-base",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/base.png"
+  },
+  {
+   "name": "arr-new",
+   "build": "origin/gpu/0102-sealight-wall-new",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/new.png"
+  },
+  {
+   "name": "cor-base",
+   "build": "origin/gpu/0102-sealight-wall-base",
+   "route": "cordoama?h=9&life=1&eye=side",
+   "clock": "2026-12-31T09:00",
+   "at": -0.2,
+   "out": "cor/base.png"
+  },
+  {
+   "name": "cor-new",
+   "build": "origin/gpu/0102-sealight-wall-new",
+   "route": "cordoama?h=9&life=1&eye=side",
+   "clock": "2026-12-31T09:00",
+   "at": -0.2,
+   "out": "cor/new.png"
+  }
+ ]
+}

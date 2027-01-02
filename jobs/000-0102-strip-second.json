@@ -1,0 +1,9 @@
+{"note":"Strip, second try: one swept surface, heap and spray hidden, and its normals as colours",
+ "defaults":{"build":"origin/gpu/0102-one-strip-meas","size":"390x844","dpr":2,"raw":"only","timeout":300,"hide":"heap,spray,riders,people","at":0.6},
+ "jobs":[
+  {"type":"translate","name":"tr","build":"origin/gpu/0102-one-strip-meas","keep":true},
+  {"type":"translate","name":"trp","build":"origin/gpu/0102-one-strip-plain","keep":true},
+  {"name":"tonel-side","route":"tonel?h=16&life=1&eye=side","clock":"2026-12-31T16:00","out":"tonel-side.png"},
+  {"name":"arrifana-side","route":"arrifana?h=11&life=1&eye=side","clock":"2026-12-31T11:00","out":"arrifana-side.png"},
+  {"name":"tonel-front","route":"tonel?h=16&life=1&eye=front","clock":"2026-12-31T16:00","out":"tonel-front.png"},
+  {"name":"plain-side","build":"origin/gpu/0102-one-strip-plain","route":"tonel?h=16&life=1&eye=side","clock":"2026-12-31T16:00","out":"plain-side.png"}]}
