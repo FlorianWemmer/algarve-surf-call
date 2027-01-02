@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T20:41:44Z",
+ "updated": "2027-01-02T20:42:19Z",
  "disk_free_gb": 164,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:41:44Z",
+   "beat": "2027-01-02T20:42:19Z",
    "free_gb": 164,
-   "gpu_now": 97,
-   "gpu_10min": 32,
+   "gpu_now": 0,
+   "gpu_10min": 33,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-power-tally-wait",
    "since": "2027-01-02T20:37:28Z",
    "stage": "pictures",
-   "done": 71,
+   "done": 91,
    "total": 95,
    "large": true,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-white-foot",
    "since": "2027-01-02T20:38:09Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 9,
    "total": 17,
    "large": false,
    "exclusive": false,
@@ -38,18 +38,18 @@
    "id": "0102-lip-edge21",
    "since": "2027-01-02T20:40:19Z",
    "stage": "pictures",
-   "done": 13,
+   "done": 16,
    "total": 22,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-crater-tubeband",
-   "since": "2027-01-02T20:40:41Z",
+   "id": "0102-veil-crest21",
+   "since": "2027-01-02T20:41:57Z",
    "stage": "pictures",
-   "done": 12,
-   "total": 13,
+   "done": 0,
+   "total": 29,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -57,10 +57,10 @@
  ],
  "waiting": [
   {
-   "id": "0102-veil-crest21",
+   "id": "0102-crater-tubesince",
    "kind": "pictures",
-   "total": 29,
-   "pictures": 26,
+   "total": 12,
+   "pictures": 12,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -92,6 +92,20 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:41:52Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 71,
+   "ok": 13,
+   "total": 13,
+   "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "90097b3456050b32f63d815d39b3c49d2feb01b2",
+   "id": "0102-crater-tubeband"
+  },
   {
    "at": "2027-01-02T20:40:37Z",
    "worker": "mac-metal-ae13",
@@ -633,19 +647,6 @@
    "here": true,
    "commit": "e03c1aba740ee35210f4d8c4df95c6d0950cc033",
    "id": "000-sealight-side9"
-  },
-  {
-   "at": "2027-01-02T20:17:04Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 224,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-sealight-lipside3 ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "aea3bc10ed486e34106b9b0636d16d1566f8e153",
-   "id": "000-sealight-lipside3-check"
   }
  ]
 }
