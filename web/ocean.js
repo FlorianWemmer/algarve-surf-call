@@ -2180,12 +2180,13 @@ void main() {
   // same. The breaking wave is drawn first and lies nearer, so of the two layers, both a little see-through, only one shows.
   // Only where it is drawn in the columns to both sides too, or the sea would open beside it. From row to row
   // it stays straight down to -8, or where the sea's rows lie far apart it would end farther ahead than the wave. All the rest of the sea
-  // has -8 too: pixels at the rim of a triangle are worked out a little beyond it, and a step there would throw single ones away.
+  // has -8 too: pixels at the rim of a triangle are worked out a little beyond it, and a step there would throw single ones away. At the ends it gets there by way of -3.
   if(!own){
     float u=incidence.x>0. ? -position.x : position.x;
-    if(breaksAt(laneAt(u-spacing.x).x) && breaksAt(laneAt(u+spacing.x).x) && breaksAt(base.x)){
+    bool amid=breaksAt(laneAt(u-spacing.x).x) && breaksAt(laneAt(u+spacing.x).x);
+    if(breaksAt(base.x)){
       float lies=base.z+crestAcross(0,weightAcross).z;
-      follows.x=clamp(min(10.*(wave.on-.05),min(lies-placeAcross(here+3,weightAcross).z,placeAcross(2*here-4,weightAcross).z-lies)/max(.1,wave.D)),-8.,1.);
+      follows.x=clamp(min(amid ? 10.*(wave.on-.05) : -3.,min(lies-placeAcross(here+3,weightAcross).z,placeAcross(2*here-4,weightAcross).z-lies)/max(.1,wave.D)),-8.,1.);
     }
   }
   else {
