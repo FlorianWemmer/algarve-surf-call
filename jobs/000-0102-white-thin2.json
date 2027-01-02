@@ -1,0 +1,101 @@
+{
+ "note": "Thin white on next4: my line that takes the old foam off lip and tube, removed",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "48ea31e58a53179e6b1b51ecf24884ad8c9d927f",
+   "keep": true,
+   "name": "translate-noline"
+  },
+  {
+   "name": "noline-cordoama",
+   "build": "48ea31e58a53179e6b1b51ecf24884ad8c9d927f",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "noline/cordoama.png",
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   }
+  },
+  {
+   "name": "noline-arrifana",
+   "build": "48ea31e58a53179e6b1b51ecf24884ad8c9d927f",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "noline/arrifana.png",
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 26,
+    "step": 80,
+    "keep": true
+   },
+   "name": "noline-amado-front",
+   "build": "48ea31e58a53179e6b1b51ecf24884ad8c9d927f",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "noline/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 26,
+    "step": 80,
+    "keep": true
+   },
+   "name": "noline-arrifana-beach",
+   "build": "48ea31e58a53179e6b1b51ecf24884ad8c9d927f",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "noline/arrifana-beach.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 26,
+    "step": 80,
+    "keep": true
+   },
+   "name": "noline-amado-side",
+   "build": "48ea31e58a53179e6b1b51ecf24884ad8c9d927f",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "noline/amado-side.png"
+  }
+ ]
+}

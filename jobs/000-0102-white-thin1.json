@@ -1,0 +1,148 @@
+{
+ "note": "Thin white on next4: Cordoama and Arrifana, old state, tearing off, flat cover, without the heap",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "film": {
+   "frames": 24,
+   "step": 150,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "1af91a0d5e0dec1eb9bede53b7c3283d075163d2",
+   "keep": true,
+   "name": "translate-old"
+  },
+  {
+   "type": "translate",
+   "build": "49b410ecccafc6c71280ece9d5ef6c83408dc609",
+   "keep": true,
+   "name": "translate-next4"
+  },
+  {
+   "type": "translate",
+   "build": "2b2941d28bc9baf3a10838495ec90866ffc0ceb2",
+   "keep": true,
+   "name": "translate-whole"
+  },
+  {
+   "type": "translate",
+   "build": "62da8e99209f3004b8dc5cbbd193143169acc0c0",
+   "keep": true,
+   "name": "translate-flat"
+  },
+  {
+   "name": "old-cordoama",
+   "build": "1af91a0d5e0dec1eb9bede53b7c3283d075163d2",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "old/cordoama.png"
+  },
+  {
+   "name": "old-arrifana",
+   "build": "1af91a0d5e0dec1eb9bede53b7c3283d075163d2",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "old/arrifana.png"
+  },
+  {
+   "name": "next4-cordoama",
+   "build": "49b410ecccafc6c71280ece9d5ef6c83408dc609",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "next4/cordoama.png"
+  },
+  {
+   "name": "next4-arrifana",
+   "build": "49b410ecccafc6c71280ece9d5ef6c83408dc609",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "next4/arrifana.png"
+  },
+  {
+   "name": "whole-cordoama",
+   "build": "2b2941d28bc9baf3a10838495ec90866ffc0ceb2",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "whole/cordoama.png"
+  },
+  {
+   "name": "whole-arrifana",
+   "build": "2b2941d28bc9baf3a10838495ec90866ffc0ceb2",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "whole/arrifana.png"
+  },
+  {
+   "name": "flat-cordoama",
+   "build": "62da8e99209f3004b8dc5cbbd193143169acc0c0",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "flat/cordoama.png"
+  },
+  {
+   "name": "flat-arrifana",
+   "build": "62da8e99209f3004b8dc5cbbd193143169acc0c0",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "flat/arrifana.png"
+  },
+  {
+   "name": "noheap-cordoama",
+   "build": "49b410ecccafc6c71280ece9d5ef6c83408dc609",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "hide": "riders,people,heap",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "noheap/cordoama.png"
+  },
+  {
+   "name": "noheap-arrifana",
+   "build": "49b410ecccafc6c71280ece9d5ef6c83408dc609",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "riders,people,heap",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "noheap/arrifana.png"
+  }
+ ]
+}
