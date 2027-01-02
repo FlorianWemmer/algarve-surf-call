@@ -3313,7 +3313,7 @@ function finish(T,renderer,fine) {
         meters.reverse();
       }
       metered=now;
-      develop.uniforms.occlusion.value=view ? .70 : 0;
+      develop.uniforms.occlusion.value=view && !/[?&]flat=1/.test(location.hash) ? .70 : 0;
       hollowed=!!view;
       if (view && !age) {
         const u=occlude.uniforms, m=view.matrixWorld.elements;
@@ -10752,7 +10752,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         surf.update(beach.spot.id);
         windSea.update();
         // Measurement only: the columns of the breaking wave, every .2 s of its clock
-        if (S.life && open && Math.abs(uniforms.clock.value-(S.cols ?? -9))>.19) { S.cols=uniforms.clock.value; const t=maps.parts[4][1], at=uniforms.clock.value-life_?.t0;
+        if (S.life && open && Math.abs(uniforms.clock.value-(S.cols ?? -9))>.19) { S.cols=uniforms.clock.value; const t=maps.parts[6][1], at=uniforms.clock.value-life_?.t0;
           renderer.read(t,maps.columns,(d,row)=>{ const out=[]; for (let c=0;c<maps.columns;c+=2) { const g=(r,k)=>+d[row*r+4*c+k].toFixed(3); if (g(2,3)>0) out.push([c,g(0,0),g(0,1),g(0,3),g(1,0),g(1,1),g(1,2),g(2,0),g(2,2),g(3,0),g(3,1),g(3,2)]); } console.warn('COLS '+JSON.stringify([+at.toFixed(2),out])); }); }
         stand(renderer);
         renderer.scope('shadows');
