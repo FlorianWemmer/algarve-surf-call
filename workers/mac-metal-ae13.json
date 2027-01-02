@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T14:44:40Z",
+ "beat": "2027-01-02T14:45:12Z",
  "free_gb": 193,
- "gpu_now": 0,
+ "gpu_now": 36,
  "gpu_10min": 36,
  "hold": null,
  "running": [
@@ -29,7 +29,7 @@
   {
    "id": "0102-crater-body7",
    "since": "2027-01-02T14:43:28Z",
-   "stage": "pictures",
+   "stage": "checks",
    "done": 8,
    "total": 8,
    "large": false,
@@ -47,18 +47,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-wedge-one-base",
-   "up": 82,
-   "parts": 84
-  },
-  {
-   "id": "0102-sealight-w5",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-wedge-one-shade-f",
-   "up": 0,
+   "up": 6,
    "parts": 21
   },
   {
