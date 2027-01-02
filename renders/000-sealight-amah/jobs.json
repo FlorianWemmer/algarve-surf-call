@@ -1,0 +1,99 @@
+{
+ "note": "Amado 16 h at the held place: the foam light before and after",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-m6-nofoam",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-m6-nofoam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama3.9-before",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.9,
+   "out": "amah/ama3.9-before.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama3.9-after",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.9,
+   "out": "amah/ama3.9-after.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-m6-nofoam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama4.5-before",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 4.5,
+   "out": "amah/ama4.5-before.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama4.5-after",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 4.5,
+   "out": "amah/ama4.5-after.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-m6-nofoam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama5.0-before",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "out": "amah/ama5.0-before.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama5.0-after",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "out": "amah/ama5.0-after.png"
+  }
+ ]
+}

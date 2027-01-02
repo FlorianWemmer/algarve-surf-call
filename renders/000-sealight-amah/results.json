@@ -1,0 +1,1567 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T20:00:47.919Z",
+ "finished": "2027-01-02T20:02:17.388Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "670c08c66b27ec525e714cbd3076117e1844354c": {
+   "sha": "670c08c66b27ec525e714cbd3076117e1844354c",
+   "names": [
+    "origin/gpu/0102-sealight-m6-nofoam"
+   ],
+   "dir": "research/lab/render/cache/wt/670c08c66b27",
+   "base": "http://127.0.0.1:57484",
+   "build_s": 0.6,
+   "warm": "warm"
+  },
+  "8a1adfbc085516cf046f58b812295798a43cbb23": {
+   "sha": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "names": [
+    "origin/gpu/0102-one-body-meas6"
+   ],
+   "dir": "research/lab/render/cache/wt/8a1adfbc0855",
+   "base": "http://127.0.0.1:57491",
+   "build_s": null,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "shaders-origin-gpu-0102-sealight-m6-nofoam",
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-m6-nofoam",
+   "sha": "670c08c66b27ec525e714cbd3076117e1844354c",
+   "out": "shaders-origin-gpu-0102-sealight-m6-nofoam.json",
+   "ok": true,
+   "seconds": 51.8,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "shaders-origin-gpu-0102-sealight-m6-nofoam.json"
+   ],
+   "sha256": "5bbacae1fc964b503ee58b6c5591990e6b34c3a291c55079cc713a83ff05114f",
+   "committed_sha256": "1929221ffaa8bd0858448e494d79e81b73adb7e395edaeb3a744c874a63df38a",
+   "same_as_commit": false,
+   "source": "7f8f629257ca24fa",
+   "committed_source": "4b56f93ffa8d0c80",
+   "programs": 60,
+   "added": 39,
+   "removed": 38,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 65",
+    "60 programs, 1113 parts, 995 KB"
+   ],
+   "wall_s": 56.1,
+   "waited_s": 1.1
+  },
+  {
+   "i": 1,
+   "name": "shaders-origin-gpu-0102-one-body-meas6",
+   "type": "translate",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "sha": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "out": "shaders-origin-gpu-0102-one-body-meas6.json",
+   "ok": true,
+   "seconds": 56.4,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "shaders-origin-gpu-0102-one-body-meas6.json"
+   ],
+   "sha256": "9752e0f8066308f6d9419ee7ce0eb46fe8e053164d5c33224434f38797346185",
+   "committed_sha256": "1929221ffaa8bd0858448e494d79e81b73adb7e395edaeb3a744c874a63df38a",
+   "same_as_commit": false,
+   "source": "81d5e2e7d39df710",
+   "committed_source": "4b56f93ffa8d0c80",
+   "programs": 60,
+   "added": 39,
+   "removed": 38,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 65",
+    "60 programs, 1113 parts, 997 KB"
+   ],
+   "wall_s": 63.3,
+   "waited_s": 1.1
+  },
+  {
+   "i": 2,
+   "name": "ama3.9-before",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-m6-nofoam",
+   "sha": "670c08c66b27ec525e714cbd3076117e1844354c",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": 3.9,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "amah/ama3.9-before.png",
+   "ok": true,
+   "seconds": 11.7,
+   "exit": 0,
+   "files": [
+    "amah/ama3.9-before.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 2,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-amah/amah/ama3.9-before.png",
+    "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 4.4,
+    "frame_ms": 25.46,
+    "total_s": 4.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 3.9,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.746052894720753,
+     "n": 75,
+     "top": 1.2236272096633911,
+     "x0": 0,
+     "way": -1,
+     "throwing": true,
+     "t0": 1100.1999999999912,
+     "H": 2.7460528947207536,
+     "P": 0.6136665692016335,
+     "at": -4.300000000008822,
+     "late": [
+      5.29999999999518,
+      4.9999999999954525
+     ],
+     "first": [
+      [
+       -36,
+       4.8
+      ],
+      [
+       -34,
+       4.6
+      ],
+      [
+       -32,
+       4.3
+      ],
+      [
+       -30,
+       4
+      ],
+      [
+       -28,
+       3.7
+      ],
+      [
+       -26,
+       3.3
+      ],
+      [
+       -24,
+       3
+      ],
+      [
+       -22,
+       2.8
+      ],
+      [
+       -20,
+       2.5
+      ],
+      [
+       -18,
+       2.3
+      ],
+      [
+       -16,
+       2.1
+      ],
+      [
+       -14,
+       1.8
+      ],
+      [
+       -12,
+       1.5
+      ],
+      [
+       -10,
+       1.2
+      ],
+      [
+       -8,
+       1
+      ],
+      [
+       -6,
+       0.7
+      ],
+      [
+       -4,
+       0.4
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0.5
+      ],
+      [
+       6,
+       0.9
+      ],
+      [
+       8,
+       1.2
+      ],
+      [
+       10,
+       1.5
+      ],
+      [
+       12,
+       1.6
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       18,
+       2.3
+      ],
+      [
+       20,
+       2.6
+      ],
+      [
+       22,
+       2.9
+      ],
+      [
+       24,
+       3.1
+      ],
+      [
+       26,
+       3.2
+      ],
+      [
+       28,
+       3
+      ],
+      [
+       30,
+       2.7
+      ],
+      [
+       32,
+       2.4
+      ],
+      [
+       34,
+       2.1
+      ],
+      [
+       36,
+       1.9
+      ]
+     ],
+     "z0": -52.306415215230835,
+     "face": 2.23,
+     "period": 14.7,
+     "sun": [
+      -0.7893101731143132,
+      0.23004973718810443,
+      -0.5692684507663649
+     ],
+     "wind": 0.7714285714285715
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@4s: COLS [3.9,[[2,1.79,-68.044,0,-2.661,2.066,0.399,-0.275,1.039,-2.661,1.865,0],[4,1.866,-67.454,0,-2.83,2.152,0.401,-0.286,1.025,-2.83,1.946,0.067],[6,1.996,-67.022,0,-2.665,2.314,0.45,-0.319,1.015,-2.6"
+    ],
+    "shared": 1
+   },
+   "wall_s": 11.7,
+   "waited_s": 73.6
+  },
+  {
+   "i": 3,
+   "name": "ama3.9-after",
+   "type": "render",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "sha": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": 3.9,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "amah/ama3.9-after.png",
+   "ok": true,
+   "seconds": 2.9,
+   "exit": 0,
+   "files": [
+    "amah/ama3.9-after.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 3,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-amah/amah/ama3.9-after.png",
+    "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 2.5,
+    "frame_ms": 24.88,
+    "total_s": 2.7,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 3.9,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.746052894720753,
+     "n": 75,
+     "top": 1.2236272096633911,
+     "x0": 0,
+     "way": -1,
+     "throwing": true,
+     "t0": 1100.1999999999912,
+     "H": 2.7460528947207536,
+     "P": 0.6136665692016335,
+     "at": -4.300000000008822,
+     "late": [
+      5.29999999999518,
+      4.9999999999954525
+     ],
+     "first": [
+      [
+       -36,
+       4.8
+      ],
+      [
+       -34,
+       4.6
+      ],
+      [
+       -32,
+       4.3
+      ],
+      [
+       -30,
+       4
+      ],
+      [
+       -28,
+       3.7
+      ],
+      [
+       -26,
+       3.3
+      ],
+      [
+       -24,
+       3
+      ],
+      [
+       -22,
+       2.8
+      ],
+      [
+       -20,
+       2.5
+      ],
+      [
+       -18,
+       2.3
+      ],
+      [
+       -16,
+       2.1
+      ],
+      [
+       -14,
+       1.8
+      ],
+      [
+       -12,
+       1.5
+      ],
+      [
+       -10,
+       1.2
+      ],
+      [
+       -8,
+       1
+      ],
+      [
+       -6,
+       0.7
+      ],
+      [
+       -4,
+       0.4
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0.5
+      ],
+      [
+       6,
+       0.9
+      ],
+      [
+       8,
+       1.2
+      ],
+      [
+       10,
+       1.5
+      ],
+      [
+       12,
+       1.6
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       18,
+       2.3
+      ],
+      [
+       20,
+       2.6
+      ],
+      [
+       22,
+       2.9
+      ],
+      [
+       24,
+       3.1
+      ],
+      [
+       26,
+       3.2
+      ],
+      [
+       28,
+       3
+      ],
+      [
+       30,
+       2.7
+      ],
+      [
+       32,
+       2.4
+      ],
+      [
+       34,
+       2.1
+      ],
+      [
+       36,
+       1.9
+      ]
+     ],
+     "z0": -52.306415215230835,
+     "face": 2.23,
+     "period": 14.7,
+     "sun": [
+      -0.7893101731143132,
+      0.23004973718810443,
+      -0.5692684507663649
+     ],
+     "wind": 0.7714285714285715
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@2s: COLS [3.9,[[2,1.79,-68.044,0,-2.661,2.066,0.399,-0.275,1.039,-2.661,1.865,0],[4,1.866,-67.454,0,-2.83,2.152,0.401,-0.286,1.025,-2.83,1.946,0.067],[6,1.996,-67.022,0,-2.665,2.314,0.45,-0.319,1.015,-2.6"
+    ],
+    "shared": 2
+   },
+   "guess": true,
+   "wall_s": 2.9,
+   "waited_s": 60.7
+  },
+  {
+   "i": 4,
+   "name": "ama4.5-before",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-m6-nofoam",
+   "sha": "670c08c66b27ec525e714cbd3076117e1844354c",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": 4.5,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "amah/ama4.5-before.png",
+   "ok": true,
+   "seconds": 11,
+   "exit": 0,
+   "files": [
+    "amah/ama4.5-before.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 4,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-amah/amah/ama4.5-before.png",
+    "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 3,
+    "frame_ms": 19.93,
+    "total_s": 3.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 4.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.746052894720753,
+     "n": 75,
+     "top": 1.2236272096633911,
+     "x0": 0,
+     "way": -1,
+     "throwing": true,
+     "t0": 1100.1999999999912,
+     "H": 2.7460528947207536,
+     "P": 0.6136665692016335,
+     "at": -4.300000000008822,
+     "late": [
+      5.29999999999518,
+      4.9999999999954525
+     ],
+     "first": [
+      [
+       -36,
+       4.8
+      ],
+      [
+       -34,
+       4.6
+      ],
+      [
+       -32,
+       4.3
+      ],
+      [
+       -30,
+       4
+      ],
+      [
+       -28,
+       3.7
+      ],
+      [
+       -26,
+       3.3
+      ],
+      [
+       -24,
+       3
+      ],
+      [
+       -22,
+       2.8
+      ],
+      [
+       -20,
+       2.5
+      ],
+      [
+       -18,
+       2.3
+      ],
+      [
+       -16,
+       2.1
+      ],
+      [
+       -14,
+       1.8
+      ],
+      [
+       -12,
+       1.5
+      ],
+      [
+       -10,
+       1.2
+      ],
+      [
+       -8,
+       1
+      ],
+      [
+       -6,
+       0.7
+      ],
+      [
+       -4,
+       0.4
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0.5
+      ],
+      [
+       6,
+       0.9
+      ],
+      [
+       8,
+       1.2
+      ],
+      [
+       10,
+       1.5
+      ],
+      [
+       12,
+       1.6
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       18,
+       2.3
+      ],
+      [
+       20,
+       2.6
+      ],
+      [
+       22,
+       2.9
+      ],
+      [
+       24,
+       3.1
+      ],
+      [
+       26,
+       3.2
+      ],
+      [
+       28,
+       3
+      ],
+      [
+       30,
+       2.7
+      ],
+      [
+       32,
+       2.4
+      ],
+      [
+       34,
+       2.1
+      ],
+      [
+       36,
+       1.9
+      ]
+     ],
+     "z0": -52.306415215230835,
+     "face": 2.23,
+     "period": 14.7,
+     "sun": [
+      -0.7893101731143132,
+      0.23004973718810443,
+      -0.5692684507663649
+     ],
+     "wind": 0.7714285714285715
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@3s: COLS [4.5,[[2,1.796,-64.856,0,-1.968,2.109,0.399,-0.313,1.039,-1.968,1.865,0],[4,1.871,-64.267,0,-2.152,2.188,0.401,-0.317,1.025,-2.152,1.946,0.067],[6,2.001,-63.835,0.022,-2.017,2.355,0.45,-0.354,1.0"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 11,
+   "waited_s": 49.7
+  },
+  {
+   "i": 5,
+   "name": "ama4.5-after",
+   "type": "render",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "sha": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": 4.5,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "amah/ama4.5-after.png",
+   "ok": true,
+   "seconds": 12,
+   "exit": 0,
+   "files": [
+    "amah/ama4.5-after.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 5,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-amah/amah/ama4.5-after.png",
+    "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 3,
+    "frame_ms": 63.6,
+    "total_s": 3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 4.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.746052894720753,
+     "n": 75,
+     "top": 1.2236272096633911,
+     "x0": 0,
+     "way": -1,
+     "throwing": true,
+     "t0": 1100.1999999999912,
+     "H": 2.7460528947207536,
+     "P": 0.6136665692016335,
+     "at": -4.300000000008822,
+     "late": [
+      5.29999999999518,
+      4.9999999999954525
+     ],
+     "first": [
+      [
+       -36,
+       4.8
+      ],
+      [
+       -34,
+       4.6
+      ],
+      [
+       -32,
+       4.3
+      ],
+      [
+       -30,
+       4
+      ],
+      [
+       -28,
+       3.7
+      ],
+      [
+       -26,
+       3.3
+      ],
+      [
+       -24,
+       3
+      ],
+      [
+       -22,
+       2.8
+      ],
+      [
+       -20,
+       2.5
+      ],
+      [
+       -18,
+       2.3
+      ],
+      [
+       -16,
+       2.1
+      ],
+      [
+       -14,
+       1.8
+      ],
+      [
+       -12,
+       1.5
+      ],
+      [
+       -10,
+       1.2
+      ],
+      [
+       -8,
+       1
+      ],
+      [
+       -6,
+       0.7
+      ],
+      [
+       -4,
+       0.4
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0.5
+      ],
+      [
+       6,
+       0.9
+      ],
+      [
+       8,
+       1.2
+      ],
+      [
+       10,
+       1.5
+      ],
+      [
+       12,
+       1.6
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       18,
+       2.3
+      ],
+      [
+       20,
+       2.6
+      ],
+      [
+       22,
+       2.9
+      ],
+      [
+       24,
+       3.1
+      ],
+      [
+       26,
+       3.2
+      ],
+      [
+       28,
+       3
+      ],
+      [
+       30,
+       2.7
+      ],
+      [
+       32,
+       2.4
+      ],
+      [
+       34,
+       2.1
+      ],
+      [
+       36,
+       1.9
+      ]
+     ],
+     "z0": -52.306415215230835,
+     "face": 2.23,
+     "period": 14.7,
+     "sun": [
+      -0.7893101731143132,
+      0.23004973718810443,
+      -0.5692684507663649
+     ],
+     "wind": 0.7714285714285715
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@3s: COLS [4.5,[[2,1.796,-64.856,0,-1.968,2.109,0.399,-0.313,1.039,-1.968,1.865,0],[4,1.871,-64.267,0,-2.152,2.188,0.401,-0.317,1.025,-2.152,1.946,0.067],[6,2.001,-63.835,0.022,-2.017,2.355,0.45,-0.354,1.0"
+    ],
+    "shared": 1
+   },
+   "wall_s": 12,
+   "waited_s": 72
+  },
+  {
+   "i": 6,
+   "name": "ama5.0-before",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-m6-nofoam",
+   "sha": "670c08c66b27ec525e714cbd3076117e1844354c",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": 5,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "amah/ama5.0-before.png",
+   "ok": true,
+   "seconds": 11.4,
+   "exit": 0,
+   "files": [
+    "amah/ama5.0-before.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 6,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-amah/amah/ama5.0-before.png",
+    "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 4.3,
+    "frame_ms": 26.93,
+    "total_s": 4.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 5,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.746052894720753,
+     "n": 75,
+     "top": 1.2236272096633911,
+     "x0": 0,
+     "way": -1,
+     "throwing": true,
+     "t0": 1100.1999999999912,
+     "H": 2.7460528947207536,
+     "P": 0.6136665692016335,
+     "at": -4.300000000008822,
+     "late": [
+      5.29999999999518,
+      4.9999999999954525
+     ],
+     "first": [
+      [
+       -36,
+       4.8
+      ],
+      [
+       -34,
+       4.6
+      ],
+      [
+       -32,
+       4.3
+      ],
+      [
+       -30,
+       4
+      ],
+      [
+       -28,
+       3.7
+      ],
+      [
+       -26,
+       3.3
+      ],
+      [
+       -24,
+       3
+      ],
+      [
+       -22,
+       2.8
+      ],
+      [
+       -20,
+       2.5
+      ],
+      [
+       -18,
+       2.3
+      ],
+      [
+       -16,
+       2.1
+      ],
+      [
+       -14,
+       1.8
+      ],
+      [
+       -12,
+       1.5
+      ],
+      [
+       -10,
+       1.2
+      ],
+      [
+       -8,
+       1
+      ],
+      [
+       -6,
+       0.7
+      ],
+      [
+       -4,
+       0.4
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0.5
+      ],
+      [
+       6,
+       0.9
+      ],
+      [
+       8,
+       1.2
+      ],
+      [
+       10,
+       1.5
+      ],
+      [
+       12,
+       1.6
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       18,
+       2.3
+      ],
+      [
+       20,
+       2.6
+      ],
+      [
+       22,
+       2.9
+      ],
+      [
+       24,
+       3.1
+      ],
+      [
+       26,
+       3.2
+      ],
+      [
+       28,
+       3
+      ],
+      [
+       30,
+       2.7
+      ],
+      [
+       32,
+       2.4
+      ],
+      [
+       34,
+       2.1
+      ],
+      [
+       36,
+       1.9
+      ]
+     ],
+     "z0": -52.306415215230835,
+     "face": 2.23,
+     "period": 14.7,
+     "sun": [
+      -0.7893101731143132,
+      0.23004973718810443,
+      -0.5692684507663649
+     ],
+     "wind": 0.7714285714285715
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@4s: COLS [5,[[2,1.746,-62.204,0,-1.391,2.1,0.399,-0.354,1.039,-1.391,1.865,0],[4,1.849,-61.616,0.26,-1.587,2.207,0.401,-0.359,1.025,-1.587,1.946,0.067],[6,1.959,-61.183,0.605,-1.476,2.353,0.45,-0.393,1.01"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 11.4,
+   "waited_s": 56.9
+  },
+  {
+   "i": 7,
+   "name": "ama5.0-after",
+   "type": "render",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "sha": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": 5,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "amah/ama5.0-after.png",
+   "ok": true,
+   "seconds": 12.6,
+   "exit": 0,
+   "files": [
+    "amah/ama5.0-after.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 7,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-amah/amah/ama5.0-after.png",
+    "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.2,
+    "frame_ms": 24.69,
+    "total_s": 2.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 5,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.746052894720753,
+     "n": 75,
+     "top": 1.2236272096633911,
+     "x0": 0,
+     "way": -1,
+     "throwing": true,
+     "t0": 1100.1999999999912,
+     "H": 2.7460528947207536,
+     "P": 0.6136665692016335,
+     "at": -4.300000000008822,
+     "late": [
+      5.29999999999518,
+      4.9999999999954525
+     ],
+     "first": [
+      [
+       -36,
+       4.8
+      ],
+      [
+       -34,
+       4.6
+      ],
+      [
+       -32,
+       4.3
+      ],
+      [
+       -30,
+       4
+      ],
+      [
+       -28,
+       3.7
+      ],
+      [
+       -26,
+       3.3
+      ],
+      [
+       -24,
+       3
+      ],
+      [
+       -22,
+       2.8
+      ],
+      [
+       -20,
+       2.5
+      ],
+      [
+       -18,
+       2.3
+      ],
+      [
+       -16,
+       2.1
+      ],
+      [
+       -14,
+       1.8
+      ],
+      [
+       -12,
+       1.5
+      ],
+      [
+       -10,
+       1.2
+      ],
+      [
+       -8,
+       1
+      ],
+      [
+       -6,
+       0.7
+      ],
+      [
+       -4,
+       0.4
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0.5
+      ],
+      [
+       6,
+       0.9
+      ],
+      [
+       8,
+       1.2
+      ],
+      [
+       10,
+       1.5
+      ],
+      [
+       12,
+       1.6
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       18,
+       2.3
+      ],
+      [
+       20,
+       2.6
+      ],
+      [
+       22,
+       2.9
+      ],
+      [
+       24,
+       3.1
+      ],
+      [
+       26,
+       3.2
+      ],
+      [
+       28,
+       3
+      ],
+      [
+       30,
+       2.7
+      ],
+      [
+       32,
+       2.4
+      ],
+      [
+       34,
+       2.1
+      ],
+      [
+       36,
+       1.9
+      ]
+     ],
+     "z0": -52.306415215230835,
+     "face": 2.23,
+     "period": 14.7,
+     "sun": [
+      -0.7893101731143132,
+      0.23004973718810443,
+      -0.5692684507663649
+     ],
+     "wind": 0.7714285714285715
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)",
+     "warning@2s: COLS [5,[[2,1.746,-62.204,0,-1.391,2.1,0.399,-0.354,1.039,-1.391,1.865,0],[4,1.849,-61.616,0.26,-1.587,2.207,0.401,-0.359,1.025,-1.587,1.946,0.067],[6,1.959,-61.183,0.605,-1.476,2.353,0.45,-0.393,1.01"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 12.6,
+   "waited_s": 64.3
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 0.7
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 2.7
+  }
+ }
+}
