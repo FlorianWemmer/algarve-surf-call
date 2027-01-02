@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T01:07:23Z",
+ "updated": "2027-01-02T01:07:56Z",
  "disk_free_gb": 126,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:07:23Z",
+   "beat": "2027-01-02T01:07:56Z",
    "free_gb": 126,
-   "gpu_now": 0,
-   "gpu_10min": 45,
+   "gpu_now": 65,
+   "gpu_10min": 43,
    "hold": null
   }
  ],
@@ -23,21 +23,24 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-0-010616-xl-foamlook-r2",
-   "since": "2027-01-02T01:06:36Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T01:07:34Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 58,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "8c2d01bfc19d058480517da392eeca25a46888aa",
+   "id": "000-0-0-010616-xl-foamlook-r2"
+  },
   {
    "at": "2027-01-02T01:05:22Z",
    "worker": "mac-metal-ae13",
@@ -544,19 +547,6 @@
    "uploaded": true,
    "commit": "481575302453322919559acca293bb7b34e51d21",
    "id": "000-0-0-001533-xl-peel-c-ship"
-  },
-  {
-   "at": "2027-01-02T00:20:19Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 193,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 46.6 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "22188999c4818a7ca5eb2e4b61ff79f12048c1e9",
-   "id": "000-0-1-0002-tube-slabdbg"
   }
  ]
 }
