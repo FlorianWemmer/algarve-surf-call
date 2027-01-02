@@ -1,0 +1,62 @@
+{
+ "note": "Smooth: mesh and normals",
+ "defaults": {
+  "raw": "only",
+  "timeout": 400,
+  "hide": "riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-body0",
+   "build": "origin/gpu/0102-smooth-body0-meas",
+   "keep": true
+  },
+  {
+   "name": "body0-zp-lip",
+   "build": "origin/gpu/0102-smooth-body0-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "body0/zp-lip.png"
+  },
+  {
+   "name": "body0-to-lip",
+   "build": "origin/gpu/0102-smooth-body0-meas",
+   "route": "tonel?h=16&life=1&eye=flank",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "body0/to-lip.png"
+  },
+  {
+   "type": "translate",
+   "name": "tr-body",
+   "build": "origin/gpu/0102-smooth-body-meas",
+   "keep": true
+  },
+  {
+   "name": "body-zp-lip",
+   "build": "origin/gpu/0102-smooth-body-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "body/zp-lip.png"
+  },
+  {
+   "name": "body-to-lip",
+   "build": "origin/gpu/0102-smooth-body-meas",
+   "route": "tonel?h=16&life=1&eye=flank",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "body/to-lip.png"
+  }
+ ]
+}
