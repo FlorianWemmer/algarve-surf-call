@@ -1,0 +1,57 @@
+[20:02:25] 14 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest5
+[20:02:25] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:02:25] start translate-e (translate ce98c23ac1b7)
+[20:02:27] build ce98c23ac1b7 (ce98c23ac1b746f48e651289e180ea245cd77e45): page
+[20:02:28] translate-e: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:02:28] start e-meia1 (render ce98c23ac1b7)
+[20:02:28] start e-meia2 (render ce98c23ac1b7)
+[20:02:28] start e-meia4 (render ce98c23ac1b7)
+[20:02:28] start e-luz2 (render ce98c23ac1b7)
+[20:02:28] start e-luz4 (render ce98c23ac1b7)
+[20:02:32] not yet: e-luz4 lacks a shader of the guess, taken again
+[20:02:33] not yet: e-meia2 lacks a shader of the guess, taken again
+[20:02:33] not yet: e-meia1 lacks a shader of the guess, taken again
+[20:02:33] not yet: e-luz2 lacks a shader of the guess, taken again
+[20:02:33] not yet: e-meia4 lacks a shader of the guess, taken again
+[20:02:44] translate-e: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:02:52] start e-meia2 (render ce98c23ac1b7)
+[20:02:52] start e-meia4 (render ce98c23ac1b7)
+[20:02:52] start e-luz2 (render ce98c23ac1b7)
+[20:02:53] start e-meia1 (render ce98c23ac1b7)
+[20:02:53] start e-luz4 (render ce98c23ac1b7)
+[20:02:53] done translate-e 26.6s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:03:01] taken e-meia2 9.5s, counts when the translation has its 44 programs
+[20:03:01] done e-meia2 9.5s (2/14)
+[20:03:01] ce98c23ac1b7: 1 pictures of the guess count
+[20:03:04] taken e-meia4 11.4s, counts when the translation has its 44 programs
+[20:03:04] done e-meia4 11.4s (3/14)
+[20:03:04] ce98c23ac1b7: 1 pictures of the guess count
+[20:03:04] taken e-luz2 11.5s, counts when the translation has its 44 programs
+[20:03:04] done e-luz2 11.5s (4/14)
+[20:03:04] ce98c23ac1b7: 1 pictures of the guess count
+[20:03:05] taken e-meia1 12s, counts when the translation has its 44 programs
+[20:03:05] done e-meia1 12s (5/14)
+[20:03:05] ce98c23ac1b7: 1 pictures of the guess count
+[20:03:05] taken e-luz4 11.7s, counts when the translation has its 44 programs
+[20:03:05] done e-luz4 11.7s (6/14)
+[20:03:05] ce98c23ac1b7: 1 pictures of the guess count
+[20:03:27] start e-bordeira4 (render ce98c23ac1b7)
+[20:03:27] start e-salema05 (render ce98c23ac1b7)
+[20:03:28] start e-mos2 (render ce98c23ac1b7)
+[20:03:32] start e-arr (render ce98c23ac1b7)
+[20:03:32] done e-bordeira4 4.8s (7/14)
+[20:03:32] start e-cor3.7 (render ce98c23ac1b7)
+[20:03:32] start e-salema15 (render ce98c23ac1b7)
+[20:03:34] done e-salema05 6.3s (8/14)
+[20:03:34] start e-cor4.15 (render ce98c23ac1b7)
+[20:03:34] done e-mos2 6.8s (9/14)
+[20:03:34] start e-cor4.6 (render ce98c23ac1b7)
+[20:03:39] done e-cor3.7 7.1s (10/14)
+[20:03:40] done e-salema15 7.8s (11/14)
+[20:03:40] done e-cor4.15 6.4s (12/14)
+[20:03:41] done e-arr 9.4s (13/14)
+[20:03:42] done e-cor4.6 8s (14/14)
+[20:03:43] metrics.js: 13 pictures in 0.41 s: /Users/flo/surf-gpu-work/out/0102-veil-crest5/metrics.json
+[20:03:44] sheet.js: sheets in 0.9 s
+[20:03:45] lossless.js: 2 pictures (0 as differences) 3.0 -> 1.2 MB (38.5 %), pixels checked, in 0.2 s
+[20:03:45] 14 of 14 ok in 80 s: /Users/flo/surf-gpu-work/out/0102-veil-crest5/results.json
