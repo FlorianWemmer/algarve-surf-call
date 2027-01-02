@@ -1071,7 +1071,7 @@ vec3 lipLobes(float x,float wave,float age,float H,float dx){
   vec2 uneven=much*(.16*vec2(uneven1(x,1.25*H,29.*wave,dx),uneven1(x,1.1*H,17.*wave,dx))+.24*vec2(uneven1(x,.6*H,37.*wave,.7*dx),uneven1(x,.53*H,23.*wave,.7*dx))
     +.12*vec2(uneven1(x,.29*H,41.*wave,.6*dx),uneven1(x,.33*H,47.*wave,.6*dx)));
   // However they add up, the sheet has to keep its form: much shorter, its middle would hang below its edge.
-  uneven*=1.*falls/(1.+8.*abs(uneven));
+  uneven*=0.*falls/(1.+8.*abs(uneven));
   return vec3(uneven.x,.08*smoothstep(.85,1.05,age),uneven.y);
 }
 float ease5(float a,float b,float x){ float t=clamp((x-a)/(b-a),0.,1.); return t*t*t*(t*(6.*t-15.)+10.); }
