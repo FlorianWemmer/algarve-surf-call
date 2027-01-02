@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:13:25Z",
+ "updated": "2027-01-02T00:13:57Z",
  "disk_free_gb": 146,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:13:25Z",
+   "beat": "2027-01-02T00:13:57Z",
    "free_gb": 146,
-   "gpu_now": 81,
-   "gpu_10min": 56,
+   "gpu_now": 80,
+   "gpu_10min": 58,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-2226-grey-meas",
    "since": "2027-01-02T00:05:57Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 23,
    "total": 30,
    "large": false,
    "exclusive": false,
@@ -187,17 +187,6 @@
    ]
   },
   {
-   "id": "000-2338-shoulder-rx-film",
-   "kind": "pictures",
-   "total": 2,
-   "pictures": 1,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "000-2345-rise-f2",
    "kind": "pictures",
    "total": 21,
@@ -214,17 +203,6 @@
    "total": 43,
    "pictures": 42,
    "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "009-2217-shoulder-ids",
-   "kind": "pictures",
-   "total": 85,
-   "pictures": 83,
-   "large": true,
    "exclusive": false,
    "needs": [
     "metal"

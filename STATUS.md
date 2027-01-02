@@ -5,18 +5,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:13 | 146 GB | 81 %, 56 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:13 | 146 GB | 80 %, 58 % | working |
 
 ## Running (6)
 
 - **000-0-2300-shoulder-cuts2** 16 of 31, pictures, since 00:03, mac-metal-ae13
 - **000-2221-lcol-g** 93 of 94 LARGE, pictures, since 00:05, mac-metal-ae13
-- **000-2226-grey-meas** 12 of 30, pictures, since 00:05, mac-metal-ae13
+- **000-2226-grey-meas** 23 of 30, pictures, since 00:05, mac-metal-ae13
 - **000-2227-foamlook-8** 3 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
 - **000-2236-cinema-barrels-m2235** 0 of 12, pictures, since 00:08, mac-metal-ae13
 - **000-0-1-0010-sand4** 12 of 14, pictures, since 00:11, mac-metal-ae13
 
-## Waiting (14), in order
+## Waiting (12), in order
 
 1. 000-0-1-0015-ride-films-hold: 5 pictures
 2. 000-0-1-0020-lip-hang-early: 12 pictures
@@ -28,10 +28,8 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 8. 000-2331-aerial-refs: 16 pictures
 9. 000-2335-peel-sections-gate: 64 pictures LARGE
 10. 000-2338-aerial-v2-gate: 90 pictures LARGE
-11. 000-2338-shoulder-rx-film: 1 pictures
-12. 000-2345-rise-f2: 18 pictures
-13. 007dn-holes-proof: 42 pictures
-14. 009-2217-shoulder-ids: 83 pictures LARGE
+11. 000-2345-rise-f2: 18 pictures
+12. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
