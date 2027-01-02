@@ -1377,11 +1377,11 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
 }
 // The face of a throwing crest turns over (overturned() in web/ocean.js)
 {
-  const {r,soft,vary,run,tight}=overturnFoot;
+  const {r,soft,vary,run,flat,tight}=overturnFoot;
   for (let F=.7;F<=1.1001;F+=.1) for (const w of [0,.25,.5,.75,1]) for (const v of [-1,0,1]) for (const late of [0,.5,1]) {
     const R=Math.min(F-.25,F*(r+soft*(1-w)+vary*v))*(1-tight*late), hv=F-.25-R, pts=[];
     for (let u=.5;u<=2.1;u+=.002) { const l=(u-.5)*run-hv, f=Math.min(Math.max(l/R,0),Math.PI/2);
-      pts.push([R*(1-Math.cos(f))+Math.max(l-Math.PI/2*R,0),F-.25-hv-R*Math.sin(f)-Math.min(l,0)]); }
+      pts.push([R*(1-Math.cos(f))+flat*Math.max(l-Math.PI/2*R,0),F-.25-hv-R*Math.sin(f)-Math.min(l,0)]); }
     let was=-Math.PI/2;
     const dir=[];
     for (let i=1;i<pts.length;i++) { const a=Math.atan2(pts[i][1]-pts[i-1][1],pts[i][0]-pts[i-1][0]);
@@ -1428,17 +1428,30 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
       if (o>=.17*f && o<=.33*f) assert.ok(1/rate>=3,`only ${(1/rate).toFixed(2)} times the rows at the nose, face ${face}`); }
   }
 }
-// Riders stand on the face as it is drawn (surfaceAt() in web/ocean.js, the footings of makeRider)
+// The face stands up before it throws (stood in overturned()) as in photos: 45 degrees .74 of the throw's time before, 60 at .35,
+// 75 at .145, 90 at 0, here from the 41 degrees of a shoaled face. Slowly, or a sharp rim rings a bowl beside the barrel
 {
-  // Outside that test the jet beside it changes nothing
-  const {taper,rise,near,quick}=overturnFoot, ss=(a,b,x)=>{ const v=Math.min(Math.max((x-a)/(b-a),0),1); return v*v*(3-2*v); };
-  for (let t=-3;t<=3;t+=.01) for (let w=0;w<=1.2;w+=.01) {
-    if (t<0 && t>-rise && w>taper[0]) continue;
-    const on=ss(taper[0],taper[1],Math.min(w,1))*ss(-rise,0,t)*(1-ss(1.3,2.2,t));
-    for (const [H,rate] of [[1,0],[2,.3],[3.5,5]]) {
-      const term=1-ss(near[0],near[1],Math.max(-t,0)/Math.max(20*rate*H,quick));
-      assert.ok(on===0 || term===1,`the jet beside matters at t ${t.toFixed(2)}, w ${w.toFixed(2)}`);
-    }
+  const {rise}=overturnFoot, on=t=>{ const stood=Math.min(Math.max(1+t/rise,0),1); return stood*stood*(2-stood); };
+  const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
+  assert.ok(ocean.includes('stood=clamp(1.+t/${overturnFoot.rise.toFixed(2)},0.,1.);') && ocean.includes('*stood*stood*(2.-stood)*'),'the onset in overturned() is another one');
+  for (const [t,angle] of [[-.74,45],[-.35,60],[-.145,75],[0,90]]) {
+    const face=Math.atan2(1,(1-on(t))*1.15)*180/Math.PI;
+    assert.ok(Math.abs(face-angle)<10,`${face.toFixed(0)} degrees at ${t}, in photos ${angle}`);
+  }
+  for (let t=-3;t<1;t+=.01) {
+    assert.ok(on(t+.01)>=on(t) && on(t+.01)-on(t)<.015,`the fold comes on too fast at ${t.toFixed(2)}`);
+    assert.ok(Math.abs(t)<.011 || Math.abs(on(t+.01)-2*on(t)+on(t-.01))<5.5e-4,`the fold has an edge at ${t.toFixed(2)}`);
+  }
+}
+// Ahead of the wall the fold's rows join the sea's own without bunching up: there a little height is a curb in front of the barrel.
+// Places in H at .1 T, the sea's from the steepest of three beaches
+{
+  const {r,vary,run,flat}=overturnFoot;
+  for (const F of [.95,1.01,1.1]) for (const sway of [-vary,0,vary]) {
+    const radius=Math.min(F-.25,F*(r+sway));
+    const at=u=>{ const q=Math.min(Math.max((u-1.9)/.8,0),1), l=(u-.5)*run-(F-.25-radius), f=Math.min(Math.max(l/radius,0),Math.PI/2), fold=.18+radius*(1-Math.cos(f))+flat*Math.max(l-Math.PI/2*radius,0);
+      return fold+q*q*(3-2*q)*(.84+.45*(u-1.9)-fold); };
+    for (let u=1.9;u<2.69;u+=.05) assert.ok(at(u+.05)-at(u)>.25*.05,`rows bunch up ${u.toFixed(2)} H ahead of the crest: ${((at(u+.05)-at(u))/.05).toFixed(2)}`);
   }
 }
 // The scene is drawn from web/gpu/shaders.json, translated from this GLSL

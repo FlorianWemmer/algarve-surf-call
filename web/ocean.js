@@ -404,7 +404,7 @@ const lipSpan=P=>lipThrow.span[0]+lipThrow.span[1]*P, lipDrop=P=>lipThrow.drop[0
 const lipTime=P=>(lipThrow.up+Math.sqrt(lipThrow.up**2+2*lipThrow.fall*lipDrop(P)))/lipThrow.fall;
 const lipGrow=P=>lipThrow.grow[0]+lipThrow.grow[1]*P;
 // The overturned face in H: an upright wall that runs into the trough on a quarter circle of radius r.
-const overturnFoot={r:.55,soft:.12,vary:.06,taper:[.25,.75],run:.9,rise:1,near:[.8,1.8],quick:.15,tight:.1};
+const overturnFoot={r:.55,soft:.12,vary:.06,taper:[.25,.75],run:.82,flat:.5,rise:.9,tight:.1};
 const faceNose=[.17,.10];
 // Age of a throw: 0 face vertical, .26 the tip leaves, 1 it lands.
 function lipAge(P,sec,H) {
@@ -934,6 +934,8 @@ uniform sampler2DArray seaHeight;
 uniform float seaCells;
 ${seaPatches}// Wind sea in the last height from unfolded(), metres. The sea mesh takes it out and adds it at the end.
 float lifted=0.;
+// Height of the same water without its breaking face, metres.
+float level=0.;
 ${sectionShader}
 uniform float excursion, groupSpeed, interval, between;
 ${setShader}
@@ -1095,9 +1097,9 @@ float profileBand(sampler2D map,float x,float distance,float group){
         +dot(texture2D(map,uv+nextPage),bandWeights(high));
 }
 // Point at rest to wave surface. crest: phase, lip, bore white, height in faces. H: metres. frontAge: s.
-// cell: sample spacing in metres, too short waves fade. Also sets lifted, seam, spill and rollerFoam.
+// cell: sample spacing in metres, too short waves fade. Also sets lifted, level, seam, spill and rollerFoam.
 vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out float frontAge) {
-  frontAge=0.; rollerFoam=0.;
+  frontAge=0.; rollerFoam=level=0.;
   float stepAngle=k*dot(abs(incidence.xy),cell);
   float x = base.x, d = -base.z;
   float bank = bankAt(x);
@@ -1254,6 +1256,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       float back=cos(3.14159265*(t<1. ? abs(s) : 6.2831853-s)/(6.2831853-front)), span=2.-front/3.14159265, q=clamp(2.*t+.2,0.,1.);
       float P=mix(mix(exp(2.4*narrowness*span*span*(back-1.)/backWidth),.5+.5*back,developed),pow(max(1.-abs(t),0.),n)*(1.+n*abs(t)),q*q*q*(q*(q*6.-15.)+10.)*step(t,1.));
       float energy=pass.z*shape*smoothstep(.25,.8,H);
+      level=2.*a*energy*P;
       y+=a*energy*(2.*P-.83+.33*gathered-form);
       float spilling=max(outer,1.-jetted)*breaking*smoothstep(.3,.45,seam);
       if(max(spilling,fresh)>0. && abs(t-.5)<.5){
@@ -1269,6 +1272,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
     }
   }
   y+=(.46-.33*gathered)*a*beach*(1.-smoothstep(8.,45.,db))*smoothstep(.2,.9,H);
+  level=y-level;
   crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),bore*onset,mix(group*shoal*lag,localGroup,inside));
   z-=bow;
   return vec3(x,y,z);
@@ -1372,20 +1376,22 @@ vec2 hermite(vec2 a,vec2 ta,vec2 b,vec2 tb,float v){
 // Set by overturned(): how far the last point moved onto the wall, 0 to 1. Callers reduce its white by it.
 float turned=0.;
 // Rolls the rows ahead of a throwing crest into nose, underside and wall. u: metres ahead at rest.
-// a: the throw 5 cm along the crest. The nose must match gpu/lip.js, where the sheet starts.
-vec3 overturned(vec3 p,vec3 C,vec4 j,vec4 a,float u){
-  float t=j.z, w=min(j.w,1.), on=smoothstep(${overturnFoot.taper[0].toFixed(2)},${overturnFoot.taper[1].toFixed(2)},w)*smoothstep(-${overturnFoot.rise.toFixed(2)},0.,t)*(1.-smoothstep(1.3,2.2,t));
+// It comes on slowly, over rise throw times until the face stands at 0, or a sharp rim rings a bowl beside the barrel.
+// The nose must match gpu/lip.js, where the sheet starts.
+vec3 overturned(vec3 p,vec3 C,vec4 j,float u){
+  float t=j.z, w=min(j.w,1.), stood=clamp(1.+t/${overturnFoot.rise.toFixed(2)},0.,1.);
+  float on=smoothstep(${overturnFoot.taper[0].toFixed(2)},${overturnFoot.taper[1].toFixed(2)},w)*stood*stood*(2.-stood)*(1.-smoothstep(1.3,2.2,t));
   turned=0.;
   if(on<=0. || j.x<=0. || u<0.) return p;
   float P=plungeFrom(j), H=j.x/lipSpanOf(P);
   u/=H;
-  if(u>2.7) return p;
-  on*=1.-smoothstep(${overturnFoot.near[0].toFixed(2)},${overturnFoot.near[1].toFixed(2)},max(-t,0.)/max(20.*abs(a.z-t)*H,${overturnFoot.quick.toFixed(2)}));
+  if(u>4.5) return p;
   float leave=1.-.74*sqrt(w), e=smoothstep(0.,leave,t), late=clamp((t-leave)/(.75*sqrt(w)),0.,1.);
   vec2 along=normalize(vec2(${lipThrow.lead[0].toFixed(2)},-${lipThrow.lead[1].toFixed(2)})), rise=vec2(-along.y,along.x);
   vec2 N=w*mix(vec2(${faceNose[0].toFixed(2)},-${faceNose[1].toFixed(2)}),${(Math.hypot(...lipThrow.lead)).toFixed(4)}*along*(1.-late),e);
   vec2 under=N-mix(vec2(0.,.06),.10*w*rise,e)*(1.-late), down=vec2(0.,-1.);
-  float top=mix(mix(${faceNose[0].toFixed(2)}*w+.01,max(.01,w*${lipThrow.lead[0].toFixed(2)}-(.25-w*${lipThrow.lead[1].toFixed(2)})*mix(.36,.47,P)),e),.01,late);
+  // The wall stays under the nose until the lip leaves and goes back as it flies: no hollow before there is a lip.
+  float top=mix(${faceNose[0].toFixed(2)}*w+.01,.01,late);
   vec2 W=vec2(top,-.25);
   vec2 T1=normalize(mix(down,along,e)), T2=normalize(mix(T1,-rise,e)), T3=normalize(mix(down,-rise,e)), T4=normalize(mix(mix(down,normalize(W-under+1.e-4),e),vec2(1.,0.),late));
   float L1=length(N)+.02*(1.-late), L2=length(under-N)+.01*(1.-late), L3=length(W-under)+.02;
@@ -1398,12 +1404,16 @@ vec3 overturned(vec3 p,vec3 C,vec4 j,vec4 a,float u){
     float n=floor(jetWave/6.2831853+.5), F=clamp(C.y/H+.2,.7,1.1);
     float r=min(F-.25,F*(${overturnFoot.r.toFixed(2)}+${overturnFoot.soft.toFixed(2)}*(1.-w)+${overturnFoot.vary.toFixed(2)}*(.6*sin(.6*p.x+2.4*n)+.4*sin(1.4*p.x+4.1*n))))*(1.-${overturnFoot.tight.toFixed(2)}*late);
     float hv=F-.25-r, l=(u-.5)*${overturnFoot.run.toFixed(2)}-hv, f=clamp(l/r,0.,1.5708);
-    s=vec2(top+r*(1.-cos(f))+max(l-1.5708*r,0.),-.25-hv-r*sin(f)-min(l,0.));
+    s=vec2(top+r*(1.-cos(f))+${overturnFoot.flat.toFixed(2)}*max(l-1.5708*r,0.),-.25-hv-r*sin(f)-min(l,0.));
   }
   s*=H;
-  on*=1.-smoothstep(1.9,2.7,u);
-  turned=on*smoothstep(.35,.6,u);
-  return mix(p,vec3(p.x,C.y+s.y,C.z+s.x/max(.38,incidence.y)),on);
+  // Ahead of the wall lies the trough, without the face that stood there, and no higher where the swell is still broad:
+  // what is left of either is a curb that mirrors the wall.
+  float ahead=smoothstep(1.9,2.7,u);
+  vec3 q=mix(vec3(p.x,C.y+s.y,C.z+s.x/max(.38,incidence.y)),vec3(p.x,min(level,-.16*H),p.z),ahead);
+  on*=1.-smoothstep(3.6,4.5,u);
+  turned=on*smoothstep(.35,.6,u)*(1.-ahead);
+  return mix(p,q,on);
 }
 vec3 surfaceAt(vec3 base, out vec4 crest) {
   float impact, d, H;
@@ -1416,9 +1426,7 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
     if(i==0) C=q; else { p=q; crest=seen; }
   }
   p=receiverAt(p,C,j,crest,impact);
-  vec4 a=j;
-  if(j.x>0. && j.z<0. && j.z>-${overturnFoot.rise.toFixed(2)} && j.w>${overturnFoot.taper[0].toFixed(2)}){ float e; a=localSection(base+vec3(.05,0.,0.),e); }
-  p=overturned(p,C,j,a,(jetWave-crest.x)/k);
+  p=overturned(p,C,j,(jetWave-crest.x)/k);
   crest.yz*=1.-turned;
   return p;
 }`;
@@ -1696,18 +1704,17 @@ void main() {
     at.y-=lifted;
     if(i==0){ before=jet; left=at; } else if(i==1){ after=jet; right=at; } else { j=jet; C=at; }
   }
-  vec4 pace=(after-before)*(.025/stride);
   float rolled=0.;
   for(int i=0;i<4;i++){
     vec4 bent;
     float tall, age, landed;
     vec3 p=unfolded(base+vec3(i==1 ? -stride : i==2 ? stride : 0.,0.,i==3 ? .05 : 0.),clock,spacing,bent,tall,age);
-    p.y-=lifted;
+    p.y-=lifted; level-=lifted;
     if(i==0){ section=crestSeam; open=vec3(spill,lifted); rolled=rollerFoam; }
     vec3 anchor=i==1 ? left : i==2 ? right : C;
     vec4 jet=i==1 ? before : i==2 ? after : j;
     p=receiverAt(p,anchor,jet,bent,landed);
-    p=overturned(p,anchor,jet,jet+pace,(jetWave-bent.x)/k);
+    p=overturned(p,anchor,jet,(jetWave-bent.x)/k);
     if(i==0){ world=p; crest=vec4(bent.x,bent.yzw*vec3(1.-turned,1.-turned,1.)); height=tall; frontAge=age*(1.-turned); impactFoam=landed; rolled*=1.-turned; }
     else if(i==1) dx=-p;
     else if(i==2) dx+=p;
