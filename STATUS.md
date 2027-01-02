@@ -5,14 +5,12 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:29 | 168 GB | 8 %, 31 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:29 | 167 GB | 75 %, 30 % | working |
 
-## Running (4)
+## Running (2)
 
 - **0102-veil-check15** 1 of 1, checks, since 19:26, mac-metal-ae13
-- **0102-veil-pair1** 27 of 28, pictures, since 19:26, mac-metal-ae13
-- **000-0102-strip-121** 5 of 5, pictures, since 19:27, mac-metal-ae13
-- **0102-lip-read9** 0 of 8, pictures, since 19:28, mac-metal-ae13
+- **0102-lip-read9** 8 of 8, pictures, since 19:28, mac-metal-ae13
 
 ## Waiting (7), in order
 
@@ -32,6 +30,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-strip-121 | 01-02 19:29 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 13.0 s | numbers, pictures here |
+| 0102-veil-pair1 | 01-02 19:29 | 2 min | 28/28 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | numbers, pictures here |
 | 0102-closeout-heap | 01-02 19:28 | 2 min | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s | numbers, pictures here |
 | 0102-lip-edge9 | 01-02 19:28 | 2 min | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | numbers, pictures here |
 | 0102-white-weld13 | 01-02 19:26 | 2 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | numbers, pictures here |
@@ -40,5 +40,3 @@ All up.
 | 0102-camera-face1 | 01-02 19:26 | 2 min | 28/28 ok, JOBS 5, adapter apple/metal-3, render mean 11.4 s | numbers, pictures here |
 | 0102-smooth-rim5 | 01-02 19:26 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 8.2 s | numbers, pictures here |
 | 0102-camera-time3 | 01-02 19:25 | 0 s | withdrawn before it started | not yet |
-| 0102-camera-time2 | 01-02 19:24 | 88 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 28.6 s | numbers, pictures here |
-| 0102-lip-read8 | 01-02 19:22 | 54 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.9 s | numbers, pictures here |
