@@ -4347,16 +4347,33 @@ function* vertexNormals(T,geometry) {
 function twig(T) {
   const n=256, data=new Uint8Array(4*n*n), random=seeded(7);
   for (let j=0;j<4*n*n;j+=4) { data[j]=150; data[j+1]=110; }
-  for (let k=0;k<420;k++) {
-    const out=.44*Math.sqrt((k+1)/420), turn=2.39996*k+.5*random(), lean=turn+1.5*(random()-.5), x=.5+out*Math.cos(turn), y=.5+out*Math.sin(turn);
-    const long=(.020+.022*random())*n, wide=long*(.34+.2*random()), light=255*(.45+.55*random()), c=Math.cos(lean), s=Math.sin(lean), r=Math.ceil(long+1);
-    for (let b=-r;b<=r;b++) for (let a=-r;a<=r;a++) {
-      const e=(1-Math.hypot((a*c+b*s)/long,(b*c-a*s)/wide))*wide+.5, px=Math.round(x*n)+a, py=Math.round(y*n)+b;
-      if (e<=0 || px<0 || py<0 || px>=n || py>=n) continue;
-      const at=4*(py*n+px), over=Math.min(1,e), rib=Math.abs(b*c-a*s)<.6 ? 22 : 0;
+  // The two sides of each leaf catch different light along a bright central rib.
+  function leaf(x,y,turn,long,wide,light,tip) {
+    const c=Math.cos(turn), s=Math.sin(turn), rx=Math.abs(c)*long+Math.abs(s)*wide+1, ry=Math.abs(s)*long+Math.abs(c)*wide+1;
+    const first=Math.max(0,Math.floor(x-rx)), last=Math.min(n-1,x+rx);
+    for (let py=Math.max(0,Math.floor(y-ry));py<=y+ry && py<n;py++) for (let px=first;px<=last;px++) {
+      const a=px-x, b=py-y, along=(a*c+b*s)/long, across=b*c-a*s;
+      const e=wide*(1-along*along)-Math.abs(across)+.5;
+      if (e<=0) continue;
+      const at=4*(py*n+px), over=Math.min(1,e), rib=Math.abs(across)<.5 ? 32 : across>0 ? 13 : -14;
       data[at]+=(Math.min(255,light+rib)-data[at])*over;
-      data[at+1]+=(255*Math.min(1,out/.44)-data[at+1])*over;
+      data[at+1]+=(255*tip-data[at+1])*over;
       data[at+3]=Math.max(data[at+3],255*over);
+    }
+  }
+  // Opposite leaves along wandering shoots. Vary their lengths to break the outline.
+  for (let k=0;k<54;k++) {
+    let turn=2.39996*k+.12*random(), x=n/2, y=n/2;
+    const stride=8.4+1.5*random();
+    for (let j=1;j<=11;j++) {
+      turn+=.24*(random()-.5);
+      x+=stride*Math.cos(turn); y+=stride*Math.sin(turn);
+      leaf(x,y,turn,stride,.95,96,j/15);
+      for (const side of [-1,1]) {
+        const angle=turn+side*(.48+.65*random()), length=6+4*random();
+        leaf(x+length*.84*Math.cos(angle),y+length*.84*Math.sin(angle),angle,length,
+             length*(.29+.16*random()),120+90*random()+2*j,j/11);
+      }
     }
   }
   return patterned(T,data,n,2,T.ClampToEdgeWrapping);
@@ -4364,25 +4381,36 @@ function twig(T) {
 
 // Bushes as instanced cards. The vertex shader reads the aerial photo and drops those where nothing grows.
 function* scrub(T,coast,fine,pixelHeight) {
-  const height=coast.geometry.userData.height, most=fine ? 64000 : 13000, reach=fine ? 560 : 380, at=new Float32Array(4*most);
-  const random=seeded(41);
+  // Trade overlapping cards for more roots at the same triangle budget.
+  const cards=fine ? 10 : 6, most=Math.floor((fine ? 896000 : 104000)/cards);
+  const height=coast.geometry.userData.height, reach=fine ? 560 : 380, at=new Float32Array(4*most);
+  const random=seeded(41), spread=seeded(53);
   let n=0;
-  for (let tries=0;n<most && tries<4*most;tries++) {
-    if (tries%900===0) yield;
-    const r=reach*random()**.62, turn=2*Math.PI*random(), x=r*Math.cos(turn), z=r*Math.sin(turn)-29, own=random(), y=height(x,z);
-    if (!(y>3.4)) continue;
+  function plant(x,z,own) {
+    const y=height(x,z);
+    if (!(y>3.4)) return false;
     const dx=height(x+1.6,z)-y, dz=height(x,z+1.6)-y;
-    if (!(dx*dx+dz*dz<1.9)) continue;
+    if (!(dx*dx+dz*dz<1.9)) return false;
     at.set([x,y,z,own],4*n++);
+    return true;
   }
-  const cards=fine ? 14 : 8, corners=[], marks=[], faces=[], c=new T.Vector3(), u=new T.Vector3(), w=new T.Vector3();
+  for (let tries=0;n<most && tries<(fine ? 256000 : 52000);tries++) {
+    if (tries%640===0) yield;
+    const r=reach*random()**.62, turn=2*Math.PI*random(), x=r*Math.cos(turn), z=r*Math.sin(turn)-29, own=random();
+    // Smaller plants gather around mature shrubs, each tested on its own patch of ground.
+    if (plant(x,z,own) && own>.58 && n<most) {
+      const gap=1.15+1.7*spread(), a=2*Math.PI*spread();
+      plant(x+gap*Math.cos(a),z+gap*Math.sin(a),.72*spread());
+    }
+  }
+  const corners=[], marks=[], faces=[], c=new T.Vector3(), u=new T.Vector3(), w=new T.Vector3();
   for (let k=0;k<cards;k++) {
     const y=1-1.25*(k+.5)/cards, a=2.39996*k, r=Math.sqrt(Math.max(0,1-y*y));
     c.set(r*Math.cos(a),y,r*Math.sin(a));
     u.set(random()-.5,random()-.5,random()-.5).cross(c).normalize();
     w.crossVectors(c,u).addScaledVector(c,.9*(random()-.5)).normalize();
     for (const [p,q] of [[-1,-1],[1,-1],[1,1],[-1,1]]) {
-      corners.push(...[0,1,2].map(d=>.56*c.getComponent(d)+.60*(p*u.getComponent(d)+q*w.getComponent(d))));
+      corners.push(...[0,1,2].map(d=>.56*c.getComponent(d)+.65*(p*u.getComponent(d)+q*w.getComponent(d))));
       marks.push(.5+.5*p,.5+.5*q);
     }
     faces.push(4*k,4*k+1,4*k+2,4*k,4*k+2,4*k+3);
