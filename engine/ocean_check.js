@@ -1519,11 +1519,6 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   // Beside the break they may widen by a seventh of the way
   rows.slice(1).forEach((d,i)=>{ if (d>-30 && d<80) assert.ok(step[i]<.7+Math.max(0,5.9-rows[i],d-46.4)/7,`${step[i]} m between rows at ${d} m`); });
   assert.ok(rows[0]<-1300 && rows[rows.length-1]>1180);
-  // onCrest() in ocean.js works out from two numbers where the rows lie
-  rows.forEach((d,i)=>{
-    const j=i-shares[0]-shares[1], at=j<0 ? j*rows.pitch : rows.pitch*Math.expm1(rows.growth*j)/Math.expm1(rows.growth);
-    if (i>=shares[0]) assert.ok(Math.abs(d-46.32-at)<.01,`row ${i} at ${d} m`);
-  });
 }
 // White water is aerated water in the light of the land, not a glossy grey texture
 {
@@ -1552,101 +1547,142 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   }
 }
 
-// Whether a lip throws is the forecast's chance (engine/character.py), here for each wave with its own face
+// Whether a wave throws: the forecast's chance (engine/character.py) for its height on a usual bed and swell, each wave with its own luck.
+// A steeper bed, a longer swell and wind off the land make more of them throw, and further
 {
   const faces=[.3,.6,.9,1,1.2,1.5,1.8,2,2.2,2.5,3,4];
   const py=require('node:child_process').execFileSync('python3',['-c',
     `import json,sys; sys.path.insert(0,${JSON.stringify(__dirname)}); import character; print(json.dumps([character.throws(f) for f in ${JSON.stringify(faces)}]))`]);
   JSON.parse(py).forEach((p,i)=>near(throwOdds(faces[i]),p,1e-12));
+  const waves=Array.from({length:20000},(_,n)=>luckPush(waveDraw(n))), {limit,slope,usual}=throwLaw, tube=1;
+  const day=(H,{bed=slope,period=usual,onshore=0}={})=>{
+    const push=bedPush(bed)+hourPush(period===usual ? H : 2,period,onshore), X=waves.map(luck=>landsAt(H,push+luck)), thrown=waves.filter(luck=>throwsWith(H,push+luck)).length;
+    return {thrown:thrown/waves.length,tubes:X.filter((x,i)=>x>=tube && throwsWith(H,push+waves[i])).length/waves.length,lands:landsAt(H,push)};
+  };
+  for (const H of [1.2,1.6,2,2.4,3]) near(day(H).thrown,throwOdds(H),.015);
+  // Nothing under a metre throws, on no bed, in no swell
+  assert.equal(day(.95,{bed:.3,period:20,onshore:-15}).thrown,0);
+  // More height, period and slope never make a wave weaker, and wind onto the land never stronger
+  const rising=(values,f,name)=>values.reduce((a,b)=>{ assert.ok(f(b).lands>f(a).lands-1e-9 && f(b).thrown>=f(a).thrown && f(b).tubes>=f(a).tubes,`${name} ${a} to ${b}`); return b; });
+  for (const H of [1.3,2,3.5]) {
+    rising([1/100,1/60,1/29,1/15,1/8],bed=>day(H,{bed}),`slope at ${H} m`);
+    rising([6,9,13,17],period=>day(H,{period}),`period at ${H} m`);
+    rising([12,6,2,0,-4,-8],onshore=>day(H,{onshore}),`wind at ${H} m`);
+  }
+  for (const bed of [1/60,1/29,1/12]) for (const period of [8,13,16]) rising([1,1.1,1.4,2,2.8,4],H=>day(H,{bed,period}),`height on ${bed.toFixed(3)}`);
+  // Two metres at 13 s: mostly crumbling on a flat bed, mostly throwing on a steep one, and real tubes are few but there
+  const two=[1/60,1/29,1/13].map(bed=>day(2,{bed}));
+  assert.ok(two[0].thrown<.4 && two[2].thrown>.75 && two[0].tubes<.03 && two[2].tubes>.08 && two[2].tubes<.3,JSON.stringify(two));
+  // No wave stands between: crumbling stays under the strength at which the outline has a lip, throwing above it
+  for (let X=-1;X<2;X+=.01) assert.ok(X<limit-1e-9 ? strengthOf(X)<=lipEdge[0] : X<limit+1e-9 || strengthOf(X)>=lipEdge[1],`strength ${strengthOf(X)} at ${X.toFixed(2)}`);
+  assert.equal(lipEdge.join(),script('gpu/outline').match(/\bL:\[([^\]]*)\]/)[1].split(',').slice(1,3).map(Number).join(),'lipEdge and the net of gpu/outline.js');
+  // The shader decides the same, for the same numbers
+  {
+    const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8'), at=ocean.indexOf('      float P=mix(${lipEdge[0]'), line=ocean.slice(at,ocean.indexOf('\n',at)).trim(), gate=ocean.match(/float lip=(step\(10\.\*max\(0\.,[^;]*?,more\))\*/)[1];
+    const js=s=>s.replace(/\$\{([^}]*)\}/g,(_,v)=>new Function('throwLaw','lipEdge','return '+v)(throwLaw,lipEdge)).replace(/(\d)\.(?!\d)/g,'$1');
+    const run=new Function('more','H','mix','clamp','step','min','max',js(line).replace('float P=','const P=')+'return [P,'+js(gate)+'];');
+    for (const H of [.9,1.02,1.08,1.5,3]) for (let more=-1;more<1;more+=.013) {
+      const [P,lip]=run(more,H,(a,b,t)=>a+(b-a)*t,(x,a,b)=>Math.min(b,Math.max(a,x)),(e,x)=>x<e ? 0 : 1,Math.min,Math.max), push=more-heightPush(H);
+      near(P,strengthOf(landsAt(H,push)),1e-9); assert.equal(!!lip,throwsWith(H,push),`${H} m, ${more}`);
+    }
+  }
   // Each wave decides once and the same everywhere
-  const table=n=>{ const data=new Uint8Array(12*plungeWaves), plan=setPlan(14.7,[7,4,12,3]);
-    return [data,plungeTable(data,n,14.7,7*60,plan,setHeights(plan),.78,0)]; };
-  const [a,anyA]=table(2.2), [b]=table(2.2);
+  const table=(face,slopeFor)=>{ const data=new Uint8Array(4*plungeRows*plungeWaves), plan=setPlan(14.7,[7,4,12,3]);
+    return [data,plungeTable(data,face,14.7,7*60,plan,setHeights(plan),.78,0,slopeFor)]; };
+  const seaOf=data=>({plunges:{value:{image:{data}}}}), [a,anyA]=table(2.2), [b]=table(2.2);
   assert.ok(anyA && a.every((v,i)=>v===b[i]));
-  near(plungeAt({plunges:{value:{image:{data:a}}}},-3),a[4*(plungeWaves-3)]/255,1e-12);
+  near(plungeAt(seaOf(a),-3),a[4*(plungeWaves-3)]/255,1e-12);
   assert.equal(table(.8)[1],false,'no wave of a .8 m day throws');
-  // The highest wave of each set, as the render kit's AT and bestWave() weigh it, throws when its odds pass a half
+  // The highest wave of a set, as the render kit's AT and bestWave() weigh it, throws more often than the others, and the sets as a
+  // whole as often as their luck alone would have it
   {
-    const plan=setPlan(14.7,[7,4,12,3]), H=setHeights(plan), cycle=plan[20], tops=[];
-    for (let s=0;s<10;s++) { let top=-1, n=0; for (let j=0;j<=plan[2*s+1]-plan[2*s] && j<4;j++) if (H[4*s+j]>top) { top=H[4*s+j]; n=plan[2*s]+j; } tops.push(n); }
-    const sea={plunges:{value:{image:{data:a}}}}, small={plunges:{value:{image:{data:table(1.2)[0]}}}};
-    for (const n of tops) for (const k of [0,1,-1]) assert.ok(n+k*cycle<1792 && n+k*cycle>=-256 ? throwsAt(sea,n+k*cycle) : true,`top wave ${n+k*cycle}`);
-    const left=tops.filter(n=>throwsAt(small,n)).length;
-    assert.ok(left<10,`${left} of 10 top waves throw at 1.2 m`);
-  }
-  // Those that do not throw still break, softly
-  {
-    const sea={plunges:{value:{image:{data:a}}}};
-    let soft=0, thrown=0;
-    for (let n=0;n<1792;n++) {
-      const P=plungeAt(sea,n);
-      if (throwsAt(sea,n)) { thrown++; assert.ok(P>=.18,`a throw at ${P}`); }
-      else { soft++; assert.ok(P<=.302,`a soft break at ${P}`); }
+    const plan=setPlan(14.7,[7,4,12,3]), H=setHeights(plan), cycle=plan[20], sea=seaOf(a), count=[0,0,0,0];
+    for (let c=0;(c+1)*cycle<1792;c++) for (let s=0;s<10;s++) {
+      const size=j=>H[4*s+j], n=Math.min(4,plan[2*s+1]-plan[2*s]+1), top=[...Array(n).keys()].reduce((m,j)=>size(j)>size(m) ? j : m,0), lucks=[], dealt=[];
+      for (let j=0;j<n;j++) { const wave=c*cycle+plan[2*s]+j, throws=throwsAt(sea,wave); count[j===top ? 0 : 1]+=throws; count[j===top ? 2 : 3]++; lucks.push(luckPush(waveDraw(wave))); dealt.push(wavePush(sea,wave)-hourPush(2.2,14.7,0)); }
+      lucks.sort((p,q)=>p-q); const top_=dealt[top]; dealt.sort((p,q)=>p-q); dealt.forEach((v,j)=>near(v,lucks[j],.005)); near(top_,lucks[n-1],.005);
     }
-    assert.ok(soft>100 && thrown>100,`${soft} soft, ${thrown} thrown`);
+    assert.ok(count[0]/count[2]>.85 && count[1]/count[3]<count[0]/count[2]-.15,count.join());
   }
-  // Spill, crumble, plunge, barrel
-  const soft=face=>{ let sum=0, crumble=0; for (let i=0;i<4000;i++) { const P=softOf(face,waveDraws(i)[1]); sum+=P; if (P>=.125) crumble++; } return [sum/4000,crumble/4000]; };
-  assert.ok(soft(.5)[0]<.04 && soft(.5)[1]===0 && soft(.6)[0]<soft(1.1)[0] && soft(1.1)[1]>.3 && soft(1.1)[1]<.8,JSON.stringify([soft(.5),soft(1.1)]));
-  assert.ok(Math.max(...[.4,.8,1.2,2,3].map(f=>soft(f)[0]))<=.3 && softOf(3,.99)<=.3);
-  // Over many waves: the share that throws is the chance at that face, the ones that throw do so harder when they are bigger, nothing
-  // under a metre throws, and over 2 m most of the throwers barrel (I >= .7, P >= .875)
-  const share=(face,onshore=0)=>{ let thrown=0, hard=0, sum=0, n=20000;
-    for (let i=0;i<n;i++) { const [d,t]=waveDraws(i), P=plungeOf(face,d,t,onshore); if (P) { thrown++; sum+=P; if (P>=.874) hard++; } }
-    return {thrown:thrown/n,mean:sum/Math.max(1,thrown),barrel:hard/Math.max(1,thrown)}; };
-  for (const face of [1.2,1.6,2,2.4,3]) near(share(face).thrown,throwOdds(face),.015);
-  assert.equal(share(.95).thrown,0);
-  // The bed decides with the size (Battjes 1974)
-  near(surfSimilarity(1.17,9.8,.062),.90,.01); near(surfSimilarity(1.7,9.9,.02),.23,.01);
-  const slopeShare=(face,period,slope)=>{ const xi=surfSimilarity(face,period,slope); let thrown=0;
-    for (let i=0;i<20000;i++) { const [d,t]=waveDraws(i); if (plungeOf(face,d,t,0,xi)) thrown++; } return thrown/20000; };
-  assert.ok(slopeShare(1.17,9.8,.062)>.38 && slopeShare(1.7,9.9,.02)===share(1.7).thrown && slopeShare(2.2,14.7,.015)===share(2.2).thrown
-    && slopeShare(2.6,12,.059)>share(2.6).thrown && slopeShare(.95,12,.1)===0);
-  assert.ok(surfSimilarity(2.2,12,.03)<surfSimilarity(1.6,12,.03) && surfSimilarity(2,12)===.5);
+  // The bed's rows hold the slope a wave comes over where it breaks: a bar at 20 m in, steep outside and flat inside, over half the beach
   {
-    const plan=setPlan(9.8,[7,4,12,3]), steep=new Uint8Array(12*plungeWaves), flat=new Uint8Array(12*plungeWaves), level=new Uint8Array(12*plungeWaves);
-    plungeTable(steep,1.6,9.8,7*60,plan,setHeights(plan),.78,0,.062); plungeTable(flat,1.6,9.8,7*60,plan,setHeights(plan),.78,0,.02);
-    plungeTable(level,1.6,9.8,7*60,plan,setHeights(plan),.78,0);
-    const count=d=>d.filter((v,i)=>i<4*plungeWaves && i%4===3 && v>127).length;
-    assert.ok(count(steep)>1.3*count(level) && count(flat)===count(level),`${count(steep)} ${count(level)} ${count(flat)}`);
+    const data=new Uint8Array(4*plungeRows*plungeWaves), sea=seaOf(data), depthAt=(x,into)=>x<0 ? 3-.03*into : into<20 ? 3-.08*(into-20) : 3-.008*(into-20);
+    bedTable(data,depthAt,1);
+    near(bedAt(sea,-200,30),bedPush(.03),.004);
+    assert.ok(bedAt(sea,200,-10)>bedPush(.07) && bedAt(sea,200,60)<bedPush(.012) && bedAt(sea,200,-10)-bedAt(sea,200,60)>.25);
+    for (let x=-60;x<60;x+=1) assert.ok(Math.abs(bedAt(sea,x+1,0)-bedAt(sea,x,0))<.02,`the bed jumps at ${x} m`);
+    near(bedSlope((x,into)=>5-.05*into,0,10,.5),.025,1e-9);
   }
-  assert.ok(share(1.6).mean<share(2.2).mean && share(2.2).mean<share(2.8).mean);
-  assert.ok(share(1.6).barrel<.05 && share(2.2).barrel>.25 && share(2.2).barrel<.6 && share(2.6).barrel<.95,JSON.stringify([share(2.2),share(2.6)]));
-  // Offshore wind hollows a wave, onshore flattens it
-  assert.ok(share(2.2,-6).mean>share(2.2).mean && share(2.2,6).mean<share(2.2).mean);
-  assert.equal(share(2.2,-6).thrown,share(2.2).thrown);
-  // The throw of a moderate plunger lands as far ahead as the tank's (Erinin et al. 2023), .70 H, and as far down as in our judged photos
-  near(lipSpan(.75),.715,.015);
-  for (const P of [.4,.6,.75,.9,1]) {
-    const mouth=lipDrop(P)-.1;
-    assert.ok(mouth>=.66 && mouth<=.82 && lipSpan(P)/mouth>=.64 && lipSpan(P)/mouth<=1.11,P+' '+mouth);
-  }
-  near(lipTime(.75),1.611,.01);
-  // The back of the tube: while the lip flies a hard throw's face stands upright under it for half the drop and lies level where the tip
-  // lands; before the tip leaves it is the face that was. The sheet over it is a roof
+  // Along the crest the nose grows over at least .7 wave heights, and nowhere faster (curve's net goes from no lip to a whole one there)
   {
-    const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-    const glsl=ocean.slice(ocean.indexOf('float cavity(float s,float P,float t){'),ocean.indexOf('\n}',ocean.indexOf('float cavity(float s,float P,float t){'))+2);
-    const smooth=(a,b,x)=>{ const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
-    const cavity=new Function('clamp','mix','smoothstep','pow','max','min',glsl.replace('float cavity(float s,float P,float t){','return (s,P,t)=>{').replace(/\bfloat /g,'let ').replace(/(\d)\.(?!\d)/g,'$1'))(
-      (x,a,b)=>Math.min(b,Math.max(a,x)),(a,b,t)=>a+(b-a)*t,smooth,Math.pow,Math.max,Math.min);
-    const half=(P,t)=>{ let s=0; while (cavity(s,P,t)<.5) s+=.001; return s; };
-    for (const P of [.56,.8,1]) {
-      assert.ok(cavity(0,P,1)===0 && Math.abs(cavity(.9,P,1)-1)<1e-9 && half(P,1)<.07 && half(P,1)<.5*half(P,0),`${P}: ${half(P,0)} ${half(P,1)}`);
-      for (let s=0;s<1;s+=.01) assert.ok(cavity(s+.01,P,1)>=cavity(s,P,1) && !Number.isNaN(cavity(s,P,1)));
+    const share=u=>{ let sum=0, all=0; for (let v=-5;v<=5;v+=.01) { const g=Math.exp(-.5*v*v); all+=g; if (v<u) sum+=g; } return sum/all; };
+    for (const P of [.46,.6,1]) for (const weak of [.05,.3,.4]) {
+      let from=null, to=null, last=0;
+      for (let h=-2;h<=2;h+=.01) {
+        const lip=share(h/throwEven), now=strengthAt(weak+(P-weak)*lip,lip);
+        assert.ok(now>=last-1e-4,`the strength falls toward the lip, ${[P,weak,h]}`); last=now;
+        if (now<lipEdge[0]+.0005) from=h;
+        if (to===null && now>lipEdge[1]-.0005) to=h;
+      }
+      assert.ok(to-from>=.7,`the nose grows within ${(to-from).toFixed(2)} H`);
+      near(last,P,.002);
     }
-    assert.ok(Math.abs(cavity(.3,.2,1)-cavity(.3,.2,0))<1e-9,'a soft throw keeps its face');
-    { const thr=new Function(ocean.match(/const lipThrow=\{[^\n]*\};/)[0]+'return lipThrow;')(), [lx,ly]=thr.lead, lean=ly/lx, PUSH=.12, FALL=thr.fall;
-      for (const P of [0,.3,.56,1]) {
-        const reach=lipSpan(P)-lx, t=Math.sqrt(Math.max(.25,(lipDrop(P)-ly-lean*reach)/(.5*FALL-.5*lean*PUSH))), forth=(reach-.5*PUSH*t*t)/t;
-        const x=lx+forth*t+.5*PUSH*t*t, y=-ly-lean*forth*t-.5*FALL*t*t;
-        assert.ok(Math.abs(x-lipSpan(P))<1e-9 && Math.abs(y+lipDrop(P))<1e-9 && t>1.2 && t<1.35 && forth>.15,P+': '+[x,y,t,forth]);
-        // Along the crest the launch varies by sigma rough (wander() has unit sigma)
-        const land=e=>{ const f=forth*(1+e); let lo=0, hi=3; for (let k=0;k<80;k++) { const m=(lo+hi)/2; (ly+lean*f*m+.5*FALL*m*m<lipDrop(P) ? lo=m : hi=m); } return lx+f*lo+.5*PUSH*lo*lo; };
-        const per=(land(.01)-land(-.01))/.02;
-        if (P>=.56) for (const rough of [.075,.092]) assert.ok(per*rough>=.0225 && per*rough<=.0365,P+' '+rough+' '+per*rough);
+  }
+  // No stretch of lip and no gap in one is shorter than throwLong faces, whatever the columns decide for themselves, and a lip gets weaker toward
+  // its ends. Water that does not break starts nothing, and nowhere along the crest does the throw jump in time. The pass in waveMaps() does the same
+  {
+    const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8'), later=.5*peelSlope, numbers={throwLong,throwCells:513,throwHalf:128,lipEdge,lipCarry,peelSlope,throwOuter,waitSlope,waitCells};
+    const pass=start=>{ const from=ocean.indexOf(start); return ocean.slice(from,ocean.indexOf('`}));',from)).replace(/\$\{((?:[^{}]|\{[^}]*\})*)\}/g,(_,v)=>new Function(...Object.keys(numbers),'return '+v)(...Object.values(numbers))).replace(/(\d)\.(?!\d)/g,'$1')
+      .replace(/texelFetch\(throwsEach,ivec2\((.*),cell\.y\),0\)/,'row($1)').replace(/texelFetch\(throwsAlone,(\w+)\+ivec2\(0,3\),0\)/g,'low($1.x)').replace(/texelFetch\(throwsAlone,(\w+),0\)/g,'row($1.x)').replace('void main()','function main(cell)').replace(/ivec2 cell=[^;]*;/,'').replace(/ivec2\((.*),cell\.y\)/,'{x:$1}').replace(/return vec2\(last,first\)/,'return {x:last,y:first}')
+      .replace(/gl_FragColor=vec4\((.*)\);/,'return [$1];').replace('here.yzw','here.y,here.z,here.w').replace(/\b(?:float|int)\(([\w.-]+)\)/g,'($1)').replace(/(?:bool|float|vec2|vec4) (\w+)\(([^)]*)\)\{/g,(_,name,args)=>`function ${name}(${args.replace(/\w+ (\w+)/g,'$1')}){`).replace(/\b(?:float|vec2|vec4|ivec2|int) (?=[a-zA-Z]+=)/g,'let '); };
+    const library='const {floor,abs,min,max}=Math, mix=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>min(b,max(a,v)), fract=v=>v-floor(v), smoothstep=(a,b,v)=>{ const t=clamp((v-a)/(b-a),0,1); return t*t*(3-2*t); };';
+    const stretch=pass('    vec4 each(ivec2 cell'), wait=pass('    void main(){\n      ivec2 cell=ivec2(gl_FragCoord.xy);\n      vec4 here=texelFetch(throwsAlone');
+    const run=(row,face)=>new Function('row','face','later','carry',library+stretch+';return main')(row,face,later,lipCarry), waits=(row,low,incidence)=>new Function('row','low','incidence',library+wait+';return main')(row,low,incidence);
+    let seed=7, beside=0; const draw=()=>(seed=(16807*seed)%2147483647)/2147483647;
+    for (const face of [1.1,2,3.3,5,9]) for (let round=0;round<12;round++) {
+      const least=throwLeast(face), row=[], P=.45+.55*draw(); let on=0, when=5, way=1;
+      for (let i=0;i<513;i++) {
+        if (draw()<[.5,.15,.03][round%3]) on=[1,0,-1][Math.floor(3*draw())];
+        if (draw()<.05 || when<-6 || when>24) way=when<-6 ? 1 : when>24 ? -1 : -way;
+        when+=way*later*draw(); row.push([when,i<46 || i>465 ? 0 : on,1,on>0 ? P : .3]);
+      }
+      const at=i=>row[Math.min(512,Math.max(0,i))], now=row.map((_,c)=>wholeThrow(i=>at(c+i),least)), main=run(i=>({x:at(i)[0],y:at(i)[1],z:1,w:2+.9*at(i)[3]}),face);
+      for (let c=1,since=0,first=true;c<513;c++) if (now[c][1]!==now[c-1][1]) { assert.ok(first || c-since>=least,`${now[c-1][1] ? 'a lip' : 'a gap'} of ${c-since} cells at face ${face}`); since=c; first=false; }
+      for (let c=0;c<513;c++) {
+        const [when,lip,,strong]=now[c], drawn=main({x:c,y:0});
+        near(drawn[0],when,1e-4); near(drawn[1],lip,1e-9); near((drawn[3]-2)/.9,strong,1e-9);
+        assert.ok(when>=at(c)[0]-1e-9,'no column comes earlier than the peel');
+        if (c) assert.ok(Math.abs(when-now[c-1][0])<=later+1e-9,`the throw jumps by ${Math.abs(when-now[c-1][0]).toFixed(2)} m from one cell to the next`);
+        if (!lip) assert.ok(strong<=lipEdge[0]);
+        else for (const side of [-1,1]) if (!now[c+side][1]) {
+          assert.ok(strong<.5,`a lip ends with a strength of ${strong.toFixed(2)}`);
+          if (at(c+side)[1]<0 && least>1) { beside++; near(when-Math.min(now[c-1][0],now[c+1][0]),later,1e-9); }
+        }
+        if (lip && Array.from({length:2*least+1},(_,i)=>now[c+i-least]?.[1]).every(v=>v===1)) { near(strong,Math.max(lipEdge[1],at(c)[3]),1e-9); near(when,at(c)[0],1e-9); }
       }
     }
+    assert.ok(beside>50);
+    // Nobody throws long before a neighbour, whatever bank, bend and the swell's angle do: the early one waits, and only as long as it must
+    let held=0;
+    for (const slant of [0,.4,-.5]) for (let round=0;round<9;round++) {
+      const row=[], low=[]; let on=1, when=5, bank=0;
+      for (let i=0;i<513;i++) {
+        if (draw()<[.02,.1][round%2]) on=[1,0,-1][Math.floor(3*draw())];
+        if (draw()<.03) bank=10*draw();
+        when=Math.min(24,Math.max(-7,when+2.4*later*(draw()-.5)));
+        row.push({x:when-bank,y:on,z:1,w:2+.9*draw()}); low.push({x:bank,y:3*Math.sin(.04*i)});
+      }
+      const all=(i,when)=>when+low[i].y-slant*.5*i, main=waits(i=>row[i],i=>low[i],{x:slant,y:1}), now=row.map((_,c)=>waitedThrow(i=>{ const {x,y,z,w}=row[c+i]; return [x,y,z,w]; },i=>all(c+i,0)-all(c,0),i=>row[c+i] ? all(c+i,row[c+i].x)-all(c,0)+draw() : -Infinity));
+      for (let c=0;c<513;c++) {
+        main({x:c,y:0}).forEach((v,i)=>near(v,now[c][i],1e-9));
+        if (row[c].y<0) { near(now[c][0],row[c].x,1e-9); continue; }
+        const own=all(c,now[c][0]), wait=now[c][0]-row[c].x; assert.ok(wait>=0);
+        let asked=-Infinity;
+        for (let i=0;i<513;i++) if (row[i].y>=0) { asked=Math.max(asked,all(i,row[i].x)-.5*waitSlope*Math.abs(i-c)); assert.ok(Math.abs(all(i,now[i][0])-own)<=.5*waitSlope*Math.abs(i-c)+1e-9,`the throw jumps between ${c} and ${i}`); }
+        near(own,asked,1e-9); if (wait>1) held++;
+      }
+    }
+    assert.ok(held>200);
   }
   // The lip lands where the law says
   for (let X=limit;X<1.2;X+=.02) near(lipSpan(strengthOf(X)),X,.005);
@@ -1761,7 +1797,7 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     let alike=0; for (let n=0;n<289;n++) alike+=Math.abs(seed(2*Math.PI*n,1)-seed(2*Math.PI*(n+1),1))<.02;
     assert.ok(alike<=20,alike);
     // The white of the landing and the heap read theirs from the wave table, baked once (plungeTable()), the same numbers to a 510th
-    const plan=setPlan(14.7,[7,4,12,3]), data=new Uint8Array(12*plungeWaves);
+    const plan=setPlan(14.7,[7,4,12,3]), data=new Uint8Array(4*plungeRows*plungeWaves);
     plungeTable(data,2.2,14.7,7*60,plan,setHeights(plan),.78,0);
     for (let i=0;i<plungeWaves;i++) { const n=i<plungeWaves-256 ? i : i-plungeWaves;
       for (let k=0;k<4;k++) near(data[4*(2*plungeWaves+i)+k]/255,seed(2*Math.PI*n,k+1),.5/255+1e-9);
