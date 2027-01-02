@@ -1696,7 +1696,8 @@ float overBed(vec3 p){
   return mix(p.y,p.y<0. ? -eased(-p.y,.70*still) : eased(p.y,1.1*still+.3),surveyed);
 }`;
 const surface = waves + ragShader + roughShader + bedShader + `
-attribute vec2 spacing, evenRows;
+attribute vec2 spacing;
+attribute vec3 evenRows;
 varying vec3 rest;
 varying vec3 world;
 varying vec3 swellNormal;
@@ -1727,8 +1728,8 @@ vec3 onCrest(){
   float m=6.2831853*floor((phaseAt(p.x,d,clock)+shelfPhase(p.x,d,bow))/6.2831853+.5);
   for(int i=0;i<4;i++) c-=(phaseAt(p.x,c,clock)+shelfPhase(p.x,c,bow)-m)/rate;
   float off=c-d, reach=min(20.,3.14159265/rate);
-  float pitch=evenRows.x, growth=evenRows.y, past=c-${(surfRows.near+surfRows.wide).toFixed(2)};
-  float row=past<0. ? floor(past/pitch+.5)*pitch
+  float pitch=evenRows.x, growth=evenRows.y, wide=evenRows.z, past=c-${(surfRows.near+surfRows.wide).toFixed(2)};
+  float row=past<0. ? floor(past/wide+.5)*wide
     : pitch*(exp(growth*floor(log(1.+past*(exp(growth)-1.)/pitch)/growth+.5))-1.)/(exp(growth)-1.);
   float held=(1.-smoothstep(.4*reach,.85*reach,abs(off)))*smoothstep(${surfRows.near.toFixed(1)},${(surfRows.near+2).toFixed(1)},c)*(1.-smoothstep(170.,210.,c));
   p.z-=held*(past-row);
@@ -8890,7 +8891,9 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     min.set(min.x-.1,-.7*face.value-1.5,min.z-far-wide);
     max.set(max.x+.1,1.2*face.value+1.5,max.z-near+wide);
   }
-  // Attributes for the shader: spacing is the cell size in metres, evenRows the row pitch and growth.
+  // Attributes for the shader: spacing is the cell size in metres, evenRows the row pitch, its growth and the pitch in the
+  // surf of this column. To the sides the columns lie metres apart, and with every row of the surf their triangles would
+  // be slivers, far off smaller than a pixel: from about 120 m on there is every second row, from 250 m every fourth.
   function seaMesh(columns,shares,middle) {
   const lines=seaRows(...shares), rows=lines.length-1;
   const grid = new T.PlaneGeometry(2,2,columns,rows);
@@ -8902,18 +8905,30 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     pos.setXYZ(i,u*(middle+(580+Math.abs(d)*4)*u*u+320*T.MathUtils.smoothstep(Math.abs(u),.86,1)+reach),0,
                -d+(j<rows/2 ? skirt : -skirt));
   }
-  const spacing=new Float32Array(pos.count*2), even=new Float32Array(pos.count*2);
+  const spacing=new Float32Array(pos.count*2), even=new Float32Array(pos.count*3), [,surf,sea]=shares;
+  const stepAt=col=>{ const u=Math.abs(2*col/columns-1); return u<.5 ? 1 : u<.67 ? 2 : 4; };
+  const kept=Array.from({length:columns+1},(_,col)=>Array.from({length:rows+1},(_,row)=>row).filter(row=>row<sea || row>sea+surf || (row-sea)%stepAt(col)===0));
+  const index=[];
+  for (let col=0;col<columns;col++) {
+    const a=kept[col], b=kept[col+1], at=(row,right)=>row*(columns+1)+col+right;
+    for (let i=0,j=0;i<a.length-1 || j<b.length-1;) {
+      const first=j===b.length-1 || i<a.length-1 && a[i+1]<=b[j+1];
+      index.push(at(a[i],0),first ? at(a[i+1],0) : at(b[j+1],1),at(b[j],1));
+      if (first) i++; else j++;
+    }
+  }
+  grid.setIndex(index);
   for (let i=0;i<pos.count;i++) {
-    const col=i%(columns+1), row=Math.floor(i/(columns+1));
+    const col=i%(columns+1), row=Math.floor(i/(columns+1)), wide=stepAt(col), step=row>=sea && row<=sea+surf ? wide : 1;
     const left=col ? i-1 : i, right=col<columns ? i+1 : i;
-    const above=row ? i-columns-1 : i, below=row<rows ? i+columns+1 : i;
+    const above=row ? i-step*(columns+1) : i, below=row<rows ? i+step*(columns+1) : i;
     spacing[i*2]=Math.max(pos.getX(i)-pos.getX(left),pos.getX(right)-pos.getX(i))+
       Math.max(Math.abs(pos.getX(above)-pos.getX(i)),Math.abs(pos.getX(below)-pos.getX(i)));
     spacing[i*2+1]=Math.max(pos.getZ(i)-pos.getZ(above),pos.getZ(below)-pos.getZ(i));
-    even.set([lines.pitch,lines.growth],i*2);
+    even.set([lines.pitch,lines.growth,wide*lines.pitch],i*3);
   }
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
-  grid.setAttribute('evenRows',new T.BufferAttribute(even,2));
+  grid.setAttribute('evenRows',new T.BufferAttribute(even,3));
   complete(meshInCells(T,grid,80,40,-1));
   grid.nearFirst=true;
   for (const cell of grid.cells) cell.rest=cell.box.clone();
