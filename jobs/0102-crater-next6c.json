@@ -1,0 +1,1 @@
+{"note":"Crater: check after strip","jobs":[{"type":"check","build":"origin/gpu/0102-one-body-next6","name":"check-strip"}]}
