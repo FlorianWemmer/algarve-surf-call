@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:52:42Z",
- "beat": "2027-01-02T14:05:21Z",
+ "beat": "2027-01-02T14:05:53Z",
  "free_gb": 205,
- "gpu_now": 78,
- "gpu_10min": 44,
+ "gpu_now": 81,
+ "gpu_10min": 47,
  "hold": null,
  "running": [
   {
    "id": "000-0102-white-time",
    "since": "2027-01-02T14:00:27Z",
    "stage": "pictures",
-   "done": 18,
+   "done": 20,
    "total": 38,
    "large": false,
    "exclusive": true
