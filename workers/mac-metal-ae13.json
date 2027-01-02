@@ -2,27 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T19:40:20Z",
+ "beat": "2027-01-02T19:41:00Z",
  "free_gb": 169,
- "gpu_now": 7,
- "gpu_10min": 21,
+ "gpu_now": 52,
+ "gpu_10min": 23,
  "hold": null,
  "running": [
   {
    "id": "0102-veil-crest1",
    "since": "2027-01-02T19:38:13Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 25,
    "total": 27,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-heapsoft2",
-   "since": "2027-01-02T19:38:13Z",
-   "stage": "pictures",
-   "done": 16,
-   "total": 18,
    "large": false,
    "exclusive": false
   },
@@ -36,24 +27,30 @@
    "exclusive": false
   },
   {
-   "id": "0102-closeout-pair-veil-stay",
-   "since": "2027-01-02T19:38:13Z",
+   "id": "0102-crater-dropside",
+   "since": "2027-01-02T19:40:04Z",
    "stage": "pictures",
    "done": 3,
-   "total": 3,
+   "total": 6,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-crater-dropside",
-   "since": "2027-01-02T19:40:04Z",
-   "stage": "pictures",
+   "id": "0102-lip-edge11",
+   "since": "2027-01-02T19:40:52Z",
+   "stage": "prepare",
    "done": 0,
-   "total": 6,
+   "total": 12,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-closeout-heapsoft2",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
