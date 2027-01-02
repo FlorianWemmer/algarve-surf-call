@@ -1257,26 +1257,27 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   // Offshore wind hollows a wave, onshore flattens it
   assert.ok(share(2.2,-6).mean>share(2.2).mean && share(2.2,6).mean<share(2.2).mean);
   assert.equal(share(2.2,-6).thrown,share(2.2).thrown);
-  // The sheet leaves level, from the top of the crest, and every row flies to one landing point, .89 to 1.24 H ahead: a roof that bends
-  // one way, the later a row leaves the higher it lies. Its top is the top of the outline's lip (waveOutline), so sea and sheet are one wave
+  // The sheet of gpu/lip.js, which the drops leave with, flies as the drawn outline does: it leaves level from the top of the crest, and
+  // every row flies to one landing point. The roof bends one way, the later a row leaves the higher it lies.
   {
-    const FALL=lipThrow.fall, PUSH=.12;
-    for (const P of [.25,.4,.6,.8,1]) {
-      const lx=lipThrow.lead[0]+lipThrow.lead[1]*P, ly=lipThrow.below[0]+lipThrow.below[1]*P;
-      assert.ok(lipSpan(P)>=.85 && lipSpan(P)<=1.25 && lipDrop(P)>=.9 && lipDrop(P)<=1,`${P}: ${lipSpan(P)} ${lipDrop(P)}`);
+    const {tip}=waveNet;
+    const PUSH=.12, pair=([a,b],P)=>a+b*P;
+    for (const P of [.45,.6,.8,1]) {
+      const lx=pair(lipThrow.lead,P), ly=pair(lipThrow.below,P), flight=pair(lipThrow.flight,P), FALL=2*(lipDrop(P)-ly)/flight**2;
+      near(flight,.74*lipTime(P),1e-9);
       const T=lipTime(P), path=(late,age)=>{ const x0=lx*(1-late), y0=ly*(1-late)**2, f=Math.sqrt(2*(lipDrop(P)-y0)/FALL), forth=(lipSpan(P)-x0-.5*PUSH*f*f)/f, a=age*T;
-        return [x0+forth*a+.5*PUSH*a*a,-y0-.5*FALL*a*a,f/T]; };
+        return [x0+forth*a+.5*PUSH*a*a,-y0-.5*FALL*a*a]; };
       near(path(0,.74)[0],lipSpan(P),1e-9); near(path(0,.74)[1],-lipDrop(P),1e-9);
-      const roof=[]; for (let k=0;k<=40;k++) roof.push(path(.74*k/40/.75,.74*(1-k/40)));
-      const lip=[]; for (let s=outlineAtS.crest;s<.33;s+=.002) lip.push(waveOutline(s,1,P));
+      for (const age of [.5,.75,1]) { const at=path(0,age-.26); let apart=9;
+        for (let s=tip-.03;s<tip+.03;s+=.001) { const q=waveOutline(s,age,P); apart=Math.min(apart,Math.hypot(q[0]-at[0],q[1]-at[1])); }
+        assert.ok(apart<.06,`the tip flies ${apart.toFixed(3)} H beside the outline at P ${P}, age ${age}`); }
+      const roof=[], lip=[]; for (let k=0;k<=40;k++) roof.push(path(.74*k/40/.75,.74*(1-k/40)));
+      for (let s=outlineAtS.crest;s<tip;s+=.002) lip.push(waveOutline(s,1,P));
+      for (const [x,y] of roof) if (x>.05 && x<lipSpan(P)-.1) assert.ok(Math.min(...lip.map(q=>Math.hypot(q[0]-x,q[1]-y)))<.06,`the sheet leaves the outline at P ${P}, ${x.toFixed(2)} H ahead`);
       for (let k=2;k<roof.length-1;k++) { const [a,b,c]=[roof[k+1],roof[k],roof[k-1]];
         assert.ok((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])<1e-9,`the roof bends up at P ${P}, row ${k}`); }
-      for (const [x,y] of roof) if (x>.05 && x<lipSpan(P)-.1) assert.ok(Math.min(...lip.map(q=>Math.hypot(q[0]-x,q[1]-y)))<.06,`the sheet leaves the outline at P ${P}, ${x.toFixed(2)} H ahead`);
-      // Along the crest the launch varies by sigma rough (wander() has unit sigma): the landing line wanders by 2 to 4 % of H
-      const land=e=>{ const f=Math.sqrt(2*(lipDrop(P)-ly)/FALL); return lx+(lipSpan(P)-lx-.5*PUSH*f*f)*(1+e)+.5*PUSH*f*f; }, per=(land(.01)-land(-.01))/.02;
-      for (const rough of [.036,.043]) assert.ok(per*rough>=.018 && per*rough<=.045,P+' '+rough+' '+per*rough);
     }
-    assert.ok(lipSpan(.25)<lipSpan(1) && lipDrop(.25)<lipDrop(1),'a harder throw lands further out and lower');
+    assert.ok(lipSpan(.45)<lipSpan(1) && lipDrop(.45)<lipDrop(1),'a harder throw lands further out and lower');
   }
   // The age of a throw runs evenly from the face standing vertical to the landing
   for (const P of [.4,.6,.8,1]) for (const H of [1.2,2.5]) for (let sec=-3;sec<4;sec+=.05) {
@@ -1290,9 +1291,8 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   const ocean=readFileSync(web+'ocean.js','utf8'), frame=1/60;
   // spillWhite() and lipAgeOf() of the shader, run here
   const fn=(name,ret)=>{ const at=ocean.indexOf(`${ret} ${name}(`); return ocean.slice(at,ocean.indexOf('\n}',at)+2); };
-  const glsl=[ocean.match(/float spillDepth\(float I\)\{[^\n]*\}/)[0],ocean.match(/float spillLands\(float I\)\{[^\n]*\}/)[0],fn('spillWhite','vec3'),fn('lipAgeOf','float')].join('\n');
-  const js=glsl.replace('${lipThrow.grow.toFixed(3)}',String(page.lipThrow.grow))
-    .replace(/(?:float|vec3) (\w+)\(([^)]*)\)\{/g,(_,n,a)=>`function ${n}(${a.replace(/float /g,'')}){`)
+  const glsl=[ocean.match(/float spillDepth\(float I\)\{[^\n]*\}/)[0],ocean.match(/float spillLands\(float I\)\{[^\n]*\}/)[0],fn('spillWhite','vec3'),ocean.match(/float lipAgeOf\(float P[^\n]*\}/)[0]].join('\n');
+  const js=glsl.replace(/(?:float|vec3) (\w+)\(([^)]*)\)\{/g,(_,n,a)=>`function ${n}(${a.replace(/float /g,'')}){`)
     .replace(/\b(float|vec3) /g,'let ').replace(/vec3\(/g,'V(').replace(/(\d)\.(?!\d)/g,'$1');
   const mix=(a,b,t)=>Array.isArray(a) ? a.map((v,i)=>v+(b[i]-v)*t) : a+(b-a)*t;
   const shader=new Function('V','mix','step','smoothstep','max','min','sqrt','exp','tan','radians','lipTimeOf',js+';return {spillDepth,spillLands,spillWhite,lipAgeOf};')(

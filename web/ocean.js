@@ -436,18 +436,15 @@ function plungeTable(data,face,period,interval,plan,heights,between,onshore,slop
 }
 const plungeCell=(sea,n,channel)=>sea.plunges.value.image.data[4*(((Math.round(n)%plungeWaves)+plungeWaves)%plungeWaves)+channel];
 const plungeAt=(sea,n)=>plungeCell(sea,n,0)/255, throwsAt=(sea,n)=>plungeCell(sea,n,3)>127;
-// The thrown lip in wave heights H and sqrt(H/g): reach and drop of its tip, those of the outline in gpu/outline.js,
-// in free fall. Pairs: for hardness 0, and what hardness 1 adds. shut: how long the tube stays open after landing. grow: from the
-// face vertical until the tip leaves. lead, below: where it leaves, ahead of and below the crest, level. gpu/lip.js reads it too.
-const lipThrow={span:[.773,.467],drop:[.93,.03],fall:1,shut:.45,grow:.475,lead:[.107,.293],below:[.02,.04]};
+// The thrown lip in wave heights H and sqrt(H/g), as the outline in gpu/outline.js has it. Pairs: for hardness 0, and what
+// hardness 1 adds. span, drop: reach and fall of its tip. flight: from leaving the crest to landing. lead, below: where it leaves,
+// ahead of and below the crest, level. shut: how long the tube stays open after landing. gpu/lip.js reads it too.
+const lipThrow={span:[.33,.87],drop:[.714,.191],flight:[1.336,.336],lead:[.025,.345],below:[.006,.054],shut:.45};
 const lipSpan=P=>lipThrow.span[0]+lipThrow.span[1]*P, lipDrop=P=>lipThrow.drop[0]+lipThrow.drop[1]*P;
 // The tip flies from age .26 to 1.
-const lipTime=P=>Math.sqrt(2*(lipDrop(P)-lipThrow.below[0]-lipThrow.below[1]*P)/lipThrow.fall)/.74;
+const lipTime=P=>(lipThrow.flight[0]+lipThrow.flight[1]*P)/.74;
 // Age of a throw: 0 face vertical, .26 the tip leaves, 1 it lands.
-function lipAge(P,sec,H) {
-  const T=lipTime(P), grow=lipThrow.grow, s=sec/Math.sqrt(Math.max(.1,H)/9.81)+.5*T;
-  return s<0 ? s/T : s<grow ? .26*s/grow : .26+(s-grow)/T;
-}
+const lipAge=(P,sec,H)=>sec/Math.sqrt(Math.max(.1,H)/9.81)/lipTime(P)+.5;
 const bankShader=`
 uniform sampler2D bankLine;
 `;
@@ -949,7 +946,7 @@ const sweptAt=(q,[a,b])=>q*(a+q*(3-2*a-b+q*(a+b-2)));
 const lipForm=`
 float lipSpanOf(float P){ return ${lipThrow.span[0].toFixed(3)}+${lipThrow.span[1].toFixed(3)}*P; }
 float lipDropOf(float P){ return ${lipThrow.drop[0].toFixed(3)}+${lipThrow.drop[1].toFixed(3)}*P; }
-float lipTimeOf(float P){ return sqrt(${(2/lipThrow.fall).toFixed(2)}*(lipDropOf(P)-${lipThrow.below[0].toFixed(3)}-${lipThrow.below[1].toFixed(3)}*P))/.74; }`;
+float lipTimeOf(float P){ return (${lipThrow.flight[0].toFixed(3)}+${lipThrow.flight[1].toFixed(3)}*P)/.74; }`;
 const sweptShader=`
 uniform highp sampler2D crestColumns, sweptPlaces;
 uniform sampler2D outlineNet;
@@ -1062,10 +1059,7 @@ vec2 rollerOn(float depth,vec3 white,float I){
 // Twins of lipSpan(), lipDrop(), lipTime() and lipAge() in JS, in H and sqrt(H/g). P: hardness, 0 to 1.
 ${lipForm}
 // Age of a throw: 0 face vertical, .26 a full lip leaves, 1 it lands. sec: since it reached its throw point.
-float lipAgeOf(float P,float sec,float H){
-  float T=lipTimeOf(P), grow=${lipThrow.grow.toFixed(3)}, s=sec/sqrt(max(.1,H)/9.81)+.5*T;
-  return mix(mix(.26+(s-grow)/T,.26*s/grow,step(s,grow)),s/T,step(s,0.));
-}
+float lipAgeOf(float P,float sec,float H){ return sec/sqrt(max(.1,H)/9.81)/lipTimeOf(P)+.5; }
 float plungeFrom(vec4 j){
   float r=j.y/max(.01,j.x);
   return clamp((${lipThrow.span[0].toFixed(3)}*r-${lipThrow.drop[0].toFixed(3)})/(${lipThrow.drop[1].toFixed(3)}-${lipThrow.span[1].toFixed(3)}*r),0.,1.);

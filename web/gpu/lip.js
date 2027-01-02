@@ -46,7 +46,10 @@ fn spanOf(P:f32)->f32{return SPAN.x+SPAN.y*P;}
 fn dropOf(P:f32)->f32{return DROP.x+DROP.y*P;}
 // Where the tip leaves, in H ahead of and below the crest.
 fn leadOf(P:f32)->vec2f{return vec2f(LEAD.x+LEAD.y*P,BELOW.x+BELOW.y*P);}
-fn timeOf(P:f32)->f32{return sqrt(2.*(dropOf(P)-leadOf(P).y)/FALL)/.74;}
+fn flightOf(P:f32)->f32{return FLIGHT.x+FLIGHT.y*P;}
+fn timeOf(P:f32)->f32{return flightOf(P)/.74;}
+// How fast it falls, in g, so that it has dropped by dropOf() after flightOf().
+fn fallOf(P:f32)->f32{let f=flightOf(P); return 2.*(dropOf(P)-leadOf(P).y)/(f*f);}
 fn at(column:i32,row:i32)->Node{return old[row*COLUMNS+column];}
 // How uneven the wave arrives along the crest: three octaves of smooth noise whose periods never repeat, each faded
 // out where it would be finer than three columns and draw a comb. Sigma about 1. s picks the draw.
@@ -98,9 +101,9 @@ fn whiten(place:vec2f,carried:f32){
   // The tip leaves the nose, the rows after it further back along the top, from the crest at last. All leave level and fly
   // under the jet's own pull to the landing point of this plunge, so the crest's top runs on into a roof.
   let late=min(1.,leaves(row)/.75); let lead=leadOf(P); let start=vec2f(lead.x,lead.y*(1.-late))*(1.-late);
-  let flight=sqrt(2.*(dropOf(P)-start.y)/FALL);
+  let fall=fallOf(P); let flight=sqrt(2.*(dropOf(P)-start.y)/fall);
   let forth=(spanOf(P)-start.x-.5*PUSH*flight*flight)/flight;
-  let jet=vec3f(0.,-FALL*G,PUSH*G);
+  let jet=vec3f(0.,-fall*G,PUSH*G);
   if(n.state<.5){
     let leaving=1.-.74*sw+sw*leaves(row);
     // A row lies on the crest before it leaves and comes over it from BEHIND, with the water that feeds the lip.
@@ -303,14 +306,14 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
 
 export function createLip(T,renderer,{common,sea,maps,landed,soft}) {
   const {device,layout,group,shader,compute}=renderer, {columns,rows}=maps, U=GPUBufferUsage;
-  const {span,drop,fall,shut,lead,below}=maps.lipThrow, f=x=>x.toFixed(4);
+  const {span,drop,flight,shut,lead,below}=maps.lipThrow, f=x=>x.toFixed(4);
   const head=common+`\nconst COLUMNS=${columns}; const ROWS=${rows}; const DX=${(2*maps.lipHalf/(columns-1)).toFixed(6)};
 const HALF=${maps.lipHalf.toFixed(1)}; const WARP=${maps.lipWarp.toFixed(3)};
 // Where a column lies along the crest, and the metres to the next: twice as close in the middle as on average, half as
 // close at the ends (the crest pass in web/ocean.js).
 fn lipX(column:f32)->f32{let v=2.*column/f32(COLUMNS-1)-1.; return HALF*v*(WARP+(1.-WARP)*v*v);}
 fn lipDX(column:f32)->f32{let v=2.*column/f32(COLUMNS-1)-1.; return DX*(WARP+3.*(1.-WARP)*v*v);}
-const SPAN=vec2f(${f(span[0])},${f(span[1])}); const DROP=vec2f(${f(drop[0])},${f(drop[1])}); const LEAD=vec2f(${f(lead[0])},${f(lead[1])}); const BELOW=vec2f(${f(below[0])},${f(below[1])}); const FALL=${f(fall)}; const SHUT=${f(shut)};`;
+const SPAN=vec2f(${f(span[0])},${f(span[1])}); const DROP=vec2f(${f(drop[0])},${f(drop[1])}); const LEAD=vec2f(${f(lead[0])},${f(lead[1])}); const BELOW=vec2f(${f(below[0])},${f(below[1])}); const FLIGHT=vec2f(${f(flight[0])},${f(flight[1])}); const SHUT=${f(shut)};`;
   const nodes=[0,1].map(i=>device.createBuffer({label:'lip'+i,size:64*columns*rows,usage:U.STORAGE|U.COPY_DST})), buffer=(size,usage)=>device.createBuffer({size,usage});
   const tapered=buffer(4*columns,U.STORAGE), aboves=buffer(4*columns*rows,U.STORAGE);
   const most=48, slices=buffer(256*most,U.UNIFORM|U.COPY_DST), cuts=new Float32Array(64*most);
