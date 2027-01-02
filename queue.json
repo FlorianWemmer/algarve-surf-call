@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T15:29:47Z",
+ "updated": "2027-01-02T15:30:19Z",
  "disk_free_gb": 177,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:29:47Z",
+   "beat": "2027-01-02T15:30:19Z",
    "free_gb": 177,
    "gpu_now": 0,
-   "gpu_10min": 42,
+   "gpu_10min": 39,
    "hold": null
   }
  ],
@@ -97,6 +97,17 @@
    "kind": "pictures",
    "total": 24,
    "pictures": 24,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-crater-crumble2",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
    "large": false,
    "exclusive": false,
    "needs": [

@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-02 15:29 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:30 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:29 | 177 GB | 0 %, 42 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:30 | 177 GB | 0 %, 39 % | working |
 
 ## Running (1)
 
 - **000-gate-e25751f68e** gate, since 15:29, mac-metal-ae13, exclusive
 
-## Waiting (7), in order
+## Waiting (8), in order
 
 1. 000-0102-white-end2: 48 pictures
 2. 000-sealight-blink: 4 pictures
@@ -20,6 +20,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 5. 0102-crater-meet1: 2 pictures
 6. 0102-smooth-proof1: 5 pictures
 7. 0102-crater-eyes4: 24 pictures
+8. 0102-crater-crumble2: 12 pictures
 
 ## Pictures going up
 
