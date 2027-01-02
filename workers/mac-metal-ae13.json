@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:44:41Z",
- "free_gb": 163,
- "gpu_now": 25,
+ "beat": "2027-01-02T20:45:17Z",
+ "free_gb": 164,
+ "gpu_now": 36,
  "gpu_10min": 34,
  "hold": null,
  "running": [
@@ -30,7 +30,7 @@
    "id": "0102-camera-sweep1",
    "since": "2027-01-02T20:43:18Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-crater-tubesince",
    "since": "2027-01-02T20:44:21Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 18,
    "large": false,
    "exclusive": false
