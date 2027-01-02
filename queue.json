@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T15:03:09Z",
+ "updated": "2027-01-02T15:03:41Z",
  "disk_free_gb": 188,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:03:09Z",
+   "beat": "2027-01-02T15:03:41Z",
    "free_gb": 188,
    "gpu_now": 0,
-   "gpu_10min": 26,
+   "gpu_10min": 24,
    "hold": null
   }
  ],
@@ -104,6 +104,17 @@
    ]
   },
   {
+   "id": "0102-veil-big2",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-crater-crumble1",
    "kind": "pictures",
    "total": 8,
@@ -140,7 +151,7 @@
  "uploading": [
   {
    "id": "0102-closeout-peel4",
-   "up": 70,
+   "up": 100,
    "parts": 105,
    "worker": "mac-metal-ae13"
   },
