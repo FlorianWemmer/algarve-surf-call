@@ -1,0 +1,38 @@
+[22:32:59] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-153
+[22:32:59] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:32:59] start tb (translate 086a69dd3a88)
+[22:32:59] start ta (translate c0217318b218)
+[22:33:00] ta: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:33:00] start caste-a (render c0217318b218)
+[22:33:00] start far-a (render c0217318b218)
+[22:33:00] tb: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:33:00] start caste-b (render 086a69dd3a88)
+[22:33:00] start far-b (render 086a69dd3a88)
+[22:33:13] not yet: far-a lacks a shader of the guess, taken again
+[22:33:13] not yet: far-b lacks a shader of the guess, taken again
+[22:33:14] not yet: caste-a lacks a shader of the guess, taken again
+[22:33:15] not yet: caste-b lacks a shader of the guess, taken again
+[22:33:16] ta: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:33:16] start caste-a (render c0217318b218)
+[22:33:16] start far-a (render c0217318b218)
+[22:33:17] tb: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:33:17] start caste-b (render 086a69dd3a88)
+[22:33:17] start far-b (render 086a69dd3a88)
+[22:33:33] taken far-b 16.1s, counts when the translation has its 49 programs
+[22:33:33] done ta 33.9s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:33:33] taken far-a 16.9s, counts when the translation has its 49 programs
+[22:33:33] done far-a 16.9s (2/6)
+[22:33:33] c0217318b218: 1 pictures of the guess count
+[22:33:34] done tb 34.6s (3/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:33:34] done far-b 16.1s (4/6)
+[22:33:34] 086a69dd3a88: 1 pictures of the guess count
+[22:33:34] taken caste-a 18.2s, counts when the translation has its 49 programs
+[22:33:34] done caste-a 18.2s (5/6)
+[22:33:34] c0217318b218: 1 pictures of the guess count
+[22:33:34] taken caste-b 17.6s, counts when the translation has its 49 programs
+[22:33:34] done caste-b 17.6s (6/6)
+[22:33:34] 086a69dd3a88: 1 pictures of the guess count
+[22:33:46] metrics.js: 4 pictures in 10.64 s: /Users/flo/surf-gpu-work/out/0102-strip-153/metrics.json
+[22:33:54] sheet.js: sheets in 6.4 s
+[22:33:56] lossless.js: 8 pictures (0 as differences) 10.7 -> 3.9 MB (36.1 %), pixels checked, in 1.4 s
+[22:33:56] 6 of 6 ok in 58 s: /Users/flo/surf-gpu-work/out/0102-strip-153/results.json

@@ -1,0 +1,61 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "film/caste-b.film/no-surf.png": {
+   "file": "film/caste-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "bc1302361628f60b",
+   "bytes": 728202,
+   "png": 1818795
+  },
+  "film/caste-b.film/no-water.png": {
+   "file": "film/caste-b.film/no-water.webp",
+   "base": null,
+   "pixels": "f1ad0b1b328ee1ee",
+   "bytes": 260970,
+   "png": 887545
+  },
+  "film/far-b.film/no-surf.png": {
+   "file": "film/far-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "a8a720e27bab5f70",
+   "bytes": 685828,
+   "png": 1773883
+  },
+  "film/far-b.film/no-water.png": {
+   "file": "film/far-b.film/no-water.webp",
+   "base": null,
+   "pixels": "f26d8f910f910431",
+   "bytes": 261850,
+   "png": 889613
+  },
+  "film/caste-a.film/no-surf.png": {
+   "file": "film/caste-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "c2510e109e92a256",
+   "bytes": 728006,
+   "png": 1819140
+  },
+  "film/caste-a.film/no-water.png": {
+   "file": "film/caste-a.film/no-water.webp",
+   "base": null,
+   "pixels": "377d09c2987e4043",
+   "bytes": 260846,
+   "png": 890597
+  },
+  "film/far-a.film/no-surf.png": {
+   "file": "film/far-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "dc2c906b36915d4c",
+   "bytes": 685578,
+   "png": 1773887
+  },
+  "film/far-a.film/no-water.png": {
+   "file": "film/far-a.film/no-water.webp",
+   "base": null,
+   "pixels": "3b7a14dc466d29e2",
+   "bytes": 262218,
+   "png": 890396
+  }
+ }
+}
