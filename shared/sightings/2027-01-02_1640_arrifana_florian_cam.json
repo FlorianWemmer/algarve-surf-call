@@ -1,0 +1,15 @@
+{
+ "date": "2027-01-02",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "from": "16:40",
+ "to": "16:45",
+ "spot": "arrifana",
+ "crowd": 4,
+ "wave_s": 14,
+ "notes": "Blind reader, fixed view, flat grey evening light. Not logged as a count: notes on single waves only for the last 1 min 45 s; 4 seen, 1 closing (the biggest set at 16:43:42, one line along the whole outer bar, white within about 3 s), 3 unclear (one at the frame edge with a face about 4 s, small peaks in between, a lull). A very wide band of white water inside. Nobody rode a wave; 3-4 in the inside foam, 2-3 on the sand. Size unknown. watch.js 284 s: outer line 14 s (sure 0.26), middle 15.5-17 s.",
+ "by": "Florian",
+ "predicted_m": 2.18,
+ "model_m": 2.3
+}

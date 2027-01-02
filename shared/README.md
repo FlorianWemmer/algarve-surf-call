@@ -18,7 +18,6 @@
 - Zavial point: +25%
 - Mareta: -20%
 - Martinhal: -17%
-- Luz: -4%
 - Barranco: +4%
 - Ingrina: +4%
 - Salema: +4%
@@ -26,3 +25,5 @@
 - Porto de Mós: +4%
 - Vau: +4%
 - Tonel: +4%
+- Praia da Rocha: -3%
+- Luz: -3%
