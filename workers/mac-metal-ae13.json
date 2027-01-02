@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:01:30Z",
- "free_gb": 187,
- "gpu_now": 44,
- "gpu_10min": 27,
+ "beat": "2027-01-02T15:02:05Z",
+ "free_gb": 188,
+ "gpu_now": 0,
+ "gpu_10min": 28,
  "hold": null,
  "running": [
   {
@@ -16,75 +16,12 @@
    "total": 73,
    "large": true,
    "exclusive": false
-  },
-  {
-   "id": "000-0102-main-fix",
-   "since": "2027-01-02T14:58:22Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-smooth-step1",
-   "since": "2027-01-02T15:00:27Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 12,
-   "large": false,
-   "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-one-white7",
-   "up": 13,
-   "parts": 21
-  },
-  {
-   "id": "0102-sealight-w7",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-body1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-w8",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-band",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-tally3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-strip-14b",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-net1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-lip2",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-closeout-peel4",
-   "up": 0,
+   "up": 9,
    "parts": 105
   },
   {
@@ -456,6 +393,11 @@
    "id": "0102-white-check3",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-smooth-step1",
+   "up": 0,
+   "parts": 7
   },
   {
    "id": "c2-check",

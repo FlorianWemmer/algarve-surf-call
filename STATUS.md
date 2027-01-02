@@ -1,19 +1,17 @@
 # Render farm
 
-Written 2027-01-02 15:01 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:02 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:01 | 187 GB | 44 %, 27 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:02 | 188 GB | 0 %, 28 % | working |
 
-## Running (3)
+## Running (1)
 
 - **0102-white-gate3** 36 of 73 LARGE, pictures, since 14:56, mac-metal-ae13
-- **000-0102-main-fix** 0 of 1, pictures, since 14:58, mac-metal-ae13
-- **0102-smooth-step1** 8 of 12, pictures, since 15:00, mac-metal-ae13
 
-## Waiting (8), in order
+## Waiting (9), in order
 
 1. 0102-sealight-dark4: 8 pictures
 2. 0102-striplip-15: 21 pictures
@@ -23,19 +21,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 6. 0102-power-fin2: 18 pictures
 7. 0102-crater-crumble1: 8 pictures
 8. 0102-sealight-lichen-gate: 60 pictures
+9. 0102-white-film4: 2 pictures
 
 ## Pictures going up
 
-- 0102-one-white7: 13 of 21 parts
-- 0102-sealight-w7: 0 of 1 parts
-- 0102-smooth-body1: 0 of 1 parts
-- 0102-sealight-w8: 0 of 1 parts
-- 0102-crater-band: 0 of 1 parts
-- 0102-crater-tally3: 0 of 1 parts
-- 0102-strip-14b: 0 of 1 parts
-- 0102-sealight-net1: 0 of 1 parts
-- 0102-smooth-lip2: 0 of 1 parts
-- 0102-closeout-peel4: 0 of 105 parts
+- 0102-closeout-peel4: 9 of 105 parts
 - 0102-crater-body5: 0 of 32 parts
 - 0102-shade-still2: 0 of 63 parts
 - 0102-sealight-dark1: 0 of 1 parts
@@ -110,12 +100,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-veil-big1: 0 of 8 parts
 - 0102-white-film3: 0 of 23 parts
 - 0102-white-check3: 0 of 1 parts
+- 0102-smooth-step1: 0 of 7 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-smooth-step1 | 01-02 15:01 | 87 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | not yet |
+| 000-0102-main-fix | 01-02 15:01 | 0 s | withdrawn before it started | not yet |
 | 0102-white-check3 | 01-02 15:00 | 4 min | run.js rc=1 (results.json written; see logs/); check of origin/gpu/0102-white-ship: the translation failed | not yet |
 | 0102-white-film3 | 01-02 15:00 | 5 min | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-veil-big1 | 01-02 14:59 | 32 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 12.0 s | not yet |
@@ -124,5 +117,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-shade-film2 | 01-02 14:57 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 17.1 s | not yet |
 | 0102-striplip-14 | 01-02 14:57 | 54 s | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 4.4 s | not yet |
 | 0102-strip-holes3 | 01-02 14:56 | 31 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | not yet |
-| 0102-wedge-one-wshade-fr | 01-02 14:56 | 66 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 18.7 s | not yet |
-| 0102-sealight-maincheck | 01-02 14:56 | 4 min | run.js rc=1 (results.json written; see logs/) | not yet |
