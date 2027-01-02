@@ -1,0 +1,125 @@
+{
+ "note": "What the uneven length adds, one and one and a half",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "47a462a1abd1c953233dc06049dd9ec990cb2f63",
+   "keep": true,
+   "name": "auto-translate-47a462a1abd1"
+  },
+  {
+   "type": "translate",
+   "build": "f33d718e92ac7a6e8ec4d28442d89f2d34ba1318",
+   "keep": true,
+   "name": "auto-translate-f33d718e92ac"
+  },
+  {
+   "name": "a-o",
+   "build": "f33d718e92ac7a6e8ec4d28442d89f2d34ba1318",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "a-o.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "name": "a-x",
+   "build": "47a462a1abd1c953233dc06049dd9ec990cb2f63",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "a-x.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "name": "t-o",
+   "build": "f33d718e92ac7a6e8ec4d28442d89f2d34ba1318",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "t-o.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "name": "t-x",
+   "build": "47a462a1abd1c953233dc06049dd9ec990cb2f63",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "t-x.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "name": "z-o",
+   "build": "f33d718e92ac7a6e8ec4d28442d89f2d34ba1318",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "z-o.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "name": "z-x",
+   "build": "47a462a1abd1c953233dc06049dd9ec990cb2f63",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "z-x.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "a-o.film/no-surf.png": {
+   "file": "a-o.film/no-surf.webp",
+   "base": null,
+   "pixels": "132d03f2eb93d42e",
+   "bytes": 543022,
+   "png": 1515099
+  },
+  "a-o.film/no-water.png": {
+   "file": "a-o.film/no-water.webp",
+   "base": null,
+   "pixels": "66a92849c61d0128",
+   "bytes": 621940,
+   "png": 1516719
+  },
+  "a-x.film/no-surf.png": {
+   "file": "a-x.film/no-surf.webp",
+   "base": null,
+   "pixels": "a47b57c8ca16c8c8",
+   "bytes": 543426,
+   "png": 1514979
+  },
+  "a-x.film/no-water.png": {
+   "file": "a-x.film/no-water.webp",
+   "base": null,
+   "pixels": "d5e736578263683c",
+   "bytes": 621438,
+   "png": 1516822
+  },
+  "t-o.film/no-surf.png": {
+   "file": "t-o.film/no-surf.webp",
+   "base": null,
+   "pixels": "d9b255012b363ae5",
+   "bytes": 648616,
+   "png": 1666327
+  },
+  "t-o.film/no-water.png": {
+   "file": "t-o.film/no-water.webp",
+   "base": null,
+   "pixels": "f4074c783b7527b6",
+   "bytes": 641808,
+   "png": 1560510
+  },
+  "t-x.film/no-surf.png": {
+   "file": "t-x.film/no-surf.webp",
+   "base": null,
+   "pixels": "811271fad9ab8929",
+   "bytes": 648854,
+   "png": 1666306
+  },
+  "t-x.film/no-water.png": {
+   "file": "t-x.film/no-water.webp",
+   "base": null,
+   "pixels": "df6089fc2113e70c",
+   "bytes": 642188,
+   "png": 1560525
+  },
+  "z-o.film/no-surf.png": {
+   "file": "z-o.film/no-surf.webp",
+   "base": null,
+   "pixels": "c180ed011cb221a9",
+   "bytes": 651644,
+   "png": 1621505
+  },
+  "z-o.film/no-water.png": {
+   "file": "z-o.film/no-water.webp",
+   "base": null,
+   "pixels": "9419aee2e844a8bd",
+   "bytes": 666150,
+   "png": 1655441
+  },
+  "z-x.film/no-surf.png": {
+   "file": "z-x.film/no-surf.webp",
+   "base": null,
+   "pixels": "84af5063c2df19bf",
+   "bytes": 651898,
+   "png": 1621190
+  },
+  "z-x.film/no-water.png": {
+   "file": "z-x.film/no-water.webp",
+   "base": null,
+   "pixels": "dc2223330e707888",
+   "bytes": 665578,
+   "png": 1655323
+  }
+ }
+}

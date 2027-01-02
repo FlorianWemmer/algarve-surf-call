@@ -1,0 +1,52 @@
+[19:43:10] 8 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-read11
+[19:43:10] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:43:10] start auto-translate-47a462a1abd1 (translate 47a462a1abd1)
+[19:43:10] start auto-translate-f33d718e92ac (translate f33d718e92ac)
+[19:43:14] build 47a462a1abd1 (47a462a1abd1c953233dc06049dd9ec990cb2f63): page
+[19:43:14] build f33d718e92ac (f33d718e92ac7a6e8ec4d28442d89f2d34ba1318): page
+[19:43:24] auto-translate-47a462a1abd1: pictures go on with a guess of 38 programs, each is checked against the translation
+[19:43:24] start a-x (render 47a462a1abd1)
+[19:43:24] start t-x (render 47a462a1abd1)
+[19:43:27] start z-x (render 47a462a1abd1)
+[19:43:37] auto-translate-f33d718e92ac: pictures go on with a guess of 38 programs, each is checked against the translation
+[19:43:38] not yet: t-x lacks a shader of the guess, taken again
+[19:43:38] start z-o (render f33d718e92ac)
+[19:43:40] not yet: z-x lacks a shader of the guess, taken again
+[19:43:40] start a-o (render f33d718e92ac)
+[19:43:42] not yet: a-x lacks a shader of the guess, taken again
+[19:43:42] start t-o (render f33d718e92ac)
+[19:43:46] not yet: z-o lacks a shader of the guess, taken again
+[19:43:51] not yet: a-o lacks a shader of the guess, taken again
+[19:43:53] not yet: t-o lacks a shader of the guess, taken again
+[19:44:18] auto-translate-47a462a1abd1: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:44:24] start z-x (render 47a462a1abd1)
+[19:44:24] start t-x (render 47a462a1abd1)
+[19:44:26] start a-x (render 47a462a1abd1)
+[19:44:36] done auto-translate-47a462a1abd1 80s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:44:40] taken t-x 16.2s, counts when the translation has its 45 programs
+[19:44:40] done t-x 16.2s (2/8)
+[19:44:40] 47a462a1abd1: 1 pictures of the guess count
+[19:44:41] taken z-x 17.4s, counts when the translation has its 45 programs
+[19:44:41] done z-x 17.4s (3/8)
+[19:44:41] 47a462a1abd1: 1 pictures of the guess count
+[19:44:44] taken a-x 18.3s, counts when the translation has its 45 programs
+[19:44:44] done a-x 18.3s (4/8)
+[19:44:44] 47a462a1abd1: 1 pictures of the guess count
+[19:44:47] auto-translate-f33d718e92ac: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:44:47] start t-o (render f33d718e92ac)
+[19:44:47] start a-o (render f33d718e92ac)
+[19:44:47] start z-o (render f33d718e92ac)
+[19:44:58] taken z-o 10.7s, counts when the translation has its 45 programs
+[19:44:58] done auto-translate-f33d718e92ac 89.4s (5/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:44:58] done z-o 10.7s (6/8)
+[19:44:58] f33d718e92ac: 1 pictures of the guess count
+[19:44:59] taken a-o 11.7s, counts when the translation has its 45 programs
+[19:44:59] done a-o 11.7s (7/8)
+[19:44:59] f33d718e92ac: 1 pictures of the guess count
+[19:44:59] taken t-o 12.4s, counts when the translation has its 45 programs
+[19:44:59] done t-o 12.4s (8/8)
+[19:44:59] f33d718e92ac: 1 pictures of the guess count
+[19:45:01] metrics.js: 6 pictures in 1.3 s: /Users/flo/surf-gpu-work/out/0102-lip-read11/metrics.json
+[19:45:04] sheet.js: sheets in 2.3 s
+[19:45:12] lossless.js: 12 pictures (0 as differences) 19.1 -> 7.5 MB (39.6 %), pixels checked, in 7.7 s
+[19:45:13] 8 of 8 ok in 123 s: /Users/flo/surf-gpu-work/out/0102-lip-read11/results.json
