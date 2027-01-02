@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:25:41Z",
+ "beat": "2027-01-02T15:26:18Z",
  "free_gb": 178,
- "gpu_now": 61,
+ "gpu_now": 30,
  "gpu_10min": 39,
  "hold": null,
  "running": [
   {
-   "id": "0102-striplip-18",
-   "since": "2027-01-02T15:25:06Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-sealight-face-gate",
    "since": "2027-01-02T15:25:09Z",
-   "stage": "pictures",
-   "done": 29,
+   "stage": "checks",
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -43,12 +34,21 @@
    "total": 0,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "0102-crater-eyes2",
+   "since": "2027-01-02T15:25:49Z",
+   "stage": "pictures",
+   "done": 12,
+   "total": 25,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
    "id": "000-0102-white-order2",
-   "up": 60,
+   "up": 72,
    "parts": 95
   },
   {
@@ -410,6 +410,11 @@
    "id": "0102-veil-real",
    "up": 0,
    "parts": 57
+  },
+  {
+   "id": "0102-striplip-18",
+   "up": 0,
+   "parts": 17
   },
   {
    "id": "c2-check",
