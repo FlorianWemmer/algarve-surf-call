@@ -3702,6 +3702,13 @@ vec4 foamAt(vec2 p,vec2 px,vec2 py,float c,float pixel){
   return vec4(mix(lace,c,smoothstep(.18,.9,pixel)),max(0.,c-1.+z),
               mix(a.g,b.g,.55),.6*a.b+.4*b.b);
 }
+// Foam lies as thick on average as lies says, 1 hides 95 %. It drains and tears, so the thinner, the less of the water it covers.
+float foamSpread(float lies){ return 1.-exp(-2.8*pow(lies,.65)); }
+// Old foam is a single layer of bubbles, which never hides all. Only thick foam does.
+float foamTop(float lies){ return foamHides(.12+1.6*lies); }
+// What it hides on average: it thickens with the square of the way from the rim of a hole, so most of a thread is thin
+// and only its knots are white.
+float foamMean(float lies,float covers){ float a=3.*sqrt(max(1.e-6,lies/max(1.e-4,covers))); return foamTop(lies)*covers*(1.-.886*tanh(1.129*a)/a); }
 // over: how far past its own edge, below 0 in holes. height in metres.
 struct Froth{float over,thick,height,lump,grain;};
 Froth frothAt(vec2 p,float sheet,vec2 px,vec2 py,float c,float fresh,vec3 seen,float edge){
@@ -3709,7 +3716,7 @@ Froth frothAt(vec2 p,float sheet,vec2 px,vec2 py,float c,float fresh,vec3 seen,f
   vec4 a=laid(p*.061,px*.061,py*.061,sheet,0.), b=textureGrad(foamTile,turn*p*.227+.37,turn*px*.227,turn*py*.227),
        d=textureGrad(foamTile,other*p*.93+.71,other*px*.93,other*py*.93);
   // Small bubbles burst first, so old foam is left in broad strands.
-  vec3 share=seen*mix(vec3(.60,.14,.03),vec3(.56,.31,.13),fresh);
+  vec3 share=seen*mix(vec3(.40,.46,.14),vec3(.32,.50,.18),fresh);
   float z=smoothstep(.085,.915,.5+.653*dot(vec3(a.r,b.r,d.r)-.5,share)/max(.06,length(share)));
   Froth f;
   f.over=c*(1.+2.*edge)-edge-1.+z;
@@ -4240,6 +4247,44 @@ void main(){
 #endif
   bounce=mix(bounce,vec3(luma(bounce)),.14);
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
+#ifdef JET
+  vec2 place=vec2(0.);
+#else
+  vec2 place=(mix(world.xz,rest.xz,follows.y)-foamFrame.xy)/foamFrame.zw+.5;
+#endif
+  float simulated=smoothstep(0.,.15,min(min(place.x,place.y),min(1.-place.x,1.-place.y)));
+#ifdef JET
+  simulated=0.;
+#endif
+  // Foam field of gpu/surf.js: r fresh white, g lace, b age in seconds, a bubbles under the surface.
+  vec4 left_=simulated>0. ? textureLod(foamField,place,0.) : vec4(0.);
+  left_.rga*=1.+min(0.,impactFoam);
+#ifndef JET
+  if(simulated>0.){
+    vec2 r=.5/foamFrame.zw;
+    left_.r=(2.*left_.r+textureLod(foamField,place+vec2(r.x,0.),0.).r+textureLod(foamField,place-vec2(r.x,0.),0.).r
+      +textureLod(foamField,place+vec2(0.,r.y),0.).r+textureLod(foamField,place-vec2(0.,r.y),0.).r)/6.;
+  }
+#endif
+  float older=0.;
+  vec4 kept_=vec4(0.);
+#ifndef JET
+  if(simulated<1.){
+    vec2 memoryAt=vec2((rest.x-(${memoryRange[0].toFixed(1)}))/${(memoryRange[1]-memoryRange[0]).toFixed(1)},(${memoryRange[3].toFixed(1)}+rest.y)/${(memoryRange[3]-memoryRange[2]).toFixed(1)});
+    // Beyond the field: g lace of the shortest life, b of the longest, a seconds since a wave broke here.
+    kept_=textureLod(foamMemory,memoryAt,0.);
+    older=pow(max(kept_.g,1.e-5),.2)*pow(max(kept_.b,1.e-5),.8)*smoothstep(0.,.03,min(min(memoryAt.x,memoryAt.y),min(1.-memoryAt.x,1.-memoryAt.y)));
+  }
+#endif
+#ifndef JET
+  // Bubbles that the breaking wave drove under: a soft cloud with no edge. Its light has crossed the water, so it has a third of its hue.
+  float cloud=mix(max(kept_.r,.6*older),left_.a,simulated);
+  cloud=1.-exp(-.9*cloud*sqrt(cloud));
+  if(cloud>.003){
+    vec3 milky=.74*foamLight(rippleBase,sunDir,directSun,foamSun(directSun,shade,.5),1.-hidden)*mix(vec3(1.),inner/max(.02,luma(inner)),.32);
+    inner=sqrt(mix(inner*inner,milky*milky,cloud));
+  }
+#endif
 #ifndef JET
   vec4 at=projectionMatrix*viewMatrix*vec4(world,1.);
   if (r<60. && within(at.xy/at.w,sunkIn)) {
@@ -4366,25 +4411,6 @@ void main(){
   float pixel=max(sqrt(length(filmX)*length(filmY)),.125*max(length(filmX),length(filmY)));
   float cap=texture2D(rockBed,uv).r*5.1-3.1;
   float gate=smoothstep(.1,.65,face), size=smoothstep(.35,2.4,H), shoal=0.;
-#ifdef JET
-  vec2 place=vec2(0.);
-#else
-  vec2 place=(mix(world.xz,rest.xz,follows.y)-foamFrame.xy)/foamFrame.zw+.5;
-#endif
-  float simulated=smoothstep(0.,.15,min(min(place.x,place.y),min(1.-place.x,1.-place.y)));
-#ifdef JET
-  simulated=0.;
-#endif
-  // Foam field of gpu/surf.js: r fresh white, g lace, b age in seconds.
-  vec4 left_=simulated>0. ? textureLod(foamField,place,0.) : vec4(0.);
-  left_.rg*=1.+min(0.,impactFoam);
-#ifndef JET
-  if(simulated>0.){
-    vec2 r=.5/foamFrame.zw;
-    left_.r=(2.*left_.r+textureLod(foamField,place+vec2(r.x,0.),0.).r+textureLod(foamField,place-vec2(r.x,0.),0.).r
-      +textureLod(foamField,place+vec2(0.,r.y),0.).r+textureLod(foamField,place-vec2(0.,r.y),0.).r)/6.;
-  }
-#endif
   float eddy=.7, curls=.5, cover=0.;
   vec3 bubblesRGB=.95*foamLight(rippleBase,sunDir,directSun,foamSun(directSun,shade,0.),1.-hidden);
   float drawnUp=0.;
@@ -4396,16 +4422,6 @@ void main(){
   for(int i=0;i<2;i++) if(wakes[i].w!=0.) {
     vec2 delta=rest.xy-wakes[i].xy;
     if(dot(delta,delta)<12.3) bare=false;
-  }
-#endif
-  float older=0.;
-  vec4 kept_=vec4(0.);
-#ifndef JET
-  if(simulated<1.){
-    vec2 memoryAt=vec2((rest.x-(${memoryRange[0].toFixed(1)}))/${(memoryRange[1]-memoryRange[0]).toFixed(1)},(${memoryRange[3].toFixed(1)}+rest.y)/${(memoryRange[3]-memoryRange[2]).toFixed(1)});
-    // Beyond the field: g lace of the shortest life, b of the longest, a seconds since a wave broke here.
-    kept_=textureLod(foamMemory,memoryAt,0.);
-    older=pow(max(kept_.g,1.e-5),.2)*pow(max(kept_.b,1.e-5),.8)*smoothstep(0.,.03,min(min(memoryAt.x,memoryAt.y),min(1.-memoryAt.x,1.-memoryAt.y)));
   }
 #endif
   float coarse=fwidth(older)+2.*fwidth(left_.r)+fwidth(left_.g);
@@ -4423,22 +4439,18 @@ void main(){
 #endif
     shoal=(1.-smoothstep(.486,.499,edge))*smoothstep(-3.1,-2.45,cap)*smoothstep(-.44-.55*min(2.,face),.34,cap-tide+.5*(eddy-.65));
     c *= 1.-.36*shoal;
-    float wash=0., froth=0., washYoung=0.;
+    float froth=0., washYoung=0.;
     if(simulated<1.){
       float life=mix(3.5,13.,smoothstep(.3,2.3,face));
       float residual=exp(-elapsed/life)*mix(exp(-cycle/life),1.,smoothstep(0.,.5*duration,elapsed));
       float meanFoam=life*(1.-exp(-cycle/life))/cycle;
       residual=mix(meanFoam,residual,smoothstep(.04,.7,max(abs(crest.y),crest.z)));
       froth = max(crest.w*roller*max(crest.y,.84*crest.z),-crest.y);
-      float strand=1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.);
-      float gathered=mix(1.,.34+1.15*smoothstep(.45,.98,strand),(1.-smoothstep(.35,.95,residual))*(1.-smoothstep(.035,.13,pixel)));
       float wander=8.*(noiseAt(mat2(.91,.41,-.41,.91)*driftFoam*.034+5.)-.5)+2.2*(curls-.5)+2.4*(noiseAt(mat2(.74,.67,-.67,.74)*driftFoam*.24+2.)-.5)+4.*(noiseAt(mat2(.80,-.60,.60,.80)*driftFoam*.105)-.5);
       float ends=section+wander+.12-.30*clamp(eddy-.3,0.,1.)-.55*curls-min(.5,.10*elapsed)+1.5*inshore;
       float left=max(smoothstep(.0,.95,spilled.x*mix(smoothstep(-1.4,2.2,section+wander),1.,spilled.y)+.05*wander),spilled.z);
       float source=mix(sourceFoam,left,smoothstep(.03,.14,elapsed/cycle)*(1.-smoothstep(.82,.98,elapsed/cycle)));
-      wash = mix(.10,1.,sqrt(size*(2.-size)))*source*smoothstep(-1.1,1.7,ends)*residual*(.42+1.12*eddy)*gathered;
-      wash*=1.+min(0.,impactFoam);
-      washYoung=wash*smoothstep(.45,.9,residual);
+      washYoung=mix(.10,1.,sqrt(size*(2.-size)))*source*smoothstep(-1.1,1.7,ends)*residual*smoothstep(.45,.9,residual)*(.42+1.12*eddy)*(1.+min(0.,impactFoam));
     }
     float swash = 1.-smoothstep(.04,.28+.19*face,column+.18*(eddy-.6));
     float bore=1.;
@@ -4447,79 +4459,81 @@ void main(){
 #endif
     float runup = max(mix(.5,.71,size)*swash*bore,.55*shoal)*(.26+.73*eddy);
     float fronted=froth+runup, spread=2.*fwidth(fronted);
-    float amount=.93*smoothstep(.17-spread,.80+spread,fronted)*gate;
-    amount=max(amount,min(.96,wash)*gate);
+    // How thick the foam lies, 1 hides 95 %. White that was just born drains within seconds, the lace it leaves goes slowly.
+    float newest=max(.93*smoothstep(.17-spread,.80+spread,froth)*gate,min(.96,washYoung)*gate), lace=older, age=kept_.a;
     float steepOff=0.;
 #ifndef JET
     steepOff=smoothstep(.15,.45,length(swellNormal.xz))*smoothstep(.12,.55,H);
-    amount=max(amount,min(.86,(1.-steepOff)*older*max(0.,mix(.36+.66*eddy,1.30*eddy-.06,smoothstep(.8,4.,kept_.a)))*mix(1.,.66,smoothstep(1.5,11.,kept_.a))));
+    newest=mix(newest,left_.r,simulated); lace=mix(lace,left_.g,simulated); age=mix(age,left_.b,simulated);
+    float strand=1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.);
+    lace*=mix(1.,.55+.9*smoothstep(.45,.98,strand),smoothstep(2.5,14.,age)*(1.-smoothstep(.035,.13,pixel)));
 #endif
-    if(simulated>0.){
-      float gathering=smoothstep(2.,10.,left_.b);
-      float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*max(0.,mix(.3,mix(.36+.66*eddy,1.30*eddy-.06,smoothstep(.8,4.,left_.b)),gathering))*mix(1.,.66,smoothstep(1.5,11.,left_.b));
-      float laceAged=smoothstep(2.5,14.,left_.b)*(1.-smoothstep(.035,.13,pixel));
-      if(laceAged>0.){
-        float laceStrand=1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.);
-        lace*=mix(1.,.9+.5*smoothstep(.45,.98,laceStrand),laceAged);
-      }
-      lace*=1.-steepOff;
-      amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(mix(.4,.86,gathering),lace))),simulated);
-    }
-    amount=max(amount,.34*drawnUp*smoothstep(.55,1.05,eddy)*gate*smoothstep(.02,.25,max(left_.r+left_.g,older)));
+    // It lies in rafts of 3 to 15 m with nearly clear water between them, the more the older it is.
+    float rafts=eddy-.7, patches=min(2.2,mix(.9*exp(2.*rafts),.65*exp(5.*rafts),smoothstep(.5,4.,age))), drained=newest*min(1.2,patches);
+    float lies=.95*pow(drained,1.25)+.25*(1.-steepOff)*lace*patches;
+    float swashed=.93*smoothstep(.17,.80,runup)*gate;
+    lies=max(lies,.5*swashed*swashed);
+    lies=max(lies,.09*drawnUp*smoothstep(.55,1.05,eddy)*gate*smoothstep(.02,.25,max(left_.r+left_.g,older)));
     float landing=smoothstep(.25,.70,impactFoam);
-    amount=max(amount,.97*smoothstep(.10,.80,impactFoam*mix(.40+.62*eddy+.55*(curls-.35),1.15,landing)));
+    float struck=.97*smoothstep(.10,.80,impactFoam*mix(.40+.62*eddy+.55*(curls-.35),1.15,landing));
+    lies=max(lies,.95*struck*sqrt(struck));
     if(column<1.6){
       float cell=20.*bedFrame.w;
       vec2 fall=vec2(texture2D(bathymetry,uv+vec2(cell,0.)).r-texture2D(bathymetry,uv-vec2(cell,0.)).r,
                      texture2D(bathymetry,uv+vec2(0.,cell)).r-texture2D(bathymetry,uv-vec2(0.,cell)).r)*25.5/40.;
       Wash edgeWash=washAt(p,(1.-shoal)*(1.-smoothstep(.7,1.6,column)),-depth,length(fall));
-      amount=max(amount,edgeWash.amount*edgeWash.weight);
+      float edging=edgeWash.amount*edgeWash.weight;
+      lies=max(lies,.5*edging*edging);
     }
-    amount=clamp(amount,0.,1.);
     float drawn=wall*(1.-smoothstep(.1,.8,max(froth,impactFoam)));
     float proud=0.;
 #ifndef JET
     proud=landing;
-    amount*=1.-.45*drawn;
+    // Thinner than this it has burst.
+    lies=max(0.,(1.-.7*drawn)*lies-.006);
     film.y+=.55*drawn*(1.-follows.y)*world.y; filmX.y+=.55*drawn*(1.-follows.y)*pixelX.y; filmY.y+=.55*drawn*(1.-follows.y)*pixelY.y;
-    vec2 trueX=dFdx(film), trueY=dFdy(film);
-    if(length(trueX)>length(filmX)) filmX=trueX;
-    if(length(trueY)>length(filmY)) filmY=trueY;
+    // The pattern is bent and drawn out on the way here, so one pixel covers more of it. dFdx(film) would know how much, but only in
+    // blocks of two pixels.
+    filmX*=1.5; filmY*=1.5;
     pixel=max(pixel,max(sqrt(length(filmX)*length(filmY)),.125*max(length(filmX),length(filmY))));
 #endif
-    float steep=max(coarse,fwidth(amount)*(1.-smoothstep(.8,.99,simulated)));
+    float amount=foamSpread(lies), steep=max(coarse,fwidth(amount)*(1.-smoothstep(.8,.99,simulated)));
     // All pixels of a 2 x 2 block must enter the branch below, or its derivatives mean nothing.
     float someOf=fwidth(step(.003,amount));
     float young=max(mix(smoothstep(.1,.8,froth),smoothstep(.10,.75,left_.r),simulated),smoothstep(.2,.8,impactFoam));
-    // A film of fine bubbles lies round and under the lace, thick where the water has just broken.
-    float mist=mix(max(amount,min(1.,1.5*older)),max(amount,max(left_.r,min(1.,1.5*left_.g))),simulated)*gate*(1.-.6*drawn);
-    float film_=foamHides(mist*(.05*eddy+.35*young));
     if(amount>.003 || someOf>0.){
     float fresher=max(max(young,smoothstep(.1,.6,washYoung)),smoothstep(.17,.8,runup));
     vec3 sizes=1.-smoothstep(vec3(.50,.13,.035),vec3(1.8,.45,.12),vec3(pixel));
-    float rim=.035+.13*smoothstep(.01,.5,pixel), resolves=1.-smoothstep(.45,1.6,pixel);
+    float rim=.035+.13*smoothstep(.01,.5,pixel), resolves=1.-smoothstep(-3.5,.2,log(pixel));
     float sheet=patchOf(film*.061,0.);
-    Froth f=frothAt(film,sheet,filmX,filmY,amount,young,sizes,rim);
-    float across=fwidth(f.over);
-    across=across<3. ? across : 0.;
-    float feather=clamp(max(mix(1.,3.5,wall)*across,.75*(1.+2.*rim)*steep),rim,1.5);
-    float tiny=smoothstep(.5,1.5,fwidth(f.over))*(1.-step(.001,someOf));
-    // Lace by lace where a pixel can tell, else what all of it hides on average.
-    float rich=mix(1.6*smoothstep(0.,.4,amount),5.,max(fresher,landing)), edgeWidth=clamp(.5*feather,.06+.08*young,.15);
-    float each=foamHides(rich*edgeWidth*log(1.+exp(f.over/edgeWidth))), even=amount-foamHides(rich*amount)/max(3.*rich,1.e-3);
-    cover=mix(even,each,resolves*(1.-tiny)*(1.-smoothstep(.25,1.,feather)));
-    cover=mix(cover,foamHides(amount),max(landing,proud));
-    vec2 rise=vec2(0.);
-    float near_=(1.-smoothstep(.10,.42,pixel))*(1.-wall);
-    if(near_>0. && f.over>-.25){
-      float apart=max(.035,pixel);
-      rise=vec2(frothAt(film+vec2(apart,0.),sheet,filmX,filmY,amount,young,sizes,rim).height,
-                frothAt(film+vec2(0.,apart),sheet,filmX,filmY,amount,young,sizes,rim).height)-f.height;
-      rise*=near_/apart;
+    Froth f=frothAt(film,sheet,filmX,filmY,amount,young,sizes,0.);
+    // How much of a thread one pixel spans, from the size of the pixel alone. Its neighbours would know better, but only in blocks
+    // of two that stand still on the screen while the foam drifts through, so threads would jump.
+    float spans=.21*(1.-exp(-70.*pixel));
+    float feather=clamp(max(mix(1.,3.5,wall)*spans,.75*(1.+2.*rim)*steep),rim,1.5);
+    // Thread by thread where a pixel can tell, else what all of it hides on average.
+    float edgeWidth=clamp(.5*feather,.05,.15);
+    // Bubbles of many sizes lie loosely, so light comes through between them too.
+    float slack=3.*lies/max(1.e-5,amount*amount*amount), above=edgeWidth*log(1.+exp(f.over/edgeWidth));
+    float each=foamTop(lies)*foamHides(slack*above*above*(.35+1.3*f.grain));
+    cover=mix(foamMean(lies,amount),each,resolves*(1.-smoothstep(.25,1.,feather)));
+#ifndef JET
+    // Fresh foam stands some centimetres high: the flatter one looks across it, the less one sees down its holes.
+    cover=1.-(1.-cover)*exp(-.08*young*max(0.,1./slant-2.5));
+#endif
+    float near_=(1.-smoothstep(.10,.42,pixel))*(1.-wall), rise=0., shaded=0.;
+    vec2 sunward=sunDir.xz*inversesqrt(max(dot(sunDir.xz,sunDir.xz),1.e-4));
+    if(near_>0. && f.over>-.6){
+      // One look a hand's breadth toward the sun: how the foam slopes there, and whether it stands in the light of the water here.
+      float apart=max(.09,pixel);
+      Froth g=frothAt(film+apart*sunward*vec2(1.,.62),sheet,filmX,filmY,amount,young,sizes,0.);
+      rise=near_*(g.height-f.height)/apart;
+      rise/=1.+5.*abs(rise);
+      float aside=edgeWidth*log(1.+exp(g.over/edgeWidth));
+      shaded=near_*foamTop(lies)*foamHides(slack*aside*aside);
     }
-    rise/=1.+5.*length(rise);
     // Foam lies on the wave, not on the ripples of the water, which run on under it.
-    vec3 foamN=normalize(rippleBase-rise.x*vec3(1.,0.,0.)-rise.y*vec3(0.,-rippleBase.z,rippleBase.y));
+    vec3 foamN=normalize(rippleBase-rise*vec3(sunward.x,0.,sunward.y));
     vec3 toLight=foamN+.65*proud*shade*(normalize(sunDir+vec3(0.,1.3,0.))-rippleBase);
     foamN=dot(toLight,toLight)>1.e-8 ? normalize(toLight) : foamN;
 #ifdef JET
@@ -4553,9 +4567,9 @@ void main(){
     float backLit=smoothstep(-.15,.25,-dot(n,sunDir))*mix(.5,max(0.,-dot(n,sunDir)),.4);
     bubblesRGB=sqrt(bubblesRGB*bubblesRGB+sceneTint[11].y*lipSun*backLit*frothThrough*sunLight*sunLight);
 #endif
-    c*=1.-.24*clamp(dot(rise,sunDir.xz)*1.6,0.,1.)*litFoam*(1.-cover);
+    // The lace floats on the water and throws a faint soft shade beside itself, as the sun comes in from the side.
+    c*=1.-.20*shaded*directSun*(1.-shade)*(1.-cover);
     }
-    cover=1.-(1.-cover)*(1.-film_);
     c=mix(c,bubblesRGB,cover);
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
