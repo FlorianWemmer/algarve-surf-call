@@ -4262,7 +4262,7 @@ function* fracturedRock(v,ix,streets,fine,slate,amado,s,c) {
   }
   for(let pass=0;pass<(fine ? 2 : 1);pass++) {
     const count=v.length/3, edges=new Map(), cut=new Uint8Array(count);
-    const radius=pass ? 185 : fine ? 485 : 275;
+    const radius=pass ? 185 : fine ? 350 : 235;
     const key=(a,b)=>a<b ? a*count+b : b*count+a;
     function cleave(a,b,nx,nz) {
       const k=key(a,b);
@@ -4324,6 +4324,50 @@ function* fracturedRock(v,ix,streets,fine,slate,amado,s,c) {
       if(!u && !w && !t) continue;
       splitFace(ix,a,b,d,u,w,t);
       ix[i+2]=ix.pop(); ix[i+1]=ix.pop(); ix[i]=ix.pop();
+    }
+  }
+  return (x,z)=>reserved.has(cell(x,z));
+}
+
+// Fallen blocks at the dry foot of a cliff. Place the centre of each stone
+// directly in a supporting triangle, including the smaller splinters around it.
+function* scree(v,ix,fine,slate,reserved) {
+  const random=seeded(1567), end=ix.length;
+  const reach=fine ? 350 : 235;
+  for(let i=0;i<end;i+=3) {
+    if(i%18000===0) yield;
+    const a=3*ix[i],b=3*ix[i+1],d=3*ix[i+2];
+    const y=(v[a+1]+v[b+1]+v[d+1])/3;
+    if(y<3.6 || y>13 || Math.min(v[a+1],v[b+1],v[d+1])<2.6) continue;
+    const x=(v[a]+v[b]+v[d])/3,z=(v[a+2]+v[b+2]+v[d+2])/3;
+    if(x*x+(z+29)**2>reach*reach || reserved(x,z)) continue;
+    const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2];
+    const wx=v[d]-v[a],wy=v[d+1]-v[a+1],wz=v[d+2]-v[a+2];
+    const horizontal=uz*wx-ux*wz;
+    if(horizontal<=0) continue;
+    const slope=Math.hypot(uy*wz-uz*wy,ux*wy-uy*wx)/horizontal;
+    if(slope<.57 || slope>2.8 || random()*(fine ? 33 : 68)*(1+(x*x+(z+29)**2)/36000)>horizontal) continue;
+    const radius=.42+random()**2*1.35, angle=random()*Math.PI;
+    for(let k=0;k<(fine ? 3 : 2);k++) {
+      const u=k ? random()*.83 : 1/3, w=k ? random()*(1-u) : 1/3;
+      const X=v[a]+ux*u+wx*w,Y=v[a+1]+uy*u+wy*w,Z=v[a+2]+uz*u+wz*w;
+      if(reserved(X,Z)) continue;
+      const r=k ? radius*(.14+.39*random()) : radius, height=r*(.45+.58*random());
+      const turn=angle+.7*random(), cs=Math.cos(turn),sn=Math.sin(turn);
+      const base=v.length/3, tilt=.46*(random()-.5)+.26*slate;
+      for(let j=0;j<6;j++) {
+        const phase=(j+.34*random())*Math.PI/3;
+        const dx=Math.cos(phase)*r, dz=Math.sin(phase)*r*(.52+.36*random());
+        const side=dx*cs-dz*sn, forward=dx*sn+dz*cs, cap=.38+.43*random();
+        v.push(X+side*.77,Y-height*.64,Z+forward*.77,
+               X+side,Y+height*(.09+.27*random()),Z+forward,
+               X+side*cap,Y+height*(.72+.2*random())+dx*tilt,Z+forward*cap);
+      }
+      for(let j=0;j<6;j++) {
+        const p=base+3*j,q=base+3*((j+1)%6);
+        for(let t=p,bottom=q;t<p+2;t++,bottom++) ix.push(t,t+1,bottom,bottom,t+1,bottom+1);
+        if(j>0 && j<5) ix.push(base+2,q+2,p+2,base,p,q);
+      }
     }
   }
 }
@@ -4494,9 +4538,9 @@ function* scrub(T,coast,fine,pixelHeight) {
     const y=height(x,z);
     if (!(y>3.4)) return false;
     const dx=height(x+1.6,z)-y;
-    if(dx*dx>=4.4) return false;
+    if(dx*dx>=2.85) return false;
     const dz=height(x,z+1.6)-y;
-    if (!(dx*dx+dz*dz<4.4) || rooftop?.(x,z)>-Infinity || paved?.(x,z)) return false;
+    if (!(dx*dx+dz*dz<2.85) || rooftop?.(x,z)>-Infinity || paved?.(x,z)) return false;
     gradient[2*n]=dx/1.6;
     gradient[2*n+1]=dz/1.6;
     at.set([x,y,z,own],4*n++);
@@ -4511,6 +4555,22 @@ function* scrub(T,coast,fine,pixelHeight) {
       plant(x+gap*Math.cos(a),z+gap*Math.sin(a),.72*spread());
     }
   }
+  // A single footprint map grounds the crowns without a second draw of all
+  // their alpha-tested leaves. The material masks it by the same aerial cover.
+  const dim=fine ? 1536 : 768, shade=new Uint8Array(dim*dim), scale=dim/1152;
+  for(let i=0;i<n;i++) {
+    if(i%4000===0) yield;
+    const x=dim*.5+at[4*i]*scale, z=dim*.5+(at[4*i+2]+29)*scale;
+    const radius=scale*(1.18+1.32*at[4*i+3]**2);
+    for(let row=Math.ceil(z-radius);row<z+radius;row++) for(let col=Math.ceil(x-radius);col<x+radius;col++) {
+      const intensity=1-((row-z)**2+(col-x)**2)/(radius*radius);
+      const j=row*dim+col;
+      if(intensity>0) shade[j]=Math.max(shade[j],255*intensity*intensity);
+    }
+  }
+  const roots=smoothMap(T,shade,dim,dim,T.RedFormat);
+  coast.material.uniforms.roots={value:roots};
+  coast.material.addEventListener('dispose',()=>roots.dispose());
   const corners=[], marks=[], faces=[], c=new T.Vector3(), u=new T.Vector3(), w=new T.Vector3();
   for (let k=0;k<cards;k++) {
     const y=1-1.25*(k+.5)/cards, a=2.39996*k, r=Math.sqrt(Math.max(0,1-y*y));
@@ -4556,7 +4616,7 @@ function* scrub(T,coast,fine,pixelHeight) {
         float grows=mapped*(1.-smoothstep(.39,.57,light))*(1.-smoothstep(.055,.155,light-wide));
         grows*=mix(.65,1.,smoothstep(-.055,.025,seen.g-seen.b));
         vec4 eye=viewMatrix*modelMatrix*vec4(bush.xyz,1.);
-        float size=(.63+.91*bush.w*bush.w)*(1.+.34*(1.-smoothstep(.14,.37,light)))*smoothstep(.10,.65,grows)*(1.-smoothstep(560.,720.,-eye.z));
+        float size=(.42+1.14*bush.w*bush.w)*(1.+.34*(1.-smoothstep(.14,.37,light)))*smoothstep(.10,.65,grows)*(1.-smoothstep(560.,720.,-eye.z));
         gl_Position=vec4(2.,2.,2.,1.);
         point=vec3(0.); axis=vec3(0.,1.,0.); tint=vec3(0.); mark=vec2(0.); within=vec3(0.); high=0.;
         // By its size in pixels: x how much is drawn, y how much its leaves stand out. Crumbs would flicker.
@@ -4570,7 +4630,7 @@ function* scrub(T,coast,fine,pixelHeight) {
         float kind=clamp(.56*fract(bush.w*23.1)+.44*smoothstep(.18,.42,wide)+.24*length(grade),0.,1.);
         vec3 wide_=vec3(1.12+.48*kind+.24*fract(bush.w*13.7),1.31-.82*kind+.24*fract(bush.w*7.3),1.08+.33*kind);
         vec3 shoot=lump*wide_;
-        shoot.y+=.19*wide_.y+.77*dot(grade,shoot.xz);
+        shoot.y+=.09*wide_.y+.77*dot(grade,shoot.xz);
         point=(modelMatrix*vec4(bush.xyz+size*shoot,1.)).xyz-vec3(0.,tide,0.);
         axis=normalize(lump/wide_-.45*vec3(grade.x,0.,grade.y));
         high=clamp(.28+.78*lump.y,0.,1.);
@@ -5395,7 +5455,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   }
   const slate={arrifana:1,'arrifana-point':1,'vale-figueira':1,cordoama:1,castelejo:1,'ponta-ruiva':.7}[spot.id] ?? 0;
   const cliffStart=vertices.length/3;
-  yield* fracturedRock(vertices,indices,streets,fine,slate,spot.id==='amado',s,c);
+  const reserved=yield* fracturedRock(vertices,indices,streets,fine,slate,spot.id==='amado',s,c);
+  yield* scree(vertices,indices,fine,slate,reserved);
   const stackStart=vertices.length/3, firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle,grid} of stacks) {
     if (grid) {
@@ -5537,7 +5598,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
       uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
       uniform sampler2D ortho, rockTile, rockSlope, slopeTile, shoreMirror;
-      uniform sampler2D cliffScan, cliffNormal;
+      uniform sampler2D cliffScan, cliffNormal, roots;
       uniform float scanReady;
       uniform mat4 shoreMatrix;
       uniform float omega,k,face,shoreWeight;
@@ -5930,6 +5991,16 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           colour=mix(vec3(.42,.40,.38),cover,.78*photo)*(.74+.27*chips.g+.23*grit.r)*(1.-.46*wet);
         }
         colour*=mix(1.,mix(mix(.62,.50,schist),1.14,crag.y)*mix(mix(.84,.74,schist),mix(1.13,1.24,schist),smoothstep(.30,.66,crag.z))*mix(mix(.88,.52,schist),1.05,smoothstep(.10,.60,crag.w)),walled*(1.-.35*plants));
+        // At walking distance replace projected shadows and gravel-sized
+        // aerial pixels with dry soil. Retain the mapped paving and vegetation.
+        float drySoil=landPhoto*close*(1.-sand)*smoothstep(2.7,5.,bed.y)*smoothstep(.68,.87,up);
+        #ifdef LOCAL_ROADS
+          drySoil*=1.-lot.a;
+        #endif
+        float gravel=.56*chips.g+.28*grit.r+.16*twig.b;
+        vec3 path=mix(vec3(.34,.29,.21),vec3(.74,.665,.54),smoothstep(.22,.72,gravel));
+        vec3 moss=mix(vec3(.185,.205,.118),vec3(.40,.38,.235),smoothstep(.22,.76,gravel));
+        colour=mix(colour,mix(path,moss,leafy),drySoil*(.47+.24*leafy));
         colour=mix(colour,mineral,.89*exposure);
         float levelness=smoothstep(.45,.9,up);
         colour*=1.-.16*schist*(1.-sand)*levelness;
@@ -6017,6 +6088,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           float yard=mask.b*(1.-stone)*(1.-sand)*smoothstep(2.,4.,bed.y);
           vec3 cleared=mix(vec3(.55,.50,.43),vec3(.66,.64,.60),smoothstep(.45,.75,chips.g))*(.86+.28*grit.r);
           cleared=mix(cleared,vec3(.24,.27,.16)*(.8+.4*grit.g),smoothstep(.62,.80,chips.r)*(1.-smoothstep(.55,.8,mask.b)));
+          cleared*=daylight((vec3(.52,.56,.62)+.20*up)*sceneTint[6],vec3(.76,.65,.52),direct,n.y,.22,dot(n,sunDir));
           colour=mix(colour,cleared,.80*smoothstep(.08,.40,yard));
           colour*=1.-.30*smoothstep(.50,.95,yard);
           colour=mix(colour,vec3(.43,.41,.39)*(.74+.37*direct+.13*grit.g),
@@ -6024,6 +6096,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           colour*=1.-.44*mask.g;
         #endif
         vec3 eye=normalize(cameraPosition-point);
+        vec2 seedUV=.5+(bed.xz+vec2(0.,29.))/1152.;
+        float canopyShade=texture2D(roots,seedUV).r*(1.-smoothstep(.39,.57,dot(aerial.rgb,vec3(.3,.59,.11))));
+        colour*=1.-.53*mapped*canopyShade*smoothstep(.50,.78,up)*(1.-smoothstep(340.,620.,eyeRange));
         if (!inMirror() && sand>.01 && point.y<1.6) colour=shallows(colour,point,eye,tilt,sand*(1.-smoothstep(.75,1.6,point.y)),open);
         gl_FragColor=vec4(point.y<-1.4 ? vec3(0.) : air(colour,point,1.),1.);
       }`

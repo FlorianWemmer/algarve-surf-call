@@ -656,6 +656,24 @@ for(const fine of [false,true]) {
   const seam=Array.from({length:xyz.length/3-4},(_,i)=>i+4).filter(i=>xyz[3*i+1]===10 && Math.abs(xyz[3*i+2])<1.5);
   assert.ok(seam.length>0 && seam.every(i=>!perimeter.has(i)));
 }
+// Talus is made of closed stones, never scattered onto a road or the wet shelf.
+for(const fine of [false,true]) {
+  const blocks=(floor,road)=>{
+    const xyz=[-5,floor,4, 5,floor,4, 0,floor+8,-4], tri=[0,1,2];
+    complete(page.scree(xyz,tri,fine,1,()=>road));
+    const sides=new Set();
+    for(let i=3;i<tri.length;i+=3) for(let j=0;j<3;j++) {
+      const a=tri[i+j],b=tri[i+(j+1)%3];
+      assert.ok(a>=3 && a<xyz.length/3 && a!==b);
+      if(!sides.delete(b+','+a)) sides.add(a+','+b);
+    }
+    assert.equal(sides.size,0);
+    return xyz.length-9;
+  };
+  assert.ok(blocks(4,false)>0);
+  assert.equal(blocks(4,true),0);
+  assert.equal(blocks(1,false),0);
+}
 // A road on a slope is cut in
 {
   const xyz=[], tri=[], n=9, slope=.7;
