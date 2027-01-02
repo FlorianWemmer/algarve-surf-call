@@ -1109,15 +1109,16 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   const tone=+text.match(/const foamTone='([.\d]+)'/)[1], wrap=+text.match(/foamWrap='([.\d]+)'/)[1], sky=text.match(/foamSky='vec3\(([.\d,]+)\)'/)[1].split(',').map(Number);
   for (const altitude of [13.3,25.3]) {
     const tint=ctx.hourLight({Vector3,MathUtils:{smoothstep:smooth,lerp:(a,b,t)=>a+(b-a)*t}},altitude,altitude>20,1,1).map(v=>v.toArray());
-    // daylight() and frothLit() in ocean.js, one colour at a time
+    // daylit() and foamLight() in ocean.js, one colour at a time
     const daylight=(sky,lit,up,facing,open)=>sky.map((s,i)=>{
       const p=tint[11], t=(tone*(.35+.65*open))**2, sun=tint[5][i]**2*t, back=.06*(.5-.5*up);
       const shade=(1-smooth(up,.94,.99))*tint[9][2]*Math.max(1-smooth(facing,-.10,.05),.5-.5*smooth(lit,0,.15));
       return Math.sqrt((p[0]+(1-p[0])*shade)*s*s+(p[1]*lit+back*p[2])*sun+back*tint[9][1]*tint[6][i]**2);
     });
-    const froth=(white,up,facing,open=1)=>daylight(white.map((s,i)=>s*tint[6][i]*sky[i]),Math.max(0,(facing+wrap)/(1+wrap)),up,facing,open);
     const Y=c=>.2126*c[0]+.7152*c[1]+.0722*c[2], height=Math.sin(altitude*Math.PI/180);
-    const sunlit=froth([.71,.72,.75],1,height), away=froth([.61,.63,.66],.7,-.3), crease=froth([.32,.35,.39],1,height,0);
+    const hue=+text.match(/foamHue='([.\d]+)'/)[1], eye=c=>c.map(x=>Y(c)+(x-Y(c))*hue);
+    const froth=(white,up,facing,open=1)=>eye(daylight(white.map((s,i)=>s*tint[6][i]*sky[i]),Math.max(0,(facing+wrap)/(1+wrap)),up,facing,open));
+    const sunlit=froth([.70,.70,.70],1,height), away=froth([.62,.62,.62],.7,-.3), crease=froth([.36,.36,.36],1,height,0);
     assert.ok(Y(sunlit)>.78 && Y(sunlit)<1.5,`froth in the sun at ${altitude} degrees: ${Y(sunlit).toFixed(2)}`);
     assert.ok(sunlit[0]/sunlit[2]>(altitude<20 ? 1.04 : .97),'froth in the sun is a little warm in the afternoon and never blue');
     assert.ok(Y(away)<.85*Y(sunlit) && away[2]>away[0],'its side away from the sun is darker and blue-grey');
