@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:06:06Z",
+ "updated": "2027-01-02T13:06:38Z",
  "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:06:06Z",
+   "beat": "2027-01-02T13:06:38Z",
    "free_gb": 172,
-   "gpu_now": 66,
-   "gpu_10min": 38,
+   "gpu_now": 21,
+   "gpu_10min": 34,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 6,
    "total": 25,
    "large": false,
    "exclusive": true,
@@ -146,12 +146,23 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-veil-t2",
+   "kind": "pictures",
+   "total": 20,
+   "pictures": 20,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-critic-air",
-   "up": 9,
+   "up": 31,
    "parts": 110,
    "worker": "mac-metal-ae13"
   },
