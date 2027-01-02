@@ -1,19 +1,70 @@
 {
- "updated": "2027-01-02T20:17:14Z",
- "disk_free_gb": 166,
+ "updated": "2027-01-02T20:17:53Z",
+ "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:17:14Z",
-   "free_gb": 166,
-   "gpu_now": 0,
-   "gpu_10min": 28,
+   "beat": "2027-01-02T20:17:53Z",
+   "free_gb": 165,
+   "gpu_now": 69,
+   "gpu_10min": 27,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "000-sealight-side9",
+   "since": "2027-01-02T20:17:26Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-power-wait4",
+   "since": "2027-01-02T20:17:26Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-crest12",
+   "since": "2027-01-02T20:17:34Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-edge16",
+   "since": "2027-01-02T20:17:41Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 27,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-edgefilm16",
+   "since": "2027-01-02T20:17:42Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [],
  "done": [
