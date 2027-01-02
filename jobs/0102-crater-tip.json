@@ -1,0 +1,41 @@
+{
+ "note": "Crater: does the lip's tip move evenly with the throw map at ten a second",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-crater-tip-ten",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "tip-ten",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": -0.1,
+   "out": "tip/tip-ten.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 40,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-crater-tip-all",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "tip-all",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": -0.1,
+   "out": "tip/tip-all.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 40,
+    "step": 16,
+    "keep": true
+   }
+  }
+ ]
+}
