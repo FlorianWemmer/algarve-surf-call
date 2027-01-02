@@ -1,0 +1,50 @@
+[19:55:38] 12 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-sealight-side4
+[19:55:38] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:55:38] start shaders-origin-gpu-0102-sealight-n9 (translate e28266d7a91e)
+[19:55:39] build e28266d7a91e (origin/gpu/0102-sealight-n9): page
+[19:55:40] shaders-origin-gpu-0102-sealight-n9: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:55:40] start zs2-524 (render e28266d7a91e)
+[19:55:40] start zs2-525 (render e28266d7a91e)
+[19:55:40] start zs1-524 (render e28266d7a91e)
+[19:55:40] start zt2-524 (render e28266d7a91e)
+[19:55:40] start zt2-300 (render e28266d7a91e)
+[19:55:50] not yet: zt2-524 lacks a shader of the guess, taken again
+[19:55:50] not yet: zs2-524 lacks a shader of the guess, taken again
+[19:55:50] not yet: zs1-524 lacks a shader of the guess, taken again
+[19:55:51] not yet: zt2-300 lacks a shader of the guess, taken again
+[19:55:51] not yet: zs2-525 lacks a shader of the guess, taken again
+[19:55:54] shaders-origin-gpu-0102-sealight-n9: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:55:54] start zs2-525 (render e28266d7a91e)
+[19:56:01] start zt2-300 (render e28266d7a91e)
+[19:56:02] start zs1-524 (render e28266d7a91e)
+[19:56:03] start zs2-524 (render e28266d7a91e)
+[19:56:05] done shaders-origin-gpu-0102-sealight-n9 25.6s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:56:06] taken zs2-525 12.9s, counts when the translation has its 44 programs
+[19:56:06] done zs2-525 12.9s (2/12)
+[19:56:06] e28266d7a91e: 1 pictures of the guess count
+[19:56:06] start ztm-524 (render e28266d7a91e)
+[19:56:09] done ztm-524 2.6s (3/12)
+[19:56:09] start ton-524 (render e28266d7a91e)
+[19:56:12] done ton-524 2.8s (4/12)
+[19:56:12] start tons-524 (render e28266d7a91e)
+[19:56:13] taken zt2-300 12.4s, counts when the translation has its 44 programs
+[19:56:13] done zt2-300 12.4s (5/12)
+[19:56:13] e28266d7a91e: 1 pictures of the guess count
+[19:56:13] start arr-524 (render e28266d7a91e)
+[19:56:15] done tons-524 2.9s (6/12)
+[19:56:15] start cloud-524 (render e28266d7a91e)
+[19:56:17] start zt2-524 (render e28266d7a91e)
+[19:56:17] taken zs1-524 14.9s, counts when the translation has its 44 programs
+[19:56:17] done zs1-524 14.9s (7/12)
+[19:56:17] e28266d7a91e: 1 pictures of the guess count
+[19:56:17] start car-524 (render e28266d7a91e)
+[19:56:17] taken zs2-524 14.6s, counts when the translation has its 44 programs
+[19:56:17] done zs2-524 14.6s (8/12)
+[19:56:17] e28266d7a91e: 1 pictures of the guess count
+[19:56:17] done cloud-524 2.7s (9/12)
+[19:56:17] done arr-524 4.2s (10/12)
+[19:56:27] done car-524 10.1s (11/12)
+[19:56:29] done zt2-524 11.9s (12/12)
+[19:56:33] metrics.js: 11 pictures in 2.19 s: /Users/flo/surf-gpu-work/out/000-sealight-side4/metrics.json
+[19:56:41] sheet.js: sheets in 6.7 s
+[19:56:41] 12 of 12 ok in 63 s: /Users/flo/surf-gpu-work/out/000-sealight-side4/results.json
