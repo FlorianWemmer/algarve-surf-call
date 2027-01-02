@@ -1,0 +1,57 @@
+{
+ "note": "Crater: the same, other parts away",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "bars-noneboth",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.52,
+   "out": "bars-noneboth.png",
+   "hide": "riders,people,lip,heap,spray"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "bars-next3",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.52,
+   "out": "bars-next3.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "bars-late",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 1.0,
+   "out": "bars-late.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "bars-late-nolip",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 1.0,
+   "out": "bars-late-nolip.png",
+   "hide": "riders,people,lip"
+  }
+ ]
+}

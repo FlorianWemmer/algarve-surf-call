@@ -1,0 +1,57 @@
+{
+ "note": "Crater: who draws the dark bars on the flat water at Zavial",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "bars-all",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.52,
+   "out": "bars-all.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "bars-flat",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66&flat=1",
+   "at": 0.52,
+   "out": "bars-flat.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "bars-noheap",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.52,
+   "out": "bars-noheap.png",
+   "hide": "riders,people,heap,spray"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "bars-nolip",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.52,
+   "out": "bars-nolip.png",
+   "hide": "riders,people,lip"
+  }
+ ]
+}
