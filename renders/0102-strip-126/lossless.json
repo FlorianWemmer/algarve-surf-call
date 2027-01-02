@@ -1,0 +1,89 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "film/now-tonel.film/no-surf.png": {
+   "file": "film/now-tonel.film/no-surf.webp",
+   "base": null,
+   "pixels": "1933cfbc82bc2eb6",
+   "bytes": 742158,
+   "png": 1664833
+  },
+  "film/now-tonel.film/no-water.png": {
+   "file": "film/now-tonel.film/no-water.webp",
+   "base": null,
+   "pixels": "283f421c7df07e52",
+   "bytes": 740314,
+   "png": 1660156
+  },
+  "film/now-arrifana.film/no-surf.png": {
+   "file": "film/now-arrifana.film/no-surf.webp",
+   "base": null,
+   "pixels": "59970e100d9ca805",
+   "bytes": 601812,
+   "png": 1595615
+  },
+  "film/now-arrifana.film/no-water.png": {
+   "file": "film/now-arrifana.film/no-water.webp",
+   "base": null,
+   "pixels": "4144dbc1766e4de8",
+   "bytes": 653266,
+   "png": 1590842
+  },
+  "film/now-zavial.film/no-surf.png": {
+   "file": "film/now-zavial.film/no-surf.webp",
+   "base": null,
+   "pixels": "5f59ff5687976ada",
+   "bytes": 577186,
+   "png": 1539778
+  },
+  "film/now-zavial.film/no-water.png": {
+   "file": "film/now-zavial.film/no-water.webp",
+   "base": null,
+   "pixels": "7f18fcaf7444976c",
+   "bytes": 636316,
+   "png": 1553244
+  },
+  "film/held-tonel.film/no-surf.png": {
+   "file": "film/held-tonel.film/no-surf.webp",
+   "base": null,
+   "pixels": "9fc698cb61904b89",
+   "bytes": 741784,
+   "png": 1665128
+  },
+  "film/held-tonel.film/no-water.png": {
+   "file": "film/held-tonel.film/no-water.webp",
+   "base": null,
+   "pixels": "49fa754d721fa889",
+   "bytes": 740296,
+   "png": 1659970
+  },
+  "film/held-arrifana.film/no-surf.png": {
+   "file": "film/held-arrifana.film/no-surf.webp",
+   "base": null,
+   "pixels": "59970e100d9ca805",
+   "bytes": 601812,
+   "png": 1595615
+  },
+  "film/held-arrifana.film/no-water.png": {
+   "file": "film/held-arrifana.film/no-water.webp",
+   "base": null,
+   "pixels": "4144dbc1766e4de8",
+   "bytes": 653266,
+   "png": 1590842
+  },
+  "film/held-zavial.film/no-surf.png": {
+   "file": "film/held-zavial.film/no-surf.webp",
+   "base": null,
+   "pixels": "5f59ff5687976ada",
+   "bytes": 577186,
+   "png": 1539778
+  },
+  "film/held-zavial.film/no-water.png": {
+   "file": "film/held-zavial.film/no-water.webp",
+   "base": null,
+   "pixels": "7f18fcaf7444976c",
+   "bytes": 636316,
+   "png": 1553244
+  }
+ }
+}

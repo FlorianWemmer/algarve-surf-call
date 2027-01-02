@@ -1,0 +1,42 @@
+[19:44:59] 8 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-126
+[19:44:59] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:44:59] start tnow (translate 26179b46d85f)
+[19:44:59] start theld (translate edce096783ca)
+[19:45:01] build 26179b46d85f (origin/gpu/0102-one-body-meas6): page
+[19:45:01] build edce096783ca (origin/gpu/0102-one-strip-range-inputs): page
+[19:45:02] tnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:45:02] start now-tonel (render 26179b46d85f)
+[19:45:02] start now-arrifana (render 26179b46d85f)
+[19:45:02] start now-zavial (render 26179b46d85f)
+[19:45:02] theld: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:45:02] start held-tonel (render edce096783ca)
+[19:45:02] start held-arrifana (render edce096783ca)
+[19:45:12] not yet: held-arrifana lacks a shader of the guess, taken again
+[19:45:12] not yet: now-zavial lacks a shader of the guess, taken again
+[19:45:12] tnow: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:45:12] start now-zavial (render 26179b46d85f)
+[19:45:13] not yet: now-arrifana lacks a shader of the guess, taken again
+[19:45:13] start now-arrifana (render 26179b46d85f)
+[19:45:13] not yet: now-tonel lacks a shader of the guess, taken again
+[19:45:13] start now-tonel (render 26179b46d85f)
+[19:45:13] not yet: held-tonel lacks a shader of the guess, taken again
+[19:45:21] taken now-tonel 7.8s, counts when the translation has its 44 programs
+[19:45:21] taken now-zavial 8.7s, counts when the translation has its 44 programs
+[19:45:21] taken now-arrifana 8.3s, counts when the translation has its 44 programs
+[19:45:21] done tnow 20.6s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:45:21] done now-tonel 7.8s (2/8)
+[19:45:21] done now-zavial 8.7s (3/8)
+[19:45:21] done now-arrifana 8.3s (4/8)
+[19:45:21] 26179b46d85f: 3 pictures of the guess count
+[19:45:30] theld: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:45:40] done theld 39.3s (5/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:45:53] start held-arrifana (render edce096783ca)
+[19:45:54] start held-zavial (render edce096783ca)
+[19:46:05] start held-tonel (render edce096783ca)
+[19:46:07] done held-arrifana 14.4s (6/8)
+[19:46:09] done held-zavial 15.5s (7/8)
+[19:46:15] done held-tonel 9.4s (8/8)
+[19:46:21] metrics.js: 6 pictures in 5.2 s: /Users/flo/surf-gpu-work/out/0102-strip-126/metrics.json
+[19:46:23] sheet.js: sheets in 1.4 s
+[19:46:24] lossless.js: 12 pictures (0 as differences) 19.2 -> 7.9 MB (41.1 %), pixels checked, in 1.2 s
+[19:46:24] 8 of 8 ok in 86 s: /Users/flo/surf-gpu-work/out/0102-strip-126/results.json
