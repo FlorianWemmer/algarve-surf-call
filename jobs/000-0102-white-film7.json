@@ -1,0 +1,138 @@
+{
+ "note": "White water ship package, only above the crest torn: films",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "94b9753b7753b21f639f5dcf6bb0348f4c2ae71b",
+   "keep": true,
+   "name": "translate-pack"
+  },
+  {
+   "build": "94b9753b7753b21f639f5dcf6bb0348f4c2ae71b",
+   "name": "after-amado-side",
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.7,
+   "out": "after/amado-side.png",
+   "film": {
+    "frames": 24,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "94b9753b7753b21f639f5dcf6bb0348f4c2ae71b",
+   "name": "after-tonel-side",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.7,
+   "out": "after/tonel-side.png",
+   "film": {
+    "frames": 24,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "94b9753b7753b21f639f5dcf6bb0348f4c2ae71b",
+   "name": "after-tonel-tube",
+   "route": "tonel?h=16&life=1&eye=tube",
+   "clock": "2026-12-31T16:00",
+   "at": 0.7,
+   "out": "after/tonel-tube.png",
+   "film": {
+    "frames": 24,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "94b9753b7753b21f639f5dcf6bb0348f4c2ae71b",
+   "name": "after-zavial-side",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "out": "after/zavial-side.png",
+   "film": {
+    "frames": 24,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "94b9753b7753b21f639f5dcf6bb0348f4c2ae71b",
+   "name": "after-zavial-tube",
+   "route": "zavial-point?h=15&life=1&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "out": "after/zavial-tube.png",
+   "film": {
+    "frames": 24,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "94b9753b7753b21f639f5dcf6bb0348f4c2ae71b",
+   "name": "after-arrifana-side",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.7,
+   "out": "after/arrifana-side.png",
+   "film": {
+    "frames": 24,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "94b9753b7753b21f639f5dcf6bb0348f4c2ae71b",
+   "name": "after-rocha-side",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 0.7,
+   "out": "after/rocha-side.png",
+   "film": {
+    "frames": 24,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "94b9753b7753b21f639f5dcf6bb0348f4c2ae71b",
+   "name": "after-amado-front",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 0.7,
+   "out": "after/amado-front.png",
+   "film": {
+    "frames": 24,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "build": "94b9753b7753b21f639f5dcf6bb0348f4c2ae71b",
+   "name": "after-amado-beach",
+   "route": "amado?h=16&life=1&eye=beach",
+   "clock": "2026-12-31T16:30",
+   "at": 0.7,
+   "out": "after/amado-beach.png",
+   "film": {
+    "frames": 24,
+    "step": 80,
+    "keep": true
+   }
+  }
+ ]
+}
