@@ -1,0 +1,10 @@
+{
+ "note": "Landing line with the final heap and the shade 81e56b7f: check with vertex budget",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "81e56b7fa6ee2fdf942bfc8a76e1d27386f8f2f6",
+   "name": "check-one-white5"
+  }
+ ]
+}
