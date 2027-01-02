@@ -97,16 +97,16 @@ const reelRides={
   // High above: the board draws its line on the face.
   over:(s,u)=>({eye:[s.calm.x+s.way*reelMix(5,1,u),s.calm.y+reelMix(19,14,u),s.calm.z+reelMix(13,10,u)],look:[s.calm.x+s.way*1.5,0,s.calm.z-.5],lens:40,roll:s.way*.10,air:.4}),
   // A camera on the nose of the board looks back at the surfer, the wave behind him.
-  nose:s=>({eye:s.on(0,.30,1.12),look:s.on(0,reelMix(.42,.84,s.stands),-.25),lens:80,mount:1,roll:.55*s.bank,close:true}),
+  nose:s=>({eye:s.on(0,.30,1.12),look:s.on(0,reelMix(.42,.84,s.stands),-.25),lens:80,mount:1,roll:.2*s.bank,close:true}),
   // What he sees himself. The eye is just above and before his head, which is not drawn for him: to the side of his toes,
-  // lower when he lies, further forward on a long board. The picture leans with his body: the camera turns the other way
-  // round than the board in ocean.js, so the roll is minus the lean.
+  // lower when he lies, further forward on a long board. His body leans, his head stays nearly level: a fifth of the
+  // lean, and minus, as the camera turns the other way round than the board in ocean.js.
   eyes:(s,u,ride)=>{
     const who=ride?.who ?? {}, m=who.goofy ? -1 : 1, up=s.stands, lean=reelLean(s,ride), c=Math.cos(lean), n=Math.sin(lean);
     const [a,b,f]=[reelMix(0,-.11*m,up),reelMix(.50,1.30,up)+.08,reelMix(.30,reelHeads[who.kind] ?? -.1,up)];
     const ahead=s.yaw+.95*(s.way*1.76-s.yaw)*up, at=s.on(a*c-b*n,a*n+b*c,f), forward=reelMix(.12,.18,up);
     const eye=[at[0]+forward*Math.sin(ahead),at[1],at[2]+forward*Math.cos(ahead)], down=reelMix(.14,.34,up)-.5*s.fore[1];
-    return {eye,look:[eye[0]+4*Math.sin(ahead),eye[1]-4*down,eye[2]+4*Math.cos(ahead)],lens:90,mount:1,roll:-lean,close:true,blind:true};
+    return {eye,look:[eye[0]+4*Math.sin(ahead),eye[1]-4*down,eye[2]+4*Math.cos(ahead)],lens:90,mount:1,roll:-.2*lean,close:true,blind:true};
   },
   // Afloat in the flat water where he will pass, the camera only turns after him.
   pass:(s,u,{passing:{x,z}})=>({eye:[x,.9,z],look:[s.calm.x,s.calm.y+.7,s.calm.z],lens:Math.min(50,Math.max(15,480/Math.hypot(s.calm.x-x,s.calm.z-z))),afloat:.6,hand:1})
