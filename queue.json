@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:15:40Z",
- "disk_free_gb": 160,
+ "updated": "2027-01-02T16:16:18Z",
+ "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:15:40Z",
-   "free_gb": 160,
-   "gpu_now": 0,
-   "gpu_10min": 36,
+   "beat": "2027-01-02T16:16:18Z",
+   "free_gb": 159,
+   "gpu_now": 46,
+   "gpu_10min": 34,
    "hold": null
   }
  ],
@@ -25,11 +25,11 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-crater-crumble4",
-   "since": "2027-01-02T16:15:03Z",
+   "id": "0102-strip-51",
+   "since": "2027-01-02T16:15:40Z",
    "stage": "pictures",
-   "done": 7,
-   "total": 7,
+   "done": 14,
+   "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -37,27 +37,32 @@
  ],
  "waiting": [
   {
-   "id": "0102-strip-51",
-   "kind": "pictures",
-   "total": 14,
-   "pictures": 12,
+   "id": "000-gate-d5a801db59",
+   "kind": "gate",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": true,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-one-white-check4",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
    "large": false,
    "exclusive": false,
    "needs": [
-    "metal"
+    "cpu"
    ]
   }
  ],
  "uploading": [
   {
-   "id": "0102-sealight-lichen-gate",
-   "up": 4,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-big2",
-   "up": 0,
+   "up": 12,
    "parts": 42,
    "worker": "mac-metal-ae13"
   },
@@ -608,6 +613,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-crater-crumble4",
+   "up": 0,
+   "parts": 25,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -615,6 +626,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T16:16:12Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 69,
+   "ok": 7,
+   "total": 7,
+   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s",
+   "failed": null,
+   "parts": 25,
+   "uploaded": false,
+   "id": "0102-crater-crumble4"
+  },
   {
    "at": "2027-01-02T16:15:08Z",
    "worker": "mac-metal-ae13",
@@ -1095,18 +1118,6 @@
    "parts": 12,
    "uploaded": false,
    "id": "0102-closeout-joint-meet"
-  },
-  {
-   "at": "2027-01-02T15:50:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 203,
-   "ok": 60,
-   "total": 60,
-   "result": "60/60 ok, JOBS 5, adapter apple/metal-3, render mean 5.5 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": false,
-   "id": "0102-veil-gate7"
   }
  ]
 }

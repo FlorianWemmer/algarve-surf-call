@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:15:40Z",
- "free_gb": 160,
- "gpu_now": 0,
- "gpu_10min": 36,
+ "beat": "2027-01-02T16:16:18Z",
+ "free_gb": 159,
+ "gpu_now": 46,
+ "gpu_10min": 34,
  "hold": null,
  "running": [
   {
@@ -18,24 +18,19 @@
    "exclusive": false
   },
   {
-   "id": "0102-crater-crumble4",
-   "since": "2027-01-02T16:15:03Z",
+   "id": "0102-strip-51",
+   "since": "2027-01-02T16:15:40Z",
    "stage": "pictures",
-   "done": 7,
-   "total": 7,
+   "done": 14,
+   "total": 14,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-sealight-lichen-gate",
-   "up": 4,
-   "parts": 7
-  },
-  {
    "id": "0102-veil-big2",
-   "up": 0,
+   "up": 12,
    "parts": 42
   },
   {
@@ -492,6 +487,11 @@
    "id": "0102-wedge-rims-next3",
    "up": 0,
    "parts": 17
+  },
+  {
+   "id": "0102-crater-crumble4",
+   "up": 0,
+   "parts": 25
   },
   {
    "id": "c2-check",

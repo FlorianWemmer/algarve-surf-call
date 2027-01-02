@@ -1,25 +1,25 @@
 # Render farm
 
-Written 2027-01-02 16:15 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:15 | 160 GB | 0 %, 36 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:16 | 159 GB | 46 %, 34 % | working |
 
 ## Running (2)
 
 - **0102-crater-crumble3** 17 of 17, checks, since 16:10, mac-metal-ae13
-- **0102-crater-crumble4** 7 of 7, pictures, since 16:15, mac-metal-ae13
+- **0102-strip-51** 14 of 14, pictures, since 16:15, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (2), in order
 
-1. 0102-strip-51: 12 pictures
+1. 000-gate-d5a801db59: gate, exclusive
+2. 0102-one-white-check4: check
 
 ## Pictures going up
 
-- 0102-sealight-lichen-gate: 4 of 7 parts
-- 0102-veil-big2: 0 of 42 parts
+- 0102-veil-big2: 12 of 42 parts
 - 0102-crater-body8: 0 of 70 parts
 - 0102-power-fin3: 0 of 3 parts
 - 0102-white-gate4: 0 of 4 parts
@@ -111,12 +111,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-strip-50: 0 of 17 parts
 - 0102-crater-holes3: 0 of 19 parts
 - 0102-wedge-rims-next3: 0 of 17 parts
+- 0102-crater-crumble4: 0 of 25 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-crater-crumble4 | 01-02 16:16 | 69 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
 | 0102-wedge-rims-next3 | 01-02 16:15 | 83 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s | not yet |
 | 0102-veil-real8 | 01-02 16:15 | 117 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 16.4 s | not yet |
 | 0102-crater-holes3 | 01-02 16:14 | 77 s | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s | not yet |
@@ -126,4 +128,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-wedge-one-white3-fr | 01-02 16:13 | 5 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 17.6 s | not yet |
 | 0102-wedge-one-main3-fr | 01-02 16:13 | 5 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 18.2 s | not yet |
 | 000-0102-strip-49 | 01-02 16:13 | 96 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | yes |
-| 000-0102-white-wet1 | 01-02 16:13 | 2 min | 57/57 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | yes |
