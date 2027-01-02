@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T17:51:00Z",
+ "updated": "2027-01-02T17:51:37Z",
  "disk_free_gb": 158,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T17:51:00Z",
+   "beat": "2027-01-02T17:51:37Z",
    "free_gb": 158,
-   "gpu_now": 44,
-   "gpu_10min": 43,
+   "gpu_now": 26,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-white-heap6",
    "since": "2027-01-02T17:49:39Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 13,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -37,8 +37,8 @@
   {
    "id": "0102-veil-gate13",
    "since": "2027-01-02T17:49:39Z",
-   "stage": "pictures",
-   "done": 13,
+   "stage": "shaders",
+   "done": 27,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -53,9 +53,30 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-83",
+   "since": "2027-01-02T17:51:07Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
+  {
+   "id": "0102-camera-under7",
+   "kind": "pictures",
+   "total": 46,
+   "pictures": 46,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-closeout-uneven-check",
    "kind": "check",
@@ -66,12 +87,23 @@
    "needs": [
     "cpu"
    ]
+  },
+  {
+   "id": "0102-camera-under8",
+   "kind": "pictures",
+   "total": 46,
+   "pictures": 46,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-wedge-one-next3",
-   "up": 90,
+   "up": 102,
    "parts": 108,
    "worker": "mac-metal-ae13"
   },
