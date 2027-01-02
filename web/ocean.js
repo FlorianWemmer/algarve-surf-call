@@ -2525,7 +2525,9 @@ vec4 alongCrest(vec2 at,float rate){
   // White water that the lip throws up where it lands, in five thin pieces on the breaking wave's columns: a layer on the water across
   // the landing line, a little up the lip's front (row 0) and ahead to wherever its front is (last row), three sheets that stand
   // on the line, free and torn at the top, and the floor of the tube, white from the line inwards. Each is 0 thick at its edges. Size over time follows a computed landing, in D and sqrt(D/g).
+  // Where lip and water meet, seen from outside: s on the lip and on the water. The lip's edge itself dives under.
   const onSwept=`
+      const float lipMeets=.365, waterMeets=.82;
       // Place on the swept surface at s of column c, and how it runs on along the curve.
       void onSwept(int c,float s,out vec4 q,out vec4 onward){
         int R=textureSize(sweptPlaces,0).y/2;
@@ -2566,7 +2568,7 @@ vec4 alongCrest(vec2 at,float rate){
           int n=clamp(c+(i==1 ? -1 : i==2 ? 1 : 0),0,last);
           float q=position.y+(i==3 ? .02 : 0.), x=columnX(float(n),count), wide=columnX(float(n)+1.,count)-x;
           vec4 f=texelFetch(crestColumns,ivec2(n,1),0), e=texelFetch(crestColumns,ivec2(n,2),0), l=texelFetch(crestColumns,ivec2(n,4),0), at, on;
-          float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=l.x, far=0., thick=0., edge=1.;
+          float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=waterMeets, far=0., thick=0., edge=1.;
           // No two places along the line throw alike, but all throw: bursts about as wide as they are high, and single fingers in them.
           float uneven=1.+.25*uneven1(x,1.3*D,41.*f.w+7.*sheet,wide)+.25*uneven1(x,.4*D,43.*f.w+7.*sheet,wide);
           float burst=.5+.5*uneven1(x,.9*D,47.*f.w+11.*sheet,wide), finger=.5+.5*uneven1(x,.28*D,53.*f.w+13.*sheet,wide), lean=uneven1(x,.55*D,59.*f.w+17.*sheet,wide);
@@ -2575,14 +2577,19 @@ vec4 alongCrest(vec2 at,float rate){
           if(sheet<.5 || sheet>3.5){
             float front=(.05*smoothstep(0.,.05,t)+.75*(1.-exp(-t/.8))+.17*t)*uneven, back=(.10*smoothstep(0.,.1,t)+.10*smoothstep(.1,.8,t)+.30*smoothstep(.8,1.45,t)+.34*smoothstep(1.45,2.,t))*uneven;
             bool inside=sheet>3.5, lip=q<.3 && !inside;
-            if(lip) s=outlineTip();
+            if(lip) s=lipMeets;
+            else if(!inside){ // Not beyond the end of the surface: there it would be cut straight.
+              onSwept(n,s,at,on); float here=at.w; onSwept(n,.995,at,on);
+              float most=(at.w-here)/D*(.85+.15*uneven1(x,.5*D,61.*f.w,wide));
+              front=most*(1.-exp(-front/max(.05,most)));
+            }
             far=inside ? -.55*smoothstep(.3,1.5,t)*uneven*q : lip ? (q/.3-1.)*back : (q-.3)/.7*front;
             onSwept(n,s,at,on);
             vec2 from=at.zw;
             // The curve runs about 5 D per s, but turns on the spot at the lip's edge: a step there must not leap up the wave.
             for(int k=0;k<4;k++){
               s+=(far*D-(lip ? at.z-from.x : at.w-from.y))/max(2.5*D,length(on.xy));
-              s=lip ? clamp(s,.05,outlineTip()) : inside ? clamp(s,outlineTip()+.15,l.x) : clamp(s,l.x,.999);
+              s=lip ? clamp(s,.05,lipMeets) : inside ? clamp(s,.70,waterMeets) : clamp(s,waterMeets,.995);
               onSwept(n,s,at,on);
             }
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
@@ -2733,7 +2740,7 @@ vec4 alongCrest(vec2 at,float rate){
       vec3 g=fract(sin(vec3(91.7,173.3,311.9)*(position.z+position.y*7.+.37*f.w))*24634.6345);
       float up=2.05*exp(-.33*leaves)*(.45+.55*g.x), ahead=2.*exp(-leaves/.3)-.15+.5*(g.y-.5), aside=.6*(g.z-.5), rise=up*age-.5*age*age;
       if(rise<-.05) return;
-      onSwept(c,l.x,at,on);
+      onSwept(c,waterMeets,at,on);
       cut=g.xy*7.;
       vec3 p=vec3(columnX(float(c)+g.z-.5,float(last+1)),at.x+e.y,at.y)+D*vec3(aside*age,rise,ahead*age/(1.+.3*age));
       float size=fract(g.x*17.+g.y*5.);
