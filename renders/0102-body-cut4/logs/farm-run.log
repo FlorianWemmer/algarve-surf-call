@@ -1,0 +1,68 @@
+[22:26:19] 14 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-body-cut4
+[22:26:19] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:26:19] start auto-translate-0102-body-sweep-b (translate d59ebf98cada)
+[22:26:19] start auto-translate-0102-body-sweep-f (translate 9aee14b4d631)
+[22:26:21] build d59ebf98cada (origin/gpu/0102-body-sweep-b): page
+[22:26:21] build 9aee14b4d631 (origin/gpu/0102-body-sweep-f): page
+[22:26:22] auto-translate-0102-body-sweep-b: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:26:22] start many-arrifana (render d59ebf98cada)
+[22:26:22] start many-arrifana-point (render d59ebf98cada)
+[22:26:22] start many-castelejo (render d59ebf98cada)
+[22:26:22] start many-tonel (render d59ebf98cada)
+[22:26:22] auto-translate-0102-body-sweep-f: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:26:26] not yet: many-tonel lacks a shader of the guess, taken again
+[22:26:26] start even-arrifana (render 9aee14b4d631)
+[22:26:27] not yet: many-arrifana-point lacks a shader of the guess, taken again
+[22:26:27] start even-arrifana-point (render 9aee14b4d631)
+[22:26:27] not yet: many-arrifana lacks a shader of the guess, taken again
+[22:26:27] start even-castelejo (render 9aee14b4d631)
+[22:26:27] not yet: many-castelejo lacks a shader of the guess, taken again
+[22:26:27] start even-tonel (render 9aee14b4d631)
+[22:26:31] not yet: even-arrifana lacks a shader of the guess, taken again
+[22:26:31] start many-zavial-point (render d59ebf98cada)
+[22:26:31] not yet: even-arrifana-point lacks a shader of the guess, taken again
+[22:26:31] not yet: even-castelejo lacks a shader of the guess, taken again
+[22:26:32] not yet: even-tonel lacks a shader of the guess, taken again
+[22:26:37] not yet: many-zavial-point lacks a shader of the guess, taken again
+[22:26:53] auto-translate-0102-body-sweep-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:26:53] start many-zavial-point (render d59ebf98cada)
+[22:26:53] start many-castelejo (render d59ebf98cada)
+[22:26:53] start many-arrifana (render d59ebf98cada)
+[22:26:53] start many-arrifana-point (render d59ebf98cada)
+[22:26:53] start many-tonel (render d59ebf98cada)
+[22:26:53] auto-translate-0102-body-sweep-f: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:27:08] done auto-translate-0102-body-sweep-b 47.3s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:27:09] done auto-translate-0102-body-sweep-f 48s (2/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:27:15] taken many-castelejo 22.3s, counts when the translation has its 49 programs
+[22:27:15] done many-castelejo 22.3s (3/14)
+[22:27:15] d59ebf98cada: 1 pictures of the guess count
+[22:27:15] start even-tonel (render 9aee14b4d631)
+[22:27:16] taken many-arrifana-point 22.9s, counts when the translation has its 49 programs
+[22:27:16] done many-arrifana-point 22.9s (4/14)
+[22:27:16] d59ebf98cada: 1 pictures of the guess count
+[22:27:16] start even-castelejo (render 9aee14b4d631)
+[22:27:32] taken many-zavial-point 38.6s, counts when the translation has its 49 programs
+[22:27:32] done many-zavial-point 38.6s (5/14)
+[22:27:32] d59ebf98cada: 1 pictures of the guess count
+[22:27:32] start even-arrifana-point (render 9aee14b4d631)
+[22:27:38] done even-castelejo 22.4s (6/14)
+[22:27:38] start even-arrifana (render 9aee14b4d631)
+[22:27:39] taken many-arrifana 46.4s, counts when the translation has its 49 programs
+[22:27:39] done many-arrifana 46.4s (7/14)
+[22:27:39] d59ebf98cada: 1 pictures of the guess count
+[22:27:39] start many-amado (render d59ebf98cada)
+[22:27:40] taken many-tonel 47.6s, counts when the translation has its 49 programs
+[22:27:41] done many-tonel 47.6s (8/14)
+[22:27:41] d59ebf98cada: 1 pictures of the guess count
+[22:27:41] start even-zavial-point (render 9aee14b4d631)
+[22:27:54] done even-tonel 38.3s (9/14)
+[22:27:54] start even-amado (render 9aee14b4d631)
+[22:27:54] done even-arrifana-point 22.5s (10/14)
+[22:28:06] done many-amado 27.2s (11/14)
+[22:28:07] done even-zavial-point 26.6s (12/14)
+[22:28:17] done even-amado 23.4s (13/14)
+[22:28:19] done even-arrifana 40.8s (14/14)
+[22:28:28] metrics.js: 12 pictures in 6.21 s: /Users/flo/surf-gpu-work/out/0102-body-cut4/metrics.json
+[22:29:10] sheet.js: sheets in 40.7 s
+[22:29:10] films: every tenth frame kept, 36 removed
+[22:29:10] 14 of 14 ok in 171 s: /Users/flo/surf-gpu-work/out/0102-body-cut4/results.json
