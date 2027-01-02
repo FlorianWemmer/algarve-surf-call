@@ -2,71 +2,40 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:32:27Z",
- "beat": "2027-01-02T13:37:05Z",
+ "beat": "2027-01-02T13:37:40Z",
  "free_gb": 213,
- "gpu_now": 58,
- "gpu_10min": 27,
+ "gpu_now": 0,
+ "gpu_10min": 28,
  "hold": null,
  "running": [
   {
-   "id": "0102-crater-close",
-   "since": "2027-01-02T13:32:28Z",
-   "stage": "commit",
-   "done": 16,
-   "total": 16,
+   "id": "c2-check",
+   "since": "2027-01-02T13:37:21Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "000-0102-strip-film1",
-   "since": "2027-01-02T13:35:22Z",
-   "stage": "commit",
-   "done": 5,
+   "id": "0102-veil-film3",
+   "since": "2027-01-02T13:37:38Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-water-judge",
-   "since": "2027-01-02T13:35:22Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-t6",
-   "since": "2027-01-02T13:35:37Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 38,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-close2",
-   "since": "2027-01-02T13:35:37Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-striplip-3",
-   "since": "2027-01-02T13:35:57Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 6,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
+   "id": "000-0102-strip-film1",
+   "up": 0,
+   "parts": 30
+  },
+  {
    "id": "0102-wedge-one-main-fp",
-   "up": 56,
+   "up": 65,
    "parts": 96
   },
   {
@@ -260,6 +229,11 @@
    "parts": 1
   },
   {
+   "id": "0102-crater-close",
+   "up": 0,
+   "parts": 72
+  },
+  {
    "id": "0102-wedge-sand",
    "up": 0,
    "parts": 1
@@ -273,6 +247,31 @@
    "id": "0102-wedge-sand2",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-crater-close2",
+   "up": 0,
+   "parts": 36
+  },
+  {
+   "id": "0102-striplip-3",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-shade-e2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-veil-t6",
+   "up": 0,
+   "parts": 5
+  },
+  {
+   "id": "0102-sealight-water-judge",
+   "up": 0,
+   "parts": 3
   }
  ],
  "upload_trouble": null
