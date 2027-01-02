@@ -1,48 +1,55 @@
 {
- "updated": "2027-01-02T12:59:36Z",
+ "updated": "2027-01-02T13:00:10Z",
  "disk_free_gb": 170,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T12:59:36Z",
+   "beat": "2027-01-02T13:00:10Z",
    "free_gb": 170,
-   "gpu_now": 23,
-   "gpu_10min": 45,
+   "gpu_now": 8,
+   "gpu_10min": 43,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "0102-strip-first",
+   "since": "2027-01-02T13:00:07Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-q2",
+   "since": "2027-01-02T13:00:08Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-one-sheet-cut2",
+   "since": "2027-01-02T13:00:08Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [
   {
-   "id": "0102-closeout-reel5",
-   "up": 15,
-   "parts": 28,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-gate5",
-   "up": 0,
-   "parts": 14,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-wavecheck5",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-wavecheck5base",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-camera-wave3",
-   "up": 0,
+   "up": 2,
    "parts": 29,
    "worker": "mac-metal-ae13"
   },
@@ -429,7 +436,8 @@
    "result": "wavecheck, 7 cases",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "e5938f3f8f694811fa5a87e40b616a91ca7f9b87",
    "id": "0102-closeout-wavecheck5base"
   },
   {
@@ -441,7 +449,8 @@
    "result": "wavecheck, 7 cases",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "4048cdf3ba3091e46d66973f985e9692ca5ec59a",
    "id": "0102-closeout-wavecheck5"
   },
   {
@@ -453,7 +462,8 @@
    "result": "60/60 ok, JOBS 5, adapter apple/metal-3, render mean 3.6 s",
    "failed": null,
    "parts": 14,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c4739b260f9eb65deee7d363b64fe4460810daf9",
    "id": "0102-closeout-gate5"
   },
   {
@@ -465,7 +475,8 @@
    "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 37.9 s",
    "failed": null,
    "parts": 28,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "18a8dbf325a8648ea365c2bfc17f210289f526ed",
    "id": "0102-closeout-reel5"
   },
   {
