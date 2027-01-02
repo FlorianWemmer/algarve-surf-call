@@ -1,0 +1,86 @@
+{
+ "note": "Smooth: mesh and normals",
+ "defaults": {
+  "raw": "only",
+  "timeout": 400,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-cols",
+   "build": "origin/gpu/0102-smooth-cols-meas",
+   "keep": true
+  },
+  {
+   "name": "cols-zb-film",
+   "build": "origin/gpu/0102-smooth-cols-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37&bare=place",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "cols/zb-film.png",
+   "film": {
+    "frames": 52,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "strip0-zb-film",
+   "build": "origin/gpu/0102-smooth-strip0-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37&bare=place",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "strip0/zb-film.png",
+   "film": {
+    "frames": 52,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "cols-yaw",
+   "build": "origin/gpu/0102-smooth-cols-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37&bare=yaw",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "cols/yaw.png",
+   "film": {
+    "frames": 52,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "cols-even3",
+   "build": "origin/gpu/0102-smooth-cols-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37&bare=code&even=3",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "cols/even3.png",
+   "film": {
+    "frames": 52,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "cols-even6",
+   "build": "origin/gpu/0102-smooth-cols-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37&bare=code&even=6",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "cols/even6.png",
+   "film": {
+    "frames": 52,
+    "step": 33.333,
+    "keep": true
+   }
+  }
+ ]
+}
