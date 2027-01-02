@@ -2580,6 +2580,8 @@ vec4 alongCrest(vec2 at,float rate){
           float q=position.y+(i==3 ? .02 : 0.), x=lane.x+(i==1 ? -wide : i==2 ? wide : 0.);
           if(acrossAt(x)<0.){ x=lane.x; acrossAt(x); }
           vec4 crest=crestAcross(0,weightAcross), f=crestAcross(1,weightAcross), e=crestAcross(2,weightAcross), l=crestAcross(4,weightAcross), at, on;
+          // The wave's number is a seed: a whole number again after the reading between columns, or the noise jumps.
+          f.w=floor(f.w+.5);
           float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=waterMeets, far=0., thick=0., edge=1.;
           // No two places along the line throw alike, but all throw: bursts about as wide as they are high, and single fingers in them.
           float uneven=1.+.25*uneven1(x,1.3*D,41.*f.w+7.*sheet,wide)+.25*uneven1(x,.4*D,43.*f.w+7.*sheet,wide);
@@ -2606,7 +2608,7 @@ vec4 alongCrest(vec2 at,float rate){
             thick=(.04+.12*smoothstep(0.,.8,t))*(lip || inside ? .8*edge*edge : edge*(.8+.2*smoothstep(0.,.3,1.-edge)));
             edge*=.75;
             to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D*smoothstep(0.,.35,1.-edge/.75))*vec3(0.,up);
-            nearer=lip || inside ? .05 : mix(.05,.35,smoothstep(.3,.5,q));
+            nearer=inside ? .05 : lip ? mix(.05,.2,q/.3) : mix(.2,.35,smoothstep(.3,.5,q));
           } else {
             at=onSwept(s,0);
             // It leaves flat and fast and stands up within .3 of its time. The three stand apart and differ in height.
@@ -2752,6 +2754,7 @@ vec4 alongCrest(vec2 at,float rate){
       float x=columnX(position.x*float(textureSize(crestColumns,0).x-1),float(textureSize(crestColumns,0).x));
       if(acrossAt(x)<0.) return;
       vec4 crest=crestAcross(0,weightAcross), f=crestAcross(1,weightAcross), e=crestAcross(2,weightAcross), l=crestAcross(4,weightAcross);
+      f.w=floor(f.w+.5);
       float D=max(.1,f.y), leaves=1.4*position.y, age=l.y/sqrt(D/9.81)-leaves;
       if(crest.w<=.1 || age<=0. || age>4.) return;
       vec3 g=fract(sin(vec3(91.7,173.3,311.9)*(position.z+position.y*7.+.37*f.w))*24634.6345);
