@@ -1,0 +1,64 @@
+[20:27:13] 14 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-wait8
+[20:27:14] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:27:14] start tnow (translate d81339f2147e)
+[20:27:14] start twait (translate 2a013e244105)
+[20:27:15] build d81339f2147e (origin/gpu/0102-one-body-meas6): page
+[20:27:15] build 2a013e244105 (origin/gpu/0102-power-hold-meas): page
+[20:27:16] tnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:27:16] start t1-now (render d81339f2147e)
+[20:27:16] start t2-now (render d81339f2147e)
+[20:27:16] start t3-now (render d81339f2147e)
+[20:27:16] start s2-now (render d81339f2147e)
+[20:27:16] start d1-now (render d81339f2147e)
+[20:27:16] twait: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:27:28] not yet: t2-now lacks a shader of the guess, taken again
+[20:27:28] start t1-wait (render 2a013e244105)
+[20:27:28] not yet: s2-now lacks a shader of the guess, taken again
+[20:27:28] start t2-wait (render 2a013e244105)
+[20:27:29] not yet: t3-now lacks a shader of the guess, taken again
+[20:27:29] start t3-wait (render 2a013e244105)
+[20:27:29] tnow: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:27:29] not yet: t1-now lacks a shader of the guess, taken again
+[20:27:29] start t1-now (render d81339f2147e)
+[20:27:30] twait: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:27:30] not yet: d1-now lacks a shader of the guess, taken again
+[20:27:30] start d1-now (render d81339f2147e)
+[20:27:37] taken t1-wait 8.8s, counts when the translation has its 45 programs
+[20:27:37] start t3-now (render d81339f2147e)
+[20:27:37] taken t2-wait 9s, counts when the translation has its 45 programs
+[20:27:37] start s2-now (render d81339f2147e)
+[20:27:38] taken t3-wait 8.9s, counts when the translation has its 45 programs
+[20:27:38] start t2-now (render d81339f2147e)
+[20:27:38] taken t1-now 8.5s, counts when the translation has its 44 programs
+[20:27:38] start s2-wait (render 2a013e244105)
+[20:27:39] taken t3-now 2.3s, counts when the translation has its 44 programs
+[20:27:39] start d1-wait (render 2a013e244105)
+[20:27:40] taken s2-now 2.5s, counts when the translation has its 44 programs
+[20:27:40] start e1-now (render d81339f2147e)
+[20:27:40] taken d1-now 10.5s, counts when the translation has its 44 programs
+[20:27:40] start e1-wait (render 2a013e244105)
+[20:27:40] taken t2-now 2.7s, counts when the translation has its 44 programs
+[20:27:41] taken s2-wait 3.1s, counts when the translation has its 45 programs
+[20:27:42] taken d1-wait 2.7s, counts when the translation has its 45 programs
+[20:27:42] taken e1-now 2.3s, counts when the translation has its 43 programs
+[20:27:42] done tnow 27.2s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:27:42] done t1-now 8.5s (2/14)
+[20:27:42] done t3-now 2.3s (3/14)
+[20:27:42] done s2-now 2.5s (4/14)
+[20:27:42] done d1-now 10.5s (5/14)
+[20:27:42] done t2-now 2.7s (6/14)
+[20:27:42] done e1-now 2.3s (7/14)
+[20:27:42] d81339f2147e: 6 pictures of the guess count
+[20:27:42] done twait 27.2s (8/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:27:42] done t1-wait 8.8s (9/14)
+[20:27:42] done t2-wait 9s (10/14)
+[20:27:42] done t3-wait 8.9s (11/14)
+[20:27:42] done s2-wait 3.1s (12/14)
+[20:27:42] done d1-wait 2.7s (13/14)
+[20:27:42] 2a013e244105: 5 pictures of the guess count
+[20:27:43] taken e1-wait 2.2s, counts when the translation has its 44 programs
+[20:27:43] done e1-wait 2.2s (14/14)
+[20:27:43] 2a013e244105: 1 pictures of the guess count
+[20:27:43] metrics.js: 12 pictures in 0.39 s: /Users/flo/surf-gpu-work/out/0102-power-wait8/metrics.json
+[20:27:48] sheet.js: sheets in 4.8 s
+[20:27:48] 14 of 14 ok in 35 s: /Users/flo/surf-gpu-work/out/0102-power-wait8/results.json
