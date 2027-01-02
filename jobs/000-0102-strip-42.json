@@ -1,0 +1,50 @@
+{
+ "note": "Strip: lip edge, triangle at the foot, notch at Tonel, line behind the crest, bare",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "dpr": 2,
+  "size": "390x844",
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trm",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "name": "zavial-0.9",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&white=0&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.9,
+   "out": "zavial-0.9.png"
+  },
+  {
+   "name": "zavial-1.62",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&white=0&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.62,
+   "out": "zavial-1.62.png"
+  },
+  {
+   "name": "tonel-1.2",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "tonel?h=16&life=1&white=0&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "out": "tonel-1.2.png"
+  },
+  {
+   "name": "back-2.4",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&white=0&eye=back",
+   "clock": "2027-01-01T15:00",
+   "at": 2.4,
+   "out": "back-2.4.png"
+  }
+ ]
+}
