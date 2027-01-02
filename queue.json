@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:59:48Z",
+ "updated": "2027-01-02T17:00:20Z",
  "disk_free_gb": 158,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T16:59:48Z",
+   "beat": "2027-01-02T17:00:20Z",
    "free_gb": 158,
-   "gpu_now": 82,
-   "gpu_10min": 27,
+   "gpu_now": 23,
+   "gpu_10min": 34,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "000-0102-veil-time",
    "since": "2027-01-02T16:58:57Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 4,
    "total": 24,
    "large": false,
    "exclusive": true,
