@@ -1371,7 +1371,7 @@ const sources = () => `<summary>Sources${icon('chevron-down', 20)}</summary><div
 let updateOcean, sea, sceneOpen = false, sceneGone = '', unloading = false;
 addEventListener('pagehide', () => unloading = true); addEventListener('pageshow', () => unloading = false);
 const graphics = async () => {
-  const [{prepare, createRenderer}, {createSurf}, {createSea}] = await Promise.all([import('./gpu/renderer.js'), import('./gpu/surf.js'), import('./gpu/sea.js'), import('./gpu/lip.js')]), kit = await prepare('gpu/', 'BUILD_ID');
+  const [{prepare, createRenderer}, {createSurf}, {createSea}, {createOutline}] = await Promise.all([import('./gpu/renderer.js'), import('./gpu/surf.js'), import('./gpu/sea.js'), import('./gpu/outline.js'), import('./gpu/lip.js')]), kit = await prepare('gpu/', 'BUILD_ID');
   if (!kit) throw new Error('This browser has no WebGPU');
   // A phone may take the graphics card away in the background: open the page again. A crash or a second loss within two minutes would only come back
   kit.device.lost.then(e => {
@@ -1384,7 +1384,7 @@ const graphics = async () => {
   });
   const {profile} = new URLSearchParams(location.search).has('profile') ? await import('./gpu/profile.js') : {};
   return (T, canvas) => {
-    const renderer = Object.assign(createRenderer(T, canvas, kit), {simulate: createSurf, windSea: createSea});
+    const renderer = Object.assign(createRenderer(T, canvas, kit), {simulate: createSurf, windSea: createSea, outline: createOutline});
     profile?.(renderer);
     return renderer;
   };
