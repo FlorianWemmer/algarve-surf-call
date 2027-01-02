@@ -9,7 +9,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Running (1)
 
-- **000-0-1-0041-rise-early** 27 of 28, pictures, since 00:55, mac-metal-ae13
+- **000-0-1-0041-rise-early** 28 of 28, shaders, since 00:55, mac-metal-ae13
 
 ## Waiting (0), in order
 

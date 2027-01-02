@@ -2,7 +2,7 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T01:14:20Z",
+ "beat": "2027-01-02T01:14:53Z",
  "free_gb": 126,
  "gpu_now": 0,
  "gpu_10min": 10,
@@ -11,8 +11,8 @@
   {
    "id": "000-0-1-0041-rise-early",
    "since": "2027-01-02T00:55:23Z",
-   "stage": "pictures",
-   "done": 27,
+   "stage": "shaders",
+   "done": 28,
    "total": 28,
    "large": false,
    "exclusive": false
