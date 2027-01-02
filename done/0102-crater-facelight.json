@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T12:00:03Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 145,
+ "ok": 6,
+ "total": 6,
+ "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s; check: gpu/0102-crater-facelight ok",
+ "failed": null,
+ "parts": 6,
+ "uploaded": false
+}
