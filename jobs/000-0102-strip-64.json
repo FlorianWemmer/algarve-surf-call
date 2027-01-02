@@ -1,0 +1,43 @@
+{
+ "note": "Strip: the patch without my share in the material",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tc",
+   "build": "origin/gpu/0102-one-strip-inc",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-inc",
+   "name": "inc",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "inc.png"
+  },
+  {
+   "type": "translate",
+   "name": "td",
+   "build": "origin/gpu/0102-one-strip-ind",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-ind",
+   "name": "ind",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "ind.png"
+  }
+ ]
+}
