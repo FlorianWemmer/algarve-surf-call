@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:31:07Z",
- "free_gb": 164,
- "gpu_now": 34,
- "gpu_10min": 21,
+ "beat": "2027-01-02T16:31:41Z",
+ "free_gb": 163,
+ "gpu_now": 55,
+ "gpu_10min": 24,
  "hold": null,
  "running": [
   {
@@ -21,25 +21,16 @@
    "id": "0102-white-flicker1",
    "since": "2027-01-02T16:28:12Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 16,
    "total": 27,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-side",
-   "since": "2027-01-02T16:28:12Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-sealight-meia1",
    "since": "2027-01-02T16:28:12Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "shaders",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -48,8 +39,17 @@
    "id": "0102-crater-after191",
    "since": "2027-01-02T16:29:09Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 5,
    "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-smooth-foot1",
+   "since": "2027-01-02T16:31:31Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 15,
    "large": false,
    "exclusive": false
   }
@@ -57,7 +57,7 @@
  "uploading": [
   {
    "id": "0102-closeout-meet",
-   "up": 29,
+   "up": 38,
    "parts": 49
   },
   {
@@ -559,6 +559,11 @@
    "id": "0102-veil-mp3",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-closeout-side",
+   "up": 0,
+   "parts": 18
   },
   {
    "id": "c2-check",

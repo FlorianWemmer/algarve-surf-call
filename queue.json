@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:31:07Z",
- "disk_free_gb": 164,
+ "updated": "2027-01-02T16:31:41Z",
+ "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:31:07Z",
-   "free_gb": 164,
-   "gpu_now": 34,
-   "gpu_10min": 21,
+   "beat": "2027-01-02T16:31:41Z",
+   "free_gb": 163,
+   "gpu_now": 55,
+   "gpu_10min": 24,
    "hold": null
   }
  ],
@@ -28,18 +28,8 @@
    "id": "0102-white-flicker1",
    "since": "2027-01-02T16:28:12Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 16,
    "total": 27,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-side",
-   "since": "2027-01-02T16:28:12Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,8 +37,8 @@
   {
    "id": "0102-sealight-meia1",
    "since": "2027-01-02T16:28:12Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "shaders",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -58,8 +48,18 @@
    "id": "0102-crater-after191",
    "since": "2027-01-02T16:29:09Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 5,
    "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-smooth-foot1",
+   "since": "2027-01-02T16:31:31Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 15,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -67,18 +67,18 @@
  ],
  "waiting": [
   {
-   "id": "0102-smooth-foot1",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
+   "id": "0102-one-white-check6",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
    "large": false,
    "exclusive": false,
    "needs": [
-    "metal"
+    "cpu"
    ]
   },
   {
-   "id": "0102-one-white-check6",
+   "id": "0102-closeout-side-check",
    "kind": "check",
    "total": 0,
    "pictures": 0,
@@ -120,23 +120,12 @@
    "needs": [
     "metal"
    ]
-  },
-  {
-   "id": "0102-closeout-side-check",
-   "kind": "check",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-closeout-meet",
-   "up": 29,
+   "up": 38,
    "parts": 49,
    "worker": "mac-metal-ae13"
   },
@@ -741,6 +730,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-closeout-side",
+   "up": 0,
+   "parts": 18,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -748,6 +743,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T16:31:19Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 187,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 17.1 s",
+   "failed": null,
+   "parts": 18,
+   "uploaded": false,
+   "id": "0102-closeout-side"
+  },
   {
    "at": "2027-01-02T16:29:48Z",
    "worker": "mac-metal-ae13",
@@ -1226,19 +1233,6 @@
    "parts": 21,
    "uploaded": false,
    "id": "0102-smooth-next1"
-  },
-  {
-   "at": "2027-01-02T16:00:24Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 180,
-   "ok": 3,
-   "total": 6,
-   "result": "3/6 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 1,
-   "uploaded": true,
-   "commit": "f229159cf8df21bfd3c6ae555688299f25423416",
-   "id": "000-0102-strip-45"
   }
  ]
 }
