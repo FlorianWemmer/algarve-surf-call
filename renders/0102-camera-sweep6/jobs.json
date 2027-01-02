@@ -1,0 +1,107 @@
+{
+ "note": "Riders and the drawn lip on the new wave before boards passed it as one body",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "keep": true,
+   "name": "auto-translate-0102-camera-bench-a"
+  },
+  {
+   "name": "new-arrifana",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 170,
+    "step": 40
+   },
+   "out": "s/old-arrifana.png"
+  },
+  {
+   "name": "new-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana-point?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 170,
+    "step": 40
+   },
+   "out": "s/old-arrifana-point.png"
+  },
+  {
+   "name": "new-castelejo",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "castelejo?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 170,
+    "step": 40
+   },
+   "out": "s/old-castelejo.png"
+  },
+  {
+   "name": "new-tonel",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 170,
+    "step": 40
+   },
+   "out": "s/old-tonel.png"
+  },
+  {
+   "name": "new-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&sweep=3600",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 170,
+    "step": 40
+   },
+   "out": "s/old-zavial-point.png"
+  },
+  {
+   "name": "new-amado",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "amado?h=16&sweep=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 170,
+    "step": 40
+   },
+   "out": "s/old-amado.png"
+  }
+ ]
+}

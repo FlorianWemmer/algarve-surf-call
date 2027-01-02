@@ -1,0 +1,2 @@
+110 pictures (27 MB) are on the machine that made them, in out/0102-camera-sweep6, and not on this branch: GitHub's size quota.
+`farm.py send 0102-camera-sweep6` there sends them up, as does "upload": true in a job file.
