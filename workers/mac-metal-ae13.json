@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:29:02Z",
+ "beat": "2027-01-02T17:29:38Z",
  "free_gb": 154,
- "gpu_now": 26,
+ "gpu_now": 4,
  "gpu_10min": 35,
  "hold": null,
  "running": [
@@ -18,29 +18,11 @@
    "exclusive": false
   },
   {
-   "id": "000-0102-strip-71",
-   "since": "2027-01-02T17:27:42Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-power-strips5",
    "since": "2027-01-02T17:28:03Z",
-   "stage": "pictures",
-   "done": 6,
+   "stage": "shaders",
+   "done": 14,
    "total": 14,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-lobe",
-   "since": "2027-01-02T17:28:03Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 5,
    "large": false,
    "exclusive": false
   },
@@ -48,46 +30,39 @@
    "id": "000-0102-white-sheets2",
    "since": "2027-01-02T17:28:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-sealight-glow5",
+   "since": "2027-01-02T17:29:10Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 27,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-front7",
+   "since": "2027-01-02T17:29:25Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 9,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-sealight-glow",
-   "up": 0,
-   "parts": 2
-  },
-  {
-   "id": "000-0102-white-sheets1",
-   "up": 0,
-   "parts": 4
-  },
-  {
-   "id": "0102-smooth-where1",
-   "up": 36,
-   "parts": 39
-  },
-  {
-   "id": "0102-one-white-check3",
+   "id": "000-0102-strip-71",
    "up": 0,
    "parts": 1
   },
   {
-   "id": "0102-sealight-face-gate2",
-   "up": 0,
-   "parts": 7
-  },
-  {
-   "id": "0102-sealight-blink2",
-   "up": 0,
-   "parts": 7
-  },
-  {
    "id": "0102-sealight-cut-gate",
-   "up": 0,
+   "up": 3,
    "parts": 7
   },
   {
@@ -589,6 +564,11 @@
    "id": "0102-veil-front6",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-closeout-lobe",
+   "up": 0,
+   "parts": 7
   },
   {
    "id": "c2-check",
