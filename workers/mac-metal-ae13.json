@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:41:38Z",
- "free_gb": 183,
- "gpu_now": 97,
+ "beat": "2027-01-02T12:42:16Z",
+ "free_gb": 182,
+ "gpu_now": 39,
  "gpu_10min": 57,
  "hold": null,
  "running": [
   {
    "id": "0102-camera-wave3",
    "since": "2027-01-02T12:38:59Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 24,
    "total": 24,
    "large": false,
@@ -21,7 +21,7 @@
    "id": "0102-camera-wave4",
    "since": "2027-01-02T12:39:02Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 20,
    "total": 20,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-critic-air",
    "since": "2027-01-02T12:39:54Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -39,28 +39,13 @@
    "id": "0102-critic-home",
    "since": "2027-01-02T12:39:54Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 17,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "0102-critic-front",
-   "up": 49,
-   "parts": 53
-  },
-  {
-   "id": "0102-crater-own",
-   "up": 0,
-   "parts": 2
-  },
-  {
-   "id": "0102-foam-edge-mask",
-   "up": 0,
-   "parts": 1
-  },
   {
    "id": "0102-critic-side",
    "up": 0,

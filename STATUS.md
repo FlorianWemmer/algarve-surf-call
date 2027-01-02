@@ -1,18 +1,18 @@
 # Render farm
 
-Written 2027-01-02 12:41 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 12:42 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:41 | 183 GB | 97 %, 57 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:42 | 182 GB | 39 %, 57 % | working |
 
 ## Running (4)
 
-- **0102-camera-wave3** 24 of 24, pictures, since 12:38, mac-metal-ae13
-- **0102-camera-wave4** 16 of 20, pictures, since 12:39, mac-metal-ae13
-- **0102-critic-air** 0 of 18, pictures, since 12:39, mac-metal-ae13
-- **0102-critic-home** 0 of 17, pictures, since 12:39, mac-metal-ae13
+- **0102-camera-wave3** 24 of 24, commit, since 12:38, mac-metal-ae13
+- **0102-camera-wave4** 20 of 20, pictures, since 12:39, mac-metal-ae13
+- **0102-critic-air** 4 of 18, pictures, since 12:39, mac-metal-ae13
+- **0102-critic-home** 3 of 17, pictures, since 12:39, mac-metal-ae13
 
 ## Waiting (6), in order
 
@@ -25,9 +25,6 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-critic-front: 49 of 53 parts
-- 0102-crater-own: 0 of 2 parts
-- 0102-foam-edge-mask: 0 of 1 parts
 - 0102-critic-side: 0 of 58 parts
 - 0102-camera-wave2: 0 of 14 parts
 - 0102-foam-edge-gate3: 0 of 8 parts
