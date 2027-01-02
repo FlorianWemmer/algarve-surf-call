@@ -1,0 +1,47 @@
+{
+ "note": "The mirrored wall as the share of ripples that see it",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t30"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t30",
+   "keep": true
+  },
+  {
+   "name": "arr-t0",
+   "route": "arrifana?h=11&life=1&eye=side&trial=0",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t0.png"
+  },
+  {
+   "name": "arr-t150",
+   "route": "arrifana?h=11&life=1&eye=side&trial=150",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t150.png"
+  },
+  {
+   "name": "cor-t0",
+   "route": "cordoama?h=9&life=1&eye=side&trial=0",
+   "clock": "2026-12-31T09:00",
+   "at": -0.2,
+   "out": "cor/t0.png"
+  },
+  {
+   "name": "cor-t150",
+   "route": "cordoama?h=9&life=1&eye=side&trial=150",
+   "clock": "2026-12-31T09:00",
+   "at": -0.2,
+   "out": "cor/t150.png"
+  }
+ ]
+}
