@@ -10978,6 +10978,14 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         simplified(true);
         renderer.scope('waves');
         surf.update(beach.spot.id);
+        if (S.life && open && /say=1/.test(location.hash) && uniforms.clock.value>1136.96 && uniforms.clock.value!==S.saidAt) { S.saidAt=uniforms.clock.value; S.saidN=(S.saidN??-1)+1; const tag='abcdefghijklmnopqrstuvwxyz'[S.saidN%26].repeat(4)+'LANE';
+          const L=uniforms.lanes.value.flatMap(v=>v.toArray()), K=64, n=sea.geometry.columns+1, across=u=>{ const s=Math.min(1,Math.max(0,.5+.5*u))*K, i=Math.min(K-1,Math.floor(s)), f=s-i, g=1-f; return g*g*(1+2*f)*L[2*i]+f*f*(1+2*g)*L[2*i+2]+f*g*(g*L[2*i+1]-f*L[2*i+3]); };
+          renderer.read(maps.parts[6][1],maps.columns,(d,row)=>{ const e=Float32Array.from(d), out=[];
+            const E=(r,k,x)=>{ const c=maps.columns, t=x/110; let v=Math.sign(t)*Math.min(1,Math.abs(t)); for(let q=0;q<12;q++) v-=(v*(.5+.5*v*v)-t)/(.5+1.5*v*v); const col=Math.round((v+1)/2*(c-1)); return col<0 || col>=c ? 0 : e[row*r+4*col+k]; };
+            const all=[];
+            for (let c=0;c<n;c++) { const x=across(2*c/(n-1)-1); all.push([c,x,Math.abs(x)<110 && E(2,3,x)>0 ? E(0,3,x) : 0]); }
+            all.forEach(([c,x,w])=>{ if (x>-10 && x<10) out.push([x.toFixed(1),w>0 ? w.toFixed(2)+'/'+E(1,0,x).toFixed(1) : '-'].join('/')); });
+            console.warn(tag+'qz'[0].repeat(3)+' '+uniforms.clock.value.toFixed(2)+' '+out.join(' ')); }); }
         if (S.life && open && /ends=1/.test(location.hash)) { const all=S.ends ??= {}, done=()=>{ if (all.said) return; if (!all.e||!all.s||!all.d) return; const [e,er]=all.e, [q,qr]=all.s, [t,tr]=all.d, R=maps.parts[8][1].height/2, said=all.said=true, f=v=>+(+v).toFixed(2);
             console.warn('ENDS eye '+camera.position.toArray().map(f));
             let line=[]; for (let c=0;c<maps.columns;c++) { const E=(r,k)=>e[er*r+4*c+k], Q=(r,k)=>q[qr*r+4*c+k]; if (!(E(2,3)>0)) { line.push('-'); if (line.length>=7) { console.warn('ENDS '+String(c).padStart(4,'0')+' '+line.join(' | ')); line=[]; } continue; }
