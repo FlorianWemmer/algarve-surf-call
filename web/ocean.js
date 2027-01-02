@@ -2109,7 +2109,7 @@ function breaker(T,wide,outline,fine) {
   shape.setIndex(new T.BufferAttribute(new Uint32Array(index),1));
   // body and rim: all but those rows, and only those. They share its numbers.
   const split=index.length-12*beside*wide;
-  [shape.body,shape.rim]=[[0,split],[split,index.length-split]].map(range=>{
+  [shape.body,shape.rim]=[[split,index.length-split],[0,split]].map(range=>{
     const part=new T.BufferGeometry();
     for (const name of ['position','spacing']) part.setAttribute(name,shape.attributes[name]);
     part.setIndex(shape.index);
