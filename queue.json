@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:46:36Z",
- "disk_free_gb": 130,
+ "updated": "2027-01-02T00:47:10Z",
+ "disk_free_gb": 132,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:46:36Z",
-   "free_gb": 130,
-   "gpu_now": 27,
-   "gpu_10min": 60,
+   "beat": "2027-01-02T00:47:10Z",
+   "free_gb": 132,
+   "gpu_now": 0,
+   "gpu_10min": 57,
    "hold": null
   }
  ],
@@ -27,7 +27,7 @@
   {
    "id": "000-0-1-0048-foamlook-k",
    "since": "2027-01-02T00:38:14Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 130,
    "total": 130,
    "large": true,
@@ -57,7 +57,7 @@
   {
    "id": "000-0045-aerial-split",
    "since": "2027-01-02T00:41:55Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 49,
    "total": 49,
    "large": false,
@@ -67,8 +67,8 @@
   {
    "id": "000-0-0-004308-xl-sea-face-chop4",
    "since": "2027-01-02T00:45:40Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -121,6 +121,17 @@
    ]
   },
   {
+   "id": "000-0-1-0052-foamlook-c4",
+   "kind": "pictures",
+   "total": 64,
+   "pictures": 62,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "000-0053-aerial-foot",
    "kind": "pictures",
    "total": 120,
@@ -135,7 +146,7 @@
  "uploading": [
   {
    "id": "000-2237-cinema-film-m2235",
-   "up": 20,
+   "up": 43,
    "parts": 78,
    "worker": "mac-metal-ae13"
   }
