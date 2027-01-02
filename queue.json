@@ -1,58 +1,66 @@
 {
- "updated": "2027-01-02T18:49:23Z",
+ "updated": "2027-01-02T18:49:27Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
-   "since": "2027-01-02T18:35:58Z",
-   "beat": "2027-01-02T18:49:23Z",
+   "since": "2027-01-02T18:49:25Z",
+   "beat": "2027-01-02T18:49:27Z",
    "free_gb": 168,
-   "gpu_now": 0,
-   "gpu_10min": 23,
-   "hold": "stopped"
+   "gpu_now": null,
+   "gpu_10min": null,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "000-0102-strip-109",
-   "kind": "pictures",
+   "since": "2027-01-02T18:49:27Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 6,
-   "pictures": 4,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "000-sealight-shade3",
-   "kind": "pictures",
+   "since": "2027-01-02T18:49:27Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 22,
-   "pictures": 20,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-crater-dark1",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-camera-under13",
-   "kind": "pictures",
+   "since": "2027-01-02T18:49:27Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 5,
-   "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-dark1",
+   "since": "2027-01-02T18:49:27Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
+  {
+   "id": "0102-curve-foot1",
+   "kind": "pictures",
+   "total": 11,
+   "pictures": 9,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -71,32 +79,21 @@
    ]
   },
   {
-   "id": "0102-veil-ends1",
-   "kind": "pictures",
-   "total": 16,
-   "pictures": 16,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-curve-foot1",
-   "kind": "pictures",
-   "total": 11,
-   "pictures": 9,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "0102-strip-108",
    "kind": "pictures",
    "total": 10,
    "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-veil-ends1",
+   "kind": "pictures",
+   "total": 16,
+   "pictures": 16,
    "large": false,
    "exclusive": false,
    "needs": [
