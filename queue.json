@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T00:36:49Z",
+ "updated": "2027-01-02T00:37:21Z",
  "disk_free_gb": 122,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:36:49Z",
+   "beat": "2027-01-02T00:37:21Z",
    "free_gb": 122,
-   "gpu_now": 52,
+   "gpu_now": 36,
    "gpu_10min": 65,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "000-0-1-0025-field-rhythm",
    "since": "2027-01-02T00:24:43Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 78,
    "total": 78,
    "large": true,
@@ -47,7 +47,7 @@
   {
    "id": "000-0-1-0040-critic-mid",
    "since": "2027-01-02T00:33:25Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 3,
    "total": 3,
    "large": false,
@@ -68,7 +68,7 @@
    "id": "000-2335-peel-sections-gate",
    "since": "2027-01-02T00:35:58Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 31,
    "total": 66,
    "large": true,
    "exclusive": false,
@@ -76,6 +76,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0-1-0006-tube-slabdbg5",
+   "kind": "pictures",
+   "total": 1,
+   "pictures": 1,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "000-2338-aerial-v2-gate",
    "kind": "pictures",
