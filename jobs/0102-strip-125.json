@@ -1,0 +1,140 @@
+{
+ "note": "Strip: does a limit on the age per metre of crest cure the corner in the tube",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tnow",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "thold",
+   "build": "origin/gpu/0102-one-strip-age-hold",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tbring",
+   "build": "origin/gpu/0102-one-strip-age-bring",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "hide": "riders,people,heap,spray",
+   "name": "now-side-1",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 1.5,
+   "out": "now-side-1.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "hide": "riders,people,heap,spray",
+   "name": "now-side-2",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 2.08,
+   "out": "now-side-2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "hide": "riders,people,heap,spray",
+   "name": "now-tube-2",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "zavial-point?h=15&life=1&eye=tube",
+   "at": 2.08,
+   "out": "now-tube-2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "hide": "riders,people,heap,spray",
+   "name": "hold-side-1",
+   "build": "origin/gpu/0102-one-strip-age-hold",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 1.5,
+   "out": "hold-side-1.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "hide": "riders,people,heap,spray",
+   "name": "hold-side-2",
+   "build": "origin/gpu/0102-one-strip-age-hold",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 2.08,
+   "out": "hold-side-2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "hide": "riders,people,heap,spray",
+   "name": "hold-tube-2",
+   "build": "origin/gpu/0102-one-strip-age-hold",
+   "route": "zavial-point?h=15&life=1&eye=tube",
+   "at": 2.08,
+   "out": "hold-tube-2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "hide": "riders,people,heap,spray",
+   "name": "bring-side-1",
+   "build": "origin/gpu/0102-one-strip-age-bring",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 1.5,
+   "out": "bring-side-1.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "hide": "riders,people,heap,spray",
+   "name": "bring-side-2",
+   "build": "origin/gpu/0102-one-strip-age-bring",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 2.08,
+   "out": "bring-side-2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "hide": "riders,people,heap,spray",
+   "name": "bring-tube-2",
+   "build": "origin/gpu/0102-one-strip-age-bring",
+   "route": "zavial-point?h=15&life=1&eye=tube",
+   "at": 2.08,
+   "out": "bring-tube-2.png"
+  }
+ ]
+}
