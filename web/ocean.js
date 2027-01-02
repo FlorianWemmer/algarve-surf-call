@@ -9440,7 +9440,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       // The first wave breaks when the picture has faded in.
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
-      tuneResolution(ms-previous);
+      if (!S.held) tuneResolution(ms-previous);
       animate(dt);
       const take=cinema.on ? cinema.step(dt) : null;
       if (take) view=seenBy(take);
@@ -9826,8 +9826,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       shots.set(key,shot={look:found.look,...found.shot});
     }
     const x=shot.x+lateral, z=shot.z+29-offset, c=Math.cos(bearing), s=Math.sin(bearing);
-    return {x:place.x+c*x-s*z,z:place.z+s*x+c*z,r:Math.hypot(shot.axis,shot.height),yaw:shot.look.turn-bearing,
-            pitch:Math.atan2(shot.height,shot.axis),shift:S.mode==='still' ? shot.shift : .5,key,home:true};
+    return {x:place.x+c*x-s*z,z:place.z+s*x+c*z,r:Math.hypot(shot.axis,shot.height)*(S.pose?.[1] ?? 1),yaw:shot.look.turn-bearing,
+            pitch:S.pose?.[0] ?? Math.atan2(shot.height,shot.axis),shift:S.mode==='still' ? shot.shift : .5,key,home:true};
   }
   $('toCoast').onclick = () => { if (S.overview) resetCamera(); else showRegion(); };
   function resetCamera() {
