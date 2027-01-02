@@ -5,27 +5,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:13 | 162 GB | 71 %, 43 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:13 | 161 GB | 44 %, 42 % | working |
 
-## Running (6)
+## Running (5)
 
-- **0102-wedge-one-white3-fr** 12 of 12, commit, since 16:07, mac-metal-ae13
-- **0102-wedge-one-main3-fr** 12 of 12, commit, since 16:07, mac-metal-ae13
-- **0102-smooth-next2** 12 of 12, pictures, since 16:10, mac-metal-ae13
-- **0102-crater-crumble3** 17 of 17, pictures, since 16:10, mac-metal-ae13
-- **0102-veil-t10** 15 of 17, pictures, since 16:10, mac-metal-ae13
-- **0102-veil-real8** 0 of 5, pictures, since 16:13, mac-metal-ae13
+- **0102-crater-crumble3** 17 of 17, checks, since 16:10, mac-metal-ae13
+- **0102-veil-real8** 5 of 5, commit, since 16:13, mac-metal-ae13
+- **0102-strip-50** 11 of 14, pictures, since 16:13, mac-metal-ae13
+- **0102-crater-holes3** 0 of 16, pictures, since 16:13, mac-metal-ae13
+- **0102-wedge-rims-next3** 0 of 12, pictures, since 16:13, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (0), in order
 
-1. 0102-strip-50: 12 pictures
-2. 0102-crater-holes3: 15 pictures
+Nothing.
 
 ## Pictures going up
 
-- 000-0102-white-wet1: 0 of 22 parts
-- 000-0102-strip-49: 0 of 1 parts
-- 0102-striplip-15: 2 of 14 parts
+- 0102-striplip-15: 3 of 14 parts
 - 0102-strip-holes4: 0 of 9 parts
 - 0102-smooth-step2: 0 of 30 parts
 - 0102-sealight-lichen-gate: 0 of 7 parts
@@ -113,19 +109,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-smooth-next1: 0 of 21 parts
 - 0102-crater-loud3: 0 of 4 parts
 - 0102-sealight-face-final: 0 of 2 parts
+- 0102-wedge-one-main3-fr: 0 of 82 parts
+- 0102-wedge-one-white3-fr: 0 of 82 parts
+- 0102-smooth-next2: 0 of 25 parts
+- 0102-veil-t10: 0 of 2 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0102-strip-49 | 01-02 16:13 | 96 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | not yet |
-| 000-0102-white-wet1 | 01-02 16:13 | 2 min | 57/57 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | not yet |
+| 0102-smooth-next2 | 01-02 16:13 | 3 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 8.9 s | not yet |
+| 0102-veil-t10 | 01-02 16:13 | 3 min | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | not yet |
+| 0102-wedge-one-white3-fr | 01-02 16:13 | 5 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 17.6 s | not yet |
+| 0102-wedge-one-main3-fr | 01-02 16:13 | 5 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 18.2 s | not yet |
+| 000-0102-strip-49 | 01-02 16:13 | 96 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | yes |
+| 000-0102-white-wet1 | 01-02 16:13 | 2 min | 57/57 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | yes |
 | 0102-strip-48 | 01-02 16:11 | 0 s | withdrawn before it started | not yet |
 | 000-0102-strip-47 | 01-02 16:10 | 41 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 16.9 s | yes |
 | 0102-crater-loud3 | 01-02 16:10 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 14.3 s | not yet |
 | 0102-sealight-face-final | 01-02 16:10 | 2 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s; check: gpu/0102-sealight-face ok | not yet |
-| 000-0102-strip-46 | 01-02 16:08 | 50 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 13.8 s | yes |
-| 000-0102-white-time2 | 01-02 16:07 | 7 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 17.7 s | yes |
-| 000-0102-white-gate9 | 01-02 16:00 | 62 s | 73/73 ok, JOBS 5, adapter apple/metal-3, render mean 3.4 s | yes |
-| 0102-smooth-next1 | 01-02 16:00 | 6 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s; check: gpu/0102-smooth-bend-next ok | not yet |
