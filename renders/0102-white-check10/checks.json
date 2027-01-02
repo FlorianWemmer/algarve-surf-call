@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-white-runs-through",
+   "commit": "3f4398dc2da37ebfa7edc7b97312b2aa82d6d9c7",
+   "translated": true,
+   "shaders_commit": "722b3b5bbcf657fb1639025d1370f2ad57cb8639",
+   "programs": 61,
+   "compile_check": {
+    "ok": true,
+    "seconds": 51.7,
+    "log": "logs/compile_check-0102-white-runs-through.log",
+    "said": "All 5 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 73.9,
+    "log": "logs/ocean_check-0102-white-runs-through.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}

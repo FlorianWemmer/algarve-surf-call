@@ -1,0 +1,88 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T21:16:34.580Z",
+ "finished": "2027-01-02T21:17:05.536Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98"
+ },
+ "builds": {
+  "3f4398dc2da37ebfa7edc7b97312b2aa82d6d9c7": {
+   "sha": "3f4398dc2da37ebfa7edc7b97312b2aa82d6d9c7",
+   "names": [
+    "origin/gpu/0102-white-runs-through"
+   ],
+   "dir": "research/lab/render/cache/wt/3f4398dc2da3",
+   "base": null,
+   "build_s": null,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "auto-translate-0102-white-runs-through",
+   "type": "translate",
+   "build": "origin/gpu/0102-white-runs-through",
+   "sha": "3f4398dc2da37ebfa7edc7b97312b2aa82d6d9c7",
+   "out": "auto-translate-0102-white-runs-through.json",
+   "ok": true,
+   "seconds": 29.2,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "auto-translate-0102-white-runs-through.json"
+   ],
+   "sha256": "8c8b78c90287b278fac8c3871aaaeae2ebb06b1b29ac75d61e910d14a5b7d1ff",
+   "committed_sha256": "5074d09a0b0ff2a5b12e3ab584e2389b1373e9cbf47040a6992395feda984af7",
+   "same_as_commit": false,
+   "source": "bd473002fc00c487",
+   "committed_source": "34f099d3307a42f1",
+   "programs": 61,
+   "added": 4,
+   "removed": 4,
+   "kept": false,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to"
+   ],
+   "tail": [
+    "61 programs, 1118 parts, 1001 KB"
+   ],
+   "wall_s": 30.9,
+   "waited_s": 0
+  }
+ ]
+}
