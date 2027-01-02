@@ -1,0 +1,149 @@
+{
+ "note": "Crater: which shading term paints the dark strip at the barrel's foot, one switch at a time, Zavial phone AT 0.7 to 1.45",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-normal",
+   "build": "origin/gpu/0102-crater-sw-normal",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-terms",
+   "build": "origin/gpu/0102-crater-sw-terms",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-plain",
+   "build": "origin/gpu/0102-crater-sw-plain",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-dark",
+   "build": "origin/gpu/0102-crater-sw-dark",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-walled",
+   "build": "origin/gpu/0102-crater-sw-walled",
+   "keep": true
+  },
+  {
+   "build": "5b8040f5c595efb88c27fa23a6aa98c500b818b4",
+   "name": "sw-main",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 22,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "out": "main/zavial-phone.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-sw-normal",
+   "name": "sw-normal",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 22,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "out": "normal/zavial-phone.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-sw-terms",
+   "name": "sw-terms",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 22,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "out": "terms/zavial-phone.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-sw-plain",
+   "name": "sw-plain",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 22,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "out": "plain/zavial-phone.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-sw-dark",
+   "name": "sw-dark",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 22,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "out": "dark/zavial-phone.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-sw-walled",
+   "name": "sw-walled",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 22,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "out": "walled/zavial-phone.png"
+  }
+ ]
+}
