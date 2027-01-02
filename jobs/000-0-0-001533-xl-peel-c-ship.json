@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/peel-c-ship): 6a686357",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-peel-c-ship", "keep": true}
+ ]
+}
