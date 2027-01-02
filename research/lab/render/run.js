@@ -262,10 +262,10 @@ process.on('exit',()=>{ for (const b of browsers) if (!b.ended) b.kill(); for (c
 for (const x of ['SIGTERM','SIGINT','SIGHUP']) process.on(x,()=>{ say('stopped by '+x); process.exit(143); });
 async function render(j,s,b,guess) {
   const base=j.base||env.BASE||await page(s);
-  const png=path.join(OUT,j.out), stem=png.replace(/\.png$/,''), raw=stem+'.raw.png', only=j.raw==='only' || !!j.film && !j.raw, log=path.join(OUT,'logs',j.name.replace(/\//g,'_')+'.log'); fs.mkdirSync(path.dirname(png),{recursive:true});
+  const png=path.join(OUT,j.out), stem=png.replace(/\.png$/,''), raws=[stem+'.raw.webp',stem+'.raw.png'], only=j.raw==='only' || !!j.film && !j.raw, log=path.join(OUT,'logs',j.name.replace(/\//g,'_')+'.log'); fs.mkdirSync(path.dirname(png),{recursive:true});
   if (j.film?.frames && !j.timeout && !env.TIMEOUT && C.GPU) j.timeout=C.DEFAULTS.timeout+j.film.frames;      // a film of 600 frames took 50 s, and over 180 s beside eight others
   const limit=(+(j.timeout||env.TIMEOUT)||C.DEFAULTS.timeout)+(C.GPU ? 90 : 180), warnings=[];
-  let scene=null, r=null;
+  let scene=null, r=null; for (const f of raws) fs.rmSync(f,{force:true});      // of an earlier try
   if (b) {
     const start=Date.now(), shot=Object.fromEntries(SHOT.filter(k=>j[k]!=null && j[k]!==false && j[k]!=='').map(k=>[k,j[k]===true ? 1 : j[k]]));
     if (env.TIMEOUT && !j.timeout) shot.timeout=+env.TIMEOUT;
@@ -282,7 +282,7 @@ async function render(j,s,b,guess) {
     scene=lastJson(r.out)||{};
   }
   const film=j.film && exists(stem+'.film') ? fs.readdirSync(stem+'.film').filter(f=>/\.(png|webp)$/.test(f)).sort().map(f=>path.join(stem+'.film',f)) : [];
-  const files=[png,raw,...film].filter(exists).map(f=>path.relative(OUT,f));
+  const raw=raws.find(exists)||raws[1], files=[png,raw,...film].filter(exists).map(f=>path.relative(OUT,f));
   if (scene.nowgsl?.length) warnings.push(`No WGSL: ${scene.nowgsl.length} message(s); translate this build (type "translate")`);
   if (C.GPU && scene.software===true) warnings.push('GPU=1 but the page got a software adapter: check GPU_ARGS / --probe');
   if (/^the fallback/.test(scene.font||'')) warnings.push('without the web font: '+scene.font);
@@ -388,14 +388,6 @@ async function afterwards(name,args,log,limit,behind=true) {
   const release=await S.take('after',AFTER_SLOTS,PRIO);
   try { return await run('node',[path.join(KIT,name),...args],{cwd:ROOT,env:AFTER,behind},path.join(OUT,'logs',log),limit); } finally { release(); }
 }
-// A raw picture is packed as soon as it counts, beside the next ones; lossless.js takes what is listed in ahead.json and still the same file.
-const ahead=[]; let packer=null;
-function packAhead(r) {
-  if (env.PACK!=='whole' || DRY || !r.ok || r.film || r.type==='translate') return;
-  for (const f of r.files||[]) if (f.endsWith('.raw.png')) { const png=path.join(OUT,f), st=fs.statSync(png); packer ??= require('./metrics.js').pool(2,path.join(KIT,'lossless.js'));
-    ahead.push(packer.run('pack',{png,base:null,delta:false}).then(p=>p.error ? null : [f,{...p,file:path.relative(OUT,p.file),size:st.size,time:st.mtimeMs}])); }
-}
-async function packedAhead() { const l=(await Promise.all(ahead)).filter(Boolean); if (packer) await packer.close(); if (l.length) fs.writeFileSync(path.join(OUT,'ahead.json'),JSON.stringify(Object.fromEntries(l))); }
 async function numbers() {
   const made=results.jobs.filter(r=>r.type==='render' && r.ok); if (!made.length || DRY || env.METRICS==='0') return;
   const step=async(name,...args)=>{ const r=await afterwards(name,args,name.replace('.js','.log'),limit,false);
@@ -504,7 +496,7 @@ async function main() {
   const record=(j,r,start,wall)=>{
     const {i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,film,out}=j;
     results.jobs.push({i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,film,out,...r,wall_s:+wall.toFixed(1),waited_s:+((start-t0)/1000).toFixed(1)});
-    done++; packAhead(r);
+    done++;
     say(`${r.ok ? 'done' : 'FAILED'} ${j.name} ${r.seconds ?? ''}s (${done}/${jobs.length})${r.error ? ': '+r.error : ''}${r.warnings?.length ? ' ['+r.warnings.join('; ')+']' : ''}`);
     save();
   };
@@ -547,10 +539,11 @@ async function main() {
   pump=changed;
   await Promise.all([translations(),...Array.from({length:Math.min(JOBS,Math.max(1,jobs.filter(renders).length))},lane)]);
   await Promise.all([...browsers].map(b=>b.gone));                 // their warm cache goes back first
-  save(); await after(); await packedAhead();
+  save(); await after();
   results.finished=new Date().toISOString(); save();
-  // pack renames the raw pictures in results.json; png writes what stays PNG again, smaller, under the same name.
-  if (!DRY && results.jobs.some(r=>r.type==='render' && r.ok)) for (const [what,...more] of [PACK && ['pack',...PACK==='delta' ? ['--delta'] : []],env.SHRINK!=='0' && ['png']].filter(Boolean)) {
+  const made=e=>results.jobs.some(r=>(r.files||[]).some(f=>e.test(f)) || r.type==='lab');
+  // pack is for what the page could not pack itself (webp.js), and for --delta. It renames the raw pictures in results.json; png writes what stays PNG again, smaller, under the same name.
+  if (!DRY && results.jobs.some(r=>r.type==='render' && r.ok)) for (const [what,...more] of [PACK && made(/\.raw\.png$|\.film\/.*\.png$/) && ['pack',...PACK==='delta' ? ['--delta'] : []],env.SHRINK!=='0' && made(/\.png$/) && ['png']].filter(Boolean)) {
     const r=await afterwards('lossless.js',[what,OUT,...more],`lossless-${what}.log`,1200), said=r.out.trim().split('\n')[0];
     if (r.code!==0 || !/^0 pictures/.test(said)) say(`lossless.js: ${r.code===0 ? said : 'FAILED, the PNGs stay, see logs/lossless-'+what+'.log'}`); }
   for (const s of builds.values()) s.server?.close();

@@ -6,13 +6,13 @@
 // In dir afterwards: every tenth frame and the last ("keep": all), no-surf.png and no-water.png, and sums.json with sums.f32:
 // per pixel the summed first and second differences of L*, the lowest and the highest, added up in the same parts and the same
 // order as metrics.js does from files, with its tables, so the numbers are the same to the last digit. Env PACK: frames as
-// Chrome's lossless WebP (half the PNG), each decoded again and compared with what was drawn; otherwise, or if one differs, PNG.
+// lossless WebP (webp.js, half the PNG), each decoded again and compared with what was drawn; otherwise, or if one differs, PNG.
 const fs=require('fs'), path=require('path'), M=require('./metrics.js');
 
 function PAGE({n,size,keep,webp,tables}) {
   const real=(b)=>new Float64Array(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer), [F,YR,YG,YB]=tables.map(real);
   let w=0, h=0, count=0, a=null, b=null, part=null, all=null, error=null, open=[]; const by=[];
-  const b64=u=>{ if (u.toBase64) return u.toBase64(); let s=''; for (let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s); };
+  const b64=window.__b64;
   function step(t,c) {                       // the differences that end at frame t; c is the frame after it
     const px=w*h; if ((t-1)%size===0) part={first:new Float32Array(px),second:new Float32Array(px),lo:Float32Array.from(a),hi:Float32Array.from(a)};
     const {first,second,lo,hi}=part; let s=0;
@@ -28,11 +28,8 @@ function PAGE({n,size,keep,webp,tables}) {
     if (i>1) step(i-1,c); a=b; b=c; if (i===n-1) step(i,null);
   }
   async function write(name,px,w,h,packed) {
-    const c=new OffscreenCanvas(w,h), x=c.getContext('2d'); x.putImageData(new ImageData(px,w,h),0,0);
-    if (packed) { const f=await c.convertToBlob({type:'image/webp',quality:1}), i=await createImageBitmap(f,{colorSpaceConversion:'none',premultiplyAlpha:'none'});
-      const t=new OffscreenCanvas(w,h).getContext('2d',{willReadFrequently:true}); t.drawImage(i,0,0); i.close();
-      const A=new Uint32Array(px.buffer), B=new Uint32Array(t.getImageData(0,0,w,h).data.buffer); let same=f.type==='image/webp' && A.length===B.length; for (let k=0;same && k<A.length;k++) if (A[k]!==B[k]) same=false;
-      if (same) return window.__frame(name+'.webp',b64(new Uint8Array(await f.arrayBuffer()))); }
+    const f=packed && await window.__packed(px,w,h); if (f) return window.__frame(name+'.webp',b64(f));
+    const c=new OffscreenCanvas(w,h); c.getContext('2d').putImageData(new ImageData(px,w,h),0,0);
     return window.__frame(name+'.png',b64(new Uint8Array(await (await c.convertToBlob({type:'image/png'})).arrayBuffer())));
   }
   window.__film={
@@ -55,6 +52,7 @@ async function into(page,dir,{frames,keep}) {
     if (name==='sums') return fs.writeFileSync(path.join(dir,'sums.json'),d);
     if (/^(first|second|lo|hi)$/.test(name)) return fs.appendFileSync(path.join(dir,'sums.f32'),Buffer.from(d,'base64'));
     if (/^[\w-]+\.(png|webp)$/.test(name)) fs.writeFileSync(path.join(dir,name),Buffer.from(d,'base64')); });
+  await page.addInitScript(require('./webp.js').PAGE);
   await page.addInitScript(PAGE,{n:frames,size:M.filmPart(frames),keep:!!keep,webp:!!process.env.PACK && process.env.PACK!=='0',tables:M.lightnessTables.map(t=>Buffer.from(t.buffer,t.byteOffset,t.byteLength).toString('base64'))});
 }
 module.exports={into};

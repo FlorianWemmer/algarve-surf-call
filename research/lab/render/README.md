@@ -17,6 +17,7 @@ warm, and a close frame of the breaking wave (1280x720, six drawn frames) takes 
 | `font.js` | the page's web font, the same in every picture |
 | `translate.py`, `../gpu/collect.py` | the branch's own `wgsl.py` without its fixed waits. Only the text of GLSL edited: put together from the last walk, no browser, 1 to 5 s plus slangc for the changed stages. JavaScript edited: the walk, about 20 s on a calm Mac, 50 s on a busy one; the pictures begin before that, with a guess |
 | `film.js` | measures a film's frames in the page while it runs and packs the ones that stay; `metrics.js` takes its sums |
+| `webp.js` | lossless WebP made in the page, 0.03 to 0.05 s for a frame of 780x1288 (Chrome's encoder: 0.3 s, same size); each file is decoded again and compared before it counts. A film that keeps its 40 frames: 11 processor seconds, was 26 |
 | `checkout.js` | a new checkout as an APFS clone of its neighbour: a few MB instead of 64 to 90 |
 | `../farm/farm.py` | the Mac's queue. `farm.py submit jobs.json --wait` starts a file on that machine within a second |
 | `../farm/quick_*.js`, `wave_all.js` | the same checks as the branch's own, side by side and without repeating what has not changed |
@@ -111,7 +112,7 @@ GPU=1 node run.js jobs/round2.json
 | `frames` | drawn frames after the opening before the picture | 0 |
 | `step` | ms the page sees between drawn frames | 16.7 |
 | `hide` | parts not drawn: `sky,land,sea,lip,heap,spray,riders,people` | none |
-| `raw` | `true`: also `<out>.raw.png`, the canvas alone without the page's overlays. `"only"`: nothing but that one, the quickest | false |
+| `raw` | `true`: also `<out>.raw.webp` (`.raw.png` without packing), the canvas alone without the page's overlays. `"only"`: nothing but that one, the quickest | false |
 | `exclusive` | taken after all others and alone, as `trace` and `draws` are, for times nothing else disturbs | false |
 | `out` | file under OUT | `<name>.png` |
 | `name`, `full`, `dpr`, `timeout`, `cold`, `trace`, `draws` | label; whole page; pixel ratio; seconds; no warm cache; GPU time per pass; per draw | |
@@ -188,7 +189,7 @@ in fewer than about 0.1% of the pixels as none, or take the picture again.
 ## Results
 
 Everything goes to `OUT` (default `research/lab/render/out/<UTC time>/`, not in git):
-- the PNGs at their `out` paths (`.raw.png` next to them with `raw`), translated `shaders.json` files, lab folders;
+- the PNGs at their `out` paths (`.raw.webp` or `.raw.png` next to them with `raw`), translated `shaders.json` files, lab folders;
 - `logs/`: one log per job and per page build;
 - `jobs.json`: the job list as given;
 - `results.json`, written after every job:

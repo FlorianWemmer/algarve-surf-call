@@ -12,7 +12,7 @@
 //        AT      seconds from the break of the set's biggest wave (patches.js): opens there with the scene clock frozen
 //        ZOOM    x,y,dblclicks,wheels: close in on that point of the canvas as a person would, as the scene opens
 //        HIDE    parts not drawn: sky,land,sea,lip,heap,spray,riders,people (patches.js)
-//        RAW=1   also <out>.raw.png (the canvas pixels alone); RAW=only nothing but that one, no picture of the page
+//        RAW=1   also <out>.raw.png (the canvas pixels alone; PACK=whole: <out>.raw.webp, webp.js); RAW=only nothing but that one, no picture of the page
 //        FILM    {"frames":60,"step":33}: also <out>.film/000.png ... , a run of frames after the picture (see 6 below)
 //        FULL=1  the whole page, DPR (default 1)
 //        FONT=net  the web font from the network, as until 1 Jan 2027 (font.js)
@@ -116,7 +116,8 @@ async function picture(ctx,o,warm) {
  await p.addInitScript(()=>{ try { localStorage.clear(); sessionStorage.clear(); localStorage.setItem('surf-profile',JSON.stringify({level:'advanced'})); } catch(_) {} });
  // The page's clock: Lisbon time (WET in winter, WEST from April to October).
  const {when}=o, target=new Date(when+':00'+(when.slice(5,7)>'03'&&when.slice(5,7)<'11'?'+01:00':'+00:00')).getTime();
- await p.addInitScript(o=>{window.__opt=o},{film:o.film,hide,frames:o.frames,step:o.step,trace:on(o.trace),zoom:o.zoom,steady:o.steady,target,patience:C.GPU ? 60000 : 600000});
+ const pack=on(o.raw) && env.PACK==='whole'; if (pack) await p.addInitScript(require('./webp.js').PAGE);
+ await p.addInitScript(o=>{window.__opt=o},{pack,only:o.raw==='only',film:o.film,hide,frames:o.frames,step:o.step,trace:on(o.trace),zoom:o.zoom,steady:o.steady,target,patience:C.GPU ? 60000 : 600000});
  await p.addInitScript(CLOCK);
  await p.addInitScript(C.ADAPTER);
  await p.addInitScript(PASSES);
@@ -139,7 +140,8 @@ async function picture(ctx,o,warm) {
    const shot=await p.evaluate(()=>window.__taken);
    if (!shot) built=false; else {
      ms=shot.ms;
-     if (on(o.raw)) fs.writeFileSync(out.replace(/\.png$/,'')+'.raw.png',Buffer.from(shot.png.split(',')[1],'base64'));
+     const stem=out.replace(/\.png$/,'')+'.raw.'; for (const e of ['png','webp']) fs.rmSync(stem+e,{force:true});
+     if (on(o.raw)) fs.writeFileSync(stem+(shot.webp ? 'webp' : 'png'),Buffer.from(shot.webp||shot.png.split(',')[1],'base64'));
      if (!only) { await p.evaluate(async url=>{const i=new (window.__Image||Image)();i.src=url;await i.decode();const c=document.getElementById('ocean');c.style.background=`url(${url}) 0 0/100% 100%`;},shot.png);
        await p.waitForTimeout(C.GPU ? 500 : 1500); }
    }
@@ -282,8 +284,8 @@ function OFFSCREEN() {
     const px=new Uint8ClampedArray(w*h*4);
     for (let y=0;y<h;y++) for (let x=0;x<w;x++) { const s=y*bpr+x*4, q=(y*w+x)*4; px[q]=src[s+(bgra?2:0)]; px[q+1]=src[s+1]; px[q+2]=src[s+(bgra?0:2)]; px[q+3]=255; }
     buf.unmap(); buf.destroy();
-    const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').putImageData(new ImageData(px,w,h),0,0);
-    const shot={png:c.toDataURL('image/png'),ms:await ms,width:w,height:h}; if (!opt.film) window.__taken=shot; return shot;
+    const f=opt.pack && await window.__packed(px,w,h), c=document.createElement('canvas'); if (!f || !opt.only) { c.width=w; c.height=h; c.getContext('2d').putImageData(new ImageData(px,w,h),0,0); }
+    const shot={webp:f ? window.__b64(f) : null,png:f && opt.only ? null : c.toDataURL('image/png'),ms:await ms,width:w,height:h}; if (!opt.film) window.__taken=shot; return shot;
   }
   // The picture, then the film: one frame after every frame that drew. The next waits until film.js has measured this one.
   function film() {

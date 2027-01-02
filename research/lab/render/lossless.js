@@ -68,10 +68,7 @@ async function pack(out,{delta=false,keep=false,jobs=M.WORKERS}={}) {
   const t0=performance.now(), rel=f=>path.relative(out,f), list=M.pictures(out).filter(p=>p.ok && p.file), base=M.bases(list), todo=[];
   list.forEach((p,i)=>{ if (p.file.endsWith('.raw.png')) todo.push({png:p.file,base:base[i]?.file.endsWith('.raw.png') ? base[i].file : null,delta});
     if (p.film && fs.existsSync(p.film)) for (const f of fs.readdirSync(p.film).filter(f=>f.endsWith('.png'))) todo.push({png:path.join(p.film,f)}); });
-  // What run.js packed while the pictures were made: the PNG is still that file, its WebP is there.
-  const early=path.join(out,'ahead.json'); let ahead={}; try { ahead=JSON.parse(fs.readFileSync(early,'utf8')); } catch(_) {}
-  const made=({png})=>{ const a=ahead[rel(png)]; try { const s=fs.statSync(png); return a && !delta && s.size===a.size && s.mtimeMs===a.time && fs.statSync(path.join(out,a.file)).size===a.bytes ? {...a,file:path.join(out,a.file)} : null; } catch(_) { return null; } };
-  const P=M.pool(Math.max(1,jobs),__filename), res=await Promise.all(todo.map(t=>made(t)||P.run('pack',t))); P.close(); fs.rmSync(early,{force:true});
+  const P=M.pool(Math.max(1,jobs),__filename), res=await Promise.all(todo.map(t=>P.run('pack',t))); P.close();
   const good=todo.map((t,i)=>[t,res[i]]).filter(([,r])=>!r.error), bad=todo.map((t,i)=>[t,res[i]]).filter(([,r])=>r.error), sum=k=>good.reduce((a,[,r])=>a+r[k],0);
   const files={}; for (const [t,r] of good) files[rel(t.png)]={file:rel(r.file),base:r.base ? rel(r.base) : null,pixels:r.pixels,bytes:r.bytes,png:r.before};
   const old=path.join(out,'lossless.json'); let before={}; try { before=JSON.parse(fs.readFileSync(old,'utf8')).files; } catch(_) {}
