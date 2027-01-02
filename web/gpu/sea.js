@@ -1,17 +1,20 @@
-// The wind sea as a spectrum. Four square patches of water, from 187 m down to 2.3 m across,
-// each the sum of 65,536 waves that travel at their own speed, added up by a Fourier transform
-// in every frame. Size and direction follow the forecast wind of the hour. The swell is not in
-// here: the breaking wave comes from the forecast directly (unfolded() in web/ocean.js).
+// The wind sea as a spectrum. Four square patches of water, from 187 m down to 2.3 m across, each the sum of 65,536
+// waves that travel at their own speed, added up by a Fourier transform in every frame. Size and direction follow the
+// forecast wind of the hour. The swell is not in here (unfolded() in web/ocean.js).
 //
-// The spectrum is Phillips' equilibrium range with the peak of a sea that has grown for a while
-// (Hasselmann et al. 1973), and the short waves of Elfouhaily et al. (1997) on top. Together
-// their slopes reach 80 to 90% of what Cox and Munk (1954) measured from the glitter of the sun
-// from 3 to 12 m/s of wind; without the short waves it was 70% at 5 m/s and 37% at 12. The shader
-// adds the rest to the roughness. A little sea from outside the bay is left on a calm day.
+// The peak is that of a sea that has grown for a while (Hasselmann et al. 1973), with the short waves of Elfouhaily et al.
+// (1997) on top. Together their slopes reach 80 to 90% of what Cox and Munk (1954) measured from the glitter of the sun;
+// the shader adds the rest to the roughness.
 
 export const PATCHES=[187,43,9.7,2.3];
 
-const code=n=>`
+export const HASH=`
+fn hash(n:u32)->u32{
+  var x=n*747796405u+2891336453u;
+  x=((x>>((x>>28u)+4u))^x)*277803737u;
+  return (x>>22u)^x;
+}`;
+const code=n=>HASH+`
 struct Wind{to:vec2f,speed:f32,clock:f32};
 @group(0) @binding(0) var<uniform> wind:Wind;
 @group(0) @binding(1) var<storage,read_write> waves:array<vec4f>;
@@ -19,11 +22,6 @@ struct Wind{to:vec2f,speed:f32,clock:f32};
 @group(0) @binding(3) var heights:texture_storage_2d_array<rgba16float,write>;
 const N=${n}u; const BITS=${Math.log2(n)}u; const TAU=6.28318530718;
 const LENGTH=vec4f(${PATCHES.map(l=>l.toFixed(1)).join()});
-fn hash(n:u32)->u32{
-  var x=n*747796405u+2891336453u;
-  x=((x>>((x>>28u)+4u))^x)*277803737u;
-  return (x>>22u)^x;
-}
 // Two independent numbers with a normal distribution for each wave.
 fn chance(q:vec2i,patch_:u32)->vec2f{
   let a=hash(u32(q.x+1024)+hash(u32(q.y+1024)+hash(patch_*9176u+14u))); let b=hash(a);
@@ -44,10 +42,8 @@ fn energy(k:vec2f)->f32{
   let swell=normalize(vec2f(.35,1.)); let onward=dot(way,swell);
   // Even glassy water is never a mirror. Its last ripples run every way.
   let left=(.0030*exp(-1.25*pow(.55/s,2.))*exp(-pow(s/9.,1.5))*(.25+.75*max(0.,onward))*1.6+.0021*smoothstep(3.,20.,s)*exp(-pow(s/150.,2.)))/TAU;
-  // Short gravity and capillary waves, under half a metre. The wind raises them at once, more
-  // than in proportion, and they carry most of the slopes that Cox and Munk measured: the
-  // saturation range of Elfouhaily et al. (1997, eq. 41 to 44 and 57), with the friction
-  // velocity of Wu's (1982) drag. Nearly the same every way. Heights do not change.
+  // Short gravity and capillary waves, under half a metre: the saturation range of Elfouhaily et al. (1997, eq. 41 to 44
+  // and 57), with the friction velocity of Wu's (1982) drag. They carry most of the slopes, nearly the same every way.
   let friction=max(.001,wind.speed*sqrt((.8+.065*u)*1e-3));
   let ruled=.01*select(1.+3.*log(friction/.23),1.+log(friction/.23),friction<=.23);
   let speed=sqrt(9.81/s+7.4e-5*s);
@@ -109,8 +105,8 @@ fn keep(p:vec2u,patch_:u32,v:vec4f){
   transform(j);
   keep(vec2u(g.x,2u*j),g.z,line[2u*j]); keep(vec2u(g.x,2u*j+1u),g.z,line[2u*j+1u]);
 }`;
-// Each level averages four cells of the one above. For the squared slope that keeps the
-// roughness which a distant pixel can no longer resolve.
+// Each level averages four cells of the one above. For the squared slope that keeps the roughness which a distant pixel
+// can no longer resolve.
 const SHRINK=`
 @group(0) @binding(0) var above:texture_2d_array<f32>;
 @group(0) @binding(1) var below:texture_storage_2d_array<rgba16float,write>;
@@ -121,44 +117,33 @@ const SHRINK=`
 }`;
 
 export function createSea(T,renderer,{uniforms,fine}) {
-  const {device}=renderer, queue=device.queue, n=fine ? 256 : 128, levels=1+Math.log2(n), U=GPUBufferUsage, X=GPUTextureUsage;
+  const {device,layout,group,shader,compute}=renderer, n=fine ? 256 : 128, levels=1+Math.log2(n), U=GPUBufferUsage, X=GPUTextureUsage;
   const wind=device.createBuffer({size:16,usage:U.UNIFORM|U.COPY_DST}), waves=device.createBuffer({size:16*4*n*n,usage:U.STORAGE});
-  const make=layers=>device.createTexture({size:[n,n,layers],format:'rgba16float',mipLevelCount:levels,usage:X.STORAGE_BINDING|X.TEXTURE_BINDING});
-  const slopes=make(4), heights=make(2), store=(t,level)=>t.createView({dimension:'2d-array',baseMipLevel:level,mipLevelCount:1});
-  for (const [name,gpu] of [['seaSlope',slopes],['seaHeight',heights]]) {
-    const t=new T.Texture();
-    Object.assign(t,{isSimulated:true,wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,magFilter:T.LinearFilter,minFilter:T.LinearMipmapLinearFilter,anisotropy:fine ? 8 : 4});
-    renderer.adopt(t,gpu,'2d-array');
-    uniforms[name].value=t;
-  }
-  const view=GPUShaderStage.COMPUTE, wet={access:'write-only',format:'rgba16float',viewDimension:'2d-array'};
-  const layout=device.createBindGroupLayout({entries:[{binding:0,visibility:view,buffer:{type:'uniform'}},{binding:1,visibility:view,buffer:{type:'storage'}},
-    {binding:2,visibility:view,storageTexture:wet},{binding:3,visibility:view,storageTexture:wet}]});
-  const module=device.createShaderModule({code:code(n)}), pipes=['evolve','rows','columns'].map(entryPoint=>renderer.compute({layout:device.createPipelineLayout({bindGroupLayouts:[layout]}),compute:{module,entryPoint}}));
-  const group=device.createBindGroup({layout,entries:[{binding:0,resource:{buffer:wind}},{binding:1,resource:{buffer:waves}},{binding:2,resource:store(slopes,0)},{binding:3,resource:store(heights,0)}]});
-  // Its own layout, so that it too is made in the background (renderer.compute).
-  const halving=device.createBindGroupLayout({entries:[{binding:0,visibility:view,texture:{sampleType:'unfilterable-float',viewDimension:'2d-array'}},{binding:1,visibility:view,storageTexture:wet}]});
-  const shrink=renderer.compute({layout:device.createPipelineLayout({bindGroupLayouts:[halving]}),compute:{module:device.createShaderModule({code:SHRINK}),entryPoint:'shrink'}});
-  const steps=[];
-  for (const [t,layers] of [[slopes,4],[heights,2]]) for (let i=1;i<levels;i++)
-    steps.push([device.createBindGroup({layout:halving,entries:[{binding:0,resource:store(t,i-1)},{binding:1,resource:store(t,i)}]}),Math.max(1,n>>i>>3),layers]);
+  const wrapping={wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,magFilter:T.LinearFilter,minFilter:T.LinearMipmapLinearFilter,anisotropy:fine ? 8 : 4};
+  const [slopes,heights]=[['seaSlope',4],['seaHeight',2]].map(([name,layers])=>{
+    const gpu=device.createTexture({size:[n,n,layers],format:'rgba16float',mipLevelCount:levels,usage:X.STORAGE_BINDING|X.TEXTURE_BINDING});
+    uniforms[name].value=renderer.adopt(gpu,wrapping,'2d-array');
+    return gpu;
+  });
+  const level=(t,baseMipLevel)=>t.createView({dimension:'2d-array',baseMipLevel,mipLevelCount:1});
+  const sums=layout('usgg'), module=shader(code(n)), [evolve,rows,columns]=['evolve','rows','columns'].map(entry=>compute(module,entry,sums));
+  const all=group(sums,wind,waves,level(slopes,0),level(heights,0));
+  const halving=layout('ag'), shrink=compute(shader(SHRINK),'shrink',halving);
+  const steps=[slopes,heights].flatMap(t=>Array.from({length:levels-1},(_,i)=>[group(halving,level(t,i),level(t,i+1)),Math.max(1,n>>i>>4),t.depthOrArrayLayers]));
+  const now=new Float32Array(4);
   let last=null;
   return {update() {
-    const v=uniforms.windVelocity.value, speed=Math.hypot(v.x,v.y), clock=uniforms.clock.value, key=[v.x,v.y,clock].join();
-    if (key===last) return;
-    last=key;
-    queue.writeBuffer(wind,0,new Float32Array([speed>.05 ? v.x/speed : 0,speed>.05 ? v.y/speed : 1,speed,clock]));
-    const encoder=device.createCommandEncoder(), pass=encoder.beginComputePass();
-    pass.setBindGroup(0,group);
-    pass.setPipeline(pipes[0].gpu);
-    pass.dispatchWorkgroups(n/8,n/8,4);
-    pass.setPipeline(pipes[1].gpu);
-    pass.dispatchWorkgroups(n,1,4);
-    pass.setPipeline(pipes[2].gpu);
-    pass.dispatchWorkgroups(n,1,4);
-    pass.setPipeline(shrink.gpu);
-    for (const [g,size,layers] of steps) { pass.setBindGroup(0,g); pass.dispatchWorkgroups(size,size,layers); }
+    const {x,y}=uniforms.windVelocity.value, clock=uniforms.clock.value, speed=Math.hypot(x,y);
+    if (last?.x===x && last.y===y && last.clock===clock) return;
+    last={x,y,clock};
+    now.set(speed>.05 ? [x/speed,y/speed,speed,clock] : [0,1,speed,clock]);
+    renderer.send(wind,now);
+    const pass=renderer.recording().beginComputePass();
+    const run=({gpu},bound,...size)=>{ pass.setPipeline(gpu); pass.setBindGroup(0,bound); pass.dispatchWorkgroups(...size); };
+    run(evolve,all,n/8,n/8,4);
+    run(rows,all,n,1,4);
+    run(columns,all,n,1,4);
+    for (const [bound,size,layers] of steps) run(shrink,bound,size,size,layers);
     pass.end();
-    queue.submit([encoder.finish()]);
   }};
 }

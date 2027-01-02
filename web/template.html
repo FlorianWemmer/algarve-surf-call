@@ -13,11 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<!-- Each build asks for its own 3D files (engine/build.py). Browsers keep a file for ten minutes: a new page with the shaders of the last one had no 3D view. -->
-<script type="importmap">{"imports":{"./gpu/renderer.js":"./gpu/renderer.js?v=GPU_VERSION","./gpu/surf.js":"./gpu/surf.js?v=GPU_VERSION","./gpu/sea.js":"./gpu/sea.js?v=GPU_VERSION","./gpu/lip.js":"./gpu/lip.js?v=GPU_VERSION"}}</script>
-<script>/* The 3D view's code and shaders start loading while the page itself still arrives (not where the 3D view waits for a tap: data saver, 2G) */
-{const c=navigator.connection;if(navigator.gpu&&!(c?.saveData||/2g/.test(c?.effectiveType||'')))for(const[rel,href,as]of[['modulepreload','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js'],['modulepreload','gpu/renderer.js'],['modulepreload','gpu/surf.js'],['modulepreload','gpu/sea.js'],['modulepreload','gpu/lip.js'],['preload','gpu/shaders.json','fetch']])document.head.append(Object.assign(document.createElement('link'),{rel,href:href+(href.startsWith('gpu/')?'?v=GPU_VERSION':''),crossOrigin:'anonymous'},as?{as}:{}));}
-</script>
+<!-- Browsers keep a file for ten minutes: each build asks for its own (engine/build.py) -->
+<script type="importmap">/*IMPORTS*/</script>
 <style>
 /*CSS*/
 </style>
@@ -41,13 +38,12 @@
    <div id="card" class="glass"><nav id="days" aria-label="Day"></nav><div id="hour"></div></div>
   </div>
  </section>
- <aside id="side" aria-label="All beaches" hidden></aside>
- <section id="who" aria-labelledby="whoTitle" hidden></section>
  <section id="home" hidden>
   <div id="plan"></div>
   <div id="daynote"></div>
   <div id="ranking"></div>
  </section>
+ <section id="who" aria-labelledby="whoTitle" hidden></section>
  <article id="beach" hidden></article>
  <section id="log" hidden></section>
 </main>
@@ -85,13 +81,8 @@
 /*RECOMMEND*/
 /*APP*/
 /*SWELL*/
-/*SHORE*/
-/*SURFER*/
-/*CINEMA*/
-/*OCEAN*/
 start();
 }
 </script>
-<script id="survey" type="application/json">/*SURVEY*/null</script>
 </body>
 </html>
