@@ -19,7 +19,9 @@ const FIRST=`
    if (copy && !copy.sends) { E.copyTextureToBuffer=function(...a) { const r=window.__lab?.renderer; if (r?.flush && r.recording?.()!==this) r.flush(); return copy.apply(this,a); }; E.copyTextureToBuffer.sends=true; } }
 `;
 module.exports=function lipAtLab(body){
-  const hook='function bestWave() {', reveal='uniforms.clock.value=opens-(moving ? .5 : 0);';
+  // A plain function, or since 2 Jan 2027 a generator, as patches.js.
+  const hooks=['function bestWave() {','function* bestWave() {'], hook=hooks.find(k=>body.includes(k)) ?? hooks[1];
+  const reveal='uniforms.clock.value=opens-(moving ? .5 : 0);';
   // The clock's tick, with or without the film's pace (main since 1 Jan 2027 multiplies by cinema.pace), as patches.js.
   const ticks=['if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += Math.min(.12,(ms-previous)/1000);',
     'if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);'];

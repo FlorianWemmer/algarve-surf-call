@@ -7,7 +7,9 @@
 // FRAMES) does not move the wave on. The picture is at wave*P+2+AT exactly. Prints a LIPAT line with the wave it chose.
 // (Was lip/probe/lipat-patch.js + lipat-freeze.js of the critique rounds.)
 function lipAt(body) {
-  const hook='function bestWave() {', reveal='uniforms.clock.value=opens-(moving ? .5 : 0);';
+  // The search for the opening moment: a plain function, or since 2 Jan 2027 a generator. What is put in returns at once in both.
+  const hooks=['function bestWave() {','function* bestWave() {'], hook=hooks.find(k=>body.includes(k)) ?? hooks[1];
+  const reveal='uniforms.clock.value=opens-(moving ? .5 : 0);';
   // The clock's tick, with or without the film's pace (main since 1 Jan 2027 multiplies by cinema.pace).
   const ticks=['if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += Math.min(.12,(ms-previous)/1000);',
     'if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);'];

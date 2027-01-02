@@ -16,7 +16,7 @@ runs or reads is part of the name it is kept under.
 A beach that never reports, a page that gives up on its 3D view, or a beach that was not visited is an error, never a
 shorter list. `check` compares with the old walk: python research/lab/gpu/collect.py THREE_MODULE (about 5 minutes).
 """
-import asyncio, collections, difflib, json, os, re, subprocess, sys, threading, time
+import asyncio, collections, difflib, json, os, posixpath, re, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mimetypes import guess_type
 from pathlib import Path
@@ -41,7 +41,8 @@ LIMIT = 120000
 # s for a place to report after an error of the page: a scene that throws in its drawing loop never reports (2 Jan 2027: 120 s of silence).
 THREW = 45
 # The moment to open on is searched wave by wave, a seventh of a walk. It is a time of the clock and makes no material.
-MOMENT = b"function bestWave() {"
+# A plain function, or since 2 Jan 2027 a generator.
+MOMENT = re.compile(rb"function\*? bestWave\(\) \{")
 # Pages side by side as a computer and as a phone, and the flight with the map in beaches of such a page.
 PAGES, FLIGHT = (2, 2), (4, 14)
 MODULES = ("ocean.js", "shore.js", "surfer.js", "cinema.js")
@@ -122,6 +123,19 @@ def taken_apart(web):
     return scripts, texts
 
 
+def helpers(web):
+    """The other scripts that MODULES import, and theirs: since 2 Jan 2027 gpu/outline.js, numbers for the wave without any GLSL. They stay
+    whole, and their bytes are part of the name a walk is kept under."""
+    found, todo = {}, list(MODULES)
+    while todo:
+        name = todo.pop()
+        for other in re.findall(r"""\b(?:from|import)\s*\(?\s*['"](\.{1,2}/[^'"?]+\.js)['"]""", (web / name).read_text(encoding="utf-8")):
+            other = posixpath.normpath(posixpath.join(posixpath.dirname(name), other))
+            if other not in MODULES and other not in found and (web / other).is_file():
+                found[other] = (web / other).read_bytes(); todo.append(other)
+    return found
+
+
 def composed(compositions, texts):
     """The programs of these compositions with the texts of another commit: [vertex, fragment, defines] each."""
     full = lambda s: re.sub(f"{OPEN}(\\d+){MID}{END}", lambda m: texts[int(m[1])], s)
@@ -197,7 +211,7 @@ def server(html, web, scripts=None, served=None):
                 if scripts and path[1:] in scripts:
                     body = scripts[path[1:]].encode("utf-8")
                 if path == "/ocean.js":
-                    body = body.replace(MOMENT, MOMENT + b" return uniforms.clock.value;", 1) + LOADS
+                    body = MOMENT.sub(lambda m: m[0] + b" return uniforms.clock.value;", body, count=1) + LOADS
             else:
                 code, body, kind = 204, b"", "text/plain"
             self.send_response(code)
@@ -332,7 +346,7 @@ def collect(wgsl, three, html=None, pages=None, apart=None, keep=None, early=Non
     once = {(v, f, json.dumps(d)): (v, f, d) for v, f, d in found}
     if apart:
         made = [(hollow(v), hollow(f), d) for v, f, d in once.values()]
-        scripts = {p[1:] for p in served if p.endswith(".js")}
+        scripts = {p[1:] for p in served if p.endswith(".js")} - helpers(web).keys()
         right = [list(x) for x in composed(made, apart[1])] == [[whole(v), whole(f), d] for v, f, d in once.values()]
         if looked or not right or not scripts <= set(MODULES):
             print(f"collect: compositions not kept: {'the page looked into a shader, ' + looked[0] if looked else 'they do not give the programs back' if not right else 'it also runs ' + ', '.join(sorted(scripts - set(MODULES)))}", file=sys.stderr)

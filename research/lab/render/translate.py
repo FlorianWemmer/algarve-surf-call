@@ -301,6 +301,7 @@ def main(checkout, three, slangc, check=False, only_page=False):
         # Everything the page runs or reads, but the text of its GLSL. Of the photos of the land only which there are.
         files = sorted(f for f in web.rglob("*") if f.is_file() and f.parent.name != "gpu" and f.name not in (*collect.MODULES, "index.html", "template.html"))
         name = "walks/" + sha(re.sub(r"\?v=\w+", "", html), *(x for m in collect.MODULES for x in (m, collect.hollow(parts[0][m]))), wgsl.BLIND, (KIT.parent / "gpu/collect.py").read_bytes(), Path(module).read_bytes(),
+                              *(x for n, b in sorted(collect.helpers(web).items()) for x in (n, b)),
                               *(x for f in files for x in (f.relative_to(web).as_posix(), b"" if "land" in f.parts else f.read_bytes()))) + ".json"
 
         def known():
