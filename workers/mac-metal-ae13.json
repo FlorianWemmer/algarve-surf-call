@@ -2,63 +2,36 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T14:38:07Z",
+ "beat": "2027-01-02T14:38:44Z",
  "free_gb": 195,
- "gpu_now": 20,
+ "gpu_now": 0,
  "gpu_10min": 27,
  "hold": null,
  "running": [
   {
-   "id": "0102-shade-still3",
-   "since": "2027-01-02T14:32:41Z",
-   "stage": "commit",
-   "done": 48,
-   "total": 48,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-smooth-move1",
-   "since": "2027-01-02T14:36:16Z",
-   "stage": "commit",
-   "done": 9,
+   "id": "0102-veil-calm1",
+   "since": "2027-01-02T14:38:24Z",
+   "stage": "pictures",
+   "done": 1,
    "total": 9,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-power-body3",
-   "since": "2027-01-02T14:36:49Z",
-   "stage": "pictures",
-   "done": 9,
-   "total": 13,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-gap2",
-   "since": "2027-01-02T14:36:54Z",
+   "id": "0102-striplip-11",
+   "since": "2027-01-02T14:38:24Z",
    "stage": "pictures",
    "done": 0,
-   "total": 2,
+   "total": 17,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-one-white11",
-   "since": "2027-01-02T14:37:21Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-dark2",
-   "since": "2027-01-02T14:38:00Z",
+   "id": "0102-shade-wide1",
+   "since": "2027-01-02T14:38:27Z",
    "stage": "pictures",
    "done": 0,
-   "total": 9,
+   "total": 31,
    "large": false,
    "exclusive": false
   }
@@ -66,7 +39,7 @@
  "uploading": [
   {
    "id": "0102-closeout-peel2",
-   "up": 75,
+   "up": 99,
    "parts": 122
   },
   {
@@ -295,12 +268,42 @@
    "parts": 1
   },
   {
+   "id": "0102-shade-still3",
+   "up": 0,
+   "parts": 53
+  },
+  {
+   "id": "0102-smooth-move1",
+   "up": 0,
+   "parts": 40
+  },
+  {
    "id": "0102-crater-band2",
    "up": 0,
    "parts": 1
   },
   {
    "id": "0102-crater-tally6",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-one-white11",
+   "up": 0,
+   "parts": 13
+  },
+  {
+   "id": "0102-power-body3",
+   "up": 0,
+   "parts": 2
+  },
+  {
+   "id": "0102-crater-gap2",
+   "up": 0,
+   "parts": 3
+  },
+  {
+   "id": "0102-sealight-dark2",
    "up": 0,
    "parts": 1
   },
