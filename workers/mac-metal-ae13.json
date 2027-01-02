@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:28:04Z",
- "beat": "2027-01-02T11:32:05Z",
- "free_gb": 196,
- "gpu_now": 42,
+ "beat": "2027-01-02T11:32:38Z",
+ "free_gb": 195,
+ "gpu_now": 66,
  "gpu_10min": 57,
  "hold": null,
  "running": [
@@ -29,7 +29,7 @@
   {
    "id": "0102-crater-switch",
    "since": "2027-01-02T11:30:09Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 11,
    "total": 11,
    "large": false,
@@ -39,7 +39,7 @@
    "id": "0102-sealight-through-gate",
    "since": "2027-01-02T11:31:36Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 38,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-wedge-check-onset",
-   "up": 0,
+   "up": 13,
    "parts": 44
   }
  ],
