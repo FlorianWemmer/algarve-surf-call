@@ -1,0 +1,39 @@
+{
+ "note": "Strip: single dark pixels far out, before and after",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "dpr": 1,
+  "size": "1440x900",
+  "clock": "2026-12-31T11:00"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trm",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "trg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "name": "bordeira-front",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "bordeira?h=11&life=1&hold=22,1&cam=25,3.2,10,25,0.6,-8,50",
+   "at": 4.3,
+   "out": "bordeira-front.png"
+  },
+  {
+   "name": "bordeira-gap",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "bordeira?h=11&life=1&hold=22,1&cam=25,3.2,10,25,0.6,-8,50",
+   "at": 4.3,
+   "out": "bordeira-gap.png",
+   "hide": "sky,land,heap,spray,riders,people"
+  }
+ ]
+}
