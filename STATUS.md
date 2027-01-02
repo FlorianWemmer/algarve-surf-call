@@ -1,16 +1,15 @@
 # Render farm
 
-Written 2027-01-02 18:33 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 18:34 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:33 | 150 GB | 0 %, 53 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:34 | 155 GB | 0 %, 49 % | PAUSE: update of farm.py, about two minutes |
 
-## Running (2)
+## Running (1)
 
-- **0102-smooth-cells5** checks, since 18:30, mac-metal-ae13
-- **0102-crater-preview** 12 of 12, checks, since 18:30, mac-metal-ae13
+- **0102-crater-preview** 12 of 12, commit, since 18:30, mac-metal-ae13
 
 ## Waiting (5), in order
 
@@ -129,6 +128,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-closeout-pair: 0 of 18 parts
 - 0102-camera-under11: 0 of 27 parts
 - 0102-lip-edge1: 0 of 2 parts
+- 0102-smooth-cells5: 0 of 1 parts
 - c2-check: 0 of 1 parts
 - mac-metal-ae13 cannot send: git push: fatal: '/var/empty/uploads-held-size-quota' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the r
 
@@ -136,6 +136,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-smooth-cells5 | 01-02 18:33 | 3 min | check: gpu/0102-smooth-cells ok | not yet |
 | 000-0102-strip-100 | 01-02 18:33 | 103 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.2 s | not yet |
 | 0102-lip-edge1 | 01-02 18:33 | 2 min | 15/15 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | not yet |
 | 000-0102-strip-98 | 01-02 18:33 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 13.6 s | not yet |
@@ -145,4 +146,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-veil-top1 | 01-02 18:30 | 3 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 11.8 s | not yet |
 | 0102-white-flick6 | 01-02 18:30 | 3 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 21.5 s | not yet |
 | 000-0102-strip-95 | 01-02 18:28 | 89 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 14.4 s | not yet |
-| 000-0102-white-time6 | 01-02 18:27 | 13 min | 39/39 ok, JOBS 5, adapter apple/metal-3, render mean 22.3 s | not yet |
