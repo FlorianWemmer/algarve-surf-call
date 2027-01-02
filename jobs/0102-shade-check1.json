@@ -1,0 +1,9 @@
+{
+ "note": "Soft shade: check",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-shade"
+  }
+ ]
+}

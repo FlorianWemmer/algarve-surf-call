@@ -1,0 +1,64 @@
+{
+ "note": "Soft shade, 2.4 s at real speed",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 60,
+   "step": 40,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "build": "404f2833fac6dc5d03884d4e4773e39d9d633798",
+   "name": "mine-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 1.4,
+   "out": "mine/amado.png"
+  },
+  {
+   "build": "404f2833fac6dc5d03884d4e4773e39d9d633798",
+   "name": "mine-tonel",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 1.4,
+   "out": "mine/tonel.png"
+  },
+  {
+   "build": "404f2833fac6dc5d03884d4e4773e39d9d633798",
+   "name": "mine-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 1.2,
+   "out": "mine/rocha.png"
+  },
+  {
+   "build": "404f2833fac6dc5d03884d4e4773e39d9d633798",
+   "name": "through-amado",
+   "route": "amado?h=16&life=1&eye=front&noshade=1",
+   "clock": "2026-12-31T16:30",
+   "at": 1.4,
+   "out": "through/amado.png"
+  },
+  {
+   "build": "404f2833fac6dc5d03884d4e4773e39d9d633798",
+   "name": "through-tonel",
+   "route": "tonel?h=16&life=1&eye=front&noshade=1",
+   "clock": "2026-12-31T16:30",
+   "at": 1.4,
+   "out": "through/tonel.png"
+  },
+  {
+   "build": "404f2833fac6dc5d03884d4e4773e39d9d633798",
+   "name": "through-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side&noshade=1",
+   "clock": "2026-12-31T12:00",
+   "at": 1.2,
+   "out": "through/rocha.png"
+  }
+ ]
+}
