@@ -1,0 +1,256 @@
+{
+ "note": "Rise with the early gather, rerun (shape builder): 0041 timed out on every lab cut with keep false. Rise .6/.8/1 on early-g-main, translations kept; rise .4 is 000-0-1-0018's early-g. Lab cuts only.",
+ "defaults": {
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate-early-g-rise6",
+   "build": "origin/gpu/early-g-rise6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "translate-early-g-rise8",
+   "build": "origin/gpu/early-g-rise8",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "translate-early-g-rise1",
+   "build": "origin/gpu/early-g-rise1",
+   "keep": true
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise6",
+   "name": "lab-r6-arr",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/r6/arr",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise6",
+   "name": "lab-r6-arr-x-6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/r6/arr-x-6",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3",
+    "XCUT": "-6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise6",
+   "name": "lab-r6-ama1231",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/r6/ama1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise6",
+   "name": "lab-r6-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/r6/ama1231-x8",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3",
+    "XCUT": "8",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise6",
+   "name": "lab-r6-zav0105",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/r6/zav0105",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise6",
+   "name": "lab-r6-zav0102",
+   "route": "zavial-point?h=12",
+   "clock": "2027-01-02T12:00",
+   "out": "lab/r6/zav0102",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise8",
+   "name": "lab-r8-arr",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/r8/arr",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise8",
+   "name": "lab-r8-arr-x-6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/r8/arr-x-6",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3",
+    "XCUT": "-6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise8",
+   "name": "lab-r8-ama1231",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/r8/ama1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise8",
+   "name": "lab-r8-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/r8/ama1231-x8",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3",
+    "XCUT": "8",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise8",
+   "name": "lab-r8-zav0105",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/r8/zav0105",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise8",
+   "name": "lab-r8-zav0102",
+   "route": "zavial-point?h=12",
+   "clock": "2027-01-02T12:00",
+   "out": "lab/r8/zav0102",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise1",
+   "name": "lab-r10-arr",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/r10/arr",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise1",
+   "name": "lab-r10-arr-x-6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/r10/arr-x-6",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3",
+    "XCUT": "-6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise1",
+   "name": "lab-r10-ama1231",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/r10/ama1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise1",
+   "name": "lab-r10-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/r10/ama1231-x8",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3",
+    "XCUT": "8",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise1",
+   "name": "lab-r10-zav0105",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/r10/zav0105",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-g-rise1",
+   "name": "lab-r10-zav0102",
+   "route": "zavial-point?h=12",
+   "clock": "2027-01-02T12:00",
+   "out": "lab/r10/zav0102",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.74,-0.55,-0.35,-0.25,-0.145,-0.07,0,0.15,0.3"
+   }
+  }
+ ]
+}
