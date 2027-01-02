@@ -1974,7 +1974,7 @@ uniform highp sampler2D sweptLight;` + acrossShader + breaksShader + `
 attribute vec2 spacing;
 // Metres from the steep part of a wave at which its rows lie 1.4 times as far apart as in its middle.
 uniform float gather, rowPitch;
-// x: above 0 the sea steps aside for the breaking wave, in the breaking wave -4 less its age. y: how far this place follows it. z: label along its curve in metres.
+// x: above 0 the sea steps aside for the breaking wave, in the breaking wave -4 less its age, -2.5 or later. y: how far this place follows it. z: label along its curve in metres.
 varying vec3 follows;
 varying vec3 rest;
 varying vec3 world;
@@ -2111,7 +2111,7 @@ void main() {
     bool behind=float(row)<=floor(${sweptTip}*float(here));
     int end=behind ? 0 : here-1;
     vec2 label=placeHere.zw-placeAcross(end,weightAcross).zw;
-    follows=vec3(-4.-wave.age,on,rest.z-base.z-crestHere.z+placeAcross(end+here,weightAcross).z+wave.lean*(behind ? label.x : label.y));
+    follows=vec3(-4.-max(-2.5,wave.age),on,rest.z-base.z-crestHere.z+placeAcross(end+here,weightAcross).z+wave.lean*(behind ? label.x : label.y));
     float green=on*(1.-smoothstep(1.2,2.2,wave.age));
     crest.yz*=1.-green; frontAge*=1.-green; rolled*=1.-green;
     // Over the lip and its tube the chop is that of the crest: both sides of the sheet move together.
