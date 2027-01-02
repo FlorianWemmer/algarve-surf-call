@@ -1,0 +1,208 @@
+{
+ "note": "Veil: dark veins at Meia Praia, white bands at Zavial, which foam makes them",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "frames": 1
+ },
+ "jobs": [
+  {
+   "name": "main-mp-a",
+   "build": "origin/gpu/0102-crater-now-main",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -0.28,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "main/mp-a.png"
+  },
+  {
+   "name": "main-mp-b",
+   "build": "origin/gpu/0102-crater-now-main",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "main/mp-b.png"
+  },
+  {
+   "name": "main-z306",
+   "build": "origin/gpu/0102-crater-now-main",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=0,2.8,16,0,0.8,-8,50",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "main/z306.png"
+  },
+  {
+   "name": "main-mp-page-0",
+   "build": "origin/gpu/0102-crater-now-main",
+   "route": "meia-praia?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 3,
+   "hide": "riders,people",
+   "out": "main/mp-page-0.png"
+  },
+  {
+   "name": "main-mp-page-2",
+   "build": "origin/gpu/0102-crater-now-main",
+   "route": "meia-praia?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": 2,
+   "size": "390x844",
+   "dpr": 3,
+   "hide": "riders,people",
+   "out": "main/mp-page-2.png"
+  },
+  {
+   "name": "main-mp-desk",
+   "build": "origin/gpu/0102-crater-now-main",
+   "route": "meia-praia?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "main/mp-desk.png"
+  },
+  {
+   "name": "mine-mp-a",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -0.28,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "mine/mp-a.png"
+  },
+  {
+   "name": "mine-mp-b",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "mine/mp-b.png"
+  },
+  {
+   "name": "mine-z306",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=0,2.8,16,0,0.8,-8,50",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "mine/z306.png"
+  },
+  {
+   "name": "mine-mp-page-0",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "route": "meia-praia?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 3,
+   "hide": "riders,people",
+   "out": "mine/mp-page-0.png"
+  },
+  {
+   "name": "mine-mp-page-2",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "route": "meia-praia?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": 2,
+   "size": "390x844",
+   "dpr": 3,
+   "hide": "riders,people",
+   "out": "mine/mp-page-2.png"
+  },
+  {
+   "name": "mine-mp-desk",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "route": "meia-praia?h=10",
+   "clock": "2027-01-01T10:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "mine/mp-desk.png"
+  },
+  {
+   "name": "joint-mp-a",
+   "build": "origin/gpu/0102-one-body-meas3",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -0.28,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "joint/mp-a.png"
+  },
+  {
+   "name": "joint-mp-b",
+   "build": "origin/gpu/0102-one-body-meas3",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "joint/mp-b.png"
+  },
+  {
+   "name": "joint-z306",
+   "build": "origin/gpu/0102-one-body-meas3",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=0,2.8,16,0,0.8,-8,50",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "joint/z306.png"
+  },
+  {
+   "name": "jointmine-mp-a",
+   "build": "origin/gpu/0102-veil-mp-joint",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -0.28,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "jointmine/mp-a.png"
+  },
+  {
+   "name": "jointmine-mp-b",
+   "build": "origin/gpu/0102-veil-mp-joint",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "jointmine/mp-b.png"
+  },
+  {
+   "name": "jointmine-z306",
+   "build": "origin/gpu/0102-veil-mp-joint",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=0,2.8,16,0,0.8,-8,50",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "hide": "riders,people",
+   "out": "jointmine/z306.png"
+  }
+ ]
+}
