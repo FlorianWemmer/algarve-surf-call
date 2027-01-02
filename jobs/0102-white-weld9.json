@@ -1,0 +1,78 @@
+{
+ "note": "Landing white on the lip's corner: Zavial side and front, Arrifana front, Tonel",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "d5ef3be6cd6897e4d3d88cedebf04b515feef990",
+   "keep": true,
+   "name": "translate-weld9"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "d5ef3be6cd6897e4d3d88cedebf04b515feef990",
+   "name": "weld9-zside",
+   "out": "weld9/zside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "film": {
+    "frames": 24,
+    "step": 40,
+    "keep": true
+   },
+   "build": "d5ef3be6cd6897e4d3d88cedebf04b515feef990",
+   "name": "weld9-lobe",
+   "out": "weld9/lobe.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "d5ef3be6cd6897e4d3d88cedebf04b515feef990",
+   "name": "weld9-afront",
+   "out": "weld9/afront.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "build": "d5ef3be6cd6897e4d3d88cedebf04b515feef990",
+   "name": "weld9-tside",
+   "out": "weld9/tside.png"
+  }
+ ]
+}
