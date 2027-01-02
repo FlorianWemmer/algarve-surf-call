@@ -1,0 +1,216 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 1,
+  "raw": "only",
+  "clock": "2026-12-31T11:00",
+  "timeout": 600
+ },
+ "note": "The same film on closeout's peel, on a desktop and without motion",
+ "jobs": [
+  {
+   "name": "arrifana",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "arrifana?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/arrifana.png"
+  },
+  {
+   "name": "zavial-beach",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "zavial-beach?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/zavial-beach.png"
+  },
+  {
+   "name": "ponta-ruiva",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "ponta-ruiva?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/ponta-ruiva.png"
+  },
+  {
+   "name": "praia-da-rocha",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "praia-da-rocha?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/praia-da-rocha.png"
+  },
+  {
+   "name": "amado",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "amado?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/amado.png"
+  },
+  {
+   "name": "cordoama",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "cordoama?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/cordoama.png"
+  },
+  {
+   "name": "arrifana-point",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "arrifana-point?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/arrifana-point.png"
+  },
+  {
+   "name": "bordeira",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "bordeira?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/bordeira.png"
+  },
+  {
+   "name": "beliche",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "beliche?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/beliche.png"
+  },
+  {
+   "name": "vale-figueira",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "vale-figueira?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/vale-figueira.png"
+  },
+  {
+   "name": "tonel",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "tonel?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/tonel.png"
+  },
+  {
+   "name": "castelejo",
+   "build": "origin/gpu/0102-camera-close",
+   "route": "castelejo?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "c3/castelejo.png"
+  },
+  {
+   "name": "d-arrifana",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "arrifana?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "w3/d-arrifana.png",
+   "size": "1280x800"
+  },
+  {
+   "name": "s-arrifana",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "arrifana?film=1&log=1&still=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "w3/s-arrifana.png"
+  },
+  {
+   "name": "d-zavial-beach",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "zavial-beach?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "w3/d-zavial-beach.png",
+   "size": "1280x800"
+  },
+  {
+   "name": "s-zavial-beach",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "zavial-beach?film=1&log=1&still=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "w3/s-zavial-beach.png"
+  },
+  {
+   "name": "d-amado",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "amado?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "w3/d-amado.png",
+   "size": "1280x800"
+  },
+  {
+   "name": "s-amado",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "amado?film=1&log=1&still=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "w3/s-amado.png"
+  },
+  {
+   "name": "d-beliche",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "beliche?film=1&log=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "w3/d-beliche.png",
+   "size": "1280x800"
+  },
+  {
+   "name": "s-beliche",
+   "build": "origin/gpu/0102-camera-meas",
+   "route": "beliche?film=1&log=1&still=1",
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "w3/s-beliche.png"
+  }
+ ]
+}
