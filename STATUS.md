@@ -5,23 +5,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:56 | 189 GB | 31 %, 29 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:56 | 189 GB | 0 %, 30 % | working |
 
-## Running (4)
+## Running (5)
 
-- **0102-sealight-maincheck** 0 of 2, pictures, since 14:51, mac-metal-ae13
-- **0102-wedge-one-wshade-fr** 4 of 4, commit, since 14:55, mac-metal-ae13
-- **0102-shade-film2** 5 of 7, pictures, since 14:55, mac-metal-ae13
-- **0102-white-film3** 0 of 5, pictures, since 14:55, mac-metal-ae13
+- **0102-shade-film2** 7 of 7, commit, since 14:55, mac-metal-ae13
+- **0102-white-film3** 2 of 5, pictures, since 14:55, mac-metal-ae13
+- **0102-white-check3** 0 of 1, pictures, since 14:56, mac-metal-ae13
+- **0102-striplip-14** 0 of 22, pictures, since 14:56, mac-metal-ae13
+- **0102-white-gate3** 0 of 73 LARGE, prepare, since 14:56, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (0), in order
 
-1. 0102-white-check3: check
-2. 0102-white-gate3: 72 pictures LARGE
+Nothing.
 
 ## Pictures going up
 
-- 0102-closeout-peel3: 19 of 75 parts
+- 0102-closeout-peel3: 39 of 75 parts
 - 0102-veil-t7: 0 of 3 parts
 - 0102-shade-still1: 0 of 2 parts
 - 0102-crater-body4: 0 of 30 parts
@@ -102,12 +102,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-one-white16: 0 of 21 parts
 - 0102-white-order1: 0 of 21 parts
 - 0102-power-fin1: 0 of 3 parts
+- 0102-wedge-one-wshade-fr: 0 of 17 parts
+- 0102-sealight-maincheck: 0 of 1 parts
+- 0102-strip-holes3: 0 of 9 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-strip-holes3 | 01-02 14:56 | 31 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | not yet |
+| 0102-wedge-one-wshade-fr | 01-02 14:56 | 66 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 18.7 s | not yet |
+| 0102-sealight-maincheck | 01-02 14:56 | 4 min | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-power-fin1 | 01-02 14:55 | 44 s | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 4.1 s | not yet |
 | 0102-white-order1 | 01-02 14:55 | 60 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 10.4 s | not yet |
 | 0102-one-white16 | 01-02 14:55 | 65 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.7 s | not yet |
@@ -115,6 +121,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-veil-calm3 | 01-02 14:54 | 94 s | 15/15 ok, JOBS 5, adapter apple/metal-3, render mean 7.4 s | not yet |
 | 0102-striplip-13 | 01-02 14:54 | 61 s | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s | not yet |
 | 0102-strip-holes2 | 01-02 14:54 | 43 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s | not yet |
-| 0102-sealight-lichen3 | 01-02 14:53 | 5 min | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-smooth-move4 | 01-02 14:53 | 47 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 14.7 s | not yet |
-| 0102-strip-film3 | 01-02 14:53 | 61 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 15.7 s | not yet |
