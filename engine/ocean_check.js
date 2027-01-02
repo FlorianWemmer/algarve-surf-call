@@ -749,6 +749,23 @@ for(const fine of [false,true]) {
   const seam=Array.from({length:xyz.length/3-4},(_,i)=>i+4).filter(i=>xyz[3*i+1]===10 && Math.abs(xyz[3*i+2])<1.5);
   assert.ok(seam.length>0 && seam.every(i=>!perimeter.has(i)));
 }
+// Each cobble straddles the sloping surface with a closed, outward-wound shell.
+{
+  const xyz=[],tri=[],edges=new Set();
+  page.roundedStone(xyz,tri,page.seeded(81),4,3,2,.6,.32,-.17);
+  assert.equal(xyz.length,24);
+  assert.equal(tri.length,36);
+  for(let i=0;i<xyz.length;i+=3) {
+    const h=xyz[i+1]-3-.32*(xyz[i]-4)+.17*(xyz[i+2]-2);
+    assert.ok(i<15 ? h<0 : h>0);
+  }
+  for(let i=0;i<tri.length;i+=3) for(let j=0;j<3;j++) {
+    const a=tri[i+j],b=tri[i+(j+1)%3];
+    assert.ok(a!==b && a>=0 && a<xyz.length/3);
+    if(!edges.delete(b+','+a)) edges.add(a+','+b);
+  }
+  assert.equal(edges.size,0);
+}
 // Talus is made of closed stones, never scattered onto a road or the wet shelf.
 for(const fine of [false,true]) {
   const blocks=(floor,road)=>{
@@ -767,14 +784,15 @@ for(const fine of [false,true]) {
   assert.equal(blocks(4,true),0);
   assert.equal(blocks(1,false),0);
   const toe=(cliff,road,y)=>{
-    const xyz=[0,y,0, 0,y,16, 16,y,0], tri=[0,1,2];
+    const xyz=[0,y,0, 0,y,6, 6,y,0], tri=[0,1,2];
     complete(page.scree(xyz,tri,fine,1,()=>road,()=>cliff));
     return (tri.length-3)/3;
   };
   // A broad, flat toe catches small stones beyond the single parent
   // boulder (32 faces) and its one or three 12-face companions.
-  assert.ok(toe(true,false,2.5)>32+(fine ? 3 : 1)*12);
-  assert.ok(!toe(false,false,2.5) && !toe(true,true,2.5) && !toe(true,false,1));
+  assert.ok(toe(1,false,2.5)>32+(fine ? 3 : 1)*12);
+  assert.ok(toe(1,false,2.5)>toe(.2,false,2.5));
+  assert.ok(!toe(0,false,2.5) && !toe(1,true,2.5) && !toe(1,false,1));
 
   // A measured reef may gain texture, never a new footprint or summit.
   const reef=(peak,y)=>{

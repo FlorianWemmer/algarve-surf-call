@@ -4392,10 +4392,29 @@ function reefBlocks(v,ix,first,peak,slate,fine,random) {
   }
 }
 
+// Water-worn cobbles have broad shoulders and a low crown. Follow the
+// host slope so the downhill side stays buried even on a steep apron.
+function roundedStone(v,ix,random,X,Y,Z,r,gx,gz) {
+  const base=v.length/3, angle=random()*Math.PI, c=Math.cos(angle),s=Math.sin(angle);
+  const breadth=.56+.36*random(), height=r*(.29+.34*random());
+  // A low triangular table over a wider pentagon. The two rings
+  // keep a flat top without paying for a third ring on every pebble.
+  for(let j=0;j<8;j++) {
+    const top=j>=5, phase=(top ? (j-5)/3 : j/5)*Math.PI*2+.22*random();
+    const radius=top ? r*(.43+.26*random()) : r;
+    const a=radius*Math.cos(phase), b=radius*breadth*Math.sin(phase);
+    const dx=a*c-b*s,dz=a*s+b*c;
+    const h=top ? height*(.72+.28*random()) : -.21*r;
+    v.push(X+dx,Y+gx*dx+gz*dz+h,Z+dz);
+  }
+  for(const i of [0,1,2,0,2,3,0,3,4, 5,7,6,
+                  0,5,1,1,5,6,1,6,2,2,6,3,3,6,7,3,7,4,4,7,5,4,5,0]) ix.push(base+i);
+}
+
 // Resistant courses jut out of steep faces. On lower slopes the same
 // stone breaks into a fan of rubble. Anchor each piece in a host triangle.
-function* scree(v,ix,fine,slate,reserved,nearCliff) {
-  const ledgeRandom=seeded(1567),toeRandom=seeded(3751),chips=seeded(9451), end=ix.length;
+function* scree(v,ix,fine,slate,reserved,cliffStrength) {
+  const ledgeRandom=seeded(1567),toeRandom=seeded(3751),chips=seeded(9451),cobbles=seeded(1167), end=ix.length;
   const reach=fine ? 350 : 270;
   for(let i=0;i<end;i+=3) {
     if(i%18000===0) yield;
@@ -4412,21 +4431,33 @@ function* scree(v,ix,fine,slate,reserved,nearCliff) {
     const wall=Math.hypot(nx,nz), slope=wall/horizontal;
     const shelf=slope>1.85;
     // Lower, flatter triangles only catch rockfall near a surveyed cliff.
-    const toe=y<5.5 && slope<.5 && nearCliff?.(x,y,z);
+    const toe=y<5.5 && slope<.5 && cliffStrength ? cliffStrength(x,y,z) : 0;
     if(!toe && (slope<.5 || (!shelf && y>13) || y<3.6 || Math.min(v[a+1],v[b+1],v[d+1])<2.6)) continue;
     // Sample ledges by exposed area, not by their nearly zero footprint.
     const random=toe ? toeRandom : ledgeRandom;
     const area=shelf ? wall : horizontal, spacing=shelf ? 188 : toe ? 19 : 27;
     const distance=1+(x*x+(z+29)**2)/36500;
-    // Broken cobbles collect in pockets between the larger falls. Sample
-    // the whole triangle uniformly, even when it has no parent boulder.
+    // The higher the cliff rises within 17 m, the thicker the apron.
+    // Break the band into fans with bare sand between them.
     if(toe) {
+      const fan=.5+.25*Math.sin(.43*x+.24*z)+.25*Math.sin(.18*x-.56*z);
+      const load=toe*(.38+1.42*fan)*(.75+1.6*slope)*(.8+.85*slate);
+      const stones=Math.min(fine ? 32 : 11,Math.floor(area*load*(fine ? 1.45 : .44)/Math.sqrt(distance)+cobbles()));
+      for(let j=0;j<stones;j++) {
+        const t=Math.sqrt(cobbles()), u=t*cobbles(), w=t-u;
+        const X=v[a]+ux*u+wx*w,Y=v[a+1]+uy*u+wy*w,Z=v[a+2]+uz*u+wz*w;
+        if(Y<1.8 || Y>5.5 || reserved(X,Z)) continue;
+        const rise=cliffStrength(X,Y,Z);
+        if(!rise) continue;
+        const r=(fine ? .21 : .27)+(.33+.38*rise)*cobbles()**1.45;
+        roundedStone(v,ix,cobbles,X,Y,Z,r,-nx/horizontal,-nz/horizontal);
+      }
       const density=(fine ? 1.1 : .37)*(.55+1.8*slope);
       const count=Math.min(fine ? 8 : 4,Math.floor(.5*area*density/distance+chips()));
       for(let j=0;j<count;j++) {
         const t=Math.sqrt(chips()), u=t*chips(), w=t-u;
         const X=v[a]+ux*u+wx*w,Y=v[a+1]+uy*u+wy*w,Z=v[a+2]+uz*u+wz*w;
-        if(Y<1.8 || Y>5.5 || reserved(X,Z) || !nearCliff(X,Y,Z)) continue;
+        if(Y<1.8 || Y>5.5 || reserved(X,Z) || !cliffStrength(X,Y,Z)) continue;
         const r=(fine ? .065 : .14)+(.16+.22*slope)*chips()**2;
         // Partly bury loose fragments in the sand.
         fallenStone(v,ix,chips,slate,X,Y-.18*r,Z,r,chips()*Math.PI,false,true);
@@ -4440,7 +4471,7 @@ function* scree(v,ix,fine,slate,reserved,nearCliff) {
       const u=k ? random()*.83 : 1/3, w=k ? random()*(1-u) : 1/3;
       const X=v[a]+ux*u+wx*w,Y=v[a+1]+uy*u+wy*w,Z=v[a+2]+uz*u+wz*w;
       if(Y<(toe ? 1.8 : 3) || reserved(X,Z)) continue;
-      if(toe && k && (Y>5.5 || !nearCliff(X,Y,Z))) continue;
+      if(toe && k && (Y>5.5 || !cliffStrength(X,Y,Z))) continue;
       const r=k ? radius*(.1+.38*random()) : radius;
       fallenStone(v,ix,random,slate,X,Y,Z,r,angle,shelf,k);
     }
@@ -6871,15 +6902,17 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   const slate={arrifana:1,'arrifana-point':1,'vale-figueira':1,cordoama:1,castelejo:1,'ponta-ruiva':.7}[spot.id] ?? 0;
   const cliffStart=vertices.length/3;
   const reserved=yield* fracturedRock(vertices,indices,streets,fine,slate,spot.id==='amado',s,c);
-  function nearCliff(x,y,z) {
+  const ring=Array.from({length:8},(_,i)=>[17*Math.cos(i*Math.PI/4),17*Math.sin(i*Math.PI/4)]);
+  function cliffStrength(x,y,z) {
     const e=c*x-s*(z+29), north=-s*x-c*(z+29);
-    for(let i=0;i<8;i++) {
-      const phase=i*Math.PI/4;
-      if(groundAt(spot,e+17*Math.cos(phase),north+17*Math.sin(phase))>y+9) return true;
+    let rise=0;
+    for(const [de,dn] of ring) {
+      rise=Math.max(rise,groundAt(spot,e+de,north+dn)-y);
+      if(rise>=20) return 1;
     }
-    return false;
+    return rise>9 ? .2+.8*(rise-9)/11 : 0;
   }
-  yield* scree(vertices,indices,fine,slate,reserved,nearCliff);
+  yield* scree(vertices,indices,fine,slate,reserved,cliffStrength);
   const reefRandom=seeded(8713);
   const stackStart=vertices.length/3, firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle,grid} of stacks) {
