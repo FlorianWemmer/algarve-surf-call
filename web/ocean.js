@@ -1009,11 +1009,6 @@ function offshoreShift(data,x,group) {
   const at=Math.min(4,16*(group-1)), b=Math.min(3,Math.floor(at)), sample=j=>j<0 ? 0 : extraRow(data,x,j);
   return (sample(b-1)*(1-at+b)+sample(b)*(at-b))*outerLimit/255;
 }
-// Twin of easedHeight() in GLSL.
-function easedHeight(data,x,distance,group) {
-  const at=distance/shoreStep, i=Math.floor(at), f=at-i, w=(1-f)**3/6, v=f**3/6, a=w+(4-3*f*f*(2-f))/6;
-  return a*waveProfile(data,x,shoreStep*(i-w/a),group)+(1-a)*waveProfile(data,x,shoreStep*(i+1+v/(1-a)),group);
-}
 function waveProfile(data,x,distance,group) {
   if (group<=1) return profileAt(data,x,distance,group);
   const high=profileAt(data,x,distance,4*(group-1),1);
@@ -1312,12 +1307,6 @@ float profileBand(sampler2D map,float x,float distance,float group){
   return max(0.,1.-high)*dot(texture2D(map,uv),bandWeights(clamp(4.*group,1.,4.)))
         +dot(texture2D(map,uv+nextPage),bandWeights(high));
 }
-// Height share by metres past the bank, a cubic over four rows of the table. Straight pieces between them give the wave's slope a jump
-// every ${shoreStep} m, a dark fold with a hard edge on its back. Twin: easedHeight() in JS.
-float easedHeight(float x,float distance,float group){
-  float at=distance/${shoreStep.toFixed(1)}, i=floor(at), f=at-i, g=1.-f, w=g*g*g/6., v=f*f*f/6., a=w+(4.-3.*f*f*(2.-f))/6.;
-  return mix(profileBand(profileHeight,x,${shoreStep.toFixed(1)}*(i+1.+v/(1.-a)),group),profileBand(profileHeight,x,${shoreStep.toFixed(1)}*(i-w/a),group),a);
-}
 // Point at rest to wave surface. crest: phase, lip, bore white, height in faces. H: metres. frontAge: s.
 // cell: sample spacing in metres, too short waves fade. Also sets lifted, level, seam, spill and rollerFoam.
 vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out float frontAge) {
@@ -1378,7 +1367,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   }
   float db = (d-bank)/max(1.,.21*excursion);
   vec4 profile=sampleProfile(x,bank-d,group,offshore);
-  float attenuation=1.5*easedHeight(x,bank-d,group), activeRoller=beach*profile.y;
+  float attenuation=profile.x, activeRoller=beach*profile.y;
   float plunge=pitching, jetted=0.;
   if(activeRoller>0.){
     float m=carrier(phase), held=phase-m, own=smoothstep(-2.,-1.4,held)*(1.-smoothstep(3.6,4.2,held));
@@ -9600,7 +9589,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const run=Math.max(0,bank-d+slope/(k*Math.max(.38,direction.y)));
     const spread=.375+.25*Math.max(0,sea.face.value-1.5)*sea.pitching.value;
     const seam=peelDrive(sea,x,peak-slope)+sea.peelGain.value*(run-ownLine(sea,x,group)), peel=smooth(seam,.375-spread,.375+spread), lip=breaking*peel;
-    const gain=1.5*easedHeight(sea.profileHeight.value.image.data,x,bank-d,group);
+    const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,bank-d,group);
     const shaped=crestDrawn(x,peak,sea.crestSeed.value.w,sea,rise)*grown, toward=smooth(db,0,6);
     const height=incoming*lerp(lerp(Math.max(gain,1),gain,peel),1,toward)*shaped;
     return {height,grown,breaking,lip,bank,roller:active,group,run,peel,seam,x,wave:Math.round(peak/tau)};
