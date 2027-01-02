@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:20:19Z",
+ "updated": "2027-01-02T22:20:57Z",
  "disk_free_gb": 153,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:20:19Z",
+   "beat": "2027-01-02T22:20:57Z",
    "free_gb": 153,
-   "gpu_now": 30,
-   "gpu_10min": 51,
+   "gpu_now": 37,
+   "gpu_10min": 50,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-camera-longest4",
    "since": "2027-01-02T22:19:16Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-body-page2",
    "since": "2027-01-02T22:19:34Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 8,
    "total": 24,
    "large": false,
    "exclusive": false,
@@ -43,28 +43,25 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0102-strip-149",
-   "since": "2027-01-02T22:19:36Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 2,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "0102-camera-clash3",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T22:20:51Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 75,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 13.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "c273e01c47ac724dc9ac5b499e8d9e7626aabe06",
+   "id": "000-0102-strip-149"
+  },
   {
    "at": "2027-01-02T22:20:13Z",
    "worker": "mac-metal-ae13",
@@ -74,8 +71,9 @@
    "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 4.6 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "3adb5e2c69e8970c6456196e3909e9c2a1b52bec",
    "id": "0102-camera-clash3"
   },
   {
@@ -603,20 +601,6 @@
    "here": true,
    "commit": "9c8219287df47e162c4098ad381abce9fe7af226",
    "id": "0102-smooth-fold7"
-  },
-  {
-   "at": "2027-01-02T21:36:59Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 159,
-   "ok": 11,
-   "total": 11,
-   "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "8a291e44f9b67226fdb68df7b9839a0d4e2cab13",
-   "id": "0102-strip-139"
   }
  ]
 }
