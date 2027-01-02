@@ -7,5 +7,6 @@
  "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-one-body-next6 NOT ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "115d6b5ff15c7c73bdfb3547a4871acb8f58c43f"
 }
