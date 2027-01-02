@@ -1,0 +1,77 @@
+{
+ "note": "Lip baseline: main's cuts with the flush, and the sheet's nodes",
+ "jobs": [
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "lab-main-arr+0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "0",
+    "XR": "15",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "lab-main-arr-6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "-6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "lab-main-arr+6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "4d5aa5082e27af1fc3190bcadf2e9f4759052b9a",
+   "name": "lab-main-ama+0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "0",
+    "XR": "15",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  }
+ ]
+}
