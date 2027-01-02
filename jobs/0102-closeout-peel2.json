@@ -1,0 +1,371 @@
+{
+ "note": "Steady peel gpu/0102-closeout2 against main 5c497972: close side, wide from above, from the sand; first throw of the referee's waves",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-new",
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-old",
+   "build": "6a0181c8e4708092b56f438fd4471e42cedb8cd0",
+   "keep": true
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "6a0181c8e4708092b56f438fd4471e42cedb8cd0",
+   "name": "arrifana-side-old",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "hide": "riders,people",
+   "film": {
+    "frames": 84,
+    "step": 35,
+    "keep": true
+   },
+   "out": "film/arrifana-side-old.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "6a0181c8e4708092b56f438fd4471e42cedb8cd0",
+   "name": "arrifana-wide-old",
+   "route": "arrifana?h=11&life=1&cam=0,46,22,0,0,-42,62,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/arrifana-wide-old.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "6a0181c8e4708092b56f438fd4471e42cedb8cd0",
+   "name": "arrifana-sand-old",
+   "route": "arrifana?h=11&life=1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/arrifana-sand-old.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "6a0181c8e4708092b56f438fd4471e42cedb8cd0",
+   "name": "tonel-side-old",
+   "route": "tonel?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "hide": "riders,people",
+   "film": {
+    "frames": 84,
+    "step": 35,
+    "keep": true
+   },
+   "out": "film/tonel-side-old.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "6a0181c8e4708092b56f438fd4471e42cedb8cd0",
+   "name": "tonel-wide-old",
+   "route": "tonel?h=11&life=1&cam=0,46,22,0,0,-42,62,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/tonel-wide-old.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "6a0181c8e4708092b56f438fd4471e42cedb8cd0",
+   "name": "tonel-sand-old",
+   "route": "tonel?h=11&life=1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/tonel-sand-old.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "6a0181c8e4708092b56f438fd4471e42cedb8cd0",
+   "name": "zavialb-side-old",
+   "route": "zavial-beach?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "hide": "riders,people",
+   "film": {
+    "frames": 84,
+    "step": 35,
+    "keep": true
+   },
+   "out": "film/zavialb-side-old.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "6a0181c8e4708092b56f438fd4471e42cedb8cd0",
+   "name": "zavialb-wide-old",
+   "route": "zavial-beach?h=11&life=1&cam=0,46,22,0,0,-42,62,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/zavialb-wide-old.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "6a0181c8e4708092b56f438fd4471e42cedb8cd0",
+   "name": "zavialb-sand-old",
+   "route": "zavial-beach?h=11&life=1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/zavialb-sand-old.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "arrifana-side-new",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "hide": "riders,people",
+   "film": {
+    "frames": 84,
+    "step": 35,
+    "keep": true
+   },
+   "out": "film/arrifana-side-new.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "arrifana-wide-new",
+   "route": "arrifana?h=11&life=1&cam=0,46,22,0,0,-42,62,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/arrifana-wide-new.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "arrifana-sand-new",
+   "route": "arrifana?h=11&life=1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/arrifana-sand-new.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "tonel-side-new",
+   "route": "tonel?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "hide": "riders,people",
+   "film": {
+    "frames": 84,
+    "step": 35,
+    "keep": true
+   },
+   "out": "film/tonel-side-new.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "tonel-wide-new",
+   "route": "tonel?h=11&life=1&cam=0,46,22,0,0,-42,62,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/tonel-wide-new.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "tonel-sand-new",
+   "route": "tonel?h=11&life=1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/tonel-sand-new.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "zavialb-side-new",
+   "route": "zavial-beach?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "hide": "riders,people",
+   "film": {
+    "frames": 84,
+    "step": 35,
+    "keep": true
+   },
+   "out": "film/zavialb-side-new.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "zavialb-wide-new",
+   "route": "zavial-beach?h=11&life=1&cam=0,46,22,0,0,-42,62,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/zavialb-wide-new.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "zavialb-sand-new",
+   "route": "zavial-beach?h=11&life=1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/zavialb-sand-new.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "first-arr",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.2,
+   "hide": "riders,people",
+   "frames": 1,
+   "out": "first/arr.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "first-ama",
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.2,
+   "hide": "riders,people",
+   "frames": 1,
+   "out": "first/ama.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "c9cc98d64595e58de53556492590272485a70621",
+   "name": "first-zav",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.2,
+   "hide": "riders,people",
+   "frames": 1,
+   "out": "first/zav.png"
+  }
+ ]
+}
