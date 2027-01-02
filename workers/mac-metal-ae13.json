@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:42:20Z",
- "free_gb": 131,
- "gpu_now": 86,
+ "beat": "2027-01-02T00:42:58Z",
+ "free_gb": 132,
+ "gpu_now": 79,
  "gpu_10min": 65,
  "hold": null,
  "running": [
   {
    "id": "000-2237-cinema-film-m2235",
    "since": "2027-01-02T00:30:43Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 21,
    "total": 21,
    "large": false,
@@ -30,7 +30,7 @@
    "id": "000-0-1-0048-foamlook-k",
    "since": "2027-01-02T00:38:14Z",
    "stage": "pictures",
-   "done": 74,
+   "done": 124,
    "total": 130,
    "large": true,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "007dn-holes-proof",
    "since": "2027-01-02T00:40:06Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 16,
    "total": 43,
    "large": false,
    "exclusive": false
