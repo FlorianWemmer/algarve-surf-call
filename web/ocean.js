@@ -4734,16 +4734,16 @@ void main(){
       c=mix(c,bubblesRGB*(.80+.2*torn.z),torn.x);
     }
   }
-  // The falling lip turns milky toward its edge, over an uneven width and in faint streaks along its fall, which wander
-  // and end. In the landed one the white of the splash takes over. Texture sizes are set by hand, so it may branch.
+  // The falling lip turns milky toward its edge, over an uneven width and in faint streaks along its fall, some
+  // ten times longer than wide. In the landed one the white of the splash takes over. Texture sizes are set by hand, so it may branch.
   float since=-follows.x-4., falls=smoothstep(.3,.95,since)*(1.-smoothstep(1.05,1.5,since)), rimAt=toTip/max(.5,H);
   if(rimAt<.8 && follows.y*falls>.01){
     float rimPixel=max(length(dFdx(world)),length(dFdy(world)));
-    vec2 rim=vec2(rest.x+.16*(grainAt(vec2(2.1*rest.x,3.7*tube.w),3.7*rimPixel)-.5),tube.w);
+    vec2 rim=vec2(rest.x+.06*(grainAt(vec2(1.3*rest.x,.6*tube.w),1.3*rimPixel)-.5),tube.w);
     float lobes=.6*grainAt(vec2(1.1*rest.x,7.5+.8*tube.w),1.1*rimPixel)+.4*grainAt(vec2(4.3*rim.x,19.5+2.*tube.w),4.3*rimPixel);
-    float threads=.25*grainAt(rim*vec2(9.,2.4),9.*rimPixel)+.35*grainAt(rim*vec2(23.,6.)+5.,23.*rimPixel)+.4*grainAt(rim*vec2(47.,17.)+11.,47.*rimPixel);
-    // Torn in places, whole and clear between them: stretches of a few metres, and gaps of half a metre in them.
-    float torn=smoothstep(.34,.62,.55*grainAt(vec2(.55*rest.x,71.5),.55*rimPixel)+.45*grainAt(vec2(2.1*rim.x,57.5+1.5*tube.w),2.1*rimPixel));
+    float threads=.25*grainAt(rim*vec2(9.,.8),9.*rimPixel)+.35*grainAt(rim*vec2(23.,2.1)+5.,23.*rimPixel)+.4*grainAt(rim*vec2(47.,5.)+11.,47.*rimPixel);
+    // Torn in places, whole and clear between them: stretches of a few metres with finer and finer gaps, so that none has a side.
+    float torn=smoothstep(.30,.70,.45*grainAt(vec2(.55*rest.x,71.5),.55*rimPixel)+.30*grainAt(vec2(2.1*rim.x,57.5+.3*tube.w),2.1*rimPixel)+.25*grainAt(vec2(6.7*rim.x,91.5+.6*tube.w),6.7*rimPixel));
     float milk=mix(.10,1.,torn)*(.5*exp(-rimAt/mix(.05,.22,smoothstep(.35,.7,lobes)))+.9*exp(-rimAt/mix(.004,.035,smoothstep(.35,.7,threads))));
     // Single threads run down the whole lip.
     milk+=.12*smoothstep(.55,.85,grainAt(vec2(10.*rest.x,.22*tube.w+83.),10.*rimPixel))*(1.-smoothstep(.2,.8,rimAt));
