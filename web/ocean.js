@@ -941,7 +941,7 @@ const lipCarry=lipRun+12*peelSlope;
 //   crestColumns, rows: crest height and z, its place at rest, how much the swept surface counts | age, height, strength,
 //   wave number | sea ahead, chop on the crest, stretch of an oblique crest, drawn | age, height and weight of the throw, slope.
 //   sweptPlaces, lower half: y, z, label behind, label ahead. Upper half: the same per s.
-const sweptRows=(fine=true)=>fine ? 112 : 72, sweptTip=.37;
+const sweptRows=(fine=true)=>fine ? 112 : 72, sweptTip=.36;
 const sweptShader=`
 uniform highp sampler2D crestColumns, sweptPlaces;
 uniform sampler2D outlineNet;
@@ -954,7 +954,7 @@ float sweptS(float row,float rows,float tip){ float t=floor(${sweptTip}*rows); r
 float sweptRow(float s,float rows,float tip){ float t=floor(${sweptTip}*rows); return s<=tip ? s/tip*t : t+1.+(s-tip)/(1.-tip)*(rows-2.-t); }
 float ease5(float a,float b,float x){ float t=clamp((x-a)/(b-a),0.,1.); return t*t*t*(t*(6.*t-15.)+10.); }
 // How much of the swept surface shows u heights ahead of the crest at rest. At its ends it is the sea itself.
-float sweptShare(float u){ return ease5(-1.4,-.3,u)*(1.-ease5(1.7,2.95,u)); }
+float sweptShare(float u){ return ease5(-1.95,-.7,u)*(1.-ease5(1.9,2.95,u)); }
 float sweptPlace(float u){
   float at=clamp((u+2.)/5.4,0.,1.)*63.; int i=int(min(floor(at),62.));
   return mix(texelFetch(outlineNet,ivec2(i,1),0).r,texelFetch(outlineNet,ivec2(i+1,1),0).r,at-float(i));
@@ -1243,7 +1243,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float narrowness=mix(clamp(.27/max(.01,k*k*face*face),3.5,8.),3.5,smoothstep(28.,200.,d-bank));
   float gathered=smoothstep(-40.,-15.,d-bank)*(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle*sqrt(narrowness/3.5)));
   float ursell=pow(max(0.,2.24*group/(omega*omega*max(.1,face))),1.82)*pow(1.+.0195*max(0.,d-bank)/max(.1,face),-4.17);
-  float pitched=1.+1.45*ursell/(ursell+3.26), backWidth=1.+(pitched*pitched-1.)*smoothstep(-.15,.15,slope)*smoothstep(-1.,0.,peak);
+  float pitched=1.+1.45*ursell/(ursell+3.26), backWidth=1.+.5*(pitched*pitched-1.)*smoothstep(-.15,.15,slope)*smoothstep(-1.,0.,peak);
   float narrow=exp(narrowness*(cos(phase+.55*slope)-1.)/backWidth);
   form=mix(form,2.*narrow-.5,gathered);
   float y=a*form;
@@ -1576,7 +1576,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       float on=smoothstep(0.,.3,weight)*ease5(-2.2,-.9,t)*(1.-ease5(1.9,2.7,t));
       // What the wave loses after the lip has left is in the outline.
       float tall=a.x-c.x, D=max(.1,mix(tall,max(tall,H),smoothstep(.2,1.,t)));
-      gl_FragColor=at.y==0 ? vec4(c.x+D,a.y,a.z,on) : at.y==1 ? vec4(age,D,clamp(b.z,0.,1.),form.w) : at.y==2 ? vec4(c.x,c.y,lean,step(1.e-5,on)) : vec4(t,H,weight,slope);
+      gl_FragColor=at.y==0 ? vec4(c.x+D,a.y,a.z,on) : at.y==1 ? vec4(age,D,max(.25,min(b.z,1.)),form.w) : at.y==2 ? vec4(c.x,c.y,lean,step(1.e-5,on)) : vec4(t,H,weight,slope);
     }`);
   const swept=inRows(2*sweptRows(fine),`
     ${sweptShader}
@@ -1839,7 +1839,7 @@ void main() {
     base=onCrest();
     wave=sweptColumn(base.x);
     u=(base.z+wave.off)/max(.1,wave.D*wave.lean);
-    follows.x=wave.on>0. ? min(10.*(wave.on-.01),min(u+1.3,2.8-u)) : -1.;
+    follows.x=wave.on>0. ? min(10.*(wave.on-.01),min(u+1.8,2.85-u)) : -1.;
   }
   rest=vec3(base.xz,base.z-(halfWidth>0. ? contour(base.x) : 0.));
   // A loop, so that the wave is compiled once. Normals span the neighbour columns, finer ones show stripes.
@@ -1891,6 +1891,8 @@ void main() {
     // Over the lip and its tube the chop is that of the crest: both sides of the sheet move together.
     open.z=mix(open.z,wave.chop,on*ease5(-.3,.1,u)*(1.-ease5(.8,1.7,u)));
   }
+  // Where the tube has shut, its points lie together.
+  if(own) dz.z+=1.e-5;
   swellNormal = normalize(cross(dz,dx));
   float lipHood=0.;
   tube=vec4(0.);
