@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T19:28:27Z",
- "disk_free_gb": 167,
+ "updated": "2027-01-02T19:29:09Z",
+ "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:28:27Z",
-   "free_gb": 167,
-   "gpu_now": 0,
-   "gpu_10min": 35,
+   "beat": "2027-01-02T19:29:09Z",
+   "free_gb": 168,
+   "gpu_now": 8,
+   "gpu_10min": 31,
    "hold": null
   }
  ],
@@ -25,30 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-lip-edge9",
-   "since": "2027-01-02T19:26:17Z",
-   "stage": "pictures",
-   "done": 17,
-   "total": 20,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-heap",
-   "since": "2027-01-02T19:26:25Z",
-   "stage": "pictures",
-   "done": 21,
-   "total": 22,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-pair1",
    "since": "2027-01-02T19:26:29Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 27,
    "total": 28,
    "large": false,
    "exclusive": false,
@@ -58,14 +38,35 @@
    "id": "000-0102-strip-121",
    "since": "2027-01-02T19:27:05Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-read9",
+   "since": "2027-01-02T19:28:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
+  {
+   "id": "0102-closeout-heaptime",
+   "kind": "pictures",
+   "total": 2,
+   "pictures": 2,
+   "large": false,
+   "exclusive": true,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-smooth-rim6",
    "kind": "pictures",
@@ -111,23 +112,12 @@
    ]
   },
   {
-   "id": "0102-lip-read9",
+   "id": "0102-lip-risk9",
    "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
+   "total": 12,
+   "pictures": 12,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-closeout-heaptime",
-   "kind": "pictures",
-   "total": 2,
-   "pictures": 2,
-   "large": false,
-   "exclusive": true,
    "needs": [
     "metal"
    ]
@@ -142,21 +132,38 @@
    "needs": [
     "cpu"
    ]
-  },
-  {
-   "id": "0102-lip-risk9",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
   }
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:28:55Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 150,
+   "ok": 22,
+   "total": 22,
+   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "a2b0113eefdc626132c99f399c479bf430ac5800",
+   "id": "0102-closeout-heap"
+  },
+  {
+   "at": "2027-01-02T19:28:53Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 156,
+   "ok": 20,
+   "total": 20,
+   "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "c6309c5ebc2b09f65defd0bc7555cba251f0a527",
+   "id": "0102-lip-edge9"
+  },
   {
    "at": "2027-01-02T19:26:28Z",
    "worker": "mac-metal-ae13",
@@ -679,33 +686,6 @@
    "here": true,
    "commit": "2c659c856b5f9b290c8576c72023dcbaf8919e30",
    "id": "0102-white-weld10"
-  },
-  {
-   "at": "2027-01-02T19:10:36Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 404,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-one-body-next6 NOT ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "115d6b5ff15c7c73bdfb3547a4871acb8f58c43f",
-   "id": "0102-crater-next6c"
-  },
-  {
-   "at": "2027-01-02T19:08:49Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 68,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "068ce1234abbbe647a9d2d954cd227279c603146",
-   "id": "0102-white-weld9"
   }
  ]
 }
