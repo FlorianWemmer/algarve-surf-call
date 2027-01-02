@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T22:37:16Z",
- "free_gb": 151,
- "gpu_now": 21,
- "gpu_10min": 34,
+ "beat": "2027-01-02T22:37:51Z",
+ "free_gb": 152,
+ "gpu_now": 1,
+ "gpu_10min": 29,
  "hold": null,
  "running": [
   {
@@ -18,11 +18,11 @@
    "exclusive": false
   },
   {
-   "id": "0102-body-film1",
-   "since": "2027-01-02T22:36:41Z",
+   "id": "0102-body-film2",
+   "since": "2027-01-02T22:37:43Z",
    "stage": "pictures",
-   "done": 20,
-   "total": 24,
+   "done": 0,
+   "total": 14,
    "large": false,
    "exclusive": false
   }
