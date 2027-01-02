@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:41:11Z",
+ "beat": "2027-01-02T20:41:44Z",
  "free_gb": 164,
- "gpu_now": 23,
- "gpu_10min": 31,
+ "gpu_now": 97,
+ "gpu_10min": 32,
  "hold": null,
  "running": [
   {
    "id": "0102-power-tally-wait",
    "since": "2027-01-02T20:37:28Z",
    "stage": "pictures",
-   "done": 67,
+   "done": 71,
    "total": 95,
    "large": true,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-lip-edge21",
    "since": "2027-01-02T20:40:19Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 13,
    "total": 22,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-crater-tubeband",
    "since": "2027-01-02T20:40:41Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 12,
    "total": 13,
    "large": false,
    "exclusive": false
