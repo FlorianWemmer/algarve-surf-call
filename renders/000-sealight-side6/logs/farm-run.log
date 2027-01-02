@@ -1,0 +1,67 @@
+[20:00:16] 18 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-sealight-side6
+[20:00:16] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:00:16] start shaders-origin-gpu-0102-one-body-meas6 (translate 8a1adfbc0855)
+[20:00:16] start shaders-origin-gpu-0102-sealight-m6-after (translate c297ad6c1b41)
+[20:00:19] build c297ad6c1b41 (origin/gpu/0102-sealight-m6-after): page
+[20:00:21] shaders-origin-gpu-0102-sealight-m6-after: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:00:21] shaders-origin-gpu-0102-one-body-meas6: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:00:22] start zs2-after (render c297ad6c1b41)
+[20:00:22] start car-after (render c297ad6c1b41)
+[20:00:29] start ton-after (render c297ad6c1b41)
+[20:00:36] not yet: zs2-after lacks a shader of the guess, taken again
+[20:00:36] start zs2-before (render 8a1adfbc0855)
+[20:00:36] start zt2-after (render c297ad6c1b41)
+[20:00:37] not yet: car-after lacks a shader of the guess, taken again
+[20:00:37] start car-before (render 8a1adfbc0855)
+[20:00:39] shaders-origin-gpu-0102-one-body-meas6: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:00:44] not yet: ton-after lacks a shader of the guess, taken again
+[20:00:44] start zt2-before (render 8a1adfbc0855)
+[20:00:44] taken zs2-before 8.4s, counts when the translation has its 44 programs
+[20:00:44] start ztm-before (render 8a1adfbc0855)
+[20:00:44] taken car-before 7.9s, counts when the translation has its 44 programs
+[20:00:44] start ton-before (render 8a1adfbc0855)
+[20:00:47] taken ztm-before 2.3s, counts when the translation has its 44 programs
+[20:00:47] start tons-before (render 8a1adfbc0855)
+[20:00:49] taken tons-before 2.1s, counts when the translation has its 44 programs
+[20:00:49] start arr-before (render 8a1adfbc0855)
+[20:00:49] taken zt2-before 5.7s, counts when the translation has its 44 programs
+[20:00:49] start cloud-before (render 8a1adfbc0855)
+[20:00:50] not yet: zt2-after lacks a shader of the guess, taken again
+[20:00:50] start ztm-after (render c297ad6c1b41)
+[20:00:52] taken ton-before 7.3s, counts when the translation has its 44 programs
+[20:00:52] taken arr-before 3.4s, counts when the translation has its 44 programs
+[20:00:53] taken cloud-before 3.4s, counts when the translation has its 44 programs
+[20:00:55] done shaders-origin-gpu-0102-one-body-meas6 36.6s (1/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:00:55] done zs2-before 8.4s (2/18)
+[20:00:55] done car-before 7.9s (3/18)
+[20:00:55] done ztm-before 2.3s (4/18)
+[20:00:55] done tons-before 2.1s (5/18)
+[20:00:55] done zt2-before 5.7s (6/18)
+[20:00:55] done ton-before 7.3s (7/18)
+[20:00:55] done arr-before 3.4s (8/18)
+[20:00:55] done cloud-before 3.4s (9/18)
+[20:00:55] 8a1adfbc0855: 8 pictures of the guess count
+[20:01:05] not yet: ztm-after lacks a shader of the guess, taken again
+[20:01:14] shaders-origin-gpu-0102-sealight-m6-after: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:01:22] start ztm-after (render c297ad6c1b41)
+[20:01:26] done shaders-origin-gpu-0102-sealight-m6-after 66.5s (10/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:01:30] start zt2-after (render c297ad6c1b41)
+[20:01:31] start ton-after (render c297ad6c1b41)
+[20:01:36] taken ztm-after 14.9s, counts when the translation has its 44 programs
+[20:01:36] done ztm-after 14.9s (11/18)
+[20:01:36] c297ad6c1b41: 1 pictures of the guess count
+[20:01:43] done zt2-after 13.6s (12/18)
+[20:01:45] start zs2-after (render c297ad6c1b41)
+[20:01:45] start tons-after (render c297ad6c1b41)
+[20:01:46] done ton-after 15s (13/18)
+[20:01:47] start car-after (render c297ad6c1b41)
+[20:01:57] done zs2-after 11.9s (14/18)
+[20:01:57] start arr-after (render c297ad6c1b41)
+[20:01:58] start cloud-after (render c297ad6c1b41)
+[20:01:58] done tons-after 13.3s (15/18)
+[20:02:00] done car-after 14s (16/18)
+[20:02:10] done arr-after 12.4s (17/18)
+[20:02:11] done cloud-after 12.8s (18/18)
+[20:02:22] metrics.js: 16 pictures in 3.6 s: /Users/flo/surf-gpu-work/out/000-sealight-side6/metrics.json
+[20:02:25] sheet.js: sheets in 2.6 s
+[20:02:25] 18 of 18 ok in 130 s: /Users/flo/surf-gpu-work/out/000-sealight-side6/results.json
