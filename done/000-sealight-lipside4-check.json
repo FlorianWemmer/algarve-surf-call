@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T20:22:04Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 138,
+ "ok": 1,
+ "total": 1,
+ "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-sealight-lipside4 ok",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}
