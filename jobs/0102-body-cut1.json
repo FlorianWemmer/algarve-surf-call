@@ -1,0 +1,197 @@
+{
+ "note": "Riders the lip cuts, an hour at six places, 6 and 40 % bodyboarders",
+ "jobs": [
+  {
+   "name": "few-arrifana",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "arrifana?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-arrifana.png"
+  },
+  {
+   "name": "few-arrifana-point",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "arrifana-point?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-arrifana-point.png"
+  },
+  {
+   "name": "few-castelejo",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "castelejo?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-castelejo.png"
+  },
+  {
+   "name": "few-tonel",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "tonel?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-tonel.png"
+  },
+  {
+   "name": "few-zavial-point",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "zavial-point?h=15&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-zavial-point.png"
+  },
+  {
+   "name": "few-amado",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "amado?h=16&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/few-amado.png"
+  },
+  {
+   "name": "many-arrifana",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-arrifana.png"
+  },
+  {
+   "name": "many-arrifana-point",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana-point?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-arrifana-point.png"
+  },
+  {
+   "name": "many-castelejo",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "castelejo?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-castelejo.png"
+  },
+  {
+   "name": "many-tonel",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "tonel?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-tonel.png"
+  },
+  {
+   "name": "many-zavial-point",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "zavial-point?h=15&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-zavial-point.png"
+  },
+  {
+   "name": "many-amado",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "amado?h=16&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/many-amado.png"
+  }
+ ]
+}
