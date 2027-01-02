@@ -1,48 +1,45 @@
 {
- "updated": "2027-01-02T11:28:02Z",
+ "updated": "2027-01-02T11:28:06Z",
  "disk_free_gb": 202,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
-   "since": "2027-01-02T11:23:09Z",
-   "beat": "2027-01-02T11:28:02Z",
+   "since": "2027-01-02T11:28:04Z",
+   "beat": "2027-01-02T11:28:06Z",
    "free_gb": 202,
-   "gpu_now": 61,
-   "gpu_10min": 55,
-   "hold": "stopped"
+   "gpu_now": null,
+   "gpu_10min": null,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "0102-sealight-try4",
-   "kind": "pictures",
+   "since": "2027-01-02T11:28:06Z",
+   "stage": "claim",
+   "done": 0,
    "total": 73,
-   "pictures": 71,
    "large": true,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ],
-   "note": "try 2, after: git var: Committer identity unknown *** Please tell me who you are. Run git config --global user.email \"you@example.com\""
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-wedge-check-onset",
-   "kind": "pictures",
+   "since": "2027-01-02T11:28:06Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 64,
-   "pictures": 8,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [
   {
    "id": "0102-camera-try3",
-   "up": 12,
+   "up": 19,
    "parts": 45,
    "worker": "mac-metal-ae13"
   },

@@ -5,20 +5,20 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:23 | 11:28 | 202 GB | 61 %, 55 % | stopped |
+| mac-metal-ae13 | metal | 2027-01-02 11:28 | 11:28 | 202 GB | None %, None % | working |
 
-## Running (0)
+## Running (2)
+
+- **0102-sealight-try4** 0 of 73 LARGE, claim, since 11:28, mac-metal-ae13
+- **0102-wedge-check-onset** 0 of 64, prepare, since 11:28, mac-metal-ae13
+
+## Waiting (0), in order
 
 Nothing.
 
-## Waiting (2), in order
-
-1. 0102-sealight-try4: 71 pictures LARGE, try 2, after: git var: Committer identity unknown *** Please tell me who you are. Run git config --global user.email "you@example.com"
-2. 0102-wedge-check-onset: 8 pictures
-
 ## Pictures going up
 
-- 0102-camera-try3: 12 of 45 parts
+- 0102-camera-try3: 19 of 45 parts
 - 0102-crater-z37: 0 of 3 parts
 - 0102-closeout-check1: 0 of 1 parts
 - 0102-lip-slab3: 0 of 6 parts
