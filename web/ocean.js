@@ -8952,25 +8952,37 @@ function makeRider(T,scene,sea,camera,volume) {
     const crossed=2+(m-sea.k.value*(direction.x*x+direction.y*(bank-29))-offset(x,bank))/omega;
     return (.375-peelDrive(sea,x,crossed,m))/sea.peelGain.value+ownLine(sea,x,group);
   }
-  // CPU twin of jetAnchor() for wave n: strength P, height H, weight w, age t (.26 tip leaves, 1 it lands).
-  function throwAt(x,n,clock) {
-    const P=plungeAt(sea,n);
-    if (!throwsAt(sea,n) || sea.face.value<=1 || direction.y<.3 || Math.abs(x)>=lipHalf) return null;
-    const m=tau*n, omega=sea.omega.value, [group,bank]=standing(x,m);
-    const phase=d=>sea.k.value*(direction.x*x+direction.y*(d-29))+omega*(clock-2)+offset(x,d)-m;
+  // What of a throw does not hang on the clock, kept for every place and wave that was asked for.
+  const thrown={state:-1,waves:new Map(),size:0};
+  function throwKept(x,n) {
+    if (thrown.state!==seaState || thrown.size>20000) { thrown.state=seaState; thrown.waves.clear(); thrown.size=0; }
+    let wave=thrown.waves.get(n);
+    if (!wave) thrown.waves.set(n,wave=new Map());
+    let found=wave.get(x);
+    if (!found) { wave.set(x,found=throwOf(x,n)); thrown.size++; }
+    return found;
+  }
+  function throwOf(x,n) {
+    const P=plungeAt(sea,n), m=tau*n, [group,bank]=standing(x,m), way=d=>[sea.k.value*(direction.x*x+direction.y*(d-29)),offset(x,d)];
     let run=1e4, own=1e4;
     for (let i=-30;i<=30;i++) {
       const there=x+.4*i, first=throwFirst(sea,there,m);
       const from=Math.max(first,throwAlone(there,m)), r=from+peelSlope*Math.abs(there-x);
       if (r<run) { run=r; own=from; }
     }
-    const a=phase(bank-clamp(run,-7,lipCarry))/omega, formed=Math.max(2,clamp(own,-7,lipRun));
+    const formed=Math.max(2,clamp(own,-7,lipRun));
     const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,formed,group), H=sea.face.value*group*Math.max(1,gain)*crestDrawn(x,m,sea.crestSeed.value.w,sea);
     const strength=smooth(rollerAt(sea,x,formed,group),0,.35)*(1-smooth(own,6,lipRun));
     const ordinary=bankOf(x,0)+Math.max(...[1,2,3,4].map(j=>offshoreShift(sea.profileRoller.value.image.data,x,1+j/16)));
-    const edge=phase(ordinary), over=phase(bank)/omega;
-    const w=smooth(H*Math.min(1,gain),.8,1.5)*strength*(1-smooth(Math.abs(x),lipHalf-5,lipHalf))*smooth(edge,-2,-1.5)*(1-smooth(edge,3.7,4.28))*smooth(over,-3,-2.4);
-    return {P,H,w,run,t:lipAge(P,a,H)};
+    return {P,H,run,m,tip:way(bank-clamp(run,-7,lipCarry)),edge:way(ordinary),over:way(bank),
+      weight:smooth(H*Math.min(1,gain),.8,1.5)*strength*(1-smooth(Math.abs(x),lipHalf-5,lipHalf))};
+  }
+  // CPU twin of jetAnchor() for wave n: strength P, height H, weight w, age t (.26 tip leaves, 1 it lands).
+  function throwAt(x,n,clock) {
+    if (!throwsAt(sea,n) || sea.face.value<=1 || direction.y<.3 || Math.abs(x)>=lipHalf) return null;
+    const {P,H,run,m,tip,edge:rim,over:top,weight}=throwKept(x,n), omega=sea.omega.value, phase=([way,plan])=>way+omega*(clock-2)+plan-m;
+    const edge=phase(rim), over=phase(top)/omega;
+    return {P,H,run,w:weight*smooth(edge,-2,-1.5)*(1-smooth(edge,3.7,4.28))*smooth(over,-3,-2.4),t:lipAge(P,phase(tip)/omega,H)};
   }
   // The plan is kept in steps of .67 m. Evened out over 8 m, so that nobody who follows the crest is jolted.
   function crestLine(x,time,wave) {
@@ -12354,15 +12366,19 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     return lineup.riders.some(r=>!r.wipe && r.t>0 && r.ride-r.t>3 && shoulderOf(r).ahead>.5);
   }
   const riding=({wave,right})=>lineup.riders.find(o=>o.wave===wave && o.right===right);
-  // The clock time to open on: the best ride, or a throwing lip, in the free part of the picture.
-  function bestWave() {
-    const {clock,omega,interval,setPlan,setHeights,face}=uniforms, period=2*Math.PI/omega.value, plan=setPlan.value, kept=clock.value;
+  // The clock time to open on: the best ride, or a throwing lip, in the free part of the picture. In slices: the scene
+  // goes on between them, so its clock is put back for each.
+  function* bestWave() {
+    const {clock,omega,interval,setPlan,setHeights,face}=uniforms, period=2*Math.PI/omega.value, plan=setPlan.value;
+    let running=clock.value;
+    const pause=function*() { clock.value=running; yield; running=clock.value; };
     const shot=shots.get(heading().key), box=stageBox();
     const rises=clamp(1.2-.5*face.value,-1.2,1);
     const offers=[];
     const offer=(score,time,wave,rider)=>{ offers.push({score,time,wave,rider}); };
     const far=!!shot?.near && 2*shot.head/box.h<.06;
     for (let set=0;set<(plan[20] ? 10 : 1);set++) for (let i=0;i<(plan[20] ? plan[2*set+1]-plan[2*set]+1 : 3) && i<4;i++) {
+      yield* pause();
       const wave=(plan[20] ? plan[2*set] : 0)+i, time=wave*period+2;
       const height=groupHeight(wave*period,omega.value,interval.value,plan,setHeights.value,1,1);
       clock.value=time+1;
@@ -12373,6 +12389,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         if (r.wipe) continue;
         let score=3*height-(far ? 0 : .8*i)-(riders.some(o=>o.wipe) ? 1.5 : 0), from=0, last=0, green=0;
         for (const at of rideTimes) if (at<r.ride-.2) {
+          yield* pause();
           clock.value=r.zero+at;
           paddle(lineup);
           const now=riding(r);
@@ -12405,20 +12422,20 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     for (const o of offers) {
       let {score,time}=o;
       if (throwsAt(uniforms,o.wave) && (o.rider ? ridden++<3 : alone++<3)) {
-        if (!free.has(o.wave)) { const t=throwMoment({wave:o.wave}); free.set(o.wave,t==null ? null : {time:t,seen:throwSeen(o.wave,t)}); }
+        if (!free.has(o.wave)) { const t=yield* throwMoment({wave:o.wave},pause); free.set(o.wave,t==null ? null : {time:t,seen:throwSeen(o.wave,t)}); }
         let seen=0;
-        const own=o.rider ? throwMoment(o) : undefined, loose=free.get(o.wave);
+        const own=o.rider ? yield* throwMoment(o,pause) : undefined, loose=free.get(o.wave);
         if (own!=null) { time=own; seen=throwSeen(o.wave,own); }
         if (loose && loose.seen>seen) ({time,seen}=loose);
         score+=40*seen;
       }
       if (score>best.score+1e-6) best={...o,score,time};
     }
-    if (best.wave!=null) best.time=breakingMoment(best);
-    clock.value=kept;
+    if (best.wave!=null) best.time=yield* breakingMoment(best,pause);
+    clock.value=running;
     return best.time;
   }
-  function breakingMoment({wave,time,rider}) {
+  function* breakingMoment({wave,time,rider},pause) {
     const {clock}=uniforms, early=moving ? .5 : 0, throws=throwsAt(uniforms,wave), shot=shots.get(heading().key), box=stageBox();
     const seen=(x,z)=>{
       if (!shot?.near) return true;
@@ -12428,6 +12445,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const small=!rider && uniforms.face.value<1.2, most=small ? .85 : .3, over=small ? .95 : .7;
     let pick=null;
     for (let at=0;at<=3.5;at+=.25) {
+      yield* pause();
       const d=time-early+at, white=whiteSeen(wave,d);
       let score=2*smooth01((white-.04)/(most-.04))-2*smooth01((white-over)/.25)-.1*at+(throws ? 1.5*throwSeen(wave,d) : 0);
       clock.value=d;
@@ -12477,11 +12495,12 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     }
     return seen;
   }
-  function throwMoment({wave,rider}) {
+  function* throwMoment({wave,rider},pause) {
     const {clock}=uniforms, half=.63;
     if (rider) {
       let pick=null;
       for (let at=.15;at<Math.min(rider.ride-.3,4.5);at+=.1) {
+        yield* pause();
         clock.value=rider.zero+at;
         paddle(lineup);
         const now=riding(rider);
@@ -12500,6 +12519,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const crest=wave*2*Math.PI/uniforms.omega.value+2;
     let pick=null;
     for (let x=-96;x<=96;x+=6) {
+      yield* pause();
       let b=null;
       for (let dt=-16;dt<=8;dt++) { const l=throwAt(x,wave,crest+dt); if (!l) break; if (l.t>=half) { b=dt; break; } }
       if (b==null || b===-16) continue;
@@ -12655,19 +12675,27 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       yield* profiles;
       edgeProfile.needsUpdate=true;
       profileHeight.needsUpdate=profileRoller.needsUpdate=true;
-      const still=S.mode==='still', wide=S.mode==='full' && !S.overview && !flying && !flight && anew && !fresh && !changed;
+      const still=S.mode==='still', wide=S.mode==='full' && !cinema.on && !S.overview && !flying && !flight && anew && !fresh && !changed;
       if ((still || wide) && !manual) {
+        // With the scene in view the picture goes on until the wave is found, and fades over to it.
+        const later=function*() {
+          const start=yield* bestWave();
+          hold(400);
+          opens=uniforms.clock.value=start;
+        };
         if (length===220 && !fresh && !changed && !flight) afterwards=setTimeout(()=>{
           if (S.overview || flight || beach?.spot!==spot || still && ridden()) return;
-          hold(400);
-          opens=uniforms.clock.value=bestWave();
+          chores.push(later());
           invalidate();
         },450);
-        else {
-          const start=wide || fresh || changed || flight || !ridden() ? bestWave() : uniforms.clock.value;
-          uniforms.clock.value=start;
-          if (flight) flight.landing=start;
-        }
+        else if (wide || fresh || changed || flight || !ridden()) {
+          if (open && !flying && !flight) chores.push(later());
+          else {
+            const start=yield* bestWave();
+            uniforms.clock.value=start;
+            if (flight) flight.landing=start;
+          }
+        } else if (flight) flight.landing=uniforms.clock.value;
       }
       opens=uniforms.clock.value;
       if (!flying) return;
