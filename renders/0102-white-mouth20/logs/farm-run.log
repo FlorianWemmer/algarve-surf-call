@@ -1,0 +1,51 @@
+[19:58:22] 10 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-mouth20
+[19:58:22] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:58:22] start translate-weld20 (translate b546bbbde5bd)
+[19:58:22] start translate-mouth20 (translate 408cb46c7736)
+[19:58:24] build b546bbbde5bd (b546bbbde5bd2a0cd74f8086e73952f3eb17957d): page
+[19:58:24] build 408cb46c7736 (408cb46c7736cca03f2aea397d46f864db6e2c99): page
+[19:58:25] translate-weld20: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:58:25] start weld20-carr (render b546bbbde5bd)
+[19:58:25] start weld20-carf (render b546bbbde5bd)
+[19:58:25] translate-mouth20: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:58:25] start mouth20-carr (render 408cb46c7736)
+[19:58:25] start mouth20-carf (render 408cb46c7736)
+[19:58:25] start mouth20-afront (render 408cb46c7736)
+[19:58:38] not yet: mouth20-afront lacks a shader of the guess, taken again
+[19:58:38] not yet: weld20-carr lacks a shader of the guess, taken again
+[19:58:39] not yet: mouth20-carf lacks a shader of the guess, taken again
+[19:58:39] not yet: weld20-carf lacks a shader of the guess, taken again
+[19:58:39] not yet: mouth20-carr lacks a shader of the guess, taken again
+[19:58:40] translate-weld20: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:58:40] start weld20-carf (render b546bbbde5bd)
+[19:58:40] start weld20-carr (render b546bbbde5bd)
+[19:58:42] translate-mouth20: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:58:42] start mouth20-carr (render 408cb46c7736)
+[19:58:42] start mouth20-carf (render 408cb46c7736)
+[19:58:42] start mouth20-afront (render 408cb46c7736)
+[19:58:52] taken weld20-carf 12.4s, counts when the translation has its 44 programs
+[19:58:52] taken weld20-carr 12.6s, counts when the translation has its 44 programs
+[19:58:53] done translate-mouth20 28.7s (1/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:58:53] start mouth20-tside (render 408cb46c7736)
+[19:58:53] done translate-weld20 29.2s (2/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:58:53] done weld20-carf 12.4s (3/10)
+[19:58:53] done weld20-carr 12.6s (4/10)
+[19:58:53] b546bbbde5bd: 2 pictures of the guess count
+[19:58:54] taken mouth20-carf 12.2s, counts when the translation has its 44 programs
+[19:58:54] done mouth20-carf 12.2s (5/10)
+[19:58:54] 408cb46c7736: 1 pictures of the guess count
+[19:58:54] start mouth20-zv (render 408cb46c7736)
+[19:58:54] taken mouth20-carr 12.3s, counts when the translation has its 44 programs
+[19:58:54] done mouth20-carr 12.3s (6/10)
+[19:58:54] 408cb46c7736: 1 pictures of the guess count
+[19:58:55] taken mouth20-afront 12.9s, counts when the translation has its 44 programs
+[19:58:55] done mouth20-afront 12.9s (7/10)
+[19:58:55] 408cb46c7736: 1 pictures of the guess count
+[19:58:55] start mouth20-zside (render 408cb46c7736)
+[19:59:04] done mouth20-tside 11.4s (8/10)
+[19:59:05] done mouth20-zv 10.7s (9/10)
+[19:59:11] done mouth20-zside 16.3s (10/10)
+[19:59:31] metrics.js: 8 pictures in 17.23 s: /Users/flo/surf-gpu-work/out/0102-white-mouth20/metrics.json
+[19:59:42] sheet.js: sheets in 10.0 s
+[19:59:47] lossless.js: 16 pictures (0 as differences) 23.7 -> 9.2 MB (38.9 %), pixels checked, in 4.6 s
+[19:59:49] 10 of 10 ok in 88 s: /Users/flo/surf-gpu-work/out/0102-white-mouth20/results.json
