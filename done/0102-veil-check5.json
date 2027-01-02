@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T15:38:28Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 39,
+ "ok": 0,
+ "total": 0,
+ "result": "check: gpu/0102-veil-main ok",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}
