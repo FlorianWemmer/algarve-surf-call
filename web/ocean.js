@@ -1856,7 +1856,8 @@ vec3 foamLight(vec3 n,vec3 sun,float direct,float lit,float open){
   return mix(vec3(luma(c)),c,${foamHue});
 }
 // Light wanders sideways through thick foam: a shadow takes a fifth of it.
-float foamSun(float sun,float shadow,float thick){ return sun*(1.-shadow*(1.-.8*thick)); }
+float foamKept=.8;
+float foamSun(float sun,float shadow,float thick){ return sun*(1.-shadow*(1.-foamKept*thick)); }
 float frothHash(vec2 p){ vec3 h=fract(vec3(p.xyx)*.1031); h+=dot(h,h.yzx+33.33); return fract((h.x+h.y)*h.z); }
 float frothNoise(vec2 p){
   vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
@@ -2049,7 +2050,7 @@ vec4 alongCrest(vec2 at,float rate){
       varying float body, tall, fore, heapRunning, foot;
       void main(){
         if(body<.06) discard;
-        foamAlbedo=foamTry[0].x;
+        foamAlbedo=foamTry[0].x; foamKept=.8*(1.-foamTry[0].z);
         float r=length(cameraPosition-place);
         float phase;
         vec4 flows=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,phase);
@@ -2068,7 +2069,7 @@ vec4 alongCrest(vec2 at,float rate){
         vec2 toSun=vec2(dot(sunDir,sideways),dot(sunDir,along));
         float level=length(toSun), rise=max(0.,dot(sunDir,across))/max(.05,level);
         vec2 u=level>1.e-4 ? toSun/max(level,1.e-4) : vec2(1.,0.);
-        float height=${heapRelief.toFixed(2)}*tall*smoothstep(.05,.5,body);
+        float height=(1.+foamTry[0].w)*${heapRelief.toFixed(2)}*tall*smoothstep(.05,.5,body);
         vec4 here=twoPhase(heapFroth(flows.xy),heapFroth(flows.zw),phase,heapMean);
         float ahead=twoPhase(heapFroth(flows.xy+.40*u),heapFroth(flows.zw+.40*u),phase,heapMean).r;
         vec2 grad=${heapSteep.toFixed(1)}*(2.*here.ba-1.), slope=height*grad;
@@ -2086,7 +2087,7 @@ vec4 alongCrest(vec2 at,float rate){
         open*=1.-foamTry[1].z*(1.-smoothstep(-.065,.02,lump.r-heapMean.r));
         open*=1.-.10*smoothstep(.45,.85,fore);
         open*=1.-.16*foot;
-        vec3 lightN=normalize(n+.65*(normalize(sunDir+vec3(0.,1.3,0.))-across)+vec3(0.,1.e-4,0.));
+        vec3 lightN=normalize(n+.65*(1.-foamTry[0].y)*(normalize(sunDir+vec3(0.,1.3,0.))-across)+vec3(0.,1.e-4,0.));
         vec3 c=frothColourAt(lightN,place,heapBase,open,relit)*(.80+.27*mix(.5,.4*d.g+.6*g.g,1.-smoothstep(12.,30.,r)));
         vec2 fronts=vec2(heapPlace.x,place.y+.6*clock), tops=heapPlace.xy;
         float topness=smoothstep(.45,.85,abs(normalAt.y)), w1=1.-smoothstep(.20,.45,px), w2=1.-smoothstep(.07,.16,px);
@@ -3612,7 +3613,7 @@ void main(){
       +textureLod(foamField,place+vec2(0.,r.y),0.).r+textureLod(foamField,place-vec2(0.,r.y),0.).r)/6.;
   }
 #endif
-  foamAlbedo=foamTry[0].x;
+  foamAlbedo=foamTry[0].x; foamKept=.8*(1.-foamTry[0].z);
   float eddy=.7, curls=.5, cover=0.;
   vec3 bubblesRGB=.95*foamLight(n,sunDir,directSun,foamSun(directSun,shade,0.),1.-hidden);
   float drawnUp=0.;
