@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T16:32:17Z",
+ "updated": "2027-01-02T16:32:55Z",
  "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:32:17Z",
+   "beat": "2027-01-02T16:32:55Z",
    "free_gb": 163,
-   "gpu_now": 58,
+   "gpu_now": 55,
    "gpu_10min": 25,
    "hold": null
   }
@@ -28,7 +28,7 @@
    "id": "0102-white-flicker1",
    "since": "2027-01-02T16:28:12Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 27,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -45,20 +45,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-crater-after191",
-   "since": "2027-01-02T16:29:09Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-smooth-foot1",
    "since": "2027-01-02T16:31:31Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 15,
    "large": false,
    "exclusive": false,
@@ -78,7 +68,7 @@
    "id": "0102-crater-z305b",
    "since": "2027-01-02T16:31:54Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false,
@@ -129,12 +119,23 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-veil-mp4",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 10,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-one-white17",
-   "up": 2,
+   "up": 17,
    "parts": 25,
    "worker": "mac-metal-ae13"
   },
@@ -739,6 +740,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-crater-after191",
+   "up": 0,
+   "parts": 13,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -746,6 +753,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T16:32:35Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 206,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.9 s",
+   "failed": null,
+   "parts": 13,
+   "uploaded": false,
+   "id": "0102-crater-after191"
+  },
   {
    "at": "2027-01-02T16:31:19Z",
    "worker": "mac-metal-ae13",
@@ -1224,18 +1243,6 @@
    "uploaded": true,
    "commit": "5bff98f655eb0de2a2282c8102548ffb92e32e96",
    "id": "000-0102-white-gate9"
-  },
-  {
-   "at": "2027-01-02T16:00:28Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 375,
-   "ok": 25,
-   "total": 25,
-   "result": "25/25 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s; check: gpu/0102-smooth-bend-next ok",
-   "failed": null,
-   "parts": 21,
-   "uploaded": false,
-   "id": "0102-smooth-next1"
   }
  ]
 }

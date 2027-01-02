@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:32:17Z",
+ "beat": "2027-01-02T16:32:55Z",
  "free_gb": 163,
- "gpu_now": 58,
+ "gpu_now": 55,
  "gpu_10min": 25,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "0102-white-flicker1",
    "since": "2027-01-02T16:28:12Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 27,
    "total": 27,
    "large": false,
    "exclusive": false
@@ -36,19 +36,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-crater-after191",
-   "since": "2027-01-02T16:29:09Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-smooth-foot1",
    "since": "2027-01-02T16:31:31Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 15,
    "large": false,
    "exclusive": false
@@ -66,7 +57,7 @@
    "id": "0102-crater-z305b",
    "since": "2027-01-02T16:31:54Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false
@@ -75,7 +66,7 @@
  "uploading": [
   {
    "id": "0102-one-white17",
-   "up": 2,
+   "up": 17,
    "parts": 25
   },
   {
@@ -577,6 +568,11 @@
    "id": "0102-closeout-side",
    "up": 0,
    "parts": 18
+  },
+  {
+   "id": "0102-crater-after191",
+   "up": 0,
+   "parts": 13
   },
   {
    "id": "c2-check",
