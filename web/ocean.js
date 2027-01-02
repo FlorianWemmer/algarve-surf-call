@@ -2589,6 +2589,7 @@ vec4 alongCrest(vec2 at,float rate){
       uniform sampler2D foamTile;
       uniform float clock;
       ${lumpShader}
+      uniform float heapLook;
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, fore, heapRunning, foot, pixelAt, above, middle, facing;
       void main(){
@@ -2651,6 +2652,15 @@ vec4 alongCrest(vec2 at,float rate){
         // Shade is the sky's light without the sun's, or it would turn brown.
         c=mix(c,foamLight(lightN,sunDir,directSun,0.,open)*vec3(.92,.98,1.05)*.62,shaded+.4*whole*(1.-shaded)*(1.-foamHides(.55*packed)));
         alpha=mix(alpha,max(alpha,.97),whole);
+        bool isHeap=facing>1.5;
+        if((heapLook>2.5 && heapLook<3.5 || heapLook>4.5) && !isHeap || heapLook>3.5 && heapLook<4.5 && isHeap) discard;
+        if(heapLook>.5 && heapLook<1.5 || heapLook>4.5){
+          float band=floor(fore*24.+.5);
+          vec3 tint=band<6. ? vec3(1.,.15,.1) : band<9. ? vec3(1.,.6,0.) : band<12. ? vec3(1.,1.,.1) : band<16. ? vec3(.1,.8,.1) : band<20. ? vec3(.1,.4,1.) : vec3(.7,.1,1.);
+          gl_FragColor=vec4(isHeap ? tint*(mod(band,2.)<.5 ? .55 : .9) : vec3(.5),1.);
+          return;
+        }
+        if(heapLook>1.5 && heapLook<2.5){ gl_FragColor=vec4(isHeap ? vec3(outline,smoothstep(.05,.45,torn),clear) : vec3(.5),1.); return; }
         if(alpha<.02) discard;
         c+=frothThrough(place,1.-alpha);
         gl_FragColor=vec4(alpha*air(c,place,1.),alpha);
@@ -2701,59 +2711,60 @@ vec4 alongCrest(vec2 at,float rate){
           crest=unfolded(vec3(x,0.,-line.y),clock,vec2(0.),crested,crestH);
           metres=sign(down)*length(p-crest);
         }
-        heapPlace=vec3(heapAt(x,line.x,metres),heapShift(x,line.x));
         heapRunning=heapRun();
-        float phase;
-        vec4 flows=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,phase);
-        float wander=.55*alongCrest(vec2(x*.021+line.x,.045*clock),.021).b+.30*alongCrest(vec2(x*.063+line.x,.13*clock),.063).b
-          +.15*alongCrest(vec2(x*.23+line.x,.31*clock),.23).b;
-        float toe=clamp(.68+1.9*(wander-.5),.34,.87);
-        float front=(down/reach+.55)/1.63;
-        float surge=alongCrest(vec2(x*.11+line.x,.21*clock),.11).b;
-        strength*=mix(1.,mix(smoothstep(.40,.62,surge),1.,smoothstep(.25,.80,strength)),max(1.-fray,smoothstep(1.2,2.6,line.z)));
-        strength*=smoothstep(-2.,-1.7,line.z)*(1.-smoothstep(10.,10.4,line.z));
-        float fall=clamp((toe+.10-front)/.18,0.,1.);
-        float profile=smoothstep(0.,toe,front)*fall*(2.-fall), beyond=heap*strength*(1.-smoothstep(84.,109.,abs(x)));
-        float seen=smoothstep(0.,.30,heap)*strength*(1.-smoothstep(84.,109.,abs(x)));
-        body=seen*profile;
-        tall=min(1.7,H)*smoothstep(.18,.5,H);
-        fore=front;
-        float bulk=tall*beyond*(swollen(flows,phase,x,line.x,liftLod())+.03
-          +.14*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)))*mix(.45,1.,smoothstep(${(.5*lipEdge[0]).toFixed(2)},${(lipEdge[1]+.25).toFixed(2)},plungeOf(x,line.x)));
         heapBase=p;
-        float clump=smoothstep(.725,.915,alongCrest(vec2(x*.17+line.x,down*.21+.4+.05*clock),.21).b);
-        float lumpy=.6*alongCrest(vec2(x*.061+line.x,.025*clock+.71),.061).b+.4*alongCrest(vec2(x*.19+.37*line.x,.06*clock+.29),.19).b;
-        float ceilY=(.72+.24*lumpy+.20*clump)*H, run=max(.02,q.z-p.z)/.12, width=mix(.35,.60,lumpy)*H;
-        float behind=max(0.,(toe+.10-front)*1.63*reach*run)/width, ahead=1.-min(behind,1.);
-        float floorY=clamp(p.y-(p.y-q.y)/(.12*run)*behind*width,crest.y-1.1*H,p.y);
-        float rounded=floorY+(ceilY-floorY)*sin(1.5708*(1.-ahead))-.20*H*smoothstep(1.,2.2,behind);
-        // It thins out and tears towards its lower end, so that it ends on the white of the water and not in a line.
-        body=seen*smoothstep(0.,toe,front)*smoothstep(0.,.60,behind);
-        // 1 in the middle of a front that still rolls, less towards its ends and where the white has yet to grow or grows old.
-        middle=smoothstep(.05,.40,seen)*smoothstep(0.,.8*toe,front)*smoothstep(.05,.90,behind);
-        vec3 rising=normalize(.20*normalAt+vec3(0.,1.,0.));
-        float lift=min(bulk*smoothstep(0.,toe,front),max(0.,rounded-p.y)/rising.y);
-        vec3 heaped=p+lift*rising;
-        float topAt=(.72+.24*lumpy+.20*clump)*H-p.y, raised=heaped.y-p.y, rounding=max(.01,.12*H);
-        float overKnee=max(0.,raised-topAt+rounding);
-        heaped.y=p.y+max(0.,min(raised,topAt-rounding)+overKnee/(1.+overKnee/rounding));
-        heaped=p+(heaped-p)*smoothstep(0.,1.,beyond);
-        p=heaped;
-        foot=(1.-smoothstep(.12,.30,(p.y-floorY)/max(.05*H,ceilY-floorY)))*step(behind,1.)*smoothstep(.10,.60,bulk/max(.1,H));
-        heapPlace.y+=smoothstep(.10,.60,bulk/max(.1,H))*max(0.,ceilY-max(rounded,heapBase.y));
+        tall=min(1.7,H)*smoothstep(.18,.5,H);
+        fore=(down/reach+.55)/1.63;
         vec3 span=right-left, row=vec3(1.,clamp(span.y/max(.1,span.x),-1.,1.),clamp(span.z/max(.1,span.x),-1.,1.));
-        float shaping=smoothstep(-.03,.03,(bulk*smoothstep(0.,toe,front)*rising.y-(rounded-heapBase.y))/max(.1,H))
-          *smoothstep(0.,.05*H,rounded-heapBase.y);
-        float dropping=-(ceilY-floorY)*1.5708*cos(1.5708*(1.-ahead))*step(behind,1.)/width*max(.02,q.z-heapBase.z);
-        along=normalize(vec3(0.,mix(q.y-heapBase.y,dropping,shaping),max(.02,q.z-heapBase.z)));
-        normalAt=normalize(cross(along,row));
-        float turnOf;
-        vec4 laid=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,turnOf);
-        float lobe=(twoPhase(heapFrothAt(laid.xy,liftLod()),heapFrothAt(laid.zw,liftLod()),turnOf,heapMean).r-heapMean.r)/.055;
-        float finer=(twoPhase(heapFrothAt(laid.xy*1.7+vec2(5.3,2.9),liftLod()+.77),heapFrothAt(laid.zw*1.7+vec2(5.3,2.9),liftLod()+.77),turnOf,heapMean).r-heapMean.r)/.055;
-        lobe=clamp(lobe,-2.,2.);
-        lobe=lobe*(1.-.15*abs(lobe))+.45*clamp(finer,-2.,2.);
-        p+=normalAt*lobe*${lobeLift.toFixed(2)}*tall*smoothstep(.10,.60,bulk/max(.1,H))*smoothstep(.05,.30,body);
+        vec3 rising=normalize(.20*normalAt+vec3(0.,1.,0.));
+        vec4 ahead, beside;
+        float rolls=strength, run=max(.02,q.z-p.z)/.12, beyond, seen, bulk, behind, floorY, ceilY, rounded, lump, aside=max(.3,2.*apart);
+        // Its shape a step aside, a step ahead and here. Light and fade need the slope of the heap itself, the water under it turns elsewhere.
+        for(int i=0;i<3;i++){
+          float X=x+(i==0 ? aside : 0.), front=fore+(i==1 ? .12/(1.63*reach) : 0.);
+          vec3 water=i==0 ? heapBase+aside*row : i==1 ? q : heapBase;
+          heapPlace=vec3(heapAt(X,line.x,metres+(i==1 ? length(q-heapBase) : 0.)),heapShift(X,line.x));
+          float phase;
+          vec4 flows=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,phase);
+          float wander=.55*alongCrest(vec2(X*.021+line.x,.045*clock),.021).b+.30*alongCrest(vec2(X*.063+line.x,.13*clock),.063).b
+            +.15*alongCrest(vec2(X*.23+line.x,.31*clock),.23).b;
+          float toe=clamp(.68+1.9*(wander-.5),.34,.87), surge=alongCrest(vec2(X*.11+line.x,.21*clock),.11).b;
+          strength=rolls*mix(1.,mix(smoothstep(.40,.62,surge),1.,smoothstep(.25,.80,rolls)),max(1.-fray,smoothstep(1.2,2.6,line.z)));
+          strength*=smoothstep(-2.,-1.7,line.z)*(1.-smoothstep(10.,10.4,line.z))*(1.-smoothstep(84.,109.,abs(X)));
+          beyond=heap*strength;
+          seen=smoothstep(0.,.30,heap)*strength;
+          bulk=tall*beyond*(swollen(flows,phase,X,line.x,liftLod())+.03
+            +.14*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)))*mix(.45,1.,smoothstep(${(.5*lipEdge[0]).toFixed(2)},${(lipEdge[1]+.25).toFixed(2)},plungeOf(X,line.x)));
+          float clump=smoothstep(.725,.915,alongCrest(vec2(X*.17+line.x,down*.21+.4+.05*clock),.21).b);
+          float lumpy=.6*alongCrest(vec2(X*.061+line.x,.025*clock+.71),.061).b+.4*alongCrest(vec2(X*.19+.37*line.x,.06*clock+.29),.19).b;
+          float width=mix(.35,.60,lumpy)*H, grown=smoothstep(0.,toe,front);
+          ceilY=(.72+.24*lumpy+.20*clump)*H;
+          behind=max(0.,(toe+.10-front)*1.63*reach*run)/width;
+          floorY=clamp(water.y-(heapBase.y-q.y)/(.12*run)*behind*width,crest.y-1.1*H,water.y);
+          rounded=floorY+(ceilY-floorY)*sin(1.5708*min(behind,1.))-.20*H*smoothstep(1.,2.2,behind);
+          float lift=min(bulk*grown,max(0.,rounded-water.y)/rising.y);
+          p=water+lift*rising;
+          float topAt=ceilY-water.y, raised=p.y-water.y, rounding=max(.01,.12*H), overKnee=max(0.,raised-topAt+rounding);
+          p.y=water.y+max(0.,min(raised,topAt-rounding)+overKnee/(1.+overKnee/rounding));
+          p=water+(p-water)*smoothstep(0.,1.,beyond);
+          // It thins out and tears towards its lower end, so that it ends on the white of the water and not in a line.
+          body=seen*grown*smoothstep(0.,.60,behind);
+          // 1 in the middle of a front that still rolls, less towards its ends and where the white has yet to grow or grows old.
+          middle=smoothstep(.05,.40,seen)*smoothstep(0.,.8*toe,front)*smoothstep(.05,.90,behind);
+          float thick=smoothstep(.10,.60,bulk/max(.1,H));
+          foot=(1.-smoothstep(.12,.30,(p.y-floorY)/max(.05*H,ceilY-floorY)))*step(behind,1.)*thick;
+          heapPlace.y+=thick*max(0.,ceilY-max(rounded,water.y));
+          // Lumps of two sizes stand out of it.
+          flows=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,phase);
+          float lobe=(twoPhase(heapFrothAt(flows.xy,liftLod()),heapFrothAt(flows.zw,liftLod()),phase,heapMean).r-heapMean.r)/.055;
+          float finer=(twoPhase(heapFrothAt(flows.xy*1.7+vec2(5.3,2.9),liftLod()+.77),heapFrothAt(flows.zw*1.7+vec2(5.3,2.9),liftLod()+.77),phase,heapMean).r-heapMean.r)/.055;
+          lobe=clamp(lobe,-2.,2.);
+          lump=(lobe*(1.-.15*abs(lobe))+.45*clamp(finer,-2.,2.))*${lobeLift.toFixed(2)}*tall*thick*smoothstep(.05,.30,body);
+          if(i==0) beside=vec4(p,lump); else if(i==1) ahead=vec4(p,lump);
+        }
+        vec3 up=normalize(cross(ahead.xyz-p,beside.xyz-p));
+        p+=lump*up;
+        normalAt=normalize(cross(ahead.xyz+ahead.w*up-p,beside.xyz+beside.w*up-p));
         vec3 toward=cameraPosition-p;
         p+=toward*min(.02,.30/max(1.,length(toward)));
         above=(p.y-crest.y)/max(.1,H);
@@ -10201,6 +10212,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   lipMesh.renderOrder=.45;
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
+  uniforms.heapLook={value:+(/heapLook=(\d)/.exec(location.hash)?.[1] ?? 0)};
   const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
   lipMesh.name='lip';
   puffs.name='whitewater';
