@@ -101,9 +101,9 @@ fn whiten(place:vec2f,carried:f32){
   // The tip leaves the nose, the rows after it further back along the top, from the crest at last. All leave level and fly
   // under the jet's own pull to the landing point of this plunge, so the crest's top runs on into a roof.
   let late=min(1.,leaves(row)/.75); let lead=leadOf(P); let start=vec2f(lead.x,lead.y*(1.-late))*(1.-late);
-  let fall=fallOf(P); let flight=sqrt(2.*(dropOf(P)-start.y)/fall);
+  let pull=fallOf(P); let flight=sqrt(2.*(dropOf(P)-start.y)/pull);
   let forth=(spanOf(P)-start.x-.5*PUSH*flight*flight)/flight;
-  let jet=vec3f(0.,-fall*G,PUSH*G);
+  let jet=vec3f(0.,-pull*G,PUSH*G);
   if(n.state<.5){
     let leaving=1.-.74*sw+sw*leaves(row);
     // A row lies on the crest before it leaves and comes over it from BEHIND, with the water that feeds the lip.
