@@ -1,0 +1,101 @@
+{
+ "note": "Curve: the foot inside the tube, lookup repaired and new floor",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t-fix",
+   "build": "origin/gpu/0102-curve-floor-meas1",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t-both",
+   "build": "origin/gpu/0102-curve-floor-meas2",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "name": "now-208",
+   "build": "origin/gpu/0102-one-strip-show",
+   "out": "now-208.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.84,
+   "name": "fix-184",
+   "build": "origin/gpu/0102-curve-floor-meas1",
+   "out": "fix-184.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.96,
+   "name": "fix-196",
+   "build": "origin/gpu/0102-curve-floor-meas1",
+   "out": "fix-196.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "name": "fix-208",
+   "build": "origin/gpu/0102-curve-floor-meas1",
+   "out": "fix-208.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.84,
+   "name": "both-184",
+   "build": "origin/gpu/0102-curve-floor-meas2",
+   "out": "both-184.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.96,
+   "name": "both-196",
+   "build": "origin/gpu/0102-curve-floor-meas2",
+   "out": "both-196.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "name": "both-208",
+   "build": "origin/gpu/0102-curve-floor-meas2",
+   "out": "both-208.png"
+  }
+ ]
+}
