@@ -3289,6 +3289,10 @@ void main(){
     /(1.+22.7*faceSigma*sqrt(faceSigma)),faceShare));
 #endif
   vec3 body = mix(vec3(.123,.190,.232),vec3(.239,.334,.353),.1768+.21*crest.z);
+#ifndef JET
+  // A crest stands in the light on both sides: traced through the water, up to a third more comes out of it than beside it.
+  body*=1.+.15*smoothstep(.3,.8,world.y/max(.4,face*crest.w));
+#endif
   float shade=0.;
   if (directSun>0.) {
     shade=max(landShadow(world,vec3(0.,1.,0.)),shadowAt(riderDepth,riderVP,world,.025/2600.));
