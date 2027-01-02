@@ -1,0 +1,4 @@
+{"about":{"what":"numbers per picture, defined at the top of research/lab/render/metrics.js","version":1,"edge":5,"seen":2.3,"against":null,"pictures":1,"seconds":1.9},
+"pictures":{
+"film/lanes.png":{"from":"raw","build":"origin/gpu/0102-one-strip-lanes","route":"arrifana?h=11&life=1&say=1","size":"390x844","clock":"2026-12-31T11:00","at":3.6,"hide":"sky,land,heap,spray,riders,people","w":778,"h":1285,"pixels":"3dc667676a8eee6d","L50":42.78,"L95":49.37,"L5":40.31,"lab":[45.69,27.99,-17.36],"C":39.37,"Y":0.15348,"white80":0.00003,"white70":0,"step":0.2366,"edge":13.313,"edge_share":0.00272,"stripe":0.4091,"stripe_v":0.4707,"aniso":0.869,"sd5":0.2848,"hp3":0.404,"film":{"frames":7,"w":778,"h":1285,"water":{"share":0.61479,"flicker":0.63,"mean":0.467,"jitter":0.46,"jitter_mean":0.439},"surf":{"share":0.0539,"flicker":7,"mean":1.583,"jitter":6.29,"jitter_mean":1.368},"wave":"water","by_frame":[0.209,0.312,0.434,0.329,0.435,0.345]}}
+}}
