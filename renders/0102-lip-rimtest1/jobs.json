@@ -1,0 +1,133 @@
+{
+ "note": "Why the lip's own rim draw does not show",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "1d3e87d73aee888cbb5487185ab27fe7b7677149",
+   "keep": true,
+   "name": "auto-translate-1d3e87d73aee"
+  },
+  {
+   "type": "translate",
+   "build": "3c07853e6a98be2d0bdbd52a70af21326bb376a6",
+   "keep": true,
+   "name": "auto-translate-3c07853e6a98"
+  },
+  {
+   "type": "translate",
+   "build": "9253c669b1f450bd64b231499723aceea7f615f6",
+   "keep": true,
+   "name": "auto-translate-9253c669b1f4"
+  },
+  {
+   "type": "translate",
+   "build": "e4d5cc5a8a2ba5937be0543608547b9844092d2f",
+   "keep": true,
+   "name": "auto-translate-e4d5cc5a8a2b"
+  },
+  {
+   "name": "afront-A",
+   "build": "3c07853e6a98be2d0bdbd52a70af21326bb376a6",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "afront-A.png"
+  },
+  {
+   "name": "aside-A",
+   "build": "3c07853e6a98be2d0bdbd52a70af21326bb376a6",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "aside-A.png"
+  },
+  {
+   "name": "afront-B",
+   "build": "9253c669b1f450bd64b231499723aceea7f615f6",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "afront-B.png"
+  },
+  {
+   "name": "aside-B",
+   "build": "9253c669b1f450bd64b231499723aceea7f615f6",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "aside-B.png"
+  },
+  {
+   "name": "afront-C",
+   "build": "1d3e87d73aee888cbb5487185ab27fe7b7677149",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "afront-C.png"
+  },
+  {
+   "name": "aside-C",
+   "build": "1d3e87d73aee888cbb5487185ab27fe7b7677149",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "aside-C.png"
+  },
+  {
+   "name": "afront-D",
+   "build": "e4d5cc5a8a2ba5937be0543608547b9844092d2f",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "afront-D.png"
+  },
+  {
+   "name": "aside-D",
+   "build": "e4d5cc5a8a2ba5937be0543608547b9844092d2f",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "aside-D.png"
+  }
+ ]
+}
