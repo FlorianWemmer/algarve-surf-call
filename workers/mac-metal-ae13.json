@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:31:43Z",
+ "beat": "2027-01-02T20:32:20Z",
  "free_gb": 165,
- "gpu_now": 61,
- "gpu_10min": 20,
+ "gpu_now": 29,
+ "gpu_10min": 21,
  "hold": null,
  "running": [
-  {
-   "id": "0102-lip-edge19",
-   "since": "2027-01-02T20:29:43Z",
-   "stage": "pictures",
-   "done": 20,
-   "total": 22,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-white-sheets",
    "since": "2027-01-02T20:29:56Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 6,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-white-gap22",
    "since": "2027-01-02T20:30:04Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 8,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -41,6 +32,24 @@
    "stage": "pictures",
    "done": 0,
    "total": 27,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-strip-129",
+   "since": "2027-01-02T20:32:09Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 10,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-power-tally0",
+   "since": "2027-01-02T20:32:15Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false
   }

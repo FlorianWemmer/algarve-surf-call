@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T20:31:43Z",
+ "updated": "2027-01-02T20:32:20Z",
  "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:31:43Z",
+   "beat": "2027-01-02T20:32:20Z",
    "free_gb": 165,
-   "gpu_now": 61,
-   "gpu_10min": 20,
+   "gpu_now": 29,
+   "gpu_10min": 21,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-lip-edge19",
-   "since": "2027-01-02T20:29:43Z",
-   "stage": "pictures",
-   "done": 20,
-   "total": 22,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-white-sheets",
    "since": "2027-01-02T20:29:56Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 6,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-white-gap22",
    "since": "2027-01-02T20:30:04Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 8,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -53,11 +43,45 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-strip-129",
+   "since": "2027-01-02T20:32:09Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 10,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-power-tally0",
+   "since": "2027-01-02T20:32:15Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:32:09Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 146,
+   "ok": 22,
+   "total": 22,
+   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 8.5 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "ecb47847d984fa9e2b95983c0fc4c4ac782dba69",
+   "id": "0102-lip-edge19"
+  },
   {
    "at": "2027-01-02T20:31:30Z",
    "worker": "mac-metal-ae13",
@@ -598,20 +622,6 @@
    "here": true,
    "commit": "7bd2904e06ac0d40e7025986329cdf813a9c4b2a",
    "id": "0102-lip-edgefilm14"
-  },
-  {
-   "at": "2027-01-02T20:11:03Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 114,
-   "ok": 27,
-   "total": 27,
-   "result": "27/27 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "eb3b1fa81d69147e8aa8e1057ae45c482968a427",
-   "id": "0102-lip-edge14"
   }
  ]
 }
