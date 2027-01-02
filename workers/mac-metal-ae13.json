@@ -2,11 +2,11 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:35:26Z",
+ "beat": "2027-01-02T18:35:55Z",
  "free_gb": 154,
  "gpu_now": 0,
- "gpu_10min": 41,
- "hold": "PAUSE: update of farm.py, about two minutes",
+ "gpu_10min": 39,
+ "hold": "stopped",
  "running": [],
  "uploading": [
   {
