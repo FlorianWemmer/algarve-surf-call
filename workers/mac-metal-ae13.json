@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:38:08Z",
- "free_gb": 120,
- "gpu_now": 71,
- "gpu_10min": 65,
+ "beat": "2027-01-02T00:38:43Z",
+ "free_gb": 131,
+ "gpu_now": 58,
+ "gpu_10min": 68,
  "hold": null,
  "running": [
   {
@@ -18,37 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "000-0-1-0040-lip-flight",
-   "since": "2027-01-02T00:32:26Z",
-   "stage": "shaders",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-1-0040-critic-mid",
-   "since": "2027-01-02T00:33:25Z",
-   "stage": "commit",
-   "done": 3,
-   "total": 3,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-2325-aerial-v2-film",
-   "since": "2027-01-02T00:34:32Z",
-   "stage": "commit",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-2335-peel-sections-gate",
    "since": "2027-01-02T00:35:58Z",
    "stage": "pictures",
-   "done": 59,
+   "done": 65,
    "total": 66,
    "large": true,
    "exclusive": false
@@ -57,17 +30,54 @@
    "id": "000-0-1-0006-tube-slabdbg5",
    "since": "2027-01-02T00:37:51Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 2,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-0048-foamlook-k",
+   "since": "2027-01-02T00:38:14Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 130,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-2338-aerial-v2-gate",
+   "since": "2027-01-02T00:38:17Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 90,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-2345-rise-f2",
+   "since": "2027-01-02T00:38:43Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 21,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0-1-0025-field-rhythm",
+   "id": "000-0-1-0040-lip-flight",
    "up": 0,
-   "parts": 18
+   "parts": 1
+  },
+  {
+   "id": "000-0-1-0040-critic-mid",
+   "up": 1,
+   "parts": 34
+  },
+  {
+   "id": "000-2325-aerial-v2-film",
+   "up": 0,
+   "parts": 23
   }
  ],
  "upload_trouble": null
