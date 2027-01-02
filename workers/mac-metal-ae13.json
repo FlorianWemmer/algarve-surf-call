@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:48:46Z",
- "free_gb": 159,
- "gpu_now": 30,
- "gpu_10min": 33,
+ "beat": "2027-01-02T16:49:23Z",
+ "free_gb": 160,
+ "gpu_now": 0,
+ "gpu_10min": 32,
  "hold": null,
  "running": [
-  {
-   "id": "0102-white-ribbon1",
-   "since": "2027-01-02T16:46:22Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-strip-60",
    "since": "2027-01-02T16:47:05Z",
@@ -27,43 +18,51 @@
    "exclusive": false
   },
   {
-   "id": "0102-closeout-early",
-   "since": "2027-01-02T16:47:43Z",
-   "stage": "commit",
-   "done": 3,
-   "total": 3,
+   "id": "0102-veil-gate10",
+   "since": "2027-01-02T16:48:46Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 66,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-dive3",
+   "since": "2027-01-02T16:48:46Z",
+   "stage": "pictures",
+   "done": 4,
+   "total": 31,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "000-0102-strip-61",
-   "since": "2027-01-02T16:48:23Z",
+   "id": "0102-power-strips1",
+   "since": "2027-01-02T16:48:53Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 13,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-seam1",
+   "since": "2027-01-02T16:48:53Z",
    "stage": "pictures",
    "done": 0,
-   "total": 4,
+   "total": 8,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-strip-holes5",
-   "up": 6,
-   "parts": 12
-  },
-  {
-   "id": "0102-sealight-lichen-final",
+   "id": "000-0102-strip-61",
    "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-gate3",
-   "up": 0,
-   "parts": 7
+   "parts": 4
   },
   {
    "id": "0102-crater-eyes3",
-   "up": 0,
+   "up": 2,
    "parts": 5
   },
   {
@@ -620,6 +619,16 @@
    "id": "0102-camera-dive2",
    "up": 0,
    "parts": 4
+  },
+  {
+   "id": "0102-closeout-early",
+   "up": 0,
+   "parts": 10
+  },
+  {
+   "id": "0102-white-ribbon1",
+   "up": 0,
+   "parts": 14
   },
   {
    "id": "c2-check",
