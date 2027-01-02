@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:33:32Z",
- "free_gb": 163,
- "gpu_now": 0,
- "gpu_10min": 24,
+ "beat": "2027-01-02T16:34:06Z",
+ "free_gb": 162,
+ "gpu_now": 75,
+ "gpu_10min": 26,
  "hold": null,
  "running": [
   {
@@ -29,7 +29,7 @@
   {
    "id": "0102-smooth-foot1",
    "since": "2027-01-02T16:31:31Z",
-   "stage": "pictures",
+   "stage": "checks",
    "done": 15,
    "total": 15,
    "large": false,
@@ -47,8 +47,8 @@
   {
    "id": "0102-closeout-side-check",
    "since": "2027-01-02T16:33:07Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
@@ -57,7 +57,7 @@
    "id": "0102-crater-next4",
    "since": "2027-01-02T16:33:27Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-main2",
-   "up": 3,
+   "up": 17,
    "parts": 109
   },
   {
