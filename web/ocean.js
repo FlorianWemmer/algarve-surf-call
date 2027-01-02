@@ -2382,7 +2382,7 @@ vec4 alongCrest(vec2 at,float rate){
       uniform float clock;
       ${lumpShader}
       varying vec3 place, normalAt, heapPlace, heapBase;
-      varying float body, tall, fore, heapRunning, foot, pixelAt;
+      varying float body, tall, fore, heapRunning, foot, pixelAt, above;
       void main(){
         if(body<.06) discard;
         float r=length(cameraPosition-place);
@@ -2424,7 +2424,9 @@ vec4 alongCrest(vec2 at,float rate){
         // Metres of way through the froth, over the water and through its rounding at a rim, times how densely it packs: lumps of three
         // sizes with gaps between them. At 1 it hides 95 %.
         float packed=exp(7.5*(here.r-heapMean.r)+1.6*clumps+2.*w2*(d.r-.5))*(1.-.6*gap);
-        float way=min(max(0.,place.y-heapBase.y),3.*tall*rim);
+        // What rises above the crest runs out towards its outline, lump by lump.
+        float outline=mix(1.,smoothstep(.12,.36,rim*(1.+.45*clamp((here.r-heapMean.r)/.055,-2.,2.))),smoothstep(-.02,.12,above));
+        float way=min(max(0.,place.y-heapBase.y),3.*tall*rim*outline);
         float thick=way/max(.12,.28*tall)*packed*smoothstep(.05,.45,torn);
         float alpha=foamHides(thick);
         if(alpha<.02) discard;
@@ -2434,12 +2436,13 @@ vec4 alongCrest(vec2 at,float rate){
   });
   group.add(new T.Mesh(shell,white(waves+rollerShader+liftLod+`
       varying vec3 place, normalAt, heapPlace, heapBase;
-      varying float body, tall, fore, heapRunning, foot, pixelAt;
+      varying float body, tall, fore, heapRunning, foot, pixelAt, above;
       uniform float pixelHeight;
       void main(){
         gl_Position=vec4(2.,2.,2.,1.);
         body=0.;
         foot=0.;
+        above=0.;
         if(incidence.y<.38 || face<=.35) return;
         float x=position.x, reach=rollerLength(), down=mix(-.55,1.08,position.y)*reach;
         vec3 line, p, q, left=vec3(-1.,0.,0.), right=vec3(1.,0.,0.);
@@ -2521,6 +2524,7 @@ vec4 alongCrest(vec2 at,float rate){
         p+=normalAt*lobe*${lobeLift.toFixed(2)}*tall*smoothstep(.10,.60,bulk/max(.1,H))*smoothstep(.05,.30,body);
         vec3 toward=cameraPosition-p;
         p+=toward*min(.02,.30/max(1.,length(toward)));
+        above=(p.y-crest.y)/max(.1,H);
         place=p;
         pixelAt=2.*length(toward)/(max(1.,pixelHeight)*projectionMatrix[1][1]);
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
@@ -2575,13 +2579,15 @@ vec4 alongCrest(vec2 at,float rate){
   group.add(new T.Mesh(landed,white(waves+rollerShader+laneShader+`
       uniform highp sampler2D sweptLight;`+acrossShader+`
       varying vec3 place, normalAt, heapPlace, heapBase;
-      varying float body, tall, fore, heapRunning, foot, pixelAt;
+      varying float body, tall, fore, heapRunning, foot, pixelAt, above;
       uniform float pixelHeight;
       ${onSwept}
       void main(){
         gl_Position=vec4(2.,2.,2.,1.);
         body=0.;
         foot=0.;
+        // Its edges are torn here already.
+        above=-1.;
         vec3 lane=laneAt(position.x);
         float wide=max(.05,lane.y*${(2/(rows>30 ? seaGrids.fine : seaGrids.phone)[0][0]).toFixed(7)}), sheet=position.z, way=0., nearer=.35, found=0.;
         if(face<=1. || lipAny<=0. || acrossAt(lane.x)<0.) return;
@@ -2787,7 +2793,7 @@ vec4 alongCrest(vec2 at,float rate){
       emit(p,sqrt(9.81*D)*vec3(aside,up-age,ahead),D*(.008+.05*size*size*size*size),.85*smoothstep(0.,.05,age)*min(1.,2.*(crest.w-.1)));
     }`);
   for (const part of group.children) {
-    // The heap comes just before the lip (3.5), drops after it. None writes depth.
+    // Heap and landing come after sea and lip (.45), whose depth hides what lies behind them, and before the drops. None writes depth.
     part.renderOrder=part.geometry===shell || part.geometry===landed ? 3.4 : 4;
     part.frustumCulled=false;
   }
