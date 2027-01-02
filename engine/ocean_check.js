@@ -1358,6 +1358,14 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   // Along the crest it begins as a thin seam where the section broke and deepens over one to two wave heights
   for (let along=0;along<3;along+=.05) assert.ok(Math.abs(spillWhite(.1,20,along+.05)[1]-spillWhite(.1,20,along)[1])<=.04);
   assert.ok(spillWhite(.1,20,0)[1]<=.1 && Math.abs(spillWhite(.1,20,1)[1]-.55)<.01 && spillWhite(.1,20,2.2)[1]>=.88);
+  // Without a lip a wave turns white from the crest down by how long it has been breaking there: never the whole front at once, and
+  // nothing ahead of its foot before the bore has formed
+  const plain=s=>s.replace(/(\d)\.(?!\d)/g,'$1'), covering=new Function('along','depth','max','mix','smoothstep',`const place=.5,crumbles=1,crestHeight=1-depth,sm=smoothstep,covers=${plain(ocean.match(/float spillReach\(float along\)\{ return ([^;]*);/)[1])};return ${plain(ocean.match(/bore\*=([^;]*);/)[1])};`);
+  const white=(along,depth)=>covering(along,depth,Math.max,(a,b,t)=>a+(b-a)*t,(a,b,x)=>smooth(x,a,b));
+  for (const depth of [.3,.6,.85]) assert.ok(white(0,depth)<1e-9 && white(2.2,depth)>.5,depth);
+  for (let along=0;along<4;along+=.05) { assert.ok(white(along,0)>.99); for (const depth of [.2,.5,.8]) assert.ok(white(along+.05,depth)>=white(along,depth)-1e-9 && white(along+.05,depth)-white(along,depth)<.8,`${along} ${depth}`); }
+  for (const along of [.25,1,2.2]) assert.ok(white(along,1.05)<.01,along);
+  assert.ok(white(3.5,1.05)===1);
   // No pane with vertical ends
   { const slope=+ocean.match(/const peelSlope=([.\d]+);/)[1];
     assert.ok(Math.atan(slope)*180/Math.PI>=40 && Math.atan(slope)*180/Math.PI<=55,'peel angle '+slope);
