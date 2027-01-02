@@ -4789,6 +4789,9 @@ void main(){
     c*=1.-.20*shaded*directSun*(1.-shade)*(1.-cover)*smoothstep(0.,.2,dot(rippleBase,sunDir));
     }
     c=mix(c,bubblesRGB,cover);
+#ifndef JET
+    c=vec3(clamp(-crest.y,0.,1.),clamp(crest.z,0.,1.),left_.r);
+#endif
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
 #endif
