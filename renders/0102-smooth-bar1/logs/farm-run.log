@@ -1,0 +1,47 @@
+[19:43:44] 9 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-bar1
+[19:43:44] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:43:44] start auto-translate-0102-smooth-bar1-meas (translate cf7b48d534d5)
+[19:43:46] build cf7b48d534d5 (origin/gpu/0102-smooth-bar1-meas): page
+[19:43:52] auto-translate-0102-smooth-bar1-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:43:52] start top0 (render cf7b48d534d5)
+[19:43:52] start top1 (render cf7b48d534d5)
+[19:43:52] start top2 (render cf7b48d534d5)
+[19:43:53] start top3 (render cf7b48d534d5)
+[19:44:02] start top5 (render cf7b48d534d5)
+[19:44:04] not yet: top1 lacks a shader of the guess, taken again
+[19:44:05] not yet: top0 lacks a shader of the guess, taken again
+[19:44:05] not yet: top3 lacks a shader of the guess, taken again
+[19:44:06] not yet: top2 lacks a shader of the guess, taken again
+[19:44:08] auto-translate-0102-smooth-bar1-meas: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:44:08] start top2 (render cf7b48d534d5)
+[19:44:08] start top3 (render cf7b48d534d5)
+[19:44:08] start top0 (render cf7b48d534d5)
+[19:44:08] start top1 (render cf7b48d534d5)
+[19:44:13] taken top5 11.1s, counts when the translation has its 45 programs
+[19:44:13] start top6 (render cf7b48d534d5)
+[19:44:17] taken top6 3.4s, counts when the translation has its 45 programs
+[19:44:17] start le0 (render cf7b48d534d5)
+[19:44:21] done auto-translate-0102-smooth-bar1-meas 34.1s (1/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:44:21] done top5 11.1s (2/9)
+[19:44:21] done top6 3.4s (3/9)
+[19:44:21] cf7b48d534d5: 2 pictures of the guess count
+[19:44:22] taken top2 13.7s, counts when the translation has its 45 programs
+[19:44:22] done top2 13.7s (4/9)
+[19:44:22] cf7b48d534d5: 1 pictures of the guess count
+[19:44:23] taken top3 14.8s, counts when the translation has its 45 programs
+[19:44:23] done top3 14.8s (5/9)
+[19:44:23] cf7b48d534d5: 1 pictures of the guess count
+[19:44:24] taken top1 15.3s, counts when the translation has its 45 programs
+[19:44:24] done top1 15.3s (6/9)
+[19:44:24] cf7b48d534d5: 1 pictures of the guess count
+[19:44:24] start le1 (render cf7b48d534d5)
+[19:44:24] taken top0 16.1s, counts when the translation has its 45 programs
+[19:44:24] done top0 16.1s (7/9)
+[19:44:24] cf7b48d534d5: 1 pictures of the guess count
+[19:44:27] taken le0 10.1s, counts when the translation has its 44 programs
+[19:44:27] done le0 10.1s (8/9)
+[19:44:27] cf7b48d534d5: 1 pictures of the guess count
+[19:44:36] done le1 11.6s (9/9)
+[19:44:45] metrics.js: 8 pictures in 6.99 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar1/metrics.json
+[19:44:52] sheet.js: sheets in 5.5 s
+[19:44:52] 9 of 9 ok in 68 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar1/results.json
