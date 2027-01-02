@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T10:51:04Z",
+ "updated": "2027-01-02T10:51:39Z",
  "disk_free_gb": 111,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:51:04Z",
+   "beat": "2027-01-02T10:51:39Z",
    "free_gb": 111,
-   "gpu_now": 92,
-   "gpu_10min": 53,
+   "gpu_now": 93,
+   "gpu_10min": 55,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-lip-end1",
-   "since": "2027-01-02T10:46:16Z",
-   "stage": "commit",
-   "done": 78,
-   "total": 78,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-labs3",
    "since": "2027-01-02T10:46:16Z",
    "stage": "pictures",
-   "done": 61,
+   "done": 68,
    "total": 110,
    "large": false,
    "exclusive": false,
@@ -37,7 +27,7 @@
   {
    "id": "0102-foam-try2b",
    "since": "2027-01-02T10:46:34Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 28,
    "total": 28,
    "large": false,
@@ -48,7 +38,7 @@
    "id": "0102-wedge-throw",
    "since": "2027-01-02T10:49:02Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 7,
    "total": 15,
    "large": false,
    "exclusive": false,
@@ -56,8 +46,27 @@
   }
  ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-lip-end1",
+   "up": 4,
+   "parts": 8,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T10:51:10Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 293,
+   "ok": 78,
+   "total": 78,
+   "result": "78/78 ok, JOBS 6, adapter apple/metal-3, render mean 7.0 s",
+   "failed": null,
+   "parts": 8,
+   "uploaded": false,
+   "id": "0102-lip-end1"
+  },
   {
    "at": "2027-01-02T10:48:57Z",
    "worker": "mac-metal-ae13",
@@ -564,19 +573,6 @@
    "uploaded": true,
    "commit": "8027a05e2b714e1aeb370ddc0e28702d0743d79a",
    "id": "000-0-1-0058-tube-slabcav"
-  },
-  {
-   "at": "2027-01-02T00:57:32Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 447,
-   "ok": 64,
-   "total": 64,
-   "result": "64/64 ok, JOBS 6, adapter apple/metal-3, render mean 7.5 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "f424ec2e8095b1855492de87c1ab1012dd6924e9",
-   "id": "000-0-1-0052-foamlook-c4"
   }
  ]
 }
