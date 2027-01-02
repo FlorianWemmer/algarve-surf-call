@@ -1,0 +1,113 @@
+{
+ "note": "Closeout: lobes that stay in place, and the uneven throw at Arrifana and Tonel",
+ "jobs": [
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.42,
+   "film": {
+    "frames": 16,
+    "step": 40,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-closeout-lobe1",
+   "name": "z-desk-1",
+   "out": "l/z-desk-1.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.42,
+   "film": {
+    "frames": 16,
+    "step": 40,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-closeout-lobe2",
+   "name": "z-phone-2",
+   "out": "l/z-phone-2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": -0.1,
+   "film": {
+    "frames": 32,
+    "step": 50,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-one-body-meas5",
+   "name": "arrifana-now",
+   "out": "l/arrifana-now.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": -0.1,
+   "film": {
+    "frames": 32,
+    "step": 50,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-closeout-lobe2",
+   "name": "arrifana-2",
+   "out": "l/arrifana-2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "route": "tonel?h=11&life=1&eye=front",
+   "at": -0.1,
+   "film": {
+    "frames": 32,
+    "step": 50,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-one-body-meas5",
+   "name": "tonel-now",
+   "out": "l/tonel-now.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "route": "tonel?h=11&life=1&eye=front",
+   "at": -0.1,
+   "film": {
+    "frames": 32,
+    "step": 50,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-closeout-lobe2",
+   "name": "tonel-2",
+   "out": "l/tonel-2.png"
+  }
+ ]
+}
