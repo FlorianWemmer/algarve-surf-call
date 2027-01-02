@@ -1,0 +1,47 @@
+{
+ "note": "The new colour at dusk and at dawn",
+ "defaults": {
+  "size": "1440x900",
+  "dpr": 1,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "at": -1
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-water",
+   "keep": true
+  },
+  {
+   "name": "amado-dusk-main",
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "route": "amado?d=2026-12-31&h=17",
+   "clock": "2026-12-31T17:10",
+   "out": "amado-dusk/main.png"
+  },
+  {
+   "name": "amado-dusk-new",
+   "build": "origin/gpu/0102-sealight-water",
+   "route": "amado?d=2026-12-31&h=17",
+   "clock": "2026-12-31T17:10",
+   "out": "amado-dusk/new.png"
+  },
+  {
+   "name": "zavial-dawn-main",
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "route": "zavial-point?d=2027-01-05&h=8",
+   "clock": "2027-01-05T08:05",
+   "out": "zavial-dawn/main.png"
+  },
+  {
+   "name": "zavial-dawn-new",
+   "build": "origin/gpu/0102-sealight-water",
+   "route": "zavial-point?d=2027-01-05&h=8",
+   "clock": "2027-01-05T08:05",
+   "out": "zavial-dawn/new.png"
+  }
+ ]
+}

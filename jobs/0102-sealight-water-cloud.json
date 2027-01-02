@@ -1,0 +1,47 @@
+{
+ "note": "The new colour under a closed sky",
+ "defaults": {
+  "size": "1440x900",
+  "dpr": 1,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "at": -1
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-water",
+   "keep": true
+  },
+  {
+   "name": "arr-cloud-main",
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "route": "arrifana?d=2027-01-03&h=12",
+   "clock": "2027-01-03T12:00",
+   "out": "arr-cloud/main.png"
+  },
+  {
+   "name": "arr-cloud-new",
+   "build": "origin/gpu/0102-sealight-water",
+   "route": "arrifana?d=2027-01-03&h=12",
+   "clock": "2027-01-03T12:00",
+   "out": "arr-cloud/new.png"
+  },
+  {
+   "name": "meia-cloud-main",
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "route": "meia-praia?d=2027-01-03&h=12",
+   "clock": "2027-01-03T12:00",
+   "out": "meia-cloud/main.png"
+  },
+  {
+   "name": "meia-cloud-new",
+   "build": "origin/gpu/0102-sealight-water",
+   "route": "meia-praia?d=2027-01-03&h=12",
+   "clock": "2027-01-03T12:00",
+   "out": "meia-cloud/new.png"
+  }
+ ]
+}
