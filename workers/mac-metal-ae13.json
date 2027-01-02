@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:29:05Z",
+ "beat": "2027-01-02T21:29:40Z",
  "free_gb": 158,
- "gpu_now": 94,
- "gpu_10min": 61,
+ "gpu_now": 28,
+ "gpu_10min": 58,
  "hold": null,
  "running": [
   {
    "id": "0102-camera-trial3",
    "since": "2027-01-02T21:25:56Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 24,
    "total": 25,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-smooth-fold5",
    "since": "2027-01-02T21:27:02Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-body-census1",
    "since": "2027-01-02T21:28:17Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 12,
    "total": 30,
    "large": false,
    "exclusive": false
