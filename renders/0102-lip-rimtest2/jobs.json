@@ -1,0 +1,81 @@
+{
+ "note": "Which range of the lip's mesh is drawn",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "46eafad480decfbba283093a2b0eb7dafe9746c8",
+   "keep": true,
+   "name": "auto-translate-46eafad480de"
+  },
+  {
+   "type": "translate",
+   "build": "52e35bbf4961cb276fc3ec1077485a6c5750985d",
+   "keep": true,
+   "name": "auto-translate-52e35bbf4961"
+  },
+  {
+   "type": "translate",
+   "build": "aa8580374759dd8afac1f4ced9e7ebaad913b07d",
+   "keep": true,
+   "name": "auto-translate-aa8580374759"
+  },
+  {
+   "type": "translate",
+   "build": "c1644793241728cf9f8242b885333edad3f105bf",
+   "keep": true,
+   "name": "auto-translate-c16447932417"
+  },
+  {
+   "name": "afront-E",
+   "build": "52e35bbf4961cb276fc3ec1077485a6c5750985d",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "afront-E.png"
+  },
+  {
+   "name": "afront-F",
+   "build": "c1644793241728cf9f8242b885333edad3f105bf",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "afront-F.png"
+  },
+  {
+   "name": "afront-G",
+   "build": "aa8580374759dd8afac1f4ced9e7ebaad913b07d",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "afront-G.png"
+  },
+  {
+   "name": "afront-H",
+   "build": "46eafad480decfbba283093a2b0eb7dafe9746c8",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "afront-H.png"
+  }
+ ]
+}

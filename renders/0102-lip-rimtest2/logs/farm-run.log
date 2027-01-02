@@ -1,0 +1,49 @@
+[19:55:37] 8 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-rimtest2
+[19:55:37] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:55:37] start auto-translate-46eafad480de (translate 46eafad480de)
+[19:55:37] start auto-translate-52e35bbf4961 (translate 52e35bbf4961)
+[19:55:37] start auto-translate-aa8580374759 (translate aa8580374759)
+[19:55:37] start auto-translate-c16447932417 (translate c16447932417)
+[19:55:42] build 46eafad480de (46eafad480decfbba283093a2b0eb7dafe9746c8): page
+[19:55:42] build 52e35bbf4961 (52e35bbf4961cb276fc3ec1077485a6c5750985d): page
+[19:55:42] build aa8580374759 (aa8580374759dd8afac1f4ced9e7ebaad913b07d): page
+[19:55:42] build c16447932417 (c1644793241728cf9f8242b885333edad3f105bf): page
+[19:55:49] auto-translate-aa8580374759: pictures go on with a guess of 38 programs, each is checked against the translation
+[19:55:50] auto-translate-c16447932417: pictures go on with a guess of 38 programs, each is checked against the translation
+[19:55:50] auto-translate-52e35bbf4961: pictures go on with a guess of 38 programs, each is checked against the translation
+[19:55:50] start afront-F (render c16447932417)
+[19:55:50] start afront-E (render 52e35bbf4961)
+[19:55:50] auto-translate-46eafad480de: pictures go on with a guess of 38 programs, each is checked against the translation
+[19:55:50] start afront-G (render aa8580374759)
+[19:55:51] start afront-H (render 46eafad480de)
+[19:56:01] not yet: afront-F lacks a shader of the guess, taken again
+[19:56:02] not yet: afront-G lacks a shader of the guess, taken again
+[19:56:02] auto-translate-aa8580374759: pictures go on with a guess of 66 programs, each is checked against the translation
+[19:56:03] not yet: afront-E lacks a shader of the guess, taken again
+[19:56:03] not yet: afront-H lacks a shader of the guess, taken again
+[19:56:18] auto-translate-c16447932417: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:56:18] start afront-G (render aa8580374759)
+[19:56:19] done auto-translate-aa8580374759 37.1s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:56:29] start afront-F (render c16447932417)
+[19:56:30] taken afront-G 11.3s, counts when the translation has its 46 programs
+[19:56:30] done afront-G 11.3s (2/8)
+[19:56:30] aa8580374759: 1 pictures of the guess count
+[19:56:32] done auto-translate-c16447932417 49.2s (3/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:56:36] taken afront-F 7.6s, counts when the translation has its 45 programs
+[19:56:36] done afront-F 7.6s (4/8)
+[19:56:36] c16447932417: 1 pictures of the guess count
+[19:56:41] auto-translate-52e35bbf4961: pictures go on with a guess of 66 programs, each is checked against the translation
+[19:56:41] start afront-E (render 52e35bbf4961)
+[19:56:50] taken afront-E 8.8s, counts when the translation has its 46 programs
+[19:56:54] done auto-translate-52e35bbf4961 71.7s (5/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:56:54] done afront-E 8.8s (6/8)
+[19:56:54] 52e35bbf4961: 1 pictures of the guess count
+[19:57:02] auto-translate-46eafad480de: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:57:06] start afront-H (render 46eafad480de)
+[19:57:17] taken afront-H 10.9s, counts when the translation has its 45 programs
+[19:57:17] done auto-translate-46eafad480de 95s (7/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:57:17] done afront-H 10.9s (8/8)
+[19:57:17] 46eafad480de: 1 pictures of the guess count
+[19:57:19] metrics.js: 4 pictures in 0.93 s: /Users/flo/surf-gpu-work/out/0102-lip-rimtest2/metrics.json
+[19:57:23] sheet.js: sheets in 3.6 s
+[19:57:23] 8 of 8 ok in 106 s: /Users/flo/surf-gpu-work/out/0102-lip-rimtest2/results.json
