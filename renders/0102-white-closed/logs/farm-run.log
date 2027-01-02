@@ -1,0 +1,65 @@
+[21:07:46] 16 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-closed
+[21:07:46] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:07:46] start translate-now10 (translate c13f51b40d8e)
+[21:07:46] start translate-closed (translate cdf4c5e90a46)
+[21:07:47] build cdf4c5e90a46 (cdf4c5e90a46f0fda0c08f1d933d486f432a613b): page
+[21:07:47] translate-now10: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:07:47] start now10-carr (render c13f51b40d8e)
+[21:07:47] start now10-w22 (render c13f51b40d8e)
+[21:07:47] start now10-amado (render c13f51b40d8e)
+[21:07:47] start now10-zfront (render c13f51b40d8e)
+[21:07:47] start now10-afront (render c13f51b40d8e)
+[21:07:48] translate-closed: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:07:56] not yet: now10-carr lacks a shader of the guess, taken again
+[21:07:56] start closed-carr (render cdf4c5e90a46)
+[21:07:56] not yet: now10-amado lacks a shader of the guess, taken again
+[21:07:56] start closed-w22 (render cdf4c5e90a46)
+[21:07:57] not yet: now10-afront lacks a shader of the guess, taken again
+[21:07:57] start closed-amado (render cdf4c5e90a46)
+[21:07:57] not yet: now10-zfront lacks a shader of the guess, taken again
+[21:07:57] start closed-zfront (render cdf4c5e90a46)
+[21:07:57] not yet: now10-w22 lacks a shader of the guess, taken again
+[21:07:57] start closed-afront (render cdf4c5e90a46)
+[21:07:58] translate-now10: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:08:04] not yet: closed-carr lacks a shader of the guess, taken again
+[21:08:04] not yet: closed-amado lacks a shader of the guess, taken again
+[21:08:04] start now10-carr (render c13f51b40d8e)
+[21:08:04] not yet: closed-w22 lacks a shader of the guess, taken again
+[21:08:04] not yet: closed-zfront lacks a shader of the guess, taken again
+[21:08:05] not yet: closed-afront lacks a shader of the guess, taken again
+[21:08:11] done translate-now10 24.4s (1/16) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:08:15] start now10-zfront (render c13f51b40d8e)
+[21:08:20] taken now10-carr 15.3s, counts when the translation has its 45 programs
+[21:08:20] done now10-carr 15.3s (2/16)
+[21:08:20] c13f51b40d8e: 1 pictures of the guess count
+[21:08:26] translate-closed: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:08:29] done now10-zfront 14.4s (3/16)
+[21:08:33] start now10-afront (render c13f51b40d8e)
+[21:08:34] start now10-tside (render c13f51b40d8e)
+[21:08:37] done translate-closed 50.4s (4/16) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:08:45] start now10-w22 (render c13f51b40d8e)
+[21:08:47] start now10-amado (render c13f51b40d8e)
+[21:08:48] done now10-afront 15.1s (5/16)
+[21:08:50] done now10-tside 15.8s (6/16)
+[21:08:57] done now10-w22 11.3s (7/16)
+[21:08:57] done now10-amado 10s (8/16)
+[21:09:01] start closed-afront (render cdf4c5e90a46)
+[21:09:06] start closed-w22 (render cdf4c5e90a46)
+[21:09:09] start closed-zfront (render cdf4c5e90a46)
+[21:09:12] start closed-amado (render cdf4c5e90a46)
+[21:09:14] done closed-afront 13.6s (9/16)
+[21:09:15] start closed-tside (render cdf4c5e90a46)
+[21:09:17] done closed-w22 11.5s (10/16)
+[21:09:18] done closed-zfront 8.9s (11/16)
+[21:09:21] done closed-amado 9s (12/16)
+[21:09:21] start closed-z187 (render cdf4c5e90a46)
+[21:09:22] start closed-carr (render cdf4c5e90a46)
+[21:09:27] done closed-tside 11.9s (13/16)
+[21:09:29] start now10-z187 (render c13f51b40d8e)
+[21:09:40] done closed-z187 19.3s (14/16)
+[21:09:44] done closed-carr 21.6s (15/16)
+[21:09:45] done now10-z187 16.1s (16/16)
+[21:09:56] metrics.js: 14 pictures in 9.43 s: /Users/flo/surf-gpu-work/out/0102-white-closed/metrics.json
+[21:10:01] sheet.js: sheets in 4.6 s
+[21:10:07] lossless.js: 28 pictures (0 as differences) 44.3 -> 18.5 MB (41.8 %), pixels checked, in 5.9 s
+[21:10:08] 16 of 16 ok in 142 s: /Users/flo/surf-gpu-work/out/0102-white-closed/results.json
