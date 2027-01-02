@@ -1,45 +1,25 @@
 {
- "updated": "2027-01-02T15:49:25Z",
+ "updated": "2027-01-02T15:49:59Z",
  "disk_free_gb": 171,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:49:25Z",
+   "beat": "2027-01-02T15:49:59Z",
    "free_gb": 171,
-   "gpu_now": 67,
+   "gpu_now": 77,
    "gpu_10min": 44,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-holes1",
-   "since": "2027-01-02T15:46:33Z",
-   "stage": "commit",
-   "done": 16,
-   "total": 16,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-gate7",
    "since": "2027-01-02T15:46:46Z",
    "stage": "pictures",
-   "done": 43,
+   "done": 58,
    "total": 60,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-smooth-bend2",
-   "since": "2027-01-02T15:46:46Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,15 +27,15 @@
   {
    "id": "0102-crater-joint1",
    "since": "2027-01-02T15:47:31Z",
-   "stage": "pictures",
-   "done": 12,
+   "stage": "checks",
+   "done": 13,
    "total": 13,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-sealight-relief-b",
+   "id": "0102-sealight-relief-c",
    "since": "2027-01-02T15:48:26Z",
    "stage": "shaders",
    "done": 5,
@@ -65,30 +45,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-sealight-relief-c",
-   "since": "2027-01-02T15:48:26Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-joint-above",
-   "since": "2027-01-02T15:49:03Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-closeout-joint-meet",
    "since": "2027-01-02T15:49:03Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -109,6 +69,17 @@
   },
   {
    "id": "0102-one-white18",
+   "kind": "pictures",
+   "total": 7,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-smooth-where1",
    "kind": "pictures",
    "total": 7,
    "pictures": 6,
@@ -150,23 +121,12 @@
    "needs": [
     "cpu"
    ]
-  },
-  {
-   "id": "0102-smooth-where1",
-   "kind": "pictures",
-   "total": 7,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
   }
  ],
  "uploading": [
   {
    "id": "000-0102-white-film6",
-   "up": 26,
+   "up": 41,
    "parts": 46,
    "worker": "mac-metal-ae13"
   },
@@ -693,6 +653,30 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-smooth-bend2",
+   "up": 0,
+   "parts": 23,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-holes1",
+   "up": 0,
+   "parts": 19,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-relief-b",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-joint-above",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -700,6 +684,54 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T15:49:55Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 52,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-closeout-joint-above"
+  },
+  {
+   "at": "2027-01-02T15:49:53Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 187,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 21.1 s",
+   "failed": null,
+   "parts": 23,
+   "uploaded": false,
+   "id": "0102-smooth-bend2"
+  },
+  {
+   "at": "2027-01-02T15:49:29Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 176,
+   "ok": 16,
+   "total": 16,
+   "result": "16/16 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s",
+   "failed": null,
+   "parts": 19,
+   "uploaded": false,
+   "id": "0102-crater-holes1"
+  },
+  {
+   "at": "2027-01-02T15:49:26Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 60,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-sealight-relief-b"
+  },
   {
    "at": "2027-01-02T15:48:09Z",
    "worker": "mac-metal-ae13",
@@ -1140,56 +1172,6 @@
    "parts": 19,
    "uploaded": false,
    "id": "0102-strip-holes7"
-  },
-  {
-   "at": "2027-01-02T15:32:30Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 113,
-   "ok": 3,
-   "total": 3,
-   "result": "3/3 ok, JOBS 5, adapter apple/metal-3, render mean 10.5 s",
-   "failed": null,
-   "parts": 8,
-   "uploaded": false,
-   "id": "0102-crater-meet1"
-  },
-  {
-   "at": "2027-01-02T15:32:22Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 105,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "c004fdce51c46a00140ab13abb86d7f070a1aaea",
-   "id": "000-sealight-blink"
-  },
-  {
-   "at": "2027-01-02T15:31:22Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 44,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "348a6ae89d0e8a89f27631734bdd8bd5f42c3f5b",
-   "id": "000-0102-strip-34"
-  },
-  {
-   "at": "2027-01-02T15:31:02Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 7,
-   "ok": 0,
-   "total": 5,
-   "result": "FAILED, see FAILED.txt",
-   "failed": "run.js rc=2, no results.json: run.js: unknown build: 134d22136ba13d53761a8b1ee661a2a89ff4624a",
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-white-endlook"
   }
  ]
 }

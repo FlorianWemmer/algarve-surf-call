@@ -2,50 +2,32 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:49:25Z",
+ "beat": "2027-01-02T15:49:59Z",
  "free_gb": 171,
- "gpu_now": 67,
+ "gpu_now": 77,
  "gpu_10min": 44,
  "hold": null,
  "running": [
   {
-   "id": "0102-crater-holes1",
-   "since": "2027-01-02T15:46:33Z",
-   "stage": "commit",
-   "done": 16,
-   "total": 16,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-veil-gate7",
    "since": "2027-01-02T15:46:46Z",
    "stage": "pictures",
-   "done": 43,
+   "done": 58,
    "total": 60,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-smooth-bend2",
-   "since": "2027-01-02T15:46:46Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-crater-joint1",
    "since": "2027-01-02T15:47:31Z",
-   "stage": "pictures",
-   "done": 12,
+   "stage": "checks",
+   "done": 13,
    "total": 13,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-sealight-relief-b",
+   "id": "0102-sealight-relief-c",
    "since": "2027-01-02T15:48:26Z",
    "stage": "shaders",
    "done": 5,
@@ -54,28 +36,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-sealight-relief-c",
-   "since": "2027-01-02T15:48:26Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-joint-above",
-   "since": "2027-01-02T15:49:03Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-closeout-joint-meet",
    "since": "2027-01-02T15:49:03Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -84,7 +48,7 @@
  "uploading": [
   {
    "id": "000-0102-white-film6",
-   "up": 26,
+   "up": 41,
    "parts": 46
   },
   {
@@ -521,6 +485,26 @@
    "id": "0102-strip-holes9",
    "up": 0,
    "parts": 19
+  },
+  {
+   "id": "0102-smooth-bend2",
+   "up": 0,
+   "parts": 23
+  },
+  {
+   "id": "0102-crater-holes1",
+   "up": 0,
+   "parts": 19
+  },
+  {
+   "id": "0102-sealight-relief-b",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-closeout-joint-above",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
