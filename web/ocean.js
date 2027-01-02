@@ -436,16 +436,16 @@ function plungeTable(data,face,period,interval,plan,heights,between,onshore,slop
 }
 const plungeCell=(sea,n,channel)=>sea.plunges.value.image.data[4*(((Math.round(n)%plungeWaves)+plungeWaves)%plungeWaves)+channel];
 const plungeAt=(sea,n)=>plungeCell(sea,n,0)/255, throwsAt=(sea,n)=>plungeCell(sea,n,3)>127;
-// The thrown lip in wave heights H and sqrt(H/g): reach and drop of its tip, falling at .8 g.
-// shut: how long the tube stays open after landing. lead: where the tip leaves, level. gpu/lip.js reads it too.
-const lipThrow={span:[.80,.35],drop:[.80,.13],fall:.8,shut:.45,grow:[.40,.03],lead:[.18,.03]};
+// The thrown lip in wave heights H and sqrt(H/g): reach and drop of its tip, those of the outline in gpu/outline.js,
+// in free fall. Pairs: for hardness 0, and what hardness 1 adds. shut: how long the tube stays open after landing. grow: from the
+// face vertical until the tip leaves. lead, below: where it leaves, ahead of and below the crest, level. gpu/lip.js reads it too.
+const lipThrow={span:[.773,.467],drop:[.93,.03],fall:1,shut:.45,grow:.475,lead:[.107,.293],below:[.02,.04]};
 const lipSpan=P=>lipThrow.span[0]+lipThrow.span[1]*P, lipDrop=P=>lipThrow.drop[0]+lipThrow.drop[1]*P;
 // The tip flies from age .26 to 1.
-const lipTime=P=>Math.sqrt(2*(lipDrop(P)-lipThrow.lead[1])/lipThrow.fall)/.74;
-const lipGrow=P=>lipThrow.grow[0]+lipThrow.grow[1]*P;
+const lipTime=P=>Math.sqrt(2*(lipDrop(P)-lipThrow.below[0]-lipThrow.below[1]*P)/lipThrow.fall)/.74;
 // Age of a throw: 0 face vertical, .26 the tip leaves, 1 it lands.
 function lipAge(P,sec,H) {
-  const T=lipTime(P), grow=lipGrow(P), s=sec/Math.sqrt(Math.max(.1,H)/9.81)+.5*T;
+  const T=lipTime(P), grow=lipThrow.grow, s=sec/Math.sqrt(Math.max(.1,H)/9.81)+.5*T;
   return s<0 ? s/T : s<grow ? .26*s/grow : .26+(s-grow)/T;
 }
 const bankShader=`
@@ -949,7 +949,7 @@ const sweptAt=(q,[a,b])=>q*(a+q*(3-2*a-b+q*(a+b-2)));
 const lipForm=`
 float lipSpanOf(float P){ return ${lipThrow.span[0].toFixed(3)}+${lipThrow.span[1].toFixed(3)}*P; }
 float lipDropOf(float P){ return ${lipThrow.drop[0].toFixed(3)}+${lipThrow.drop[1].toFixed(3)}*P; }
-float lipTimeOf(float P){ return sqrt(${(2/lipThrow.fall).toFixed(2)}*(lipDropOf(P)-${lipThrow.lead[1].toFixed(3)}))/.74; }`;
+float lipTimeOf(float P){ return sqrt(${(2/lipThrow.fall).toFixed(2)}*(lipDropOf(P)-${lipThrow.below[0].toFixed(3)}-${lipThrow.below[1].toFixed(3)}*P))/.74; }`;
 const sweptShader=`
 uniform highp sampler2D crestColumns, sweptPlaces;
 uniform sampler2D outlineNet;
@@ -1063,7 +1063,7 @@ vec2 rollerOn(float depth,vec3 white,float I){
 ${lipForm}
 // Age of a throw: 0 face vertical, .26 a full lip leaves, 1 it lands. sec: since it reached its throw point.
 float lipAgeOf(float P,float sec,float H){
-  float T=lipTimeOf(P), grow=${lipThrow.grow[0].toFixed(3)}+${lipThrow.grow[1].toFixed(3)}*P, s=sec/sqrt(max(.1,H)/9.81)+.5*T;
+  float T=lipTimeOf(P), grow=${lipThrow.grow.toFixed(3)}, s=sec/sqrt(max(.1,H)/9.81)+.5*T;
   return mix(mix(.26+(s-grow)/T,.26*s/grow,step(s,grow)),s/T,step(s,0.));
 }
 float plungeFrom(vec4 j){
@@ -1780,7 +1780,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       uniforms.clock.value=now;
     },
     since:()=>kept===null ? null : uniforms.clock.value-kept};
-  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,drawnPlaces:drawnTo[1].texture,crestColumns:evened[1].texture,sweptPlaces:swept[1].texture,sweptLight:shaded[1].texture,parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,drawnTo,swept,shaded,[recall,remembered[0]]],draw(throwing) {
+  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,drawnPlaces:drawnTo[1].texture,crestColumns:evened[1].texture,sweptPlaces:swept[1].texture,sweptLight:shaded[1].texture,sweptEdge:Math.floor(sweptTip*sweptRows(fine)),parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,drawnTo,swept,shaded,[recall,remembered[0]]],draw(throwing) {
     renderer.setRenderTarget(line);
     renderer.render(spread,flat);
     renderer.setRenderTarget(waves_);
@@ -4072,17 +4072,19 @@ void main(){
       c=mix(c,bubblesRGB*(.80+.2*torn.z),torn.x);
     }
   }
-  // The lip's edge tears into white threads, in a band of uneven width with gaps. Texture sizes are set by hand, so it may branch.
-  float rimPixel=max(length(dFdx(world)),length(dFdy(world))), rimAt=toTip/max(.5,H);
-  vec3 rimRGB=.95*foamLight(vec3(0.,1.,0.),sunDir,directSun,foamSun(directSun,shade,1.),1.);
-  if(rimAt<.12 && follows.y>.5){
-    vec2 rim=vec2(rest.x,tube.w);
-    float uneven=.65*grainAt(vec2(1.1*rim.x,7.5),1.1*rimPixel)+.35*grainAt(vec2(4.3*rim.x,19.5),4.3*rimPixel);
-    // Each size of thread hides for itself and little, so the water shows between them and through them.
-    float band=.10*smoothstep(.42,.75,uneven)*smoothstep(.3,.8,-follows.x-4.), near=smoothstep(0.,.9,1.-rimAt/max(band,1.e-3))*smoothstep(.008,.03,band);
-    vec3 threads=vec3(grainAt(rim*vec2(11.,1.6),11.*rimPixel),grainAt(rim*vec2(27.,3.4)+5.,27.*rimPixel),grainAt(rim*vec2(61.,8.)+11.,61.*rimPixel));
-    threads=smoothstep(vec3(.66,.6,.55)-.30*near,vec3(1.0,.9,.85)-.30*near,threads)*vec3(.35,.45,.4);
-    c=mix(c,rimRGB,foamHides(near*(threads.x+threads.y+threads.z)));
+  // The falling lip turns milky toward its edge, in streaks along its fall, and ends in threads of uneven length. In the landed
+  // one the white of the splash takes over. Texture sizes are set by hand, so it may branch.
+  float since=-follows.x-4., falls=smoothstep(.3,.95,since)*(1.-smoothstep(1.05,1.5,since)), rimAt=toTip/max(.5,H);
+  if(rimAt<.6 && follows.y*falls>.01){
+    float rimPixel=max(length(dFdx(world)),length(dFdy(world))), along=rest.x;
+    float lobes=.6*grainAt(vec2(1.1*along,7.5),1.1*rimPixel)+.4*grainAt(vec2(4.3*along,19.5),4.3*rimPixel);
+    vec3 threads=vec3(grainAt(vec2(11.*along,1.1*tube.w),11.*rimPixel),grainAt(vec2(27.*along,2.3*tube.w+5.),27.*rimPixel),grainAt(vec2(61.*along,6.*tube.w+11.),61.*rimPixel));
+    // Both sides of the sheet end at the same place, so the cut asks for the place along the crest alone.
+    float ends=.6*grainAt(vec2(15.*along,31.5),15.*rimPixel)+.4*grainAt(vec2(37.*along,43.5),37.*rimPixel);
+    if(rimAt<.05*falls*smoothstep(.45,.7,ends)*(1.-smoothstep(.02,.05,rimPixel))) discard;
+    float milk=exp(-rimAt/mix(.03,.16,smoothstep(.35,.7,lobes)));
+    vec3 rimRGB=.95*foamLight(vec3(0.,1.,0.),sunDir,directSun,foamSun(directSun,shade,1.),1.);
+    c=mix(c,rimRGB,foamHides(falls*milk*(.10+1.1*dot(smoothstep(vec3(.42),vec3(.78),threads),vec3(.4,.35,.25)))));
   }
 #endif
   c*=1.-.03*diffuseShade;
