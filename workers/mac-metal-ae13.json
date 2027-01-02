@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:45:52Z",
+ "beat": "2027-01-02T20:46:26Z",
  "free_gb": 164,
- "gpu_now": 28,
- "gpu_10min": 34,
+ "gpu_now": 0,
+ "gpu_10min": 33,
  "hold": null,
  "running": [
-  {
-   "id": "0102-lip-edge21",
-   "since": "2027-01-02T20:40:19Z",
-   "stage": "pictures",
-   "done": 16,
-   "total": 22,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-power-spread",
    "since": "2027-01-02T20:43:02Z",
@@ -36,15 +27,6 @@
    "exclusive": false
   },
   {
-   "id": "0102-crater-tubesince",
-   "since": "2027-01-02T20:44:21Z",
-   "stage": "pictures",
-   "done": 15,
-   "total": 18,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-veil-check16",
    "since": "2027-01-02T20:44:21Z",
    "stage": "checks",
@@ -56,13 +38,28 @@
   {
    "id": "0102-white-check9",
    "since": "2027-01-02T20:45:28Z",
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-edgefilm21",
+   "since": "2027-01-02T20:46:23Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 8,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-crater-tubesince",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
