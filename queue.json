@@ -1,45 +1,25 @@
 {
- "updated": "2027-01-02T20:52:47Z",
+ "updated": "2027-01-02T20:53:21Z",
  "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:52:47Z",
+   "beat": "2027-01-02T20:53:21Z",
    "free_gb": 163,
-   "gpu_now": 88,
-   "gpu_10min": 33,
+   "gpu_now": 0,
+   "gpu_10min": 31,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-veil-check17",
-   "since": "2027-01-02T20:51:50Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-camera-sweep3",
-   "since": "2027-01-02T20:52:00Z",
-   "stage": "shaders",
-   "done": 2,
-   "total": 2,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-wedge-sure-pass",
-   "since": "2027-01-02T20:52:27Z",
-   "stage": "pictures",
+   "id": "0102-veil-layer1",
+   "since": "2027-01-02T20:53:21Z",
+   "stage": "claim",
    "done": 0,
-   "total": 4,
+   "total": 23,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,13 +28,53 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "0102-veil-band2",
+   "id": "0102-veil-check17",
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T20:53:19Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 89,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-band ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-veil-check17"
+  },
+  {
+   "at": "2027-01-02T20:53:03Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 63,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "fc065c61c2f4f6efb813b53de3b60b37e870a4a9",
+   "id": "0102-camera-sweep3"
+  },
+  {
+   "at": "2027-01-02T20:53:03Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 36,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "0b62ff2c33495399bc3b89d3cae26edb9d88e9b5",
+   "id": "0102-wedge-sure-pass"
+  },
   {
    "at": "2027-01-02T20:52:47Z",
    "worker": "mac-metal-ae13",
@@ -64,8 +84,9 @@
    "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "c753ac4bda8bbbbc11a1a0ecb041463facea1446",
    "id": "0102-veil-band2"
   },
   {
@@ -568,48 +589,6 @@
    "uploaded": true,
    "commit": "35c38d488768f786825ef2264044ad3fe925681d",
    "id": "0102-crater-check-4f16c8da"
-  },
-  {
-   "at": "2027-01-02T20:28:42Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 50,
-   "ok": 13,
-   "total": 13,
-   "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 4.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "f136dd64f47bea5f30f76d886fb5df4d982aca2b",
-   "id": "0102-crater-wait"
-  },
-  {
-   "at": "2027-01-02T20:28:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 67,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "c56b598605e337f891f752b609a5c6d3abb4af25",
-   "id": "0102-veil-crest17"
-  },
-  {
-   "at": "2027-01-02T20:27:55Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 44,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "e3c86ecafc32ffc3e84454922db39033ef71af02",
-   "id": "0102-power-wait8"
   }
  ]
 }
