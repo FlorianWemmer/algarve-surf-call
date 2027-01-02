@@ -1,0 +1,2186 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T19:49:51.802Z",
+ "finished": "2027-01-02T19:50:45.000Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "6ecd0135a82d1b12762a43cb7ada6f261010d4c5": {
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "names": [
+    "origin/gpu/0102-sealight-n9"
+   ],
+   "dir": "research/lab/render/cache/wt/6ecd0135a82d",
+   "base": "http://127.0.0.1:53920",
+   "build_s": 0.2,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "shaders-origin-gpu-0102-sealight-n9",
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "out": "shaders-origin-gpu-0102-sealight-n9.json",
+   "ok": true,
+   "seconds": 33.3,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "shaders-origin-gpu-0102-sealight-n9.json"
+   ],
+   "sha256": "b917e11dcf529866a5195eff0119b20ecb8e245c7852150468157466965998bc",
+   "committed_sha256": "3b2c1bb76d5eda86b572a01b1d41a8d859a029d7b91ee4283f52b83cd9b093a9",
+   "same_as_commit": false,
+   "source": "75f06aefc0961b45",
+   "committed_source": "c40471e2b33eec73",
+   "programs": 59,
+   "added": 25,
+   "removed": 26,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 64",
+    "59 programs, 1115 parts, 993 KB"
+   ],
+   "wall_s": 35.6,
+   "waited_s": 0.4
+  },
+  {
+   "i": 1,
+   "name": "zs2-0",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/zs2-0.png",
+   "ok": true,
+   "seconds": 14.7,
+   "exit": 0,
+   "files": [
+    "side2/zs2-0.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 1,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/zs2-0.png",
+    "route": "zavial-point?h=15&life=1&eye=side",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 8.3,
+    "frame_ms": 37.71,
+    "total_s": 8.7,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.08,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@3s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 14.7,
+   "waited_s": 19.8
+  },
+  {
+   "i": 2,
+   "name": "zs2-511",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "zavial-point?h=15&life=1&eye=side&trial=511",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/zs2-511.png",
+   "ok": true,
+   "seconds": 13,
+   "exit": 0,
+   "files": [
+    "side2/zs2-511.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 2,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/zs2-511.png",
+    "route": "zavial-point?h=15&life=1&eye=side&trial=511",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 7.3,
+    "frame_ms": 12.95,
+    "total_s": 7.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.08,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@4s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 13,
+   "waited_s": 19.8
+  },
+  {
+   "i": 3,
+   "name": "zs2-512",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "zavial-point?h=15&life=1&eye=side&trial=512",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/zs2-512.png",
+   "ok": true,
+   "seconds": 12.4,
+   "exit": 0,
+   "files": [
+    "side2/zs2-512.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 3,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/zs2-512.png",
+    "route": "zavial-point?h=15&life=1&eye=side&trial=512",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 7,
+    "frame_ms": 81.18,
+    "total_s": 7.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.08,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 12.4,
+   "waited_s": 19.8
+  },
+  {
+   "i": 4,
+   "name": "zs2-513",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "zavial-point?h=15&life=1&eye=side&trial=513",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/zs2-513.png",
+   "ok": true,
+   "seconds": 14.7,
+   "exit": 0,
+   "files": [
+    "side2/zs2-513.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 4,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/zs2-513.png",
+    "route": "zavial-point?h=15&life=1&eye=side&trial=513",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 8.6,
+    "frame_ms": 31.67,
+    "total_s": 9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.08,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@3s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 14.7,
+   "waited_s": 19.8
+  },
+  {
+   "i": 5,
+   "name": "zs2-514",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "zavial-point?h=15&life=1&eye=side&trial=514",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/zs2-514.png",
+   "ok": true,
+   "seconds": 11.6,
+   "exit": 0,
+   "files": [
+    "side2/zs2-514.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 5,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/zs2-514.png",
+    "route": "zavial-point?h=15&life=1&eye=side&trial=514",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 7.7,
+    "frame_ms": 78.54,
+    "total_s": 8.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.08,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@3s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 11.7,
+   "waited_s": 20.2
+  },
+  {
+   "i": 6,
+   "name": "zs2-307",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "zavial-point?h=15&life=1&eye=side&parts=1&trial=307",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/zs2-307.png",
+   "ok": true,
+   "seconds": 4.2,
+   "exit": 0,
+   "files": [
+    "side2/zs2-307.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 6,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/zs2-307.png",
+    "route": "zavial-point?h=15&life=1&eye=side&parts=1&trial=307",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3.7,
+    "frame_ms": 47.98,
+    "total_s": 3.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.08,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 2
+   },
+   "guess": true,
+   "wall_s": 4.2,
+   "waited_s": 31.9
+  },
+  {
+   "i": 7,
+   "name": "zs2-308",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "zavial-point?h=15&life=1&eye=side&parts=1&trial=308",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/zs2-308.png",
+   "ok": true,
+   "seconds": 5.6,
+   "exit": 0,
+   "files": [
+    "side2/zs2-308.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 7,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/zs2-308.png",
+    "route": "zavial-point?h=15&life=1&eye=side&parts=1&trial=308",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 5.4,
+    "frame_ms": 11.18,
+    "total_s": 5.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.08,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 2
+   },
+   "guess": true,
+   "wall_s": 5.6,
+   "waited_s": 32.2
+  },
+  {
+   "i": 8,
+   "name": "zs2-309",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "zavial-point?h=15&life=1&eye=side&parts=1&trial=309",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/zs2-309.png",
+   "ok": true,
+   "seconds": 6.4,
+   "exit": 0,
+   "files": [
+    "side2/zs2-309.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 8,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/zs2-309.png",
+    "route": "zavial-point?h=15&life=1&eye=side&parts=1&trial=309",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 6.3,
+    "frame_ms": 10.16,
+    "total_s": 6.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.08,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@3s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 2
+   },
+   "guess": true,
+   "wall_s": 6.4,
+   "waited_s": 32.8
+  },
+  {
+   "i": 9,
+   "name": "car-511",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&trial=511",
+   "size": "1280x720",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/car-511.png",
+   "ok": true,
+   "seconds": 11.5,
+   "exit": 0,
+   "files": [
+    "side2/car-511.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 9,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/car-511.png",
+    "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&trial=511",
+    "size": "1280x720",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 3.8,
+    "frame_ms": 242.89,
+    "total_s": 3.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 7.280741312922662,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 4,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.8000000000021,
+     "H": 4.280741312922662,
+     "P": 0.5077759817493654,
+     "at": -4.599999999997863,
+     "late": [
+      6.500000000000568,
+      12.500000000000114
+     ],
+     "first": [
+      [
+       0,
+       0.5
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       8,
+       0.1
+      ],
+      [
+       10,
+       0.3
+      ],
+      [
+       12,
+       0.7
+      ],
+      [
+       14,
+       1.2
+      ],
+      [
+       16,
+       1.7
+      ]
+     ],
+     "z0": -58.282631217088316,
+     "face": 3.2,
+     "period": 14.7,
+     "sun": [
+      0.7502671010850136,
+      0.1873813145857246,
+      0.6340248575360558
+     ],
+     "wind": 0.3142857142857143
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 11.5,
+   "waited_s": 34.4
+  },
+  {
+   "i": 10,
+   "name": "car-512",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&trial=512",
+   "size": "1280x720",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/car-512.png",
+   "ok": true,
+   "seconds": 11.2,
+   "exit": 0,
+   "files": [
+    "side2/car-512.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 10,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/car-512.png",
+    "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&trial=512",
+    "size": "1280x720",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 3.2,
+    "frame_ms": 216.93,
+    "total_s": 3.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 7.280741312922662,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 4,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.8000000000021,
+     "H": 4.280741312922662,
+     "P": 0.5077759817493654,
+     "at": -4.599999999997863,
+     "late": [
+      6.500000000000568,
+      12.500000000000114
+     ],
+     "first": [
+      [
+       0,
+       0.5
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       8,
+       0.1
+      ],
+      [
+       10,
+       0.3
+      ],
+      [
+       12,
+       0.7
+      ],
+      [
+       14,
+       1.2
+      ],
+      [
+       16,
+       1.7
+      ]
+     ],
+     "z0": -58.282631217088316,
+     "face": 3.2,
+     "period": 14.7,
+     "sun": [
+      0.7502671010850136,
+      0.1873813145857246,
+      0.6340248575360558
+     ],
+     "wind": 0.3142857142857143
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 11.2,
+   "waited_s": 34.5
+  },
+  {
+   "i": 11,
+   "name": "car-514",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&trial=514",
+   "size": "1280x720",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/car-514.png",
+   "ok": true,
+   "seconds": 12,
+   "exit": 0,
+   "files": [
+    "side2/car-514.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 11,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/car-514.png",
+    "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&trial=514",
+    "size": "1280x720",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 4.1,
+    "frame_ms": 211.27,
+    "total_s": 4.8,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 7.280741312922662,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 4,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.8000000000021,
+     "H": 4.280741312922662,
+     "P": 0.5077759817493654,
+     "at": -4.599999999997863,
+     "late": [
+      6.500000000000568,
+      12.500000000000114
+     ],
+     "first": [
+      [
+       0,
+       0.5
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       8,
+       0.1
+      ],
+      [
+       10,
+       0.3
+      ],
+      [
+       12,
+       0.7
+      ],
+      [
+       14,
+       1.2
+      ],
+      [
+       16,
+       1.7
+      ]
+     ],
+     "z0": -58.282631217088316,
+     "face": 3.2,
+     "period": 14.7,
+     "sun": [
+      0.7502671010850136,
+      0.1873813145857246,
+      0.6340248575360558
+     ],
+     "wind": 0.3142857142857143
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 12,
+   "waited_s": 36.1
+  },
+  {
+   "i": 12,
+   "name": "car-307",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&parts=1&trial=307",
+   "size": "1280x720",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/car-307.png",
+   "ok": true,
+   "seconds": 11.9,
+   "exit": 0,
+   "files": [
+    "side2/car-307.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 12,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/car-307.png",
+    "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&parts=1&trial=307",
+    "size": "1280x720",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 6.3,
+    "frame_ms": 182.59,
+    "total_s": 6.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 7.280741312922662,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 4,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.8000000000021,
+     "H": 4.280741312922662,
+     "P": 0.5077759817493654,
+     "at": -4.599999999997863,
+     "late": [
+      6.500000000000568,
+      12.500000000000114
+     ],
+     "first": [
+      [
+       0,
+       0.5
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       8,
+       0.1
+      ],
+      [
+       10,
+       0.3
+      ],
+      [
+       12,
+       0.7
+      ],
+      [
+       14,
+       1.2
+      ],
+      [
+       16,
+       1.7
+      ]
+     ],
+     "z0": -58.282631217088316,
+     "face": 3.2,
+     "period": 14.7,
+     "sun": [
+      0.7502671010850136,
+      0.1873813145857246,
+      0.6340248575360558
+     ],
+     "wind": 0.3142857142857143
+    },
+    "errors": [
+     "warning@3s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 11.9,
+   "waited_s": 37.8
+  },
+  {
+   "i": 13,
+   "name": "car-308",
+   "type": "render",
+   "build": "origin/gpu/0102-sealight-n9",
+   "sha": "6ecd0135a82d1b12762a43cb7ada6f261010d4c5",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&parts=1&trial=308",
+   "size": "1280x720",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "frames": 2,
+   "step": 100,
+   "raw": "only",
+   "out": "side2/car-308.png",
+   "ok": true,
+   "seconds": 10.6,
+   "exit": 0,
+   "files": [
+    "side2/car-308.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 13,
+    "out": "/Users/flo/surf-gpu-work/out/000-sealight-side2/side2/car-308.png",
+    "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&parts=1&trial=308",
+    "size": "1280x720",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 6.3,
+    "frame_ms": 192.44,
+    "total_s": 6.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": null,
+    "frames": 2,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 7.280741312922662,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 4,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.8000000000021,
+     "H": 4.280741312922662,
+     "P": 0.5077759817493654,
+     "at": -4.599999999997863,
+     "late": [
+      6.500000000000568,
+      12.500000000000114
+     ],
+     "first": [
+      [
+       0,
+       0.5
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       8,
+       0.1
+      ],
+      [
+       10,
+       0.3
+      ],
+      [
+       12,
+       0.7
+      ],
+      [
+       14,
+       1.2
+      ],
+      [
+       16,
+       1.7
+      ]
+     ],
+     "z0": -58.282631217088316,
+     "face": 3.2,
+     "period": 14.7,
+     "sun": [
+      0.7502671010850136,
+      0.1873813145857246,
+      0.6340248575360558
+     ],
+     "wind": 0.3142857142857143
+    },
+    "errors": [
+     "warning@3s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 10.6,
+   "waited_s": 39.2
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 1.6
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 1.2
+  }
+ }
+}
