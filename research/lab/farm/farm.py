@@ -1513,7 +1513,7 @@ class Farm:
                     if now - d.stat().st_mtime > young: shutil.rmtree(d, ignore_errors=True)
                     continue
                 at = self.last_used(d, notes.get(str(d))); items.append((at, "checkout", d, self.weight(d, at)))
-        busy = {r.id for r in self.runs()}; keep = {l.split("#")[0].strip() for l in (read(T / "KEEP") or "").splitlines()}
+        busy = {r.id for r in self.runs()}
         for d in (OUTS.iterdir() if OUTS.is_dir() else ()):
             if not d.is_dir() or d.is_symlink(): continue
             id, prev, _ = d.name.partition(".prev-"); up = ups.get(id)
@@ -1526,9 +1526,10 @@ class Farm:
         for at, kind, d, size in sorted(items, key=lambda x: x[0]):
             if now - at < young or self.stop.is_set() or self.hush(): break
             tight = free_gb() < setting("ROOM_GB") or kept > setting("BUDGET_GB") * 2**30
-            if kind != "checkout" and d.name.partition(".prev-")[0] in keep: continue      # also when it is on the branch: that may go one day
             if kind == "only here" and not (tight and 0 < setting("LOCAL_H") * 3600 <= now - at): continue      # nowhere else: never without somebody's word
             if kind == "waits" or not tight and now - at < (2 * 86400 if kind == "checkout" else 86400): continue
+            # read anew each time: somebody may add an id while this goes on. Also when it is on the branch: that may go one day
+            if kind != "checkout" and d.name.partition(".prev-")[0] in {l.split("#")[0].strip() for l in (read(T / "KEEP") or "").splitlines()}: continue
             if self.drop(d, at, notes) if kind == "checkout" else self.drop_pictures(d, kind, ups): kept -= size; gone += 1
         with lock("used"):                             # notes of folders that are gone
             u = read_json(S / "worktrees.json", {}); left = {p: at for p, at in u.items() if Path(p).exists()}
