@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T11:42:30Z",
+ "beat": "2027-01-02T11:43:02Z",
  "free_gb": 200,
  "gpu_now": 91,
- "gpu_10min": 43,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
@@ -30,7 +30,7 @@
    "id": "0102-camera-try5",
    "since": "2027-01-02T11:39:18Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 8,
    "total": 26,
    "large": false,
    "exclusive": false
