@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:34:43Z",
+ "beat": "2027-01-02T10:35:18Z",
  "free_gb": 110,
- "gpu_now": 41,
- "gpu_10min": 53,
+ "gpu_now": 24,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-wedge-labs2",
    "since": "2027-01-02T10:28:03Z",
    "stage": "pictures",
-   "done": 31,
+   "done": 33,
    "total": 51,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-sealight-diag1",
    "since": "2027-01-02T10:28:50Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 38,
    "total": 103,
    "large": true,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-foam-try1",
    "since": "2027-01-02T10:29:52Z",
    "stage": "pictures",
-   "done": 99,
+   "done": 100,
    "total": 100,
    "large": true,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "0102-tools-films",
    "since": "2027-01-02T10:30:25Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false
@@ -57,7 +57,7 @@
    "id": "0102-closeout-base-film",
    "since": "2027-01-02T10:34:14Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 3,
    "large": false,
    "exclusive": false
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "0102-tools-hooks",
-   "up": 0,
+   "up": 22,
    "parts": 49
   }
  ],
