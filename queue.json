@@ -1,36 +1,66 @@
 {
- "updated": "2027-01-02T19:30:53Z",
- "disk_free_gb": 169,
+ "updated": "2027-01-02T19:31:28Z",
+ "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:30:53Z",
-   "free_gb": 169,
-   "gpu_now": 21,
+   "beat": "2027-01-02T19:31:28Z",
+   "free_gb": 168,
+   "gpu_now": 0,
    "gpu_10min": 28,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-closeout-heaptime",
-   "since": "2027-01-02T19:30:45Z",
+   "id": "000-0102-strip-123",
+   "since": "2027-01-02T19:31:19Z",
    "stage": "pictures",
    "done": 0,
-   "total": 3,
+   "total": 4,
    "large": false,
-   "exclusive": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-smooth-rim6",
+   "since": "2027-01-02T19:31:19Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 10,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-sweep1",
+   "since": "2027-01-02T19:31:19Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 41,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-pass1",
+   "since": "2027-01-02T19:31:19Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 77,
+   "large": true,
+   "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
   {
-   "id": "0102-smooth-rim6",
+   "id": "0102-closeout-heapsoft",
    "kind": "pictures",
-   "total": 9,
-   "pictures": 9,
+   "total": 12,
+   "pictures": 12,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -38,33 +68,11 @@
    ]
   },
   {
-   "id": "0102-crater-sweep1",
-   "kind": "pictures",
-   "total": 40,
-   "pictures": 40,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-white-weld14",
+   "id": "0102-white-weld15",
    "kind": "pictures",
    "total": 8,
    "pictures": 6,
    "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-camera-pass1",
-   "kind": "pictures",
-   "total": 76,
-   "pictures": 76,
-   "large": true,
    "exclusive": false,
    "needs": [
     "metal"
@@ -82,12 +90,12 @@
    ]
   },
   {
-   "id": "0102-closeout-heapsoft",
+   "id": "0102-camera-time4",
    "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
+   "total": 3,
+   "pictures": 3,
    "large": false,
-   "exclusive": false,
+   "exclusive": true,
    "needs": [
     "metal"
    ]
@@ -95,6 +103,32 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:31:19Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 34,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "659b99a62a35d1ab0c3baec7128db6e2e14127ef",
+   "id": "0102-closeout-heaptime"
+  },
+  {
+   "at": "2027-01-02T19:30:57Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 0,
+   "ok": 0,
+   "total": 8,
+   "result": "withdrawn",
+   "failed": "withdrawn before it started",
+   "parts": 0,
+   "uploaded": false,
+   "id": "0102-white-weld14"
+  },
   {
    "at": "2027-01-02T19:30:40Z",
    "worker": "mac-metal-ae13",
@@ -617,34 +651,6 @@
    "here": true,
    "commit": "75376eee3cc4ced1e0f49f30eaa1a17f5d80c883",
    "id": "0102-smooth-rim3"
-  },
-  {
-   "at": "2027-01-02T19:13:27Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 139,
-   "ok": 7,
-   "total": 7,
-   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 14.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "eaf2489fd733af2550c032b6d3d060cf70e51b81",
-   "id": "0102-camera-body2"
-  },
-  {
-   "at": "2027-01-02T19:13:23Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 143,
-   "ok": 35,
-   "total": 35,
-   "result": "35/35 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "b3ee6abd32c3d7d2f284d5ee4f65d4597078f92b",
-   "id": "000-sealight-cut6"
   }
  ]
 }
