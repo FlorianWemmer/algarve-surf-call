@@ -4331,9 +4331,10 @@ void main(){
   body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.x);
 #else
   body*=min(1.-hidden*across,1.-.5*tube.x*(trial==501. ? 0. : 1.));
-  if(trial==524. || trial==525.){
-    float ownShare=clamp(mix(1.,faceLight,resolved)*(1.-.5*tube.x)*(1.-.5*tube.x),.02,1.);
-    body*=sqrt(1.+follows.y*(1.-frontSide)*smoothstep(0.,.25,-tube.w)*exp(-vec3(.82,.37,.46)*(trial==525. ? 1.6 : 1.2)*lipDepth)*(1./ownShare-1.));
+  float sheet=clamp(lipDepth,0.,9.);
+  if(trial==524. || trial==525. || trial==526.){
+    float seesSky=1.-.5*clamp(tube.x,0.,1.), ownShare=clamp(mix(1.,faceLight,resolved)*seesSky*seesSky,.05,1.);
+    body*=sqrt(1.+follows.y*(1.-frontSide)*smoothstep(0.,.25,-tube.w)*exp(-vec3(.82,.37,.46)*(trial==525. ? 1.6 : 1.2)*sheet)*(1./ownShare-1.));
   }
 #endif
   bounce=mix(bounce,vec3(luma(bounce)),.14);
@@ -4408,6 +4409,10 @@ void main(){
   float passes=wall*frontSide*across*(1.-lipThin), own=luma(inner*inner);
   inner*=sqrt(1.+.10*passes*luma(crossed*fillLight*fillLight)/max(own,1.e-5));
   inner=sqrt(inner*inner+.8*passes*lipSun*smoothstep(.05,.4,fromBehind)*(sunDir.y+.3*fromBehind)*waterPhase(toSun)*crossed*sunLight*sunLight);
+  if(trial>525.5){
+    vec3 kept=exp(-vec3(.82,.37,.46)*(1.1+1.2*sheet));
+    inner=sqrt(inner*inner+follows.y*(1.-frontSide)*(1.-lipThin)*smoothstep(0.,.25,-tube.w)*kept*(.24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight));
+  }
   float inside=trial>520.5 && trial<523.5 ? follows.y*(1.-frontSide)*smoothstep(0.,.25,-tube.w)*(trial==522. ? .5 : 1.) : 0.;
   if(lipThin>0. || inside>0.){
     // Little water scatters little light and lets through what lies behind it: the dark tube, or the sky over its roof.
