@@ -1,0 +1,46 @@
+[19:35:18] 8 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-weld15
+[19:35:18] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:35:18] start translate-weld15 (translate b5d857d056a5)
+[19:35:18] start translate-inner15 (translate 42143ab95f86)
+[19:35:25] build b5d857d056a5 (b5d857d056a5b3eb940f77d24aeb7a247c76c517): page
+[19:35:25] build 42143ab95f86 (42143ab95f86a6f705414a8531140e60abab6c0d): page
+[19:35:33] translate-inner15: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:35:33] translate-weld15: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:35:39] start inner15-zside (render 42143ab95f86)
+[19:35:39] start weld15-zside (render b5d857d056a5)
+[19:35:43] start inner15-tonel-side (render 42143ab95f86)
+[19:35:48] not yet: inner15-zside lacks a shader of the guess, taken again
+[19:35:48] start weld15-lobe (render b5d857d056a5)
+[19:35:50] not yet: weld15-zside lacks a shader of the guess, taken again
+[19:35:55] start weld15-afront (render b5d857d056a5)
+[19:35:59] translate-weld15: pictures go on with a guess of 66 programs, each is checked against the translation
+[19:36:02] start weld15-tside (render b5d857d056a5)
+[19:36:03] not yet: inner15-tonel-side lacks a shader of the guess, taken again
+[19:36:03] start weld15-zside (render b5d857d056a5)
+[19:36:05] taken weld15-lobe 17.1s, counts when the translation has its 45 programs
+[19:36:10] done translate-weld15 43.3s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:36:10] done weld15-lobe 17.1s (2/8)
+[19:36:10] b5d857d056a5: 1 pictures of the guess count
+[19:36:11] taken weld15-afront 15.9s, counts when the translation has its 45 programs
+[19:36:11] done weld15-afront 15.9s (3/8)
+[19:36:11] b5d857d056a5: 1 pictures of the guess count
+[19:36:15] taken weld15-tside 13.4s, counts when the translation has its 45 programs
+[19:36:15] done weld15-tside 13.4s (4/8)
+[19:36:15] b5d857d056a5: 1 pictures of the guess count
+[19:36:20] taken weld15-zside 16.9s, counts when the translation has its 45 programs
+[19:36:20] done weld15-zside 16.9s (5/8)
+[19:36:20] b5d857d056a5: 1 pictures of the guess count
+[19:36:30] translate-inner15: pictures go on with a guess of 66 programs, each is checked against the translation
+[19:36:35] start inner15-zside (render 42143ab95f86)
+[19:36:36] start inner15-tonel-side (render 42143ab95f86)
+[19:36:39] done translate-inner15 72.2s (6/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:36:43] taken inner15-tonel-side 6.8s, counts when the translation has its 45 programs
+[19:36:43] done inner15-tonel-side 6.8s (7/8)
+[19:36:43] 42143ab95f86: 1 pictures of the guess count
+[19:36:44] taken inner15-zside 9.4s, counts when the translation has its 45 programs
+[19:36:44] done inner15-zside 9.4s (8/8)
+[19:36:44] 42143ab95f86: 1 pictures of the guess count
+[19:36:46] metrics.js: 6 pictures in 0.88 s: /Users/flo/surf-gpu-work/out/0102-white-weld15/metrics.json
+[19:36:47] sheet.js: sheets in 0.8 s
+[19:36:47] lossless.js: 12 pictures (0 as differences) 20.4 -> 9.0 MB (43.9 %), pixels checked, in 0.7 s
+[19:36:47] 8 of 8 ok in 90 s: /Users/flo/surf-gpu-work/out/0102-white-weld15/results.json

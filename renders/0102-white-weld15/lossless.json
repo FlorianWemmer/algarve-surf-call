@@ -1,0 +1,89 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "weld15/zside.film/no-surf.png": {
+   "file": "weld15/zside.film/no-surf.webp",
+   "base": null,
+   "pixels": "72b5f93291128b2d",
+   "bytes": 771620,
+   "png": 1757807
+  },
+  "weld15/zside.film/no-water.png": {
+   "file": "weld15/zside.film/no-water.webp",
+   "base": null,
+   "pixels": "3ad627c307bcc6c0",
+   "bytes": 765668,
+   "png": 1750465
+  },
+  "weld15/lobe.film/no-surf.png": {
+   "file": "weld15/lobe.film/no-surf.webp",
+   "base": null,
+   "pixels": "5db1e32634ff7e08",
+   "bytes": 847564,
+   "png": 1824346
+  },
+  "weld15/lobe.film/no-water.png": {
+   "file": "weld15/lobe.film/no-water.webp",
+   "base": null,
+   "pixels": "bd740706582221d6",
+   "bytes": 831642,
+   "png": 1762710
+  },
+  "weld15/afront.film/no-surf.png": {
+   "file": "weld15/afront.film/no-surf.webp",
+   "base": null,
+   "pixels": "2d3877cbc4bdd565",
+   "bytes": 547654,
+   "png": 1520865
+  },
+  "weld15/afront.film/no-water.png": {
+   "file": "weld15/afront.film/no-water.webp",
+   "base": null,
+   "pixels": "d138ee9f3900a788",
+   "bytes": 623406,
+   "png": 1518797
+  },
+  "weld15/tside.film/no-surf.png": {
+   "file": "weld15/tside.film/no-surf.webp",
+   "base": null,
+   "pixels": "9edbe5583d76d641",
+   "bytes": 770582,
+   "png": 1709372
+  },
+  "weld15/tside.film/no-water.png": {
+   "file": "weld15/tside.film/no-water.webp",
+   "base": null,
+   "pixels": "69e5e49d19058811",
+   "bytes": 763036,
+   "png": 1698263
+  },
+  "inner15/zside.film/no-surf.png": {
+   "file": "inner15/zside.film/no-surf.webp",
+   "base": null,
+   "pixels": "4abeac663c75b843",
+   "bytes": 771620,
+   "png": 1757767
+  },
+  "inner15/zside.film/no-water.png": {
+   "file": "inner15/zside.film/no-water.webp",
+   "base": null,
+   "pixels": "3ad627c307bcc6c0",
+   "bytes": 765668,
+   "png": 1750465
+  },
+  "inner15/tonel-side.film/no-surf.png": {
+   "file": "inner15/tonel-side.film/no-surf.webp",
+   "base": null,
+   "pixels": "934e5a0bf1a142ed",
+   "bytes": 763718,
+   "png": 1698151
+  },
+  "inner15/tonel-side.film/no-water.png": {
+   "file": "inner15/tonel-side.film/no-water.webp",
+   "base": null,
+   "pixels": "7f8b19644687649d",
+   "bytes": 756992,
+   "png": 1687008
+  }
+ }
+}
