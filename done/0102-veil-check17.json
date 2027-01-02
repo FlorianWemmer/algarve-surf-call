@@ -7,5 +7,6 @@
  "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-band ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "86dfde49c7a30029245d2dae28abf1d3ef117a69"
 }
