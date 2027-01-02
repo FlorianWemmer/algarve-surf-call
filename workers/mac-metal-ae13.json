@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:42:21Z",
+ "beat": "2027-01-02T21:42:57Z",
  "free_gb": 156,
- "gpu_now": 49,
- "gpu_10min": 55,
+ "gpu_now": 51,
+ "gpu_10min": 53,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-strip-140",
    "since": "2027-01-02T21:39:46Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 10,
    "total": 22,
    "large": false,
    "exclusive": false
@@ -29,7 +29,7 @@
   {
    "id": "0102-body-census3",
    "since": "2027-01-02T21:39:46Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 45,
    "total": 45,
    "large": false,
@@ -39,7 +39,7 @@
    "id": "0102-body-page1",
    "since": "2027-01-02T21:42:11Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 24,
    "total": 24,
    "large": false,
    "exclusive": false
@@ -48,8 +48,17 @@
    "id": "0102-body-poses1",
    "since": "2027-01-02T21:42:11Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 34,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-check-74b69698",
+   "since": "2027-01-02T21:42:42Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   }
