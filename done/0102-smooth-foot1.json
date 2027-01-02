@@ -7,5 +7,6 @@
  "result": "15/15 ok, JOBS 5, adapter apple/metal-3, render mean 14.4 s; check: gpu/0102-smooth-foot ok",
  "failed": null,
  "parts": 26,
- "uploaded": false
+ "uploaded": true,
+ "commit": "8994e6b6658e5e64655c5b8c5cff3e3f763b8cef"
 }
