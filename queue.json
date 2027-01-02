@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:24:38Z",
+ "updated": "2027-01-02T22:25:12Z",
  "disk_free_gb": 153,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:24:38Z",
+   "beat": "2027-01-02T22:25:12Z",
    "free_gb": 153,
-   "gpu_now": 41,
-   "gpu_10min": 46,
+   "gpu_now": 0,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
@@ -48,7 +48,7 @@
    "id": "0102-veil-limit5",
    "since": "2027-01-02T22:23:38Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 18,
    "total": 19,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "0102-camera-filmtime",
    "since": "2027-01-02T22:24:03Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 9,
    "large": false,
    "exclusive": false,
