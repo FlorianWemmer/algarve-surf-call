@@ -1,0 +1,37 @@
+{
+ "note": "Test: riders and the drawn lip, main and the new wave",
+ "jobs": [
+  {
+   "name": "main-castelejo",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "castelejo?h=11&sweep=300",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 60,
+    "step": 40
+   },
+   "out": "s/main.png"
+  },
+  {
+   "name": "new-castelejo",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "castelejo?h=11&sweep=300",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 60,
+    "step": 40
+   },
+   "out": "s/new.png"
+  }
+ ]
+}

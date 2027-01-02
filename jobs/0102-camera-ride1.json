@@ -1,0 +1,362 @@
+{
+ "note": "Seven riders at the moment the lip cuts their board",
+ "jobs": [
+  {
+   "name": "front-1",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana-point?h=11&life=1&fix=206,-2,1,2515.775,1.25&feet=1&on=3&view=front&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "front/1.png"
+  },
+  {
+   "name": "side-1",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana-point?h=11&life=1&fix=206,-2,1,2515.775,1.25&feet=1&on=3&view=side&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "side/1.png"
+  },
+  {
+   "name": "page-1",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana-point?h=11&life=1&fix=206,-2,1,2515.775,1.25&feet=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "page/1.png"
+  },
+  {
+   "name": "front-2",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "castelejo?h=11&life=1&fix=182,17,1,2167.875,2.34&feet=1&on=1&view=front&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "front/2.png"
+  },
+  {
+   "name": "side-2",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "castelejo?h=11&life=1&fix=182,17,1,2167.875,2.34&feet=1&on=1&view=side&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "side/2.png"
+  },
+  {
+   "name": "page-2",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "castelejo?h=11&life=1&fix=182,17,1,2167.875,2.34&feet=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "page/2.png"
+  },
+  {
+   "name": "front-3",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "castelejo?h=11&life=1&fix=364,2,1,4334.600,1.85&feet=1&on=1&view=front&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "front/3.png"
+  },
+  {
+   "name": "side-3",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "castelejo?h=11&life=1&fix=364,2,1,4334.600,1.85&feet=1&on=1&view=side&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "side/3.png"
+  },
+  {
+   "name": "page-3",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "castelejo?h=11&life=1&fix=364,2,1,4334.600,1.85&feet=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "page/3.png"
+  },
+  {
+   "name": "front-4",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=82,-22,1,1245.000,2.84&feet=1&on=5&view=front&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "front/4.png"
+  },
+  {
+   "name": "side-4",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=82,-22,1,1245.000,2.84&feet=1&on=5&view=side&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "side/4.png"
+  },
+  {
+   "name": "page-4",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=82,-22,1,1245.000,2.84&feet=1&full=1",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "page/4.png"
+  },
+  {
+   "name": "front-5",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=178,-2,1,2690.900,1.49&feet=1&on=6&view=front&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "front/5.png"
+  },
+  {
+   "name": "side-5",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=178,-2,1,2690.900,1.49&feet=1&on=6&view=side&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "side/5.png"
+  },
+  {
+   "name": "page-5",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=178,-2,1,2690.900,1.49&feet=1&full=1",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "page/5.png"
+  },
+  {
+   "name": "front-6",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=193,-7,1,2923.125,1.46&feet=1&on=0&view=front&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "front/6.png"
+  },
+  {
+   "name": "side-6",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=193,-7,1,2923.125,1.46&feet=1&on=0&view=side&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "side/6.png"
+  },
+  {
+   "name": "page-6",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=193,-7,1,2923.125,1.46&feet=1&full=1",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "page/6.png"
+  },
+  {
+   "name": "front-7",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=207,-2,1,3131.050,1.14&feet=1&on=0&view=front&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "front/7.png"
+  },
+  {
+   "name": "side-7",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=207,-2,1,3131.050,1.14&feet=1&on=0&view=side&cam=0,3,-10,0,1,-30,40",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "780x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "side/7.png"
+  },
+  {
+   "name": "page-7",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&life=1&fix=207,-2,1,3131.050,1.14&feet=1&full=1",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 40
+   },
+   "keep": true,
+   "out": "page/7.png"
+  }
+ ]
+}
