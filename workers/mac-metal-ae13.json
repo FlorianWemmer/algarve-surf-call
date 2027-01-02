@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T01:04:03Z",
- "free_gb": 125,
- "gpu_now": 72,
- "gpu_10min": 56,
+ "beat": "2027-01-02T01:04:36Z",
+ "free_gb": 127,
+ "gpu_now": 0,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
   {
@@ -20,8 +20,8 @@
   {
    "id": "000-0053-aerial-foot",
    "since": "2027-01-02T00:55:25Z",
-   "stage": "pictures",
-   "done": 115,
+   "stage": "shaders",
+   "done": 120,
    "total": 120,
    "large": true,
    "exclusive": false
