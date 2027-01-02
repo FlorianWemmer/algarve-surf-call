@@ -1,0 +1,10 @@
+{
+ "note": "power: translation and self-tests of the law on crater's base",
+ "jobs": [
+  {
+   "type": "check",
+   "name": "check",
+   "build": "origin/gpu/0102-power"
+  }
+ ]
+}
