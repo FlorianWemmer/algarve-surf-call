@@ -1,0 +1,53 @@
+{
+ "note": "Strip: dots at the lip's edge, one input in its range or all",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t-shares",
+   "build": "origin/gpu/0102-one-strip-dots-shares",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t-all",
+   "build": "origin/gpu/0102-one-strip-dots-all",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.74,
+   "film": {
+    "frames": 10,
+    "step": 80,
+    "keep": true
+   },
+   "name": "shares",
+   "build": "origin/gpu/0102-one-strip-dots-shares",
+   "out": "film/shares.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.74,
+   "film": {
+    "frames": 10,
+    "step": 80,
+    "keep": true
+   },
+   "name": "all",
+   "build": "origin/gpu/0102-one-strip-dots-all",
+   "out": "film/all.png"
+  }
+ ]
+}
