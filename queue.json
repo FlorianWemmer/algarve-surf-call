@@ -1,43 +1,63 @@
 {
- "updated": "2027-01-02T20:24:29Z",
- "disk_free_gb": 165,
+ "updated": "2027-01-02T20:25:07Z",
+ "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:24:29Z",
-   "free_gb": 165,
-   "gpu_now": 25,
-   "gpu_10min": 19,
+   "beat": "2027-01-02T20:25:07Z",
+   "free_gb": 166,
+   "gpu_now": 0,
+   "gpu_10min": 18,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-lip-edge17",
-   "since": "2027-01-02T20:24:02Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 22,
+   "id": "0102-power-wait7",
+   "since": "2027-01-02T20:24:17Z",
+   "stage": "shaders",
+   "done": 10,
+   "total": 10,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-power-wait7",
-   "since": "2027-01-02T20:24:17Z",
-   "stage": "pictures",
+   "id": "0102-veil-crest15",
+   "since": "2027-01-02T20:25:07Z",
+   "stage": "claim",
    "done": 0,
-   "total": 10,
+   "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-lip-edge17",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T20:25:04Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 62,
+   "ok": 22,
+   "total": 22,
+   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "here": true,
+   "id": "0102-lip-edge17"
+  },
   {
    "at": "2027-01-02T20:24:09Z",
    "worker": "mac-metal-ae13",
@@ -579,20 +599,6 @@
    "here": true,
    "commit": "d78ed7e8fefc8bdd7397574b9f1df68bc3461106",
    "id": "000-sealight-side6"
-  },
-  {
-   "at": "2027-01-02T20:02:25Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 101,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "a64183921dccf24f463142403830c9b6b5fb437f",
-   "id": "000-sealight-amah"
   }
  ]
 }
