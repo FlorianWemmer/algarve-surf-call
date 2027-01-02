@@ -1,0 +1,31 @@
+[21:18:22] 6 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-fold3
+[21:18:23] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:18:23] start auto-translate-0102-smooth-fold3-meas (translate bee44c1a74e4)
+[21:18:24] build bee44c1a74e4 (origin/gpu/0102-smooth-fold3-meas): page
+[21:18:25] auto-translate-0102-smooth-fold3-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:18:25] start 6 (render bee44c1a74e4)
+[21:18:25] start 7 (render bee44c1a74e4)
+[21:18:25] start 8 (render bee44c1a74e4)
+[21:18:25] start 10 (render bee44c1a74e4)
+[21:18:25] start 11 (render bee44c1a74e4)
+[21:18:37] not yet: 11 lacks a shader of the guess, taken again
+[21:18:39] not yet: 7 lacks a shader of the guess, taken again
+[21:18:39] not yet: 6 lacks a shader of the guess, taken again
+[21:18:39] not yet: 8 lacks a shader of the guess, taken again
+[21:18:40] not yet: 10 lacks a shader of the guess, taken again
+[21:18:43] auto-translate-0102-smooth-fold3-meas: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:18:56] done auto-translate-0102-smooth-fold3-meas 31.3s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:21:43] start 10 (render bee44c1a74e4)
+[21:21:45] start 8 (render bee44c1a74e4)
+[21:21:52] done 10 8.9s (2/6)
+[21:21:52] start 6 (render bee44c1a74e4)
+[21:21:55] done 8 9.4s (3/6)
+[21:21:55] start 7 (render bee44c1a74e4)
+[21:21:58] done 6 6.2s (4/6)
+[21:21:59] start 11 (render bee44c1a74e4)
+[21:22:03] done 7 8.5s (5/6)
+[21:22:08] done 11 9.2s (6/6)
+[21:22:31] metrics.js: 5 pictures in 0.95 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold3/metrics.json
+[21:22:32] sheet.js: sheets in 0.9 s
+[21:22:33] lossless.js: 10 pictures (0 as differences) 15.3 -> 6.3 MB (41.0 %), pixels checked, in 0.8 s
+[21:22:33] 6 of 6 ok in 251 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold3/results.json
