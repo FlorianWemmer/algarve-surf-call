@@ -1441,13 +1441,14 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       float since=(age+ahead+.35)*sqrt(face/max(.1,H)), lands=spillLands(.8*plunge);
       onset=mix(1.,max(developed,smoothstep(-.1,.3,since-lands)),gated);
       frontAge=developed*min(3.14159265,min(.5*run,2.91*H)*rate/orbital)/omega*smoothstep(.2,.3,H);
-      // Then the bore takes over. A weak roller is smaller, not fainter.
+      // Then the bore takes over its shape. Its white stays as long as the wave rolls. A weak roller is smaller, not fainter.
+      float rolling=crumbles*smoothstep(.02,.12,activeRoller)*smoothstep(.3,.45,seam);
       float spilling=crumbles*smoothstep(.02,.25,activeRoller)*smoothstep(.3,.45,seam)*(1.-smoothstep(3.5,6.,along));
-      if(max(spilling,fresh)>0. && abs(place-1.1)<1.1){
+      if(max(rolling,fresh)>0. && abs(place-1.1)<1.1){
         float depth=1.-crestHeight, I=.8*plunge;
         float inner=smoothstep(.3,.7,fresh/(fresh+spilling+1.e-4));
         float late=mix(min(since-lands,6.*activeRoller),3.*fresh,inner); along=mix(along,9.,inner); I=mix(I,again,inner);
-        vec2 roll=max(spilling,fresh)*rollerOn(depth,spillWhite(I,late,along),I);
+        vec2 roll=vec2(max(rolling,fresh),max(spilling,fresh))*rollerOn(depth,spillWhite(I,late,along),I);
         roll.y*=1.-developed*(1.-inner);
         y+=pass.z*H*roll.y;
         rollerFoam=roll.x*gated;
@@ -4463,11 +4464,15 @@ void main(){
 #endif
   // Foam field of gpu/surf.js: r fresh white, g lace, b age in seconds, a bubbles under the surface.
   vec4 left_=simulated>0. ? textureLod(foamField,place,0.) : vec4(0.);
+  vec3 brim=vec3(0.);
 #ifndef JET
   if(simulated>0.){
     vec2 r=.5/foamFrame.zw;
-    left_.r=(2.*left_.r+textureLod(foamField,place+vec2(r.x,0.),0.).r+textureLod(foamField,place-vec2(r.x,0.),0.).r
-      +textureLod(foamField,place+vec2(0.,r.y),0.).r+textureLod(foamField,place-vec2(0.,r.y),0.).r)/6.;
+    vec4 about=vec4(textureLod(foamField,place+vec2(r.x,0.),0.).r,textureLod(foamField,place-vec2(r.x,0.),0.).r,
+      textureLod(foamField,place+vec2(0.,r.y),0.).r,textureLod(foamField,place-vec2(0.,r.y),0.).r);
+    left_.r=(2.*left_.r+dot(about,vec4(1.)))/6.;
+    // White that rolls down a front stands out from it: how it rises there, and how much of it lies just above this place.
+    brim=vec3(about.x-about.y,about.z-about.w,about.w)*smoothstep(.03,.16,swellNormal.z)*(1.-follows.y);
   }
   // After the smoothing, which reads the neighbours as they are.
   left_.rga*=1.+min(0.,impactFoam);
@@ -4750,7 +4755,7 @@ void main(){
       shaded=near_*foamTop(lies)*foamHides(slack*aside*aside);
     }
     // Foam lies on the wave, not on the ripples of the water, which run on under it.
-    vec3 foamN=normalize(rippleBase-rise*vec3(sunward.x,0.,sunward.y));
+    vec3 foamN=normalize(rippleBase-rise*vec3(sunward.x,0.,sunward.y)-.9*vec3(brim.x,0.,brim.y));
     vec3 toLight=foamN+.65*proud*shade*(normalize(sunDir+vec3(0.,1.3,0.))-rippleBase);
     foamN=dot(toLight,toLight)>1.e-8 ? normalize(toLight) : foamN;
 #ifdef JET
@@ -4788,6 +4793,8 @@ void main(){
     // turned away from the sun.
     c*=1.-.20*shaded*directSun*(1.-shade)*(1.-cover)*smoothstep(0.,.2,dot(rippleBase,sunDir));
     }
+    // Its soft shade on the water under its lower edge.
+    c*=1.-.34*smoothstep(.15,.8,brim.z)*smoothstep(0.,.5,-brim.y)*(1.-.5*shade);
     c=mix(c,bubblesRGB,cover);
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
