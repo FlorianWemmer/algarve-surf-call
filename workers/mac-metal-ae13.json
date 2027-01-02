@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:40:59Z",
+ "beat": "2027-01-02T00:41:37Z",
  "free_gb": 132,
- "gpu_now": 80,
- "gpu_10min": 69,
+ "gpu_now": 54,
+ "gpu_10min": 68,
  "hold": null,
  "running": [
   {
@@ -30,17 +30,8 @@
    "id": "000-0-1-0048-foamlook-k",
    "since": "2027-01-02T00:38:14Z",
    "stage": "pictures",
-   "done": 27,
+   "done": 59,
    "total": 130,
-   "large": true,
-   "exclusive": false
-  },
-  {
-   "id": "000-2338-aerial-v2-gate",
-   "since": "2027-01-02T00:38:17Z",
-   "stage": "commit",
-   "done": 90,
-   "total": 90,
    "large": true,
    "exclusive": false
   },
@@ -48,7 +39,7 @@
    "id": "000-2345-rise-f2",
    "since": "2027-01-02T00:38:43Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 6,
    "total": 21,
    "large": false,
    "exclusive": false
@@ -66,8 +57,13 @@
  "uploading": [
   {
    "id": "000-2325-aerial-v2-film",
-   "up": 12,
+   "up": 20,
    "parts": 23
+  },
+  {
+   "id": "000-2338-aerial-v2-gate",
+   "up": 0,
+   "parts": 9
   }
  ],
  "upload_trouble": null
