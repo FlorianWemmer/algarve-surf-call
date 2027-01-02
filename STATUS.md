@@ -5,15 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:35 | 18:42 | 168 GB | 15 %, 49 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 18:35 | 18:42 | 168 GB | 62 %, 49 % | working |
 
 ## Running (5)
 
-- **0102-veil-map7** 4 of 8, pictures, since 18:40, mac-metal-ae13
-- **0102-white-rim1** 9 of 19, pictures, since 18:40, mac-metal-ae13
-- **0102-lip-read2** 0 of 8, pictures, since 18:40, mac-metal-ae13
+- **0102-veil-map7** 7 of 8, pictures, since 18:40, mac-metal-ae13
+- **0102-white-rim1** 14 of 19, pictures, since 18:40, mac-metal-ae13
+- **0102-lip-read2** 4 of 8, pictures, since 18:40, mac-metal-ae13
 - **000-sealight-shade** 0 of 12, pictures, since 18:41, mac-metal-ae13
-- **000-0102-strip-106** 0 of 6, prepare, since 18:42, mac-metal-ae13
+- **000-0102-strip-106** 0 of 6, pictures, since 18:42, mac-metal-ae13
 
 ## Waiting (4), in order
 
@@ -24,25 +24,19 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-crater-pair: 0 of 1 parts
-- 0102-lip-edge2: 0 of 1 parts
-- 0102-camera-under12: 0 of 1 parts
-- 0102-white-inner1: 0 of 1 parts
-- 0102-closeout-block: 0 of 1 parts
-- 0102-strip-101: 0 of 1 parts
-- c2-check: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-strip-101 | 01-02 18:41 | 89 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | not yet |
-| 0102-closeout-block | 01-02 18:40 | 27 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | not yet |
-| 0102-white-inner1 | 01-02 18:40 | 4 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 13.6 s | not yet |
+| 0102-strip-101 | 01-02 18:41 | 89 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | numbers, pictures here |
+| 0102-closeout-block | 01-02 18:40 | 27 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | numbers, pictures here |
+| 0102-white-inner1 | 01-02 18:40 | 4 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 13.6 s | numbers, pictures here |
 | 000-0102-strip-104 | 01-02 18:40 | 75 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | numbers, pictures here |
-| 0102-camera-under12 | 01-02 18:40 | 4 min | 47/47 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s | not yet |
-| 0102-lip-edge2 | 01-02 18:40 | 105 s | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-crater-pair | 01-02 18:40 | 4 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 14.9 s | not yet |
+| 0102-camera-under12 | 01-02 18:40 | 4 min | 47/47 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s | numbers, pictures here |
+| 0102-lip-edge2 | 01-02 18:40 | 105 s | run.js rc=1 (results.json written; see logs/) | numbers, pictures here |
+| 0102-crater-pair | 01-02 18:40 | 4 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 14.9 s | numbers, pictures here |
 | 000-0102-strip-103 | 01-02 18:38 | 48 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | numbers, pictures here |
 | 000-0102-white-speed1 | 01-02 18:37 | 101 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 16.9 s | numbers, pictures here |
 | 000-0102-strip-102 | 01-02 18:37 | 74 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 11.3 s | numbers, pictures here |

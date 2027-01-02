@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T18:42:02Z",
+ "updated": "2027-01-02T18:42:38Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:35:58Z",
-   "beat": "2027-01-02T18:42:02Z",
+   "beat": "2027-01-02T18:42:38Z",
    "free_gb": 168,
-   "gpu_now": 15,
+   "gpu_now": 62,
    "gpu_10min": 49,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-veil-map7",
    "since": "2027-01-02T18:40:23Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 7,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-white-rim1",
    "since": "2027-01-02T18:40:23Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 14,
    "total": 19,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-lip-read2",
    "since": "2027-01-02T18:40:26Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -57,7 +57,7 @@
   {
    "id": "000-0102-strip-106",
    "since": "2027-01-02T18:42:01Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 6,
    "large": false,
@@ -111,50 +111,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "0102-crater-pair",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-lip-edge2",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-camera-under12",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-white-inner1",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-block",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-strip-101",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "c2-check",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T18:41:48Z",
@@ -165,8 +122,9 @@
    "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "ab04d4cd76e56335bcb870d8d9a00ba207f1ea65",
    "id": "0102-strip-101"
   },
   {
@@ -178,8 +136,9 @@
    "result": "3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "7c8f921293b3dbfb2b889e94183ba04b96cfc6d2",
    "id": "0102-closeout-block"
   },
   {
@@ -191,8 +150,9 @@
    "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 13.6 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "a4e9ea93bfbbe3b028ac6c20a0102b428498dee9",
    "id": "0102-white-inner1"
   },
   {
@@ -218,8 +178,9 @@
    "result": "47/47 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "404670b35968825f323ec7864d076789cf638257",
    "id": "0102-camera-under12"
   },
   {
@@ -231,8 +192,9 @@
    "result": "15/20 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s",
    "failed": "run.js rc=1 (results.json written; see logs/)",
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "25c5acd7991f1da8086bbfaefbf76bcd955385ff",
    "id": "0102-lip-edge2"
   },
   {
@@ -244,8 +206,9 @@
    "result": "16/16 ok, JOBS 5, adapter apple/metal-3, render mean 14.9 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "5831e8e19d52f363d932ef86b566b78a5a334470",
    "id": "0102-crater-pair"
   },
   {

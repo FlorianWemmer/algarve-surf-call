@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:35:58Z",
- "beat": "2027-01-02T18:42:02Z",
+ "beat": "2027-01-02T18:42:38Z",
  "free_gb": 168,
- "gpu_now": 15,
+ "gpu_now": 62,
  "gpu_10min": 49,
  "hold": null,
  "running": [
@@ -12,7 +12,7 @@
    "id": "0102-veil-map7",
    "since": "2027-01-02T18:40:23Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 7,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-white-rim1",
    "since": "2027-01-02T18:40:23Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 14,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-lip-read2",
    "since": "2027-01-02T18:40:26Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -47,49 +47,13 @@
   {
    "id": "000-0102-strip-106",
    "since": "2027-01-02T18:42:01Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 6,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "0102-crater-pair",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-lip-edge2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under12",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-inner1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-closeout-block",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-strip-101",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "c2-check",
-   "up": 0,
-   "parts": 1
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
