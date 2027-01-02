@@ -1,29 +1,27 @@
 # Render farm
 
-Written 2027-01-02 16:54 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:55 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:54 | 160 GB | 25 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:55 | 159 GB | 8 %, 34 % | working |
 
-## Running (5)
+## Running (6)
 
 - **0102-power-strips1** 13 of 13, shaders, since 16:48, mac-metal-ae13
-- **0102-white-flicker3** 21 of 21, pictures, since 16:51, mac-metal-ae13
-- **0102-crater-fold1** 3 of 3, pictures, since 16:53, mac-metal-ae13
-- **0102-veil-last10** 2 of 11, pictures, since 16:53, mac-metal-ae13
+- **0102-white-flicker3** 21 of 21, commit, since 16:51, mac-metal-ae13
+- **0102-crater-fold1** 3 of 3, checks, since 16:53, mac-metal-ae13
+- **0102-veil-last10** 11 of 11, pictures, since 16:53, mac-metal-ae13
 - **0102-smooth-foot2** 0 of 7, pictures, since 16:54, mac-metal-ae13
+- **0102-crater-trystrip2** 0 of 7, pictures, since 16:54, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (1), in order
 
-1. 0102-crater-trystrip2: 6 pictures
-2. 0102-white-big2: 8 pictures
+1. 0102-white-big2: 8 pictures
 
 ## Pictures going up
 
-- 000-0102-strip-62: 0 of 1 parts
-- 0102-strip-holes6: 4 of 19 parts
 - 0102-smooth-rows1: 0 of 68 parts
 - 0102-white-endlook: 0 of 1 parts
 - 0102-crater-meet1: 0 of 8 parts
@@ -142,7 +140,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0102-strip-62 | 01-02 16:54 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | not yet |
+| 000-0102-strip-62 | 01-02 16:54 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | yes |
 | 0102-wedge-foam4 | 01-02 16:53 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s | not yet |
 | 0102-veil-gate10 | 01-02 16:53 | 4 min | 66/66 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s | not yet |
 | 0102-strip-holes12 | 01-02 16:53 | 2 min | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 7.7 s | not yet |

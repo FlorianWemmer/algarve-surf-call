@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T16:54:32Z",
- "disk_free_gb": 160,
+ "updated": "2027-01-02T16:55:06Z",
+ "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:54:32Z",
-   "free_gb": 160,
-   "gpu_now": 25,
+   "beat": "2027-01-02T16:55:06Z",
+   "free_gb": 159,
+   "gpu_now": 8,
    "gpu_10min": 34,
    "hold": null
   }
@@ -27,7 +27,7 @@
   {
    "id": "0102-white-flicker3",
    "since": "2027-01-02T16:51:06Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 21,
    "total": 21,
    "large": false,
@@ -37,7 +37,7 @@
   {
    "id": "0102-crater-fold1",
    "since": "2027-01-02T16:53:18Z",
-   "stage": "pictures",
+   "stage": "checks",
    "done": 3,
    "total": 3,
    "large": false,
@@ -48,7 +48,7 @@
    "id": "0102-veil-last10",
    "since": "2027-01-02T16:53:30Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 11,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -63,20 +63,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-trystrip2",
+   "since": "2027-01-02T16:54:39Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-crater-trystrip2",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-white-big2",
    "kind": "pictures",
@@ -90,18 +89,6 @@
   }
  ],
  "uploading": [
-  {
-   "id": "000-0102-strip-62",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-strip-holes6",
-   "up": 4,
-   "parts": 19,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-smooth-rows1",
    "up": 0,
@@ -791,7 +778,8 @@
    "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "57597c808e3e8f05936503ee2f1d1e562300cd7c",
    "id": "000-0102-strip-62"
   },
   {
