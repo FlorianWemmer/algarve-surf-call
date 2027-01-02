@@ -1,0 +1,110 @@
+{
+ "note": "Smooth: waves keep their columns until they have passed the eye",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "check",
+   "name": "check-stay",
+   "build": "origin/gpu/0102-smooth-stay"
+  },
+  {
+   "name": "was-a",
+   "build": "origin/gpu/0102-smooth-jump-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4",
+   "clock": "2027-01-01T15:00",
+   "at": -0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "was/a.png",
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "was-b",
+   "build": "origin/gpu/0102-smooth-jump-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4",
+   "clock": "2027-01-01T15:00",
+   "at": 1.9,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "was/b.png",
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "was-c",
+   "build": "origin/gpu/0102-smooth-jump-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4",
+   "clock": "2027-01-01T15:00",
+   "at": 5.5,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "was/c.png",
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "stay-a",
+   "build": "origin/gpu/0102-smooth-stay-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4",
+   "clock": "2027-01-01T15:00",
+   "at": -0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "stay/a.png",
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "stay-b",
+   "build": "origin/gpu/0102-smooth-stay-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4",
+   "clock": "2027-01-01T15:00",
+   "at": 1.9,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "stay/b.png",
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "stay-c",
+   "build": "origin/gpu/0102-smooth-stay-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4",
+   "clock": "2027-01-01T15:00",
+   "at": 5.5,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "stay/c.png",
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   }
+  }
+ ]
+}
