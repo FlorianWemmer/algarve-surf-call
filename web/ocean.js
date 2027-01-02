@@ -1610,7 +1610,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       float on=smoothstep(.6,.97,S0/all)*smoothstep(0.,.3,weight)*ease5(-2.2,-.9,t)*(1.-ease5(2.4,3.2,t));
       // What the wave loses after the lip has left is in the outline.
       float tall=a.x-c.x, D=max(.1,mix(tall,max(tall,H),smoothstep(.2,1.,t)));
-      gl_FragColor=at.y==0 ? vec4(c.x+D,a.y,a.z,on) : at.y==1 ? vec4(age,D,max(.25,min(b.z,1.)),form.w) : at.y==2 ? vec4(c.x,c.y,lean,step(1.e-5,on)) : at.y==3 ? vec4(t,H,weight,slope)
+      gl_FragColor=at.y==0 ? vec4(c.x+D,a.y,a.z,on) : at.y==1 ? vec4(age,D,max(.45,min(b.z,1.)),form.w) : at.y==2 ? vec4(c.x,c.y,lean,step(1.e-5,on)) : at.y==3 ? vec4(t,H,weight,slope)
         : vec4(.79,(age-1.)*lipTimeOf(b.z)*sqrt(H/9.81),sqrt(9.81*D)*1.5,lipDropOf(b.z)*D);
     }`);
   // Where the sea draws the water that rests so many heights from the crest: heights ahead of the crest.
