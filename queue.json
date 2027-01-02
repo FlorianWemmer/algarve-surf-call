@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T23:07:07Z",
+ "updated": "2027-01-02T23:07:40Z",
  "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T23:07:07Z",
+   "beat": "2027-01-02T23:07:40Z",
    "free_gb": 160,
-   "gpu_now": 99,
-   "gpu_10min": 50,
+   "gpu_now": 100,
+   "gpu_10min": 54,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "0102-power-company1",
    "since": "2027-01-02T23:03:23Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 3,
    "total": 24,
    "large": false,
    "exclusive": false,
