@@ -396,7 +396,7 @@ function throwOdds(face) {
 // How a wave breaks. Its lip lands X wave heights ahead of the crest: limit, plus what its height gives (throwOdds(), spread is how much
 // waves of one height differ), the slope of the bed where it breaks, the period and the wind. Below the limit it crumbles, without any lip.
 // A tank gives .6 for bed and period (ln of slope and of period). Films of our beaches show height clearly and the bed hardly, so they count less.
-const throwLaw={limit:.72,spread:.09,bed:.15,slope:1/29,period:.35,usual:13,wind:.09,least:1.1};
+const throwLaw={limit:.72,spread:.09,bed:+(new URLSearchParams(globalThis.location?.hash.split('?')[1] ?? '').get('bed') || .15),slope:1/29,period:.35,usual:13,wind:.09,least:1.1};
 const heightPush=H=>throwLaw.spread*(lipChance.start+lipChance.steep*Math.log(Math.max(.2,H)));
 const bedPush=slope=>throwLaw.bed*Math.log(Math.min(.3,Math.max(.004,slope))/throwLaw.slope);
 // onshore: wind toward the beach in m/s. It counts against the speed of the wave.
