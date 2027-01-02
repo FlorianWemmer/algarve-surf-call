@@ -1,0 +1,18 @@
+{
+ "note": "What the dark band across the curtain of version sheet is: without the occlusion of finish()",
+ "jobs": [
+  {
+   "name": "noocc",
+   "build": "94bd47e50c7b82427a1ef8c4b7b1e000c444e082",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "noocc.png"
+  }
+ ]
+}
