@@ -5,26 +5,26 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:22 | 181 GB | 2 %, 39 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:22 | 180 GB | 26 %, 38 % | working |
 
-## Running (5)
+## Running (6)
 
 - **000-0102-white-order2** 35 of 35, commit, since 15:19, mac-metal-ae13
-- **0102-wedge-one-white2** 18 of 18, pictures, since 15:19, mac-metal-ae13
-- **0102-crater-eyes1** 0 of 3, pictures, since 15:21, mac-metal-ae13
-- **0102-striplip-17** 0 of 8, pictures, since 15:21, mac-metal-ae13
+- **0102-wedge-one-white2** 18 of 18, commit, since 15:19, mac-metal-ae13
+- **0102-crater-eyes1** 2 of 3, pictures, since 15:21, mac-metal-ae13
+- **0102-striplip-17** 8 of 8, pictures, since 15:21, mac-metal-ae13
 - **0102-sealight-lichen-final** 0 of 3, pictures, since 15:21, mac-metal-ae13
+- **0102-power-bed** 0 of 8, pictures, since 15:22, mac-metal-ae13
 
 ## Waiting (3), in order
 
-1. 0102-power-bed: 7 pictures
-2. 0102-veil-gate3: 60 pictures
+1. 0102-veil-gate3: 60 pictures
+2. 0102-strip-holes5: 11 pictures
 3. 0102-veil-real: 4 pictures
 
 ## Pictures going up
 
-- 0102-shade-wide2: 5 of 14 parts
-- 0102-smooth-move2: 0 of 27 parts
+- 0102-smooth-move2: 14 of 27 parts
 - 0102-one-white-check1: 0 of 1 parts
 - 0102-striplip-12: 0 of 13 parts
 - 0102-crater-body7: 0 of 32 parts
