@@ -1781,14 +1781,15 @@ function waveMaps(T,renderer,uniforms,fine) {
       gl_FragColor=row==0 ? vec4(0.,0.,0.,1.) : row==1 ? vec4(outlineTip(),.8,0.,0.) : row==2 ? vec4(E,R,E+1.,R) : vec4(0.);
       if(texelFetch(crestColumns,ivec2(c,2),0).w<=0.) return;
       vec4 form=texelFetch(crestColumns,ivec2(c,1),0), at, inside;
-      float back=1.e4, gap;
+      float back=1.e4, gap, shut=smoothstep(2.1,2.35,form.x);
+      if(row==1) gl_FragColor.w=shut;
       for(int r=edge+1;r<rows-1;r++){ float z=placeAt(c,r).y; if(z<back){ back=z; wall=r; } }
       if(!meets(c,0,1,edge,wall,-1.,at,gap)) return;
       float touch=smoothstep(0.,.06*form.y,distance(at.xy,placeAt(c,edge)));
       if(row==0){
         vec2 onLip=texelFetch(tracedPlaces,ivec2(c,int(at.z)+rows),0).xy, onFloor=texelFetch(tracedPlaces,ivec2(c,int(at.w)+rows),0).xy;
         gl_FragColor=vec4(at.xy,(atan(onFloor.x,onFloor.y)-atan(onLip.x,onLip.y))*touch,form.y*mix(.06,.18,smoothstep(1.,1.5,form.x)));
-      } else if(row==1) gl_FragColor=vec4(sweptS(at.z,R,outlineTip()),sweptS(at.w,R,outlineTip()),touch,touch*max(smoothstep(2.1,2.35,form.x),1.-smoothstep(.7,.98,texelFetch(crestColumns,ivec2(c,0),0).w)));
+      } else if(row==1) gl_FragColor=vec4(sweptS(at.z,R,outlineTip()),sweptS(at.w,R,outlineTip()),touch,max(shut,touch*(1.-smoothstep(.7,.98,texelFetch(crestColumns,ivec2(c,0),0).w))));
       else {
         bool open=wall>edge+1 && meets(c,wall,-1,edge+1,wall,.01*form.y,inside,gap);
         if(!open) inside=vec4(placeAt(c,wall),float(wall),float(wall));
@@ -1804,20 +1805,23 @@ function waveMaps(T,renderer,uniforms,fine) {
     void main(){
       const int rows=${sweptRows(fine)}, edge=${Math.floor(sweptTip*sweptRows(fine))};
       ivec2 at=ivec2(gl_FragCoord.xy);
-      vec4 q=texelFetch(tracedPlaces,at,0);
+      vec4 q=texelFetch(tracedPlaces,at,0), sunk=texelFetch(metPlaces,ivec2(at.x,2),0), touch=texelFetch(metPlaces,ivec2(at.x,1),0);
+      float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, n=float(at.y<rows ? at.y : at.y-rows);
+      vec2 contact=texelFetch(metPlaces,ivec2(at.x,0),0).xy;
+      bool met=touch.z>0.;
+      // Where the lip hangs just over the floor its edge stands for the contact.
+      if(!met) contact=texelFetch(tracedPlaces,ivec2(at.x,edge),0).xy;
+      bool hidden=met ? n>sunk.z && n<sunk.w : n>float(edge) && texelFetch(tracedPlaces,ivec2(at.x,int(n)),0).y<contact.y;
       if(at.y<rows){
-        vec4 sunk=texelFetch(metPlaces,ivec2(at.x,2),0);
-        float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, n=float(at.y);
-        vec4 touch=texelFetch(metPlaces,ivec2(at.x,1),0);
-        vec2 contact=texelFetch(metPlaces,ivec2(at.x,0),0).xy;
         if(n>sunk.z && n<sunk.x) q.x-=.3*D*min(1.,.5*(sunk.x-n))*touch.z*smoothstep(0.,.25*D,q.y-contact.y);
-        if(n>sunk.z && n<sunk.w) q.xy=mix(q.xy,contact,touch.w);
+        if(hidden) q.xy=mix(q.xy,contact,touch.w);
         gl_FragColor=q;
         return;
       }
       gl_FragColor=q;
       // Where the curve hardly moves on it has no direction of its own: there its neighbours' counts.
-      float pace=length(q.xy), D=texelFetch(crestColumns,ivec2(at.x,1),0).y;
+      if(hidden) q.xy=mix(q.xy,texelFetch(tracedPlaces,ivec2(at.x,rows+(met ? int(sunk.z) : edge)),0).xy,touch.w);
+      float pace=length(q.xy);
       if(pace<.1*D) q.xy+=(1.-smoothstep(.05*D,.1*D,pace))*.5*(texelFetch(tracedPlaces,ivec2(at.x,max(rows,at.y-2)),0).xy+texelFetch(tracedPlaces,ivec2(at.x,min(2*rows-1,at.y+2)),0).xy);
       gl_FragColor=q;
       vec4 m=texelFetch(metPlaces,ivec2(at.x,0),0);
