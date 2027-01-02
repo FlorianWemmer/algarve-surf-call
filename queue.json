@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T22:36:41Z",
- "disk_free_gb": 152,
+ "updated": "2027-01-02T22:37:16Z",
+ "disk_free_gb": 151,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:36:41Z",
-   "free_gb": 152,
-   "gpu_now": 29,
+   "beat": "2027-01-02T22:37:16Z",
+   "free_gb": 151,
+   "gpu_now": 21,
    "gpu_10min": 34,
    "hold": null
   }
@@ -17,19 +17,19 @@
   {
    "id": "000-0102-strip-154",
    "since": "2027-01-02T22:35:34Z",
-   "stage": "pictures",
-   "done": 8,
+   "stage": "shaders",
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-crater-speck1",
-   "since": "2027-01-02T22:36:34Z",
+   "id": "0102-body-film1",
+   "since": "2027-01-02T22:36:41Z",
    "stage": "pictures",
-   "done": 0,
-   "total": 4,
+   "done": 20,
+   "total": 24,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -38,6 +38,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T22:36:54Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 20,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "79cdb7a1f7191ef42f06d724175c74a53d7fb4ea",
+   "id": "0102-crater-speck1"
+  },
   {
    "at": "2027-01-02T22:35:15Z",
    "worker": "mac-metal-ae13",
@@ -578,20 +592,6 @@
    "uploaded": true,
    "commit": "f5894d527bb1aad80735178a01e571b8dcab38b0",
    "id": "0102-camera-linecheck"
-  },
-  {
-   "at": "2027-01-02T22:09:48Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 575,
-   "ok": 25,
-   "total": 25,
-   "result": "25/25 ok, JOBS 5, adapter apple/metal-3, render mean 29.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "f1ae1d37cdcbeb4282ec04d66c906c2f4ffcd3b1",
-   "id": "0102-camera-trial5"
   }
  ]
 }
