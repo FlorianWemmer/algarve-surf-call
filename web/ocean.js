@@ -1688,7 +1688,8 @@ function waveMaps(T,renderer,uniforms,fine) {
     }`);
   // Where the landed lip goes into the water, in the plane of each column. Rows:
   // 0 height and place of the contact ahead, angle between lip and floor there, over how many metres to each side the light runs across it
-  // 1 s of that contact on the lip and on the floor, from 0 to 1 whether there is one
+  // 1 s of that contact on the lip and on the floor, from 0 to 1 whether there is one, from 0 to 1 how far the tube behind it is shut: by
+  //   age, and where the wave ends along the crest
   // 2 rows between which the curve lies inside the water: under the lip from its edge to x, on the floor from y to w, on the lip from z
   // 3 height and place where the tube ends inside, how high it stands open there in metres
   const met=inRows(4,`
@@ -1731,7 +1732,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       if(row==0){
         vec2 onLip=texelFetch(tracedPlaces,ivec2(c,int(at.z)+rows),0).xy, onFloor=texelFetch(tracedPlaces,ivec2(c,int(at.w)+rows),0).xy;
         gl_FragColor=vec4(at.xy,(atan(onFloor.x,onFloor.y)-atan(onLip.x,onLip.y))*touch,form.y*mix(.06,.18,smoothstep(1.,1.5,form.x)));
-      } else if(row==1) gl_FragColor=vec4(sweptS(at.z,R,outlineTip()),sweptS(at.w,R,outlineTip()),touch,0.);
+      } else if(row==1) gl_FragColor=vec4(sweptS(at.z,R,outlineTip()),sweptS(at.w,R,outlineTip()),touch,touch*max(smoothstep(2.1,2.35,form.x),1.-smoothstep(.7,.98,texelFetch(crestColumns,ivec2(c,0),0).w)));
       else {
         bool open=wall>edge+1 && meets(c,wall,-1,edge+1,wall,.01*form.y,inside,gap);
         if(!open) inside=vec4(placeAt(c,wall),float(wall),float(wall));
@@ -1740,7 +1741,8 @@ function waveMaps(T,renderer,uniforms,fine) {
     }`);
   // The same surface, its slopes turned so that lip and water share one at the contact. What lies under the water ahead of the contact
   // goes up to .3 heights deeper, both sides of the lip alike: the sea may draw the trough there lower than the curve, and the lip's edge
-  // would come out as a splinter.
+  // would come out as a splinter. As the tube shuts, all that lies behind the contact draws together in it. Left as a flat fold it would
+  // open again where the curve turns back into the sea.
   const joined=inRows(2*sweptRows(fine),`
     uniform highp sampler2D crestColumns, tracedPlaces, metPlaces;
     void main(){
@@ -1750,7 +1752,10 @@ function waveMaps(T,renderer,uniforms,fine) {
       if(at.y<rows){
         vec4 sunk=texelFetch(metPlaces,ivec2(at.x,2),0);
         float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, n=float(at.y);
-        if(n>sunk.z && n<sunk.x) q.x-=.3*D*min(1.,.5*(sunk.x-n))*texelFetch(metPlaces,ivec2(at.x,1),0).z*smoothstep(0.,.25*D,q.y-texelFetch(metPlaces,ivec2(at.x,0),0).y);
+        vec4 touch=texelFetch(metPlaces,ivec2(at.x,1),0);
+        vec2 contact=texelFetch(metPlaces,ivec2(at.x,0),0).xy;
+        if(n>sunk.z && n<sunk.x) q.x-=.3*D*min(1.,.5*(sunk.x-n))*touch.z*smoothstep(0.,.25*D,q.y-contact.y);
+        if(n>sunk.z && n<sunk.w) q.xy=mix(q.xy,contact,touch.w);
         gl_FragColor=q;
         return;
       }
@@ -1796,7 +1801,8 @@ function waveMaps(T,renderer,uniforms,fine) {
       thick=min(9.,thick+3.*D*solid*solid);
       float f=atan(N.y,N.x), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
       // Last: how far the water over this place stands out of its plane. 0 on a face that hides nothing, so that nothing starts at once.
-      gl_FragColor=vec4(1.-seenOf(lo,min(hi,top),f)/max(.05,seenOf(lo,hi,f)),min(hi,top),thick,max(0.,hi-top));
+      float shut=texelFetch(metPlaces,ivec2(at.x,1),0).w;
+      gl_FragColor=vec4((1.-shut)*(1.-seenOf(lo,min(hi,top),f)/max(.05,seenOf(lo,hi,f))),min(hi,top),mix(thick,9.,shut),(1.-shut)*max(0.,hi-top));
     }`);
   const flat=new T.Camera();
   const line=new T.WebGLRenderTarget(throwCells,2,{type:T.HalfFloatType,depthBuffer:false});
