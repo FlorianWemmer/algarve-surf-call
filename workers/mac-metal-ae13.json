@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T23:16:02Z",
+ "beat": "2027-01-02T23:16:38Z",
  "free_gb": 159,
- "gpu_now": 100,
- "gpu_10min": 88,
+ "gpu_now": 84,
+ "gpu_10min": 87,
  "hold": null,
  "running": [
   {
@@ -14,15 +14,6 @@
    "stage": "checks",
    "done": 1,
    "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-down1",
-   "since": "2027-01-02T23:14:10Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 22,
    "large": false,
    "exclusive": false
   },
@@ -36,12 +27,6 @@
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-0102-strip-160",
-   "up": 0,
-   "parts": 1
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }

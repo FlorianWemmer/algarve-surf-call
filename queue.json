@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T23:16:02Z",
+ "updated": "2027-01-02T23:16:38Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T23:16:02Z",
+   "beat": "2027-01-02T23:16:38Z",
    "free_gb": 159,
-   "gpu_now": 100,
-   "gpu_10min": 88,
+   "gpu_now": 84,
+   "gpu_10min": 87,
    "hold": null
   }
  ],
@@ -20,16 +20,6 @@
    "stage": "checks",
    "done": 1,
    "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-veil-down1",
-   "since": "2027-01-02T23:14:10Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 22,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -135,15 +125,22 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-0102-strip-160",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T23:16:33Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 143,
+   "ok": 22,
+   "total": 22,
+   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 12.9 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "3ad25499245d0349380cbab83cffca099bff4c58",
+   "id": "0102-veil-down1"
+  },
   {
    "at": "2027-01-02T23:15:56Z",
    "worker": "mac-metal-ae13",
@@ -153,8 +150,9 @@
    "result": "0/9 ok, JOBS 5, adapter apple/metal-3, render mean 12.9 s",
    "failed": "run.js rc=1 (results.json written; see logs/)",
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "0160685892babd9106e13b110c3cc43cb96fe3ce",
    "id": "000-0102-strip-160"
   },
   {
@@ -674,20 +672,6 @@
    "here": true,
    "commit": "a3f90b926e08605552b9547c3e6982189a5418e5",
    "id": "0102-crater-row1"
-  },
-  {
-   "at": "2027-01-02T22:42:32Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 202,
-   "ok": 45,
-   "total": 45,
-   "result": "45/45 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "c1194bf2f3762717500437cec9945e1cbf15bd88",
-   "id": "0102-veil-edge1"
   }
  ]
 }
