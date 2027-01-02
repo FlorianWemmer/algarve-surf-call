@@ -1,43 +1,42 @@
 # Render farm
 
-Written 2027-01-02 12:27 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 12:28 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:27 | 191 GB | 64 %, 58 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:28 | 190 GB | 98 %, 61 % | working |
 
 ## Running (4)
 
-- **0102-crater-own** 23 of 23, commit, since 12:25, mac-metal-ae13
-- **0102-critic-front** 12 of 12, commit, since 12:25, mac-metal-ae13
 - **0102-critic-side** 12 of 12, commit, since 12:25, mac-metal-ae13
-- **0102-foam-edge-mask** 4 of 4, commit, since 12:25, mac-metal-ae13
+- **0102-camera-wave2** 0 of 12, pictures, since 12:28, mac-metal-ae13
+- **0102-foam-edge-gate3** 2 of 78 LARGE, pictures, since 12:28, mac-metal-ae13
+- **0102-lip-day-film** 0 of 68 LARGE, pictures, since 12:28, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (2), in order
 
-1. 0102-camera-wave2: 12 pictures
-2. 0102-foam-edge-gate3: 76 pictures LARGE
-3. 0102-lip-day-film: 61 pictures LARGE
-4. 0102-lip-day-gate: 84 pictures LARGE
-5. 0102-sealight-t11: 31 pictures
+1. 0102-lip-day-gate: 84 pictures LARGE
+2. 0102-sealight-t11: 31 pictures
 
 ## Pictures going up
 
-- 0102-foam-edge-film2: 7 of 15 parts
 - 0102-foam-edge-mask2: 0 of 1 parts
+- 0102-critic-front: 0 of 53 parts
+- 0102-crater-own: 0 of 2 parts
+- 0102-foam-edge-mask: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-foam-edge-film2 | 01-02 12:27 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.9 s | not yet |
+| 0102-crater-own | 01-02 12:28 | 3 min | 23/23 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s | not yet |
+| 0102-critic-front | 01-02 12:28 | 3 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 13.6 s | not yet |
+| 0102-foam-edge-mask | 01-02 12:28 | 3 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 19.4 s | not yet |
+| 0102-foam-edge-film2 | 01-02 12:27 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.9 s | yes |
 | 0102-foam-edge-mask2 | 01-02 12:27 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s | not yet |
 | 0102-foam-edge-draws | 01-02 12:25 | 58 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | yes |
 | 0102-closeout-wavecheck4base | 01-02 12:24 | 2 min | wavecheck, 7 cases | yes |
 | 0102-critic-probe2 | 01-02 12:24 | 106 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | yes |
 | 0102-camera-wave1 | 01-02 12:24 | 3 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 14.8 s | yes |
 | 0102-closeout-wavecheck4 | 01-02 12:23 | 2 min | wavecheck, 7 cases | yes |
-| 0102-closeout-reel | 01-02 12:22 | 95 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 29.4 s | yes |
-| 0102-closeout-gate4 | 01-02 12:21 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | yes |
-| 0102-crater-ridge2 | 01-02 12:20 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | yes |
