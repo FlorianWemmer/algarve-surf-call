@@ -1,0 +1,52 @@
+{
+ "note": "Quick look: the same at Amado, Arrifana, Zavial and Beliche from above",
+ "defaults": {
+  "build": "origin/gpu/0102-sealight-t11-new",
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t12-new",
+   "keep": true
+  },
+  {
+   "name": "amaC-t130",
+   "route": "amado?h=16&trial=130",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "amaC/t130.png",
+   "build": "origin/gpu/0102-sealight-t12-new"
+  },
+  {
+   "name": "arrD-t130",
+   "route": "arrifana?h=11&trial=130",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "arrD/t130.png",
+   "build": "origin/gpu/0102-sealight-t12-new"
+  },
+  {
+   "name": "zavC-t130",
+   "route": "zavial-point?h=15&trial=130",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "zavC/t130.png",
+   "build": "origin/gpu/0102-sealight-t12-new"
+  },
+  {
+   "name": "bel54-t130",
+   "route": "beliche?pose=.94,1.3&trial=130",
+   "clock": "2026-12-31T12:00",
+   "size": "1280x720",
+   "at": -2,
+   "out": "bel54/t130.png",
+   "build": "origin/gpu/0102-sealight-t12-new"
+  }
+ ]
+}

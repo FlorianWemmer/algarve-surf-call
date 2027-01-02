@@ -1,0 +1,59 @@
+{
+ "note": "Quick look: the water's own colour from the same losses, Vale Figueira 040",
+ "defaults": {
+  "build": "origin/gpu/0102-sealight-t11-new",
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t12-cam",
+   "keep": true
+  },
+  {
+   "name": "cam-vale-t130",
+   "build": "origin/gpu/0102-sealight-t12-cam",
+   "route": "vale-figueira?film=1&log=1&ride=1&trial=130",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "cam-vale/t130.png"
+  },
+  {
+   "name": "cam-vale-t131",
+   "build": "origin/gpu/0102-sealight-t12-cam",
+   "route": "vale-figueira?film=1&log=1&ride=1&trial=131",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "cam-vale/t131.png"
+  },
+  {
+   "name": "cam-vale-t132",
+   "build": "origin/gpu/0102-sealight-t12-cam",
+   "route": "vale-figueira?film=1&log=1&ride=1&trial=132",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "cam-vale/t132.png"
+  }
+ ]
+}
