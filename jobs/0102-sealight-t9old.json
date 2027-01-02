@@ -1,0 +1,45 @@
+{
+ "note": "The two judge views before the change, same film settings as 0102-sealight-t9",
+ "defaults": {
+  "build": "origin/gpu/0102-sealight-t9-new",
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-crater-camface",
+   "keep": true
+  },
+  {
+   "name": "cam-beliche",
+   "build": "origin/gpu/0102-crater-camface",
+   "route": "beliche?film=1&log=1&ride=1",
+   "film": {
+    "frames": 111,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "old/beliche.png"
+  },
+  {
+   "name": "cam-vale",
+   "build": "origin/gpu/0102-crater-camface",
+   "route": "vale-figueira?film=1&log=1&ride=1",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "old/vale.png"
+  }
+ ]
+}
