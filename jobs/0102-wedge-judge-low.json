@@ -1,0 +1,101 @@
+{
+ "note": "The film's low cameras that look into the bowl (camera's 0a5f90ae), main 324ac5fd against gpu/0102-crater-face 996f4b58",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-low",
+   "build": "975c82e349649d794e73ec9436c6e5484db9f00a",
+   "keep": true
+  },
+  {
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "79a5661f570a3094b85b74c00e09d0500e7c8811",
+   "name": "main-beliche",
+   "route": "beliche?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "out": "main/beliche.png"
+  },
+  {
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "79a5661f570a3094b85b74c00e09d0500e7c8811",
+   "name": "main-vale-figueira",
+   "route": "vale-figueira?film=1&log=1&ride=1",
+   "film": {
+    "frames": 51,
+    "step": 100
+   },
+   "out": "main/vale-figueira.png"
+  },
+  {
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "79a5661f570a3094b85b74c00e09d0500e7c8811",
+   "name": "main-arrifana-point",
+   "route": "arrifana-point?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "out": "main/arrifana-point.png"
+  },
+  {
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "975c82e349649d794e73ec9436c6e5484db9f00a",
+   "name": "face-beliche",
+   "route": "beliche?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "out": "face/beliche.png"
+  },
+  {
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "975c82e349649d794e73ec9436c6e5484db9f00a",
+   "name": "face-vale-figueira",
+   "route": "vale-figueira?film=1&log=1&ride=1",
+   "film": {
+    "frames": 51,
+    "step": 100
+   },
+   "out": "face/vale-figueira.png"
+  },
+  {
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "build": "975c82e349649d794e73ec9436c6e5484db9f00a",
+   "name": "face-arrifana-point",
+   "route": "arrifana-point?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "out": "face/arrifana-point.png"
+  }
+ ]
+}
