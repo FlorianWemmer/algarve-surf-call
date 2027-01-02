@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T19:24:38Z",
+ "updated": "2027-01-02T19:25:20Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:24:38Z",
+   "beat": "2027-01-02T19:25:20Z",
    "free_gb": 168,
-   "gpu_now": 21,
-   "gpu_10min": 37,
+   "gpu_now": 83,
+   "gpu_10min": 41,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-strip-119",
    "since": "2027-01-02T19:24:05Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-camera-face1",
    "since": "2027-01-02T19:24:05Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 23,
    "total": 28,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-white-weld13",
    "since": "2027-01-02T19:24:05Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -50,6 +50,16 @@
    "stage": "pictures",
    "done": 1,
    "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-120",
+   "since": "2027-01-02T19:24:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
