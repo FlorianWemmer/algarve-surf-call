@@ -5,13 +5,12 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:30 | 211 GB | 35 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:30 | 210 GB | 41 %, 35 % | working |
 
-## Running (3)
+## Running (2)
 
-- **0102-shade-d1** 5 of 31, pictures, since 13:29, mac-metal-ae13
-- **0102-sealight-q12** 5 of 5, pictures, since 13:29, mac-metal-ae13
-- **0102-crater-one2** 5 of 15, pictures, since 13:29, mac-metal-ae13
+- **0102-shade-d1** 31 of 31, pictures, since 13:29, mac-metal-ae13
+- **0102-crater-one2** 7 of 15, pictures, since 13:29, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -62,11 +61,13 @@ Nothing.
 - 0102-wedge-one-today-c: 0 of 3 parts
 - 0102-striplip-1: 0 of 1 parts
 - 0102-sealight-q11: 0 of 1 parts
+- 0102-sealight-q12: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-sealight-q12 | 01-02 13:30 | 55 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s | not yet |
 | 0102-sealight-q11 | 01-02 13:30 | 41 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 5.8 s | not yet |
 | 0102-striplip-1 | 01-02 13:29 | 21 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 6.1 s | not yet |
 | 0102-wedge-one-today-c | 01-02 13:29 | 32 s | run.js rc=1 (results.json written; see logs/) | not yet |
@@ -76,4 +77,3 @@ Nothing.
 | 0102-sealight-q9 | 01-02 13:28 | 72 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s | not yet |
 | 0102-sealight-q10 | 01-02 13:28 | 54 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | not yet |
 | 0102-shade-c1 | 01-02 13:27 | 76 s | 41/41 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s | not yet |
-| 0102-sealight-q8 | 01-02 13:26 | 66 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s | not yet |

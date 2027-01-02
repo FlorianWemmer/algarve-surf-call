@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:30:11Z",
- "disk_free_gb": 211,
+ "updated": "2027-01-02T13:30:46Z",
+ "disk_free_gb": 210,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:30:11Z",
-   "free_gb": 211,
-   "gpu_now": 35,
-   "gpu_10min": 34,
+   "beat": "2027-01-02T13:30:46Z",
+   "free_gb": 210,
+   "gpu_now": 41,
+   "gpu_10min": 35,
    "hold": null
   }
  ],
@@ -18,18 +18,8 @@
    "id": "0102-shade-d1",
    "since": "2027-01-02T13:29:29Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 31,
    "total": 31,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-q12",
-   "since": "2027-01-02T13:29:29Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -38,7 +28,7 @@
    "id": "0102-crater-one2",
    "since": "2027-01-02T13:29:49Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 7,
    "total": 15,
    "large": false,
    "exclusive": false,
@@ -304,9 +294,27 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-q12",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:30:24Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 55,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-sealight-q12"
+  },
   {
    "at": "2027-01-02T13:30:10Z",
    "worker": "mac-metal-ae13",
@@ -778,18 +786,6 @@
    "parts": 10,
    "uploaded": false,
    "id": "0102-foam-lumps2"
-  },
-  {
-   "at": "2027-01-02T13:15:31Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 78,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-sealight-w1"
   }
  ]
 }

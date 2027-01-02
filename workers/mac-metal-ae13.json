@@ -2,27 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:30:11Z",
- "free_gb": 211,
- "gpu_now": 35,
- "gpu_10min": 34,
+ "beat": "2027-01-02T13:30:46Z",
+ "free_gb": 210,
+ "gpu_now": 41,
+ "gpu_10min": 35,
  "hold": null,
  "running": [
   {
    "id": "0102-shade-d1",
    "since": "2027-01-02T13:29:29Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 31,
    "total": 31,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-q12",
-   "since": "2027-01-02T13:29:29Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
    "large": false,
    "exclusive": false
   },
@@ -30,7 +21,7 @@
    "id": "0102-crater-one2",
    "since": "2027-01-02T13:29:49Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 7,
    "total": 15,
    "large": false,
    "exclusive": false
@@ -249,6 +240,11 @@
   },
   {
    "id": "0102-sealight-q11",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-sealight-q12",
    "up": 0,
    "parts": 1
   }
