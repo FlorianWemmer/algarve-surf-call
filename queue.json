@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:29:55Z",
- "disk_free_gb": 165,
+ "updated": "2027-01-02T16:30:30Z",
+ "disk_free_gb": 164,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:29:55Z",
-   "free_gb": 165,
-   "gpu_now": 44,
-   "gpu_10min": 17,
+   "beat": "2027-01-02T16:30:30Z",
+   "free_gb": 164,
+   "gpu_now": 53,
+   "gpu_10min": 19,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-wedge-one-next3",
    "since": "2027-01-02T16:28:12Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 10,
    "total": 15,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-white-flicker1",
    "since": "2027-01-02T16:28:12Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 5,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -37,7 +37,7 @@
   {
    "id": "0102-closeout-side",
    "since": "2027-01-02T16:28:12Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 5,
    "total": 5,
    "large": false,
@@ -136,7 +136,7 @@
  "uploading": [
   {
    "id": "0102-closeout-meet",
-   "up": 7,
+   "up": 21,
    "parts": 49,
    "worker": "mac-metal-ae13"
   },
