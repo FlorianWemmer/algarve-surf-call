@@ -5,18 +5,22 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:03 | 161 GB | 26 %, 45 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:03 | 162 GB | 16 %, 46 % | working |
 
-## Running (3)
+## Running (7)
 
 - **0102-camera-sweep6** 7 of 7, shaders, since 21:01, mac-metal-ae13
-- **0102-strip-130** 6 of 14, pictures, since 21:02, mac-metal-ae13
-- **000-0102-strip-131** 0 of 13, pictures, since 21:02, mac-metal-ae13
+- **0102-strip-130** 14 of 14, pictures, since 21:02, mac-metal-ae13
+- **000-0102-strip-131** 3 of 13, pictures, since 21:02, mac-metal-ae13
+- **0102-white-closes** 0 of 8, pictures, since 21:03, mac-metal-ae13
+- **0102-white-closes2** 0 of 14, pictures, since 21:03, mac-metal-ae13
+- **0102-white-closes3** 0 of 8, pictures, since 21:03, mac-metal-ae13
+- **0102-crater-bandsum** 0 of 5, pictures, since 21:03, mac-metal-ae13
 
 ## Waiting (2), in order
 
-1. 0102-white-closes: 4 pictures
-2. 0102-white-closes2: 12 pictures
+1. 0102-veil-layer3: 26 pictures
+2. 0102-crater-check-975cab85: check
 
 ## Pictures going up
 
