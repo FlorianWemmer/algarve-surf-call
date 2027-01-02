@@ -1,0 +1,75 @@
+{
+ "note": "One law for the light on a face",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t33"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t33",
+   "keep": true
+  },
+  {
+   "name": "arr-t164",
+   "route": "arrifana?h=11&life=1&eye=side&trial=164",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t164.png"
+  },
+  {
+   "name": "arr-t170",
+   "route": "arrifana?h=11&life=1&eye=side&trial=170",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t170.png"
+  },
+  {
+   "name": "arr-t171",
+   "route": "arrifana?h=11&life=1&eye=side&trial=171",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t171.png"
+  },
+  {
+   "name": "ton-t164",
+   "route": "tonel?h=16&life=1&eye=front&trial=164",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/t164.png"
+  },
+  {
+   "name": "ton-t170",
+   "route": "tonel?h=16&life=1&eye=front&trial=170",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/t170.png"
+  },
+  {
+   "name": "ton-t171",
+   "route": "tonel?h=16&life=1&eye=front&trial=171",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/t171.png"
+  },
+  {
+   "name": "cor-t170",
+   "route": "cordoama?h=9&life=1&eye=side&trial=170",
+   "clock": "2026-12-31T09:00",
+   "at": -0.2,
+   "out": "cor/t170.png"
+  },
+  {
+   "name": "zav-t170",
+   "route": "zavial-point?h=15&life=1&eye=side&trial=170",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "out": "zav/t170.png"
+  }
+ ]
+}

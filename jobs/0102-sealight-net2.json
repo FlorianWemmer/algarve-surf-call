@@ -1,0 +1,40 @@
+{
+ "note": "The mirrored horizon rounded on a face",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t33"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t33",
+   "keep": true
+  },
+  {
+   "name": "arr-t156",
+   "route": "arrifana?h=11&life=1&eye=side&trial=156",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t156.png"
+  },
+  {
+   "name": "cor-t156",
+   "route": "cordoama?h=9&life=1&eye=side&trial=156",
+   "clock": "2026-12-31T09:00",
+   "at": -0.2,
+   "out": "cor/t156.png"
+  },
+  {
+   "name": "zav-t156",
+   "route": "zavial-point?h=15&life=1&eye=side&trial=156",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "out": "zav/t156.png"
+  }
+ ]
+}
