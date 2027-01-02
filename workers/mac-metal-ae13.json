@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:19:55Z",
+ "beat": "2027-01-02T17:20:31Z",
  "free_gb": 156,
- "gpu_now": 87,
- "gpu_10min": 41,
+ "gpu_now": 0,
+ "gpu_10min": 40,
  "hold": null,
  "running": [
   {
@@ -27,53 +27,28 @@
    "exclusive": false
   },
   {
-   "id": "0102-veil-front2",
+   "id": "0102-white-closed1",
    "since": "2027-01-02T17:19:35Z",
    "stage": "pictures",
-   "done": 14,
-   "total": 14,
+   "done": 15,
+   "total": 15,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-white-closed1",
-   "since": "2027-01-02T17:19:35Z",
+   "id": "0102-camera-dive6",
+   "since": "2027-01-02T17:20:09Z",
    "stage": "pictures",
-   "done": 0,
-   "total": 15,
+   "done": 9,
+   "total": 30,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-sealight-edge2",
-   "up": 0,
-   "parts": 3
-  },
-  {
-   "id": "000-0102-strip-67",
-   "up": 0,
-   "parts": 4
-  },
-  {
-   "id": "0102-smooth-rest1",
-   "up": 12,
-   "parts": 17
-  },
-  {
-   "id": "0102-veil-check6",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-cut3",
-   "up": 0,
-   "parts": 2
-  },
-  {
    "id": "0102-strip-holes9",
-   "up": 0,
+   "up": 13,
    "parts": 19
   },
   {
@@ -585,6 +560,11 @@
    "id": "0102-closeout-white4",
    "up": 0,
    "parts": 5
+  },
+  {
+   "id": "0102-veil-front2",
+   "up": 0,
+   "parts": 2
   },
   {
    "id": "c2-check",
