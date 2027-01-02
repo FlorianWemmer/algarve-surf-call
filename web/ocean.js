@@ -4083,7 +4083,9 @@ vec3 waterGlint(vec3 c,float glitter){
 }
 void main(){
 #ifndef JET
-  if(follows.x>0.) discard;
+  // Half a pixel's change more than 0: a pixel's middle can lie that far outside the triangle that covers it, and in rows seen edge-on the
+  // water would be thrown away where nothing else is drawn. Columns that are not drawn rise too steeply for that.
+  if(follows.x>min(200.,.5*fwidth(follows.x))) discard;
   // At the rim of a thin triangle a pixel's middle lies beside it, and what the corners give runs out of its range there: specks on the lip's edge.
   vec3 follows=vec3(follows.x,clamp(follows.y,0.,1.),follows.z);
   vec4 tube=vec4(clamp(tube.xy,0.,1.),max(0.,tube.z),tube.w);
