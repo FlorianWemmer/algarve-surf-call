@@ -5,18 +5,20 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:11 | 11:23 | 173 GB | 8 %, 45 % | stopped |
+| mac-metal-ae13 | metal | 2027-01-02 11:23 | 11:23 | 173 GB | None %, None % | working |
 
-## Running (0)
+## Running (5)
 
-Nothing.
+- **0102-camera-try3** 0 of 22, prepare, since 11:23, mac-metal-ae13
+- **0102-closeout-check1** prepare, since 11:23, mac-metal-ae13
+- **0102-crater-z37** 0 of 3, prepare, since 11:23, mac-metal-ae13
+- **0102-lip-slab3** 0 of 56, prepare, since 11:23, mac-metal-ae13
+- **0102-wedge-floor** 0 of 4, prepare, since 11:23, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (2), in order
 
-1. 0102-lip-slab3: 56 pictures
-2. 0102-sealight-try4: 71 pictures LARGE, try 2, after: git var: Committer identity unknown *** Please tell me who you are. Run git config --global user.email "you@example.com"
-3. 0102-wedge-check-onset: 8 pictures
-4. 0102-wedge-floor: 4 pictures
+1. 0102-sealight-try4: 71 pictures LARGE, try 2, after: git var: Committer identity unknown *** Please tell me who you are. Run git config --global user.email "you@example.com"
+2. 0102-wedge-check-onset: 8 pictures
 
 ## Pictures going up
 

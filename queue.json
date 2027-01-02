@@ -1,31 +1,71 @@
 {
- "updated": "2027-01-02T11:23:07Z",
+ "updated": "2027-01-02T11:23:11Z",
  "disk_free_gb": 173,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
-   "since": "2027-01-02T11:11:21Z",
-   "beat": "2027-01-02T11:23:07Z",
+   "since": "2027-01-02T11:23:09Z",
+   "beat": "2027-01-02T11:23:11Z",
    "free_gb": 173,
-   "gpu_now": 8,
-   "gpu_10min": 45,
-   "hold": "stopped"
+   "gpu_now": null,
+   "gpu_10min": null,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
-   "id": "0102-lip-slab3",
-   "kind": "pictures",
-   "total": 56,
-   "pictures": 56,
+   "id": "0102-camera-try3",
+   "since": "2027-01-02T11:23:11Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 22,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
+  {
+   "id": "0102-closeout-check1",
+   "since": "2027-01-02T11:23:11Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 0,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-z37",
+   "since": "2027-01-02T11:23:11Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-slab3",
+   "since": "2027-01-02T11:23:11Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 56,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-floor",
+   "since": "2027-01-02T11:23:11Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
   {
    "id": "0102-sealight-try4",
    "kind": "pictures",
@@ -43,17 +83,6 @@
    "kind": "pictures",
    "total": 64,
    "pictures": 8,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-wedge-floor",
-   "kind": "pictures",
-   "total": 4,
-   "pictures": 4,
    "large": false,
    "exclusive": false,
    "needs": [
