@@ -1,0 +1,71 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "clock": "2026-12-31T11:00",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "name": "m-arrifana",
+   "build": "origin/gpu/0102-closeout-mbase",
+   "route": "arrifana?film=1&log=1",
+   "film": {
+    "frames": 380,
+    "step": 100
+   },
+   "out": "main/arrifana.png"
+  },
+  {
+   "name": "m-zavial-beach",
+   "build": "origin/gpu/0102-closeout-mbase",
+   "route": "zavial-beach?film=1&log=1",
+   "film": {
+    "frames": 380,
+    "step": 100
+   },
+   "out": "main/zavial-beach.png"
+  },
+  {
+   "name": "m-amado",
+   "build": "origin/gpu/0102-closeout-mbase",
+   "route": "amado?film=1&log=1",
+   "film": {
+    "frames": 380,
+    "step": 100
+   },
+   "out": "main/amado.png"
+  },
+  {
+   "name": "arrifana",
+   "build": "origin/gpu/0102-closeout-meas",
+   "route": "arrifana?film=1&log=1",
+   "film": {
+    "frames": 380,
+    "step": 100
+   },
+   "out": "new/arrifana.png"
+  },
+  {
+   "name": "zavial-beach",
+   "build": "origin/gpu/0102-closeout-meas",
+   "route": "zavial-beach?film=1&log=1",
+   "film": {
+    "frames": 380,
+    "step": 100
+   },
+   "out": "new/zavial-beach.png"
+  },
+  {
+   "name": "amado",
+   "build": "origin/gpu/0102-closeout-meas",
+   "route": "amado?film=1&log=1",
+   "film": {
+    "frames": 380,
+    "step": 100
+   },
+   "out": "new/amado.png"
+  }
+ ]
+}
