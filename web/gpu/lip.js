@@ -27,6 +27,8 @@ struct Slice{dt:f32,lag:f32};
 const G=9.81; const PUSH=.12;
 // A landed row sinks into the wave's foam over SINK seconds.
 const SINK=.25;
+// How far behind the crest the sheet begins, in H. It fades in there on the sea's own water.
+const BEHIND=.2;
 // When a row leaves after the tip, in units of the time to impact: the crest feeds the sheet until the tube
 // shuts. The rows lie closer near the tip, where it bends most.
 const LAST=1.25;
@@ -44,12 +46,6 @@ fn depthOf(row:i32,H:f32)->f32{
 fn spanOf(P:f32)->f32{return SPAN.x+SPAN.y*P;}
 fn dropOf(P:f32)->f32{return DROP.x+DROP.y*P;}
 fn timeOf(P:f32)->f32{return sqrt(2.*(dropOf(P)-LEAD.y)/FALL)/.74;}
-// The receiving face at the throw's age t, as cavity() in web/ocean.js.
-fn cavity(s:f32,P:f32,t:f32)->f32{
-  let u=clamp(s/.85,0.,1.); let m=1.6+(.4+1.2*P)*smoothstep(.2,.6,t)*smoothstep(.3,.6,P);
-  let wall=pow(max(1.-pow(max(1.-clamp(s/.9,0.,1.),0.),m),0.),1./m);
-  return mix(u*(.5+u*(2.-1.5*u)),wall,min(1.,2.*P));
-}
 fn at(column:i32,row:i32)->Node{return old[row*COLUMNS+column];}
 // How uneven the wave arrives along the crest: three octaves of smooth noise whose periods never repeat, each faded
 // out where it would be finer than three columns and draw a comb. Sigma about 1. s picks the draw.
@@ -86,11 +82,8 @@ fn whiten(place:vec2f,carried:f32){
   let T=timeOf(P)*sqrt(max(.1,form.x)/G); let t=run.w-slice.lag/T;
   let pace=vec3f(0.,0.,run.z);
   let root=edge.xyz-pace*slice.lag;
-  // The nose grows out to LEAD by the time the tip leaves, then draws back along the top toward the crest as the rows
-  // after it leave. The taper makes the jet smaller, never the place it leaves from.
+  // The taper makes the jet smaller, never the place it leaves from.
   let w=clamp(edge.w,0.,1.); let sw=sqrt(max(w,.01)); let Hw=form.x*w;
-  let lateNow=clamp((t-1.+.74*sw)/(.75*sw),0.,1.);
-  let nose=root+Hw*vec3f(0.,-LEAD.y,LEAD.x)*(1.-lateNow);
   var n=old[i];
   // A landed sheet sinks till it is down, even when the throw ends first, or a row would leave the nose again.
   let down=n.state==2. && abs(n.wave-form.y)<.5;
@@ -103,15 +96,17 @@ fn whiten(place:vec2f,carried:f32){
   let H=form.x*throws; let V=sqrt(G*H);
   // The tip leaves the nose, the rows after it further back along the top, from the crest at last. All leave level and fly
   // under the jet's own pull to the landing point of this plunge, so the crest's top runs on into a roof.
-  let late=min(1.,leaves(row)/.75); let start=LEAD*(1.-late);
+  let late=min(1.,leaves(row)/.75); let start=vec2f(LEAD.x,LEAD.y*(1.-late))*(1.-late);
   let flight=sqrt(2.*(dropOf(P)-start.y)/FALL);
   let forth=(spanOf(P)-start.x-.5*PUSH*flight*flight)/flight;
   let jet=vec3f(0.,-FALL*G,PUSH*G);
   if(n.state<.5){
     let leaving=1.-.74*sw+sw*leaves(row);
-    // The rows wait at the nose, all in one place. The last ties the sheet to the crest until it leaves.
+    // A row lies on the crest before it leaves and comes over it from BEHIND, with the water that feeds the lip.
     if(t<leaving){
-      nodes[i]=Node(nose,0.,pace,1.,0.,form.y,0.,depthOf(0,Hw),0.);
+      let over=start.x+max(-BEHIND,(t-leaving)*timeOf(P)*forth);
+      let high=select(-.36,-LEAD.y/(LEAD.x*LEAD.x),over>0.)*over*over;
+      nodes[i]=Node(root+Hw*vec3f(0.,high,over),0.,pace,1.,0.,form.y,min(0.,over)/BEHIND,depthOf(0,Hw),0.);
       return;
     }
     let ago=(t-leaving)*T;
@@ -201,11 +196,9 @@ fn whiten(place:vec2f,carried:f32){
     n.at+=vec3f(0.,.5,.5)*(1.-exp(-7.*dt))*(.5*(l.at+r.at)-was.at);
   }
   n.speed-=fall*dt;
-  // The face below. Where receiverAt() and overturned() hollow it, it lies deeper than the wave itself, over the whole
-  // height of the wave however small the throw is there.
+  // The sea below, as it is drawn.
   let place=uvOf(n.at.xz+vec2f(0.,pace.z*slice.lag)); let below=(n.at.z-root.z)/(spanOf(P)*H);
-  let even=textureSampleLevel(waves,soft,place,0.).x; let hollow=root.y-dropOf(P)*form.x*cavity(below*throws,P,t);
-  let ground=mix(even,select(min(even,hollow),hollow,below*throws<=.5),smoothstep(.25,.75,w)*(1.-smoothstep(1.2,2.,below)));
+  let ground=textureSampleLevel(waves,soft,place,0.).x;
   // What comes apart in the collapse falls where it is, and no longer lands with the sheet.
   if(shut>0.){
     let kept=n.whole/max(.001,held);
@@ -260,6 +253,7 @@ const SHOW=NODE+`
 @group(0) @binding(4) var waters:texture_storage_2d<rgba32float,write>;
 @group(0) @binding(5) var above:texture_storage_2d<rgba32float,write>;
 @group(0) @binding(6) var<storage,read> aboves:array<f32>;
+@group(0) @binding(7) var crest:texture_2d<f32>;
 fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(column,0,COLUMNS-1)];}
 @compute @workgroup_size(8,8) fn show(@builtin(global_invocation_id) id:vec3u){
   let cell=vec2i(id.xy);
@@ -278,7 +272,10 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
   var fromTip=0.;
   for(var k=ROWS-1;k>cell.y;k--){fromTip+=distance(at(cell.x,k).at,at(cell.x,k-1).at);}
   // Its two sides meet at the tip, or an open edge would be drawn twice.
-  textureStore(places,cell,vec4f(n.at,min(n.thick,.17*fromTip)));
+  // At the crest it is as thick as the lip's root in the outline, so that the sea's own stub stays inside.
+  let form=textureLoad(crest,vec2i(cell.x,2),0); let root=textureLoad(crest,vec2i(cell.x,0),0);
+  let thick=n.thick+.08*form.x*(1.-smoothstep(.1,.4,(n.at.z-root.z)/max(.3,form.x)));
+  textureStore(places,cell,vec4f(n.at,min(thick,.17*fromTip)));
   textureStore(normals,cell,vec4f(normalize(turned),n.whole));
   let flies=down.state>0.;
   // Metres along the crest to where the sheet ends, three at most: the shaders thin it there to a point,
@@ -296,8 +293,9 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
   // Landed rows are not painted: a flag that jumps from row to row draws a comb. The sheet fades out at the face, where
   // the foam it made takes over.
   textureStore(waters,cell,vec4f(lipX(f32(cell.x)),fromTip,end,min(n.state,1.)));
-  // Its height over the face it lands on, and the seconds since it landed, below zero before.
-  textureStore(above,cell,vec4f(aboves[cell.y*COLUMNS+cell.x],select(-1.,n.since,n.state==2.),0.,0.));
+  // Its height over the face it lands on, the seconds since it landed, below zero before, and how far it has come over
+  // the crest: 0 where the sheet begins behind it, 1 on top.
+  textureStore(above,cell,vec4f(aboves[cell.y*COLUMNS+cell.x],select(-1.,n.since,n.state==2.),select(1.,1.+n.since,n.state==0.),0.));
 }`;
 
 export function createLip(T,renderer,{common,sea,maps,landed,soft}) {
@@ -314,10 +312,9 @@ const SPAN=vec2f(${f(span[0])},${f(span[1])}); const DROP=vec2f(${f(drop[0])},${
   const tapered=buffer(4*columns,U.STORAGE), aboves=buffer(4*columns*rows,U.STORAGE);
   const most=48, slices=buffer(256*most,U.UNIFORM|U.COPY_DST), cuts=new Float32Array(64*most);
   const pictures=[0,1,2,3].map(()=>device.createTexture({size:[columns,rows],format:'rgba32float',usage:GPUTextureUsage.STORAGE_BINDING|GPUTextureUsage.TEXTURE_BINDING}));
-  const moves=layout('uvrsltpsrs'), shows=layout('urffffr'), tapers=layout('uls');
+  const moves=layout('uvrsltpsrs'), shows=layout('urffffrl'), tapers=layout('uls');
   const [taper,move,show]=[[TAPER,'taper',tapers],[SHEET,'fly',moves],[SHOW,'show',shows]].map(([code,entry,kinds])=>compute(shader(head+code),entry,kinds));
-  const showing=nodes.map(b=>group(shows,sea,b,...pictures.map(p=>p.createView()),aboves));
-  let turn=0, moving=null, tapering=null, of='';
+  let turn=0, moving=null, tapering=null, showing=null, of='';
   return {
     textures:pictures.map(gpu=>renderer.adopt(gpu)),head,
     nodes:()=>nodes[turn],
@@ -334,6 +331,7 @@ const SPAN=vec2f(${f(span[0])},${f(span[1])}); const DROP=vec2f(${f(drop[0])},${
       if (key!==of) {
         moving=[0,1].map(i=>group(moves,sea,{buffer:slices,size:8},nodes[i],nodes[1-i],crest.view,waves.view,soft,landed,tapered,aboves));
         tapering=group(tapers,sea,crest.view,tapered);
+        showing=nodes.map(b=>group(shows,sea,b,...pictures.map(p=>p.createView()),aboves,crest.view));
         of=key;
       }
       pass.setPipeline(taper.gpu);

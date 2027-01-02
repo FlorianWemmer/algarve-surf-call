@@ -443,9 +443,24 @@ const lipSpan=P=>lipThrow.span[0]+lipThrow.span[1]*P, lipDrop=P=>lipThrow.drop[0
 // The tip flies from age .26 to 1.
 const lipTime=P=>Math.sqrt(2*(lipDrop(P)-lipThrow.lead[1])/lipThrow.fall)/.74;
 const lipGrow=P=>lipThrow.grow[0]+lipThrow.grow[1]*P;
-// The overturned face in H: an upright wall that runs into the trough on a quarter circle of radius r.
-const overturnFoot={r:.55,soft:.12,vary:.06,taper:[.25,.75],run:.82,flat:.5,rise:.9,tight:.1};
-const faceNose=[.17,.10];
+// The outline of a breaking wave in H, one curve from 2 H behind the crest to 3 H ahead: control points of a bicubic
+// B-spline, 27 along the curve by 23 ages by hardness 0, .5 and 1. outlineAt() in GLSL reads it. At s=outlineCrest lies the crest.
+const outlineNet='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';
+const outlineCrest=.178, outlineRows=23, outlineWide=27;
+// Where along the curve the sea's row u H ahead of the crest lies: [u, s before the throw, s behind a flying lip].
+const outlinePlaces=[[0,.178,.178],[.06,.202,.205],[.1,.22,.30],[.25,.29,.615],[.38,.4,.65],[.53,.505,.70],[.79,.635,.76],[1,.705,.80],[1.45,.80,.85],[2.1,.887,.908],[3,.98,.98]];
+function outlineTable(T) {
+  const points=new Int16Array(Uint8Array.from(atob(outlineNet),c=>c.charCodeAt(0)).buffer), layer=2*outlineWide*outlineRows;
+  const data=new Uint16Array(4*outlineWide*(2*outlineRows+1)), half=T.DataUtils.toHalfFloat;
+  for (let l=0;l<2;l++) for (let i=0;i<layer/2;i++) for (let c=0;c<4;c++) data[4*(l*layer/2+i)+c]=half(points[(l+(c>>1))*layer+2*i+(c&1)]/8000);
+  for (let i=0;i<outlineWide;i++) {
+    const u=3*(i/(outlineWide-1))**2, n=Math.max(1,outlinePlaces.findIndex(q=>q[0]>=u)), [a,b]=[outlinePlaces[n-1],outlinePlaces[n]], v=(u-a[0])/(b[0]-a[0]);
+    for (let c=0;c<2;c++) data[4*(layer+i)+c]=half(a[c+1]+(b[c+1]-a[c+1])*v);
+  }
+  const map=new T.DataTexture(data,outlineWide,2*outlineRows+1,T.RGBAFormat,T.HalfFloatType);
+  map.needsUpdate=true;
+  return map;
+}
 // Age of a throw: 0 face vertical, .26 the tip leaves, 1 it lands.
 function lipAge(P,sec,H) {
   const T=lipTime(P), grow=lipGrow(P), s=sec/Math.sqrt(Math.max(.1,H)/9.81)+.5*T;
@@ -637,7 +652,7 @@ function waveUniforms(T) {
           closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},crestSeed:{value:new T.Vector4()},peelGain:{value:.065},sectionBands:{value:1},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
           bankLine:{value:Object.assign(smoothMap(T,new Uint8Array(4*barTexels*barWaves).map((_,i)=>[128,255,128,0][i%4]),barTexels,barWaves),{wrapT:T.RepeatWrapping})},
-          plunges:{value:new T.DataTexture(new Uint8Array(12*plungeWaves),plungeWaves,3,T.RGBAFormat)},lipAny:{value:0},shoreGrade:{value:.05},
+          plunges:{value:new T.DataTexture(new Uint8Array(12*plungeWaves),plungeWaves,3,T.RGBAFormat)},lipAny:{value:0},outlinePoints:{value:outlineTable(T)},shoreGrade:{value:.05},
           groupSpeed:{value:0},interval:{value:0},between:{value:0},
           crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())},rising:{value:0}};
 }
@@ -1019,11 +1034,20 @@ float lipAgeOf(float P,float sec,float H){
   float T=lipTimeOf(P), grow=${lipThrow.grow[0].toFixed(3)}+${lipThrow.grow[1].toFixed(3)}*P, s=sec/sqrt(max(.1,H)/9.81)+.5*T;
   return mix(mix(.26+(s-grow)/T,.26*s/grow,step(s,grow)),s/T,step(s,0.));
 }
-// Fall of the face under the lip, share of its drop. s: 0 at the crest, 1 at the landing. Also in gpu/lip.js.
-float cavity(float s,float P,float t){
-  float u=clamp(s/.85,0.,1.), m=1.6+(.4+1.2*P)*smoothstep(.2,.6,t)*smoothstep(.3,.6,P);
-  float wall=pow(max(1.-pow(max(1.-clamp(s/.9,0.,1.),0.),m),0.),1./m);
-  return mix(u*(.5+u*(2.-1.5*u)),wall,min(1.,2.*P));
+// Point of the outline at s, 0 to 1, in H from the crest. Ages before -.5 are squeezed. See outlineNet.
+uniform sampler2D outlinePoints;
+vec4 knots(float t){ float r=1.-t; return vec4(r*r*r,(3.*t-6.)*t*t+4.,(3.*r-6.)*r*r+4.,t*t*t)/6.; }
+vec2 outlineAt(float s,float age,float P){
+  float u=.9+23.1*clamp(s,0.,1.), i=min(23.,floor(u));
+  float v=clamp(5.*(age>=-.5 ? age : -.5-.5*log(-2.*age))+7.,0.,20.), n=min(19.,floor(v)), p=2.*clamp(P,0.,1.), l=min(1.,floor(p));
+  vec4 along=knots(u-i), old=knots(v-n), sum=vec4(0.);
+  for(int a=0;a<4;a++) for(int q=0;q<4;q++) sum+=old[a]*along[q]*texelFetch(outlinePoints,ivec2(int(i)+q,int(n+${outlineRows}.*l)+a),0);
+  return mix(sum.xy,sum.zw,p-l);
+}
+// How much of the wave the outline draws, and its hardness: beside the throw it is a crest that only crumbles.
+vec2 outlined(vec4 j,float P){
+  float w=clamp(j.w,0.,1.);
+  return vec2(smoothstep(0.,.3,w)*smoothstep(-1.45,-.6,j.z)*(1.-smoothstep(1.9,2.7,j.z)),P*smoothstep(0.,.7,w));
 }
 float plungeFrom(vec4 j){
   float r=j.y/max(.01,j.x);
@@ -1376,41 +1400,31 @@ float jetSplash(float s,float age,float crash){
   float dx=s-1.-.8*max(0.,age-1.);
   return crash*(1.-smoothstep(.12,.81,abs(dx)));
 }
-// Water under the lip: hollows the face, then adds white and a splash where the sheet lands.
-vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
+// White water where the sheet lands. The clear surface keeps its shape.
+void receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
   impact=0.;
   vec4 seeds=6.2831853*waveRow(jetWave,2);
   float tongue=.24*sin(2.3*p.x+seeds.x)+.17*sin(5.3*p.x+seeds.y)+.10*sin(11.7*p.x+seeds.z);
   if(j.x>0.){
-    float weight=abs(j.w), off=(p.z-C.z)/max(.01,j.x), s=off/max(weight,.35);
+    float weight=abs(j.w), s=(p.z-C.z)/max(.01,j.x*max(weight,.35));
     float born=j.z-1.-.10-.20*tongue;
     float shutting=smoothstep(${(lipThrow.shut-.25).toFixed(2)},${(lipThrow.shut-.1).toFixed(2)},born);
     float above=1.05-1.9*born*shutting+tongue*(.5+born), ahead=1.10+2.2*max(0.,born)+1.4*tongue;
     float reached=smoothstep(-.03,.12,born)*smoothstep(above-.32,above+.22,s)*(1.-smoothstep(ahead-.35,ahead+.45,s));
-    float held=smoothstep(.12,.55,weight)*(1.-smoothstep(1.15,1.75,born))*smoothstep(-5.,-3.,off)*(1.-smoothstep(2.8,4.4,off));
-    float made=.95*smoothstep(.05,.4,weight)*smoothstep(-.03,.12,born)*smoothstep(-2.,-.9,off)*(1.-smoothstep(2.3,3.5,off));
+    float held=smoothstep(.12,.55,weight)*(1.-smoothstep(1.15,1.75,born))*smoothstep(-2.,-1.2,s)*(1.-smoothstep(1.5,2.2,s));
+    float made=.95*smoothstep(.05,.4,weight)*smoothstep(-.03,.12,born)*smoothstep(-.8,-.35,s)*(1.-smoothstep(1.2,1.8,s));
     crest.z=max(crest.z,made)*mix(1.,reached,held);
   }
   if(j.w>0.){
     float w=smoothstep(.0,.25,j.w)*smoothstep(-1.05,.55,j.z)*(1.-smoothstep(1.05,2.6,j.z));
-    float carved=smoothstep(${overturnFoot.taper[0].toFixed(2)},${overturnFoot.taper[1].toFixed(2)},j.w)*smoothstep(.2,1.,j.z)*(1.-smoothstep(1.05,2.6,j.z));
     float s=(p.z-C.z)/max(.01,j.x*j.w);
-    float settle=smoothstep(1.3,2.2,j.z);
-    float edge=max(0.,.425-abs(s));
-    float arc=max(s,0.)+settle*edge*edge/1.7;
-    float top=s>0. ? mix(C.y,p.y,settle*(1.-smoothstep(0.,.85,s))) : p.y;
-    float wall=top-j.y*j.w*cavity(arc,plungeFrom(j),j.z);
-    wall-=max(0.,C.y-p.y-j.y*j.w)*smoothstep(.45,1.9,s);
-    p.y=mix(p.y,wall,carved*(1.-smoothstep(1.2,3.4,s)));
     float crash=w*smoothstep(.95,1.5,j.z+.05*sin(1.1*p.x+seeds.w))*(1.-smoothstep(1.45,1.95,j.z));
     float splash=jetSplash(s,j.z,crash);
-    p.y+=j.y*j.w*(.08+.10*plungeFrom(j))*(1.+tongue)*splash*smoothstep(1.,1.13,j.z);
     float closed=smoothstep(${(lipThrow.shut-.15).toFixed(2)},${lipThrow.shut.toFixed(2)},j.z-1.);
     float spent=crash*smoothstep(1.,1.21,j.z)*smoothstep(mix(.6,-.08,closed),mix(.9,.85,closed),s)*(1.-smoothstep(1.,1.45,s));
     impact=max(splash,spent);
     crest.y*=1.-.92*w*(1.-smoothstep(1.25,3.5,abs(s)))*(1.-smoothstep(.96,1.64,j.z));
   }
-  return p;
 }
 vec2 hermite(vec2 a,vec2 ta,vec2 b,vec2 tb,float v){
   float v2=v*v, v3=v2*v;
@@ -1418,45 +1432,29 @@ vec2 hermite(vec2 a,vec2 ta,vec2 b,vec2 tb,float v){
 }
 // Set by overturned(): how far the last point moved onto the wall, 0 to 1. Callers reduce its white by it.
 float turned=0.;
-// Rolls the rows ahead of a throwing crest into nose, underside and wall. u: metres ahead at rest.
-// It comes on slowly, over rise throw times until the face stands at 0, or a sharp rim rings a bowl beside the barrel.
-// The nose must match gpu/lip.js, where the sheet starts.
+// Lays the rows of a throwing wave on its outline. u: metres ahead of the crest at rest.
+// While the sheet of gpu/lip.js flies, the sea leaves the lip out: a stub inside the sheet's root joins the crest's top to
+// the roof of the tube. Behind the crest the sea falls with the outline and then keeps below the swell it came from.
 vec3 overturned(vec3 p,vec3 C,vec4 j,float u){
-  float t=j.z, w=min(j.w,1.), stood=clamp(1.+t/${overturnFoot.rise.toFixed(2)},0.,1.);
-  float on=smoothstep(${overturnFoot.taper[0].toFixed(2)},${overturnFoot.taper[1].toFixed(2)},w)*stood*stood*(2.-stood)*(1.-smoothstep(1.3,2.2,t));
   turned=0.;
-  if(on<=0. || j.x<=0. || u<0.) return p;
-  float P=plungeFrom(j), H=j.x/lipSpanOf(P);
+  if(j.x<=0. || j.w<=0.) return p;
+  float t=j.z, P=plungeFrom(j), H=j.x/lipSpanOf(P);
+  vec2 own=outlined(j,P);
   u/=H;
-  if(u>4.5) return p;
-  float leave=1.-.74*sqrt(w), e=smoothstep(0.,leave,t), late=clamp((t-leave)/(.75*sqrt(w)),0.,1.);
-  vec2 along=vec2(1.,0.), rise=vec2(0.,1.);
-  vec2 N=w*mix(vec2(${faceNose[0].toFixed(2)},-${faceNose[1].toFixed(2)}),vec2(${lipThrow.lead[0].toFixed(2)},-${lipThrow.lead[1].toFixed(2)})*(1.-late),e);
-  vec2 under=N-mix(vec2(0.,.06),.12*w*rise,e)*(1.-late), down=vec2(0.,-1.);
-  // The wall stays under the nose until the lip leaves and goes back as it flies: no hollow before there is a lip.
-  float top=mix(${faceNose[0].toFixed(2)}*w+.01,.01,late);
-  vec2 W=vec2(top,-.25);
-  vec2 T1=normalize(mix(down,along,e)), T2=normalize(mix(T1,-rise,e)), T3=normalize(mix(down,-rise,e)), T4=normalize(mix(mix(down,normalize(W-under+1.e-4),e),vec2(1.,0.),late));
-  float L1=length(N)+.02*(1.-late), L2=length(under-N)+.01*(1.-late), L3=length(W-under)+.02;
-  float K1=L1+.1*(1.-T1.x), K2=L2+.1*(1.-dot(T2,T3)), K3=L3+.1*(1.+T4.y), u1=.5*K1/(K1+K2+K3), u2=.5*(K1+K2)/(K1+K2+K3);
-  vec2 s;
-  if(u<u1) s=hermite(vec2(0.),vec2(L1,0.),N,T1*L1,u/u1);
-  else if(u<u2) s=hermite(N,T2*L2,under,T3*L2,(u-u1)/(u2-u1));
-  else if(u<.5) s=hermite(under,T4*L3,W,down*L3,(u-u2)/(.5-u2));
-  else{
-    float n=floor(jetWave/6.2831853+.5), F=clamp(C.y/H+.2,.7,1.1);
-    float r=min(F-.25,F*(${overturnFoot.r.toFixed(2)}+${overturnFoot.soft.toFixed(2)}*(1.-w)+${overturnFoot.vary.toFixed(2)}*(.6*sin(.6*p.x+2.4*n)+.4*sin(1.4*p.x+4.1*n))))*(1.-${overturnFoot.tight.toFixed(2)}*late);
-    float hv=F-.25-r, l=(u-.5)*${overturnFoot.run.toFixed(2)}-hv, f=clamp(l/r,0.,1.5708);
-    s=vec2(top+r*(1.-cos(f))+${overturnFoot.flat.toFixed(2)}*max(l-1.5708*r,0.),-.25-hv-r*sin(f)-min(l,0.));
+  if(own.x<=0. || u>4.5 || u<-14.) return p;
+  float trough=min(level,-.16*H), deep=C.y-trough, top=outlineAt(${outlineCrest},t,own.y).y;
+  if(u<0.){
+    float fall=(p.y-C.y)/deep, arch=cosh(.6*u), under=max(0.,fall+1.-1./(arch*arch));
+    return vec3(p.x,p.y+own.x*deep*(top-.5*under/(.5+under))*(1.-smoothstep(4.,14.,-u)),p.z);
   }
-  s*=H;
-  // Ahead of the wall lies the trough, without the face that stood there, and no higher where the swell is still broad:
-  // what is left of either is a curb that mirrors the wall.
-  float ahead=smoothstep(1.9,2.7,u);
-  vec3 q=mix(vec3(p.x,C.y+s.y,C.z+s.x/max(.38,incidence.y)),vec3(p.x,min(level,-.16*H),p.z),ahead);
-  on*=1.-smoothstep(3.6,4.5,u);
-  turned=on*smoothstep(.35,.6,u)*(1.-ahead);
-  return mix(p,q,on);
+  float flies=smoothstep(.26,.55,t)*(1.-smoothstep(1.15,1.5,t)), cell=min(25.999,${(outlineWide-1).toFixed(1)}*sqrt(min(u,3.)/3.)), n=floor(cell);
+  vec2 places=mix(texelFetch(outlinePoints,ivec2(int(n),${2*outlineRows}),0).rg,texelFetch(outlinePoints,ivec2(int(n)+1,${2*outlineRows}),0).rg,cell-n);
+  float s=mix(places.x,places.y,flies), v=(s-.205)/.41;
+  vec2 q=outlineAt(s,t,own.y);
+  if(flies>0. && v>0. && v<1.) q=mix(q,hermite(outlineAt(.205,t,own.y),vec2(.3,0.),outlineAt(.615,t,own.y),vec2(-.3,0.),v),flies);
+  float ahead=smoothstep(1.9,2.9,u);
+  turned=own.x*smoothstep(.1,.35,u)*(1.-smoothstep(.95,1.3,u));
+  return mix(p,mix(vec3(p.x,C.y+deep*q.y,C.z+H*q.x/max(.38,incidence.y)),vec3(p.x,trough,p.z),ahead),own.x*(1.-smoothstep(3.2,4.5,u)));
 }
 vec3 surfaceAt(vec3 base, out vec4 crest) {
   float impact, d, H;
@@ -1468,7 +1466,7 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
     vec3 q=unfolded(i==0 ? vec3(base.x,0.,-d) : base,clock,vec2(0.),seen,H);
     if(i==0) C=q; else { p=q; crest=seen; }
   }
-  p=receiverAt(p,C,j,crest,impact);
+  receiverAt(p,C,j,crest,impact);
   p=overturned(p,C,j,(jetWave-crest.x)/k);
   crest.yz*=1.-turned;
   return p;
@@ -1490,7 +1488,7 @@ function waveMaps(T,renderer,uniforms,fine) {
     varying vec4 crest, motion;
     varying float impact, front, rolled;
     void main(){
-      vec3 base=vec3(position.x,0.,position.y+${(frame.z+10).toFixed(1)}), C, now=vec3(0.);
+      vec3 base=vec3(position.x,0.,position.y+${(frame.z+10).toFixed(1)}), C, now=vec3(0.), drawn;
       vec4 j=localJet(base,C);
       const float dt=.05;
       for(int i=0;i<2;i++){
@@ -1499,12 +1497,12 @@ function waveMaps(T,renderer,uniforms,fine) {
         vec3 p=unfolded(base,clock-(i==1 ? dt : 0.),vec2(${(wide/columns).toFixed(3)},${(deep/rows).toFixed(3)}),c,H,age);
         if(i==0){
           rolled=rollerFoam;
-          p=receiverAt(p,C,j,c,hit);
-          now=p; crest=c; impact=hit; front=age;
+          receiverAt(p,C,j,c,hit);
+          now=p; crest=c; impact=hit; front=age; drawn=overturned(p,C,j,(jetWave-c.x)/k);
         }
-        else motion=vec4(now.y,(now.z-p.z)/dt,j.w>0. ? 0. : (now.y-p.y)/dt,0.);
+        else motion=vec4(drawn.y,(now.z-p.z)/dt,j.w>0. ? 0. : (now.y-p.y)/dt,0.);
       }
-      gl_Position=projectionMatrix*viewMatrix*vec4(now,1.);
+      gl_Position=projectionMatrix*viewMatrix*vec4(drawn,1.);
     }`,
     fragmentShader:`
     uniform float omega, k, face;
@@ -1537,7 +1535,8 @@ function waveMaps(T,renderer,uniforms,fine) {
       float H;
       vec3 crest=unfolded(vec3(x,0.,C.z+(halfWidth>0. ? contour(x) : 0.)),clock,vec2(0.),c,H);
       float P=plungeOf(m), high=j.x/lipSpanOf(P);
-      vec3 drawn=C+vec3(0.,.04*high*smoothstep(.6,1.4,high)*(1.-smoothstep(55.,80.,abs(x)))*crestRag(x,m).x,0.);
+      vec2 own=outlined(j,P);
+      vec3 drawn=C+vec3(0.,own.x*high*outlineAt(${outlineCrest},j.z,own.y).y+.04*high*smoothstep(.6,1.4,high)*(1.-smoothstep(55.,80.,abs(x)))*crestRag(x,m).x,0.);
       // Rows: crest, weight; its speed, throw age; height, wave number, hardness; crest as is, how much it breaks.
       gl_FragColor=row==0 ? vec4(drawn,j.w)
         : row==1 ? vec4((C-before)/dt,j.z)
@@ -1756,7 +1755,7 @@ void main() {
     if(i==0){ section=crestSeam; open=vec3(spill,lifted); rolled=rollerFoam; }
     vec3 anchor=i==1 ? left : i==2 ? right : C;
     vec4 jet=i==1 ? before : i==2 ? after : j;
-    p=receiverAt(p,anchor,jet,bent,landed);
+    receiverAt(p,anchor,jet,bent,landed);
     p=overturned(p,anchor,jet,(jetWave-bent.x)/k);
     if(i==0){ world=p; crest=vec4(bent.x,bent.yzw*vec3(1.-turned,1.-turned,1.)); height=tall; frontAge=age*(1.-turned); impactFoam=landed; rolled*=1.-turned; }
     else if(i==1) dx=-p;
@@ -1867,7 +1866,8 @@ vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
   }
   if(lip){
     vec4 j=columnJet;
-    p=receiverAt(p,columnC,j,c,impact);
+    receiverAt(p,columnC,j,c,impact);
+    p=overturned(p,columnC,j,(jetWave-c.x)/k);
     float tube=1.-smoothstep(.7,.95,(p.z-columnC.z)/max(.01,j.x*max(abs(j.w),.35)));
     float seed=6.2831853*waveRow(line.x,1).b;
     float since=j.z-1.+.09*sin(1.9*x+2.1*down+seed)+.05*sin(4.3*x-1.7*down+2.*seed);
@@ -3047,7 +3047,7 @@ varying vec4 jetWater;
 varying float jetU;
 varying float jetHere;
 // Height over the face in wave heights, 9 near the crest, and seconds since it turned white or landed.
-varying vec2 jetAbove;
+varying vec3 jetAbove;
 #endif
 uniform float face, wind, alongshore, k, omega, pixelHeight;
 ${swashLayer}
@@ -3902,7 +3902,7 @@ void main(){
   float ragged=(1.-fingers)*fringe*(.4+jetClumps)+tornBack;
   float tipCut=jetWater.y-.08*(strands-.5)-ragged;
   alpha*=smoothstep(0.,max(.35*fringe,3.*fwidth(tipCut)),tipCut);
-  alpha*=smoothstep(0.,max(.04,4.5*fwidth(jetAbove.x)),jetAbove.x);
+  alpha*=smoothstep(0.,max(.04,4.5*fwidth(jetAbove.x)),jetAbove.x)*smoothstep(.1,.9,jetAbove.z);
   // It comes apart once its foam stands, first near the water: between its lumps shows that foam.
   float partEdge=max(.05,3.*fwidth(billows)), parts=mix(-.1,-.1+.75*smoothstep(.1,.7,jetAbove.y+.4*(1.-smoothstep(0.,.3,jetAbove.x))),landedMass);
   alpha*=smoothstep(parts-partEdge,parts+partEdge,billows);
@@ -8922,7 +8922,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     uniform float pixelHeight;
     varying vec4 jetWater, crest;
     varying float jetU, jetHere, sourceFoam, frontAge, section;
-    varying vec2 jetAbove;
+    varying vec3 jetAbove;
     varying vec3 world, jetNormal, spilled;
     void main(){
       vec4 water;
@@ -8947,7 +8947,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         aboveNear=min(aboveNear,clamp(a.x,min(own,0.),1.5)+.25*d);
         ageNear=max(ageNear,a.y-d/3.);
       }
-      jetAbove=vec2(aboveNear,ageNear);
+      jetAbove=vec3(aboveNear,ageNear,texelFetch(lipAbove,ivec2(position.xy),0).z);
       gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
     }`;
   const lipMesh=new T.Mesh(lipShape,new T.ShaderMaterial({
