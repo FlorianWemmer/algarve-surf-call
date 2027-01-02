@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:58:20Z",
+ "beat": "2027-01-02T20:58:56Z",
  "free_gb": 162,
- "gpu_now": 64,
- "gpu_10min": 42,
+ "gpu_now": 78,
+ "gpu_10min": 44,
  "hold": null,
  "running": [
   {
    "id": "0102-camera-sweep5",
    "since": "2027-01-02T20:56:22Z",
-   "stage": "pictures",
-   "done": 13,
+   "stage": "shaders",
+   "done": 14,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-wedge-one-n6b-p",
    "since": "2027-01-02T20:56:29Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 5,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -30,17 +30,17 @@
    "id": "0102-wedge-pass3",
    "since": "2027-01-02T20:56:29Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 8,
    "total": 9,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-veil-layer2",
-   "since": "2027-01-02T20:56:57Z",
+   "id": "0102-lip-edge24",
+   "since": "2027-01-02T20:58:50Z",
    "stage": "pictures",
-   "done": 8,
-   "total": 13,
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false
   }
