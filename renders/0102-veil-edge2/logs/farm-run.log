@@ -1,0 +1,66 @@
+[22:44:46] 15 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-edge2
+[22:44:46] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:44:46] start translate-bb (translate c7af0de254b3)
+[22:44:47] translate-bb: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:44:47] start bb-rocha (render c7af0de254b3)
+[22:44:47] start bb-luz (render c7af0de254b3)
+[22:44:47] start bb-arr9 (render c7af0de254b3)
+[22:44:47] start bb-arr11 (render c7af0de254b3)
+[22:44:47] start bb-meia1 (render c7af0de254b3)
+[22:44:57] not yet: bb-meia1 lacks a shader of the guess, taken again
+[22:44:57] translate-bb: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:44:58] start bb-meia1 (render c7af0de254b3)
+[22:44:58] not yet: bb-arr9 lacks a shader of the guess, taken again
+[22:44:58] start bb-arr9 (render c7af0de254b3)
+[22:44:58] not yet: bb-luz lacks a shader of the guess, taken again
+[22:44:58] start bb-luz (render c7af0de254b3)
+[22:44:58] not yet: bb-arr11 lacks a shader of the guess, taken again
+[22:44:58] start bb-arr11 (render c7af0de254b3)
+[22:44:59] not yet: bb-rocha lacks a shader of the guess, taken again
+[22:44:59] start bb-rocha (render c7af0de254b3)
+[22:45:07] taken bb-arr11 8.6s, counts when the translation has its 50 programs
+[22:45:07] start bb-meia2 (render c7af0de254b3)
+[22:45:07] taken bb-arr9 8.9s, counts when the translation has its 50 programs
+[22:45:07] start bb-meia4 (render c7af0de254b3)
+[22:45:07] taken bb-meia1 9.6s, counts when the translation has its 50 programs
+[22:45:07] start bb-luz2 (render c7af0de254b3)
+[22:45:09] taken bb-luz 10.7s, counts when the translation has its 50 programs
+[22:45:09] start bb-luz4 (render c7af0de254b3)
+[22:45:09] taken bb-meia4 2s, counts when the translation has its 50 programs
+[22:45:09] start bb-salema05 (render c7af0de254b3)
+[22:45:09] taken bb-meia2 2.1s, counts when the translation has its 50 programs
+[22:45:09] start bb-mos2 (render c7af0de254b3)
+[22:45:10] taken bb-rocha 11s, counts when the translation has its 50 programs
+[22:45:10] start bb-cor3.7 (render c7af0de254b3)
+[22:45:10] taken bb-luz2 2.8s, counts when the translation has its 50 programs
+[22:45:10] start bb-cor4.15 (render c7af0de254b3)
+[22:45:11] taken bb-mos2 2s, counts when the translation has its 50 programs
+[22:45:11] start bb-cor4.6 (render c7af0de254b3)
+[22:45:11] taken bb-luz4 2.2s, counts when the translation has its 50 programs
+[22:45:11] taken bb-salema05 2.2s, counts when the translation has its 50 programs
+[22:45:11] done translate-bb 25.2s (1/15) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:45:11] done bb-arr11 8.6s (2/15)
+[22:45:11] done bb-arr9 8.9s (3/15)
+[22:45:11] done bb-meia1 9.6s (4/15)
+[22:45:11] done bb-luz 10.7s (5/15)
+[22:45:11] done bb-meia4 2s (6/15)
+[22:45:11] done bb-meia2 2.1s (7/15)
+[22:45:11] done bb-rocha 11s (8/15)
+[22:45:11] done bb-luz2 2.8s (9/15)
+[22:45:11] done bb-mos2 2s (10/15)
+[22:45:11] done bb-luz4 2.2s (11/15)
+[22:45:11] done bb-salema05 2.2s (12/15)
+[22:45:11] c7af0de254b3: 11 pictures of the guess count
+[22:45:18] taken bb-cor3.7 8.9s, counts when the translation has its 51 programs
+[22:45:19] done bb-cor3.7 8.9s (13/15)
+[22:45:19] c7af0de254b3: 1 pictures of the guess count
+[22:45:19] taken bb-cor4.15 8.8s, counts when the translation has its 51 programs
+[22:45:19] done bb-cor4.15 8.8s (14/15)
+[22:45:19] c7af0de254b3: 1 pictures of the guess count
+[22:45:21] taken bb-cor4.6 9.6s, counts when the translation has its 51 programs
+[22:45:21] done bb-cor4.6 9.6s (15/15)
+[22:45:21] c7af0de254b3: 1 pictures of the guess count
+[22:45:35] metrics.js: 14 pictures in 11.61 s: /Users/flo/surf-gpu-work/out/0102-veil-edge2/metrics.json
+[22:45:42] sheet.js: sheets in 5.2 s
+[22:45:47] lossless.js: 8 pictures (0 as differences) 10.8 -> 3.8 MB (35.7 %), pixels checked, in 4.9 s
+[22:45:48] 15 of 15 ok in 62 s: /Users/flo/surf-gpu-work/out/0102-veil-edge2/results.json
