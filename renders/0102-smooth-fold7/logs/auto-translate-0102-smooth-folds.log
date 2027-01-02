@@ -1,0 +1,4 @@
+collect: compositions not kept: it also runs gpu/outline.js
+translate: 61 programs collected in 86.1 s
+translate: 19 stages through slangc, 103 kept from before, 104.6 s in all
+61 programs, 1120 parts, 1002 KB

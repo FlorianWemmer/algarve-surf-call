@@ -1,0 +1,47 @@
+[21:35:37] 11 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-fold7
+[21:35:37] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:35:37] start auto-translate-0102-smooth-folds (translate 8f604d9298a8)
+[21:35:37] start auto-translate-0102-smooth-fold5-meas (translate 321ba37dc4e2)
+[21:35:37] start auto-translate-0102-smooth-fold3-meas (translate bee44c1a74e4)
+[21:35:46] auto-translate-0102-smooth-fold3-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:35:46] start old-carra (render bee44c1a74e4)
+[21:35:46] start old-arri (render bee44c1a74e4)
+[21:35:46] auto-translate-0102-smooth-fold5-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:35:47] start old-zav (render bee44c1a74e4)
+[21:35:47] start new-carra (render 321ba37dc4e2)
+[21:35:47] start old-rocha (render bee44c1a74e4)
+[21:36:01] not yet: old-carra lacks a shader of the guess, taken again
+[21:36:01] start new-arri (render 321ba37dc4e2)
+[21:36:02] auto-translate-0102-smooth-fold5-meas: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:36:02] not yet: old-arri lacks a shader of the guess, taken again
+[21:36:02] start new-zav (render 321ba37dc4e2)
+[21:36:02] auto-translate-0102-smooth-fold3-meas: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:36:06] taken old-rocha 18.8s, counts when the translation has its 45 programs
+[21:36:06] start old-arri (render bee44c1a74e4)
+[21:36:07] not yet: old-zav lacks a shader of the guess, taken again
+[21:36:07] start old-zav (render bee44c1a74e4)
+[21:36:07] taken new-carra 19.5s, counts when the translation has its 44 programs
+[21:36:07] start old-carra (render bee44c1a74e4)
+[21:36:11] taken old-arri 4.8s, counts when the translation has its 45 programs
+[21:36:11] start new-rocha (render 321ba37dc4e2)
+[21:36:12] taken old-carra 5s, counts when the translation has its 44 programs
+[21:36:18] taken new-rocha 6.4s, counts when the translation has its 45 programs
+[21:36:19] taken new-arri 17.8s, counts when the translation has its 45 programs
+[21:36:20] taken new-zav 18.5s, counts when the translation has its 45 programs
+[21:36:22] taken old-zav 15.5s, counts when the translation has its 45 programs
+[21:36:26] done auto-translate-0102-smooth-fold3-meas 45.8s (1/11) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:36:26] done old-rocha 18.8s (2/11)
+[21:36:26] done old-arri 4.8s (3/11)
+[21:36:26] done old-carra 5s (4/11)
+[21:36:26] done old-zav 15.5s (5/11)
+[21:36:26] bee44c1a74e4: 4 pictures of the guess count
+[21:36:26] done auto-translate-0102-smooth-fold5-meas 46.4s (6/11) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:36:26] done new-carra 19.5s (7/11)
+[21:36:26] done new-rocha 6.4s (8/11)
+[21:36:26] done new-arri 17.8s (9/11)
+[21:36:26] done new-zav 18.5s (10/11)
+[21:36:26] 321ba37dc4e2: 4 pictures of the guess count
+[21:37:26] done auto-translate-0102-smooth-folds 106.2s (11/11) [shaders.json of this commit is not what its GLSL translates to]
+[21:37:31] metrics.js: 8 pictures in 4 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold7/metrics.json
+[21:37:37] sheet.js: sheets in 4.7 s
+[21:37:37] 11 of 11 ok in 120 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold7/results.json

@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-smooth-folds",
+   "commit": "8f604d9298a87ef47721e960dff56b1e27d7500e",
+   "translated": true,
+   "shaders_commit": "3b6812239b60b6707e7f4c993b6ee4c3c2456d5b",
+   "programs": 61,
+   "compile_check": {
+    "ok": true,
+    "seconds": 85.5,
+    "log": "logs/compile_check-0102-smooth-folds.log",
+    "said": "All 7 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 116.6,
+    "log": "logs/ocean_check-0102-smooth-folds.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}
