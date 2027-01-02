@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:28:52Z",
+ "updated": "2027-01-02T14:29:24Z",
  "disk_free_gb": 198,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:52:42Z",
-   "beat": "2027-01-02T14:28:52Z",
+   "beat": "2027-01-02T14:29:24Z",
    "free_gb": 198,
    "gpu_now": 0,
-   "gpu_10min": 28,
+   "gpu_10min": 26,
    "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
@@ -93,6 +93,17 @@
    ]
   },
   {
+   "id": "0102-shade-still3",
+   "kind": "pictures",
+   "total": 48,
+   "pictures": 45,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-strip-15b",
    "kind": "pictures",
    "total": 6,
@@ -117,14 +128,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-crater-body2",
-   "up": 23,
-   "parts": 37,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-one-white4",
-   "up": 0,
+   "up": 9,
    "parts": 13,
    "worker": "mac-metal-ae13"
   },

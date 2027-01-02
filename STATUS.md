@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-02 14:28 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 14:29 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:28 | 198 GB | 0 %, 28 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:29 | 198 GB | 0 %, 26 % | PAUSE: update of farm.py, about two minutes |
 
 ## Running (0)
 
 Nothing.
 
-## Waiting (9), in order
+## Waiting (10), in order
 
 1. 000-0102-strip-15: 4 pictures
 2. 0102-smooth-body2: 36 pictures
@@ -20,13 +20,13 @@ Nothing.
 5. 0102-wedge-one-base-b: 3 pictures
 6. 0102-striplip-10: 15 pictures
 7. 0102-one-white8: 3 pictures
-8. 0102-strip-15b: 5 pictures
-9. 0102-smooth-move1: 8 pictures
+8. 0102-shade-still3: 45 pictures
+9. 0102-strip-15b: 5 pictures
+10. 0102-smooth-move1: 8 pictures
 
 ## Pictures going up
 
-- 0102-crater-body2: 23 of 37 parts
-- 0102-one-white4: 0 of 13 parts
+- 0102-one-white4: 9 of 13 parts
 - 0102-shade-s1: 0 of 16 parts
 - 0102-veil-pack: 0 of 1 parts
 - 0102-smooth-lanes: 0 of 1 parts
