@@ -1,0 +1,94 @@
+{
+ "note": "The mirror's share for calm water, as it is and by Fresnel",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t41",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t41",
+   "name": "rocha-t209",
+   "route": "praia-da-rocha?d=2026-12-31&h=12&trial=209",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "mirror/rocha-t209.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t41",
+   "name": "rocha-t204",
+   "route": "praia-da-rocha?d=2026-12-31&h=12&trial=204",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "mirror/rocha-t204.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t41",
+   "name": "tonel-wind-t209",
+   "route": "tonel?d=2026-12-27&h=14&trial=209",
+   "clock": "2026-12-27T14:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "mirror/tonel-wind-t209.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t41",
+   "name": "tonel-wind-t204",
+   "route": "tonel?d=2026-12-27&h=14&trial=204",
+   "clock": "2026-12-27T14:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "mirror/tonel-wind-t204.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t41",
+   "name": "meia-sun-t209",
+   "route": "meia-praia?d=2026-12-31&h=12&trial=209",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "mirror/meia-sun-t209.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t41",
+   "name": "meia-sun-t204",
+   "route": "meia-praia?d=2026-12-31&h=12&trial=204",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "mirror/meia-sun-t204.png"
+  }
+ ]
+}
