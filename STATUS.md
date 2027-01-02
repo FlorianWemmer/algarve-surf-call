@@ -1,33 +1,31 @@
 # Render farm
 
-Written 2027-01-02 16:24 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:25 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:24 | 152 GB | 0 %, 20 % | idle |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:25 | 166 GB | 0 %, 19 % | working |
 
-## Running (0)
+## Running (1)
 
-Nothing.
+- **000-0102-lead-pagecheck1** gate, since 16:24, mac-metal-ae13, exclusive
 
 ## Waiting (9), in order
 
-1. 000-0102-lead-pagecheck1: gate, exclusive
-2. 0102-sealight-n3-old: 9 pictures
-3. 0102-wedge-one-next3: 13 pictures
-4. 0102-one-white-check5: check
-5. 0102-white-flicker1: 18 pictures
-6. 0102-veil-mp3: 8 pictures
-7. 0102-strip-55: 6 pictures
-8. 0102-crater-next4: 12 pictures
+1. 0102-sealight-n3-old: 9 pictures
+2. 0102-wedge-one-next3: 13 pictures
+3. 0102-one-white-check5: check
+4. 0102-white-flicker1: 18 pictures
+5. 0102-veil-mp3: 8 pictures
+6. 0102-strip-55: 6 pictures
+7. 0102-crater-next4: 12 pictures
+8. 0102-smooth-foot1: 12 pictures
 9. 0102-sealight-meia1: 4 pictures
 
 ## Pictures going up
 
-- 000-gate-d5a801db59-2: 0 of 1 parts
-- 000-0102-strip-54: 0 of 1 parts
-- 0102-crater-body8: 46 of 70 parts
+- 0102-crater-body8: 52 of 70 parts
 - 0102-power-fin3: 0 of 3 parts
 - 0102-white-gate4: 0 of 4 parts
 - 0102-sealight-dark5: 0 of 1 parts
@@ -141,8 +139,8 @@ Nothing.
 | 0102-sealight-n3-law | 01-02 16:23 | 2 min | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | not yet |
 | 0102-crater-sky1 | 01-02 16:22 | 58 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 8.6 s | not yet |
 | 0102-veil-mp2 | 01-02 16:22 | 54 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | not yet |
-| 000-0102-strip-54 | 01-02 16:22 | 38 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | not yet |
-| 000-gate-d5a801db59-2 | 01-02 16:21 | 71 s | gate of d5a801db59, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL advanced, every good beach cl | not yet |
+| 000-0102-strip-54 | 01-02 16:22 | 38 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | yes |
+| 000-gate-d5a801db59-2 | 01-02 16:21 | 71 s | gate of d5a801db59, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL advanced, every good beach cl | yes |
 | 0102-strip-holes10 | 01-02 16:20 | 2 min | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | not yet |
 | 0102-veil-mp1 | 01-02 16:20 | 116 s | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 6.0 s | not yet |
 | 0102-crater-who1 | 01-02 16:19 | 112 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
