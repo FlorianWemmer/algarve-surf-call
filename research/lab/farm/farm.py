@@ -654,7 +654,7 @@ class Uploads:
         new, old = UP.with_name("up.new.git"), UP if (UP / "HEAD").exists() else C; shutil.rmtree(new, ignore_errors=True); t = time.monotonic()
         with lock("up"):
             new.parent.mkdir(parents=True, exist_ok=True); subprocess.run(["git", "init", "-q", "--bare", str(new)], check=True, env=GIT_ENV, stdout=subprocess.DEVNULL)
-            keys = [l.split("\n", 1) for l in (git("config", "-z", "--get-regexp", r"^(user|http|credential|url)\.|^core\.sshcommand$", cwd=old, check=False) or b"").decode().split("\0") if "\n" in l]
+            keys = [l.split("\n", 1) for l in (git("config", "-z", "--get-regexp", r"^(user|http|credential|url)\.|^core\.sshcommand$", cwd=C, check=False) or b"").decode().split("\0") if "\n" in l]
             for k, v in [*keys, ("remote.origin.url", git("config", "remote.origin.url", cwd=old).decode().strip()), ("remote.origin.fetch", f"+refs/heads/{RENDERS}:refs/remotes/origin/{RENDERS}"), ("remote.origin.promisor", "true"), ("remote.origin.partialclonefilter", "blob:none"), ("pack.window", "0")]: git("config", "--add", k, v, cwd=new)
             with inside(new):
                 wait = git("for-each-ref", "--format=%(refname)", "refs/farm/out/", cwd=old).decode().split()
