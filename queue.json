@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:49:46Z",
- "disk_free_gb": 207,
+ "updated": "2027-01-02T13:50:18Z",
+ "disk_free_gb": 203,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:32:27Z",
-   "beat": "2027-01-02T13:49:46Z",
-   "free_gb": 207,
+   "beat": "2027-01-02T13:50:18Z",
+   "free_gb": 203,
    "gpu_now": 0,
-   "gpu_10min": 34,
+   "gpu_10min": 31,
    "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
@@ -71,6 +71,17 @@
    ]
   },
   {
+   "id": "0102-crater-body3",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-power-one2",
    "kind": "pictures",
    "total": 9,
@@ -85,6 +96,28 @@
    "id": "0102-shade-s2",
    "kind": "pictures",
    "total": 12,
+   "pictures": 10,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sheet-band3",
+   "kind": "pictures",
+   "total": 1,
+   "pictures": 1,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-striplip-6",
+   "kind": "pictures",
+   "total": 10,
    "pictures": 10,
    "large": false,
    "exclusive": false,

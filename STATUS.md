@@ -1,28 +1,31 @@
 # Render farm
 
-Written 2027-01-02 13:49 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:50 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:49 | 207 GB | 0 %, 34 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:50 | 203 GB | 0 %, 31 % | PAUSE: update of farm.py, about two minutes |
 
 ## Running (1)
 
 - **0102-smooth-lanes** 0 of 21, pictures, since 13:46, mac-metal-ae13
 
-## Waiting (10), in order
+## Waiting (13), in order
 
 1. 000-0102-strip-11: 6 pictures
 2. 0102-veil-check2: check
 3. 0102-white-check1: check
 4. 0102-sealight-water-dusk: 4 pictures
-5. 0102-power-one2: 8 pictures
-6. 0102-shade-s2: 10 pictures
-7. 0102-white-film1: 6 pictures
-8. 0102-smooth-base2: 40 pictures
-9. 0102-white-gate1: 72 pictures LARGE
-10. 0102-smooth-lanes2: 20 pictures
+5. 0102-crater-body3: 6 pictures
+6. 0102-power-one2: 8 pictures
+7. 0102-shade-s2: 10 pictures
+8. 0102-sheet-band3: 1 pictures
+9. 0102-striplip-6: 10 pictures
+10. 0102-white-film1: 6 pictures
+11. 0102-smooth-base2: 40 pictures
+12. 0102-white-gate1: 72 pictures LARGE
+13. 0102-smooth-lanes2: 20 pictures
 
 ## Pictures going up
 
