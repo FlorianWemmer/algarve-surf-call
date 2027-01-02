@@ -1,0 +1,1 @@
+{"note":"Smooth: cells, the check again","defaults":{"raw":"only"},"jobs":[{"type":"check","name":"check-cells-again","build":"origin/gpu/0102-smooth-cells"}]}
