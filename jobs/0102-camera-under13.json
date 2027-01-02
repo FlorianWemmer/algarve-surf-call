@@ -1,0 +1,90 @@
+{
+ "note": "Boards that pass the lip as one body: riders in the tube and the turtle roller",
+ "jobs": [
+  {
+   "name": "e-arrifana-point-11-2515-c",
+   "build": "origin/gpu/0102-camera-under-body",
+   "route": "arrifana-point?h=11&life=1&eye=front&fix=206,-2,1,2513.8,1.25",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 50,
+    "keep": true
+   },
+   "out": "c/e-arrifana-point-11-2515.png"
+  },
+  {
+   "name": "e-castelejo-11-4334-c",
+   "build": "origin/gpu/0102-camera-under-body",
+   "route": "castelejo?h=11&life=1&eye=front&fix=364,2,1,4332.5,1.85",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 50,
+    "keep": true
+   },
+   "out": "c/e-castelejo-11-4334.png"
+  },
+  {
+   "name": "e-zavial-point-15-1514-c",
+   "build": "origin/gpu/0102-camera-under-body",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=100,-2,1,1513.5,1.13",
+   "clock": "2026-12-31T15:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 50,
+    "keep": true
+   },
+   "out": "c/e-zavial-point-15-1514.png"
+  },
+  {
+   "name": "e-zavial-point-15-2523-c",
+   "build": "origin/gpu/0102-camera-under-body",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=167,-2,1,2522.1,1.85",
+   "clock": "2026-12-31T15:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 50,
+    "keep": true
+   },
+   "out": "c/e-zavial-point-15-2523.png"
+  },
+  {
+   "name": "film-roll-c",
+   "build": "origin/gpu/0102-camera-under-body",
+   "route": "arrifana?h=11&life=1&eye=side&age=1",
+   "clock": "2026-12-31T11:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "out": "c/film-roll.png",
+   "film": {
+    "frames": 40,
+    "step": 33,
+    "keep": true
+   }
+  }
+ ]
+}
