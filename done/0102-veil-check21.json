@@ -7,5 +7,6 @@
  "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crest ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "68aba7c9777e31b167be94ad3c6c2747dd9dcf8e"
 }
