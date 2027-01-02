@@ -1,0 +1,9 @@
+29 programs, 397 parts, 272 KB
+ROUGH 29
+translate: a guess of 29 programs after 5.8 s, page and walk go on; 6 did not translate, the first: SystemExit: 1e1cadd232a917 fragment: error[E30015]: undefined identifier
+  --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp2t3s69s_/1e1cadd232a917.fragment.glsl:95:
+translate: the page differs from one walked before only in the text of its GLSL
+translate: 41 of the programs were in no guess
+translate: 66 programs collected in 57.4 s
+translate: 25 stages through slangc, 176 kept from before, 70.9 s in all
+66 programs, 1238 parts, 1150 KB
