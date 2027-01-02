@@ -1,0 +1,111 @@
+{
+ "note": "Half the sun part of the grading, sunset and noon",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "sunset-main",
+   "route": "amado?d=2026-12-31&h=17",
+   "clock": "2026-12-31T17:10",
+   "at": -1,
+   "out": "sunset/main.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "sunset-cut1",
+   "route": "amado?d=2026-12-31&h=17&cut=1",
+   "clock": "2026-12-31T17:10",
+   "at": -1,
+   "out": "sunset/cut1.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "sunset-cut0.5",
+   "route": "amado?d=2026-12-31&h=17&cut=0.5",
+   "clock": "2026-12-31T17:10",
+   "at": -1,
+   "out": "sunset/cut0.5.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "noon-main",
+   "route": "amado?h=12",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "out": "noon/main.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "noon-cut1",
+   "route": "amado?h=12&cut=1",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "out": "noon/cut1.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "noon-cut0.5",
+   "route": "amado?h=12&cut=0.5",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "out": "noon/cut0.5.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "bel12-main",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "out": "bel12/main.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "bel12-cut1",
+   "route": "beliche?h=12&cut=1",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "out": "bel12/cut1.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "bel12-cut0.5",
+   "route": "beliche?h=12&cut=0.5",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "out": "bel12/cut0.5.png",
+   "size": "1440x900",
+   "dpr": 1
+  }
+ ]
+}
