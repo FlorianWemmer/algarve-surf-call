@@ -1,18 +1,15 @@
 # Render farm
 
-Written 2027-01-02 18:09 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 18:10 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:09 | 156 GB | 0 %, 29 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:10 | 156 GB | 0 %, 30 % | working |
 
-## Running (4)
+## Running (1)
 
-- **0102-smooth-cells3** 22 of 22, pictures, since 18:07, mac-metal-ae13
-- **0102-white-heap10** 13 of 13, pictures, since 18:08, mac-metal-ae13
-- **000-0102-strip-91** 5 of 5, pictures, since 18:09, mac-metal-ae13
-- **0102-strip-holes15** 0 of 24, pictures, since 18:09, mac-metal-ae13
+- **0102-strip-holes15** 23 of 24, pictures, since 18:09, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -20,9 +17,8 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-white-flicker3: 62 of 64 parts
-- 0102-power-strips1: 0 of 2 parts
-- 0102-veil-last10: 0 of 20 parts
+- 000-0102-strip-91: 0 of 1 parts
+- 0102-veil-last10: 14 of 20 parts
 - 0102-crater-trystrip2: 0 of 24 parts
 - 0102-smooth-foot2: 0 of 13 parts
 - 0102-white-big2: 0 of 41 parts
@@ -119,12 +115,17 @@ Nothing.
 - 0102-crater-tip4: 0 of 11 parts
 - 0102-veil-last12: 0 of 17 parts
 - 0102-veil-num14: 0 of 2 parts
+- 0102-white-heap10: 0 of 28 parts
+- 0102-smooth-cells3: 0 of 14 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-white-heap10 | 01-02 18:10 | 117 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | not yet |
+| 000-0102-strip-91 | 01-02 18:10 | 62 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.0 s | not yet |
+| 0102-smooth-cells3 | 01-02 18:10 | 2 min | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | not yet |
 | 0102-veil-last12 | 01-02 18:09 | 2 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 16.4 s | not yet |
 | 0102-veil-num14 | 01-02 18:09 | 91 s | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s | not yet |
 | 0102-white-heap8 | 01-02 18:08 | 3 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 12.2 s | not yet |
@@ -132,6 +133,3 @@ Nothing.
 | 000-0102-strip-89 | 01-02 18:08 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.4 s | yes |
 | 0102-camera-under10 | 01-02 18:07 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 12.0 s | not yet |
 | 0102-lip-streaks3 | 01-02 18:07 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 8.9 s | not yet |
-| 0102-crater-tip3 | 01-02 18:07 | 115 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 17.9 s | not yet |
-| 0102-smooth-cells2 | 01-02 18:06 | 118 s | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-white-line2 | 01-02 18:05 | 105 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 10.8 s | not yet |

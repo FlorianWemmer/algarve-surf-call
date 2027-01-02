@@ -1,54 +1,24 @@
 {
- "updated": "2027-01-02T18:09:57Z",
+ "updated": "2027-01-02T18:10:33Z",
  "disk_free_gb": 156,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T18:09:57Z",
+   "beat": "2027-01-02T18:10:33Z",
    "free_gb": 156,
    "gpu_now": 0,
-   "gpu_10min": 29,
+   "gpu_10min": 30,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-smooth-cells3",
-   "since": "2027-01-02T18:07:54Z",
-   "stage": "pictures",
-   "done": 22,
-   "total": 22,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-white-heap10",
-   "since": "2027-01-02T18:08:28Z",
-   "stage": "pictures",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0102-strip-91",
-   "since": "2027-01-02T18:09:16Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-strip-holes15",
    "since": "2027-01-02T18:09:24Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 23,
    "total": 24,
    "large": false,
    "exclusive": false,
@@ -58,20 +28,14 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "0102-white-flicker3",
-   "up": 62,
-   "parts": 64,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-power-strips1",
+   "id": "000-0102-strip-91",
    "up": 0,
-   "parts": 2,
+   "parts": 1,
    "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-veil-last10",
-   "up": 0,
+   "up": 14,
    "parts": 20,
    "worker": "mac-metal-ae13"
   },
@@ -652,6 +616,18 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-white-heap10",
+   "up": 0,
+   "parts": 28,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-smooth-cells3",
+   "up": 0,
+   "parts": 14,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -659,6 +635,42 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T18:10:26Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 117,
+   "ok": 13,
+   "total": 13,
+   "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s",
+   "failed": null,
+   "parts": 28,
+   "uploaded": false,
+   "id": "0102-white-heap10"
+  },
+  {
+   "at": "2027-01-02T18:10:18Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 62,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.0 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0102-strip-91"
+  },
+  {
+   "at": "2027-01-02T18:10:17Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 143,
+   "ok": 22,
+   "total": 22,
+   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s",
+   "failed": null,
+   "parts": 14,
+   "uploaded": false,
+   "id": "0102-smooth-cells3"
+  },
   {
    "at": "2027-01-02T18:09:48Z",
    "worker": "mac-metal-ae13",
@@ -1109,43 +1121,6 @@
    "parts": 25,
    "uploaded": false,
    "id": "0102-white-heap6"
-  },
-  {
-   "at": "2027-01-02T17:50:45Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 65,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 32.0 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-camera-under6"
-  },
-  {
-   "at": "2027-01-02T17:50:01Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 56,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "13bfff44b3b4dee5bc6c77d68d9940c1a4b259c0",
-   "id": "000-0102-strip-82"
-  },
-  {
-   "at": "2027-01-02T17:49:46Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 176,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 10.7 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": false,
-   "id": "0102-veil-joint4"
   }
  ]
 }
