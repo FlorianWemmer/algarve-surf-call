@@ -1,28 +1,28 @@
 # Render farm
 
-Written 2027-01-02 13:15 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:15 | 178 GB | 16 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:16 | 177 GB | 55 %, 38 % | working |
 
-## Running (3)
+## Running (5)
 
 - **0102-crater-one1** 5 of 5, shaders, since 13:13, mac-metal-ae13
-- **0102-one-sheet-cut3** 10 of 19, pictures, since 13:15, mac-metal-ae13
-- **0102-wedge-one-main-fp** 0 of 15, pictures, since 13:15, mac-metal-ae13
+- **0102-one-sheet-cut3** 12 of 19, pictures, since 13:15, mac-metal-ae13
+- **0102-wedge-one-main-fp** 5 of 15, pictures, since 13:15, mac-metal-ae13
+- **0102-foam-through-check2** 0 of 1, pictures, since 13:15, mac-metal-ae13
+- **0102-foam-through-film2** 3 of 9, pictures, since 13:15, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (2), in order
 
-1. 0102-foam-through-check2: check
-2. 0102-foam-through-film2: 8 pictures
-3. 0102-wedge-one-today-fp: 15 pictures
-4. 0102-foam-through-gate2: 72 pictures LARGE
+1. 0102-wedge-one-today-fp: 15 pictures
+2. 0102-foam-through-gate2: 72 pictures LARGE
 
 ## Pictures going up
 
-- 0102-foam-through2: 109 of 141 parts
+- 0102-foam-through2: 124 of 141 parts
 - 0102-one-sheet-cut1: 0 of 10 parts
 - 0102-veil-base: 0 of 2 parts
 - 0102-wedge-eye-try: 0 of 14 parts
