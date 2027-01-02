@@ -5,13 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:07 | 162 GB | 33 %, 41 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:07 | 161 GB | 0 %, 40 % | working |
 
-## Running (3)
+## Running (5)
 
-- **000-0102-strip-131** 13 of 13, shaders, since 21:02, mac-metal-ae13
+- **000-0102-strip-131** 13 of 13, commit, since 21:02, mac-metal-ae13
 - **0102-crater-check-975cab85** 1 of 1, checks, since 21:06, mac-metal-ae13
-- **0102-lip-edgefinal27** 0 of 16, pictures, since 21:06, mac-metal-ae13
+- **0102-white-closed** 0 of 16, pictures, since 21:07, mac-metal-ae13
+- **0102-white-burst** 0 of 12, pictures, since 21:07, mac-metal-ae13
+- **0102-lip-read27** 0 of 6, prepare, since 21:07, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -25,6 +27,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-lip-edgefinal27 | 01-02 21:07 | 50 s | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | numbers, pictures here |
 | 0102-camera-sweep6 | 01-02 21:06 | 5 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 28.6 s | numbers, pictures here |
 | 0102-veil-layer3 | 01-02 21:06 | 88 s | 28/28 ok, JOBS 5, adapter apple/metal-3, render mean 6.2 s | numbers, pictures here |
 | 0102-white-closes2 | 01-02 21:06 | 3 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 12.2 s | numbers, pictures here |
@@ -34,4 +37,3 @@ All up.
 | 0102-crater-bandsum | 01-02 21:05 | 98 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 13.8 s | numbers, pictures here |
 | 0102-strip-130 | 01-02 21:03 | 101 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s | numbers, pictures here |
 | 0102-veil-check18 | 01-02 21:02 | 61 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-band ok | yes |
-| 0102-lip-edge25-check | 01-02 21:01 | 63 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-lip-edge ok | yes |
