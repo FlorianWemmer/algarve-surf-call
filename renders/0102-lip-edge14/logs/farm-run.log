@@ -1,0 +1,104 @@
+[20:09:12] 27 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-edge14
+[20:09:12] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:09:12] start auto-translate-8a1adfbc0855 (translate 8a1adfbc0855)
+[20:09:12] start auto-translate-94b3dd765b56 (translate 94b3dd765b56)
+[20:09:12] start auto-translate-cbcd15e74723 (translate cbcd15e74723)
+[20:09:13] build 94b3dd765b56 (94b3dd765b5625279ebb7ab3cfae7f3d5d19a2b5): page
+[20:09:13] build cbcd15e74723 (cbcd15e74723683651943751cef5ef9bb6d83eef): page
+[20:09:14] auto-translate-8a1adfbc0855: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:09:14] start afront-b (render 8a1adfbc0855)
+[20:09:14] start aside-b (render 8a1adfbc0855)
+[20:09:14] start zside-b (render 8a1adfbc0855)
+[20:09:14] start tfront-b (render 8a1adfbc0855)
+[20:09:14] start tabove-b (render 8a1adfbc0855)
+[20:09:14] auto-translate-94b3dd765b56: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:09:14] auto-translate-cbcd15e74723: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:09:26] not yet: tfront-b lacks a shader of the guess, taken again
+[20:09:26] start afront-h (render 94b3dd765b56)
+[20:09:27] auto-translate-8a1adfbc0855: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:09:27] not yet: zside-b lacks a shader of the guess, taken again
+[20:09:27] start zside-b (render 8a1adfbc0855)
+[20:09:27] not yet: aside-b lacks a shader of the guess, taken again
+[20:09:27] start aside-b (render 8a1adfbc0855)
+[20:09:28] auto-translate-cbcd15e74723: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:09:28] not yet: afront-b lacks a shader of the guess, taken again
+[20:09:28] start afront-b (render 8a1adfbc0855)
+[20:09:29] not yet: tabove-b lacks a shader of the guess, taken again
+[20:09:29] start tabove-b (render 8a1adfbc0855)
+[20:09:35] taken zside-b 8.4s, counts when the translation has its 44 programs
+[20:09:35] start tfront-b (render 8a1adfbc0855)
+[20:09:36] taken aside-b 8.5s, counts when the translation has its 44 programs
+[20:09:36] start afront-o (render cbcd15e74723)
+[20:09:37] not yet: afront-h lacks a shader of the guess, taken again
+[20:09:37] start aside-o (render cbcd15e74723)
+[20:09:37] taken afront-b 9s, counts when the translation has its 44 programs
+[20:09:37] start zside-o (render cbcd15e74723)
+[20:09:37] taken tabove-b 8.8s, counts when the translation has its 45 programs
+[20:09:37] start tback-b (render 8a1adfbc0855)
+[20:09:37] taken tfront-b 2.4s, counts when the translation has its 44 programs
+[20:09:37] start tfront-o (render cbcd15e74723)
+[20:09:39] taken afront-o 3.4s, counts when the translation has its 44 programs
+[20:09:39] start ttube-b (render 8a1adfbc0855)
+[20:09:39] taken zside-o 2.5s, counts when the translation has its 44 programs
+[20:09:39] start zabove-b (render 8a1adfbc0855)
+[20:09:40] taken tfront-o 2.8s, counts when the translation has its 44 programs
+[20:09:40] start zback-b (render 8a1adfbc0855)
+[20:09:40] taken tback-b 3s, counts when the translation has its 45 programs
+[20:09:40] start ztube-b (render 8a1adfbc0855)
+[20:09:41] done auto-translate-8a1adfbc0855 27.8s (1/27) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:09:41] done zside-b 8.4s (2/27)
+[20:09:41] done aside-b 8.5s (3/27)
+[20:09:41] done afront-b 9s (4/27)
+[20:09:41] done tabove-b 8.8s (5/27)
+[20:09:41] done tfront-b 2.4s (6/27)
+[20:09:41] done tback-b 3s (7/27)
+[20:09:41] 8a1adfbc0855: 6 pictures of the guess count
+[20:09:42] done auto-translate-cbcd15e74723 28.4s (8/27) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:09:42] done afront-o 3.4s (9/27)
+[20:09:42] done zside-o 2.5s (10/27)
+[20:09:42] done tfront-o 2.8s (11/27)
+[20:09:42] cbcd15e74723: 3 pictures of the guess count
+[20:09:43] taken ztube-b 2.5s, counts when the translation has its 45 programs
+[20:09:43] done ztube-b 2.5s (12/27)
+[20:09:43] 8a1adfbc0855: 1 pictures of the guess count
+[20:09:43] taken aside-o 6.4s, counts when the translation has its 44 programs
+[20:09:43] done aside-o 6.4s (13/27)
+[20:09:43] cbcd15e74723: 1 pictures of the guess count
+[20:09:46] taken ttube-b 7s, counts when the translation has its 45 programs
+[20:09:46] done ttube-b 7s (14/27)
+[20:09:46] 8a1adfbc0855: 1 pictures of the guess count
+[20:09:47] taken zabove-b 7.7s, counts when the translation has its 45 programs
+[20:09:47] done zabove-b 7.7s (15/27)
+[20:09:47] 8a1adfbc0855: 1 pictures of the guess count
+[20:09:49] taken zback-b 8.9s, counts when the translation has its 45 programs
+[20:09:49] done zback-b 8.9s (16/27)
+[20:09:49] 8a1adfbc0855: 1 pictures of the guess count
+[20:09:51] auto-translate-94b3dd765b56: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:10:03] start aside-h (render 94b3dd765b56)
+[20:10:04] start zside-h (render 94b3dd765b56)
+[20:10:05] done auto-translate-94b3dd765b56 51.9s (17/27) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:10:10] taken aside-h 6.9s, counts when the translation has its 44 programs
+[20:10:10] done aside-h 6.9s (18/27)
+[20:10:10] 94b3dd765b56: 1 pictures of the guess count
+[20:10:10] start tback-o (render 94b3dd765b56)
+[20:10:10] taken zside-h 5.9s, counts when the translation has its 44 programs
+[20:10:10] done zside-h 5.9s (19/27)
+[20:10:10] 94b3dd765b56: 1 pictures of the guess count
+[20:10:10] start ttube-o (render 94b3dd765b56)
+[20:10:22] done ttube-o 12.1s (20/27)
+[20:10:22] start zabove-o (render 94b3dd765b56)
+[20:10:22] done tback-o 12.2s (21/27)
+[20:10:22] start zback-o (render 94b3dd765b56)
+[20:10:22] start afront-h (render 94b3dd765b56)
+[20:10:23] start tfront-h (render 94b3dd765b56)
+[20:10:26] done zabove-o 4.3s (22/27)
+[20:10:26] start ztube-o (render 94b3dd765b56)
+[20:10:26] done zback-o 4.3s (23/27)
+[20:10:29] done ztube-o 3.2s (24/27)
+[20:10:34] done tfront-h 10.9s (25/27)
+[20:10:34] done afront-h 11.5s (26/27)
+[20:10:40] start tabove-o (render 94b3dd765b56)
+[20:10:51] done tabove-o 10.4s (27/27)
+[20:10:55] metrics.js: 24 pictures in 3.26 s: /Users/flo/surf-gpu-work/out/0102-lip-edge14/metrics.json
+[20:11:02] sheet.js: sheets in 6.4 s
+[20:11:02] 27 of 27 ok in 111 s: /Users/flo/surf-gpu-work/out/0102-lip-edge14/results.json
