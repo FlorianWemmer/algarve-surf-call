@@ -5,6 +5,7 @@ import {
   paddlePose, pair, plus, popUp, pose, pronePose, rideLine, ridePose, scaled, seatPose, sitPose, size3, slidePose, slideUp, softly, spillOf, spills,
   surferOf, swimPose, tailOf, takeoffs, tethered, trailOf, tumblePose, unit3, vec, wadePace, wadePose, weightAt} from './surfer.js';
 import {direct, reelHour} from './cinema.js';
+import {bakeHeight} from './gpu/outline.js';
 // The surf scene. Metres and seconds: x along the beach, y up, +z toward the shore.
 // Random numbers from 0 to 1, the same after every start.
 function seeded(seed) {
@@ -167,7 +168,7 @@ function throwFirst(sea,x,phase) {
   return -7+peelSlope*apart*(1-smooth01((crestDrawnShape(x,phase,{crestSeed:sea.crestSeed})+1.4)/2.6))*(1-crestFade(x));
 }
 // bankLine: one texel per metre, x from -512 to 512. A table, as the wave shader is near its size limit.
-// r start of the break, g crest height, b bend of the crest in plan (128 none), a how much bars count.
+// r start of the break, g crest height, a how much bars count.
 // r has a row per wave, the others are the same in all. After 21 waves crestSlow is back (.19 * 21 = 3.99 turns).
 const barTexels=1024, barWaves=21;
 const barOrigin=r=>5.1*r-2.56, barByte=origin=>Math.round(50*(Math.max(-2.56,Math.min(2.54,origin))+2.56));
@@ -309,7 +310,7 @@ function peelRow(phase) {
   const w=phase/(2*Math.PI), n=Math.floor(w);
   return n+smooth01((w-n-.25)/.5);
 }
-const planRange=128/1.5, planStep=4, planReach=300, planFade=250;
+const planRange=85, planStep=4, planReach=300, planFade=250;
 // Refraction: runs each part of the crest in over the bed for the time the home peak needs.
 function refractionLag(spot,offset,width,arc,tide,face,period) {
   const a=spot.facing*Math.PI/180, sin=Math.sin(a), cos=Math.cos(a), k0=(2*Math.PI/period)**2/9.81, omega=2*Math.PI/period;
@@ -345,19 +346,28 @@ function refractionLag(spot,offset,width,arc,tide,face,period) {
   for (let j=home-1;j>=0;j--) even[j]=Math.max(even[j+1]-planStep,Math.min(even[j+1]+planStep,even[j]));
   return even;
 }
+// Fills crestBend: how far the crest at x runs ahead of the plain wave, in metres. Half floats, as 8 bits make stairs of 67 cm in it, and
+// a curve without corners through the knots of refractionLag().
 function crestPlan(sea,spot,offset,width,arc,tide,face,period) {
   if (!sea.incidence) return;
-  const data=sea.bankLine.value.image.data, {y,z}=sea.incidence.value, rate=sea.k.value*Math.max(.3,y);
+  const map=sea.crestBend.value, {metres,half}=map, {y,z}=sea.incidence.value, rate=sea.k.value*Math.max(.3,y);
   const lag=spot && survey.beaches?.[spot.id] ? refractionLag(spot,offset,width,arc,tide,face,period) : null;
   for (let i=0;i<barTexels;i++) {
     const x=i-511.5, wiggle=z*smooth01(x*x/400)*(.28*Math.sin(.087*x+1.16)+.12*Math.sin(.28*x));
-    const u=Math.min(lag ? lag.length-1.001 : 0,Math.max(0,(x+512)/planStep)), j=Math.floor(u);
-    const bend=lag ? lag[j]+(lag[j+1]-lag[j])*(u-j) : 0;
-    for (let at=4*i+2;at<data.length;at+=4*barTexels) data[at]=Math.round(Math.max(0,Math.min(255,128+1.5*(bend-wiggle/rate))));
+    let bend=0;
+    if (lag) {
+      const u=(x+512)/planStep, j=Math.floor(u), f=u-j, g=1-f, knot=n=>lag[Math.max(0,Math.min(lag.length-1,j+n))];
+      bend=(g*g*g*knot(-1)+(4-3*f*f*(2-f))*knot(0)+(4-3*g*g*(2-g))*knot(1)+f*f*f*knot(2))/6;
+    }
+    metres[i]=Math.max(-planRange,Math.min(planRange,bend-wiggle/rate));
+    map.image.data[4*i]=half(metres[i]);
   }
-  sea.bankLine.value.needsUpdate=true;
+  map.needsUpdate=true;
 }
-const crestPlanAt=(sea,x)=>barsAt(sea,x,2)*170-planRange;
+function crestPlanAt(sea,x) {
+  const {metres}=sea.crestBend.value, u=Math.max(0,Math.min(barTexels-1,x+511.5)), i=Math.min(barTexels-2,Math.floor(u));
+  return metres[i]+(metres[i+1]-metres[i])*(u-i);
+}
 function barFocus(sea,x) {
   return barsAt(sea,x,1);
 }
@@ -451,7 +461,8 @@ function lipAge(P,sec,H) {
   return s<0 ? s/T : s<grow ? .26*s/grow : .26+(s-grow)/T;
 }
 const bankShader=`
-uniform sampler2D bankLine;
+uniform sampler2D bankLine, crestBend;
+float bendOf(float x){ return texture2D(crestBend,vec2(x*.0009765625+.5,.5)).r; }
 `;
 // GLSL twins of the functions above: change both.
 const setShader=`
@@ -632,11 +643,14 @@ function patterned(T,data,size,anisotropy,wrap=T.RepeatWrapping) {
   return map;
 }
 function waveUniforms(T) {
-  return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
+  const heights=bakeHeight(), heightMap=smoothMap(T,heights.data,heights.width,heights.height);
+  heightMap.type=T.HalfFloatType;
+  return {heightMap:{value:heightMap},face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
           closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},crestSeed:{value:new T.Vector4()},peelGain:{value:.065},sectionBands:{value:1},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
-          bankLine:{value:Object.assign(smoothMap(T,new Uint8Array(4*barTexels*barWaves).map((_,i)=>[128,255,128,0][i%4]),barTexels,barWaves),{wrapT:T.RepeatWrapping})},
-          plunges:{value:new T.DataTexture(new Uint8Array(12*plungeWaves),plungeWaves,3,T.RGBAFormat)},lipAny:{value:0},shoreGrade:{value:.05},
+          crestBend:{value:Object.assign(smoothMap(T,new Uint16Array(4*barTexels),barTexels,1),{type:T.HalfFloatType,metres:new Float32Array(barTexels),half:T.DataUtils.toHalfFloat})},
+          bankLine:{value:Object.assign(smoothMap(T,new Uint8Array(4*barTexels*barWaves).map((_,i)=>[128,255,0,0][i%4]),barTexels,barWaves),{wrapT:T.RepeatWrapping})},
+          plunges:{value:new T.DataTexture(new Uint8Array(4*plungeRows*plungeWaves),plungeWaves,plungeRows,T.RGBAFormat)},lipAny:{value:0},shoreGrade:{value:.05},
           groupSpeed:{value:0},interval:{value:0},between:{value:0},
           crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())},rising:{value:0}};
 }
@@ -937,6 +951,8 @@ const rollerDuration = 'clamp(2.*face*k/omega,.18,.19*cycle)';
 const lipHalf=110, lipReach=44, lipRun=15, lipWarp=.5;
 // Metres a crest runs in per metre the break moves along it: a peel angle of 49 degrees.
 const peelSlope=1.15;
+// Places along the crest that hold a column's throw back, metres aside: up to 24, because breaks that meet start up to 27 m apart.
+const peelAsides=42, peelAside=i=>.4*i+.6*Math.sign(i)*Math.max(0,Math.abs(i)-30);
 const lipCarry=lipRun+12*peelSlope;
 // Coarse foam memory of the bay: cells, then x from, to and metres offshore of the bank from, to.
 const memoryCells=[256,128], memoryRange=[-464,464,-291,65];
@@ -951,7 +967,7 @@ float waited=0.;
 float peelDrive(float x,float crossed,float crestPhase){
   float waves=crestPhase*.15915494, n=floor(waves);
   vec4 bar=texture2D(bankLine,vec2(x*.0009765625+.5,(n+smoothstep(.25,.75,waves-n)+.5)*${(1/barWaves).toFixed(8)}));
-  float origin=5.1*bar.x-2.56, late=max(origin+bar.w*peelGain*min(0.,170.*bar.z-${planRange.toFixed(4)}),-2.56);
+  float origin=5.1*bar.x-2.56, late=max(origin+bar.w*peelGain*min(0.,bendOf(x)),-2.56);
   waited=late-origin;
   return .046875*sin(.65*x+crossed*.45)+late;
 }
@@ -986,18 +1002,20 @@ uniform float lipAny, shoreGrade;
 vec4 waveRow(float m,int row){
   return texelFetch(plunges,ivec2(int(mod(floor(m/6.2831853+.5),${plungeWaves.toFixed(1)})),row),0);
 }
-vec4 breakerOf(float m){ return waveRow(m,0); }
-float plungeOf(float m){ return breakerOf(m).r; }
-float throwsOf(float m){ return lipAny>0. ? step(.5,breakerOf(m).a) : 0.; }
 float rollerFoam=0.;
+// The dense white of a crest without a lip: 1 closed, less where it opens towards its lower edge. Past the edge of a young one it runs
+// below 0 and is cut off only at the pixel, not at the corners of the mesh.
+float crestFoam=0.;
 // The small lip of a spilling crest lands spillDepth() below the crest after spillLands(), in H and sqrt(H/g).
 // No branches: SwiftShader compiles them very slowly.
 float spillDepth(float I){ return mix(.2+.85*I-.2*I*I,1.15*I*tan(radians(62.+13.*(1.-I/.15))),1.-step(.15,I)); }
 float spillLands(float I){ return (.08+sqrt(.0064+1.2*spillDepth(I)))/.6; }
+// How far down a crest's white may reach there, in H below it. along: how far it has broken past this place, in crest heights.
+float spillReach(float along){ return .08+.47*smoothstep(0.,1.,along)+.35*smoothstep(1.,2.2,along); }
 // Top and toe of a spilling crest's white in H below the crest. t counts from the landing.
 vec3 spillWhite(float I,float t,float along){
   float D=max(spillDepth(I),.05), clear=smoothstep(.24,.4,I);
-  float byPlace=.08+.47*smoothstep(0.,1.,along)+.35*smoothstep(1.,2.2,along);
+  float byPlace=spillReach(along);
   float fold=.5*t+D, early=max(1.-step(-2.*D,t),step(1.,clear));
   vec3 before=mix(vec3(clear*fold,min(fold,byPlace),t),vec3(1.,0.,t),early);
   float byTime=D+(.9-D)*(1.-exp(-max(t,0.)/(2.5-1.5*I)));
@@ -1070,9 +1088,9 @@ float crestGroup(float x,float m){
 float alongWave(float x, float d) {
   return dot(incidence.xy,vec2(x,d-29.));
 }
-// Swell phase in radians, crests at multiples of 2 pi. The bank lies at d = 29. bankLine.b bends the crest.
+// Swell phase in radians, crests at multiples of 2 pi. The bank lies at d = 29. crestBend bends the crest.
 float phaseAt(float x, float d, float time) {
-  return k*alongWave(x,d+(${planRange.toFixed(4)}-170.*texture2D(bankLine,vec2(x*.0009765625+.5,.5)).z)*(1.-smoothstep(29.,${29+planFade}.,d))) + omega*(time-2.);
+  return k*alongWave(x,d-bendOf(x)*(1.-smoothstep(29.,${29+planFade}.,d))) + omega*(time-2.);
 }
 // Metres past the bank where each column throws, one row for even and one for odd waves (waveMaps()).
 uniform sampler2D throws;
@@ -1081,14 +1099,33 @@ float throwAlone(float x,float m){
   return (.375-peelDrive(x,clock-(phaseAt(x,bank,clock)-m)/omega,m))/peelGain+ownLine(x,group);
 }
 // Asked only where lips are, which lies within the picture.
-vec2 throwRun(float x,float m){
-  return textureLod(throws,vec2(.5+x*${(.5*(throwCells-1)/throwCells/throwHalf).toFixed(8)},.25+.5*mod(floor(m/6.2831853+.5),2.)),0.).rg;
+vec4 throwRun(float x,float m){
+  return textureLod(throws,vec2(.5+x*${(.5*(throwCells-1)/throwCells/throwHalf).toFixed(8)},(mod(floor(m/6.2831853+.5),3.)+.5)/3.),0.);
+}
+float plungeOf(float x,float m){ return throwRun(x,m).a; }
+// How near wave m throws a lip along its crest: 1 up to 12 m beside it, 0 from about 32 m. In steps of 4 m, or the fade shows its stairs.
+// A small share of a lip is a lip too.
+float lipBeside(float x,float m){
+  float most=smoothstep(.01,.2,throwRun(x,m).y);
+  for(int i=1;i<8;i++) most=max(most,min(1.,1.6-.2*float(i))*smoothstep(.01,.2,max(throwRun(x-4.*float(i),m).y,throwRun(x+4.*float(i),m).y)));
+  return most;
 }
 // Crest phase of the wave to follow here. It changes 2 radians before the next crest arrives.
 float carrier(float phase){ return 6.2831853*floor((phase+2.)/6.2831853); }
 float permute289(float x){ return mod((34.*x+1.)*x,289.); }
 float waveSeed(float m,float salt){ return permute289(permute289(mod(floor(m/6.2831853+.5),289.))+17.*salt)/289.; }
 float jetWave=0.;
+// Height of a wave over its trough, 1 at the crest (gpu/outline.js). ahead: place before the crest in wave heights, age: as lipAgeOf().
+uniform sampler2D heightMap;
+float outlineHeight(float ahead,float age,float P){
+  P=clamp(P,0.,1.);
+  // Layers at P 0, .40, .45, .63, .82 and 1, rows even in age after -.5 and squeezed before, as gpu/outline.js bakes them.
+  float p=P<.40 ? P/.40 : P<.45 ? 1.+20.*(P-.40) : 2.+3.*(P-.45)/.55, low=min(4.,floor(p)), behind=1./cosh(.46*min(ahead,0.));
+  float row=clamp(((age>=-.5 ? age : -.5-.5*log(1.+(-.5-age)*2.))+1.5)/4.,0.,1.);
+  vec2 uv=vec2((clamp((ahead+2.)/5.,0.,1.)*127.+.5)/128.,(low*64.+row*63.+.5)/384.);
+  float h=mix(textureLod(heightMap,uv,0.).r,textureLod(heightMap,uv+vec2(0.,1./6.),0.).r,p-low);
+  return ahead<-2. ? h*behind*behind/.4731 : h;
+}
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
 // Where the profile maps hold a place: metres past the bank. nextPage: the sizes above the face.
 vec2 profileCell(float x,float distance){ return vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+clamp(distance/${shoreStep.toFixed(1)},0.,${(profileSize-1).toFixed(1)}))/${profileRows.toFixed(1)}); }
@@ -1141,7 +1178,7 @@ float profileBand(sampler2D map,float x,float distance,float group){
 // Point at rest to wave surface. crest: phase, lip, bore white, height in faces. H: metres. frontAge: s.
 // cell: sample spacing in metres, too short waves fade. Also sets lifted, level, seam, spill and rollerFoam.
 vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out float frontAge) {
-  frontAge=0.; rollerFoam=level=0.;
+  frontAge=0.; rollerFoam=crestFoam=level=0.;
   float stepAngle=k*dot(abs(incidence.xy),cell);
   float x = base.x, d = -base.z;
   float bank = bankAt(x);
@@ -1187,7 +1224,10 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float localTime = time-2.+alongWave(x,d)/groupSpeed+delay;
   float lull = between*(1.+.14*cos(.39*phase+x*.021));
   float group = groupHeight(localTime,omega,interval,lull,.94+.06*cos(.72*phase+x*.037));
-  float offshore=outerShift(x,group);
+  // A wave that breaks farther out keeps its own bank for all its water and lets go of it towards the trough. Where the height of the
+  // swell passes 1 on the way there the bank would come in faster than one moves on, and the sea would fold.
+  float near=6.2831853*floor(phase/6.2831853+.5), off=phase-near;
+  float offshore=mix(outerShift(x,crestGroup(x,near)),outerShift(x,group),smoothstep(1.,3.1415927,abs(off)));
   bank+=offshore;
   if(d<=65.){
     float room=65.-bank, lead=min(7.,.2*room), u=clamp((d-bank-lead)/(room-lead),0.,1.);
@@ -1219,21 +1259,29 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   // Half the wave height. crestRise() also sets lag, which the next lines need.
   float a = .5*face*loss*shoal*crestRise(x,phase,d-bank);
   a*=lag;
-  float leans=breaking*mix(.7,1.,nearPeel);
-  float travel = min(.72/k,excursion*loss*shoal*lag*(1.+.39*leans));
+  float travel = min(.72/k,excursion*loss*shoal*lag);
   float p2 = peak*peak;
   vec3 pass = 1.-smoothstep(vec3(1.2),vec3(3.14),stepAngle*vec3(1.,2.,3.));
   float form = (pass.x*peak + pass.y*.18*(2.*p2-1.) + pass.z*.05*peak*(4.*p2-3.))/1.05;
-  float narrowness=mix(clamp(.27/max(.01,k*k*face*face),3.5,8.),3.5,smoothstep(28.,200.,d-bank));
-  float gathered=smoothstep(-40.,-15.,d-bank)*(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle*sqrt(narrowness/3.5)));
-  float ursell=pow(max(0.,2.24*group/(omega*omega*max(.1,face))),1.82)*pow(1.+.0195*max(0.,d-bank)/max(.1,face),-4.17);
-  float pitched=1.+1.45*ursell/(ursell+3.26), backWidth=1.+(pitched*pitched-1.)*smoothstep(-.15,.15,slope)*smoothstep(-1.,0.,peak);
-  float narrow=exp(narrowness*(cos(phase+.55*slope)-1.)/backWidth);
-  form=mix(form,2.*narrow-.5,gathered);
+  float gathered=(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle));
+  // Place before the nearest crest and the age of its throw there: one outline from swell to white water.
+  float rate=k*incidence.y, tall=max(.1,2.07*a);
+  float place=(pass.x*travel*slope*incidence.y-off/rate)/tall;
+  vec4 throwing=throwRun(x,near);
+  float lipped=throwing.y, hard=throwing.a;
+  float born=lipAgeOf(hard,(off+(bank-clamp(throwing.x,-7.,${lipCarry.toFixed(1)})-d)*rate)/omega,tall);
+  // While the lip flies the table holds its top. Here the face below counts, which stays as it stood at the throw until the lip is down:
+  // the swept surface joins it and the lip looks for its ground there.
+  born=mix(born,min(born,max(0.,2.25*(born-1.))),smoothstep(0.,.3,lipped));
+  // Out in deeper water the same wave is longer for its height (solitary wave).
+  place/=pow(1.+.0195*max(0.,d-bank)/max(.1,face),1.5);
+  float crestHeight=outlineHeight(place,born,hard)*(1.-smoothstep(2.2,3.14,abs(off)));
+  // The crest stands 1.5 a over still water, the trough lies .57 a under it: a steep wave draws the water ahead of it down.
+  form=mix(form,2.07*crestHeight-.57,gathered);
+  level=2.07*a*gathered*crestHeight;
   float y=a*form;
   if(sideAmp>0.) y=y*sqrt(1.-sideAmp*sideAmp)+a*sideAmp*sidePass*cos(sidePhase);
-  float cap = max(0.,peak);
-  float z = -d + pass.x*travel*slope*incidence.y + leans*a*(.26*peak+.19*cap*cap*cap*cap);
+  float z = -d + pass.x*travel*slope*incidence.y;
   float stepLength=max(max(cell.x,cell.y),.05);
   float radius=.70*a;
   float sheet=plunge*smoothstep(.9,1.5,2.*a)*(1.-smoothstep(5.,14.,abs(db)));
@@ -1243,8 +1291,6 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   lifted=textureLod(seaHeight,vec3(lies/seaPatch.x,0.),max(0.,log2(stepLength*seaCells/seaPatch.x*1.6))).w/(1.+sheet*radius*radius*1.6)
         +textureLod(seaHeight,vec3(lies/seaPatch.y,1.),max(0.,log2(stepLength*seaCells/seaPatch.y*1.6))).w/(1.+sheet*radius*radius*7.);
   y+=lifted;
-  float crossSea = 1.-smoothstep(22.,95.,abs(x)+abs(d-29.));
-  y += a*crossSea*(1.-p2)*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
   H=2.*a;
   float outer=incidence.y<.3 ? 1. : smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x));
   float again=0.;
@@ -1257,15 +1303,15 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float curl=max(outer,1.-jetted)*breaking*plunge*smoothstep(.5,1.6,face*group)*(.23+.77*lip)
              *smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle));
   curl=max(curl,fresh*again/.8*smoothstep(.2,.6,H)*smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle)));
-  float nose=smoothstep(-.22,.04,slope)*(1.-smoothstep(.04,.43,slope));
   float drop=smoothstep(-.13,.04,slope)*(1.-smoothstep(.04,.23,slope));
-  float wall=smoothstep(.05,.28,-slope)*(1.-smoothstep(.29,.85,-slope));
-  z+=a*curl*(1.02*nose-.21*wall);
-  y+=a*curl*(.23*nose-.34*drop-.55*wall);
   float localGroup=min(1.,loss/max(1./170.,profile.z));
   float fill=profile.w;
   float settled=fill*smoothstep(0.,16.,min(run,(seam-.375)/peelGain));
-  float bore=inside*mix(lip,1.,settled);
+  // Where no lip lands the white starts at the crest and runs down the front, by how long this wave has been breaking here. How far
+  // in it breaks does not count, or its whole front would turn white at once and end along one column.
+  float crumbles=max(outer,1.-jetted), along=max(0.,seam-.3)/(.3*max(.4,H)), covers=spillReach(along);
+  float bore=mix(inside,activeRoller,crumbles)*mix(lip,1.,settled);
+  bore*=mix(1.,max(smoothstep(2.2,3.5,along),smoothstep(-.3,0.,place)*(1.-smoothstep(covers-.04,covers+.06,1.-crestHeight))),crumbles);
   spill=vec2(max(inside,breaking),settled);
   float onset=1.;
   // Steepens the face, then forms the bore. age: since breaking, in sqrt(face/g), negative before.
@@ -1280,36 +1326,36 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
     float shape=approach+inside*developed;
     if(shape>0.){
       float orbital=1.-travel*rate*incidence.y;
-      float boil=sin(1.53*x-2.4*time)*cos(.76*x+1.7*time);
       float ahead=uneven*(3.2*crestLead(x,phase-slope)+1.6*sin(.113*x+.31*(phase-slope)+1.7));
       ahead/=1.+.6*abs(ahead);
       float gated=smoothstep(.38,.48,incidence.y)*smoothstep(.1,.18,H);
       float since=(age+ahead+.35)*sqrt(face/max(.1,H)), lands=spillLands(.8*plunge);
       onset=mix(1.,max(developed,smoothstep(-.1,.3,since-lands)),gated);
-      float gather=smoothstep(-3.4,-.35,age+ahead)*mix(.7,1.,nearPeel);
-      // The face starts as wide as the swell's own front: a wider one stands as a ridge where the break begins.
-      float steep=mix(3.3,2.05-.3*smoothstep(.6,1.,plunge),smoothstep(0.,.3,plunge))*(1.-.42*ahead);
-      float width=mix(mix(1.75*orbital/sqrt(narrowness),steep*H*rate,gather),(2.7+.4*crossSea*boil)*H*rate,developed);
-      angle+=travel*rate*incidence.y*slope;
-      float front=clamp(width,.24,3.14159265);
-      float toe=min(.5*run,2.91*H);
-      frontAge=developed*min(3.14159265,toe*rate/orbital)/omega*smoothstep(.2,.3,H);
-      float s=angle>3.14159265 ? angle-6.2831853 : angle, t=s/front, n=2.5+3.*gather*mix(.15,.42+.08*plunge,smoothstep(0.,.3,plunge))*(1.-.6*developed);
-      float back=cos(3.14159265*(t<1. ? abs(s) : 6.2831853-s)/(6.2831853-front)), span=2.-front/3.14159265, q=clamp(2.*t+.2,0.,1.);
-      float P=mix(mix(exp(2.4*narrowness*span*span*(back-1.)/backWidth),.5+.5*back,developed),pow(max(1.-abs(t),0.),n)*(1.+n*abs(t)),q*q*q*(q*(q*6.-15.)+10.)*step(t,1.));
-      float energy=pass.z*shape*smoothstep(.25,.8,H);
-      level=2.*a*energy*P;
-      y+=a*energy*(2.*P-.83+.33*gathered-form);
-      float spilling=max(outer,1.-jetted)*breaking*smoothstep(.3,.45,seam);
-      if(max(spilling,fresh)>0. && abs(t-.5)<.5){
-        float depth=1.-P, I=.8*plunge;
-        float along=max(0.,seam-.3)/(.3*max(.4,H));
+      frontAge=developed*min(3.14159265,min(.5*run,2.91*H)*rate/orbital)/omega*smoothstep(.2,.3,H);
+      // Then the bore takes over. A weak roller is smaller, not fainter.
+      float spilling=crumbles*smoothstep(.02,.25,activeRoller)*smoothstep(.3,.45,seam)*(1.-smoothstep(3.5,6.,along));
+      // On top of it the crest turns dense as long as the wave rolls, and before a section breaks in places. It comes down in seconds, in
+      // tongues of which none is as wide as the next. On a small wave it stays in the upper half. From 1 m it fades, and from 1.5 m there is
+      // none: a tall wave has its own torn front. So has the stretch beside a lip, also after that has landed.
+      float soft=min(1.,2.-2.*smoothstep(1.,1.5,face));
+      float lobes=sin(1.9*x+2.3*sin(.43*x+phase-slope))+.7*sin(3.7*x+1.7*sin(.9*x)+1.);
+      float rolling=soft*smoothstep(.6,1.,crumbles)*smoothstep(.02,.12,activeRoller)*mix(.55*smoothstep(-.4,.8,lobes),1.,smoothstep(.3,.45,seam));
+      float comes=min(min(along,1.1*max(0.,(toBank-ownLine(x,group))*rate/omega+.2)),mix(1.,4.,smoothstep(.6,1.4,H)));
+      if(max(max(spilling,rolling),fresh)>0. && abs(place-1.1)<1.1){
+        float depth=1.-crestHeight, I=.8*plunge;
         float inner=smoothstep(.3,.7,fresh/(fresh+spilling+1.e-4));
         float late=mix(min(since-lands,6.*activeRoller),3.*fresh,inner); along=mix(along,9.,inner); I=mix(I,again,inner);
-        vec2 roll=max(spilling,fresh)*rollerOn(depth,spillWhite(I,late,along),I);
+        vec3 rolls=spillWhite(I,late,along);
+        vec2 roll=max(spilling,fresh)*rollerOn(depth,rolls,I);
         roll.y*=1.-developed*(1.-inner);
         y+=pass.z*H*roll.y;
         rollerFoam=roll.x*gated;
+        vec3 white=spillWhite(I,late,mix(comes,9.,inner));
+        float toe=min(1.,white.y*(1.05+.12*lobes+.5*smoothstep(.5,1.6,lobes)*(.55+.45*sin(.83*x+1.1))));
+        // The roller's own edge is narrower than the mesh is fine, and a slanted one ran in stairs. Here it is wide enough for foam to tear.
+        crestFoam=gated*max(soft*max(spilling,fresh)*smoothstep(rolls.x-.04,rolls.x,depth)*clamp(.5+(rolls.y-.01-depth)/clamp(.8*rolls.y,.06,.3),-8.,1.),
+                            max(rolling,soft*fresh)*smoothstep(white.x-.04,white.x,depth)*clamp((1.12*toe-depth)/max(.02,min(.38,.9*toe)),-8.,1.));
+        if(crestFoam!=0. && lipAny>0.) crestFoam*=1.-lipBeside(x,near);
       }
     }
   }
@@ -1337,10 +1383,7 @@ vec4 jetSection(float x,float m,float time,out float d){
   float run=line.x, own=min(line.y,line.x), past=clamp(run,-7.,${lipCarry.toFixed(1)});
   float a=(phaseAt(x,bank-past,time)-m)/omega;
   if(a>5.) return vec4(0.);
-  vec4 formed=sampleProfile(x,max(2.,clamp(own,-7.,${lipRun.toFixed(1)})),group,shift);
-  float H=face*group*max(formed.x,1.)*crestRise(x,m,0.);
-  float strength=smoothstep(0.,.35,formed.y)*(1.-smoothstep(6.,${lipRun.toFixed(1)},own));
-  float w=smoothstep(.8,1.5,H*min(formed.x,1.))*strength*(1.-smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x)));
+  float w=line.y*(1.-smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x)));
   float edge=phaseAt(x,lipBank(x),time)-m;
   w*=smoothstep(-2.,-1.5,edge)*(1.-smoothstep(3.7,4.28,edge))*smoothstep(-3.,-2.4,over);
   d=29.+(m-omega*(time-2.)-k*incidence.x*x)/(k*incidence.y);
@@ -1553,8 +1596,8 @@ function waveMaps(T,renderer,uniforms,fine) {
       float phase=phaseAt(x,lipBank(x),clock), m=phase+2.2-mod(phase+2.2-6.2831853*order,12.5663706);
       float run=1.e4, own=1.e4;
       // A column throws at most peelSlope m later per metre of crest than its neighbours. Twin: throwAt().
-      for(int i=-30;i<=30;i++){
-        float there=x+.4*float(i);
+      for(int i=-${peelAsides};i<=${peelAsides};i++){
+        float aside=float(i), there=x+.4*aside+.6*sign(aside)*max(0.,abs(aside)-30.);
         float apart=clamp(5.*face,8.,20.);
         float first=-7.+${peelSlope.toFixed(2)}*apart*(1.-smoothstep(-1.4,1.2,crestShapeAt(there,m,crestFade(there))))*(1.-crestFade(there));
         float from=max(first,throwAlone(there,m)), r=from+${peelSlope.toFixed(2)}*abs(there-x);
@@ -1810,7 +1853,7 @@ void main() {
   swellNormal=normalize(mix(vec3(0.,1.,0.),swellNormal,abs(free)<.01 ? 1. : clamp(world.y/free,.15,1.)));
   float beach=halfWidth>0. ? 1.-smoothstep(400.,465.,abs(base.x)) : 1.;
   float db=(-base.z-bankAt(base.x))/max(1.,.21*excursion);
-  spilled=vec3(open.xy,.4*smoothstep(1.4,3.2,face)*beach*(1.-smoothstep(-16.,0.,db)));
+  spilled=vec4(open.xy,.4*smoothstep(1.4,3.2,face)*beach*(1.-smoothstep(-16.,0.,db)),crested);
   // Below 0: white of the spilling roller. Above 0: lip share, as the sheet of gpu/lip.js sends it.
   crest.y=incidence.y>.38 ? -rolled : crest.y*(.18+.82*compression(dz.z));
   sourceFoam=max(smoothstep(.04,.55,max(abs(crest.y),crest.z)),spilled.z);
@@ -3129,7 +3172,7 @@ const float impactFoam=0.;
 #else
 varying float impactFoam;
 #endif
-varying vec3 spilled;
+varying vec4 spilled;
 uniform vec3 reef;
 uniform sampler2D rockBed, bathymetry, shoreView, riderView;
 uniform highp sampler2DShadow riderDepth;
@@ -3829,13 +3872,16 @@ void main(){
     if(length(trueY)>length(filmY)) filmY=trueY;
     pixel=max(pixel,max(sqrt(length(filmX)*length(filmY)),.125*max(length(filmX),length(filmY))));
 #endif
-    float steep=max(coarse,fwidth(amount)*(1.-smoothstep(.8,.99,simulated)));
+    // The crest of a wave without a lip lies on top of that, see below.
+    float tumbles=0.;
+#ifndef JET
+    tumbles=simulated*clamp(spilled.w,0.,1.)*(1.-smoothstep(1.,1.5,face));
+#endif
+    float amount=max(foamSpread(lies),.004*step(1.e-3,tumbles)), steep=max(coarse,fwidth(amount)*(1.-smoothstep(.8,.99,simulated)));
     // All pixels of a 2 x 2 block must enter the branch below, or its derivatives mean nothing.
-    float someOf=fwidth(step(.003,amount));
+    float someOf=fwidth(step(.003,amount)), crestHides=0.;
+    vec3 crestRGB=c;
     float young=max(mix(smoothstep(.1,.8,froth),smoothstep(.10,.75,left_.r),simulated),smoothstep(.2,.8,impactFoam));
-    // A film of fine bubbles lies round and under the lace, thick where the water has just broken.
-    float mist=mix(max(amount,min(1.,1.5*older)),max(amount,max(left_.r,min(1.,1.5*left_.g))),simulated)*gate*(1.-.6*drawn);
-    float film_=foamHides(mist*(.05*eddy+.35*young));
     if(amount>.003 || someOf>0.){
     float fresher=max(max(young,smoothstep(.1,.6,washYoung)),smoothstep(.17,.8,runup));
     vec3 sizes=1.-smoothstep(vec3(.50,.13,.035),vec3(1.8,.45,.12),vec3(pixel));
@@ -3895,10 +3941,28 @@ void main(){
     float backLit=smoothstep(-.15,.25,-dot(n,sunDir))*mix(.5,max(0.,-dot(n,sunDir)),.4);
     bubblesRGB=sqrt(bubblesRGB*bubblesRGB+sceneTint[11].y*lipSun*backLit*frothThrough*sunLight*sunLight);
 #endif
-    c*=1.-.24*clamp(dot(rise,sunDir.xz)*1.6,0.,1.)*litFoam*(1.-cover);
+    // The lace floats on the water and throws a faint soft shade beside itself, as the sun comes in from the side. Not on a face
+    // turned away from the sun.
+#ifndef JET
+    if(tumbles>.001){
+      // Dense white from the same web: closed on top, where its holes are only a faint shade, and towards its lower edge it opens as foam
+      // does, in holes, threads and single streaks that run on into the thin white.
+      float area=.985*smoothstep(.02,.85,tumbles+.55*(1.-tumbles)*(curls-.5)), thick=pow(-log(1.-area)/2.8,1.54), woven=f.over+1.-amount;
+      float past=edgeWidth*log(1.+exp((woven+area-1.)/edgeWidth));
+      crestHides=mix(foamMean(thick,area),foamTop(thick)*foamHides(3.*thick/max(1.e-5,area*area*area)*past*past*(.35+1.3*f.grain)),resolves*(1.-smoothstep(.25,1.,feather)));
+      crestHides=1.-(1.-crestHides)*exp(-2.5*smoothstep(.5,1.,tumbles));
+      // Its light and shade come from the relief of the bubbles, its brightness from the sky above a round crest.
+      vec3 stands=normalize(mix(rippleBase,foamN,.6)+vec3(0.,mix(.3,.75,smoothstep(.2,.9,tumbles)),0.));
+      crestRGB=foamLight(stands,sunDir,directSun,foamSun(directSun,shade,.55),1.-.5*hidden)*(.84+.16*f.grain)
+        *(1.-((1.-smoothstep(.15,.85,woven))*.65+.35*(1.-smoothstep(.35,.75,f.lump)))*vec3(.19,.165,.135));
     }
-    cover=1.-(1.-cover)*(1.-film_);
+#endif
+    c*=1.-.20*shaded*directSun*(1.-shade)*(1.-cover)*smoothstep(0.,.2,dot(rippleBase,sunDir));
+    }
     c=mix(c,bubblesRGB,cover);
+#ifndef JET
+    c=mix(c,crestRGB,crestHides);
+#endif
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
 #endif
@@ -8949,7 +9013,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const {face,k,omega,closing,uneven,pitching,halfWidth,between,interval,excursion,peelGain,groupSpeed,rising,shelf,profileHeight,profileRoller,setPlan,setHeights}=sea;
     const now=[face.value,k.value,omega.value,closing.value,uneven.value,pitching.value,halfWidth.value,between.value,interval.value,excursion.value,
       peelGain.value,groupSpeed.value,rising.value,shelf.value[0].z,direction.x,direction.y,direction.z,profileHeight.value.version,profileRoller.value.version,sea.plunges.value.version,...setPlan.value,...setHeights.value,
-      sea.bankLine.value.version];
+      sea.bankLine.value.version,sea.crestBend.value.version];
     if (now.length!==lastSea.length || now.some((v,i)=>!Object.is(v,lastSea[i]))) { seaState++; lastSea.length=0; lastSea.push(...now); }
   }
   const boards=colours([[.90,.90,.87],[.88,.86,.78],[.91,.91,.90],[.58,.70,.74],[.89,.87,.80],[.86,.86,.85],[.86,.66,.48],[.90,.89,.84]]);
