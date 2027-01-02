@@ -5,25 +5,24 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:16 | 169 GB | 0 %, 33 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:16 | 168 GB | 23 %, 32 % | working |
 
-## Running (1)
+## Running (5)
 
-- **0102-camera-time1** 8 of 8, shaders, since 19:15, mac-metal-ae13, exclusive
+- **000-sealight-cut6-check** 0 of 1, pictures, since 19:16, mac-metal-ae13
+- **000-0102-strip-118** 0 of 6, pictures, since 19:16, mac-metal-ae13
+- **0102-veil-ends5** 0 of 14, pictures, since 19:16, mac-metal-ae13
+- **0102-camera-body3** 0 of 28, pictures, since 19:16, mac-metal-ae13
+- **0102-white-weld12** 0 of 5, pictures, since 19:16, mac-metal-ae13
 
-## Waiting (11), in order
+## Waiting (6), in order
 
-1. 000-sealight-cut6-check: check
-2. 000-0102-strip-118: 3 pictures
-3. 0102-veil-ends5: 12 pictures
-4. 0102-smooth-rim4: 6 pictures
-5. 0102-white-weld12: 4 pictures
-6. 0102-wedge-pass2: 8 pictures
-7. 0102-lip-edge8: 16 pictures
-8. 0102-veil-stay2: 12 pictures
-9. 0102-camera-body3: 27 pictures
-10. 0102-lip-read8: 6 pictures
-11. 0102-lip-risk8: 12 pictures
+1. 0102-smooth-rim4: 6 pictures
+2. 0102-wedge-pass2: 8 pictures
+3. 0102-lip-edge8: 16 pictures
+4. 0102-veil-stay2: 12 pictures
+5. 0102-lip-read8: 6 pictures
+6. 0102-lip-risk8: 12 pictures
 
 ## Pictures going up
 
@@ -33,6 +32,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-camera-time1 | 01-02 19:16 | 90 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 27.9 s | numbers, pictures here |
 | 000-0102-strip-117 | 01-02 19:15 | 21 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 6.0 s | numbers, pictures here |
 | 0102-crater-check-0a24559e | 01-02 19:15 | 87 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-0a24559e ok | yes |
 | 0102-strip-116 | 01-02 19:14 | 90 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s | numbers, pictures here |
@@ -42,4 +42,3 @@ All up.
 | 0102-smooth-rim3 | 01-02 19:13 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 5.5 s | numbers, pictures here |
 | 0102-camera-body2 | 01-02 19:13 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 14.1 s | numbers, pictures here |
 | 000-sealight-cut6 | 01-02 19:13 | 2 min | 35/35 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | numbers, pictures here |
-| 0102-lip-read7 | 01-02 19:12 | 116 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s | numbers, pictures here |
