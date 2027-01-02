@@ -1,0 +1,10 @@
+{
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-crater-check-2d32f52e",
+   "keep": false,
+   "name": "auto-translate-0102-crater-check-2d32f52e"
+  }
+ ]
+}

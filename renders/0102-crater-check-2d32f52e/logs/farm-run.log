@@ -1,0 +1,4 @@
+[22:49:47] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-check-2d32f52e
+[22:49:47] start auto-translate-0102-crater-check-2d32f52e (translate 2d32f52ebbc5)
+[22:50:30] done auto-translate-0102-crater-check-2d32f52e 40.7s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[22:50:30] 1 of 1 ok in 42 s: /Users/flo/surf-gpu-work/out/0102-crater-check-2d32f52e/results.json
