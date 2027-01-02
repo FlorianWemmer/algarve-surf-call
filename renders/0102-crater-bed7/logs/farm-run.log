@@ -1,0 +1,46 @@
+[21:10:23] 18 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-bed7
+[21:10:23] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:10:23] start auto-translate-08b64d04c371 (translate 08b64d04c371)
+[21:10:23] start auto-translate-c13f51b40d8e (translate c13f51b40d8e)
+[21:10:24] build 08b64d04c371 (08b64d04c371d8cd71f88682ce2c0c8112b1aab7): page
+[21:10:34] auto-translate-c13f51b40d8e: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:10:48] auto-translate-c13f51b40d8e: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:11:01] auto-translate-08b64d04c371: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:11:03] done auto-translate-c13f51b40d8e 38.5s (1/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:11:33] auto-translate-08b64d04c371: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:11:48] done auto-translate-08b64d04c371 52.8s (2/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:12:08] start zavbeach-1before (render c13f51b40d8e)
+[21:12:15] done zavbeach-1before 6.5s (3/18)
+[21:12:19] start zavbeach-low-1before (render c13f51b40d8e)
+[21:12:23] done zavbeach-low-1before 4s (4/18)
+[21:12:23] start zavpoint-1before (render c13f51b40d8e)
+[21:12:26] done zavpoint-1before 3.5s (5/18)
+[21:12:30] start zavbeach-low-2after (render 08b64d04c371)
+[21:12:34] done zavbeach-low-2after 3.6s (6/18)
+[21:12:34] start meia10-1before (render c13f51b40d8e)
+[21:12:37] done meia10-1before 2.9s (7/18)
+[21:12:37] start zavpoint-2after (render 08b64d04c371)
+[21:12:41] done zavpoint-2after 3.4s (8/18)
+[21:12:42] start meia10-2after (render 08b64d04c371)
+[21:12:43] start luz-1before (render c13f51b40d8e)
+[21:12:44] done meia10-2after 2.7s (9/18)
+[21:12:44] start luz-2after (render 08b64d04c371)
+[21:12:46] done luz-1before 3s (10/18)
+[21:12:46] start zavbeach-2after (render 08b64d04c371)
+[21:12:48] done luz-2after 3.4s (11/18)
+[21:12:48] start meia12-1before (render c13f51b40d8e)
+[21:12:48] start arr-2after (render 08b64d04c371)
+[21:12:50] done zavbeach-2after 4s (12/18)
+[21:12:51] start arr-1before (render c13f51b40d8e)
+[21:12:52] done meia12-1before 3.8s (13/18)
+[21:12:52] start arrfront-2after (render 08b64d04c371)
+[21:12:54] done arr-2after 5.7s (14/18)
+[21:12:55] done arrfront-2after 3.3s (15/18)
+[21:12:58] done arr-1before 6.8s (16/18)
+[21:13:01] start meia12-2after (render 08b64d04c371)
+[21:13:02] start arrfront-1before (render c13f51b40d8e)
+[21:13:05] done meia12-2after 4s (17/18)
+[21:13:06] done arrfront-1before 4.3s (18/18)
+[21:13:07] metrics.js: 16 pictures in 0.46 s: /Users/flo/surf-gpu-work/out/0102-crater-bed7/metrics.json
+[21:13:08] sheet.js: sheets in 0.8 s
+[21:13:08] 18 of 18 ok in 166 s: /Users/flo/surf-gpu-work/out/0102-crater-bed7/results.json
