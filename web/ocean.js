@@ -2281,13 +2281,16 @@ function finish(T,renderer,fine) {
       vec2 p=.5+.5*q.xy/q.w;
       vec3 v=place(p)-c;
       float far=length(o)+.5*stands;
-      float hides=clamp(-texture2D(frame,p).a,0.,1.);
-      return hides*(.5+.5*hides)*(1.-smoothstep(1.5,3.,length(v-o)/far))*smoothstep(-.25,.05,dot(v,upward.xyz)/far);
+      bool wideRead=abs(grade-2.)<.1 || abs(grade-7.)<.1;
+      float flag=texture2D(frame,p).a;
+      if(wideRead) flag=.25*(texture2D(frame,p+texel*vec2(1.5,.5)).a+texture2D(frame,p+texel*vec2(-.5,1.5)).a+texture2D(frame,p+texel*vec2(-1.5,-.5)).a+texture2D(frame,p+texel*vec2(.5,-1.5)).a);
+      float hides=clamp(-flag,0.,1.);
+      return hides*(abs(grade-3.)<.1 ? .85 : .5+.5*hides)*(1.-smoothstep(1.5,3.,length(v-o)/far))*smoothstep(-.25,.05,dot(v,upward.xyz)/far);
     }
     void main(){
       vec3 c=place(at);
       if(-c.z>900.){gl_FragColor=vec4(1.,0.,0.,1.);return;}
-      vec2 next=2.*texel;
+      vec2 next=(abs(grade-6.)<.1 ? 6. : 2.)*texel;
       vec3 l=c-place(at-vec2(next.x,0.)), o=place(at+vec2(next.x,0.))-c, d=c-place(at-vec2(0.,next.y)), u=place(at+vec2(0.,next.y))-c;
       vec3 n=cross(abs(l.z)<abs(o.z)?l:o,abs(d.z)<abs(u.z)?d:u);
       n*=inversesqrt(max(dot(n,n),1e-20));
@@ -2301,16 +2304,18 @@ function finish(T,renderer,fine) {
         vec2 p=at+radius*k*vec2(cos(a)*aspect,sin(a));
         vec3 v=place(p)-c;
         float far=dot(v,v), up=dot(v,n)-.008*reach-.0007*-c.z, same=wet*(1.-clamp(texture2D(frame,p).a,0.,1.));
-        sum+=max(0.,1.-far/(reach*reach))*max(0.,up)/sqrt(far+.0004)*(1.-same*(1.-.6*smoothstep(.1,.6,far/(reach*reach))));
+        sum+=max(0.,1.-far/(reach*reach))*max(0.,up)/sqrt(far+.0004)*(1.-same*(1.-vivid*smoothstep(.1,.6,far/(reach*reach))));
       }
       float direct=.74*max(0.,dot(n,sunView)), shade=0.;
       if(stands*project[1][1]>-.012*c.z){
         // Froth is a ceiling stands metres up. Seen from the water, equal shares of the sky lie at stands*sqrt(u/(1-u)) metres.
         vec3 level=normalize(n+upward.xyz), side=normalize(cross(level,vec3(1.,0.,0.))), ahead=cross(level,side);
         float part=fract((5.*cell.x+3.*cell.y)/16.+.03), sky=0., sun=0., rise=dot(sunView,upward.xyz);
-        for(int i=0;i<8;i++){
-          float u=.115*(float(i)+part), a=turn+float(i)*2.3999632;
-          sky+=veil(c,stands*sqrt(u/(1.-u))*(cos(a)*side+sin(a)*ahead))/8.;
+        float taps=abs(grade-5.)<.1 || abs(grade-7.)<.1 ? 32. : 8.;
+        for(int i=0;i<32;i++){
+          if(float(i)>=taps) break;
+          float u=.92/taps*(float(i)+part), a=turn+float(i)*2.3999632;
+          sky+=veil(c,stands*sqrt(u/(1.-u))*(cos(a)*side+sin(a)*ahead))/taps;
         }
         // Its shadow in the sun, from the height of its top down to the water, blurred as froth scatters.
         vec3 along=(sunView-rise*upward.xyz)/max(rise,.35*length(sunView)+1.e-4);
@@ -2337,7 +2342,7 @@ function finish(T,renderer,fine) {
       }
       // The shade lies on the water, not on solids or on the froth over it, which is about 2.5 times as bright.
       // None far away, where neighbours at the horizon have nothing to do with each other.
-      float over=clamp(-solid,0.,1.), water=(1.-clamp(solid,0.,1.))*(1.-over)/(1.+1.5*over)*smoothstep(.012,.030,stands*project[1][1]/z);
+      float over=clamp(-solid,0.,1.), water=(grade>.5 ? 1. : (1.-clamp(solid,0.,1.))*(1.-over)/(1.+1.5*over))*smoothstep(.012,.030,stands*project[1][1]/z);
       gl_FragColor=vec4(sum/all*vec2(1.,water),0.,1.);
     }`);
   // Mean log brightness of the water (what lies under 1.5 to 4 m), or of the whole picture with little in view.
@@ -2376,6 +2381,7 @@ function finish(T,renderer,fine) {
       vec3 raw=scene(), c=min(raw,vec3(3.));
       if(occlusion>0.){
         vec2 open=texture2D(shut,at).rg;
+        if(stands>.5){float f=texture2D(frame,at).a, over=clamp(-f,0.,1.);open.g*=(1.-clamp(f,0.,1.))*(1.-over)/(1.+1.5*over);}
         c*=mix(vec3(1.),mix(vec3(.12,.19,.25),vec3(1.),open.r),occlusion)*(1.-open.g*vec3(1.,.96,.92));
       }
       c+=.55*textureLod(glare,at,1.5).rgb+.5*textureLod(glare,at,3.2).rgb+.4*textureLod(glare,at,4.8).rgb;
@@ -2451,7 +2457,7 @@ function finish(T,renderer,fine) {
           h=mix(h,broad,.8*smoothstep(1.5,4.,cut)*(1.-still));
         }
       }
-      gl_FragColor=vec4(h.x+h.y-h.z,h.x+h.z,h.x-h.y-h.z,1.);
+      gl_FragColor=vec4(h.x+h.y-h.z,h.x+h.z,h.x-h.y-h.z,texture2D(frame,p).a);
     }`);
   const history=fine ? [0,1].map(()=>new T.WebGLRenderTarget(1,1,{type,depthBuffer:false})) : [];
   let rested=0;
@@ -2552,13 +2558,14 @@ function finish(T,renderer,fine) {
       draw(meter,meters[1]);
       develop.uniforms.light.value=meters[1].texture;
       meters.reverse();
-      develop.uniforms.occlusion.value=view ? .70 : 0;
+      occlude.uniforms.grade.value=smoothen.uniforms.grade.value=develop.uniforms.stands.value=+(location.hash.match(/vary=(\d+)/)?.[1] ?? 0);
+      develop.uniforms.occlusion.value=view && !/noao=1/.test(location.hash) ? .70 : 0;
       hollowed=!!view;
       if (view && !age) {
         for (const {uniforms:u} of [occlude,smoothen]) {
           u.unproject.value.copy(view.projectionMatrixInverse);
           u.project.value.copy(view.projectionMatrix);
-          u.stands.value=stands;
+          u.stands.value=stands;occlude.uniforms.vivid.value=+(location.hash.match(/selfw=([\d.]+)/)?.[1] ?? .6);
         }
         const m=view.matrixWorld.elements;
         occlude.uniforms.upward.value.set(m[1],m[5],m[9],m[13]);
@@ -9667,6 +9674,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       invalidate();
     });
   }
+  const test_=new URLSearchParams(location.hash.split('?')[1]).get('test'); let started_=false, run_=0;
   // One frame. The order counts: camera, people, water, shadows, mirror, then the picture.
   function render(ms) {
     frame = 0;
@@ -9678,6 +9686,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       // The first wave breaks when the picture has faded in.
       if (!open && S.life && !life_) opens=lifeWave(opens);
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
+      if (test_ && open) { if (!started_ && uniforms.clock.value>=opens) started_=true; if (started_ && test_==='pan') { run_+=uniforms.clock.value-opens; uniforms.clock.value=opens; } }
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       animate(dt);
       const take=cinema.on ? cinema.step(dt) : S.life?.eye ? lifeTake() : null;
@@ -9722,7 +9731,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       const az = view.yaw+bearing, lift=view.pitch, reach=view.r*Math.cos(lift);
       camera.near = Math.max(.16,view.r*.001);
       camera.fov=lens(view.r);
-      camera.setViewOffset(w,h,0,(.5-(view.shift??.5))*h,w,h);
+      camera.setViewOffset(w,h,test_==='pan' ? Math.round(run_/.035)*w/canvas.width : 0,(.5-(view.shift??.5))*h,w,h);
       camera.updateProjectionMatrix();
       overview.showLandmarks(near<1 && view.r<14000);
       const floor=Math.max(floorAt(view.x,view.z),overview.landmarkFocus(view.x,view.z));
@@ -9788,7 +9797,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       paint=()=>{
       const swung=shot.eye.distanceTo(camera.position), turned=shot.turn.angleTo(camera.quaternion);
       shot.turn.copy(camera.quaternion);
-      film.begin(swung<1.e-3 && turned<1.e-4 && near===1 && moving,camera,share,finer);
+      film.begin(test_==='rest' || !test_ && swung<1.e-3 && turned<1.e-4 && near===1 && moving,camera,share,finer);
       if (near>0 && near<1) {
         overview.detail.value=1;
         renderer.continues=true;
@@ -9807,7 +9816,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       const keep=moving && !flight && ticked>0 && ticked<.06 ? .45*Math.exp(-ticked/.036)*Math.exp(-swung*9) : 0;
       shot.time=uniforms.clock.value;
       shot.eye.copy(camera.position);
-      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value,2+1.6*uniforms.face.value,moving && (waterGroup.visible || preview) ? 1.5 : 0,take,.3*Math.min(3,uniforms.face.value));
+      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value,2+1.6*uniforms.face.value,moving && (waterGroup.visible || preview) ? 1.5 : 0,take,/noshade=1/.test(location.hash) ? 0 : +(location.hash.match(/stands=([\d.]+)/)?.[1] ?? (.3*Math.min(3,uniforms.face.value))));
       camera.updateProjectionMatrix();
       if (veil.left>0) {
         veil.mesh.material.uniforms.strength.value=smoothstep(veil.left/veil.length,0,1);
@@ -10347,7 +10356,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }
   function lifeTake() {
     const b=life_; if (!b) return null;
-    const t=uniforms.clock.value, z=riderZ(uniforms,b.x0,-crestAt(b.x0,t,b.n).d), H=b.H, w=b.way, x=b.x0;
+    const t=test_ ? opens : uniforms.clock.value, z=riderZ(uniforms,b.x0,-crestAt(b.x0,t,b.n).d), H=b.H, w=b.way, x=b.x0;
     const [eye,look,lens]={side:[[x+w*(5+2.2*H),1.25,z+2+1.4*H],[x-w*1,.5*H,z+.4],46],front:[[x+w*3,1.6,z+9+4*H],[x+w*1,.45*H,z],34],above:[[x+w*3,15+4*H,z+9+3*H],[x+w*3,0,z+2],46],
       tube:[[x+w*(3.5+1.2*H),.9,z+1.2+.8*H],[x-w*3,.6*H,z+.9],58],back:[[x+w*4,2.5+H,z-9-3*H],[x,.4*H,z],46],beach:[[x+w*6,2.2,b.z0+45],[x,.5*H,z],18]}[S.life.eye];
     return {eye,look,lens,roll:0,pan:0,tilt:0,close:false,blind:null,shot:null};
