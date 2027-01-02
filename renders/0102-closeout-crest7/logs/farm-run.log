@@ -1,0 +1,57 @@
+[22:29:15] 18 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-closeout-crest7
+[22:29:15] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:29:15] start auto-translate-536a15e8f762 (translate 536a15e8f762)
+[22:29:15] start auto-translate-569f830789c1 (translate 569f830789c1)
+[22:29:18] auto-translate-569f830789c1: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:29:19] auto-translate-536a15e8f762: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:29:36] auto-translate-536a15e8f762: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:29:44] start arr9-crest (render 569f830789c1)
+[22:29:54] done auto-translate-536a15e8f762 38.7s (1/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:29:56] not yet: arr9-crest lacks a shader of the guess, taken again
+[22:29:56] start meia-crest (render 569f830789c1)
+[22:30:01] start luz-crest (render 569f830789c1)
+[22:30:03] start rocha-crest (render 569f830789c1)
+[22:30:05] start porto-crest (render 569f830789c1)
+[22:30:06] auto-translate-569f830789c1: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:30:14] taken meia-crest 17.9s, counts when the translation has its 49 programs
+[22:30:15] start arr9-before (render 536a15e8f762)
+[22:30:17] taken luz-crest 15.5s, counts when the translation has its 49 programs
+[22:30:17] start arr9-crest (render 569f830789c1)
+[22:30:17] start meia-before (render 536a15e8f762)
+[22:30:20] done auto-translate-569f830789c1 64.5s (2/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:30:20] done meia-crest 17.9s (3/18)
+[22:30:20] done luz-crest 15.5s (4/18)
+[22:30:20] 569f830789c1: 2 pictures of the guess count
+[22:30:20] taken rocha-crest 16.6s, counts when the translation has its 49 programs
+[22:30:20] done rocha-crest 16.6s (5/18)
+[22:30:20] 569f830789c1: 1 pictures of the guess count
+[22:30:20] taken porto-crest 15.4s, counts when the translation has its 49 programs
+[22:30:20] done porto-crest 15.4s (6/18)
+[22:30:20] 569f830789c1: 1 pictures of the guess count
+[22:30:21] start luz-before (render 536a15e8f762)
+[22:30:35] done arr9-before 19.7s (7/18)
+[22:30:38] done meia-before 20.6s (8/18)
+[22:30:39] taken arr9-crest 21.9s, counts when the translation has its 49 programs
+[22:30:39] done arr9-crest 21.9s (9/18)
+[22:30:39] 569f830789c1: 1 pictures of the guess count
+[22:30:40] start rocha-before (render 536a15e8f762)
+[22:30:47] done luz-before 26.2s (10/18)
+[22:30:47] start cab16-before (render 536a15e8f762)
+[22:30:52] start salema-before (render 536a15e8f762)
+[22:30:55] done cab16-before 7.1s (11/18)
+[22:30:55] start cab16-crest (render 569f830789c1)
+[22:30:58] done rocha-before 17.9s (12/18)
+[22:30:58] start cordoama-before (render 536a15e8f762)
+[22:31:06] done cab16-crest 11s (13/18)
+[22:31:06] start cordoama-crest (render 569f830789c1)
+[22:31:07] start salema-crest (render 569f830789c1)
+[22:31:08] done salema-before 15.5s (14/18)
+[22:31:16] done cordoama-before 18.9s (15/18)
+[22:31:24] done salema-crest 17.3s (16/18)
+[22:31:24] start porto-before (render 536a15e8f762)
+[22:31:27] done cordoama-crest 21s (17/18)
+[22:31:37] done porto-before 13.2s (18/18)
+[22:31:49] metrics.js: 16 pictures in 11.27 s: /Users/flo/surf-gpu-work/out/0102-closeout-crest7/metrics.json
+[22:31:56] sheet.js: sheets in 6.4 s
+[22:32:14] lossless.js: 32 pictures (0 as differences) 48.7 -> 18.9 MB (38.7 %), pixels checked, in 16.6 s
+[22:32:14] 18 of 18 ok in 180 s: /Users/flo/surf-gpu-work/out/0102-closeout-crest7/results.json

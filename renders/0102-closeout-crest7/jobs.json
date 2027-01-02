@@ -1,0 +1,305 @@
+{
+ "note": "Closeout: veil's crest that keeps away from lips, in motion",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "keep": true,
+   "name": "auto-translate-536a15e8f762"
+  },
+  {
+   "type": "translate",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "keep": true,
+   "name": "auto-translate-569f830789c1"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "clock": "2026-12-31T09:00",
+   "route": "arrifana?h=9&life=1&eye=front",
+   "at": 0.4,
+   "name": "arr9-before",
+   "out": "before/arr9.png",
+   "film": {
+    "frames": 38,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "clock": "2026-12-31T09:00",
+   "route": "arrifana?h=9&life=1&eye=front",
+   "at": 0.4,
+   "name": "arr9-crest",
+   "out": "crest/arr9.png",
+   "film": {
+    "frames": 38,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "clock": "2027-01-01T10:00",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": 0.7,
+   "name": "meia-before",
+   "out": "before/meia.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "clock": "2027-01-01T10:00",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": 0.7,
+   "name": "meia-crest",
+   "out": "crest/meia.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "clock": "2027-01-01T10:00",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "at": 1.7,
+   "name": "luz-before",
+   "out": "before/luz.png",
+   "film": {
+    "frames": 26,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "clock": "2027-01-01T10:00",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "at": 1.7,
+   "name": "luz-crest",
+   "out": "crest/luz.png",
+   "film": {
+    "frames": 26,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "clock": "2027-01-01T12:00",
+   "route": "praia-da-rocha?h=12&life=2&eye=front&fix=22,10,1,324.6,.8915",
+   "at": 0.7,
+   "name": "rocha-before",
+   "out": "before/rocha.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "clock": "2027-01-01T12:00",
+   "route": "praia-da-rocha?h=12&life=2&eye=front&fix=22,10,1,324.6,.8915",
+   "at": 0.7,
+   "name": "rocha-crest",
+   "out": "crest/rocha.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "clock": "2027-01-01T10:00",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "at": 0.7,
+   "name": "porto-before",
+   "out": "before/porto.png",
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "clock": "2027-01-01T10:00",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "at": 0.7,
+   "name": "porto-crest",
+   "out": "crest/porto.png",
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "clock": "2027-01-01T10:00",
+   "route": "salema?h=10&life=1&eye=front",
+   "at": 0.2,
+   "name": "salema-before",
+   "out": "before/salema.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "clock": "2027-01-01T10:00",
+   "route": "salema?h=10&life=1&eye=front",
+   "at": 0.2,
+   "name": "salema-crest",
+   "out": "crest/salema.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "clock": "2027-01-02T16:00",
+   "route": "cabanas-velhas?h=16&life=1&eye=front",
+   "at": 0.4,
+   "name": "cab16-before",
+   "out": "before/cab16.png",
+   "film": {
+    "frames": 38,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "clock": "2027-01-02T16:00",
+   "route": "cabanas-velhas?h=16&life=1&eye=front",
+   "at": 0.4,
+   "name": "cab16-crest",
+   "out": "crest/cab16.png",
+   "film": {
+    "frames": 38,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "clock": "2026-12-31T11:00",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "name": "cordoama-before",
+   "out": "before/cordoama.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "clock": "2026-12-31T11:00",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "name": "cordoama-crest",
+   "out": "crest/cordoama.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  }
+ ]
+}
