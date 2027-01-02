@@ -1595,7 +1595,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       a=w.x*a+w.y*A; b=w.x*b+w.y*B; c=w.x*c+w.y*E;
       float H=max(.1,b.y), t=b.x+.05*uneven1(x,.95*H,31.*form.w,columnX(float(at.x)+1.,${lipColumns.toFixed(1)})-x), weight=clamp(a.w,0.,1.), lean=sqrt(1.+min(slope*slope,2.));
       float grown=smoothstep(0.,.55,weight), age=-3.+(min(t,2.5)+3.)*grown;
-      float on=smoothstep(0.,.3,weight)*ease5(-2.2,-.9,t)*(1.-ease5(1.9,2.7,t));
+      float on=smoothstep(0.,.3,weight)*ease5(-2.2,-.9,t)*(1.-ease5(2.4,3.2,t));
       // What the wave loses after the lip has left is in the outline.
       float tall=a.x-c.x, D=max(.1,mix(tall,max(tall,H),smoothstep(.2,1.,t)));
       gl_FragColor=at.y==0 ? vec4(c.x+D,a.y,a.z,on) : at.y==1 ? vec4(age,D,max(.25,min(b.z,1.)),form.w) : at.y==2 ? vec4(c.x,c.y,lean,step(1.e-5,on)) : at.y==3 ? vec4(t,H,weight,slope)
@@ -1995,10 +1995,10 @@ void main() {
   crest.y=incidence.y>.38 ? -rolled : crest.y*(.18+.82*compression(dz.z));
   sourceFoam=max(smoothstep(.04,.55,max(abs(crest.y),crest.z)),spilled.z);
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
-  // Where the swept surface lies on the sea, it is the one that shows: a little nearer in depth.
+  // Where the swept surface lies on the sea, it is the one that shows: 2 to 4 cm nearer in depth.
   if(own){
     vec3 sight=cameraPosition-world;
-    vec4 nearer=projectionMatrix*viewMatrix*vec4(world+(1.-on)*(.002+.03/max(.5,length(sight)))*sight,1.);
+    vec4 nearer=projectionMatrix*viewMatrix*vec4(world+(1.-on)*(.02+.02*smoothstep(10.,60.,length(sight)))*normalize(sight),1.);
     gl_Position.z=nearer.z/nearer.w*gl_Position.w;
   }
 }`;
