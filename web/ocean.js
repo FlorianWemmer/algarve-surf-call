@@ -6849,12 +6849,24 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec4 gullies=texture2D(rockSlope,q*wide+.21,soft), ribs=texture2D(rockSlope,q*narrow+.57,soft);
         vec2 down=7.5*wide*(.38*gullies.xy+.62*gullies.zw)+2.4*narrow*(.55*ribs.xy+.45*ribs.zw)+fine*.10*vec2(.30,.22)*texture2D(rockSlope,q*vec2(.30,.22)+.11,soft).xy;
         vec2 along=.95*layer*texture2D(rockSlope,bedding*layer+.33,soft).xy+fine*.24*sheet*texture2D(rockSlope,bedding*sheet+.77,soft).xy;
+        // Softer beds recede under a hard lip. Bend the bedding over tens of
+        // metres and break it at gullies so the seams end within the face.
+        float fold=.14*bedding.x+.32*sin(.27*bedding.y);
+        float horizon=bedding.y+.64*sin(fold)+.8*(gully.r-.5)+.28*(rib.b-.5)+.09*fine*(chip.g-.5);
+        float rate=1.04+.46*slaty, phase=rate*horizon+.69*sin(.64*horizon);
+        float seam=sin(phase), strength=(.15+.85*smoothstep(.28,.65,thick.b))*(1.-.68*soft/1.5);
+        float recess=exp(-10.*seam*seam)*strength;
+        float rim=sin(phase-.49), lip=exp(-6.*rim*rim)*strength;
+        // Derivative of the recessed profile along the dip, with a smaller
+        // component across the slope from the broad fold.
+        float edge=(3.8*seam*recess*cos(phase)-.84*rim*lip*cos(phase-.49))*(rate+.44*cos(.64*horizon));
+        along+=edge*vec2(.0896*cos(fold),1.);
         down+=vec2(along.x*c-along.y*s,along.x*s+along.y*c);
         tilt+=share*vec2(down.x*aside.x,down.y+down.x*aside.y);
         float cut=.62*gully.b+.38*gully.r, face=.55*rib.r+.45*rib.b;
         return share*vec4(7.5*cut+2.4*face+.95*thick.r+fine*(.24*thin.r+.10*chip.r),
                     smoothstep(.24,.56,cut)*.55+smoothstep(.22,.58,face)*.45,
-                    .5*thick.b+.3*thin.b+.2*thick.r,
+                    .5*thick.b+.3*thin.b+.2*thick.r-.38*recess+.17*lip,
                     mix(mix(.72,1.,smoothstep(.1,.7,.5*thick.g+.3*thin.g+.2*gully.g)),min(1.,.42*thick.g+.34*thin.g+.34*chip.g),.3+.7*slaty));
       }
       ${swashLayer}
@@ -7101,7 +7113,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         #endif
         vec3 mineral=vec3(1.);
         if(exposure>.001){
-          vec2 axis=bed.zx+vec2(.27,-.27)*bed.xz;
+          // Vary the scan coordinates independently of the bedding to
+          // interrupt repeated vertical cracks on long stretches of wall.
+          vec2 axis=bed.zx+vec2(.27,-.27)*bed.xz+4.2*(macro.rb-.5)+.65*(ledge.br-.5);
           float layer=bed.y+dot(bed.xz,vec2(.09,.035)+schist*vec2(.75,-.52));
           layer+=1.6*(macro.g-.5)+.48*(ledge.g-.5)+.13*(chips.g-.5);
           vec2 a=vec2(axis.x,layer)/vec2(13.,9.), b=vec2(axis.y,layer)/vec2(13.,9.);
@@ -7114,7 +7128,12 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           mineral=mix(vec3(.87,.755,.565),vec3(.36,.355,.345),schist);
           mineral=mix(mineral,vec3(.64,.345,.22),redbed);
           mineral*=clamp(.98+2.65*(value-.405),.17,1.48)*(.79+.36*ledge.g+.17*(grit.r-.5));
-          mineral*=mix(.72,1.12,crag.y)*(1.-.26*cleft-.19*fissure)*(1.-.35*wet);
+          // Carry the modelled beds through the scan blend. Iron stains
+          // show in the limestone, whereas slate stays cool in the shade.
+          float worn=smoothstep(.23,.70,crag.z);
+          vec3 oxide=mix(vec3(1.03,.865,.74),vec3(.96,.99,1.05),schist);
+          mineral*=mix(vec3(1.),oxide,smoothstep(.42,.79,.6*macro.b+.4*crag.w));
+          mineral*=mix(.68,1.14,crag.y)*mix(.68,1.15,worn)*(1.-.26*cleft-.19*fissure)*(1.-.35*wet);
           vec2 na=texture2D(cliffNormal,a).xy*2.-1., nb=texture2D(cliffNormal,b).xy*2.-1.;
           vec3 bump=mix(vec3(nb,0.),vec3(0.,na.y,na.x),wx);
           n=normalize(n+exposure*1.35*(bump-dot(n,bump)*n));
@@ -9610,6 +9629,23 @@ function directLight(T,altitude,diffuse) {
   return T.MathUtils.smoothstep(altitude,0,5)*(diffuse ? .12 : 1);
 }
 
+// Stitch vertical strips to the actual regional mesh edges. Only the
+// dense central part of the map can resolve individual stands of trees.
+function ridgeStrips(T,map,reach) {
+  const {widthSegments:nx,heightSegments:nz}=map.parameters, ground=map.attributes.position;
+  const positions=[],indices=[],stride=2*(2*reach+1);
+  for(let j=-reach;j<=reach;j++) for(let i=-reach;i<=reach;i++) {
+    const k=(j+nz/2)*(nx+1)+i+nx/2, a=positions.length/3;
+    for(const h of [0,1]) positions.push(ground.getX(k),h,ground.getZ(k));
+    if(i<reach) indices.push(a,a+2,a+3,a,a+3,a+1);
+    if(j<reach) indices.push(a,a+stride,a+stride+1,a,a+stride+1,a+1);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  g.setIndex(indices);
+  return g;
+}
+
 // The regional map with its sea stacks. Meshes in km, views and markers in metres, x east, z south.
 function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
   const point = new T.Vector3();
@@ -9877,11 +9913,25 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
     }
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
+  // Both meshes must agree at every vertex through pan and zoom.
+  const regionalVertex=patch+`
+    uniform sampler2D heights;
+    uniform vec2 centre;
+    uniform float detail;
+    vec2 regionalPoint(vec2 flatPoint) {
+      vec2 a=flatPoint/halfSpan;
+      return mix(flatPoint,middle+a*(2.8+max(vec2(0.),halfSpan-sign(a)*middle-2.8)*a*a),morph);
+    }
+    float regionalHeight(vec2 p,vec2 st) {
+      vec3 bath=sampleBed(p,detail);
+      return mix(texture2D(heights,st).r*1.02,max(0.,bath.x*.001),bath.y)*mix(3.,1.,max(morph,detail));
+    }
+  `;
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
     uniforms:{ ...motion,sidePass,train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,stackWash,stackSun,schistBounds:{value:new T.Vector4()},zavialFrames:{value:[new T.Vector4(),new T.Vector4()]},sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,photoFrame, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
-    vertexShader:patch+`uniform sampler2D heights; uniform vec2 centre;
+    vertexShader:regionalVertex+`
       uniform vec4 trainAxis,trainStart,train;
       uniform vec2 trainArc[17];
       uniform vec4 shelf[17],crossing;
@@ -9890,13 +9940,11 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
       ${setShader}
       varying vec4 waveCoord;
       varying vec2 section;
-      uniform float detail;
       varying vec3 world;
       varying vec2 st;
       void main(){
         vec3 p=position;
-        vec2 a=p.xz/halfSpan;
-        p.xz=mix(p.xz,middle+a*(2.8+max(vec2(0.),halfSpan-sign(a)*middle-2.8)*a*a),morph);
+        p.xz=regionalPoint(p.xz);
         st=.5+vec2(1.,-1.)*p.xz/(2.*halfSpan);
         waveCoord=vec4(0.);
         section=vec2(0.);
@@ -9928,8 +9976,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
           float group=groupHeight(time,train.z,interval,lull,.94+.06*cos(.72*phase+x*.037))*crestRise(x,phase,0.);
           waveCoord=vec4(phase,side,amplitude,group);
         }
-        vec3 bath=sampleBed(p.xz,detail);
-        p.y=mix(texture2D(heights,st).r*1.02,max(0.,bath.x*.001),bath.y)*mix(3.,1.,max(morph,detail));
+        p.y=regionalHeight(p.xz,st);
         float aerial=detail*smoothstep(120.,450.,cameraPosition.y);
         p.y-=(1.-aerial)*detail*.008*(1.-smoothstep(.0,.012,p.y));
         world=(modelMatrix*vec4(p,1.)).xyz;
@@ -10110,8 +10157,8 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
             float thick=smoothstep(-.16,.12,.62*clump.r+.45*bush.g-.75*fold+.35*(texture2D(grain,hill*.09).g-.5)+.15-.30*smoothstep(.35,.8,steep));
             vec3 broad=max(vec3(.10),mix(c,vec3(dot(c,vec3(.33))),.25));
             float tone=clamp(dot(broad,vec3(.3,.59,.11)),.20,.42);
-            vec3 ground=mix(vec3(.452,.405,.357),vec3(.37,.355,.345),smoothstep(.30,.75,steep))*(.72+.75*tone);
-            vec3 scrubby=mix(vec3(.173,.170,.166),vec3(.242,.237,.232),smoothstep(-.10,.22,bush.b));
+            vec3 ground=mix(vec3(.472,.408,.313),vec3(.37,.355,.326),smoothstep(.30,.75,steep))*(.72+.75*tone);
+            vec3 scrubby=mix(vec3(.152,.176,.116),vec3(.287,.278,.186),smoothstep(-.10,.22,bush.b));
             vec3 land=mix(ground,scrubby,thick)*(1.+.55*bush.r+.34*clump.g);
             vec2 sun=stackSun.xz/max(.05,length(stackSun.xz));
             float relief=texture2D(grain,(hill+.0045*sun)*1.15).g-texture2D(grain,(hill-.0045*sun)*1.15).g;
@@ -10133,6 +10180,51 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
       }`
   }));
   terrain.position.set(origin.x,0,origin.y);
+  const ridges=new T.Mesh(ridgeStrips(T,map,65),new T.ShaderMaterial({
+    uniforms:terrain.material.uniforms,side:T.DoubleSide,alphaToCoverage:true,
+    vertexShader:regionalVertex+`
+      varying vec3 world,site;
+      void main(){
+        vec2 p=regionalPoint(position.xz);
+        float bed=regionalHeight(p,.5+vec2(1.,-1.)*p/(2.*halfSpan));
+        float h=mix(-.001,.012,position.y);
+        site=vec3(p,h*1000.);
+        world=(modelMatrix*vec4(p.x,bed+h,p.y,1.)).xyz;
+        gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
+      }`,fragmentShader:uplandAir+`
+      uniform float detail,opacityScale;
+      uniform vec2 centre;
+      uniform vec3 stackSun;
+      uniform sampler2D grain;
+      varying vec3 world,site;
+      void main(){
+        vec2 d=abs(site.xy-centre);
+        float range=length(world-cameraPosition);
+        float fade=detail*opacityScale*smoothstep(.80,.97,max(d.x,d.y))*smoothstep(130.,410.,range)
+                  *smoothstep(10.,24.,world.y-site.z)*(1.-smoothstep(3100.,4900.,range))
+                  *(1.-smoothstep(70.,240.,abs(cameraPosition.y)));
+        // Patterns stay in map coordinates as the grid refocuses. Broad
+        // clearings break up stands, with smaller crowns along their edges.
+        vec3 field=texture2D(grain,site.xy*.037).rgb;
+        vec3 crown=texture2D(grain,site.xy*.56).rgb;
+        vec3 tips=texture2D(grain,site.xy*1.92).rgb;
+        float stand=smoothstep(.25,.77,.73*field.r+.27*field.g);
+        float top=.85+stand*(1.7+5.1*crown.r)+1.7*(tips.g-.5);
+        float edge=top-site.z;
+        // Grazing strips span many metres in one pixel. Bound the filter
+        // width so an edge-on stand never paints the full strip height.
+        float alpha=fade*smoothstep(.08,.32,stand)*clamp(.5+edge/clamp(fwidth(edge),.35,2.4),0.,1.);
+        if(alpha<.08) discard;
+        float high=clamp(site.z/max(.1,top),0.,1.);
+        vec3 leaf=mix(vec3(.14,.18,.098),vec3(.29,.285,.162),field.b);
+        leaf*=.47+.36*high+.32*crown.g+.22*(tips.r-.5);
+        leaf*=daylight(vec3(.69,.74,.80)*sceneTint[6],vec3(.92,.82,.62),max(0.,stackSun.y),.7,.12,stackSun.y);
+        gl_FragColor=vec4(hillAir(leaf,world,1.),alpha);
+      }`
+  }));
+  ridges.frustumCulled=false;
+  ridges.layers.set(1);
+  terrain.add(ridges);
   region.add(terrain);
   terrain.renderOrder = 2;
   terrain.material.transparent = true;
@@ -10278,7 +10370,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
   }
 
   return {
-    detail,update,region,opacityScale,altitude,fetchLand,
+    detail,update,region,ridges,opacityScale,altitude,fetchLand,
     blendUplands(ms,instant) {
       if (!inland.value || inlandFrame.value.z===1) return false;
       inlandFrame.value.z=instant ? 1 : T.MathUtils.smoothstep(ms-loadedAt,0,220);
@@ -11438,6 +11530,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       if(near>0) coast.userData.approach?.(camera.position);
       camera.lookAt(focus.x,floor,focus.z);
       if (take) aimAt(take);
+      overview.ridges.visible=near>0 && camera.position.y<240;
       camera.updateMatrixWorld();
       if (S.overview && !idle) { $('toCoast').hidden=fitted; overview.draw(w,h,view.r); }
       if (S.overview ? !idle : swellMap.on) overview.swell(w,h,view,S.overview,moving);

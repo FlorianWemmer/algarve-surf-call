@@ -64,6 +64,27 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   assert.ok(sample(true).every((v,i)=>i%4!==3 || v<1.1));
 }
 
+// The canopy follows the grid edges, including at the corners of the
+// cropped area. No diagonal may span a hollow between adjacent hills.
+{
+  const map={parameters:{widthSegments:8,heightSegments:6},
+    attributes:{position:{getX:k=>k%9-4,getZ:k=>Math.floor(k/9)-3}}};
+  const T={BufferGeometry:class {
+    setAttribute(name,value){this[name]=value;}
+    setIndex(indices){this.indices=indices;}
+  },Float32BufferAttribute:Float32Array};
+  const {position,indices}=page.ridgeStrips(T,map,2);
+  assert.equal(position.length,5*5*6);
+  assert.equal(indices.length,2*5*4*6);
+  for(let i=0;i<indices.length;i+=3) {
+    const tri=indices.slice(i,i+3).map(k=>position.slice(3*k,3*k+3));
+    const spans=[0,1,2].map(j=>Math.max(...tri.map(p=>p[j]))-Math.min(...tri.map(p=>p[j])));
+    assert.equal(spans[1],1);
+    assert.equal(spans[0]+spans[2],1);
+    assert.ok(tri.every(([x,y,z])=>Math.abs(x)<=2 && Math.abs(z)<=2));
+  }
+}
+
 // The film of the coast (web/cinema.js)
 {
   const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'), ids=Object.keys(JSON.parse(read('data/geo/bays.json')));
