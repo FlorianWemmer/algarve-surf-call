@@ -1,0 +1,56 @@
+[21:45:39] 13 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-longest3
+[21:45:39] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:45:39] start auto-translate-0102-camera-bench-b (translate 3231c1a2783b)
+[21:45:40] build 3231c1a2783b (origin/gpu/0102-camera-bench-b): page
+[21:45:41] auto-translate-0102-camera-bench-b: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:45:41] start a-arrifana (render 3231c1a2783b)
+[21:45:41] start b-arrifana (render 3231c1a2783b)
+[21:45:41] start a-arrifana-point (render 3231c1a2783b)
+[21:45:41] start b-arrifana-point (render 3231c1a2783b)
+[21:45:41] start a-castelejo (render 3231c1a2783b)
+[21:45:51] not yet: a-castelejo lacks a shader of the guess, taken again
+[21:45:51] not yet: b-arrifana lacks a shader of the guess, taken again
+[21:45:52] not yet: b-arrifana-point lacks a shader of the guess, taken again
+[21:45:52] auto-translate-0102-camera-bench-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:45:52] start b-arrifana-point (render 3231c1a2783b)
+[21:45:52] start b-arrifana (render 3231c1a2783b)
+[21:45:52] start a-castelejo (render 3231c1a2783b)
+[21:45:52] not yet: a-arrifana-point lacks a shader of the guess, taken again
+[21:45:52] start a-arrifana-point (render 3231c1a2783b)
+[21:45:53] not yet: a-arrifana lacks a shader of the guess, taken again
+[21:45:53] start a-arrifana (render 3231c1a2783b)
+[21:46:05] done auto-translate-0102-camera-bench-b 25s (1/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:46:07] taken a-arrifana-point 14.7s, counts when the translation has its 49 programs
+[21:46:07] done a-arrifana-point 14.7s (2/13)
+[21:46:07] 3231c1a2783b: 1 pictures of the guess count
+[21:46:07] start b-castelejo (render 3231c1a2783b)
+[21:46:12] taken a-castelejo 20.4s, counts when the translation has its 49 programs
+[21:46:12] done a-castelejo 20.4s (3/13)
+[21:46:12] 3231c1a2783b: 1 pictures of the guess count
+[21:46:12] start a-tonel (render 3231c1a2783b)
+[21:46:12] taken b-arrifana-point 20.5s, counts when the translation has its 49 programs
+[21:46:12] done b-arrifana-point 20.5s (4/13)
+[21:46:12] 3231c1a2783b: 1 pictures of the guess count
+[21:46:12] start b-tonel (render 3231c1a2783b)
+[21:46:13] taken a-arrifana 19.8s, counts when the translation has its 49 programs
+[21:46:13] done a-arrifana 19.8s (5/13)
+[21:46:13] 3231c1a2783b: 1 pictures of the guess count
+[21:46:13] start a-zavial-point (render 3231c1a2783b)
+[21:46:15] taken b-arrifana 22.5s, counts when the translation has its 49 programs
+[21:46:15] done b-arrifana 22.5s (6/13)
+[21:46:15] 3231c1a2783b: 1 pictures of the guess count
+[21:46:15] start b-zavial-point (render 3231c1a2783b)
+[21:46:16] done b-castelejo 8.9s (7/13)
+[21:46:16] start a-amado (render 3231c1a2783b)
+[21:47:09] done b-tonel 56.6s (8/13)
+[21:47:09] start b-amado (render 3231c1a2783b)
+[21:47:11] done a-zavial-point 58.4s (9/13)
+[21:47:12] done a-tonel 59.2s (10/13)
+[21:47:16] done b-zavial-point 61.7s (11/13)
+[21:47:24] done a-amado 68.2s (12/13)
+[21:47:41] done b-amado 31.6s (13/13)
+[21:47:48] metrics.js: 12 pictures in 4.41 s: /Users/flo/surf-gpu-work/out/0102-camera-longest3/metrics.json
+[21:48:02] sheet.js: sheets in 12.5 s
+[21:48:02] films: every tenth frame kept, 36 removed
+[21:48:03] cleaned: 3 old profiles and warm caches
+[21:48:03] 13 of 13 ok in 144 s: /Users/flo/surf-gpu-work/out/0102-camera-longest3/results.json
