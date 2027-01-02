@@ -3342,7 +3342,7 @@ function finish(T,renderer,fine) {
       const shot=take?.shot, held=!!shot && shot===filmed.shot;
       if (held || shot?.ride && shot.ride===filmed.shot?.ride) facing=filmed.facing;
       filmed={shot,facing};
-      develop.uniforms.facing.value=facing*grade;
+      develop.uniforms.facing.value=facing*grade*(S.trial===404 ? 0 : S.trial===412 ? .5 : 1);
       develop.uniforms.flare.value=.006*flare*grade;
       develop.uniforms.seed.value=(develop.uniforms.seed.value+1)%64;
       develop.uniforms.vivid.value=.95*(.97-.04*low-.10*cloud-.35*facing);
@@ -4020,6 +4020,7 @@ float focusing(vec2 src,vec3 sun,float height){
 #endif
 uniform vec4 bedFrame;
 uniform float lateral;
+uniform float trial;
 uniform float tide;
 float wallHides(float below,float away){
   away+=.5;
@@ -4614,6 +4615,7 @@ void main(){
   float pixel=max(sqrt(length(filmX)*length(filmY)),.125*max(length(filmX),length(filmY)));
   float cap=texture2D(rockBed,uv).r*5.1-3.1;
   float gate=smoothstep(.1,.65,face), size=smoothstep(.35,2.4,H), shoal=0.;
+  vec4 probed=vec4(0.);
   float eddy=.7, curls=.5, cover=0.;
   vec3 bubblesRGB=.95*foamLight(rippleBase,sunDir,directSun,foamSun(directSun,shade,0.),1.-hidden);
   float drawnUp=0.;
@@ -4767,13 +4769,27 @@ void main(){
       open*=1.-.4*(1.-smoothstep(.30,.70,h0))*smoothstep(0.,.2,billowed);
     }
 #endif
+    float lumpy=open;
+#ifndef JET
+    if(trial==408.) open=mix(open,1.,max(.9*landing,proud)); else
+#endif
     open=mix(open,1.,max(.9*landing,proud))*(1.-hidden*(1.-proud));
+#ifndef JET
+    if(trial==401.) open=1.;
+#endif
 #ifdef JET
     float litFoam=foamSun(directSun,shade,1.-smoothstep(.35,.98,jetWater.w))*mix(1.,.55,smoothstep(.35,.70,jetWater.w));
 #else
     float litFoam=foamSun(directSun,shade,proud);
 #endif
     bubblesRGB=foamLight(foamN,sunDir,directSun,litFoam,open)*(.90+.10*f.grain)*(1.-rolls*(1.-domes)*vec3(.19,.17,.14));
+#ifndef JET
+    if(trial==402.) bubblesRGB=foamLight(foamN,sunDir,directSun,litFoam,open)*(.90+.10*f.grain);
+    if(trial==405.) bubblesRGB=foamLight(foamN,sunDir,directSun,directSun,open)*(.90+.10*f.grain)*(1.-rolls*(1.-domes)*vec3(.19,.17,.14));
+    if(trial==403.) bubblesRGB*=mix(.43,.71,.5+.5*foamN.y)/mix(.43,.71,smoothstep(-.3,1.,dot(foamN,normalize(sunDir+vec3(0.,1.2,0.)))));
+    vec4 probeA=vec4(open,lumpy,rolls*(1.-domes),1.), probeB=vec4(.5+.5*dot(foamN,sunDir),smoothstep(-.3,1.,dot(foamN,normalize(sunDir+vec3(0.,1.2,0.)))),.5+.5*foamN.y,1.), probeC=vec4(hidden,shade,luma(bubblesRGB),1.);
+    probed=trial==410. ? probeA : trial==411. ? probeB : trial==413. ? probeC : vec4(0.);
+#endif
 #ifdef JET
     bubblesRGB*=.7+.4*smoothstep(.2,.8,jetClumps);
     float frothThrough=1./(1.+jetWater.z*(.3+1.4*f.lump)*(.6+.8*jetClumps)/.02);
@@ -4884,6 +4900,15 @@ void main(){
   // At the horizon the middle of a pixel can lie past the edge of the sea. Its place comes out far too distant or behind the camera.
   float inFront=dot(cameraPosition-world,vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
   if(inFront<0. || inFront>5.e4) gl_FragColor=vec4(farLight(inFront<0. ? v : -v)*sceneTint[0],1.);
+  if(trial==410. || trial==411. || trial==413.) gl_FragColor=vec4(probed.rgb*step(.3,cover),1.);
+  if(trial==300.){
+    float part=follows.y<.02 ? 0. : tube.w>=0. ? 1. : swellNormal.y<0. ? 2. : 3.;
+    gl_FragColor=vec4((part+.5)/8.,cover,fract(follows.z/8.),1.);
+  }
+  if(trial==303.) gl_FragColor=vec4(fresnel,tube.y,lipThin,1.);
+  if(trial==304.) gl_FragColor=vec4(clamp(vec3(luma(inner*inner),luma(bounce*bounce),tube.x),0.,1.),1.);
+  if(trial==301.) gl_FragColor=vec4(fract(world/8.),1.);
+  if(trial==302.) gl_FragColor=vec4(vec3(fract(gl_FragCoord.x/256.)),1.);
 #endif
 }`;
 
@@ -9987,7 +10012,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const localTint=hourLight(T,40,true,1);
   const mapTint=hourLight(T,40,true,1);
   const edgeProfile=profileTexture(1);
-  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},heapTile:{value:tiles.heap},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rockMap()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {trial:{value:S.trial ?? 0},...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},heapTile:{value:tiles.heap},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rockMap()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
                     excursion:{value:0},alongshore:{value:0}};
   uniforms.lateral={value:0};
@@ -10903,12 +10928,13 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     if (!renderer.behind && (dirty || ms-previous >= (idle ? 64 : flight ? 10.5 : tempo.beat))) {
       if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);
       // The first wave breaks when the picture has faded in.
+      if (!open && S.life && !life_) opens=lifeWave(opens);
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       animate(dt);
-      const take=cinema.on ? cinema.step(dt) : null;
+      const take=cinema.on ? cinema.step(dt) : S.life?.eye ? lifeTake() : null;
       if (take) view=seenBy(take);
-      tuneResolution(ms-previous,take?.shot);
+      if (!S.held) tuneResolution(ms-previous,take?.shot);
       previous = ms;
       dirty = false;
       renderer.scope('camera');
@@ -11298,8 +11324,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       shots.set(key,shot={look:found.look,...found.shot});
     }
     const x=shot.x+lateral, z=shot.z+29-offset, c=Math.cos(bearing), s=Math.sin(bearing);
-    return {x:place.x+c*x-s*z,z:place.z+s*x+c*z,r:Math.hypot(shot.axis,shot.height),yaw:shot.look.turn-bearing,
-            pitch:Math.atan2(shot.height,shot.axis),shift:S.mode==='still' ? shot.shift : .5,key,home:true};
+    return {x:place.x+c*x-s*z,z:place.z+s*x+c*z,r:Math.hypot(shot.axis,shot.height)*(S.pose?.[1] ?? 1),yaw:shot.look.turn-bearing,
+            pitch:S.pose?.[0] ?? Math.atan2(shot.height,shot.axis),shift:S.mode==='still' ? shot.shift : .5,key,home:true};
   }
   $('toCoast').onclick = () => { if (S.overview) resetCamera(); else showRegion(); };
   function resetCamera() {
@@ -11337,6 +11363,62 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const at={x:beach.x+c*x-s*z,z:beach.z+s*x+c*z}, run=Math.max(.5,flat*reach), up=eye[1]-Math.max(0,floorAt(at.x,at.z));
     return {...at,r:Math.max(2,Math.hypot(run,up)),yaw:Math.atan2(-d[0],-d[2])-bearing,pitch:clamp(Math.atan2(up,run),0,Math.PI/2-.001),shift:.5};
   }
+  // Measurement only, never for main: log=1 tells per picture of the film where the camera is and what it sees, survey=N the rides of N rounds.
+  const filmWord=name=>new URLSearchParams(location.hash.split('?')[1]).get(name), notes={frames:[],sets:[]};
+  const r2=v=>v==null ? null : Math.round(100*v)/100;
+  function filmNote() {
+    if (!filmWord('log')) return;
+    camera.updateMatrixWorld(true);
+    const f=cinema.last, m=camera.matrixWorldInverse.elements, e=camera.position;
+    if (!f) return;
+    const see=p=>{ const q=new T.Vector3(...p).applyMatrix4(camera.matrixWorldInverse), d=-q.z; if (d<camera.near) return null; q.applyMatrix4(camera.projectionMatrix); return [q.x,q.y,d]; };
+    const inside=q=>q && Math.abs(q[0])<1 && Math.abs(q[1])<1;
+    const s=f.surfer, out={n:f.name,t:r2(f.t),c:r2(uniforms.clock.value),u:r2(f.u),e:e.toArray().map(r2),l:f.look.map(r2),w:r2(f.water),h:r2(f.hidden),fov:r2(camera.fov),tilt:r2(Math.atan2(m[4],m[5])*180/Math.PI),pitch:r2(Math.asin(Math.max(-1,Math.min(1,-m[6])))*180/Math.PI)};
+    if (s?.on && s.y!=null) {
+      const body=[[0,.1,0],[0,.5*s.stands+.3,0],[0,1.45*s.stands+.35,0]].map(a=>see(s.on(...a)));
+      out.body=body.map(q=>+!!inside(q)).join(''); out.at=body[1]?.map(r2);
+      // the board's outline on the picture, as a share of it
+      const B=boardKinds[f.who?.kind] ?? {long:1,wide:1}, poly=[];
+      for (let i=0;i<24;i++) { const a=i/24*2*Math.PI, z=.92*B.long*Math.cos(a), x=.25*B.wide*Math.sin(a)*Math.sqrt(Math.abs(Math.sin(a)))**.5; poly.push(s.on(x,.05,z)); }
+      const V=poly.map(p=>new T.Vector3(...p).applyMatrix4(camera.matrixWorldInverse)), cut=[];
+      V.forEach((a,i)=>{ const b=V[(i+1)%24], n=-.1; if (a.z<n) cut.push(a.clone()); if ((a.z<n)!==(b.z<n)) cut.push(a.clone().lerp(b,(n-a.z)/(b.z-a.z))); });
+      let P=cut.map(v=>{ v.applyMatrix4(camera.projectionMatrix); return [v.x,v.y]; });
+      for (const [k,sign] of [[0,1],[0,-1],[1,1],[1,-1]]) { const o=[]; P.forEach((a,i)=>{ const b=P[(i+1)%P.length], A=sign*a[k]<=1, C=sign*b[k]<=1; if (A) o.push(a); if (A!==C) { const t=(sign-a[k])/(b[k]-a[k]); o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]); } }); P=o; }
+      out.board=r2(100*Math.abs(P.reduce((sum,a,i)=>{ const b=P[(i+1)%P.length]; return sum+a[0]*b[1]-b[0]*a[1]; },0))/2/4);
+      const lips=[]; for (let g=-3;g<=14;g+=1) { const l=throwAt(s.x-s.way*g,f.wave,uniforms.clock.value); if (l && l.w>.4 && l.t>.26 && l.t<1.4) { const q=see([s.x-s.way*g,1.4,s.z]); lips.push([g,r2(l.t),+!!inside(q)]); } }
+      out.lips=lips;
+    }
+    else if (f.wave!=null) { const lips=[]; for (let x=-9;x<=9;x+=1.5) { const X=f.look[0]+x, l=throwAt(X,f.wave,uniforms.clock.value); if (l && l.w>.4 && l.t>.26 && l.t<1.4) { const q=see([X,.5*l.H,riderZ(uniforms,X,-crestAt(X,uniforms.clock.value,f.wave).d)+.8]); lips.push([x,r2(l.t),+!!inside(q)]); } } out.lips=lips; }
+    // everybody else: how many in the picture, sizes from .5 % of its height on, and the nearest of them
+    let near=99, seen=0, big=0; for (const p of lineup.people ?? []) if (!p.ashore) { const z=riderZ(uniforms,p.x,p.z); if (s && Math.hypot(p.x-s.x,z-s.z)<1.2) continue; const d=Math.hypot(p.x-e.x,z-e.z); if (d<near) near=d; const q=see([p.x,.5,z]); if (inside(q)) { seen++; if (.9/q[2]/Math.tan(camera.fov*Math.PI/360)>.02) big++; } }
+    Object.assign(out,{near:r2(near),seen,big});
+    // the largest breaking wave in the picture as a share of its height (any, and with the lip in the air), and a breaking crest within 3 m of a low camera
+    { const now=uniforms.clock.value, period=2*Math.PI/uniforms.omega.value, W=Math.floor((now-2)/period); let brk=0, lipped=0, hit=0;
+      for (let n=W-2;n<=W+1;n++) { const throwing=throwsAt(uniforms,n);
+        for (let x=-90;x<=90;x+=3) { const c=crestAt(x,now,n); if (!(c.steep>.5)) continue;
+          const l=throwing ? throwAt(x,n,now) : null, air=!!(l && l.w>.4 && l.t>.26 && l.t<1.4), z=riderZ(uniforms,x,-c.d);
+          if (e.y<4 && Math.hypot(x-e.x,z-e.z)<3 && (air || c.white>.3)) hit=1;
+          if (!air && !(c.white>=.5 && crestAt(x,now-3,n).white<.5)) continue;
+          if (e.y-.5*c.steep+.7*(e.z-z)<0) continue;
+          const foot=see([x,0,z+1.5*c.steep]), top=see([x,c.steep,z]), mid=see([x,.5*c.steep,z+.7*c.steep]); if (!foot || !top || !inside(mid)) continue;
+          const size=50*Math.abs(top[1]-foot[1]); brk=Math.max(brk,size); if (air) lipped=Math.max(lipped,size); } }
+      Object.assign(out,{brk:r2(brk),lipped:r2(lipped),hit,set:notes.sets.length}); }
+    notes.frames.push(out);
+    if (notes.frames.length%25===0) console.log('LIPAT '+JSON.stringify(notes));
+  }
+  // What a set has to offer: each ride with the lip behind the rider, and the waves that throw without one.
+  function setNote(name,set) {
+    const all=ridesOf(lineup,20,900), kept=uniforms.clock.value, period=tau1/uniforms.omega.value;
+    const list=all.map(r=>{
+      const {wave,line}=r.turn, hits=[]; let P=null;
+      for (let t=-1;t<r.time+.5;t+=.1) { const s=aboard(r,t); let best=null; for (let g=1;g<=14;g+=.5) { const l=throwAt(s.x-r.way*g,wave,r.pops+t); if (l && l.w>.5 && l.t>.3 && l.t<1.2) { P=l; if (best==null) best=g; } } if (best!=null) hits.push([r2(t),best]); }
+      return {wave,throws:+throwsAt(uniforms,wave),P:r2(P?.P),H:r2(line.height),pops:r2(r.pops),time:r2(r.time),pop:r2(line.pop),end:r.end,way:r.way,kind:r.who.kind,skill:r2(r.who.skill),score:r2(r.score),face:Array.from({length:Math.ceil(r.time/.5)+1},(_,i)=>{ const s=aboard(r,.5*i), c=crestAt(s.x+3*r.way,r.pops+.5*i,wave); return r2(c.steep*(c.white>.5 ? -1 : 1)); }),lip:hits.length/10,first:hits[0],mid:hits[hits.length>>1],last:hits.at(-1)};
+    });
+    const waves=[]; for (let n=Math.ceil(18/period);n*period<900;n++) { let w=0,H=0,c=0; if (throwsAt(uniforms,n)) for (let x=-60;x<=60;x+=4) for (let dt=-10;dt<=6;dt+=.5) { const l=throwAt(x,n,n*period+2+dt); if (l && l.t>.3 && l.t<1.1 && l.w>w) { w=l.w; H=l.H; } } waves.push([n,+throwsAt(uniforms,n),r2(w),r2(H),list.some(r=>r.wave===n) ? 1 : 0]); }
+    uniforms.clock.value=kept;
+    return {name,period:r2(period),face:r2(uniforms.face.value),rides:list,waves};
+  }
+  const tau1=2*Math.PI;
   function aimAt({eye,look,lens,roll,pan,tilt,close,blind}) {
     through(blind);
     camera.position.set(...eye);
@@ -11346,6 +11428,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     if (close) camera.near=.09;
     sky.visible=true;
     camera.updateProjectionMatrix();
+    filmNote();
   }
   function answer([x,z,yaw]) {
     asks.push([x,z,yaw]);
@@ -11415,8 +11498,10 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     announce(name) { const title=$('filmed'); title.textContent=name; title.getAnimations().forEach(a=>{ a.cancel(); a.play(); }); },
     nextWave:()=>nextSet()+setApproach,
     water:waterOver,
+    note(what) { notes.sets.at(-1).plan=what; }, step(x) { (notes.sets.at(-1).asides??=[]).push(x); }, rides2:()=>ridesOf(lineup,20,900),
     // paddle() tells the rides the ground and the peaks of the beach the film has just come to.
     rides() {
+      paddle(lineup); if (filmWord('log') || filmWord('survey')) { notes.sets.push(setNote(beach.spot.id,null)); console.log('LIPAT '+JSON.stringify(notes)); }
       paddle(lineup);
       return ridesOf(lineup,20,900);
     },
@@ -11493,6 +11578,40 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     return lineup.riders.some(r=>!r.wipe && r.t>0 && r.ride-r.t>3 && shoulderOf(r).ahead>.5);
   }
   const riding=({wave,right})=>lineup.riders.find(o=>o.wave===wave && o.right===right);
+  // Measurement only: life=1 puts AT 0 at the moment the lip of the set's biggest wave first leaves the crest (or the crest first
+  // turns white), eye=side|front|above|tube|back films it from there. S.life.x0: where, .way: to the open shoulder.
+  let life_=null;
+  function lifeWave(given) {
+    if (!S.life) return given;
+    const u=uniforms, P=2*Math.PI/u.omega.value, plan=u.setPlan.value, H=u.setHeights.value, all=[];
+    if (plan[20]) for (let i=0;i<10;i++) for (let j=0;j<=plan[2*i+1]-plan[2*i] && j<4;j++) all.push([H[4*i+j],plan[2*i]+j]); else all.push([1,0]);
+    all.sort((a,b)=>b[0]-a[0]);
+    let best=null;
+    for (const [top,n] of all.slice(0,6)) {
+      const throwing=throwsAt(u,n), first={};
+      for (let x=-36;x<=36;x+=2) for (let t=n*P+2-14;t<n*P+2+8;t+=.1) {
+        const l=throwing ? throwAt(x,n,t) : null, c=throwing ? null : crestAt(x,t,n);
+        if (throwing ? l && l.w>.5 && l.t>=.26 && l.t<.6 : c.white>.5 && c.steep>.2) { first[x]={t,H:throwing ? l.H : c.steep,P:l?.P}; break; }
+      }
+      const xs=Object.keys(first).map(Number).sort((a,b)=>a-b); if (!xs.length) continue;
+      // the earliest place not too far from the middle; the shoulder is the side where the break comes later
+      const x0=xs.reduce((a,b)=>first[b].t+.02*Math.abs(b)<first[a].t+.02*Math.abs(a) ? b : a), late=w=>[4,8,12,16].reduce((q,d)=>q+Math.min(4,(first[x0+w*d]?.t ?? first[x0].t+4)-first[x0].t),0);
+      const way=late(1)>=late(-1) ? 1 : -1, score=(throwing ? 3 : 0)+first[x0].H;
+      if (!best || score>best.score) best={score,n,top,x0,way,throwing,t0:first[x0].t,H:first[x0].H,P:first[x0].P,at:first[x0].t-n*P-2,late:[late(1),late(-1)],first:xs.map(x=>[x,+(first[x].t-first[x0].t).toFixed(1)])};
+    }
+    if (!best) { console.warn('LIPAT '+JSON.stringify({life:'none',face:u.face.value})); return given; }
+    life_=best; best.z0=riderZ(u,best.x0,-crestAt(best.x0,best.t0,best.n).d);
+    const sun=u.sunDir?.value;
+    console.warn('LIPAT '+JSON.stringify({...best,face:u.face.value,period:P,sun:sun?.toArray?.(),wind:u.wind.value}));
+    return best.t0+(window.__lipAt ?? 0);
+  }
+  function lifeTake() {
+    const b=life_; if (!b) return null;
+    const t=uniforms.clock.value, z=riderZ(uniforms,b.x0,-crestAt(b.x0,t,b.n).d), H=b.H, w=b.way, x=b.x0;
+    const [eye,look,lens]={side:[[x+w*(5+2.2*H),1.25,z+2+1.4*H],[x-w*1,.5*H,z+.4],46],front:[[x+w*3,1.6,z+9+4*H],[x+w*1,.45*H,z],34],above:[[x+w*3,15+4*H,z+9+3*H],[x+w*3,0,z+2],46],
+      tube:[[x+w*(3.5+1.2*H),.9,z+1.2+.8*H],[x-w*3,.6*H,z+.9],58],back:[[x+w*4,2.5+H,z-9-3*H],[x,.4*H,z],46],beach:[[x+w*6,2.2,b.z0+45],[x,.5*H,z],18]}[S.life.eye];
+    return {eye,look,lens,roll:0,pan:0,tilt:0,close:false,blind:null,shot:null};
+  }
   // The clock time to open on: the best ride, or a throwing lip, in the free part of the picture.
   function bestWave() {
     const {clock,omega,interval,setPlan,setHeights,face}=uniforms, period=2*Math.PI/omega.value, plan=setPlan.value, kept=clock.value;
@@ -11798,11 +11917,11 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         if (length===220 && !fresh && !changed && !flight) afterwards=setTimeout(()=>{
           if (S.overview || flight || beach?.spot!==spot || still && ridden()) return;
           hold(400);
-          opens=uniforms.clock.value=bestWave();
+          opens=uniforms.clock.value=lifeWave(bestWave());
           invalidate();
         },450);
         else {
-          const start=wide || fresh || changed || flight || !ridden() ? bestWave() : uniforms.clock.value;
+          const start=wide || fresh || changed || flight || !ridden() ? lifeWave(bestWave()) : uniforms.clock.value;
           uniforms.clock.value=start;
           if (flight) flight.landing=start;
         }
