@@ -1,0 +1,41 @@
+{
+ "note": "Crater: does the pale band in the tube at Arrifana also show in motion, or only in a still",
+ "jobs": [
+  {
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "hide": "riders,people",
+   "name": "run",
+   "at": 0.9,
+   "out": "tube/run.png",
+   "film": {
+    "frames": 26,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "hide": "riders,people",
+   "name": "late",
+   "at": 1.1,
+   "out": "tube/late.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  }
+ ]
+}
