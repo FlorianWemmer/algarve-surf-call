@@ -1,39 +1,19 @@
 {
- "updated": "2027-01-02T10:58:10Z",
- "disk_free_gb": 109,
+ "updated": "2027-01-02T10:58:45Z",
+ "disk_free_gb": 108,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:58:10Z",
-   "free_gb": 109,
-   "gpu_now": 72,
-   "gpu_10min": 67,
+   "beat": "2027-01-02T10:58:45Z",
+   "free_gb": 108,
+   "gpu_now": 66,
+   "gpu_10min": 68,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-camera-main",
-   "since": "2027-01-02T10:54:49Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-try1",
-   "since": "2027-01-02T10:54:49Z",
-   "stage": "pictures",
-   "done": 69,
-   "total": 69,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-crater-curb",
    "since": "2027-01-02T10:54:53Z",
@@ -45,42 +25,79 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-crater-probe",
-   "since": "2027-01-02T10:57:15Z",
+   "id": "0102-lip-z37",
+   "since": "2027-01-02T10:58:22Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-sand",
+   "since": "2027-01-02T10:58:26Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 9,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
+ "waiting": [],
+ "uploading": [
   {
-   "id": "0102-lip-z37",
-   "kind": "pictures",
-   "total": 8,
-   "pictures": 8,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "id": "0102-sealight-try1",
+   "up": 3,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-sealight-sand",
-   "kind": "pictures",
-   "total": 9,
-   "pictures": 9,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "id": "0102-crater-probe",
+   "up": 0,
+   "parts": 2,
+   "worker": "mac-metal-ae13"
   }
  ],
- "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T10:58:26Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 71,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter apple/metal-3, render mean 15.7 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "0102-crater-probe"
+  },
+  {
+   "at": "2027-01-02T10:58:22Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 213,
+   "ok": 69,
+   "total": 69,
+   "result": "69/69 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "0102-sealight-try1"
+  },
+  {
+   "at": "2027-01-02T10:58:18Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 209,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 54.6 s",
+   "failed": null,
+   "parts": 11,
+   "uploaded": true,
+   "commit": "fa9442bc99e06dfaa3a9dee9498de1206c98dbe9",
+   "id": "0102-camera-main"
+  },
   {
    "at": "2027-01-02T10:57:09Z",
    "worker": "mac-metal-ae13",
@@ -561,45 +578,6 @@
    "uploaded": true,
    "commit": "b9980e0580768adb08553118c84d2062e4d603e1",
    "id": "000-0110-translate-aerial-foot"
-  },
-  {
-   "at": "2027-01-02T01:09:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 52,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 13.8 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "db0ced6be228958e0b052b08521e669042de67ec",
-   "id": "000-0-1-0107-foamlook-lead-partid"
-  },
-  {
-   "at": "2027-01-02T01:08:42Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 37,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 13.6 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "ecb3c0d391709ba2e829435aa95ec0c88884e029",
-   "id": "000-0107-foamlook-lead-partid"
-  },
-  {
-   "at": "2027-01-02T01:07:34Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 58,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "8c2d01bfc19d058480517da392eeca25a46888aa",
-   "id": "000-0-0-010616-xl-foamlook-r2"
   }
  ]
 }

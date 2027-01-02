@@ -2,30 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:58:10Z",
- "free_gb": 109,
- "gpu_now": 72,
- "gpu_10min": 67,
+ "beat": "2027-01-02T10:58:45Z",
+ "free_gb": 108,
+ "gpu_now": 66,
+ "gpu_10min": 68,
  "hold": null,
  "running": [
-  {
-   "id": "0102-camera-main",
-   "since": "2027-01-02T10:54:49Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-try1",
-   "since": "2027-01-02T10:54:49Z",
-   "stage": "pictures",
-   "done": 69,
-   "total": 69,
-   "large": true,
-   "exclusive": false
-  },
   {
    "id": "0102-crater-curb",
    "since": "2027-01-02T10:54:53Z",
@@ -36,15 +18,35 @@
    "exclusive": false
   },
   {
-   "id": "0102-crater-probe",
-   "since": "2027-01-02T10:57:15Z",
+   "id": "0102-lip-z37",
+   "since": "2027-01-02T10:58:22Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-sand",
+   "since": "2027-01-02T10:58:26Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 9,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-sealight-try1",
+   "up": 3,
+   "parts": 6
+  },
+  {
+   "id": "0102-crater-probe",
+   "up": 0,
+   "parts": 2
+  }
+ ],
  "upload_trouble": null
 }
