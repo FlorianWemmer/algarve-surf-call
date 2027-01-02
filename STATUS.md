@@ -5,19 +5,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:25 | 158 GB | 0 %, 50 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:25 | 158 GB | 4 %, 50 % | working |
 
-## Running (5)
+## Running (3)
 
-- **0102-veil-limit1** 28 of 33, pictures, since 21:22, mac-metal-ae13
 - **0102-veil-check21** 1 of 1, checks, since 21:22, mac-metal-ae13
-- **000-0102-strip-136** 5 of 5, shaders, since 21:22, mac-metal-ae13
-- **0102-crater-check-4e595886** prepare, since 21:25, mac-metal-ae13
-- **0102-smooth-fold4** 0 of 9, prepare, since 21:25, mac-metal-ae13
+- **0102-crater-check-4e595886** 1 of 1, checks, since 21:25, mac-metal-ae13
+- **0102-smooth-fold4** 0 of 10, pictures, since 21:25, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (2), in order
 
-Nothing.
+1. 0102-camera-trial3: 24 pictures
+2. 0102-camera-longest1: 12 pictures
 
 ## Pictures going up
 
@@ -27,6 +26,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-limit1 | 01-02 21:25 | 3 min | 33/33 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | numbers, pictures here |
+| 000-0102-strip-136 | 01-02 21:25 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | numbers, pictures here |
 | 0102-closeout-crest | 01-02 21:25 | 2 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 16.1 s | numbers, pictures here |
 | 0102-crater-soft7 | 01-02 21:24 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 16.2 s | numbers, pictures here |
 | 0102-smooth-fold3 | 01-02 21:22 | 4 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | numbers, pictures here |
@@ -35,5 +36,3 @@ All up.
 | 0102-crater-rim7 | 01-02 21:22 | 3 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 10.0 s | numbers, pictures here |
 | 0102-white-check11 | 01-02 21:21 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-bursts ok | yes |
 | 000-0102-strip-135 | 01-02 21:21 | 65 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.8 s | numbers, pictures here |
-| 0102-crater-check-4bffb861 | 01-02 21:19 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-4bffb861 ok | yes |
-| 0102-camera-trial1 | 01-02 21:19 | 9 min | run.js rc=1 (results.json written; see logs/) | numbers, pictures here |
