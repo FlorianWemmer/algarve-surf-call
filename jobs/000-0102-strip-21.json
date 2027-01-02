@@ -1,0 +1,36 @@
+{
+ "note": "Strip: whether the faint dashes in the sea are there without the breaking wave",
+ "defaults": {
+  "dpr": 1.5,
+  "size": "1400x700",
+  "raw": "only",
+  "timeout": 600,
+  "hide": "sky,land,heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "name": "none",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "zavial-point?h=15&life=1&eye=above&strip=0",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "none.png",
+   "hide": "sky,land,heap,spray,riders,people"
+  },
+  {
+   "name": "nolip",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "zavial-point?h=15&life=1&eye=above",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "nolip.png",
+   "hide": "sky,land,heap,spray,riders,people,lip"
+  }
+ ]
+}
