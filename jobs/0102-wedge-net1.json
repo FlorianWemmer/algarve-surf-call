@@ -1,0 +1,47 @@
+{
+ "note": "Trial: does the jump at Zavial go when the sea's net is not laid out anew?",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "4cf9c2cff953aafd542f1affe6af64e5216faad7",
+   "keep": true
+  },
+  {
+   "build": "4cf9c2cff953aafd542f1affe6af64e5216faad7",
+   "name": "keep",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0&keep=1",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 12,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "net/keep.png"
+  },
+  {
+   "build": "4cf9c2cff953aafd542f1affe6af64e5216faad7",
+   "name": "lay",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 12,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "net/lay.png"
+  }
+ ]
+}
