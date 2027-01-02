@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 18:35 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 18:36 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:35 | 18:35 | 154 GB | None %, None % | working |
+| mac-metal-ae13 | metal | 2027-01-02 18:35 | 18:36 | 154 GB | 14 %, 23 % | working |
 
 ## Running (5)
 
-- **000-0102-strip-102** 0 of 3, prepare, since 18:35, mac-metal-ae13
-- **000-0102-white-speed1** 0 of 3, prepare, since 18:35, mac-metal-ae13
-- **0102-camera-under12** 0 of 46, prepare, since 18:35, mac-metal-ae13
-- **0102-crater-pair** 0 of 14, prepare, since 18:35, mac-metal-ae13
-- **0102-white-inner1** 0 of 5, claim, since 18:35, mac-metal-ae13
+- **000-0102-strip-102** 2 of 3, pictures, since 18:35, mac-metal-ae13
+- **000-0102-white-speed1** 0 of 3, pictures, since 18:35, mac-metal-ae13
+- **0102-camera-under12** 0 of 47, pictures, since 18:35, mac-metal-ae13
+- **0102-crater-pair** 0 of 16, pictures, since 18:35, mac-metal-ae13
+- **0102-white-inner1** 0 of 6, pictures, since 18:35, mac-metal-ae13
 
 ## Waiting (5), in order
 
@@ -30,27 +30,6 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 000-0102-strip-96: 0 of 1 parts
 - 000-0102-strip-98: 0 of 1 parts
 - 000-0102-white-time6: 0 of 1 parts
-- 0102-strip-holes13: 0 of 33 parts
-- 0102-camera-dive4: 0 of 1 parts
-- 0102-camera-dive5: 0 of 12 parts
-- 0102-power-strips3: 0 of 9 parts
-- 0102-closeout-white3: 0 of 9 parts
-- 0102-closeout-white2: 0 of 34 parts
-- 0102-sealight-seam2: 0 of 3 parts
-- 0102-veil-front1: 0 of 2 parts
-- 0102-power-strips2: 0 of 3 parts
-- 0102-closeout-white4: 0 of 5 parts
-- 0102-veil-front2: 0 of 2 parts
-- 0102-white-closed1: 0 of 46 parts
-- 0102-camera-dive6: 0 of 1 parts
-- 0102-smooth-foot3: 0 of 1 parts
-- 0102-crater-next5: 0 of 8 parts
-- 0102-camera-dive7: 0 of 12 parts
-- 0102-veil-front3: 0 of 1 parts
-- 0102-white-five1: 0 of 37 parts
-- 0102-sealight-edge-check: 0 of 1 parts
-- 0102-power-strips4: 0 of 6 parts
-- 0102-veil-front4: 0 of 1 parts
 - 0102-closeout-rag: 0 of 20 parts
 - 0102-veil-front5: 0 of 1 parts
 - 0102-camera-dive8: 0 of 10 parts
@@ -134,6 +113,27 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-lip-edge1: 0 of 2 parts
 - 0102-smooth-cells5: 0 of 1 parts
 - 0102-crater-preview: 0 of 121 parts
+- 0102-strip-holes13: 0 of 1 parts
+- 0102-camera-dive4: 0 of 1 parts
+- 0102-camera-dive5: 0 of 1 parts
+- 0102-power-strips3: 0 of 1 parts
+- 0102-closeout-white2: 0 of 1 parts
+- 0102-closeout-white3: 0 of 1 parts
+- 0102-closeout-white4: 0 of 1 parts
+- 0102-power-strips2: 0 of 1 parts
+- 0102-sealight-seam2: 0 of 1 parts
+- 0102-veil-front1: 0 of 1 parts
+- 0102-veil-front2: 0 of 1 parts
+- 0102-white-closed1: 0 of 1 parts
+- 0102-camera-dive6: 0 of 1 parts
+- 0102-smooth-foot3: 0 of 1 parts
+- 0102-crater-next5: 0 of 1 parts
+- 0102-camera-dive7: 0 of 1 parts
+- 0102-veil-front3: 0 of 1 parts
+- 0102-white-five1: 0 of 1 parts
+- 0102-sealight-edge-check: 0 of 1 parts
+- 0102-power-strips4: 0 of 1 parts
+- 0102-veil-front4: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
