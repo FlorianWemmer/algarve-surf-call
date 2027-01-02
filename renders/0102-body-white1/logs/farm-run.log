@@ -1,0 +1,49 @@
+[22:40:38] 13 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-body-white1
+[22:40:38] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:40:39] start auto-translate-0102-body-sweep-f (translate 4d291647fc9b)
+[22:40:41] build 4d291647fc9b (origin/gpu/0102-body-sweep-f): page
+[22:40:45] auto-translate-0102-body-sweep-f: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:40:47] start even-r-arrifana (render 4d291647fc9b)
+[22:40:48] start even-r-zavial-beach (render 4d291647fc9b)
+[22:40:51] start even-r-praia-da-rocha (render 4d291647fc9b)
+[22:40:56] not yet: even-r-arrifana lacks a shader of the guess, taken again
+[22:40:56] start even-r-ponta-ruiva (render 4d291647fc9b)
+[22:40:57] not yet: even-r-zavial-beach lacks a shader of the guess, taken again
+[22:41:01] not yet: even-r-praia-da-rocha lacks a shader of the guess, taken again
+[22:41:10] start even-r-amado (render 4d291647fc9b)
+[22:41:11] not yet: even-r-ponta-ruiva lacks a shader of the guess, taken again
+[22:41:22] not yet: even-r-amado lacks a shader of the guess, taken again
+[22:41:26] auto-translate-0102-body-sweep-f: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:41:31] start even-r-praia-da-rocha (render 4d291647fc9b)
+[22:41:34] start even-r-zavial-beach (render 4d291647fc9b)
+[22:41:41] done auto-translate-0102-body-sweep-f 58.3s (1/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:41:43] taken even-r-praia-da-rocha 11.9s, counts when the translation has its 49 programs
+[22:41:43] done even-r-praia-da-rocha 11.9s (2/13)
+[22:41:43] 4d291647fc9b: 1 pictures of the guess count
+[22:41:43] start even-r-cordoama (render 4d291647fc9b)
+[22:41:46] taken even-r-zavial-beach 12s, counts when the translation has its 49 programs
+[22:41:46] done even-r-zavial-beach 12s (3/13)
+[22:41:46] 4d291647fc9b: 1 pictures of the guess count
+[22:41:46] start even-r-arrifana-point (render 4d291647fc9b)
+[22:41:47] start even-r-ponta-ruiva (render 4d291647fc9b)
+[22:41:51] done even-r-cordoama 8.3s (4/13)
+[22:41:51] start even-r-bordeira (render 4d291647fc9b)
+[22:41:52] done even-r-arrifana-point 6.5s (5/13)
+[22:41:52] start even-r-beliche (render 4d291647fc9b)
+[22:41:57] done even-r-bordeira 6.2s (6/13)
+[22:41:57] start even-r-vale-figueira (render 4d291647fc9b)
+[22:41:59] done even-r-beliche 6.4s (7/13)
+[22:41:59] start even-r-tonel (render 4d291647fc9b)
+[22:41:59] start even-r-amado (render 4d291647fc9b)
+[22:41:59] done even-r-ponta-ruiva 11.6s (8/13)
+[22:41:59] start even-r-castelejo (render 4d291647fc9b)
+[22:41:59] start even-r-arrifana (render 4d291647fc9b)
+[22:42:03] done even-r-vale-figueira 5.7s (9/13)
+[22:42:05] done even-r-tonel 6.1s (10/13)
+[22:42:05] done even-r-castelejo 6.5s (11/13)
+[22:42:11] done even-r-amado 12.7s (12/13)
+[22:42:12] done even-r-arrifana 12.1s (13/13)
+[22:42:17] metrics.js: 12 pictures in 2.83 s: /Users/flo/surf-gpu-work/out/0102-body-white1/metrics.json
+[22:42:23] sheet.js: sheets in 5.4 s
+[22:42:23] films: every tenth frame kept, 36 removed
+[22:42:23] 13 of 13 ok in 106 s: /Users/flo/surf-gpu-work/out/0102-body-white1/results.json
