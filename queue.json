@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:33:15Z",
- "disk_free_gb": 128,
+ "updated": "2027-01-02T00:33:52Z",
+ "disk_free_gb": 127,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:33:15Z",
-   "free_gb": 128,
-   "gpu_now": 92,
-   "gpu_10min": 64,
+   "beat": "2027-01-02T00:33:52Z",
+   "free_gb": 127,
+   "gpu_now": 68,
+   "gpu_10min": 65,
    "hold": null
   }
  ],
@@ -35,20 +35,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-1-0005-tube-slabdbg4",
-   "since": "2027-01-02T00:30:33Z",
-   "stage": "commit",
-   "done": 2,
-   "total": 2,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-2237-cinema-film-m2235",
    "since": "2027-01-02T00:30:43Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 16,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "000-0-1-0037-early-pre",
    "since": "2027-01-02T00:32:07Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 30,
    "total": 46,
    "large": false,
    "exclusive": false,
@@ -73,20 +63,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-0040-critic-mid",
+   "since": "2027-01-02T00:33:25Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-0040-critic-mid",
-   "kind": "pictures",
-   "total": 3,
-   "pictures": 3,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-2325-aerial-v2-film",
    "kind": "pictures",
@@ -156,8 +145,14 @@
  ],
  "uploading": [
   {
+   "id": "000-0-1-0005-tube-slabdbg4",
+   "up": 0,
+   "parts": 3,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "000-0-1-0022-foamlook-t37diag",
-   "up": 8,
+   "up": 14,
    "parts": 16,
    "worker": "mac-metal-ae13"
   },
@@ -175,6 +170,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T00:33:16Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 163,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 33.9 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "000-0-1-0005-tube-slabdbg4"
+  },
   {
    "at": "2027-01-02T00:32:23Z",
    "worker": "mac-metal-ae13",
@@ -678,19 +685,6 @@
    "uploaded": true,
    "commit": "b85bb6368c2b3ae2a188a2376f57f22ae74609eb",
    "id": "000-0-1-2340-ride-films-before"
-  },
-  {
-   "at": "2027-01-01T23:50:30Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 641,
-   "ok": 52,
-   "total": 52,
-   "result": "52/52 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s",
-   "failed": null,
-   "parts": 26,
-   "uploaded": true,
-   "commit": "f23bf97981301b9efb336a43854af7265a7227c8",
-   "id": "000-0-1-2335-tube-open"
   }
  ]
 }
