@@ -1,0 +1,28 @@
+[19:54:00] 5 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-bar6
+[19:54:00] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:54:00] start auto-translate-0102-smooth-bar6-meas (translate 9e0687f570ff)
+[19:54:03] build 9e0687f570ff (origin/gpu/0102-smooth-bar6-meas): page
+[19:54:13] auto-translate-0102-smooth-bar6-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:54:18] start le0 (render 9e0687f570ff)
+[19:54:27] start to0-.6 (render 9e0687f570ff)
+[19:54:32] start le1 (render 9e0687f570ff)
+[19:54:33] not yet: le0 lacks a shader of the guess, taken again
+[19:54:39] not yet: to0-.6 lacks a shader of the guess, taken again
+[19:54:42] start to0 (render 9e0687f570ff)
+[19:54:44] not yet: le1 lacks a shader of the guess, taken again
+[19:54:55] auto-translate-0102-smooth-bar6-meas: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:54:57] not yet: to0 lacks a shader of the guess, taken again
+[19:55:04] start to0 (render 9e0687f570ff)
+[19:55:09] done auto-translate-0102-smooth-bar6-meas 65.9s (1/5) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:55:10] start le1 (render 9e0687f570ff)
+[19:55:16] taken to0 11.8s, counts when the translation has its 44 programs
+[19:55:16] done to0 11.8s (2/5)
+[19:55:16] 9e0687f570ff: 1 pictures of the guess count
+[19:55:17] start to0-.6 (render 9e0687f570ff)
+[19:55:23] done le1 13s (3/5)
+[19:55:25] start le0 (render 9e0687f570ff)
+[19:55:28] done to0-.6 10.6s (4/5)
+[19:55:34] done le0 8.1s (5/5)
+[19:55:36] metrics.js: 4 pictures in 0.36 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar6/metrics.json
+[19:55:39] sheet.js: sheets in 1.9 s
+[19:55:39] 5 of 5 ok in 99 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar6/results.json
