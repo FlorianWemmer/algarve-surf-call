@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:44:40Z",
- "disk_free_gb": 199,
+ "updated": "2027-01-02T11:45:13Z",
+ "disk_free_gb": 200,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T11:44:40Z",
-   "free_gb": 199,
-   "gpu_now": 64,
-   "gpu_10min": 57,
+   "beat": "2027-01-02T11:45:13Z",
+   "free_gb": 200,
+   "gpu_now": 67,
+   "gpu_10min": 58,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-crater-shots",
    "since": "2027-01-02T11:39:11Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 10,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -27,8 +27,8 @@
   {
    "id": "0102-camera-try5",
    "since": "2027-01-02T11:39:18Z",
-   "stage": "pictures",
-   "done": 25,
+   "stage": "commit",
+   "done": 26,
    "total": 26,
    "large": false,
    "exclusive": false,
