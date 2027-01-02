@@ -6859,7 +6859,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const {smoothstep:smooth,lerp,clamp} = T.MathUtils;
   const tau = 2*Math.PI;
   const direction = sea.incidence.value;
-  const offset = (x,d) => -sea.k.value*direction.y*crestPlanAt(sea,x)*(1-smooth(d,29,29+planFade));
+  const offset = (x,d,plan=crestPlanAt(sea,x)) => -sea.k.value*direction.y*plan*(1-smooth(d,29,29+planFade));
   // Twin of the set and lull terms in unfolded(). Keep the constants equal.
   function waveHeight(x,elapsed,phase) {
     const lull = sea.between.value*(1+.14*Math.cos(.39*phase+x*.021));
@@ -6930,9 +6930,11 @@ function makeRider(T,scene,sea,camera,volume) {
     const w=smooth(H*Math.min(1,gain),.8,1.5)*strength*(1-smooth(Math.abs(x),lipHalf-5,lipHalf))*smooth(edge,-2,-1.5)*(1-smooth(edge,3.7,4.28))*smooth(over,-3,-2.4);
     return {P,H,w,run,t:lipAge(P,a,H)};
   }
+  // The plan is kept in steps of .67 m. Evened out over 8 m, so that nobody who follows the crest is jolted.
   function crestLine(x,time,wave) {
+    const plan=.2*[-4,-2,0,2,4].reduce((sum,s)=>sum+crestPlanAt(sea,x+s),0);
     let d=29;
-    for (let i=0;i<3;i++) d=29+((tau*wave-sea.omega.value*(time-2)-offset(x,d))/sea.k.value-direction.x*x)/direction.y;
+    for (let i=0;i<3;i++) d=29+((tau*wave-sea.omega.value*(time-2)-offset(x,d,plan))/sea.k.value-direction.x*x)/direction.y;
     return d;
   }
   function crestAt(x,time,wave) {
@@ -6940,9 +6942,11 @@ function makeRider(T,scene,sea,camera,volume) {
     const {height,roller,bank,run,peel,group,seam}=sectionAt(x,d,time,peak), data=profileRoller.value.image.data;
     const inside=roller*(1-smooth((d-bank)/Math.max(1,.21*excursion.value),-10,0));
     const fill=clamp(4*group-1,0,1)*profileAt(data,x,bank-d-offshoreShift(data,x,group),Math.min(1,group)-.25);
-    // What unfolded() draws of the height as a face: inside the bank the open shoulder flattens into swell.
-    const steep=height*(1-.7*smooth(bank-d,10,35));
-    return {d,height,steep,white:smooth(inside*lerp(peel,1,fill*smooth(Math.min(run,(seam-.375)/sea.peelGain.value),0,16)),.1,.45)};
+    const white=smooth(inside*lerp(peel,1,fill*smooth(Math.min(run,(seam-.375)/sea.peelGain.value),0,16)),.1,.45);
+    // What unfolded() draws of the height as a face: inside the bank the open shoulder flattens into swell, less so under
+    // foam. Fitted to the heights the GPU finds.
+    const steep=height*(1-.6*smooth(bank-d,10,35)*(1-.5*white));
+    return {d,height,steep,white};
   }
   function shoulderOf({x,right,wave}) {
     const {face,clock}=sea, way=right ? 1 : -1;
@@ -7128,7 +7132,7 @@ function makeRider(T,scene,sea,camera,volume) {
     if (middle.height<.70 || !route.bases.length) return;
     if (middle.height<.75*sea.face.value && luck(.1)<.3) return;
     const front=foamFront((x,t)=>crestAt(centre+x,zero+t,wave).white), sides=[ways.plus && 1,ways.minus && -1].filter(Boolean);
-    const spots=takeoffs(front,{reach:Math.min(45,16+route.spread),ways:sides,fast:lineSpeed(middle.height,.6)}), given=[];
+    const spots=takeoffs(front,{reach:Math.min(45,16+route.spread),ways:sides,fast:lineSpeed(middle.height,.8)}), given=[];
     if (!spots.length && middle.height<1.7 && luck(.7)<.4) spots.push(...[closeout(front,{ways:sides})].filter(Boolean));
     for (const spot of spots.slice(0,14)) {
       yield;
@@ -7174,9 +7178,14 @@ function makeRider(T,scene,sea,camera,volume) {
   const eased=(a,b,t)=>{ const u=clamp((t-a)/(b-a),0,1); return (b-a)*u*u*u*(1-.5*u)+Math.max(0,t-b); };
   // One whole turn: seat, paddle out, sprint, ride, fall or exit, way home. Null if any part is not possible.
   function turnOn(route,wave,zero,front,spot,base,speed) {
-    const {who}=base, {centre}=route, crest=(x,t)=>{ const c=crestAt(centre+x,zero+t,wave); return {d:c.d,height:c.steep}; };
+    const {who}=base, {centre}=route;
+    let here={};
+    const crest=(x,t)=>{
+      if (here.x!==x || here.t!==t) { const c=crestAt(centre+x,zero+t,wave); here={x,t,d:c.d,height:c.steep,faces:c.steep>.55*c.height}; }
+      return here;
+    };
     const steep=clamp(.6/sea.k.value/4.8,.35,1);
-    const line=rideLine(front,crest,spot,who,{speed,steep,room:(x,t)=>{ const d=crest(x,t).d; return route.clear(centre+x,d-1) && free(route,base,centre+x,d-2,2.4); }});
+    const line=rideLine(front,crest,spot,who,{speed,steep,room:(x,t)=>{ const {d,faces}=crest(x,t); return faces && route.clear(centre+x,d-1) && free(route,base,centre+x,d-2,2.4); }});
     if (line.height<leastWave(who,sea.face.value) || line.time<(line.end==='fall' ? .55*line.pop : line.pop+(spot.shut && who.skill<.7 ? .25 : spot.shut ? .6 : 1.1))) return null;
     const pops=zero+line.start, x0=centre+line.points[0].x, d0=crestLine(x0,pops,wave)-line.points[0].lead;
     if (!route.clear(x0,d0)) return null;
@@ -7218,8 +7227,9 @@ function makeRider(T,scene,sea,camera,volume) {
   }
   function afterRide(turn,t) {
     const {line}=turn, e=Math.max(0,t-line.time), last=line.time-.04;
-    const a=onWave(turn,Math.min(t,line.time)), b=onWave(turn,last), c=onWave(turn,last+.04);
+    const a=onWave(turn,Math.min(t,line.time));
     if (!e) return a;
+    const b=onWave(turn,last), c=onWave(turn,last+.04);
     const carried=line.end==='straight' ? 2.3 : turn.spill ? spills[turn.spill.cause].runs : 0, slow=line.end==='kick' ? .55 : turn.spill ? spills[turn.spill.cause].slow : .9;
     const vx=(c.x-b.x)/.04, vz=(c.z-b.z)/.04, glide=Math.min(e,carried)+slow*(1-Math.exp(-Math.max(0,e-carried)/slow));
     const yaw=headingAt(turn,line.time);

@@ -233,7 +233,7 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
   assert.ok(drop.way===-1 && Math.abs(drop.x)<=17 && drop.shut && closeout(foamFront(()=>0),{})===null);
   let long=0;
   for (const who of crowd(1.4).slice(0,60)) {
-    const line=rideLine(front,()=>({d:29,height:1.4}),spots[0],who,{speed:5}), xs=line.points.map(p=>p.x);
+    const line=rideLine(front,(x,t)=>({d:29-5*t,height:1.4}),spots[0],who,{speed:5}), xs=line.points.map(p=>p.x);
     if (line.end!=='fall') long=Math.max(long,line.time);
     assert.ok(xs.every((x,i)=>!i || Math.abs(x-xs[i-1])<.5));
     assert.ok(line.points.every(p=>p.lift>-.1 && p.lift<=1 && p.lead>0));
@@ -241,7 +241,7 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
   }
   assert.ok(long>6);
   // One in five of the good ones falls without meaning to, and about half of those who still learn
-  const slips=(from,to)=>{ const all=Array.from({length:600},(_,n)=>surferOf(n,1.2)).filter(w=>w.skill>=from && w.skill<to && w.kind!=='body'); return all.filter(who=>{ const l=rideLine(front,()=>({d:29,height:1.4}),spots[0],who,{speed:5}); return l.end==='fall'; }).length/all.length; };
+  const slips=(from,to)=>{ const all=Array.from({length:600},(_,n)=>surferOf(n,1.2)).filter(w=>w.skill>=from && w.skill<to && w.kind!=='body'); return all.filter(who=>{ const l=rideLine(front,(x,t)=>({d:29-5*t,height:1.4}),spots[0],who,{speed:5}); return l.end==='fall'; }).length/all.length; };
   const good=slips(.85,1), learner=slips(0,.5);
   assert.ok(good>.06 && good<.25 && learner>.25 && learner<.65,`${good} ${learner}`);
   assert.ok(leastWave({kind:'long'},1)<leastWave({kind:'short'},1) && leastWave({kind:'long'},2)===1.3 && leastWave({kind:'short'},1)>1);
@@ -249,7 +249,7 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
   {
     const ends={}, tops=[0,0,0], count=[0,0,0];
     for (let n=0;n<600;n++) {
-      const who=surferOf(n,1.5), line=rideLine(front,()=>({d:29,height:1.5}),spots[0],who,{speed:5}), level=who.skill<.4 ? 0 : who.skill<.7 ? 1 : 2;
+      const who=surferOf(n,1.5), line=rideLine(front,(x,t)=>({d:29-5*t,height:1.5}),spots[0],who,{speed:5}), level=who.skill<.4 ? 0 : who.skill<.7 ? 1 : 2;
       if (who.kind==='body') { assert.ok(!line.exit); continue; }
       assert.equal(line.end==='off',!!line.exit);
       ends[line.exit ?? line.end]=(ends[line.exit ?? line.end] ?? 0)+1;
@@ -266,7 +266,7 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
     const who=crowd(1.4).find(w=>w.kind==='short'), turning=[.2,.55,.9].map(skill=>{
       let widest=0;
       for (let n=0;n<40;n++) {
-        const line=rideLine(front,()=>({d:29,height:1.4}),spots[0],{...who,skill,n},{speed:5}), {moves}=line, tops=moves.filter(m=>m.kind==='top' && m.to<line.time);
+        const line=rideLine(front,(x,t)=>({d:29-5*t,height:1.4}),spots[0],{...who,skill,n},{speed:5}), {moves}=line, tops=moves.filter(m=>m.kind==='top' && m.to<line.time);
         assert.ok(moves.every((m,i)=>m.from<m.peak && m.peak<m.to && m.power>=0 && m.power<=1 && (!i || m.from>=moves[i-1].to-1e-6)),'moves out of order');
         assert.ok(line.points.every((q,i)=>Number.isFinite(q.yaw) && q.pace>0 && (!i || Math.abs(q.yaw-line.points[i-1].yaw)<.4)),'heading jumps');
         for (const m of tops) widest=Math.max(widest,-m.swing);
@@ -284,7 +284,7 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
   }
   // On a bodyboard the same surfer goes later, from higher up, and is soon in place
   {
-    const who={...crowd(1.4).find(w=>w.skill>.8),n:3}, [up,lying]=['short','body'].map(kind=>rideLine(front,()=>({d:29,height:1.4}),spots[0],{...who,kind},{speed:5}));
+    const who={...crowd(1.4).find(w=>w.skill>.8),n:3}, [up,lying]=['short','body'].map(kind=>rideLine(front,(x,t)=>({d:29-5*t,height:1.4}),spots[0],{...who,kind},{speed:5}));
     const pace=line=>Math.max(...line.points.map((p,i)=>i ? Math.abs(p.x-line.points[i-1].x) : 0));
     assert.ok(lying.start>up.start+.1 && lying.points[0].lift>up.points[0].lift && lying.pop===slideTime);
     assert.ok(pace(lying)<pace(up) && pace(lying)>.8*pace(up));
