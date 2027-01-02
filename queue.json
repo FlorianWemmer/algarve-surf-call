@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T19:48:48Z",
+ "updated": "2027-01-02T19:49:22Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T19:48:48Z",
+   "beat": "2027-01-02T19:49:22Z",
    "free_gb": 168,
-   "gpu_now": 12,
-   "gpu_10min": 26,
+   "gpu_now": 7,
+   "gpu_10min": 27,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-white-weld17",
    "since": "2027-01-02T19:46:26Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 10,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-lip-rimtest1",
    "since": "2027-01-02T19:46:44Z",
    "stage": "pictures",
-   "done": 11,
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-veil-crest2",
    "since": "2027-01-02T19:47:31Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 18,
    "large": false,
    "exclusive": false,
@@ -56,14 +56,7 @@
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "000-sealight-side1",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T19:48:47Z",
@@ -74,8 +67,9 @@
    "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "80a589f45e09c1a7b573f89543f6adfa90a8bb9d",
    "id": "000-sealight-side1"
   },
   {
