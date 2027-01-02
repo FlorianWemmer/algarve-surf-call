@@ -1,0 +1,73 @@
+{
+ "note": "Strip: holes at Beliche, and whether the corner at Tonel is the near limit of view",
+ "defaults": {
+  "raw": "only",
+  "timeout": 900,
+  "hide": "sky,land,heap,spray,riders,people",
+  "dpr": 1
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "name": "beliche-above",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "beliche?h=12&life=1&eye=above",
+   "clock": "2026-12-31T12:00",
+   "at": -1.2,
+   "size": "1400x700",
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/beliche-above.png"
+  },
+  {
+   "name": "beliche-side",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "beliche?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": -1.2,
+   "size": "390x844",
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/beliche-side.png"
+  },
+  {
+   "name": "tonel-with",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.6,
+   "size": "390x844",
+   "film": {
+    "frames": 9,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/tonel-with.png"
+  },
+  {
+   "name": "tonel-without",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "tonel?h=16&life=1&eye=side&strip=0",
+   "clock": "2026-12-31T16:00",
+   "at": -0.6,
+   "size": "390x844",
+   "film": {
+    "frames": 9,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/tonel-without.png"
+  }
+ ]
+}
