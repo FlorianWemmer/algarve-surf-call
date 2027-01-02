@@ -1,0 +1,141 @@
+{
+ "note": "The line along the landing at Arrifana: three causes singly and together",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "200d21d936f15618646bf8d3293bc241cf1e0131",
+   "keep": true,
+   "name": "translate-none"
+  },
+  {
+   "type": "translate",
+   "build": "fc855dfaadb817963baf275f35058021835f9860",
+   "keep": true,
+   "name": "translate-root"
+  },
+  {
+   "type": "translate",
+   "build": "306bb2460f69e374d93e4dd49ef7a035bc7cdb52",
+   "keep": true,
+   "name": "translate-foot"
+  },
+  {
+   "type": "translate",
+   "build": "752edb08be065878e3505282305924d830ba5d28",
+   "keep": true,
+   "name": "translate-line"
+  },
+  {
+   "type": "translate",
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "keep": true,
+   "name": "translate-all"
+  },
+  {
+   "type": "translate",
+   "build": "c7c8fc874654bfdac8d50003be089b57b844238d",
+   "keep": true,
+   "name": "translate-veil"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "200d21d936f15618646bf8d3293bc241cf1e0131",
+   "name": "none-front",
+   "out": "none/front.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "fc855dfaadb817963baf275f35058021835f9860",
+   "name": "root-front",
+   "out": "root/front.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "306bb2460f69e374d93e4dd49ef7a035bc7cdb52",
+   "name": "foot-front",
+   "out": "foot/front.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "752edb08be065878e3505282305924d830ba5d28",
+   "name": "line-front",
+   "out": "line/front.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "725ed8dfaee526fee146a2d2780a904a4441d737",
+   "name": "all-front",
+   "out": "all/front.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "c7c8fc874654bfdac8d50003be089b57b844238d",
+   "name": "veil-front",
+   "out": "veil/front.png"
+  }
+ ]
+}
