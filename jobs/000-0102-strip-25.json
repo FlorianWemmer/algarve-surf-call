@@ -1,0 +1,50 @@
+{
+ "note": "Strip: the worst moments of the hole in front, before the long search",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "hide": "sky,land,heap,spray,riders,people",
+  "dpr": 1,
+  "size": "390x844"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "name": "arrifana-3",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.75,
+   "out": "arrifana-3.png"
+  },
+  {
+   "name": "arrifana-6",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.3,
+   "out": "arrifana-6.png"
+  },
+  {
+   "name": "tonel-8",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.28,
+   "out": "tonel-8.png"
+  },
+  {
+   "name": "castelejo",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "castelejo?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": -0.45,
+   "out": "castelejo.png"
+  }
+ ]
+}
