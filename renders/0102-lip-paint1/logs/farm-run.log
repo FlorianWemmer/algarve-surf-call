@@ -1,0 +1,48 @@
+[20:21:09] 8 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-paint1
+[20:21:09] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:21:09] start auto-translate-0700e10431e0 (translate 0700e10431e0)
+[20:21:09] start auto-translate-22d93d4d4df4 (translate 22d93d4d4df4)
+[20:21:09] start auto-translate-53ce70d8b397 (translate 53ce70d8b397)
+[20:21:09] start auto-translate-e44840d7838e (translate e44840d7838e)
+[20:21:17] build 0700e10431e0 (0700e10431e0ef957310f4f3101452892da17d50): page
+[20:21:17] build 53ce70d8b397 (53ce70d8b397093b24f1eaa393ae65a14c5b301f): page
+[20:21:17] build e44840d7838e (e44840d7838ecaacd9965f50235356a7b73ff48a): page
+[20:21:25] auto-translate-0700e10431e0: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:21:25] auto-translate-22d93d4d4df4: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:21:26] auto-translate-53ce70d8b397: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:21:26] auto-translate-e44840d7838e: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:21:28] start side-Q (render 53ce70d8b397)
+[20:21:29] start side-H (render 22d93d4d4df4)
+[20:21:32] start side-P (render e44840d7838e)
+[20:21:34] start side-R (render 0700e10431e0)
+[20:21:35] not yet: side-Q lacks a shader of the guess, taken again
+[20:21:36] not yet: side-H lacks a shader of the guess, taken again
+[20:21:41] not yet: side-P lacks a shader of the guess, taken again
+[20:21:44] auto-translate-22d93d4d4df4: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:21:45] not yet: side-R lacks a shader of the guess, taken again
+[20:21:45] start side-H (render 22d93d4d4df4)
+[20:21:53] taken side-H 7.4s, counts when the translation has its 44 programs
+[20:21:55] done auto-translate-22d93d4d4df4 38.2s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:21:55] done side-H 7.4s (2/8)
+[20:21:55] 22d93d4d4df4: 1 pictures of the guess count
+[20:22:02] auto-translate-e44840d7838e: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:22:02] start side-P (render e44840d7838e)
+[20:22:07] taken side-P 5.6s, counts when the translation has its 44 programs
+[20:22:15] done auto-translate-e44840d7838e 57.3s (3/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:22:15] done side-P 5.6s (4/8)
+[20:22:15] e44840d7838e: 1 pictures of the guess count
+[20:22:25] auto-translate-53ce70d8b397: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:22:25] start side-Q (render 53ce70d8b397)
+[20:22:37] done auto-translate-53ce70d8b397 78.9s (5/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:22:37] taken side-Q 11.3s, counts when the translation has its 44 programs
+[20:22:37] done side-Q 11.3s (6/8)
+[20:22:37] 53ce70d8b397: 1 pictures of the guess count
+[20:22:48] auto-translate-0700e10431e0: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:22:48] start side-R (render 0700e10431e0)
+[20:22:52] taken side-R 4.6s, counts when the translation has its 44 programs
+[20:22:54] done auto-translate-0700e10431e0 96s (7/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:22:54] done side-R 4.6s (8/8)
+[20:22:54] 0700e10431e0: 1 pictures of the guess count
+[20:22:54] metrics.js: 4 pictures in 0.24 s: /Users/flo/surf-gpu-work/out/0102-lip-paint1/metrics.json
+[20:22:55] sheet.js: sheets in 0.7 s
+[20:22:55] 8 of 8 ok in 107 s: /Users/flo/surf-gpu-work/out/0102-lip-paint1/results.json
