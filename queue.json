@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T19:57:40Z",
+ "updated": "2027-01-02T19:58:15Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T19:57:40Z",
+   "beat": "2027-01-02T19:58:15Z",
    "free_gb": 167,
-   "gpu_now": 14,
+   "gpu_now": 60,
    "gpu_10min": 27,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-veil-crest4",
-   "since": "2027-01-02T19:55:40Z",
-   "stage": "pictures",
-   "done": 9,
-   "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-crater-check-eb55219c",
    "since": "2027-01-02T19:55:45Z",
@@ -38,16 +28,52 @@
    "id": "0102-strip-128",
    "since": "2027-01-02T19:56:44Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 14,
    "total": 14,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-sealight-side5",
+   "since": "2027-01-02T19:57:42Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-white-mouth20",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:58:09Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 149,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 7.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "6e5afef525aaea4753a1bdc652c2be158f155f53",
+   "id": "0102-veil-crest4"
+  },
   {
    "at": "2027-01-02T19:57:23Z",
    "worker": "mac-metal-ae13",
@@ -590,20 +616,6 @@
    "here": true,
    "commit": "49d3c0a76a7b56aef59289a48ba752dff0ee863c",
    "id": "0102-closeout-heapsoft"
-  },
-  {
-   "at": "2027-01-02T19:36:27Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 73,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "291949d2c95e9f9bc5692ef315a4b1be6151458c",
-   "id": "000-0102-strip-124"
   }
  ]
 }
