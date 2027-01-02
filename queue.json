@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T20:42:19Z",
- "disk_free_gb": 164,
+ "updated": "2027-01-02T20:42:57Z",
+ "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:42:19Z",
-   "free_gb": 164,
-   "gpu_now": 0,
-   "gpu_10min": 33,
+   "beat": "2027-01-02T20:42:57Z",
+   "free_gb": 163,
+   "gpu_now": 25,
+   "gpu_10min": 34,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "0102-power-tally-wait",
    "since": "2027-01-02T20:37:28Z",
-   "stage": "pictures",
-   "done": 91,
+   "stage": "shaders",
+   "done": 95,
    "total": 95,
    "large": true,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-white-foot",
    "since": "2027-01-02T20:38:09Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 10,
    "total": 17,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-veil-crest21",
    "since": "2027-01-02T20:41:57Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 29,
    "large": false,
    "exclusive": false,
