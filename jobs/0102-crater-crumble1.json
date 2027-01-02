@@ -1,0 +1,141 @@
+{
+ "note": "Crater: a wave that only crumbles, close up, main against the joint version",
+ "jobs": [
+  {
+   "name": "praia-da-rocha-side-main",
+   "build": "origin/gpu/0102-crater-crumble-main",
+   "route": "praia-da-rocha?h=12&life=2&eye=side",
+   "clock": "2027-01-01T12:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "main/praia-da-rocha-side.png"
+  },
+  {
+   "name": "praia-da-rocha-front-main",
+   "build": "origin/gpu/0102-crater-crumble-main",
+   "route": "praia-da-rocha?h=12&life=2&eye=front",
+   "clock": "2027-01-01T12:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "main/praia-da-rocha-front.png"
+  },
+  {
+   "name": "meia-praia-side-main",
+   "build": "origin/gpu/0102-crater-crumble-main",
+   "route": "meia-praia?h=10&life=2&eye=side",
+   "clock": "2027-01-01T10:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "main/meia-praia-side.png"
+  },
+  {
+   "name": "meia-praia-front-main",
+   "build": "origin/gpu/0102-crater-crumble-main",
+   "route": "meia-praia?h=10&life=2&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "main/meia-praia-front.png"
+  },
+  {
+   "name": "praia-da-rocha-side-body",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "praia-da-rocha?h=12&life=2&eye=side",
+   "clock": "2027-01-01T12:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "body/praia-da-rocha-side.png"
+  },
+  {
+   "name": "praia-da-rocha-front-body",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "praia-da-rocha?h=12&life=2&eye=front",
+   "clock": "2027-01-01T12:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "body/praia-da-rocha-front.png"
+  },
+  {
+   "name": "meia-praia-side-body",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "meia-praia?h=10&life=2&eye=side",
+   "clock": "2027-01-01T10:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "body/meia-praia-side.png"
+  },
+  {
+   "name": "meia-praia-front-body",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "meia-praia?h=10&life=2&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "body/meia-praia-front.png"
+  }
+ ]
+}
