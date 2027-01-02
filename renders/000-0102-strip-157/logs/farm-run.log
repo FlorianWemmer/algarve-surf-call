@@ -1,0 +1,57 @@
+[22:44:58] 9 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-157
+[22:44:58] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:44:58] start tn (translate cf340733b57d)
+[22:44:58] start tb (translate 2ecf742b3de3)
+[22:44:58] start ta (translate bd6828cbfb82)
+[22:45:07] build cf340733b57d (origin/gpu/0102-strip-seam): page
+[22:45:07] build 2ecf742b3de3 (origin/gpu/0102-one-body-meas7): page
+[22:45:07] build bd6828cbfb82 (origin/gpu/0102-one-strip-seam7): page
+[22:45:15] tn: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:45:15] ta: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:45:15] tb: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:45:20] start carra-a (render bd6828cbfb82)
+[22:45:20] start bordeira-a (render cf340733b57d)
+[22:45:31] start arr-b (render 2ecf742b3de3)
+[22:45:36] not yet: carra-a lacks a shader of the guess, taken again
+[22:45:36] start caste-b (render 2ecf742b3de3)
+[22:45:37] not yet: bordeira-a lacks a shader of the guess, taken again
+[22:45:37] start arr-a (render bd6828cbfb82)
+[22:45:37] tn: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:45:42] not yet: arr-b lacks a shader of the guess, taken again
+[22:45:42] start caste-a (render bd6828cbfb82)
+[22:45:42] not yet: caste-b lacks a shader of the guess, taken again
+[22:45:42] start bordeira-a (render cf340733b57d)
+[22:45:47] not yet: arr-a lacks a shader of the guess, taken again
+[22:45:48] done tn 39.9s (1/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:45:59] not yet: caste-a lacks a shader of the guess, taken again
+[22:46:01] taken bordeira-a 18.8s, counts when the translation has its 49 programs
+[22:46:01] done bordeira-a 18.8s (2/9)
+[22:46:01] cf340733b57d: 1 pictures of the guess count
+[22:46:02] tb: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:46:02] start caste-b (render 2ecf742b3de3)
+[22:46:20] start arr-b (render 2ecf742b3de3)
+[22:46:20] done tb 72.2s (3/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:46:20] taken caste-b 17.4s, counts when the translation has its 50 programs
+[22:46:20] done caste-b 17.4s (4/9)
+[22:46:20] 2ecf742b3de3: 1 pictures of the guess count
+[22:46:21] ta: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:46:21] start caste-a (render bd6828cbfb82)
+[22:46:31] start arr-a (render bd6828cbfb82)
+[22:46:31] start carra-a (render bd6828cbfb82)
+[22:46:38] done ta 90.1s (5/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:46:38] taken arr-b 18.7s, counts when the translation has its 50 programs
+[22:46:38] done arr-b 18.7s (6/9)
+[22:46:38] 2ecf742b3de3: 1 pictures of the guess count
+[22:46:42] taken caste-a 20.8s, counts when the translation has its 50 programs
+[22:46:42] done caste-a 20.8s (7/9)
+[22:46:42] bd6828cbfb82: 1 pictures of the guess count
+[22:46:47] taken carra-a 16.1s, counts when the translation has its 49 programs
+[22:46:47] done carra-a 16.1s (8/9)
+[22:46:47] bd6828cbfb82: 1 pictures of the guess count
+[22:46:48] taken arr-a 17.4s, counts when the translation has its 50 programs
+[22:46:48] done arr-a 17.4s (9/9)
+[22:46:48] bd6828cbfb82: 1 pictures of the guess count
+[22:46:56] metrics.js: 6 pictures in 7.03 s: /Users/flo/surf-gpu-work/out/000-0102-strip-157/metrics.json
+[22:46:58] sheet.js: sheets in 1.6 s
+[22:46:59] lossless.js: 12 pictures (0 as differences) 15.1 -> 5.8 MB (38.5 %), pixels checked, in 0.8 s
+[22:46:59] 9 of 9 ok in 122 s: /Users/flo/surf-gpu-work/out/000-0102-strip-157/results.json
