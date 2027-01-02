@@ -1,0 +1,35 @@
+[20:56:35] 9 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-wedge-pass3
+[20:56:35] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:56:35] start tr (translate 372e8db2f33e)
+[20:56:36] build 890ed8c40191 (890ed8c4019108d4e046a21d4d0a0978b32df6fa): page
+[20:57:10] start main-arrifana-desk (render 890ed8c40191)
+[20:57:11] start main-carrapateira-phone (render 890ed8c40191)
+[20:57:25] done main-carrapateira-phone 13.8s (1/9)
+[20:57:26] done main-arrifana-desk 16.5s (2/9)
+[20:58:20] build 372e8db2f33e (372e8db2f33ecac232c3ba7a23ca5dc72b97f678): page
+[20:58:25] tr: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:58:26] start main-arrifana-phone (render 890ed8c40191)
+[20:58:27] start n6-arrifana-phone (render 372e8db2f33e)
+[20:58:29] start n6-arrifana-desk (render 372e8db2f33e)
+[20:58:34] tr: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:58:39] done main-arrifana-phone 12.5s (3/9)
+[20:58:40] start n6-carrapateira-phone (render 372e8db2f33e)
+[20:58:44] taken n6-arrifana-phone 16.2s, counts when the translation has its 45 programs
+[20:58:44] start n6-carrapateira-desk (render 372e8db2f33e)
+[20:58:45] taken n6-arrifana-desk 15.8s, counts when the translation has its 46 programs
+[20:58:46] done tr 25.2s (4/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:58:46] done n6-arrifana-phone 16.2s (5/9)
+[20:58:46] done n6-arrifana-desk 15.8s (6/9)
+[20:58:46] 372e8db2f33e: 2 pictures of the guess count
+[20:58:46] start main-carrapateira-desk (render 890ed8c40191)
+[20:58:50] taken n6-carrapateira-phone 10.6s, counts when the translation has its 44 programs
+[20:58:50] done n6-carrapateira-phone 10.6s (7/9)
+[20:58:50] 372e8db2f33e: 1 pictures of the guess count
+[20:58:55] taken n6-carrapateira-desk 10.3s, counts when the translation has its 45 programs
+[20:58:55] done n6-carrapateira-desk 10.3s (8/9)
+[20:58:55] 372e8db2f33e: 1 pictures of the guess count
+[20:58:56] done main-carrapateira-desk 10.2s (9/9)
+[20:59:07] metrics.js: 8 pictures in 9.67 s: /Users/flo/surf-gpu-work/out/0102-wedge-pass3/metrics.json
+[20:59:12] sheet.js: sheets in 4.8 s
+[20:59:17] lossless.js: 16 pictures (0 as differences) 26.7 -> 10.9 MB (40.9 %), pixels checked, in 4.3 s
+[20:59:17] 9 of 9 ok in 163 s: /Users/flo/surf-gpu-work/out/0102-wedge-pass3/results.json

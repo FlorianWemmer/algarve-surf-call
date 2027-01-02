@@ -1,0 +1,117 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "main/arrifana-phone.film/no-surf.png": {
+   "file": "main/arrifana-phone.film/no-surf.webp",
+   "base": null,
+   "pixels": "3a1f91c80d186578",
+   "bytes": 862998,
+   "png": 2069753
+  },
+  "main/arrifana-phone.film/no-water.png": {
+   "file": "main/arrifana-phone.film/no-water.webp",
+   "base": null,
+   "pixels": "83bd2ac23a6a854c",
+   "bytes": 376320,
+   "png": 1027222
+  },
+  "main/arrifana-desk.film/no-surf.png": {
+   "file": "main/arrifana-desk.film/no-surf.webp",
+   "base": null,
+   "pixels": "303c17d1150ff0e7",
+   "bytes": 890870,
+   "png": 2110248
+  },
+  "main/arrifana-desk.film/no-water.png": {
+   "file": "main/arrifana-desk.film/no-water.webp",
+   "base": null,
+   "pixels": "3da4f0957eeccb7f",
+   "bytes": 582032,
+   "png": 1492249
+  },
+  "n6/arrifana-phone.film/no-surf.png": {
+   "file": "n6/arrifana-phone.film/no-surf.webp",
+   "base": null,
+   "pixels": "1c2295e7f77de039",
+   "bytes": 897446,
+   "png": 2119756
+  },
+  "n6/arrifana-phone.film/no-water.png": {
+   "file": "n6/arrifana-phone.film/no-water.webp",
+   "base": null,
+   "pixels": "3a054123fff4ef74",
+   "bytes": 838226,
+   "png": 1810200
+  },
+  "n6/arrifana-desk.film/no-surf.png": {
+   "file": "n6/arrifana-desk.film/no-surf.webp",
+   "base": null,
+   "pixels": "4be6b2c6f771ccfa",
+   "bytes": 912692,
+   "png": 2147579
+  },
+  "n6/arrifana-desk.film/no-water.png": {
+   "file": "n6/arrifana-desk.film/no-water.webp",
+   "base": null,
+   "pixels": "02e7ec07f3c2b468",
+   "bytes": 828446,
+   "png": 1840221
+  },
+  "main/carrapateira-phone.film/no-surf.png": {
+   "file": "main/carrapateira-phone.film/no-surf.webp",
+   "base": null,
+   "pixels": "0081d47d36a3c7e5",
+   "bytes": 723648,
+   "png": 1775891
+  },
+  "main/carrapateira-phone.film/no-water.png": {
+   "file": "main/carrapateira-phone.film/no-water.webp",
+   "base": null,
+   "pixels": "b8200ddfca0287c8",
+   "bytes": 210030,
+   "png": 795908
+  },
+  "main/carrapateira-desk.film/no-surf.png": {
+   "file": "main/carrapateira-desk.film/no-surf.webp",
+   "base": null,
+   "pixels": "b372089068b9bd7f",
+   "bytes": 695424,
+   "png": 1699043
+  },
+  "main/carrapateira-desk.film/no-water.png": {
+   "file": "main/carrapateira-desk.film/no-water.webp",
+   "base": null,
+   "pixels": "e6697c7ddad92c5b",
+   "bytes": 289114,
+   "png": 1028467
+  },
+  "n6/carrapateira-phone.film/no-surf.png": {
+   "file": "n6/carrapateira-phone.film/no-surf.webp",
+   "base": null,
+   "pixels": "0ae1af9f16338dda",
+   "bytes": 747838,
+   "png": 1873626
+  },
+  "n6/carrapateira-phone.film/no-water.png": {
+   "file": "n6/carrapateira-phone.film/no-water.webp",
+   "base": null,
+   "pixels": "8b7987b397956509",
+   "bytes": 709758,
+   "png": 1661058
+  },
+  "n6/carrapateira-desk.film/no-surf.png": {
+   "file": "n6/carrapateira-desk.film/no-surf.webp",
+   "base": null,
+   "pixels": "8b8dbe74b368b0a4",
+   "bytes": 711606,
+   "png": 1746321
+  },
+  "n6/carrapateira-desk.film/no-water.png": {
+   "file": "n6/carrapateira-desk.film/no-water.webp",
+   "base": null,
+   "pixels": "6a772c9e6f26bc7b",
+   "bytes": 644660,
+   "png": 1535442
+  }
+ }
+}
