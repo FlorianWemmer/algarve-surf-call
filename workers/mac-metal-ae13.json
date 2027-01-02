@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T12:53:34Z",
+ "beat": "2027-01-02T12:54:08Z",
  "free_gb": 173,
- "gpu_now": 49,
+ "gpu_now": 54,
  "gpu_10min": 40,
  "hold": null,
  "running": [
@@ -20,7 +20,7 @@
   {
    "id": "0102-lip-slabclose",
    "since": "2027-01-02T12:50:00Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 8,
    "total": 8,
    "large": false,
@@ -30,7 +30,7 @@
    "id": "0102-one-sheet-cut1",
    "since": "2027-01-02T12:53:16Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 9,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -38,9 +38,18 @@
   {
    "id": "0102-sealight-t11",
    "since": "2027-01-02T12:53:30Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 33,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-base",
+   "since": "2027-01-02T12:53:41Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 18,
    "large": false,
    "exclusive": false
   }
@@ -48,7 +57,7 @@
  "uploading": [
   {
    "id": "0102-closeout-above5",
-   "up": 25,
+   "up": 31,
    "parts": 39
   },
   {

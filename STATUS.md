@@ -1,28 +1,28 @@
 # Render farm
 
-Written 2027-01-02 12:53 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 12:54 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 12:49 | 12:53 | 173 GB | 49 %, 40 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 12:49 | 12:54 | 173 GB | 54 %, 40 % | working |
 
-## Running (4)
+## Running (5)
 
 - **0102-foam-through2** 31 of 31, pictures, since 12:50, mac-metal-ae13
-- **0102-lip-slabclose** 8 of 8, pictures, since 12:50, mac-metal-ae13
-- **0102-one-sheet-cut1** 3 of 19, pictures, since 12:53, mac-metal-ae13
-- **0102-sealight-t11** 0 of 33, prepare, since 12:53, mac-metal-ae13
+- **0102-lip-slabclose** 8 of 8, commit, since 12:50, mac-metal-ae13
+- **0102-one-sheet-cut1** 9 of 19, pictures, since 12:53, mac-metal-ae13
+- **0102-sealight-t11** 0 of 33, pictures, since 12:53, mac-metal-ae13
+- **0102-veil-base** 1 of 18, pictures, since 12:53, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (2), in order
 
-1. 0102-veil-base: 18 pictures
-2. 0102-wedge-eye-try: 9 pictures
-3. 0102-wedge-one-main: 16 pictures
+1. 0102-wedge-eye-try: 9 pictures
+2. 0102-wedge-one-main: 16 pictures
 
 ## Pictures going up
 
-- 0102-closeout-above5: 25 of 39 parts
+- 0102-closeout-above5: 31 of 39 parts
 - 0102-closeout-check5: 0 of 1 parts
 - 0102-lip-day-film: 0 of 31 parts
 - 0102-lip-day-gate: 0 of 6 parts
