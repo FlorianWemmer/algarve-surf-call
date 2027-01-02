@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:34:06Z",
+ "beat": "2027-01-02T16:34:43Z",
  "free_gb": 162,
- "gpu_now": 75,
- "gpu_10min": 26,
+ "gpu_now": 0,
+ "gpu_10min": 28,
  "hold": null,
  "running": [
   {
@@ -36,15 +36,6 @@
    "exclusive": false
   },
   {
-   "id": "0102-one-white-check6",
-   "since": "2027-01-02T16:31:53Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-closeout-side-check",
    "since": "2027-01-02T16:33:07Z",
    "stage": "checks",
@@ -56,9 +47,18 @@
   {
    "id": "0102-crater-next4",
    "since": "2027-01-02T16:33:27Z",
-   "stage": "pictures",
-   "done": 6,
+   "stage": "checks",
+   "done": 14,
    "total": 14,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-check9",
+   "since": "2027-01-02T16:34:33Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   }
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-main2",
-   "up": 17,
+   "up": 35,
    "parts": 109
   },
   {
@@ -576,6 +576,11 @@
   },
   {
    "id": "0102-sealight-meia1",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-one-white-check6",
    "up": 0,
    "parts": 1
   },
