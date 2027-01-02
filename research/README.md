@@ -75,6 +75,7 @@ Close-outs, lip, score
 - Sandbanks are those of 26 December 2026. The survey of 2011 misses today's sand by about 0.5 m in the south, 0.7 to 1.0 m in the west [shallows].
 - Close-out limits at Telheiro, Martinhal, Salema and Vau are guesses. Arrifana's tide shape fits neither 31 December nor 1 January.
 - Is a high score a good session? One diary: 59% of pairs [47, 71]. Only the group's stars can tell, bad days included [score_check].
+- Meia Praia stayed the beginner Go on 31 December to 2 January while the camera saw a 0.3 to 0.4 m dump: the beginner curve gives 0.4 m 0.75 of ideal and `dumps` never enters the score. But cameras call 30 of 33 readings under 0.5 m at the south beaches a dump, Mareta too when the group surfed 0.6 m there with 4 stars. Needs a beginner rating at 0.3 to 0.45 m or a reading from the sand at Meia. A seen beach taking the coast factor of the other two was better on 2 of 5 days only, in sample: not in.
 - Judgement only: the intermediate level, lefts and rights, boards, the penalty for hollow beaches. Summer and southerly swell are little tested.
 
 **Trials with rules fixed in advance. Do not change a rule after looking.**
