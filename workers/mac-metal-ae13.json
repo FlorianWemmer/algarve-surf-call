@@ -2,49 +2,55 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T19:18:51Z",
- "free_gb": 168,
- "gpu_now": 73,
- "gpu_10min": 39,
+ "beat": "2027-01-02T19:19:28Z",
+ "free_gb": 169,
+ "gpu_now": 46,
+ "gpu_10min": 41,
  "hold": null,
  "running": [
   {
-   "id": "000-sealight-cut6-check",
-   "since": "2027-01-02T19:16:42Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
+   "id": "0102-veil-stay2",
+   "since": "2027-01-02T19:19:00Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 13,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-veil-ends5",
-   "since": "2027-01-02T19:16:42Z",
+   "id": "0102-smooth-rim4",
+   "since": "2027-01-02T19:19:19Z",
    "stage": "pictures",
-   "done": 14,
-   "total": 14,
+   "done": 0,
+   "total": 7,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-camera-body3",
-   "since": "2027-01-02T19:16:42Z",
-   "stage": "pictures",
-   "done": 28,
-   "total": 28,
+   "id": "0102-wedge-pass2",
+   "since": "2027-01-02T19:19:24Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 9,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-white-weld12",
-   "since": "2027-01-02T19:16:42Z",
-   "stage": "pictures",
-   "done": 1,
-   "total": 5,
+   "id": "0102-lip-edge8",
+   "since": "2027-01-02T19:19:24Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 16,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-sealight-arredge",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
