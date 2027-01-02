@@ -1,0 +1,2 @@
+{"note":"Crater: clock and camera of film frame 96 (zavial-beach turn 37)","defaults":{"raw":"only","clock":"2026-12-31T11:00","size":"390x844","dpr":2,"timeout":420},
+ "jobs":[{"name":"probe","build":"origin/gpu/0102-crater-probe","route":"zavial-beach?film=1&ride=1&turn=37","film":{"frames":121,"step":35},"out":"probe/z37.png"}]}
