@@ -1289,7 +1289,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   born=mix(born,min(born,max(0.,2.25*(born-1.))),step(0.,born)*smoothstep(.15,.25,hard));
   // Out in deeper water the same wave is longer for its height (solitary wave).
   place/=pow(1.+.0195*max(0.,d-bank)/max(.1,face),1.5);
-  float crestHeight=outlineHeight(place,born,hard)*(1.-smoothstep(2.2,3.14,abs(off)))/mix(1.,.72,smoothstep(1.,2.5,born));
+  float crestHeight=outlineHeight(place,born,hard)*(1.-smoothstep(2.2,3.14,abs(off)));
   form=mix(form,2.*crestHeight-.5,gathered);
   level=2.*a*gathered*crestHeight;
   float y=a*form;
