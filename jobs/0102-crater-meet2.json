@@ -1,0 +1,59 @@
+{
+ "note": "Crater: ends of a lip that throws with power's law, Bordeira wave 76 and Arrifana wave 191",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-crater-meet-power",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bordeira-76",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=-16,3.2,14,-16,0.6,-8,45",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/bordeira-76.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-meet-power",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bordeira-76e",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/bordeira-76e.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-meet-power",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-191",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=15,4,24,15,0.6,0,40",
+   "at": 2.5,
+   "film": {
+    "frames": 40,
+    "step": 110,
+    "keep": true
+   },
+   "out": "film/arrifana-191.png",
+   "hide": "riders,people"
+  }
+ ]
+}
