@@ -1885,7 +1885,8 @@ void main() {
     else dz=p-world;
   }
   if(own){
-    follows=vec3(-1.,on,0.);
+    vec2 label=texelFetch(sweptPlaces,cell,0).zw;
+    follows=vec3(-1.,on,rest.z-base.z-wave.off+wave.lean*(float(cell.y)<=floor(${sweptTip}*float(here.y)) ? label.x : label.y));
     float green=on*(1.-smoothstep(1.2,2.2,wave.age));
     crest.yz*=1.-green; frontAge*=1.-green; rolled*=1.-green;
     // Over the lip and its tube the chop is that of the crest: both sides of the sheet move together.
@@ -3347,6 +3348,10 @@ void main(){
   float unfold=.8*smoothstep(.3,1.2,face*crest.w);
   vec2 lies=rest.xz-vec2(0.,unfold*world.y);
   vec2 liesX=pixelX.xz-vec2(0.,unfold*pixelX.y), liesY=pixelY.xz-vec2(0.,unfold*pixelY.y);
+  // On the breaking wave the water's own place counts along its curve: lip, roof and wall lie over one another.
+  vec3 alongCurve=vec3(0.,-swellNormal.z,swellNormal.y)*inversesqrt(max(1.e-4,dot(swellNormal.yz,swellNormal.yz)));
+  lies.y=mix(lies.y,follows.z,follows.y);
+  liesX.y=mix(liesX.y,dot(pixelX,alongCurve),follows.y); liesY.y=mix(liesY.y,dot(pixelY,alongCurve),follows.y);
   vec2 unfoldedRest=lies, unfoldedX=liesX, unfoldedY=liesY;
 #endif
   lies+=vec2(3.7*sin(.021*p.y+1.3*sin(.013*p.x))+1.6*sin(.047*p.y-.031*p.x),
@@ -3766,14 +3771,19 @@ void main(){
   const float threadsLong=1., inshore=0.;
 #else
   vec2 driftFoam=rest.xz-vec2(alongshore,1.12)*clock, pulled=driftFoam*vec2(1.,.42);
-  vec2 filmX=pixelX.xz*vec2(1.,.62)-vec2(0.,.78*pixelX.y), filmY=pixelY.xz*vec2(1.,.62)-vec2(0.,.78*pixelY.y);
+  vec2 filmX=vec2(pixelX.x,mix(.62*pixelX.z-.78*pixelX.y,.62*dot(pixelX,alongCurve),follows.y));
+  vec2 filmY=vec2(pixelY.x,mix(.62*pixelY.z-.78*pixelY.y,.62*dot(pixelY,alongCurve),follows.y));
   const float threadsLong=1.55;
   float inshore=smoothstep(1.,8.,rest.y+29.);
 #endif
   float pixel=max(sqrt(length(filmX)*length(filmY)),.125*max(length(filmX),length(filmY)));
   float cap=texture2D(rockBed,uv).r*5.1-3.1;
   float gate=smoothstep(.1,.65,face), size=smoothstep(.35,2.4,H), shoal=0.;
-  vec2 place=(world.xz-foamFrame.xy)/foamFrame.zw+.5;
+#ifdef JET
+  vec2 place=vec2(0.);
+#else
+  vec2 place=(mix(world.xz,rest.xz,follows.y)-foamFrame.xy)/foamFrame.zw+.5;
+#endif
   float simulated=smoothstep(0.,.15,min(min(place.x,place.y),min(1.-place.x,1.-place.y)));
 #ifdef JET
   simulated=0.;
@@ -3820,7 +3830,7 @@ void main(){
 #ifdef JET
     vec2 film=jetWater.xy;
 #else
-    vec2 film=driftFoam*vec2(1.,.62)-vec2(0.,world.y*.78)
+    vec2 film=vec2(driftFoam.x,mix(driftFoam.y*.62-world.y*.78,.62*(follows.z-1.12*clock),follows.y))
       +vec2(1.1,1.5)*(vec2(curls,noiseAt(mat2(.94,.34,-.34,.94)*driftFoam*.33+40.))-.5);
 #endif
     shoal=(1.-smoothstep(.486,.499,edge))*smoothstep(-3.1,-2.45,cap)*smoothstep(-.44-.55*min(2.,face),.34,cap-tide+.5*(eddy-.65));
@@ -3882,7 +3892,7 @@ void main(){
 #ifndef JET
     proud=landing;
     amount*=1.-.45*drawn;
-    film.y+=.55*drawn*world.y; filmX.y+=.55*drawn*pixelX.y; filmY.y+=.55*drawn*pixelY.y;
+    film.y+=.55*drawn*(1.-follows.y)*world.y; filmX.y+=.55*drawn*(1.-follows.y)*pixelX.y; filmY.y+=.55*drawn*(1.-follows.y)*pixelY.y;
     vec2 trueX=dFdx(film), trueY=dFdy(film);
     if(length(trueX)>length(filmX)) filmX=trueX;
     if(length(trueY)>length(filmY)) filmY=trueY;
