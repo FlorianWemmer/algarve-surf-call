@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:31:26Z",
- "disk_free_gb": 137,
+ "updated": "2027-01-02T00:32:07Z",
+ "disk_free_gb": 134,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:31:26Z",
-   "free_gb": 137,
-   "gpu_now": 87,
-   "gpu_10min": 56,
+   "beat": "2027-01-02T00:32:07Z",
+   "free_gb": 134,
+   "gpu_now": 97,
+   "gpu_10min": 58,
    "hold": null
   }
  ],
@@ -35,20 +35,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-1-0004-tube-slabdbg3",
-   "since": "2027-01-02T00:30:09Z",
-   "stage": "pictures",
-   "done": 1,
-   "total": 2,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-0005-tube-slabdbg4",
    "since": "2027-01-02T00:30:33Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 2,
    "large": false,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "000-2237-cinema-film-m2235",
    "since": "2027-01-02T00:30:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -68,8 +58,18 @@
    "id": "000-2310-barrel-ref-fine",
    "since": "2027-01-02T00:30:51Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-0037-early-pre",
+   "since": "2027-01-02T00:32:07Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 46,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -145,8 +145,14 @@
  ],
  "uploading": [
   {
+   "id": "000-0-1-0004-tube-slabdbg3",
+   "up": 0,
+   "parts": 3,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "000-2236-cinema-barrels-m2235",
-   "up": 58,
+   "up": 70,
    "parts": 79,
    "worker": "mac-metal-ae13"
   },
@@ -170,6 +176,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T00:32:03Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 113,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 43.8 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "000-0-1-0004-tube-slabdbg3"
+  },
   {
    "at": "2027-01-02T00:30:49Z",
    "worker": "mac-metal-ae13",
@@ -672,19 +690,6 @@
    "uploaded": true,
    "commit": "b51ffa1321d77fae23fee1ff0b5f96bc7bf2d6cb",
    "id": "000-0-1-2336-reform-lull"
-  },
-  {
-   "at": "2027-01-01T23:49:57Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 362,
-   "ok": 20,
-   "total": 20,
-   "result": "20/20 ok, JOBS 6, adapter apple/metal-3, render mean 5.9 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "2fd6a1e91852c92641603982308d3dce2011c3d6",
-   "id": "000-0-1-2336-sand2"
   }
  ]
 }
