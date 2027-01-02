@@ -1,0 +1,877 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T19:40:10.699Z",
+ "finished": "2027-01-02T19:41:22.532Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "ae05635e9a8bcafc158aef2a13d285cb232b794c": {
+   "sha": "ae05635e9a8bcafc158aef2a13d285cb232b794c",
+   "names": [
+    "origin/gpu/0102-crater-noheap-cam"
+   ],
+   "dir": "research/lab/render/cache/wt/ae05635e9a8b",
+   "base": "http://127.0.0.1:50747",
+   "build_s": null,
+   "warm": "warm"
+  },
+  "cbc05f334295a6ba2fd8a23320a6a661456f8900": {
+   "sha": "cbc05f334295a6ba2fd8a23320a6a661456f8900",
+   "names": [
+    "origin/gpu/0102-crater-drops-cam"
+   ],
+   "dir": "research/lab/render/cache/wt/cbc05f334295",
+   "base": "http://127.0.0.1:50748",
+   "build_s": null,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "auto-translate-0102-crater-noheap-cam",
+   "type": "translate",
+   "build": "origin/gpu/0102-crater-noheap-cam",
+   "sha": "ae05635e9a8bcafc158aef2a13d285cb232b794c",
+   "out": "auto-translate-0102-crater-noheap-cam.json",
+   "ok": true,
+   "seconds": 38.3,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "auto-translate-0102-crater-noheap-cam.json"
+   ],
+   "sha256": "f4d07838c701881c707aa28da9ee6326e929c9d8269e886b0de5bc4f5ad28750",
+   "committed_sha256": "1929221ffaa8bd0858448e494d79e81b73adb7e395edaeb3a744c874a63df38a",
+   "same_as_commit": false,
+   "source": "dadb148054be08a7",
+   "committed_source": "4b56f93ffa8d0c80",
+   "programs": 59,
+   "added": 38,
+   "removed": 38,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 64",
+    "59 programs, 1118 parts, 989 KB"
+   ],
+   "wall_s": 38.8,
+   "waited_s": 0.5
+  },
+  {
+   "i": 1,
+   "name": "auto-translate-0102-crater-drops-cam",
+   "type": "translate",
+   "build": "origin/gpu/0102-crater-drops-cam",
+   "sha": "cbc05f334295a6ba2fd8a23320a6a661456f8900",
+   "out": "auto-translate-0102-crater-drops-cam.json",
+   "ok": true,
+   "seconds": 58.7,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "auto-translate-0102-crater-drops-cam.json"
+   ],
+   "sha256": "2fdfacaa40d38388d657d101bb68830622bd2dd68442796b5f9e9226e27679c0",
+   "committed_sha256": "1929221ffaa8bd0858448e494d79e81b73adb7e395edaeb3a744c874a63df38a",
+   "same_as_commit": false,
+   "source": "cd25497c66383bf9",
+   "committed_source": "4b56f93ffa8d0c80",
+   "programs": 59,
+   "added": 38,
+   "removed": 38,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 64",
+    "59 programs, 1112 parts, 987 KB"
+   ],
+   "wall_s": 59.1,
+   "waited_s": 0.5
+  },
+  {
+   "i": 2,
+   "name": "zavial-14a",
+   "type": "render",
+   "build": "origin/gpu/0102-crater-noheap-cam",
+   "sha": "ae05635e9a8bcafc158aef2a13d285cb232b794c",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 1.4,
+   "raw": "only",
+   "out": "heap/zavial-14a.png",
+   "ok": true,
+   "seconds": 7.3,
+   "exit": 0,
+   "files": [
+    "heap/zavial-14a.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 2,
+    "out": "/Users/flo/surf-gpu-work/out/0102-crater-dropside/heap/zavial-14a.png",
+    "route": "zavial-point?h=15&life=1&eye=side",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.4,
+    "frame_ms": 19.39,
+    "total_s": 2.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 1.4,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 7.3,
+   "waited_s": 23.9
+  },
+  {
+   "i": 3,
+   "name": "zavial-14b",
+   "type": "render",
+   "build": "origin/gpu/0102-crater-drops-cam",
+   "sha": "cbc05f334295a6ba2fd8a23320a6a661456f8900",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 1.4,
+   "raw": "only",
+   "out": "heap/zavial-14b.png",
+   "ok": true,
+   "seconds": 8.2,
+   "exit": 0,
+   "files": [
+    "heap/zavial-14b.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 3,
+    "out": "/Users/flo/surf-gpu-work/out/0102-crater-dropside/heap/zavial-14b.png",
+    "route": "zavial-point?h=15&life=1&eye=side",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2,
+    "frame_ms": 218.42,
+    "total_s": 2,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 1.4,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 8.2,
+   "waited_s": 50.5
+  },
+  {
+   "i": 4,
+   "name": "zavial-22a",
+   "type": "render",
+   "build": "origin/gpu/0102-crater-noheap-cam",
+   "sha": "ae05635e9a8bcafc158aef2a13d285cb232b794c",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.2,
+   "raw": "only",
+   "out": "heap/zavial-22a.png",
+   "ok": true,
+   "seconds": 15.6,
+   "exit": 0,
+   "files": [
+    "heap/zavial-22a.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 4,
+    "out": "/Users/flo/surf-gpu-work/out/0102-crater-dropside/heap/zavial-22a.png",
+    "route": "zavial-point?h=15&life=1&eye=side",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 3.6,
+    "frame_ms": 44.42,
+    "total_s": 3.7,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.2,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@3s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 15.6,
+   "waited_s": 32.1
+  },
+  {
+   "i": 5,
+   "name": "zavial-22b",
+   "type": "render",
+   "build": "origin/gpu/0102-crater-drops-cam",
+   "sha": "cbc05f334295a6ba2fd8a23320a6a661456f8900",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 2.2,
+   "raw": "only",
+   "out": "heap/zavial-22b.png",
+   "ok": true,
+   "seconds": 8.3,
+   "exit": 0,
+   "files": [
+    "heap/zavial-22b.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 5,
+    "out": "/Users/flo/surf-gpu-work/out/0102-crater-dropside/heap/zavial-22b.png",
+    "route": "zavial-point?h=15&life=1&eye=side",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.5,
+    "frame_ms": 11.36,
+    "total_s": 2.6,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 2.2,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.661668542185456,
+     "n": 187,
+     "top": 1.0717153549194336,
+     "x0": 16,
+     "way": 1,
+     "throwing": true,
+     "t0": 2745.4999999999923,
+     "H": 2.6616685421854567,
+     "P": 0.8107468075389179,
+     "at": -5.400000000007822,
+     "late": [
+      12.199999999999818,
+      7.899999999992815
+     ],
+     "first": [
+      [
+       -24,
+       8.6
+      ],
+      [
+       -22,
+       8.1
+      ],
+      [
+       -20,
+       7.8
+      ],
+      [
+       -18,
+       7.7
+      ],
+      [
+       -16,
+       7.6
+      ],
+      [
+       -14,
+       7.4
+      ],
+      [
+       -12,
+       7.3
+      ],
+      [
+       -10,
+       7
+      ],
+      [
+       -8,
+       6.5
+      ],
+      [
+       -6,
+       6
+      ],
+      [
+       -4,
+       5.3
+      ],
+      [
+       -2,
+       4.6
+      ],
+      [
+       0,
+       3.9
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2.2
+      ],
+      [
+       6,
+       1.7
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       0.5
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       18,
+       0.1
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "z0": -54.06938489987306,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 8.3,
+   "waited_s": 47.1
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 1.8
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 10.4
+  }
+ }
+}

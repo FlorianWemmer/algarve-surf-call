@@ -1,0 +1,65 @@
+{
+ "note": "Crater: drops at Zavial from the side, old height (a) and from the water (b)",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-crater-noheap-cam",
+   "keep": true,
+   "name": "auto-translate-0102-crater-noheap-cam"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-crater-drops-cam",
+   "keep": true,
+   "name": "auto-translate-0102-crater-drops-cam"
+  },
+  {
+   "build": "origin/gpu/0102-crater-noheap-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavial-14a",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 1.4,
+   "out": "heap/zavial-14a.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-drops-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavial-14b",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 1.4,
+   "out": "heap/zavial-14b.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-noheap-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavial-22a",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 2.2,
+   "out": "heap/zavial-22a.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-drops-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavial-22b",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 2.2,
+   "out": "heap/zavial-22b.png"
+  }
+ ]
+}
