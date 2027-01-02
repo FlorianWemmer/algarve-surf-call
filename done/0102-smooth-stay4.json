@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T17:43:12Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 204,
+ "ok": 0,
+ "total": 0,
+ "result": "check: gpu/0102-smooth-stay ok",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}
