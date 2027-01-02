@@ -976,7 +976,7 @@ float uneven1(float x,float period,float seed,float dx){
 vec2 lipLobes(float x,float wave,float age,float H,float dx){
   float falls=smoothstep(.3,.8,age)*(1.-smoothstep(.8,1.,age));
   return falls*vec2(.06*uneven1(x,H,17.*wave,dx)+.02*uneven1(x,.6*H,23.*wave,dx),
-    .10*(2.*abs(uneven1(x,.55*H,29.*wave,dx))-.7)+.045*(2.*abs(uneven1(x,.27*H,37.*wave,dx))-.7));
+    .10*(2.*abs(uneven1(x,.55*H,29.*wave,dx))-.7)+.045*(2.*abs(uneven1(x,.27*H,37.*wave,dx))-.7)+.025*(2.*abs(uneven1(x,.16*H,41.*wave,dx))-.7));
 }
 float ease5(float a,float b,float x){ float t=clamp((x-a)/(b-a),0.,1.); return t*t*t*(t*(6.*t-15.)+10.); }
 // How much of the swept surface shows u heights ahead of the crest at rest. At its ends it is the sea itself.
@@ -3598,6 +3598,8 @@ void main(){
   vec2 perturb=tilt_;
   float drawnFace=0.;
 #ifndef JET
+  // lipThin: 1 in the thin water of the lip, as thick as it is from side to side there. Its edge is round.
+  float lipH=max(.5,face*crest.w), toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/lipH));
   float drawn=smoothstep(.20,.55,abs(swellNormal.z))*(1.-smoothstep(12.,45.,r))
     *smoothstep(.3,1.2,face*crest.w);
   vec2 u=unfoldedRest, ux=unfoldedX, uy=unfoldedY;
@@ -3608,8 +3610,16 @@ void main(){
     vec2(ux.y*.11,ux.x*.31+.04*ux.y),vec2(uy.y*.11,uy.x*.31+.04*uy.y));
   vec2 fineRibs=windLayer(vec2(.55*u.x-.05*u.y-sway,.27*u.y),
     vec2(.55*ux.x-.05*ux.y,.27*ux.y),vec2(.55*uy.x-.05*uy.y,.27*uy.y));
+  // In flight the water keeps only what draws it out: threads from the crest to the tip instead of ripples.
+  perturb*=1.-.8*lipThin; drawn*=1.-lipThin;
   perturb+=.7*drawn*patchy*vec2(.06*ribs.y+.05*fineRibs.x,.045*ribs.x+.06*fineRibs.y);
   drawnFace=clamp(.6*ribs.y+.5*fineRibs.x+.3*fineRibs.y,-1.,1.)*drawn*patchy;
+  if(lipThin>0.){
+    float waver=.5*(grainAt(vec2(.4*rest.x,.5*tube.w),.5*length(pixelX))-.5);
+    vec2 lines=windLayer(vec2(.10*tube.w,.85*rest.x+waver),vec2(.10*ux.y,.85*ux.x),vec2(.10*uy.y,.85*uy.x));
+    vec2 fineLines=windLayer(vec2(.24*tube.w,2.1*rest.x-waver)+11.,vec2(.24*ux.y,2.1*ux.x),vec2(.24*uy.y,2.1*uy.x));
+    perturb+=lipThin*vec2(.045*lines.y+.035*fineLines.y,.005*lines.x+.004*fineLines.x);
+  }
 #endif
   float contactShade=0.;
 #ifdef BOARD_CONTACT
@@ -3897,8 +3907,6 @@ void main(){
   // Light that crosses the crest to the eye, in and out again, by the loss on the way to the bed: most under the crest, none at the foot.
   // The sky's is scattered on its way and has the water's own colour, the sun's comes straight and greener.
   vec3 crossed=exp(-vec3(.82,.37,.46)*2.*(2.3*max(0.,.586*H-world.y)+.18*H));
-  // Water of the lip: as thick as it is from side to side there, not as deep as it lies under the crest. Its edge is round.
-  float toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/max(.5,H)));
   float passes=wall*frontSide*across*(1.-lipThin), own=luma(inner*inner);
   inner*=sqrt(1.+.10*passes*luma(crossed*fillLight*fillLight)/max(own,1.e-5));
   inner=sqrt(inner*inner+.8*passes*lipSun*smoothstep(.05,.4,fromBehind)*(sunDir.y+.3*fromBehind)*waterPhase(toSun)*crossed*sunLight*sunLight);
@@ -3906,8 +3914,8 @@ void main(){
     // Little water scatters little light and lets through what lies behind it: the dark tube, or the sky over its roof.
     // It hangs in streaks, thicker and thinner.
     float lipPixel=max(length(dFdx(world)),length(dFdy(world)));
-    float streaks=.55*grainAt(vec2(2.6*rest.x,.5*tube.w),2.6*lipPixel)+.45*grainAt(vec2(7.5*rest.x,1.1*tube.w+9.),7.5*lipPixel)-.5;
-    float lipWay=lipDepth*clamp(1.+1.7*streaks,.5,1.7)/max(.22,abs(dot(swellNormal,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
+    float streaks=.55*grainAt(vec2(2.6*rest.x,.14*tube.w),2.6*lipPixel)+.45*grainAt(vec2(7.5*rest.x,.4*tube.w+9.),7.5*lipPixel)-.5;
+    float lipWay=lipDepth*clamp(1.+.8*streaks,.7,1.4)/max(.22,abs(dot(swellNormal,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
     vec3 lipPassed=exp(-vec3(.82,.37,.46)*(1.1+2.4*lipWay+1.2*min(toTip,1.5))), skyThrough=horizonLight(-v);
     vec3 lit=lipPassed*(.24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight);
     vec3 behind=mix(.35*inner*inner,lipPassed*skyThrough*skyThrough,roof);
@@ -4209,16 +4217,20 @@ void main(){
       c=mix(c,bubblesRGB*(.80+.2*torn.z),torn.x);
     }
   }
-  // The falling lip turns milky toward its edge, over an uneven width and in faint streaks along its fall, which wander and end.
-  // In the landed one the white of the splash takes over. Texture sizes are set by hand, so it may branch.
+  // The falling lip turns milky toward its edge, over an uneven width and in faint streaks along its fall, which wander
+  // and end. In the landed one the white of the splash takes over. Texture sizes are set by hand, so it may branch.
   float since=-follows.x-4., falls=smoothstep(.3,.95,since)*(1.-smoothstep(1.05,1.5,since)), rimAt=toTip/max(.5,H);
   if(rimAt<.8 && follows.y*falls>.01){
     float rimPixel=max(length(dFdx(world)),length(dFdy(world)));
     vec2 rim=vec2(rest.x+.16*(grainAt(vec2(2.1*rest.x,3.7*tube.w),3.7*rimPixel)-.5),tube.w);
     float lobes=.6*grainAt(vec2(1.1*rest.x,7.5+.8*tube.w),1.1*rimPixel)+.4*grainAt(vec2(4.3*rim.x,19.5+2.*tube.w),4.3*rimPixel);
     float threads=.25*grainAt(rim*vec2(9.,2.4),9.*rimPixel)+.35*grainAt(rim*vec2(23.,6.)+5.,23.*rimPixel)+.4*grainAt(rim*vec2(47.,17.)+11.,47.*rimPixel);
-    float milk=.45*exp(-rimAt/mix(.06,.20,smoothstep(.35,.7,lobes)))+.9*exp(-rimAt/mix(.006,.03,smoothstep(.4,.7,lobes)));
-    vec3 rimRGB=.95*foamLight(normalize(swellNormal+vec3(0.,1.,0.)),sunDir,directSun,foamSun(directSun,shade,1.),1.);
+    // Torn in places, whole and clear between them: stretches of a few metres, and gaps of half a metre in them.
+    float torn=smoothstep(.34,.62,.55*grainAt(vec2(.55*rest.x,71.5),.55*rimPixel)+.45*grainAt(vec2(2.1*rim.x,57.5+1.5*tube.w),2.1*rimPixel));
+    float milk=mix(.10,1.,torn)*(.5*exp(-rimAt/mix(.05,.22,smoothstep(.35,.7,lobes)))+.9*exp(-rimAt/mix(.004,.035,smoothstep(.35,.7,threads))));
+    // Single threads run down the whole lip.
+    milk+=.12*smoothstep(.55,.85,grainAt(vec2(10.*rest.x,.22*tube.w+83.),10.*rimPixel))*(1.-smoothstep(.2,.8,rimAt));
+    vec3 rimRGB=.95*foamLight(normalize(swellNormal+vec3(0.,2.5,0.)),sunDir,directSun,foamSun(directSun,shade,1.),1.);
     c=mix(c,rimRGB,foamHides(falls*milk*mix(.95,.25+1.5*smoothstep(.3,.75,threads),smoothstep(0.,.06,rimAt))));
   }
 #endif
