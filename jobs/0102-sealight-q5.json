@@ -1,0 +1,63 @@
+{
+ "note": "Steps between today's blue and the law, Vale Figueira 040",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t20"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t20",
+   "keep": true
+  },
+  {
+   "name": "vale-t0",
+   "route": "vale-figueira?film=1&ride=1&trial=0",
+   "clock": "2026-12-31T11:00",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "timeout": 600,
+   "out": "vale/t0.png"
+  },
+  {
+   "name": "vale-t140",
+   "route": "vale-figueira?film=1&ride=1&trial=140",
+   "clock": "2026-12-31T11:00",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "timeout": 600,
+   "out": "vale/t140.png"
+  },
+  {
+   "name": "vale-t141",
+   "route": "vale-figueira?film=1&ride=1&trial=141",
+   "clock": "2026-12-31T11:00",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "timeout": 600,
+   "out": "vale/t141.png"
+  },
+  {
+   "name": "vale-t142",
+   "route": "vale-figueira?film=1&ride=1&trial=142",
+   "clock": "2026-12-31T11:00",
+   "film": {
+    "frames": 42,
+    "step": 100
+   },
+   "timeout": 600,
+   "out": "vale/t142.png"
+  }
+ ]
+}

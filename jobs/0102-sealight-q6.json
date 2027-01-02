@@ -1,0 +1,55 @@
+{
+ "note": "The same from above, Beliche",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t20"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t20",
+   "keep": true
+  },
+  {
+   "name": "bel54-t0",
+   "route": "beliche?pose=.94,1.3&trial=0",
+   "clock": "2026-12-31T12:00",
+   "at": -2,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "bel54/t0.png"
+  },
+  {
+   "name": "bel54-t140",
+   "route": "beliche?pose=.94,1.3&trial=140",
+   "clock": "2026-12-31T12:00",
+   "at": -2,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "bel54/t140.png"
+  },
+  {
+   "name": "bel54-t141",
+   "route": "beliche?pose=.94,1.3&trial=141",
+   "clock": "2026-12-31T12:00",
+   "at": -2,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "bel54/t141.png"
+  },
+  {
+   "name": "bel54-t142",
+   "route": "beliche?pose=.94,1.3&trial=142",
+   "clock": "2026-12-31T12:00",
+   "at": -2,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "bel54/t142.png"
+  }
+ ]
+}

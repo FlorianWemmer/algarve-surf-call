@@ -1,0 +1,47 @@
+{
+ "note": "What draws the patches at the wall's foot: the mirrored wall soft, and off",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t20"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t20",
+   "keep": true
+  },
+  {
+   "name": "arr-t104",
+   "route": "arrifana?h=11&life=1&eye=side&trial=104",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t104.png"
+  },
+  {
+   "name": "arr-t106",
+   "route": "arrifana?h=11&life=1&eye=side&trial=106",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t106.png"
+  },
+  {
+   "name": "cor-t104",
+   "route": "cordoama?h=9&life=1&eye=side&trial=104",
+   "clock": "2026-12-31T09:00",
+   "at": -0.2,
+   "out": "cor/t104.png"
+  },
+  {
+   "name": "cor-t106",
+   "route": "cordoama?h=9&life=1&eye=side&trial=106",
+   "clock": "2026-12-31T09:00",
+   "at": -0.2,
+   "out": "cor/t106.png"
+  }
+ ]
+}
