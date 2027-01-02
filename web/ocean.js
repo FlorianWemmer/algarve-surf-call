@@ -972,9 +972,9 @@ float uneven1(float x,float period,float seed,float dx){
   return (2.*mix(a,b,f*f*f*(f*(6.*f-15.)+10.))-1.)*smoothstep(3.,5.,period/dx);
 }
 // How much farther the lip reaches there, and how far its edge hangs past the curve's, in H. The edge hangs in lobes, round
-// below and pointed between them, and they grow as it falls.
+// // below and pointed between them, and they grow as it falls. Gone when it lands: from then on lip and sea meet in one point of the curve.
 vec2 lipLobes(float x,float wave,float age,float H,float dx){
-  float falls=smoothstep(.3,1.,age)*(1.-smoothstep(1.1,1.5,age));
+  float falls=smoothstep(.3,.8,age)*(1.-smoothstep(.8,1.,age));
   return falls*vec2(.06*uneven1(x,H,17.*wave,dx)+.02*uneven1(x,.6*H,23.*wave,dx),
     .10*(2.*abs(uneven1(x,.55*H,29.*wave,dx))-.7)+.045*(2.*abs(uneven1(x,.27*H,37.*wave,dx))-.7));
 }
@@ -1669,8 +1669,6 @@ function waveMaps(T,renderer,uniforms,fine) {
       // No two places throw alike: the lip reaches .06 heights farther or less, and its edge hangs in lobes.
       float x=columnX(float(c),${lipColumns.toFixed(1)}), dx=columnX(float(c)+1.,${lipColumns.toFixed(1)})-x;
       vec2 far=lipLobes(x,b.w,b.x,b.y,dx);
-      // Once it has landed it only reaches farther, never less, or its edge would stand out of the water.
-      far=mix(far,vec2(0.,.05)+.5*(far+sqrt(far*far+.0009)),smoothstep(.85,1.1,b.x));
       vec2 width=vec2(.19,.09), apart=clamp((s-more.z)/width,-1.,1.), swing=.5+.5*cos(3.1415927*apart), turn=-1.5707963*sin(3.1415927*apart)/width, from=q.xy-vec2(.1,-.01);
       q1.xy=q1.xy*(1.+dot(far,swing))+from*dot(far,turn);
       q.xy+=from*dot(far,swing);
