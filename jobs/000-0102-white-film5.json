@@ -1,0 +1,54 @@
+{
+ "note": "White water ship package aa9ec3be against main 8225f48a: films at real speed for Florian",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 125,
+   "step": 40,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "37512672577d1391a9461d84ed2b00208f5d61e5",
+   "keep": true,
+   "name": "translate-mine"
+  },
+  {
+   "build": "13837d43e3068191373f6269030500cffff07c52",
+   "name": "main-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 0.9,
+   "out": "main/rocha.png"
+  },
+  {
+   "build": "37512672577d1391a9461d84ed2b00208f5d61e5",
+   "name": "mine-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 0.9,
+   "out": "mine/rocha.png"
+  },
+  {
+   "build": "13837d43e3068191373f6269030500cffff07c52",
+   "name": "main-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 0.9,
+   "out": "main/amado.png"
+  },
+  {
+   "build": "37512672577d1391a9461d84ed2b00208f5d61e5",
+   "name": "mine-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 0.9,
+   "out": "mine/amado.png"
+  }
+ ]
+}
