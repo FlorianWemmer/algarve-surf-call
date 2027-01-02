@@ -3406,6 +3406,13 @@ void main(){
   // Water takes red first: sand shows in the shallows, then pale green, then the deep colour. Nothing else tints it.
   vec3 transmission=exp(-vec3(.82,.37,.46)*path);
   body=mix(body,bottomLight,transmission);
+#ifndef JET
+  // Light in the water of a face: from the share of sky it sees and from the lit water before it. Seen more level than
+  // through flat water, it is brighter: the eye's way gets less deep.
+  float openSky=.5+.5*swellNormal.y, levelWay=-refract(-v,vec3(0.,1.,0.),.75).y;
+  float faceLight=(openSky+(.1+dot(body*body,vec3(.2126,.7152,.0722)))*(1.-openSky))*max(1.,(1.+levelWay)/(1.+max(0.,-eyeInto.y)));
+  tiltAway*=1.-.5*wallSlope*(1.-unresolved)*smoothstep(.12,.55,face*crest.w);
+#endif
   float leaning=mix(1.5,1.3,wallSlope)*tiltAway;
   float below=smoothstep(.22,.62,v.y);
   leaning*=1.+1.3*below;
@@ -3415,10 +3422,10 @@ void main(){
   vec2 acrossCrest=incidence.xy*inversesqrt(max(dot(incidence.xy,incidence.xy),1.e-6));
   float run=abs(dot(eyeInto.xz,acrossCrest)), drop=max(0.,-eyeInto.y);
   float frontSide=smoothstep(-.03,.03,swellNormal.z), across=smoothstep(.6,1.4,run/max(.05,drop));
-  vec3 leant=normalize(n+vec3(0.,1.,0.)-normalize(mix(vec3(0.,1.,0.),swellNormal,resolved)));
-  leant=normalize(mix(leant,n,frontSide*across));
-  body *= mix(.74 + .3*leant.y + .35*leant.z,
-              1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore);
+  // The ripples shade the water around the mean of the face they stand on.
+  vec3 waveSlope=normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
+  body *= mix(1.04*(.74 + .3*n.y + .35*n.z)/(.74 + .3*waveSlope.y + .35*waveSlope.z),
+              1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore)*sqrt(mix(1.,faceLight,resolved));
 #else
   body *= mix(.74 + .3*n.y + .35*n.z,
               1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore);
@@ -3537,7 +3544,7 @@ void main(){
 #ifdef JET
   body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.y);
 #else
-  body*=min(min(1.-hidden*across,1.-.5*tube.y),min(1.-.28*wall*frontSide*across*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)*across));
+  body*=min(1.-hidden*across,1.-.5*tube.y);
 #endif
   bounce=mix(bounce,vec3(luma(bounce)),.14);
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
@@ -3606,7 +3613,6 @@ void main(){
   }
   float line=1.-exp(-folded/.055);
   c+=mix(.30,.17,sceneTint[8].x)*line*line*line*(1.-smoothstep(45.,170.,r))*(1.-wallSlope)*(1.-.55*shored)*max(vec3(0.),mix(horizonLight(ray),sceneTint[3],.35)*fillLight-c);
-  c=mix(c,vec3(.035,.110,.140)*fillLight,.15*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #else
   // Toward its end along the crest the sheet gets thinner until it is clear.
   float here=smoothstep(0.,3.,jetHere);
