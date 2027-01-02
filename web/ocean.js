@@ -3233,7 +3233,7 @@ function finish(T,renderer,fine) {
       const shot=take?.shot, held=!!shot && shot===filmed.shot;
       if (held || shot?.ride && shot.ride===filmed.shot?.ride) facing=filmed.facing;
       filmed={shot,facing};
-      develop.uniforms.facing.value=facing*grade*(S.trial===404 ? 0 : S.trial===412 ? .5 : 1);
+      develop.uniforms.facing.value=facing*grade*(S.trial===404 ? 0 : S.trial===412 ? .5 : S.trial===413 ? .75 : 1);
       develop.uniforms.flare.value=.006*flare*grade;
       develop.uniforms.seed.value=(develop.uniforms.seed.value+1)%64;
       develop.uniforms.vivid.value=.95*(.97-.04*low-.10*cloud-.35*facing);
