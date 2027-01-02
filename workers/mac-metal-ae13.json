@@ -2,8 +2,8 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:35:14Z",
- "free_gb": 188,
+ "beat": "2027-01-02T12:35:50Z",
+ "free_gb": 187,
  "gpu_now": 57,
  "gpu_10min": 53,
  "hold": null,
@@ -11,7 +11,7 @@
   {
    "id": "0102-lip-day-film",
    "since": "2027-01-02T12:28:20Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 68,
    "total": 68,
    "large": true,
@@ -20,27 +20,27 @@
   {
    "id": "0102-lip-day-gate",
    "since": "2027-01-02T12:28:56Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 85,
    "total": 85,
    "large": true,
    "exclusive": false
   },
   {
-   "id": "0102-closeout-above5",
-   "since": "2027-01-02T12:30:46Z",
-   "stage": "commit",
-   "done": 11,
-   "total": 11,
+   "id": "0102-closeout-gate5",
+   "since": "2027-01-02T12:35:26Z",
+   "stage": "pictures",
+   "done": 20,
+   "total": 60,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-closeout-check5",
-   "since": "2027-01-02T12:32:16Z",
-   "stage": "commit",
-   "done": 1,
-   "total": 1,
+   "id": "0102-closeout-reel5",
+   "since": "2027-01-02T12:35:44Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
    "large": false,
    "exclusive": false
   }
@@ -75,6 +75,16 @@
    "id": "0102-foam-edge-gate3",
    "up": 0,
    "parts": 8
+  },
+  {
+   "id": "0102-closeout-above5",
+   "up": 0,
+   "parts": 39
+  },
+  {
+   "id": "0102-closeout-check5",
+   "up": 0,
+   "parts": 1
   }
  ],
  "upload_trouble": null

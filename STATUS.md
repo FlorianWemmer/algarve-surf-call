@@ -5,25 +5,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:35 | 188 GB | 57 %, 53 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:35 | 187 GB | 57 %, 53 % | working |
 
 ## Running (4)
 
-- **0102-lip-day-film** 68 of 68 LARGE, pictures, since 12:28, mac-metal-ae13
-- **0102-lip-day-gate** 85 of 85 LARGE, pictures, since 12:28, mac-metal-ae13
-- **0102-closeout-above5** 11 of 11, commit, since 12:30, mac-metal-ae13
-- **0102-closeout-check5** 1 of 1, commit, since 12:32, mac-metal-ae13
+- **0102-lip-day-film** 68 of 68 LARGE, commit, since 12:28, mac-metal-ae13
+- **0102-lip-day-gate** 85 of 85 LARGE, commit, since 12:28, mac-metal-ae13
+- **0102-closeout-gate5** 20 of 60, pictures, since 12:35, mac-metal-ae13
+- **0102-closeout-reel5** 0 of 7, pictures, since 12:35, mac-metal-ae13
 
-## Waiting (8), in order
+## Waiting (6), in order
 
-1. 0102-closeout-gate5: 60 pictures
-2. 0102-closeout-reel5: 6 pictures
-3. 0102-closeout-wavecheck5: wavecheck
-4. 0102-closeout-wavecheck5base: wavecheck
-5. 0102-critic-air: 18 pictures
-6. 0102-critic-home: 17 pictures
-7. 0102-foam-edge-trace: 24 pictures, exclusive
-8. 0102-sealight-t11: 31 pictures
+1. 0102-closeout-wavecheck5: wavecheck
+2. 0102-closeout-wavecheck5base: wavecheck
+3. 0102-critic-air: 18 pictures
+4. 0102-critic-home: 17 pictures
+5. 0102-foam-edge-trace: 24 pictures, exclusive
+6. 0102-sealight-t11: 31 pictures
 
 ## Pictures going up
 
@@ -33,11 +31,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-critic-side: 0 of 58 parts
 - 0102-camera-wave2: 0 of 14 parts
 - 0102-foam-edge-gate3: 0 of 8 parts
+- 0102-closeout-above5: 0 of 39 parts
+- 0102-closeout-check5: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-closeout-check5 | 01-02 12:35 | 3 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout ok | not yet |
+| 0102-closeout-above5 | 01-02 12:35 | 4 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 19.9 s | not yet |
 | 0102-foam-edge-gate3 | 01-02 12:32 | 3 min | 78/78 ok, JOBS 5, adapter apple/metal-3, render mean 3.8 s | not yet |
 | 0102-camera-wave2 | 01-02 12:30 | 2 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 16.9 s | not yet |
 | 0102-critic-side | 01-02 12:28 | 3 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 17.5 s | not yet |
@@ -46,5 +48,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-foam-edge-mask | 01-02 12:28 | 3 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 19.4 s | not yet |
 | 0102-foam-edge-film2 | 01-02 12:27 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.9 s | yes |
 | 0102-foam-edge-mask2 | 01-02 12:27 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s | yes |
-| 0102-foam-edge-draws | 01-02 12:25 | 58 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | yes |
-| 0102-closeout-wavecheck4base | 01-02 12:24 | 2 min | wavecheck, 7 cases | yes |
