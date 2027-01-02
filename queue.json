@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:27:33Z",
+ "updated": "2027-01-02T16:28:06Z",
  "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:27:33Z",
+   "beat": "2027-01-02T16:28:06Z",
    "free_gb": 166,
    "gpu_now": 0,
-   "gpu_10min": 18,
+   "gpu_10min": 17,
    "hold": null
   }
  ],
@@ -156,6 +156,17 @@
    "exclusive": false,
    "needs": [
     "cpu"
+   ]
+  },
+  {
+   "id": "0102-crater-after191",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
    ]
   }
  ],
