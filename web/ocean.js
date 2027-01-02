@@ -2112,8 +2112,7 @@ function breaker(T,wide,outline,fine) {
   [shape.body,shape.rim]=[[0,split],[split,index.length-split]].map(range=>{
     const part=new T.BufferGeometry();
     for (const name of ['position','spacing']) part.setAttribute(name,shape.attributes[name]);
-    part.setIndex(shape.index);
-    part.setDrawRange(...range);
+    part.setIndex(new T.BufferAttribute(new Uint32Array(index.slice(range[0],range[0]+range[1])),1));
     return part;
   });
   return shape;
