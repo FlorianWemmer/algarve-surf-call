@@ -2,21 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:31:55Z",
+ "beat": "2027-01-02T13:32:24Z",
  "free_gb": 215,
  "gpu_now": 0,
- "gpu_10min": 34,
- "hold": "PAUSE: update of farm.py, about two minutes",
+ "gpu_10min": 33,
+ "hold": "stopped",
  "running": [],
  "uploading": [
   {
-   "id": "0102-one-sheet-cut3",
-   "up": 4,
-   "parts": 11
-  },
-  {
    "id": "0102-foam-through-film2",
-   "up": 0,
+   "up": 22,
    "parts": 67
   },
   {

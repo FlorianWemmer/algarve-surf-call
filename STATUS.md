@@ -1,28 +1,32 @@
 # Render farm
 
-Written 2027-01-02 13:31 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:32 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:31 | 215 GB | 0 %, 34 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:32 | 215 GB | 0 %, 33 % | stopped |
 
 ## Running (0)
 
 Nothing.
 
-## Waiting (5), in order
+## Waiting (10), in order
 
 1. 000-0102-strip-6: 3 pictures
 2. 0102-crater-close: 14 pictures
-3. 0102-striplip-2: 4 pictures
-4. 0102-veil-film1: 4 pictures
-5. 0102-veil-t5: 8 pictures
+3. 0102-sealight-water-beach: 4 pictures
+4. 0102-shade-e1: 30 pictures
+5. 0102-striplip-2: 4 pictures
+6. 0102-crater-ground: 1 pictures
+7. 0102-sealight-water-judge: 2 pictures
+8. 0102-sealight-water-side: 4 pictures
+9. 0102-sealight-water-sun: 4 pictures
+10. c2-check: check
 
 ## Pictures going up
 
-- 0102-one-sheet-cut3: 4 of 11 parts
-- 0102-foam-through-film2: 0 of 67 parts
+- 0102-foam-through-film2: 22 of 67 parts
 - 0102-wedge-one-main-fp: 0 of 96 parts
 - 0102-foam-through-check2: 0 of 1 parts
 - 0102-foam-through-gate2: 0 of 8 parts
@@ -60,6 +64,8 @@ Nothing.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-t5 | 01-02 13:32 | 0 s | withdrawn before it started | not yet |
+| 0102-veil-film1 | 01-02 13:32 | 0 s | withdrawn before it started | not yet |
 | 0102-crater-one2 | 01-02 13:31 | 87 s | 15/15 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s; check: gpu/0102-one-face ok | not yet |
 | 0102-shade-d1 | 01-02 13:31 | 105 s | 31/31 ok, JOBS 5, adapter apple/metal-3, render mean 6.5 s | not yet |
 | 0102-sealight-q12 | 01-02 13:30 | 55 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s | not yet |
@@ -68,5 +74,3 @@ Nothing.
 | 0102-wedge-one-today-c | 01-02 13:29 | 32 s | run.js rc=1 (results.json written; see logs/) | not yet |
 | 000-0102-strip-5 | 01-02 13:28 | 70 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 8.5 s | yes |
 | 0102-veil-t4 | 01-02 13:28 | 93 s | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s | not yet |
-| 0102-foam-slow1 | 01-02 13:28 | 91 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 16.7 s | not yet |
-| 0102-sealight-q9 | 01-02 13:28 | 72 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s | not yet |
