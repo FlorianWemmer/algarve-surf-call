@@ -5,10 +5,10 @@ const path = require('node:path');
 const vm = require('node:vm');
 // A scene script without its import and export lines
 const script = name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8').replace(/^(?:import|export) \{[^}]*\}.*/gm,'');
-const context=vm.createContext({});
-vm.runInContext(['shore','surfer','ocean'].map(script).join('\n'),context);
+// In a function, not at the top of a context: there every name is looked up on the global object, four times slower.
+const inside=vm.runInNewContext('(Math=>{'+['shore','surfer','ocean'].map(script).join('\n')+'\n;return name=>eval(name)})(Math)');
 // Everything the three scripts declare, by name.
-const page=new Proxy({},{get:(_,name)=>vm.runInContext(name,context)});
+const page=new Proxy({},{get:(_,name)=>inside(name)});
 const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,
   groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,weightAt,leastWave,turnSpeed,spills,leapPose,losing,body,bodyOf,
   strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,
