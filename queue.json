@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T18:54:53Z",
+ "updated": "2027-01-02T18:55:31Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T18:54:53Z",
+   "beat": "2027-01-02T18:55:31Z",
    "free_gb": 167,
-   "gpu_now": 51,
+   "gpu_now": 23,
    "gpu_10min": 33,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "000-sealight-shade4",
    "since": "2027-01-02T18:53:37Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 22,
    "total": 22,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-veil-ends1",
    "since": "2027-01-02T18:53:37Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 8,
    "total": 18,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-white-all3",
    "since": "2027-01-02T18:53:42Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -83,6 +83,17 @@
    "kind": "pictures",
    "total": 10,
    "pictures": 9,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-lip-edge4",
+   "kind": "pictures",
+   "total": 16,
+   "pictures": 16,
    "large": false,
    "exclusive": false,
    "needs": [
