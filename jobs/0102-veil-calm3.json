@@ -1,0 +1,112 @@
+{
+ "note": "Veil: threads without jumping, wedge's three places",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 24,
+   "step": 33.333,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "main-zavial",
+   "build": "7bd76a27f14cd256b4e1eaeb25bbbf308e1057a9",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "out": "main/zavial.png"
+  },
+  {
+   "name": "all-zavial",
+   "build": "3adc70ced7f8f6022a3069b9f2c19e1124928773",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "out": "all/zavial.png"
+  },
+  {
+   "name": "d-zavial",
+   "build": "origin/gpu/0102-veil-calm-d",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "out": "d/zavial.png"
+  },
+  {
+   "name": "e-zavial",
+   "build": "origin/gpu/0102-veil-calm-e",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.733,
+   "out": "e/zavial.png"
+  },
+  {
+   "name": "main-amado",
+   "build": "7bd76a27f14cd256b4e1eaeb25bbbf308e1057a9",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "out": "main/amado.png"
+  },
+  {
+   "name": "all-amado",
+   "build": "3adc70ced7f8f6022a3069b9f2c19e1124928773",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "out": "all/amado.png"
+  },
+  {
+   "name": "d-amado",
+   "build": "origin/gpu/0102-veil-calm-d",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "out": "d/amado.png"
+  },
+  {
+   "name": "e-amado",
+   "build": "origin/gpu/0102-veil-calm-e",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "out": "e/amado.png"
+  },
+  {
+   "name": "main-rocha",
+   "build": "7bd76a27f14cd256b4e1eaeb25bbbf308e1057a9",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 1.3,
+   "out": "main/rocha.png"
+  },
+  {
+   "name": "all-rocha",
+   "build": "3adc70ced7f8f6022a3069b9f2c19e1124928773",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 1.3,
+   "out": "all/rocha.png"
+  },
+  {
+   "name": "d-rocha",
+   "build": "origin/gpu/0102-veil-calm-d",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 1.3,
+   "out": "d/rocha.png"
+  },
+  {
+   "name": "e-rocha",
+   "build": "origin/gpu/0102-veil-calm-e",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 1.3,
+   "out": "e/rocha.png"
+  }
+ ]
+}
