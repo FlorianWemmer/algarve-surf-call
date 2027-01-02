@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T13:13:09Z",
- "free_gb": 178,
+ "beat": "2027-01-02T13:13:26Z",
+ "free_gb": 177,
  "gpu_now": 0,
- "gpu_10min": 39,
- "hold": "PAUSE: update of farm.py, about two minutes",
+ "gpu_10min": 38,
+ "hold": "stopped",
  "running": [],
  "uploading": [
   {
    "id": "0102-foam-through2",
-   "up": 38,
+   "up": 46,
    "parts": 141
   },
   {
