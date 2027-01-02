@@ -1,0 +1,24 @@
+{
+ "note": "Tube builder, debug 2: the white slab (gpu/lip-cf-cav, frame 290): R landedMass, G tornWhite, B near the face. Raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 295,
+    "step": 100
+   },
+   "name": "slabdbg2-film",
+   "build": [
+    "61d6738fcb16cb22e282727335cf72eb07b3fbe2"
+   ],
+   "out": "slab2/phone/arrifana.png"
+  }
+ ]
+}
