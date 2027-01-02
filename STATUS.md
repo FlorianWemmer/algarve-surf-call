@@ -1,20 +1,15 @@
 # Render farm
 
-Written 2027-01-02 15:37 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:38 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:37 | 171 GB | 32 %, 49 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:38 | 169 GB | 0 %, 49 % | working |
 
-## Running (6)
+## Running (1)
 
-- **0102-veil-real5** 4 of 4, commit, since 15:36, mac-metal-ae13
-- **0102-smooth-bend1** 1 of 3, pictures, since 15:36, mac-metal-ae13
-- **0102-crater-meet2** 4 of 4, commit, since 15:37, mac-metal-ae13
-- **0102-crater-open1** 0 of 27, pictures, since 15:37, mac-metal-ae13
-- **0102-veil-check5** checks, since 15:37, mac-metal-ae13
-- **0102-veil-real6** 0 of 2, prepare, since 15:37, mac-metal-ae13
+- **0102-veil-real6** 2 of 2, commit, since 15:37, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -101,19 +96,24 @@ Nothing.
 - 0102-crater-crumble2: 0 of 57 parts
 - 0102-crater-eyes4: 0 of 54 parts
 - 0102-veil-gate5: 0 of 7 parts
+- 0102-veil-real5: 0 of 57 parts
+- 0102-crater-meet2: 0 of 13 parts
+- 0102-smooth-bend1: 0 of 15 parts
+- 0102-crater-open1: 0 of 1 parts
+- 0102-veil-check5: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-check5 | 01-02 15:38 | 39 s | check: gpu/0102-veil-main ok | not yet |
+| 0102-crater-open1 | 01-02 15:38 | 47 s | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s | not yet |
+| 0102-veil-real5 | 01-02 15:38 | 101 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s | not yet |
+| 0102-smooth-bend1 | 01-02 15:38 | 91 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 16.1 s | not yet |
+| 0102-crater-meet2 | 01-02 15:38 | 73 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 14.6 s | not yet |
 | 000-0102-strip-37 | 01-02 15:37 | 46 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | not yet |
 | 000-0102-white-endlook2 | 01-02 15:37 | 53 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.5 s | not yet |
 | 000-0102-strip-36 | 01-02 15:36 | 2 s | run.js rc=2, no results.json: run.js: unknown build: origin/gpu/0102-one-strip-rows | not yet |
 | 0102-crater-eyes4 | 01-02 15:36 | 4 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 28.5 s | not yet |
 | 0102-crater-crumble2 | 01-02 15:36 | 3 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s | not yet |
-| 0102-veil-gate5 | 01-02 15:36 | 4 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 2.8 s | not yet |
-| 0102-smooth-proof1 | 01-02 15:36 | 4 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 19.4 s | not yet |
-| 000-0102-white-end2 | 01-02 15:33 | 3 min | 52/52 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s | yes |
-| 0102-strip-holes7 | 01-02 15:33 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | not yet |
-| 0102-crater-meet1 | 01-02 15:32 | 113 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 10.5 s | not yet |
