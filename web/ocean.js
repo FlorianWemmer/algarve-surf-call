@@ -2348,15 +2348,26 @@ void main() {
   vec3 base;
   follows=vec3(-8.,0.,0.);
   if(own){
-    // Columns without a throw are not drawn: their corners lie in one point each, at the foot of the drawn column beside them if there
-    // is one, and are so steep in follows.x that nothing shows of what hangs between the two.
+    // Columns without a throw are not drawn: their corners lie in one point each, and are so steep in follows.x that nothing shows of
+    // what hangs beside them. The first of them stands where the wave ends and lies in the sea there: seen along the crest the columns
+    // are metres apart, the last one with a throw can hang in the air, and one would look in below it. Where two such ends would stand
+    // side by side, only the left one does, or a surface would hang between them.
     vec3 lane=laneAt(position.x);
-    if(!breaksAt(lane.x)) {
-      float beside=laneAt(position.x-spacing.x).x;
-      if(!breaksAt(beside)) beside=laneAt(position.x+spacing.x).x;
-      follows.x=1.e5; gl_Position=projectionMatrix*viewMatrix*vec4(beside,0.,-sweptColumn(beside).off,1.); return;
+    bool last=!breaksAt(lane.x);
+    if(last) {
+      float ends=laneAt(position.x-spacing.x).x, beyond=clamp(lane.x,-${lipHalf.toFixed(1)},${lipHalf.toFixed(1)});
+      bool drawn=breaksAt(ends);
+      if(!drawn && !breaksAt(laneAt(position.x-2.*spacing.x).x)) { ends=laneAt(position.x+spacing.x).x; drawn=breaksAt(ends); }
+      if(!drawn) { follows.x=1.e5; gl_Position=projectionMatrix*viewMatrix*vec4(ends,0.,-sweptColumn(ends).off,1.); return; }
+      for(int i=0;i<9;i++){
+        float between=.5*(ends+beyond);
+        if(breaksAt(between)) ends=between; else beyond=between;
+      }
+      lane.x=ends;
+      breaksAt(ends);
     }
     crestHere=crestAcross(0,weightAcross); crestSlope=crestAcross(0,slopeAcross);
+    if(last) { crestHere.w=0.; crestSlope.w=0.; }
     placeHere=placeAcross(row,weightAcross); placeSlope=placeAcross(row,slopeAcross);
     restHere=placeAcross(row+here,weightAcross); restSlope=placeAcross(row+here,slopeAcross);
     wave=sweptColumn(lane.x);
