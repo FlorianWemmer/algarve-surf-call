@@ -819,13 +819,17 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
   }
   assert(worst<1,`a corner in the drawn crest: ${worst.toFixed(2)} per square metre`);
 }
+// The table of the crest's plan (crestBend), with the half floats as the GPU reads them
+const halfFloat=v=>{ const s=v<0 ? 0x8000 : 0; v=Math.abs(v); if (v<2**-14) return s|Math.round(v*2**24); const e=Math.floor(Math.log2(v)); return s+((e+15)<<10)+Math.round((v/2**e-1)*1024); };
+const fromHalf=h=>(h&0x8000 ? -1 : 1)*(h>>10&31 ? 2**((h>>10&31)-15)*(1+(h&1023)/1024) : 2**-24*(h&1023));
+const bendTable=()=>({value:{image:{data:new Uint16Array(4*barTexels)},metres:new Float32Array(barTexels),half:halfFloat}});
 // Over the mapped bars (engine/beachmap.py, BANKS) the crest takes their shape
 {
   const {execFileSync}=require('node:child_process');
   const lineups=JSON.parse(execFileSync('python3',['-c','import sys; sys.path.insert(0,"engine"); import beachmap, json; print(json.dumps(beachmap.lineups()))'],{cwd:path.join(__dirname,'..')}));
   const kept=survey.lineups;
   survey.lineups=lineups;
-  const sea={bankLine:{value:{image:{data:new Uint8Array(4*barTexels*barWaves).map((_,i)=>i%4===2 ? 128 : 0)}}},closing:{value:.2},peelGain:{value:.1},
+  const sea={bankLine:{value:{image:{data:new Uint8Array(4*barTexels*barWaves)}}},crestBend:bendTable(),closing:{value:.2},peelGain:{value:.1},
     face:{value:1},omega:{value:2*Math.PI/12},k:{value:.1}};
   // Where white water starts on its own along 120 m of crest
   const startsOf=(onset,speed)=>{
@@ -909,13 +913,13 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
       const x=at-lineup.home;
       if (Math.abs(x)>=48 && Math.abs(x)<=400) assert(barFocus(sea,x)<=1-made.excess*(1-barSure[sure])+.01,`${id}: the peak at ${x} m stands too high`);
     }
-    // A crest bent in plan (crestPlan(), b) by as much as the beds bend it, 10 m in 60
+    // A crest bent in plan (crestPlan()) by as much as the beds bend it, 10 m in 60
     {
       const data=sea.bankLine.value.image.data, plan=x=>-10*Math.sin(x/37)**2+6*Math.sin(x/23);
       const gain=sea.peelGain.value, onset=x=>(.375-peelDrive(sea,x,0,0))/gain;
       const first=f=>{ let best=Infinity, at=0; for (let x=-60;x<=60;x+=.5) if (f(x)<best) { best=f(x); at=x; } return at; };
       const straight=Array.from({length:241},(_,i)=>onset(i/2-60)), was=first(x=>straight[2*x+120]);
-      for (let i=0;i<barTexels*barWaves;i++) data[4*i+2]=Math.round(128+1.5*plan(i%barTexels-511.5));
+      for (let i=0;i<barTexels;i++) sea.crestBend.value.metres[i]=plan(i-511.5);
       barField(sea,{id,lateral:lineup.home},face,1);
       // The table holds the break without the wait (the bore's white inshore follows the crest), peelWait() adds it
       const table=x=>.375-Math.max(-2,Math.min(2.875,gain*made.run(x,0)));
@@ -934,7 +938,7 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
       for (let x=-60;x<=60;x+=.5) if (exact(x)>-2.5) assert(onset(x)+crestPlanAt(sea,x)>=straight[2*x+120]-.0201/gain,`${id}: a leading part breaks sooner at ${x}`);
       const now=first(x=>onset(x)+crestPlanAt(sea,x));
       assert(Math.abs(now-was)<=3,`${id} at ${face} m: the break starts at ${now} m on the bent crest, at ${was} m on the straight one`);
-      for (let i=0;i<barTexels*barWaves;i++) data[4*i+2]=128;
+      sea.crestBend.value.metres.fill(0);
       made=barField(sea,{id,lateral:lineup.home},face,1);
     }
     const R=x=>made.run(x,0);
@@ -1027,17 +1031,17 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
   assert(jumps.size>=8,`sections tested at ${jumps.size} beaches`);
   survey.lineups=kept;
 }
-// The crest's plan, b of bankLine
+// The crest's plan (crestPlan())
 {
-  const data=new Uint8Array(4*barTexels).map((_,i)=>i%4===2 ? 128 : 0);
-  const sea={bankLine:{value:{image:{data}}},k:{value:.1},incidence:{value:{x:.3,y:.95,z:1}}};
+  const sea={crestBend:bendTable(),k:{value:.1},incidence:{value:{x:.3,y:.95,z:1}}}, exactly=new Set();
   for (const x of [-511.5,-40,0,17.3,511.5]) near(crestPlanAt(sea,x),0,1e-9);
   crestPlan(sea);
   const wiggle=x=>-smooth(x*x,0,400)*(.28*Math.sin(.087*x+1.16)+.12*Math.sin(.28*x))/(.1*.95);
-  for (let x=-511.5;x<=511.5;x+=.25) near(crestPlanAt(sea,x),wiggle(x),.34+.02);
-  for (let i=0;i<barTexels;i++) near(crestPlanAt(sea,i-511.5),wiggle(i-511.5),1/3+1e-3);
-  // Nothing else in the table moves
-  assert([...data].every((v,i)=>i%4===2 || v===0));
+  for (let x=-511.5;x<=511.5;x+=.25) near(crestPlanAt(sea,x),wiggle(x),.02);
+  // No stairs in what the GPU reads: under 2 cm off where the crest bends up to 32 m, and no two places far apart on one value
+  const {image:{data},metres}=sea.crestBend.value;
+  for (let i=0;i<barTexels;i++) { near(fromHalf(data[4*i]),metres[i],.016*Math.max(.1,Math.abs(metres[i])/32)+1e-6); exactly.add(data[4*i]); }
+  assert(exactly.size>.5*barTexels,`only ${exactly.size} different places along ${barTexels} m of crest`);
   // Refraction on the synthetic beach, 10 cm deeper per metre, the 1 m isobath at q=-10 m
   const kept=survey.beaches.test, beach={id:'test',facing:0}, arc=new Float32Array(baySize);
   survey.beaches.test=Array.from({length:81*81},(_,i)=>-20*(Math.floor(i/81)-39));
@@ -1054,11 +1058,13 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
   survey.beaches.test=Array.from({length:81*81},(_,i)=>(i%81-40)*20<=-180 ? 100 : -20*(Math.floor(i/81)-39));
   const cliff=refractionLag(beach,-10,0,arc,0,.78,12), by=x=>cliff[Math.round((x+512)/planStep)];
   assert(by(-260)>40 && by(-260)<=by(-180)+80+1e-9 && Math.abs(by(100))<.3,`${[-260,-180,100].map(by)}`);
-  // Baked with the beach: the table holds the plan and the wiggle to half a step, within the range
-  const bay={...sea,incidence:{value:{x:0,y:1,z:0}}};
+  // Baked with the beach: the table follows the knots of the plan, within the range, and turns no corner at them
+  const bay={...sea,crestBend:bendTable(),incidence:{value:{x:0,y:1,z:0}}};
   crestPlan(bay,beach,-10,0,arc,0,.78,12);
+  const turns=[...cliff].map((p,j,a)=>j && j<a.length-1 ? Math.abs(a[j-1]-2*p+a[j+1]) : 0), most=Math.max(...turns), table=bay.crestBend.value.metres;
   for (let i=0;i<barTexels;i+=7) { const x=i-511.5, u=(x+512)/planStep, j=Math.floor(u), exact=cliff[j]+(cliff[j+1]-cliff[j])*(u-j);
-    near(crestPlanAt(bay,x),Math.max(-planRange,Math.min(170-planRange,exact)),1/3+1e-3); }
+    near(crestPlanAt(bay,x),Math.max(-planRange,Math.min(planRange,exact)),Math.max(turns[j],turns[j+1])/6+.01); }
+  for (let i=1;i<barTexels-1;i++) if (Math.abs(table[i])<planRange-planStep) assert(Math.abs(table[i-1]-2*table[i]+table[i+1])<=most/planStep**2+1e-3,`a corner in the crest's plan at ${i-511.5} m`);
   survey.beaches.test=kept;
 }
 near(groupHeight(0,Math.PI/5,40,fixed,setHeights(fixed),.6,.9,smooth),.9);

@@ -167,7 +167,7 @@ function throwFirst(sea,x,phase) {
   return -7+peelSlope*apart*(1-smooth01((crestDrawnShape(x,phase,{crestSeed:sea.crestSeed})+1.4)/2.6))*(1-crestFade(x));
 }
 // bankLine: one texel per metre, x from -512 to 512. A table, as the wave shader is near its size limit.
-// r start of the break, g crest height, b bend of the crest in plan (128 none), a how much bars count.
+// r start of the break, g crest height, a how much bars count.
 // r has a row per wave, the others are the same in all. After 21 waves crestSlow is back (.19 * 21 = 3.99 turns).
 const barTexels=1024, barWaves=21;
 const barOrigin=r=>5.1*r-2.56, barByte=origin=>Math.round(50*(Math.max(-2.56,Math.min(2.54,origin))+2.56));
@@ -309,7 +309,7 @@ function peelRow(phase) {
   const w=phase/(2*Math.PI), n=Math.floor(w);
   return n+smooth01((w-n-.25)/.5);
 }
-const planRange=128/1.5, planStep=4, planReach=300, planFade=250;
+const planRange=85, planStep=4, planReach=300, planFade=250;
 // Refraction: runs each part of the crest in over the bed for the time the home peak needs.
 function refractionLag(spot,offset,width,arc,tide,face,period) {
   const a=spot.facing*Math.PI/180, sin=Math.sin(a), cos=Math.cos(a), k0=(2*Math.PI/period)**2/9.81, omega=2*Math.PI/period;
@@ -345,19 +345,28 @@ function refractionLag(spot,offset,width,arc,tide,face,period) {
   for (let j=home-1;j>=0;j--) even[j]=Math.max(even[j+1]-planStep,Math.min(even[j+1]+planStep,even[j]));
   return even;
 }
+// Fills crestBend: how far the crest at x runs ahead of the plain wave, in metres. Half floats, as 8 bits make stairs of 67 cm in it, and
+// a curve without corners through the knots of refractionLag().
 function crestPlan(sea,spot,offset,width,arc,tide,face,period) {
   if (!sea.incidence) return;
-  const data=sea.bankLine.value.image.data, {y,z}=sea.incidence.value, rate=sea.k.value*Math.max(.3,y);
+  const map=sea.crestBend.value, {metres,half}=map, {y,z}=sea.incidence.value, rate=sea.k.value*Math.max(.3,y);
   const lag=spot && survey.beaches?.[spot.id] ? refractionLag(spot,offset,width,arc,tide,face,period) : null;
   for (let i=0;i<barTexels;i++) {
     const x=i-511.5, wiggle=z*smooth01(x*x/400)*(.28*Math.sin(.087*x+1.16)+.12*Math.sin(.28*x));
-    const u=Math.min(lag ? lag.length-1.001 : 0,Math.max(0,(x+512)/planStep)), j=Math.floor(u);
-    const bend=lag ? lag[j]+(lag[j+1]-lag[j])*(u-j) : 0;
-    for (let at=4*i+2;at<data.length;at+=4*barTexels) data[at]=Math.round(Math.max(0,Math.min(255,128+1.5*(bend-wiggle/rate))));
+    let bend=0;
+    if (lag) {
+      const u=(x+512)/planStep, j=Math.floor(u), f=u-j, g=1-f, knot=n=>lag[Math.max(0,Math.min(lag.length-1,j+n))];
+      bend=(g*g*g*knot(-1)+(4-3*f*f*(2-f))*knot(0)+(4-3*g*g*(2-g))*knot(1)+f*f*f*knot(2))/6;
+    }
+    metres[i]=Math.max(-planRange,Math.min(planRange,bend-wiggle/rate));
+    map.image.data[4*i]=half(metres[i]);
   }
-  sea.bankLine.value.needsUpdate=true;
+  map.needsUpdate=true;
 }
-const crestPlanAt=(sea,x)=>barsAt(sea,x,2)*170-planRange;
+function crestPlanAt(sea,x) {
+  const {metres}=sea.crestBend.value, u=Math.max(0,Math.min(barTexels-1,x+511.5)), i=Math.min(barTexels-2,Math.floor(u));
+  return metres[i]+(metres[i+1]-metres[i])*(u-i);
+}
 function barFocus(sea,x) {
   return barsAt(sea,x,1);
 }
@@ -446,7 +455,8 @@ const lipTime=P=>(lipThrow.flight[0]+lipThrow.flight[1]*P)/.74;
 // Age of a throw: 0 face vertical, .26 the tip leaves, 1 it lands.
 const lipAge=(P,sec,H)=>sec/Math.sqrt(Math.max(.1,H)/9.81)/lipTime(P)+.5;
 const bankShader=`
-uniform sampler2D bankLine;
+uniform sampler2D bankLine, crestBend;
+float bendOf(float x){ return texture2D(crestBend,vec2(x*.0009765625+.5,.5)).r; }
 `;
 // GLSL twins of the functions above: change both.
 const setShader=`
@@ -630,7 +640,8 @@ function waveUniforms(T) {
   return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
           closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},crestSeed:{value:new T.Vector4()},peelGain:{value:.065},sectionBands:{value:1},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
-          bankLine:{value:Object.assign(smoothMap(T,new Uint8Array(4*barTexels*barWaves).map((_,i)=>[128,255,128,0][i%4]),barTexels,barWaves),{wrapT:T.RepeatWrapping})},
+          crestBend:{value:Object.assign(smoothMap(T,new Uint16Array(4*barTexels),barTexels,1),{type:T.HalfFloatType,metres:new Float32Array(barTexels),half:T.DataUtils.toHalfFloat})},
+          bankLine:{value:Object.assign(smoothMap(T,new Uint8Array(4*barTexels*barWaves).map((_,i)=>[128,255,0,0][i%4]),barTexels,barWaves),{wrapT:T.RepeatWrapping})},
           plunges:{value:new T.DataTexture(new Uint8Array(12*plungeWaves),plungeWaves,3,T.RGBAFormat)},lipAny:{value:0},shoreGrade:{value:.05},
           groupSpeed:{value:0},interval:{value:0},between:{value:0},
           crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())},rising:{value:0}};
@@ -999,7 +1010,7 @@ float waited=0.;
 float peelDrive(float x,float crossed,float crestPhase){
   float waves=crestPhase*.15915494, n=floor(waves);
   vec4 bar=texture2D(bankLine,vec2(x*.0009765625+.5,(n+smoothstep(.25,.75,waves-n)+.5)*${(1/barWaves).toFixed(8)}));
-  float origin=5.1*bar.x-2.56, late=max(origin+bar.w*peelGain*min(0.,170.*bar.z-${planRange.toFixed(4)}),-2.56);
+  float origin=5.1*bar.x-2.56, late=max(origin+bar.w*peelGain*min(0.,bendOf(x)),-2.56);
   waited=late-origin;
   return .046875*sin(.65*x+crossed*.45)+late;
 }
@@ -1108,9 +1119,9 @@ float crestGroup(float x,float m){
 float alongWave(float x, float d) {
   return dot(incidence.xy,vec2(x,d-29.));
 }
-// Swell phase in radians, crests at multiples of 2 pi. The bank lies at d = 29. bankLine.b bends the crest.
+// Swell phase in radians, crests at multiples of 2 pi. The bank lies at d = 29. crestBend bends the crest.
 float phaseAt(float x, float d, float time) {
-  return k*alongWave(x,d+(${planRange.toFixed(4)}-170.*texture2D(bankLine,vec2(x*.0009765625+.5,.5)).z)*(1.-smoothstep(29.,${29+planFade}.,d))) + omega*(time-2.);
+  return k*alongWave(x,d-bendOf(x)*(1.-smoothstep(29.,${29+planFade}.,d))) + omega*(time-2.);
 }
 // Metres past the bank where each column throws, one row for even and one for odd waves (waveMaps()).
 uniform sampler2D throws;
@@ -7313,7 +7324,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const {face,k,omega,closing,uneven,pitching,halfWidth,between,interval,excursion,peelGain,groupSpeed,rising,shelf,profileHeight,profileRoller,setPlan,setHeights}=sea;
     const now=[face.value,k.value,omega.value,closing.value,uneven.value,pitching.value,halfWidth.value,between.value,interval.value,excursion.value,
       peelGain.value,groupSpeed.value,rising.value,shelf.value[0].z,direction.x,direction.y,direction.z,profileHeight.value.version,profileRoller.value.version,sea.plunges.value.version,...setPlan.value,...setHeights.value,
-      sea.bankLine.value.version];
+      sea.bankLine.value.version,sea.crestBend.value.version];
     if (now.length!==lastSea.length || now.some((v,i)=>!Object.is(v,lastSea[i]))) { seaState++; lastSea.length=0; lastSea.push(...now); }
   }
   const boards=colours([[.90,.90,.87],[.88,.86,.78],[.91,.91,.90],[.58,.70,.74],[.89,.87,.80],[.86,.86,.85],[.86,.66,.48],[.90,.89,.84]]);
