@@ -602,7 +602,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   }
   // A large mesh can say which part of it lies where: g.cells=[{start,count,box}], in triangles' corners or in
   // instances. Only what the camera can see is drawn. g.shifted moves a box to where the shader puts its corners.
-  // With g.nearFirst they come in that order: less is shaded and then painted over.
+  // Cells that follow each other are one draw. With g.nearFirst the nearest come first: less is shaded and then painted over.
   const box=new T.Box3(), walls=new Float64Array(24);
   function seen(g,object) {
     const cells=[], e=object.matrixWorld.elements;
@@ -624,9 +624,9 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
       box.copy(cell.box);
       g.shifted?.(box);
       if (hidden(box)) continue;
-      const last=cells[cells.length-1];
-      if (!g.nearFirst && last && last.start+last.count===cell.start) last.count+=cell.count;
-      else cells.push({start:cell.start,count:cell.count,away:g.nearFirst ? box.applyMatrix4(object.matrixWorld).distanceToPoint(eye) : 0});
+      const last=cells[cells.length-1], away=g.nearFirst ? box.applyMatrix4(object.matrixWorld).distanceToPoint(eye) : 0;
+      if (last && last.start+last.count===cell.start) { last.count+=cell.count; last.away=Math.min(last.away,away); }
+      else cells.push({start:cell.start,count:cell.count,away});
     }
     return g.nearFirst ? cells.sort((a,b)=>a.away-b.away) : cells;
   }

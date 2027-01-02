@@ -4310,13 +4310,14 @@ function ranked(values) {
   }
   return places;
 }
-function* meshInCells(T,geometry,nx,nz) {
+// along: -1 puts the cells of a strip in the order from large to small z.
+function* meshInCells(T,geometry,nx,nz,along=1) {
   const index=geometry.index.array, p=geometry.attributes.position.array, v=new T.Vector3(), sorted=new index.constructor(index.length);
   const x=new Float32Array(index.length/3), z=new Float32Array(index.length/3);
   for (let i=0;i<x.length;i++) {
     const a=3*index[3*i], b=3*index[3*i+1], c=3*index[3*i+2];
     x[i]=p[a]+p[b]+p[c];
-    z[i]=p[a+2]+p[b+2]+p[c+2];
+    z[i]=along*(p[a+2]+p[b+2]+p[c+2]);
   }
   yield;
   const order=yield* inCells(T,geometry,x,z,nx,nz,(i,box)=>{ for (let k=0;k<3;k++) box.expandByPoint(v.fromArray(p,3*index[3*i+k])); });
@@ -8879,6 +8880,16 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
 
   // Metres. Haze hides the sea further out, so the edge of the grid does not show.
   const horizon=34000;
+  // Moves a box of the grid at rest to hold all that the shader makes of it: bay, orbit, height, and in onCrest() the mirror
+  // and half a row, which grows with the distance.
+  function aroundWaves({min,max}) {
+    const {bay,halfWidth,excursion,face,incidence}=uniforms, wide=excursion.value+.8*face.value+1.5+.06*clamp(-min.z-46,0,164);
+    if (incidence.value.x>0) [min.x,max.x]=[-max.x,-min.x];
+    let near=Infinity, far=-Infinity;
+    for (let i=0;i<=4;i++) { const bend=bendAt(bay.value,halfWidth.value,min.x+(max.x-min.x)*i/4); near=Math.min(near,bend); far=Math.max(far,bend); }
+    min.set(min.x-.1,-.7*face.value-1.5,min.z-far-wide);
+    max.set(max.x+.1,1.2*face.value+1.5,max.z-near+wide);
+  }
   // Attributes for the shader: spacing is the cell size in metres, evenRows the row pitch and growth.
   function seaMesh(columns,shares,middle) {
   const lines=seaRows(...shares), rows=lines.length-1;
@@ -8903,17 +8914,9 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
   grid.setAttribute('evenRows',new T.BufferAttribute(even,2));
-  complete(meshInCells(T,grid,40,26));
+  complete(meshInCells(T,grid,80,40,-1));
   grid.nearFirst=true;
-  // Culling boxes have to hold all that the shader moves: bay, orbit, height and the mirror in onCrest().
-  grid.shifted=box=>{
-    const {bay,halfWidth,excursion,face,incidence}=uniforms, {min,max}=box, high=1.6*face.value+2, wide=excursion.value+8;
-    if (incidence.value.x>0) [min.x,max.x]=[-max.x,-min.x];
-    let near=Infinity, far=-Infinity;
-    for (let i=0;i<=4;i++) { const bend=bendAt(bay.value,halfWidth.value,min.x+(max.x-min.x)*i/4); near=Math.min(near,bend); far=Math.max(far,bend); }
-    min.set(min.x-1,-high,min.z-far-wide);
-    max.set(max.x+1,high,max.z-near+wide);
-  };
+  for (const cell of grid.cells) cell.rest=cell.box.clone();
   return grid;
   }
   const grids=(volume ? seaGrids.fine : seaGrids.phone).map(size=>seaMesh(...size));
@@ -8940,20 +8943,20 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   deepSea.renderOrder=-1;
   deepSea.deep=true;
   sea.deep=false;
-  const plumbed=[], sounding=new T.Box3();
-  // Sets cell.deep where the water hides the bed. Runs again only when tide, waves or grid change.
+  const plumbed=[];
+  // Sets cell.box for these waves, and cell.deep where the water hides the bed. Runs again only when tide, waves or grid change.
   function plumb() {
-    const {bedFrame:{value:{x:c,y:s,z:out,w:scale}},lateral,tide,face,excursion,incidence,halfWidth,bay}=uniforms, {cells,shifted}=sea.geometry;
+    const {bedFrame:{value:{x:c,y:s,z:out,w:scale}},lateral,tide,face,excursion,incidence,halfWidth,bay}=uniforms;
     const now=[sea.geometry.id,bottom.version,c,s,out,scale,lateral.value,tide.value,face.value,excursion.value,Math.sign(incidence.value.x),halfWidth.value];
     if (now.every((v,i)=>v===plumbed[i]) && bay.value.every((v,i)=>v===plumbed[now.length+i])) return;
     plumbed.length=0;
     plumbed.push(...now,...bay.value);
     const n=survey.n, {data}=bottom.image, half=.49/scale*1.5, post=level=>Math.floor(10*level)+180;
     const highest=post(tide.value-1.5), outer=post(tide.value-Math.max(1.5,face.value+1.05)), at=(i,j)=>data[2*(Math.min(n-1,Math.max(0,i))+n*Math.min(n-1,Math.max(0,j)))];
-    for (const cell of cells) {
-      sounding.copy(cell.box);
-      shifted(sounding);
-      const x0=Math.max(-half,sounding.min.x+lateral.value), x1=Math.min(half,sounding.max.x+lateral.value), z0=Math.max(-half,sounding.min.z+out), z1=Math.min(half,sounding.max.z+out);
+    for (const cell of sea.geometry.cells) {
+      const {min,max}=cell.box.copy(cell.rest);
+      aroundWaves(cell.box);
+      const x0=Math.max(-half,min.x+lateral.value), x1=Math.min(half,max.x+lateral.value), z0=Math.max(-half,min.z+out), z1=Math.min(half,max.z+out);
       const across=Math.max(5,(x1-x0)/32), along=Math.max(5,(z1-z0)/32);
       cell.deep=true;
       for (let z=z0;cell.deep && z<z1+along;z+=along) for (let x=x0;x<x1+across;x+=across) {
