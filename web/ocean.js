@@ -4349,16 +4349,59 @@ function* fracturedRock(v,ix,streets,fine,slate,amado,s,c) {
   return (x,z)=>reserved.has(cell(x,z));
 }
 
+function fallenStone(v,ix,random,slate,X,Y,Z,r,angle,shelf,chip) {
+  const height=r*(shelf ? .22+.24*random() : .48+.56*random());
+  const turn=angle+(shelf ? .22 : .7)*(random()-.5), cs=Math.cos(turn),sn=Math.sin(turn);
+  const base=v.length/3, tilt=shelf ? -.09*cs-.035*sn+slate*(.52*sn-.4*cs) : .46*(random()-.5)+.26*slate;
+  const breadth=shelf ? .38+.2*random() : .52+.36*random();
+  // Small chips only need two rings. Keep the lip on the main blocks.
+  const sides=chip ? 4 : 6, rings=chip ? 2 : 3;
+  for(let j=0;j<sides;j++) {
+    const phase=(j+.34*random())*2*Math.PI/sides;
+    const dx=Math.cos(phase)*r, dz=Math.sin(phase)*r*breadth*(.84+.26*random());
+    const side=dx*cs-dz*sn, forward=dx*sn+dz*cs;
+    const cap=shelf ? .77+.18*random() : .38+.43*random();
+    const rise=dx*tilt;
+    v.push(X+side*.77,Y-height*.64+.77*rise,Z+forward*.77);
+    if(!chip) v.push(X+side,Y+height*(.09+.27*random())+rise,Z+forward);
+    v.push(X+side*cap,Y+height*(.72+.2*random())+rise*cap,Z+forward*cap);
+  }
+  for(let j=0;j<sides;j++) {
+    const p=base+rings*j,q=base+rings*((j+1)%sides), top=rings-1;
+    for(let t=p,bottom=q;t<p+top;t++,bottom++) ix.push(t,t+1,bottom,bottom,t+1,bottom+1);
+    if(j>0 && j<sides-1) ix.push(base+top,q+top,p+top,base,p,q);
+  }
+}
+
+// On measured stacks break up the broad shoulders between tide marks. Keep
+// each block inside its host triangle's incircle and below the surveyed peak.
+function reefBlocks(v,ix,first,peak,slate,fine,random) {
+  const end=ix.length;
+  for(let i=first;i<end;i+=3) {
+    const a=3*ix[i],b=3*ix[i+1],d=3*ix[i+2];
+    const twiceArea=(v[b+2]-v[a+2])*(v[d]-v[a])-(v[b]-v[a])*(v[d+2]-v[a+2]);
+    if(twiceArea<.25) continue;
+    const u=Math.hypot(v[b]-v[d],v[b+2]-v[d+2]),w=Math.hypot(v[d]-v[a],v[d+2]-v[a+2]);
+    const t=Math.hypot(v[a]-v[b],v[a+2]-v[b+2]),perimeter=u+w+t;
+    const axis=j=>(u*v[a+j]+w*v[b+j]+t*v[d+j])/perimeter;
+    const x=axis(0),y=axis(1),z=axis(2);
+    if(y< -2.1 || y>1.6 || random()>(fine ? .72 : .38)) continue;
+    const r=Math.min(twiceArea/perimeter,1+1.3*random(),(peak-y)/1.4);
+    if(r<(fine ? .22 : .4)) continue;
+    fallenStone(v,ix,random,slate,x,y,z,r,random()*Math.PI,false,r<.55);
+  }
+}
+
 // Resistant courses jut out of steep faces. On lower slopes the same
 // stone breaks into a fan of rubble. Anchor each piece in a host triangle.
-function* scree(v,ix,fine,slate,reserved) {
-  const random=seeded(1567), end=ix.length;
+function* scree(v,ix,fine,slate,reserved,nearCliff) {
+  const ledgeRandom=seeded(1567),toeRandom=seeded(3751), end=ix.length;
   const reach=fine ? 350 : 270;
   for(let i=0;i<end;i+=3) {
     if(i%18000===0) yield;
     const a=3*ix[i],b=3*ix[i+1],d=3*ix[i+2];
     const y=(v[a+1]+v[b+1]+v[d+1])/3;
-    if(y<3.6 || y>48 || Math.min(v[a+1],v[b+1],v[d+1])<2.6) continue;
+    if(y<1.8 || y>48) continue;
     const x=(v[a]+v[b]+v[d])/3,z=(v[a+2]+v[b+2]+v[d+2])/3;
     if(x*x+(z+29)**2>reach*reach || reserved(x,z)) continue;
     const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2];
@@ -4368,40 +4411,24 @@ function* scree(v,ix,fine,slate,reserved) {
     const nx=uy*wz-uz*wy,nz=ux*wy-uy*wx;
     const wall=Math.hypot(nx,nz), slope=wall/horizontal;
     const shelf=slope>1.85;
-    if(slope<.5 || (!shelf && y>13)) continue;
+    // Lower, flatter triangles only catch rockfall near a surveyed cliff.
+    const toe=y<5.5 && slope<.5 && nearCliff?.(x,y,z);
+    if(!toe && (slope<.5 || (!shelf && y>13) || y<3.6 || Math.min(v[a+1],v[b+1],v[d+1])<2.6)) continue;
     // Sample ledges by exposed area, not by their nearly zero footprint.
-    const area=shelf ? wall : horizontal, spacing=shelf ? 188 : 27;
+    const random=toe ? toeRandom : ledgeRandom;
+    const area=shelf ? wall : horizontal, spacing=shelf ? 188 : toe ? 19 : 27;
     const distance=1+(x*x+(z+29)**2)/36500;
     if(random()*spacing*(fine ? 1 : 2.4)*distance>area) continue;
-    const radius=shelf ? 1.45+2.15*random() : .56+random()**2*1.73;
+    const radius=shelf ? 1.45+2.15*random() : toe ? .32+random()**2*1.36 : .56+random()**2*1.73;
     const angle=shelf ? Math.atan2(-nx,nz) : random()*Math.PI;
     const pieces=shelf ? 1 : fine ? 4 : 2;
     for(let k=0;k<pieces;k++) {
       const u=k ? random()*.83 : 1/3, w=k ? random()*(1-u) : 1/3;
       const X=v[a]+ux*u+wx*w,Y=v[a+1]+uy*u+wy*w,Z=v[a+2]+uz*u+wz*w;
-      if(Y<3 || reserved(X,Z)) continue;
+      if(Y<(toe ? 1.8 : 3) || reserved(X,Z)) continue;
+      if(toe && k && (Y>5.5 || !nearCliff(X,Y,Z))) continue;
       const r=k ? radius*(.1+.38*random()) : radius;
-      const height=r*(shelf ? .22+.24*random() : .48+.56*random());
-      const turn=angle+(shelf ? .22 : .7)*(random()-.5), cs=Math.cos(turn),sn=Math.sin(turn);
-      const base=v.length/3, tilt=shelf ? -.09*cs-.035*sn+slate*(.52*sn-.4*cs) : .46*(random()-.5)+.26*slate;
-      const breadth=shelf ? .38+.2*random() : .52+.36*random();
-      // Small chips only need two rings. Keep the lip on the main blocks.
-      const sides=k ? 4 : 6, rings=k ? 2 : 3;
-      for(let j=0;j<sides;j++) {
-        const phase=(j+.34*random())*2*Math.PI/sides;
-        const dx=Math.cos(phase)*r, dz=Math.sin(phase)*r*breadth*(.84+.26*random());
-        const side=dx*cs-dz*sn, forward=dx*sn+dz*cs;
-        const cap=shelf ? .77+.18*random() : .38+.43*random();
-        const rise=dx*tilt;
-        v.push(X+side*.77,Y-height*.64+.77*rise,Z+forward*.77);
-        if(!k) v.push(X+side,Y+height*(.09+.27*random())+rise,Z+forward);
-        v.push(X+side*cap,Y+height*(.72+.2*random())+rise*cap,Z+forward*cap);
-      }
-      for(let j=0;j<sides;j++) {
-        const p=base+rings*j,q=base+rings*((j+1)%sides), top=rings-1;
-        for(let t=p,bottom=q;t<p+top;t++,bottom++) ix.push(t,t+1,bottom,bottom,t+1,bottom+1);
-        if(j>0 && j<sides-1) ix.push(base+top,q+top,p+top,base,p,q);
-      }
+      fallenStone(v,ix,random,slate,X,Y,Z,r,angle,shelf,k);
     }
   }
 }
@@ -6830,7 +6857,16 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   const slate={arrifana:1,'arrifana-point':1,'vale-figueira':1,cordoama:1,castelejo:1,'ponta-ruiva':.7}[spot.id] ?? 0;
   const cliffStart=vertices.length/3;
   const reserved=yield* fracturedRock(vertices,indices,streets,fine,slate,spot.id==='amado',s,c);
-  yield* scree(vertices,indices,fine,slate,reserved);
+  function nearCliff(x,y,z) {
+    const e=c*x-s*(z+29), north=-s*x-c*(z+29);
+    for(let i=0;i<8;i++) {
+      const phase=i*Math.PI/4;
+      if(groundAt(spot,e+17*Math.cos(phase),north+17*Math.sin(phase))>y+9) return true;
+    }
+    return false;
+  }
+  yield* scree(vertices,indices,fine,slate,reserved,nearCliff);
+  const reefRandom=seeded(8713);
   const stackStart=vertices.length/3, firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle,grid} of stacks) {
     if (grid) {
@@ -6862,7 +6898,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         const a=start+i,b=start+(i+1)%n;
         indices.push(a,a+n,b,b,a+n,b+n);
       }
-      const mids=new Map();
+      const roofStart=indices.length, mids=new Map();
       function mid(a,b) {
         const id=Math.min(a,b)*n+Math.max(a,b);
         if (!mids.has(id)) {
@@ -6879,6 +6915,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         indices.push(start+n+a,i,k,start+n+b,j,i,start+n+d,k,j,i,j,k);
       }
       for(let i=start+n;i<vertices.length/3;i++) vertices[3*i+1]=foot+(height-foot)*(vertices[3*i+1]-foot)/Math.max(1e-5,peak-foot);
+      if(foot<0) reefBlocks(vertices,indices,roofStart,height,slate,fine,reefRandom);
       continue;
     }
     raisedStack(vertices,indices,{outline,east,north,height,foot,needle},
@@ -7045,6 +7082,15 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           seen=seen*(1.-gain*shore.a)+gain*shore.rgb;
         }
         return seen;
+      }
+      // Interpolate in float before differentiating the height. Filtered
+      // 8-bit noise otherwise leaves visible steps at grazing light.
+      vec2 sandNoise(vec2 p){
+        vec2 cell=(floor(p)+.5)/256., f=fract(p);
+        f=f*f*(3.-2.*f);
+        vec2 a=textureLod(grain,cell,0.).rg, b=textureLod(grain,cell+vec2(1.,0.)/256.,0.).rg;
+        vec2 c=textureLod(grain,cell+vec2(0.,1.)/256.,0.).rg, d=textureLod(grain,cell+1./256.,0.).rg;
+        return mix(mix(a,b,f.x),mix(c,d,f.x),f.y)-.5;
       }
       float hollow(vec2 q){
         vec2 i=floor(q), h=fract(sin(vec2(dot(i,vec2(127.1,311.7)),dot(i,vec2(269.5,183.3))))*43758.5453);
@@ -7227,7 +7273,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           ${fine ? 'pocks=untiled(bed.xz*.21,dx.xz*.21,dy.xz*.21).rgb;' : 'pocks=textureGrad(foamTile,bed.xz*.21,dx.xz*.21,dy.xz*.21).rgb;'}
           ${fine ? 'steps=untiled(bed.xz*.47,dx.xz*.47,dy.xz*.47).rgb;' : 'steps=textureGrad(foamTile,bed.xz*.47,dx.xz*.47,dy.xz*.47).rgb;'}
         }
-        float trodden=dry*mix(.16,.92,smoothstep(.40,.62,texture2D(grain,bed.xz*.00021+.3).g));
+        float looseSand=smoothstep(.18,1.35,point.y)*mix(.62,1.,dry);
+        float trodden=looseSand*mix(.16,.92,smoothstep(.40,.62,texture2D(grain,bed.xz*.00021+.3).g));
         float pressed=0.,prints=0.;
         if(eyeRange<43. && sand>.08 && point.y>.5){
           vec2 path=bed.xz+.035*(pocks.rg-.5);
@@ -7236,22 +7283,42 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         }
         if(eyeRange<70. && trodden*sand>.02){
           vec2 q=bed.xz+.065*(dimples.rg-.5);
-          pressed=max(hollow(q*1.45),max(hollow(mat2(.8,.6,-.6,.8)*q*1.8+7.3),max(hollow(mat2(.35,-.94,.94,.35)*q*1.6+5.7),.7*hollow(mat2(.6,-.8,.8,.6)*q*2.6+3.1))))*(1.-smoothstep(28.,70.,eyeRange));
+          pressed=max(hollow(q*1.45),max(hollow(mat2(.8,.6,-.6,.8)*q*1.8+7.3),max(hollow(mat2(.35,-.94,.94,.35)*q*1.6+5.7),.7*hollow(mat2(.6,-.8,.8,.6)*q*2.6+3.1))))*(1.-smoothstep(28.,70.,eyeRange))*(1.-smoothstep(.033,.095,covers));
         }
-        float ripple=0.;
-        if(${fine} && eyeRange<36. && dry*sand>.02){
-          // No normalize() of what can be zero long: WGSL leaves it undefined, and some GPUs give NaN.
-          vec2 wind=windVelocity+vec2(.3,.1); wind*=inversesqrt(max(1.e-6,dot(wind,wind)));
-          vec2 warp=textureGrad(grain,bed.xz*.0105,dx.xz*.0105,dy.xz*.0105).rg-.5;
-          float phase=dot(bed.xz,wind)/.054+4.*warp.x+.86*(textureGrad(grain,bed.xz*.041+.5,dx.xz*.041,dy.xz*.041).b-.5);
-          float crest=fract(phase/6.2832);
-          float shape=crest<.72 ? crest/.72 : (1.-crest)/.28;
-          ripple=shape*shape*(3.-2.*shape)*(1.-.84*trodden)*smoothstep(.14,.64,.5+warp.y)
-                  *(1.-smoothstep(.012,.032,covers))*(1.-smoothstep(22.,36.,eyeRange));
-          ripple*=dry;
+        // Low, broken swales survive at beach scale. Fade each smaller
+        // relief band independently as its crests become subpixel.
+        float swellHeight=0., ripple=0., fragments=0., shellTone=0.;
+        if(eyeRange<160. && sand>.005){
+          vec2 q=mat2(.84,.54,-.54,.84)*bed.xz;
+          vec2 bend=sandNoise(q*.86);
+          vec2 folds=sandNoise(mat2(.8,.6,-.6,.8)*q*2.3+.85*bend);
+          swellHeight=(1.58*bend.x+.66*folds.y+.27*folds.x)
+                      *looseSand*(1.-smoothstep(.09,.26,covers))*(1.-smoothstep(65.,160.,eyeRange));
+          if(eyeRange<65. && looseSand>.01){
+            vec2 wind=windVelocity+vec2(.3,.1);
+            wind*=inversesqrt(max(1.e-6,dot(wind,wind)));
+            float phase=dot(bed.xz,wind)/.054+4.1*bend.y+1.5*folds.y+.9*folds.x;
+            float crest=fract(phase/6.2832);
+            float shape=crest<.68 ? crest/.68 : (1.-crest)/.32;
+            ripple=(shape*shape*(3.-2.*shape)-.5)*looseSand*(1.-.68*trodden)
+                  *smoothstep(.22,.67,dimples.g+.18*bend.y)
+                  *(1.-smoothstep(.032,.085,covers))*(1.-smoothstep(35.,65.,eyeRange));
+          }
+          // Shell chips with a raised crown and a narrow buried edge.
+          if(eyeRange<22. && covers<.028){
+            vec2 cell=q*7.;
+            vec3 seed=textureLod(grain,(floor(cell)+.5)/256.,0.).rgb;
+            vec2 f=fract(cell)-.5-.59*(seed.xy-.5);
+            f.y+=f.x*(seed.x-.5);
+            float d=length(f*vec2(1.,1.+seed.y))/(.065+.105*seed.z);
+            float shellPatch=smoothstep(.53,.86,seed.z+.68*(pocks.g-.5))*(1.-smoothstep(.007,.028,covers))
+                       *(1.-smoothstep(12.,22.,eyeRange))*smoothstep(-.1,.45,point.y);
+            fragments=(1.-smoothstep(.05,1.,d))*shellPatch;
+            shellTone=shellPatch*(mix(-.44,.48,smoothstep(.35,.67,seed.x))*(1.-smoothstep(.63,1.,d))
+                       -.32*smoothstep(.66,.98,d)*(1.-smoothstep(.98,1.3,d)));
+          }
         }
-        // Differentiate smooth height profiles, not quantised foam texels.
-        float sandRelief=.004*ripple-.013*trodden*pressed-.012*prints;
+        float sandRelief=.052*swellHeight+.012*ripple-.021*trodden*pressed-.018*prints+.007*fragments;
         vec3 bush=vec3(.5), twig=vec3(.5);
         float scrub=(1.-stone)*(1.-sand)*smoothstep(2.5,6.,bed.y)*smoothstep(.60,.86,up);
         if(scrub>.004){ bush=texture2D(foamTile,bed.xz*.034+.1).rgb; twig=texture2D(foamTile,bed.zx*.16).rgb; }
@@ -7262,7 +7329,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           mat2 turn=mat2(.8,.6,-.6,.8);
           float clump=textureGrad(grain,bed.xz/3.84,dx.xz/3.84,dy.xz/3.84).r, speck=textureGrad(grain,turn*bed.zx/1.024+.37,turn*dx.zx/1.024,turn*dy.zx/1.024).g;
           float nearby=1.-smoothstep(20.,50.,eyeRange);
-          speckle=1.+nearby*(.16*(clump-.5)+.30*(speck-.5)+.35*smoothstep(.86,.98,speck)*(1.-smoothstep(.006,.02,covers)));
+          speckle=1.+nearby*(mix(.16,.31,sand)*(clump-.5)+mix(.30,.48,sand)*(speck-.5)+.35*smoothstep(.86,.98,speck)*(1.-smoothstep(.006,.02,covers)));
           pebbles=nearby*earth*(.004*clump+.001*speck);
         }
         vec3 n=normalize(mix(base,flatN,.08+.19*stone));
@@ -7280,6 +7347,18 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           grad*=1.-.83*lot.a*smoothstep(.78,.96,up)*smoothstep(3.,10.,bed.y);
         #endif
         vec3 tipped=cragGrad+(mix(1.,.015,max(sand,flatLand*flatLand))*grad+max(sand,.8*flatLand)*sandGrad+gravelGrad)/max(1.e-7,length(cross(dx,dy)));
+        // Differencing the height texture stripes wet reflections and
+        // steep rock faces. Blend filtered slopes into the cliff normals.
+        float exposedRock=max(stone,walled);
+        if(exposedRock>.001){
+          vec2 lean=vec2(.53,-.71);
+          vec2 uv=bed.xz+lean*bed.y, ux=dx.xz+lean*dx.y, uy=dy.xz+lean*dy.y;
+          vec2 slopeA=textureGrad(rockSlope,uv*.061,ux*.061,uy*.061).xy;
+          vec2 slopeB=textureGrad(rockSlope,uv*.29,ux*.29,uy*.29).zw;
+          vec2 relief=.026*slopeA+.012*slopeB;
+          vec3 ledgeNormal=vec3(relief.x,dot(lean,relief),relief.y);
+          tipped=mix(tipped,cragGrad+ledgeNormal-flatN*dot(ledgeNormal,flatN),exposedRock);
+        }
         float steepest=length(tipped);
         float knee=mix(.55,1.05,max(schist,redbed));
         tipped*=min(1.,(knee+.22*(steepest-knee))/max(steepest,1.e-4));
@@ -7365,7 +7444,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float sorting=.49*macro.g+.19*dimples.r+.32*ledge.b;
         vec3 dryTone=mix(vec3(.865,.738,.567),vec3(.947,.837,.673),smoothstep(.27,.73,sorting));
         vec3 beach=mix(dryTone,vec3(.482,.423,.355),max(damp,residual));
-        beach*=1.+.072*ripple-.28*prints+.065*dry*(steps.r-.5)+.04*(dimples.b-.5);
+        beach*=1.+.095*swellHeight+.135*ripple+shellTone-.32*prints+.14*looseSand*(steps.r-.5)+.09*(dimples.b-.5);
         beach*=1.-trodden*(.23*pressed+.065*(1.-smoothstep(.25,.6,pocks.b)));
         float drift_=bed.y-recentHigh+.16*(macro.r-.5)+.10*(ledge.b-.5), line=1.-smoothstep(.0,.055,abs(drift_-.03)), older=1.-smoothstep(.0,.05,abs(drift_-.34));
         beach*=1.-(.42*line+.20*older)*smoothstep(.46,.66,.55*steps.b+.45*grit.r)*mix(.4,1.,firm);
