@@ -1,0 +1,77 @@
+{
+ "note": "Crater: next4 with strip's rule for the lip under water",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-crater-try-strip",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "s-a191-side",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=30,2.6,6,16,0.8,0,46",
+   "at": 4.6,
+   "out": "s-a191-side.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-crater-try-strip",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "s-a191-front",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "at": 4.6,
+   "out": "s-a191-front.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-crater-try-strip",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "s-tonel-side",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": -0.6,
+   "out": "s-tonel-side.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-crater-try-strip",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "s-zavial-side",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": -0.6,
+   "out": "s-zavial-side.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   }
+  }
+ ]
+}
