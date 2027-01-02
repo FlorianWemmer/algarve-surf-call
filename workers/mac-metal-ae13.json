@@ -2,35 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:52:42Z",
- "beat": "2027-01-02T13:55:09Z",
+ "beat": "2027-01-02T13:55:46Z",
  "free_gb": 208,
- "gpu_now": 5,
- "gpu_10min": 40,
+ "gpu_now": 10,
+ "gpu_10min": 32,
  "hold": null,
  "running": [
-  {
-   "id": "0102-power-one2",
-   "since": "2027-01-02T13:53:40Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 9,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-shade-s2",
-   "since": "2027-01-02T13:53:40Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-smooth-base2",
    "since": "2027-01-02T13:53:46Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 41,
    "total": 41,
    "large": false,
    "exclusive": false
@@ -39,58 +21,31 @@
    "id": "0102-striplip-6",
    "since": "2027-01-02T13:53:48Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 10,
    "total": 12,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-check2",
+   "since": "2027-01-02T13:55:19Z",
+   "stage": "checks",
+   "done": 0,
+   "total": 0,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-water-gate2",
+   "since": "2027-01-02T13:55:35Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 61,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "0102-shade-d1",
-   "up": 14,
-   "parts": 21
-  },
-  {
-   "id": "0102-crater-one2",
-   "up": 0,
-   "parts": 2
-  },
-  {
-   "id": "0102-sealight-water-beach",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-film2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-water-side",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-water-sun",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-probe",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-ground",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-striplip-2",
-   "up": 0,
-   "parts": 1
-  },
   {
    "id": "0102-crater-close",
    "up": 0,
@@ -305,6 +260,16 @@
    "id": "0102-crater-body3",
    "up": 0,
    "parts": 32
+  },
+  {
+   "id": "0102-shade-s2",
+   "up": 0,
+   "parts": 9
+  },
+  {
+   "id": "0102-power-one2",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
