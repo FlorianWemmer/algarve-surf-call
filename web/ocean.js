@@ -2594,8 +2594,9 @@ vec4 alongCrest(vec2 at,float rate){
             }
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
             vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
-            // Thickest at the line. Up the lip it thins out to threads and wet sheen.
-            thick=(.04+.12*smoothstep(0.,.8,t))*(lip || inside ? edge*edge : edge);
+            // Thickest just ahead of the line: at the line itself the sheets add theirs, and full thickness there would show as a ledge.
+            // Up the lip it thins out to threads and wet sheen.
+            thick=(.04+.12*smoothstep(0.,.8,t))*(lip || inside ? .4*edge*edge : edge*(.4+.6*smoothstep(0.,.3,1.-edge)));
             edge*=.75;
             to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D)*vec3(0.,up);
             nearer=lip || inside ? .05 : mix(.05,.35,smoothstep(.3,.5,q));
