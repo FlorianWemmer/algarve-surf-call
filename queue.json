@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T20:47:37Z",
+ "updated": "2027-01-02T20:48:09Z",
  "disk_free_gb": 164,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:47:37Z",
+   "beat": "2027-01-02T20:48:09Z",
    "free_gb": 164,
-   "gpu_now": 75,
+   "gpu_now": 52,
    "gpu_10min": 34,
    "hold": null
   }
@@ -45,18 +45,18 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-camera-ride1",
-   "since": "2027-01-02T20:46:30Z",
+   "id": "0102-crater-tubesince2",
+   "since": "2027-01-02T20:47:33Z",
    "stage": "pictures",
-   "done": 22,
+   "done": 10,
    "total": 22,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-crater-tubesince2",
-   "since": "2027-01-02T20:47:33Z",
+   "id": "0102-lip-edge22",
+   "since": "2027-01-02T20:47:50Z",
    "stage": "pictures",
    "done": 0,
    "total": 22,
@@ -66,17 +66,6 @@
   }
  ],
  "waiting": [
-  {
-   "id": "0102-lip-edge22",
-   "kind": "pictures",
-   "total": 20,
-   "pictures": 20,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-veil-gate15",
    "kind": "pictures",
@@ -111,15 +100,22 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "0102-power-spread",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:47:51Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 81,
+   "ok": 22,
+   "total": 22,
+   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "441f758af9ad65ea5d6c790e37e8d82c72f1457f",
+   "id": "0102-camera-ride1"
+  },
   {
    "at": "2027-01-02T20:47:37Z",
    "worker": "mac-metal-ae13",
@@ -129,8 +125,9 @@
    "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "b5b77de17f42bb8f3416424edd7c747327db1a1e",
    "id": "0102-power-spread"
   },
   {
@@ -662,19 +659,6 @@
    "here": true,
    "commit": "cedb839a04563da45bba46212a2c17cba811e249",
    "id": "0102-power-wait5"
-  },
-  {
-   "at": "2027-01-02T20:22:04Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 138,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-sealight-lipside4 ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "1f4b29859ec50daf30098f2496e370fd9ec80203",
-   "id": "000-sealight-lipside4-check"
   }
  ]
 }
