@@ -1,0 +1,15 @@
+{
+ "note": "Heap and landing on next6: check",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-white-next6",
+   "name": "check-white-next6"
+  },
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-white-pair6",
+   "name": "check-pair6"
+  }
+ ]
+}

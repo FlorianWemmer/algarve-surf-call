@@ -1,0 +1,92 @@
+{
+ "note": "Pair of heap and closed front on next6: flicker against its own ideal, Zavial from the side at real speed",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "fcbb7a6c83a3a9453893a7cef08148c6419a243f",
+   "keep": true,
+   "name": "translate-pair"
+  },
+  {
+   "type": "translate",
+   "build": "7e0524bf2f2617cd5707d67a3209da4e590c819c",
+   "keep": true,
+   "name": "translate-big"
+  },
+  {
+   "name": "pair-amado",
+   "build": "fcbb7a6c83a3a9453893a7cef08148c6419a243f",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.1,
+   "dpr": 2,
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   },
+   "out": "pair/amado.png"
+  },
+  {
+   "name": "big-amado",
+   "build": "7e0524bf2f2617cd5707d67a3209da4e590c819c",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 2.74,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "big/amado.png"
+  },
+  {
+   "name": "pair-rocha",
+   "build": "fcbb7a6c83a3a9453893a7cef08148c6419a243f",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.1,
+   "dpr": 2,
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   },
+   "out": "pair/rocha.png"
+  },
+  {
+   "name": "big-rocha",
+   "build": "7e0524bf2f2617cd5707d67a3209da4e590c819c",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 2.74,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "big/rocha.png"
+  },
+  {
+   "name": "pair-zfilm",
+   "build": "fcbb7a6c83a3a9453893a7cef08148c6419a243f",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "dpr": 2,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "out": "pair/zfilm.png"
+  }
+ ]
+}
