@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 16:13 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:14 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:13 | 161 GB | 44 %, 42 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:14 | 160 GB | 0 %, 41 % | working |
 
 ## Running (5)
 
 - **0102-crater-crumble3** 17 of 17, checks, since 16:10, mac-metal-ae13
 - **0102-veil-real8** 5 of 5, commit, since 16:13, mac-metal-ae13
-- **0102-strip-50** 11 of 14, pictures, since 16:13, mac-metal-ae13
-- **0102-crater-holes3** 0 of 16, pictures, since 16:13, mac-metal-ae13
-- **0102-wedge-rims-next3** 0 of 12, pictures, since 16:13, mac-metal-ae13
+- **0102-strip-50** 14 of 14, pictures, since 16:13, mac-metal-ae13
+- **0102-crater-holes3** 15 of 16, pictures, since 16:13, mac-metal-ae13
+- **0102-wedge-rims-next3** 1 of 12, pictures, since 16:13, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -21,7 +21,7 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-striplip-15: 3 of 14 parts
+- 0102-striplip-15: 9 of 14 parts
 - 0102-strip-holes4: 0 of 9 parts
 - 0102-smooth-step2: 0 of 30 parts
 - 0102-sealight-lichen-gate: 0 of 7 parts
