@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:44:33Z",
- "free_gb": 109,
- "gpu_now": 27,
- "gpu_10min": 45,
+ "beat": "2027-01-02T10:45:06Z",
+ "free_gb": 113,
+ "gpu_now": 76,
+ "gpu_10min": 47,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-sealight-diag2",
    "since": "2027-01-02T10:44:02Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 39,
    "total": 79,
    "large": true,
    "exclusive": false
@@ -30,7 +30,7 @@
  "uploading": [
   {
    "id": "0102-wedge-films",
-   "up": 0,
+   "up": 15,
    "parts": 88
   },
   {
