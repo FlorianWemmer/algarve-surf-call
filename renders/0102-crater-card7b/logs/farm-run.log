@@ -1,0 +1,14 @@
+[22:35:05] 4 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-card7b
+[22:35:05] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:35:05] build bad413c32ee8 (bad413c32ee8d1c9c5671eddae3acba336ecba5b): page
+[22:35:07] start arr (render bad413c32ee8)
+[22:35:07] start zav (render bad413c32ee8)
+[22:35:07] start meia (render bad413c32ee8)
+[22:35:07] start ama (render bad413c32ee8)
+[22:35:13] done meia 5.6s (1/4)
+[22:35:13] done zav 5.8s (2/4)
+[22:35:13] done ama 5.8s (3/4)
+[22:35:14] done arr 6.5s (4/4)
+[22:35:14] metrics.js: 4 pictures in 0.12 s: /Users/flo/surf-gpu-work/out/0102-crater-card7b/metrics.json
+[22:35:15] sheet.js: sheets in 0.7 s
+[22:35:15] 4 of 4 ok in 11 s: /Users/flo/surf-gpu-work/out/0102-crater-card7b/results.json
