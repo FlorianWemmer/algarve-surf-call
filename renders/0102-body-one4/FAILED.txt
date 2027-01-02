@@ -1,0 +1,4 @@
+0102-body-one4: run.js rc=2, no results.json: run.js: two jobs write the same out: p/walk-+15.png
+
+--- last 80 lines of logs/farm-run.log ---
+run.js: two jobs write the same out: p/walk-+15.png
