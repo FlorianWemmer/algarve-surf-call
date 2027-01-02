@@ -1,0 +1,127 @@
+{
+ "note": "Lip: the hard edge at frame 96 of the Zavial ride, whose is it: whole, parts coloured, without the lip; main and the young-end candidate",
+ "jobs": [
+  {
+   "name": "z37-main-all-96",
+   "build": "1a26af5a49f4781f07472f0e17695b252989cb31",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 97,
+    "step": 35
+   },
+   "out": "z37/main/all-96.png"
+  },
+  {
+   "name": "z37-main-parts-96",
+   "build": "1a26af5a49f4781f07472f0e17695b252989cb31",
+   "route": "zavial-beach?film=1&ride=1&turn=37&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 97,
+    "step": 35
+   },
+   "out": "z37/main/parts-96.png"
+  },
+  {
+   "name": "z37-main-nolip-96",
+   "build": "1a26af5a49f4781f07472f0e17695b252989cb31",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 97,
+    "step": 35
+   },
+   "out": "z37/main/nolip-96.png",
+   "hide": "lip"
+  },
+  {
+   "name": "z37-main-all-112",
+   "build": "1a26af5a49f4781f07472f0e17695b252989cb31",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 113,
+    "step": 35
+   },
+   "out": "z37/main/all-112.png"
+  },
+  {
+   "name": "z37-end-all-96",
+   "build": "9a1ac8ba39537e85bdeab23ade6ea99e52aa3b95",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 97,
+    "step": 35
+   },
+   "out": "z37/end/all-96.png"
+  },
+  {
+   "name": "z37-end-parts-96",
+   "build": "9a1ac8ba39537e85bdeab23ade6ea99e52aa3b95",
+   "route": "zavial-beach?film=1&ride=1&turn=37&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 97,
+    "step": 35
+   },
+   "out": "z37/end/parts-96.png"
+  },
+  {
+   "name": "z37-end-nolip-96",
+   "build": "9a1ac8ba39537e85bdeab23ade6ea99e52aa3b95",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 97,
+    "step": 35
+   },
+   "out": "z37/end/nolip-96.png",
+   "hide": "lip"
+  },
+  {
+   "name": "z37-end-all-112",
+   "build": "9a1ac8ba39537e85bdeab23ade6ea99e52aa3b95",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 113,
+    "step": 35
+   },
+   "out": "z37/end/all-112.png"
+  }
+ ]
+}
