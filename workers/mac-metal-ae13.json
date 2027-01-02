@@ -2,7 +2,7 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:31:23Z",
+ "beat": "2027-01-02T13:31:55Z",
  "free_gb": 215,
  "gpu_now": 0,
  "gpu_10min": 34,
@@ -10,63 +10,8 @@
  "running": [],
  "uploading": [
   {
-   "id": "0102-foam-through-gate",
-   "up": 2,
-   "parts": 7
-  },
-  {
-   "id": "0102-foam-through-check",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-foam-through-trace",
-   "up": 0,
-   "parts": 6
-  },
-  {
-   "id": "0102-sealight-q3",
-   "up": 0,
-   "parts": 3
-  },
-  {
-   "id": "0102-sealight-q4",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-strip-second",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-w1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-foam-lumps2",
-   "up": 0,
-   "parts": 10
-  },
-  {
-   "id": "0102-shade-a1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-strip-cut1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-one1",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-one-sheet-cut3",
-   "up": 0,
+   "up": 4,
    "parts": 11
   },
   {

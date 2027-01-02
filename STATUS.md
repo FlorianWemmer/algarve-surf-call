@@ -11,24 +11,17 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 Nothing.
 
-## Waiting (1), in order
+## Waiting (5), in order
 
 1. 000-0102-strip-6: 3 pictures
+2. 0102-crater-close: 14 pictures
+3. 0102-striplip-2: 4 pictures
+4. 0102-veil-film1: 4 pictures
+5. 0102-veil-t5: 8 pictures
 
 ## Pictures going up
 
-- 0102-foam-through-gate: 2 of 7 parts
-- 0102-foam-through-check: 0 of 1 parts
-- 0102-foam-through-trace: 0 of 6 parts
-- 0102-sealight-q3: 0 of 3 parts
-- 0102-sealight-q4: 0 of 1 parts
-- 0102-strip-second: 0 of 1 parts
-- 0102-sealight-w1: 0 of 1 parts
-- 0102-foam-lumps2: 0 of 10 parts
-- 0102-shade-a1: 0 of 1 parts
-- 0102-strip-cut1: 0 of 1 parts
-- 0102-crater-one1: 0 of 1 parts
-- 0102-one-sheet-cut3: 0 of 11 parts
+- 0102-one-sheet-cut3: 4 of 11 parts
 - 0102-foam-through-film2: 0 of 67 parts
 - 0102-wedge-one-main-fp: 0 of 96 parts
 - 0102-foam-through-check2: 0 of 1 parts
