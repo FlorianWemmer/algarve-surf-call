@@ -1,35 +1,35 @@
 {
- "updated": "2027-01-02T21:01:49Z",
+ "updated": "2027-01-02T21:02:25Z",
  "disk_free_gb": 162,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:01:49Z",
+   "beat": "2027-01-02T21:02:25Z",
    "free_gb": 162,
-   "gpu_now": 26,
-   "gpu_10min": 41,
+   "gpu_now": 99,
+   "gpu_10min": 45,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-veil-check18",
-   "since": "2027-01-02T21:01:02Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
+   "id": "0102-camera-sweep6",
+   "since": "2027-01-02T21:01:33Z",
+   "stage": "pictures",
+   "done": 4,
+   "total": 7,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-camera-sweep6",
-   "since": "2027-01-02T21:01:33Z",
+   "id": "0102-strip-130",
+   "since": "2027-01-02T21:02:11Z",
    "stage": "pictures",
    "done": 0,
-   "total": 7,
+   "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -38,6 +38,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T21:02:04Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 61,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-band ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "a84331240b027ace5ba95453aba2450502c1bd6c",
+   "id": "0102-veil-check18"
+  },
   {
    "at": "2027-01-02T21:01:28Z",
    "worker": "mac-metal-ae13",
@@ -578,20 +591,6 @@
    "here": true,
    "commit": "76814fac8eb593d60b43e76050a4cfdf88f169cf",
    "id": "0102-veil-crest20"
-  },
-  {
-   "at": "2027-01-02T20:40:19Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 286,
-   "ok": 95,
-   "total": 95,
-   "result": "95/95 ok, JOBS 5, adapter apple/metal-3, render mean 5.4 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "022e3268c21f8484bde997344492add9e50222fc",
-   "id": "0102-power-tally-now"
   }
  ]
 }

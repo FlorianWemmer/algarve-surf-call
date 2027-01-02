@@ -2,27 +2,27 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:01:49Z",
+ "beat": "2027-01-02T21:02:25Z",
  "free_gb": 162,
- "gpu_now": 26,
- "gpu_10min": 41,
+ "gpu_now": 99,
+ "gpu_10min": 45,
  "hold": null,
  "running": [
-  {
-   "id": "0102-veil-check18",
-   "since": "2027-01-02T21:01:02Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-sweep6",
    "since": "2027-01-02T21:01:33Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 7,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-strip-130",
+   "since": "2027-01-02T21:02:11Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
    "large": false,
    "exclusive": false
   }
