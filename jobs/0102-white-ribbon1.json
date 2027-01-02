@@ -1,0 +1,48 @@
+{
+ "note": "Zavial, see-through ribbon in the air: which layer draws it",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 30,
+   "step": 60,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "j4-zavial",
+   "build": "7344e12c75b39ace547f43e47bc1b1c0798086ac",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.3,
+   "out": "j4/zavial.png"
+  },
+  {
+   "name": "j4-noland-zavial",
+   "build": "82d34290a0b92046a2a07ab72deaf51c11533256",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.3,
+   "out": "j4-noland/zavial.png"
+  },
+  {
+   "name": "j4-noheap-zavial",
+   "build": "4ea91c9a001034e81607fb51d98f7314f9495198",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.3,
+   "out": "j4-noheap/zavial.png"
+  },
+  {
+   "name": "j4-nodrops-zavial",
+   "build": "07b7efeab22ba9a9a4fbf7c6b619405adf88b9d6",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.3,
+   "out": "j4-nodrops/zavial.png"
+  }
+ ]
+}
