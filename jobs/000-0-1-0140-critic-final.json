@@ -1,0 +1,108 @@
+{
+ "note": "Cinema critic pass (final): main 61f30cac + measure-only film hooks (fe363848f 'film=1'/'ride=1', and 'turn=N'), JS only. The film from Arrifana for 60 s (every tenth frame; the Zavial crater ride, 1a/1b), Zavial turn 1 chase at 35 ms, the long Zavial wall (turn 37, lead; no lip, crease) at 35 ms, Beliche from above (peel, dark band) at 100 ms. Phone dpr 2, raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "critic-final-barrel",
+   "build": [
+    "ddba624bd6a672e8f29f893a8a5fe8cd3ebefc81"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 600,
+    "step": 100
+   },
+   "out": "final/barrel/arrifana.png",
+   "refs": [
+    "wave-pictures/1-lip-and-barrel"
+   ],
+   "refs_crop": [
+    136,
+    548,
+    336,
+    662
+   ]
+  },
+  {
+   "name": "critic-final-chase-z1",
+   "build": [
+    "ddba624bd6a672e8f29f893a8a5fe8cd3ebefc81"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "final/chase/zavial-t1.png",
+   "refs": [
+    "wave-pictures/1-lip-and-barrel"
+   ],
+   "refs_crop": [
+    380,
+    400,
+    760,
+    900
+   ]
+  },
+  {
+   "name": "critic-final-wall-z37",
+   "build": [
+    "ddba624bd6a672e8f29f893a8a5fe8cd3ebefc81"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "final/wall/zavial-t37.png",
+   "refs": [
+    "wave-pictures/2-breaking-and-peel"
+   ],
+   "refs_crop": [
+    380,
+    640,
+    760,
+    900
+   ]
+  },
+  {
+   "name": "critic-final-above-beliche",
+   "build": [
+    "ddba624bd6a672e8f29f893a8a5fe8cd3ebefc81"
+   ],
+   "route": "beliche?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 400,
+    "step": 100
+   },
+   "out": "final/above/beliche.png",
+   "refs": [
+    "wave-pictures/3-whitewater-and-foam"
+   ],
+   "refs_crop": [
+    0,
+    450,
+    573,
+    900
+   ]
+  }
+ ]
+}
