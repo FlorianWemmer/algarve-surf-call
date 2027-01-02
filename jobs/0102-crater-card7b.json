@@ -1,0 +1,45 @@
+{
+ "note": "Crater: the forecast card on the phone, joint version with its own translation",
+ "jobs": [
+  {
+   "build": "bad413c32ee8d1c9c5671eddae3acba336ecba5b",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2027-01-01T11:00",
+   "name": "arr",
+   "route": "arrifana?h=11",
+   "out": "card/arr.png"
+  },
+  {
+   "build": "bad413c32ee8d1c9c5671eddae3acba336ecba5b",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zav",
+   "route": "zavial-point?h=15",
+   "out": "card/zav.png"
+  },
+  {
+   "build": "bad413c32ee8d1c9c5671eddae3acba336ecba5b",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2027-01-01T10:00",
+   "name": "meia",
+   "route": "meia-praia?h=10",
+   "out": "card/meia.png"
+  },
+  {
+   "build": "bad413c32ee8d1c9c5671eddae3acba336ecba5b",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "ama",
+   "route": "amado?h=16",
+   "out": "card/ama.png"
+  }
+ ]
+}
