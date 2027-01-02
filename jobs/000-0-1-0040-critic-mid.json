@@ -1,0 +1,84 @@
+{
+ "note": "Cinema critic pass (mid): main 77674909 + measure-only film hooks (fe363848f 'film=1'/'ride=1', and 'turn=N'), JS only. The Zavial barrel of the Arrifana film every frame (crater 276-294 at box 136,548,336,662 of frame 288; slabs 300-330), the long Zavial wall (turn 37, lead; no lip, crease) at 35 ms, Beliche from above (peel, dark band) at 100 ms. Phone dpr 2, raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "critic-mid-barrel",
+   "build": [
+    "d41af845c2eee74b8501564d135f1046f9938cc9"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 360,
+    "step": 100,
+    "keep": true
+   },
+   "out": "mid/barrel/arrifana.png",
+   "refs": [
+    "wave-pictures/1-lip-and-barrel"
+   ],
+   "refs_crop": [
+    136,
+    548,
+    336,
+    662
+   ]
+  },
+  {
+   "name": "critic-mid-wall-z37",
+   "build": [
+    "d41af845c2eee74b8501564d135f1046f9938cc9"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "mid/wall/zavial-t37.png",
+   "refs": [
+    "wave-pictures/2-breaking-and-peel"
+   ],
+   "refs_crop": [
+    380,
+    640,
+    760,
+    900
+   ]
+  },
+  {
+   "name": "critic-mid-above-beliche",
+   "build": [
+    "d41af845c2eee74b8501564d135f1046f9938cc9"
+   ],
+   "route": "beliche?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 400,
+    "step": 100
+   },
+   "out": "mid/above/beliche.png",
+   "refs": [
+    "wave-pictures/3-whitewater-and-foam"
+   ],
+   "refs_crop": [
+    0,
+    450,
+    573,
+    900
+   ]
+  }
+ ]
+}
