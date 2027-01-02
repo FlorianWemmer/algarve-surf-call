@@ -1,0 +1,64 @@
+[20:13:15] 14 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest10
+[20:13:15] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:13:15] start translate-j (translate 8a324d33a728)
+[20:13:15] build 8a324d33a728 (8a324d33a728b3a0013d6bcae615d81b47a6eb2f): page
+[20:13:16] translate-j: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:13:16] start j-meia1 (render 8a324d33a728)
+[20:13:16] start j-meia2 (render 8a324d33a728)
+[20:13:16] start j-meia4 (render 8a324d33a728)
+[20:13:16] start j-luz2 (render 8a324d33a728)
+[20:13:16] start j-luz4 (render 8a324d33a728)
+[20:13:24] not yet: j-meia1 lacks a shader of the guess, taken again
+[20:13:24] not yet: j-luz2 lacks a shader of the guess, taken again
+[20:13:25] not yet: j-luz4 lacks a shader of the guess, taken again
+[20:13:25] not yet: j-meia2 lacks a shader of the guess, taken again
+[20:13:25] translate-j: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:13:25] start j-meia2 (render 8a324d33a728)
+[20:13:25] start j-luz4 (render 8a324d33a728)
+[20:13:25] start j-luz2 (render 8a324d33a728)
+[20:13:25] start j-meia1 (render 8a324d33a728)
+[20:13:25] not yet: j-meia4 lacks a shader of the guess, taken again
+[20:13:25] start j-meia4 (render 8a324d33a728)
+[20:13:30] taken j-meia4 5.2s, counts when the translation has its 44 programs
+[20:13:30] start j-salema05 (render 8a324d33a728)
+[20:13:33] taken j-salema05 2.1s, counts when the translation has its 44 programs
+[20:13:33] start j-mos2 (render 8a324d33a728)
+[20:13:34] taken j-meia1 8.8s, counts when the translation has its 44 programs
+[20:13:34] start j-bordeira4 (render 8a324d33a728)
+[20:13:34] taken j-meia2 9s, counts when the translation has its 44 programs
+[20:13:34] start j-arr (render 8a324d33a728)
+[20:13:35] taken j-luz2 9.8s, counts when the translation has its 44 programs
+[20:13:35] start j-salema15 (render 8a324d33a728)
+[20:13:35] taken j-mos2 2.5s, counts when the translation has its 44 programs
+[20:13:35] start j-cor3.7 (render 8a324d33a728)
+[20:13:37] taken j-bordeira4 3.1s, counts when the translation has its 43 programs
+[20:13:37] start j-cor4.15 (render 8a324d33a728)
+[20:13:37] taken j-luz4 11.9s, counts when the translation has its 44 programs
+[20:13:37] start j-cor4.6 (render 8a324d33a728)
+[20:13:39] taken j-salema15 4.2s, counts when the translation has its 44 programs
+[20:13:40] taken j-arr 6.3s, counts when the translation has its 44 programs
+[20:13:41] done translate-j 25.4s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:13:41] done j-meia4 5.2s (2/14)
+[20:13:41] done j-salema05 2.1s (3/14)
+[20:13:41] done j-meia1 8.8s (4/14)
+[20:13:41] done j-meia2 9s (5/14)
+[20:13:41] done j-luz2 9.8s (6/14)
+[20:13:41] done j-mos2 2.5s (7/14)
+[20:13:41] done j-bordeira4 3.1s (8/14)
+[20:13:41] done j-luz4 11.9s (9/14)
+[20:13:41] done j-salema15 4.2s (10/14)
+[20:13:41] done j-arr 6.3s (11/14)
+[20:13:41] 8a324d33a728: 10 pictures of the guess count
+[20:13:46] taken j-cor3.7 10.8s, counts when the translation has its 45 programs
+[20:13:46] done j-cor3.7 10.8s (12/14)
+[20:13:46] 8a324d33a728: 1 pictures of the guess count
+[20:13:46] taken j-cor4.6 9.3s, counts when the translation has its 45 programs
+[20:13:46] done j-cor4.6 9.3s (13/14)
+[20:13:46] 8a324d33a728: 1 pictures of the guess count
+[20:13:47] taken j-cor4.15 9.9s, counts when the translation has its 45 programs
+[20:13:47] done j-cor4.15 9.9s (14/14)
+[20:13:47] 8a324d33a728: 1 pictures of the guess count
+[20:13:48] metrics.js: 13 pictures in 0.43 s: /Users/flo/surf-gpu-work/out/0102-veil-crest10/metrics.json
+[20:13:49] sheet.js: sheets in 1.0 s
+[20:13:49] lossless.js: 2 pictures (0 as differences) 3.1 -> 1.2 MB (39.0 %), pixels checked, in 0.3 s
+[20:13:49] 14 of 14 ok in 35 s: /Users/flo/surf-gpu-work/out/0102-veil-crest10/results.json
