@@ -1,0 +1,79 @@
+{
+ "note": "Crater: veil's band together with foam's line, four short films",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "keep": true,
+   "name": "auto-translate-c13f51b40d8e"
+  },
+  {
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "name": "arr",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": 1.6,
+   "out": "band/arr.png",
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "name": "cor183",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 3.6,
+   "out": "band/cor183.png",
+   "film": {
+    "frames": 16,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2027-01-01T15:00",
+   "name": "zav",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "at": 1.0,
+   "out": "band/zav.png",
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T16:00",
+   "name": "ton",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 1.4,
+   "out": "band/ton.png",
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   }
+  }
+ ]
+}

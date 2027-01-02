@@ -1,0 +1,33 @@
+[21:03:39] 5 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-bandsum
+[21:03:39] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:03:39] start auto-translate-c13f51b40d8e (translate c13f51b40d8e)
+[21:03:42] build c13f51b40d8e (c13f51b40d8e33a1e6797cb5798b8a67dda931a9): page
+[21:03:47] auto-translate-c13f51b40d8e: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:03:47] start arr (render c13f51b40d8e)
+[21:03:47] start cor183 (render c13f51b40d8e)
+[21:03:48] start zav (render c13f51b40d8e)
+[21:03:56] start ton (render c13f51b40d8e)
+[21:03:57] not yet: arr lacks a shader of the guess, taken again
+[21:03:58] not yet: cor183 lacks a shader of the guess, taken again
+[21:03:58] not yet: zav lacks a shader of the guess, taken again
+[21:04:08] auto-translate-c13f51b40d8e: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:04:08] not yet: ton lacks a shader of the guess, taken again
+[21:04:08] start ton (render c13f51b40d8e)
+[21:04:14] start zav (render c13f51b40d8e)
+[21:04:18] taken ton 10.7s, counts when the translation has its 45 programs
+[21:04:19] start cor183 (render c13f51b40d8e)
+[21:04:22] done auto-translate-c13f51b40d8e 38.8s (1/5) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:04:22] done ton 10.7s (2/5)
+[21:04:22] c13f51b40d8e: 1 pictures of the guess count
+[21:04:28] start arr (render c13f51b40d8e)
+[21:04:29] taken zav 14.3s, counts when the translation has its 45 programs
+[21:04:29] done zav 14.3s (3/5)
+[21:04:29] c13f51b40d8e: 1 pictures of the guess count
+[21:04:36] taken cor183 16.6s, counts when the translation has its 46 programs
+[21:04:36] done cor183 16.6s (4/5)
+[21:04:36] c13f51b40d8e: 1 pictures of the guess count
+[21:04:42] done arr 13.4s (5/5)
+[21:04:52] metrics.js: 4 pictures in 8.63 s: /Users/flo/surf-gpu-work/out/0102-crater-bandsum/metrics.json
+[21:05:01] sheet.js: sheets in 7.7 s
+[21:05:05] lossless.js: 8 pictures (0 as differences) 12.6 -> 5.0 MB (40.0 %), pixels checked, in 3.3 s
+[21:05:07] 5 of 5 ok in 89 s: /Users/flo/surf-gpu-work/out/0102-crater-bandsum/results.json
