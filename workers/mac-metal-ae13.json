@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:30:09Z",
- "free_gb": 140,
- "gpu_now": 86,
- "gpu_10min": 58,
+ "beat": "2027-01-02T00:30:51Z",
+ "free_gb": 139,
+ "gpu_now": 35,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
   {
@@ -18,37 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "000-0-1-0025-lip-state",
-   "since": "2027-01-02T00:25:56Z",
-   "stage": "shaders",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0010-rise-main-gate",
-   "since": "2027-01-02T00:26:17Z",
-   "stage": "shaders",
-   "done": 61,
-   "total": 61,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-0-002620-xl-reform-zm",
-   "since": "2027-01-02T00:26:52Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0026-aerial-ship",
    "since": "2027-01-02T00:28:33Z",
-   "stage": "pictures",
-   "done": 73,
+   "stage": "shaders",
+   "done": 87,
    "total": 87,
    "large": true,
    "exclusive": false
@@ -56,9 +29,27 @@
   {
    "id": "000-0-1-0004-tube-slabdbg3",
    "since": "2027-01-02T00:30:09Z",
-   "stage": "claim",
+   "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 2,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-0005-tube-slabdbg4",
+   "since": "2027-01-02T00:30:33Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 2,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-2237-cinema-film-m2235",
+   "since": "2027-01-02T00:30:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 21,
    "large": false,
    "exclusive": false
   }
@@ -66,13 +57,23 @@
  "uploading": [
   {
    "id": "000-2236-cinema-barrels-m2235",
-   "up": 29,
+   "up": 43,
    "parts": 79
+  },
+  {
+   "id": "000-0010-rise-main-gate",
+   "up": 0,
+   "parts": 6
   },
   {
    "id": "000-0-1-0022-foamlook-t37diag",
    "up": 0,
    "parts": 16
+  },
+  {
+   "id": "000-0-0-002620-xl-reform-zm",
+   "up": 0,
+   "parts": 1
   }
  ],
  "upload_trouble": null
