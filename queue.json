@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:41:23Z",
+ "updated": "2027-01-02T22:42:00Z",
  "disk_free_gb": 151,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:41:23Z",
+   "beat": "2027-01-02T22:42:00Z",
    "free_gb": 151,
-   "gpu_now": 80,
-   "gpu_10min": 24,
+   "gpu_now": 76,
+   "gpu_10min": 26,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-veil-edge1",
    "since": "2027-01-02T22:39:09Z",
    "stage": "pictures",
-   "done": 21,
+   "done": 29,
    "total": 45,
    "large": false,
    "exclusive": false,
@@ -45,20 +45,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-crater-dots2",
-   "since": "2027-01-02T22:39:40Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 8,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-body-white1",
    "since": "2027-01-02T22:40:28Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 8,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -68,6 +58,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T22:41:50Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 130,
+   "ok": 8,
+   "total": 8,
+   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.2 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "5c404cc152a08f7f7aef2a0e329f9568a6548869",
+   "id": "0102-crater-dots2"
+  },
   {
    "at": "2027-01-02T22:39:13Z",
    "worker": "mac-metal-ae13",
@@ -609,20 +613,6 @@
    "here": true,
    "commit": "c83c4a5d972a1a1a8427ee2cd0f880c9039ff303",
    "id": "000-0102-strip-145"
-  },
-  {
-   "at": "2027-01-02T22:12:00Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 715,
-   "ok": 40,
-   "total": 40,
-   "result": "40/40 ok, JOBS 5, adapter apple/metal-3, render mean 13.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "9bea62130f16c5439ceef03cfd63529a7da14a29",
-   "id": "0102-veil-limit3"
   }
  ]
 }
