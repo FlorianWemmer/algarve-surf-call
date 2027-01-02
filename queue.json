@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T01:41:23Z",
+ "updated": "2027-01-02T01:41:56Z",
  "disk_free_gb": 125,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:41:23Z",
+   "beat": "2027-01-02T01:41:56Z",
    "free_gb": 125,
    "gpu_now": 0,
-   "gpu_10min": 7,
+   "gpu_10min": 8,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "000-0-0-014114-xl-shoulder-rise-main",
    "since": "2027-01-02T01:41:23Z",
-   "stage": "claim",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
