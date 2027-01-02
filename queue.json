@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T18:26:31Z",
+ "updated": "2027-01-02T18:27:03Z",
  "disk_free_gb": 156,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T18:26:31Z",
+   "beat": "2027-01-02T18:27:03Z",
    "free_gb": 156,
-   "gpu_now": 89,
-   "gpu_10min": 62,
+   "gpu_now": 87,
+   "gpu_10min": 65,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "000-0102-white-time6",
    "since": "2027-01-02T18:13:36Z",
    "stage": "pictures",
-   "done": 37,
+   "done": 38,
    "total": 39,
    "large": false,
    "exclusive": true,
@@ -64,6 +64,28 @@
    "kind": "pictures",
    "total": 46,
    "pictures": 46,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-smooth-cells5",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
+  {
+   "id": "0102-crater-preview",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 10,
    "large": false,
    "exclusive": false,
    "needs": [
