@@ -1,0 +1,89 @@
+{
+ "note": "Smooth: the jump when the columns are laid anew",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "name": "lay",
+   "build": "origin/gpu/0102-smooth-jump-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "j/lay.png",
+   "film": {
+    "frames": 10,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "keep",
+   "build": "origin/gpu/0102-smooth-jump-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4&keep=1",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "j/keep.png",
+   "film": {
+    "frames": 10,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "nolip",
+   "build": "origin/gpu/0102-smooth-jump-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "lip,heap,spray,riders,people",
+   "out": "j/nolip.png",
+   "film": {
+    "frames": 10,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "rows",
+   "build": "origin/gpu/0102-smooth-jump-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4&bare=rows",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "lip,heap,spray,riders,people",
+   "out": "j/rows.png",
+   "film": {
+    "frames": 10,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "fine",
+   "build": "origin/gpu/0102-smooth-jump-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4&mesh=4",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "j/fine.png",
+   "film": {
+    "frames": 10,
+    "step": 33.333,
+    "keep": true
+   }
+  }
+ ]
+}
