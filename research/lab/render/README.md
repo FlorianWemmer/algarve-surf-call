@@ -20,6 +20,7 @@ warm, and a close frame of the breaking wave (1280x720, six drawn frames) takes 
 | `checkout.js` | a new checkout as an APFS clone of its neighbour: a few MB instead of 64 to 90 |
 | `../farm/farm.py` | the Mac's queue. `farm.py submit jobs.json --wait` starts a file on that machine within a second |
 | `../farm/quick_*.js`, `wave_all.js` | the same checks as the branch's own, side by side and without repeating what has not changed |
+| `page_cache.py` | a finished page for every commit that differs only in its 3D files: 0.2 s instead of a build, the same bytes |
 | `forecast_cache.py` | the forecast of a page build, calculated once for all commits with the same engine, data and taste |
 | `chrome.js` | which Chrome, its flags for SwiftShader or the card, the warm shader cache, `--probe` |
 | `patches.js` | rewrites of the served page in flight, never of tracked files: `AT` (frozen wave clock) and `HIDE` |

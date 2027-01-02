@@ -33,6 +33,12 @@ def main(checkout):
     forecast_cache.first()
     checkout = Path(checkout).resolve()
     run, now = os.environ.get("RUN", "2026-12-29T1250"), os.environ.get("NOW", "2026-12-31T12:00")
+    import page_cache
+    page = page_cache.Page(checkout, run, now)
+    if page.put():
+        print(f"built {checkout / 'web/index.html'} from a page that differs only in its 3D files, forecast {run}, clock {now}", file=sys.stderr)
+        return
+    page.watch()
     latest = checkout / "data/raw/latest.json"
     if run != "keep" or not latest.exists():
         stamp = "2026-12-29T1250" if run == "keep" else run
@@ -68,10 +74,11 @@ def main(checkout):
                 (checkout / path).unlink(missing_ok=True)
             else:
                 subprocess.run(["git", "-C", str(checkout), "checkout", "-q", "--", path], check=False)
-    page = checkout / "web/index.html"
-    if not page.exists():
+    html = checkout / "web/index.html"
+    if not html.exists():
         raise SystemExit("build_page: web/index.html was not written")
-    print(f"built {page} ({page.stat().st_size // 1024} KB), forecast {run}, clock {now}", file=sys.stderr)
+    page.keep(run)
+    print(f"built {html} ({html.stat().st_size // 1024} KB), forecast {run}, clock {now}", file=sys.stderr)
 
 
 if __name__ == "__main__":
