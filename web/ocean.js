@@ -1674,6 +1674,54 @@ function waveMaps(T,renderer,uniforms,fine) {
       q.xy+=from*dot(far,swing);
       gl_FragColor=upper>.5 ? vec4(b.y*q1.y,b.y*q1.x*e.z,rests) : vec4(a.x+b.y*q.y,a.y+b.y*e.z*q.x,b.y*q.zw);
     }`);
+  // Where the landed lip goes into the water ahead of it: height and place of the contact, the angle between lip and floor there, and over
+  // how many metres to each side the light runs from one into the other. Second row: s of the contact on the lip and on the floor, and from
+  // 0 to 1 whether there is one. Lip and floor both lead ahead, so each is walked once.
+  const met=inRows(2,`
+    uniform highp sampler2D tracedPlaces;
+    ${sweptShader}
+    void main(){
+      const int rows=${sweptRows(fine)}, edge=${Math.floor(sweptTip*sweptRows(fine))};
+      int c=int(gl_FragCoord.x), wall=edge+1, lip=0;
+      bool first=gl_FragCoord.y<1.;
+      gl_FragColor=first ? vec4(0.,0.,0.,1.) : vec4(outlineTip(),.8,0.,0.);
+      if(texelFetch(crestColumns,ivec2(c,2),0).w<=0.) return;
+      vec4 form=texelFetch(crestColumns,ivec2(c,1),0);
+      float back=1.e4;
+      for(int r=edge+1;r<rows-1;r++){ float z=texelFetch(tracedPlaces,ivec2(c,r),0).y; if(z<back){ back=z; wall=r; } }
+      vec2 a=texelFetch(tracedPlaces,ivec2(c,wall),0).xy, b=texelFetch(tracedPlaces,ivec2(c,wall+1),0).xy, last=vec2(0.);
+      float above=-1.;
+      for(int i=0;i<rows;i++){
+        vec2 p=texelFetch(tracedPlaces,ivec2(c,lip),0).xy;
+        if(p.y>b.y && wall<rows-2){ wall++; a=b; b=texelFetch(tracedPlaces,ivec2(c,wall+1),0).xy; continue; }
+        float over=p.y<a.y ? 1. : p.x-mix(a.x,b.x,clamp((p.y-a.y)/max(1.e-4,b.y-a.y),0.,1.));
+        if(over<0. && above>=0.){
+          float t=above/(above-over);
+          vec2 at=mix(last,p,t), onLip=mix(texelFetch(tracedPlaces,ivec2(c,lip-1+rows),0).xy,texelFetch(tracedPlaces,ivec2(c,lip+rows),0).xy,t), onFloor=texelFetch(tracedPlaces,ivec2(c,wall+rows),0).xy;
+          float deep=distance(at,texelFetch(tracedPlaces,ivec2(c,edge),0).xy);
+          gl_FragColor=!first ? vec4(sweptS(float(lip-1)+t,float(rows),outlineTip()),sweptS(float(wall)+clamp((at.y-a.y)/max(1.e-4,b.y-a.y),0.,1.),float(rows),outlineTip()),smoothstep(0.,.06*form.y,deep),0.)
+            : vec4(at,(atan(onFloor.x,onFloor.y)-atan(onLip.x,onLip.y))*smoothstep(0.,.06*form.y,deep),form.y*mix(.06,.18,smoothstep(1.,1.5,form.x)));
+          return;
+        }
+        above=over; last=p; lip++;
+        if(lip>edge) return;
+      }
+    }`);
+  // The same surface, its slopes turned so that lip and water share one at the contact.
+  const joined=inRows(2*sweptRows(fine),`
+    uniform highp sampler2D tracedPlaces, metPlaces;
+    void main(){
+      const int rows=${sweptRows(fine)}, edge=${Math.floor(sweptTip*sweptRows(fine))};
+      ivec2 at=ivec2(gl_FragCoord.xy);
+      vec4 q=texelFetch(tracedPlaces,at,0);
+      gl_FragColor=q;
+      if(at.y<rows) return;
+      vec4 m=texelFetch(metPlaces,ivec2(at.x,0),0);
+      float far=distance(texelFetch(tracedPlaces,at-ivec2(0,rows),0).xy,m.xy)/m.w;
+      if(m.z==0. || far>=1.) return;
+      float side=at.y-rows<=edge ? .5 : -.5*smoothstep(0.,.3,q.y/max(1.e-4,length(q.xy))), by=side*m.z*(1.-far*far)*(1.-far*far);
+      gl_FragColor.xy=vec2(q.y*sin(by)+q.x*cos(by),q.y*cos(by)-q.x*sin(by));
+    }`);
   // What lip and wall do to the light of each place, in the plane of its column: share of the sky they hide, the angle over the
   // horizon ahead where they begin, metres of water under it to the other side of the sheet (9: none).
   const shaded=inRows(sweptRows(fine),`
@@ -1774,7 +1822,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       uniforms.clock.value=now;
     },
     since:()=>kept===null ? null : uniforms.clock.value-kept};
-  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,drawnPlaces:drawnTo[1].texture,crestColumns:evened[1].texture,sweptPlaces:swept[1].texture,sweptLight:shaded[1].texture,sweptEdge:Math.floor(sweptTip*sweptRows(fine)),parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,drawnTo,swept,shaded,[recall,remembered[0]]],draw(throwing) {
+  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,drawnPlaces:drawnTo[1].texture,crestColumns:evened[1].texture,tracedPlaces:swept[1].texture,metPlaces:met[1].texture,sweptPlaces:joined[1].texture,sweptLight:shaded[1].texture,sweptEdge:Math.floor(sweptTip*sweptRows(fine)),parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,drawnTo,swept,met,joined,shaded,[recall,remembered[0]]],draw(throwing) {
     renderer.setRenderTarget(line);
     renderer.render(spread,flat);
     renderer.setRenderTarget(waves_);
@@ -1783,7 +1831,7 @@ function waveMaps(T,renderer,uniforms,fine) {
     if (throwing) {
       renderer.setRenderTarget(lip);
       renderer.render(quad,flat);
-      for (const [mesh,into] of [thrown,evened,drawnTo,swept,shaded]) { renderer.setRenderTarget(into); renderer.render(mesh,flat); }
+      for (const [mesh,into] of [thrown,evened,drawnTo,swept,met,joined,shaded]) { renderer.setRenderTarget(into); renderer.render(mesh,flat); }
     }
     renderer.setRenderTarget(null);
   }};
@@ -9272,7 +9320,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     uniforms.rowPitch.value=sea.geometry.pitch;
   }
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
-  Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},sweptLight:{value:null},thrownColumns:{value:null},drawnPlaces:{value:null},outlineNet:{value:outline?.net}});
+  Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},sweptLight:{value:null},thrownColumns:{value:null},drawnPlaces:{value:null},tracedPlaces:{value:null},metPlaces:{value:null},outlineNet:{value:outline?.net}});
   uniforms.throws={value:null};
   const lipMesh=breaker(T,sea.material,outline,volume);
   waterGroup.add(lipMesh);
@@ -9453,6 +9501,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   uniforms.crestColumns.value=maps.crestColumns;
   uniforms.sweptPlaces.value=maps.sweptPlaces;
   uniforms.drawnPlaces.value=maps.drawnPlaces;
+  uniforms.tracedPlaces.value=maps.tracedPlaces;
+  uniforms.metPlaces.value=maps.metPlaces;
   uniforms.sweptLight.value=maps.sweptLight;
   waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();
