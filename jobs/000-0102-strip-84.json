@@ -1,0 +1,53 @@
+{
+ "note": "Strip: which side of the surface the dots are",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t0",
+   "build": "origin/gpu/0102-one-strip-rows0",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t1",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.74,
+   "film": {
+    "frames": 10,
+    "step": 80,
+    "keep": true
+   },
+   "name": "old",
+   "build": "origin/gpu/0102-one-strip-rows0",
+   "out": "film/old.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.74,
+   "film": {
+    "frames": 10,
+    "step": 80,
+    "keep": true
+   },
+   "name": "new",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "out": "film/new.png"
+  }
+ ]
+}
