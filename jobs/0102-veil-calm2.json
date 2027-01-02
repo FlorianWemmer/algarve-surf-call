@@ -1,0 +1,40 @@
+{
+ "note": "Veil: drift or flicker, steps of 4 ms",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 30,
+   "step": 4,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "main-amado",
+   "build": "7bd76a27f14cd256b4e1eaeb25bbbf308e1057a9",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.9,
+   "out": "main/amado.png"
+  },
+  {
+   "name": "all-amado",
+   "build": "3adc70ced7f8f6022a3069b9f2c19e1124928773",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.9,
+   "out": "all/amado.png"
+  },
+  {
+   "name": "b-amado",
+   "build": "origin/gpu/0102-veil-calm-b",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.9,
+   "out": "b/amado.png"
+  }
+ ]
+}
