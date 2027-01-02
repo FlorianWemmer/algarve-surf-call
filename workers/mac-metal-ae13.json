@@ -2,54 +2,45 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T18:57:57Z",
+ "beat": "2027-01-02T18:58:32Z",
  "free_gb": 167,
- "gpu_now": 0,
- "gpu_10min": 33,
+ "gpu_now": 4,
+ "gpu_10min": 32,
  "hold": null,
  "running": [
-  {
-   "id": "0102-white-all3",
-   "since": "2027-01-02T18:53:42Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-strip-holes16",
-   "since": "2027-01-02T18:55:38Z",
-   "stage": "pictures",
-   "done": 23,
-   "total": 24,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-curve-foot2",
-   "since": "2027-01-02T18:56:01Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 10,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-lip-edge4",
-   "since": "2027-01-02T18:56:16Z",
-   "stage": "pictures",
-   "done": 15,
-   "total": 20,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-body1",
    "since": "2027-01-02T18:57:50Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-sealight-foamshade-check",
+   "since": "2027-01-02T18:58:21Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-read4",
+   "since": "2027-01-02T18:58:21Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-strip-110",
+   "since": "2027-01-02T18:58:26Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 10,
    "large": false,
    "exclusive": false
   }
