@@ -2578,8 +2578,8 @@ vec4 alongCrest(vec2 at,float rate){
             float front=(.05*smoothstep(0.,.05,t)+.75*(1.-exp(-t/.8))+.17*t)*uneven, back=(.10*smoothstep(0.,.1,t)+.10*smoothstep(.1,.8,t)+.30*smoothstep(.8,1.45,t)+.34*smoothstep(1.45,2.,t))*uneven;
             bool inside=sheet>3.5, lip=q<.3 && !inside;
             if(lip) s=lipMeets;
-            else if(!inside){ // Not beyond the end of the surface: there it would be cut straight.
-              onSwept(n,s,at,on); float here=at.w; onSwept(n,.995,at,on);
+            else if(!inside){ // Not beyond 2.5 heights ahead, where the sea takes over: there it would be cut straight.
+              onSwept(n,s,at,on); float here=at.w; onSwept(n,.96,at,on);
               float most=(at.w-here)/D*(.85+.15*uneven1(x,.5*D,61.*f.w,wide));
               front=most*(1.-exp(-front/max(.05,most)));
             }
@@ -2589,7 +2589,7 @@ vec4 alongCrest(vec2 at,float rate){
             // The curve runs about 5 D per s, but turns on the spot at the lip's edge: a step there must not leap up the wave.
             for(int k=0;k<4;k++){
               s+=(far*D-(lip ? at.z-from.x : at.w-from.y))/max(2.5*D,length(on.xy));
-              s=lip ? clamp(s,.05,lipMeets) : inside ? clamp(s,.70,waterMeets) : clamp(s,waterMeets,.995);
+              s=lip ? clamp(s,.05,lipMeets) : inside ? clamp(s,.70,waterMeets) : clamp(s,waterMeets,.96);
               onSwept(n,s,at,on);
             }
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
