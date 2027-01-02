@@ -1,0 +1,4 @@
+[21:19:44] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-check11
+[21:19:44] start auto-translate-0102-white-bursts (translate b5fa2bf40991)
+[21:20:10] done auto-translate-0102-white-bursts 25.1s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[21:20:10] 1 of 1 ok in 26 s: /Users/flo/surf-gpu-work/out/0102-white-check11/results.json

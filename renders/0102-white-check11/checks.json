@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-white-bursts",
+   "commit": "b5fa2bf409918261ba4206a085d1b3b473ae6737",
+   "translated": true,
+   "shaders_commit": "1792db4acc33dc4c28b710b5bb0adf6dc824c7c1",
+   "programs": 61,
+   "compile_check": {
+    "ok": true,
+    "seconds": 1.7,
+    "log": "logs/compile_check-0102-white-bursts.log",
+    "said": "All 5 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 94.2,
+    "log": "logs/ocean_check-0102-white-bursts.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}
