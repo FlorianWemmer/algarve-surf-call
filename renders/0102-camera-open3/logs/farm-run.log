@@ -1,0 +1,12 @@
+[22:33:33] 3 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-open3
+[22:33:33] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:33:34] start run-ponta-ruiva (render a3366d1956ed)
+[22:33:35] start run-cordoama (render a3366d1956ed)
+[22:33:35] start run-bordeira (render a3366d1956ed)
+[22:33:48] done run-ponta-ruiva 14s (1/3)
+[22:33:51] done run-cordoama 16.1s (2/3)
+[22:33:51] done run-bordeira 16.3s (3/3)
+[22:33:54] metrics.js: 3 pictures in 0.69 s: /Users/flo/surf-gpu-work/out/0102-camera-open3/metrics.json
+[22:33:58] sheet.js: sheets in 2.9 s
+[22:33:58] lossless.js: 6 pictures (0 as differences) 2.0 -> 0.7 MB (37.2 %), pixels checked, in 0.4 s
+[22:33:58] 3 of 3 ok in 26 s: /Users/flo/surf-gpu-work/out/0102-camera-open3/results.json

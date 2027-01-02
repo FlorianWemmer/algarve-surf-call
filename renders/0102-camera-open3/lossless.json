@@ -1,0 +1,47 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "o/run-ponta-ruiva.film/no-surf.png": {
+   "file": "o/run-ponta-ruiva.film/no-surf.webp",
+   "base": null,
+   "pixels": "7ee5ca6e2c96b716",
+   "bytes": 138506,
+   "png": 362270
+  },
+  "o/run-ponta-ruiva.film/no-water.png": {
+   "file": "o/run-ponta-ruiva.film/no-water.webp",
+   "base": null,
+   "pixels": "c8bd745964e737b3",
+   "bytes": 98948,
+   "png": 272833
+  },
+  "o/run-cordoama.film/no-surf.png": {
+   "file": "o/run-cordoama.film/no-surf.webp",
+   "base": null,
+   "pixels": "1dcbac6ea14af753",
+   "bytes": 166822,
+   "png": 423481
+  },
+  "o/run-cordoama.film/no-water.png": {
+   "file": "o/run-cordoama.film/no-water.webp",
+   "base": null,
+   "pixels": "aae107a5dc9daf73",
+   "bytes": 57586,
+   "png": 213584
+  },
+  "o/run-bordeira.film/no-surf.png": {
+   "file": "o/run-bordeira.film/no-surf.webp",
+   "base": null,
+   "pixels": "9afea421fbf05796",
+   "bytes": 198892,
+   "png": 468474
+  },
+  "o/run-bordeira.film/no-water.png": {
+   "file": "o/run-bordeira.film/no-water.webp",
+   "base": null,
+   "pixels": "a60c0b7d8ff5a6bb",
+   "bytes": 73208,
+   "png": 234279
+  }
+ }
+}
