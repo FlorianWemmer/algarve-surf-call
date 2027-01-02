@@ -1,0 +1,278 @@
+{
+ "note": "Crater: crumbling waves, main beside the joint version next3; surfers through the lip; the check",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bd-above",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=0,75,50,0,0,-45,56",
+   "at": 0.3,
+   "out": "joint/bd-above.png",
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bd-front",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=10,3.2,16,10,0.6,-8,50",
+   "at": -0.3,
+   "out": "joint/bd-front.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T09:00",
+   "name": "z306-front",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=0,2.8,16,0,0.8,-8,50",
+   "at": -0.3,
+   "out": "joint/z306-front.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T09:00",
+   "name": "z306-side",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=22,2.8,4,0,0.8,-2,46",
+   "at": -0.3,
+   "out": "joint/z306-side.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T10:00",
+   "name": "mp-front",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": -0.6,
+   "out": "joint/mp-front.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T10:00",
+   "name": "mp-side",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=side",
+   "at": -0.6,
+   "out": "joint/mp-side.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "main-bd-above",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=0,75,50,0,0,-45,56",
+   "at": 0.3,
+   "out": "main/bd-above.png",
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "main-bd-front",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=10,3.2,16,10,0.6,-8,50",
+   "at": -0.3,
+   "out": "main/bd-front.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T09:00",
+   "name": "main-z306-front",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=0,2.8,16,0,0.8,-8,50",
+   "at": -0.3,
+   "out": "main/z306-front.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T09:00",
+   "name": "main-z306-side",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=22,2.8,4,0,0.8,-2,46",
+   "at": -0.3,
+   "out": "main/z306-side.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T10:00",
+   "name": "main-mp-front",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": -0.6,
+   "out": "main/mp-front.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T10:00",
+   "name": "main-mp-side",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=side",
+   "at": -0.6,
+   "out": "main/mp-side.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arr-side",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": -0.6,
+   "out": "joint/arr-side.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arr-front",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": -0.6,
+   "out": "joint/arr-front.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bd-76e",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45",
+   "at": 1.5,
+   "out": "joint/bd-76e.png",
+   "film": {
+    "frames": 40,
+    "step": 66.667,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "type": "check",
+   "name": "check",
+   "build": "origin/gpu/0102-one-body-next3"
+  }
+ ]
+}

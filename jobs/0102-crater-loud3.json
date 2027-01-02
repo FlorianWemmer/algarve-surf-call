@@ -1,0 +1,65 @@
+{
+ "note": "Crater: the 18 loud pixels at Tonel and Zavial side, loud and bare, on the newest joint version",
+ "jobs": [
+  {
+   "name": "zavial-side",
+   "build": "origin/gpu/0102-one-body-gap3",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -1.2,
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/zavial-side.png"
+  },
+  {
+   "name": "zavial-side-bare",
+   "build": "origin/gpu/0102-one-body-meas3",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -1.2,
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/zavial-side-bare.png"
+  },
+  {
+   "name": "tonel-side",
+   "build": "origin/gpu/0102-one-body-gap3",
+   "route": "tonel?h=16&life=1&eye=side&near=0.02",
+   "clock": "2026-12-31T16:00",
+   "at": -1.2,
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/tonel-side.png"
+  },
+  {
+   "name": "tonel-side-bare",
+   "build": "origin/gpu/0102-one-body-meas3",
+   "route": "tonel?h=16&life=1&eye=side&near=0.02",
+   "clock": "2026-12-31T16:00",
+   "at": -1.2,
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   },
+   "out": "film/tonel-side-bare.png"
+  }
+ ]
+}
