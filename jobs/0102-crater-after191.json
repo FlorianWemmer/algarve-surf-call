@@ -1,0 +1,77 @@
+{
+ "note": "Crater: Arrifana 191 with closeout's gentler side; the wave before Zavial 306, ours and main",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "a191-side",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=30,2.6,6,16,0.8,0,46",
+   "at": 4.6,
+   "out": "n4/a191-side.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "a191-front",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "at": 4.6,
+   "out": "n4/a191-front.png",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T09:00",
+   "name": "z305",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=-10,2.6,-8,2,0.8,-27,50",
+   "at": -14.4,
+   "out": "n4/z305.png",
+   "film": {
+    "frames": 14,
+    "step": 160,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T09:00",
+   "name": "main-z305",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=-10,2.6,-8,2,0.8,-27,50",
+   "at": -14.4,
+   "out": "main/z305.png",
+   "film": {
+    "frames": 14,
+    "step": 160,
+    "keep": true
+   },
+   "hide": "riders,people"
+  }
+ ]
+}
