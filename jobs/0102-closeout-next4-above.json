@@ -1,0 +1,59 @@
+{
+ "note": "Closeout: three beaches from above on next4 (0a437e6e)",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-above",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=0,75,50,0,0,-45,56",
+   "at": 4,
+   "out": "meet/arrifana-above.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-above",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=0,75,50,0,0,-45,56",
+   "at": 0.5,
+   "out": "meet/cordoama-above.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "bordeira-above",
+   "route": "bordeira?h=11&life=1&hold=22,1&cam=0,75,50,0,0,-45,56",
+   "at": 0.5,
+   "out": "meet/bordeira-above.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  }
+ ]
+}
