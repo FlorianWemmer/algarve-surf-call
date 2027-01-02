@@ -333,9 +333,9 @@ fn stream(p:vec2f)->f32{
   fresh+=max(0.,birth-fresh)*(1.-exp(-dt/.15));
   fresh=min(1.,fresh+.5*drops);
   lace=min(${LACE_MAX.toFixed(3)},lace+.6*drops);
-  let around=.25*(textureSampleLevel(before,soft,uv-(speed*dt+vec2f(.9,0.))/sea.frame.zw,0.).w+textureSampleLevel(before,soft,uv-(speed*dt-vec2f(.9,0.))/sea.frame.zw,0.).w
-    +textureSampleLevel(before,soft,uv-(speed*dt+vec2f(0.,.9))/sea.frame.zw,0.).w+textureSampleLevel(before,soft,uv-(speed*dt-vec2f(0.,.9))/sea.frame.zw,0.).w);
-  var sunk=mix(was.w,around,1.-exp(-.5*dt))*exp(-dt/(${SUNK.toFixed(1)}*mix(.5,1.3,held)));
+  // The stir spreads them over about a metre in two seconds, as far as the neighbours tell.
+  let spread=(.25*near.w-here.w)*(1.-exp(-.25*dt/(cell.x*cell.y)));
+  var sunk=max(0.,was.w+spread)*exp(-dt/(${SUNK.toFixed(1)}*mix(.5,1.3,held)));
   sunk+=max(0.,fresh-sunk)*(1.-exp(-dt/1.5));
   // Its clock restarts wherever white is born: where the wave or a leaning section makes it, and where the lip lands.
   let age=select((was.z+dt),0.,max(birth,.5*drops)>.35);
