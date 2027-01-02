@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:10:42Z",
- "free_gb": 164,
- "gpu_now": 0,
+ "beat": "2027-01-02T16:11:23Z",
+ "free_gb": 163,
+ "gpu_now": 47,
  "gpu_10min": 46,
  "hold": null,
  "running": [
@@ -30,7 +30,7 @@
    "id": "000-0102-white-wet1",
    "since": "2027-01-02T16:10:18Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 51,
    "total": 57,
    "large": false,
    "exclusive": false
@@ -65,38 +65,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0102-white-time2",
-   "up": 6,
-   "parts": 7
-  },
-  {
-   "id": "000-0102-strip-46",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "000-0102-strip-47",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-step1",
-   "up": 4,
-   "parts": 7
-  },
-  {
-   "id": "0102-white-gate3",
-   "up": 0,
-   "parts": 5
-  },
-  {
-   "id": "0102-sealight-dark4",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-shade-base1",
-   "up": 0,
+   "up": 1,
    "parts": 39
   },
   {
