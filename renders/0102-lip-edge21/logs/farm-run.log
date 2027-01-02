@@ -1,0 +1,68 @@
+[20:40:25] 22 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-edge21
+[20:40:25] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:40:25] start auto-translate-5323a65af389 (translate 5323a65af389)
+[20:40:25] start auto-translate-8a1adfbc0855 (translate 8a1adfbc0855)
+[20:40:28] build 5323a65af389 (5323a65af38981f3a9d131166a6179c1af80a7ce): page
+[20:40:34] auto-translate-8a1adfbc0855: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:40:35] auto-translate-5323a65af389: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:40:37] start s025-b (render 8a1adfbc0855)
+[20:40:37] start s040-b (render 8a1adfbc0855)
+[20:40:37] start s055-b (render 8a1adfbc0855)
+[20:40:39] auto-translate-8a1adfbc0855: translate.py failed (exit 1), see its log; now the branch's own wgsl.py
+[20:40:48] auto-translate-5323a65af389: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:40:48] not yet: s025-b lacks a shader of the guess, taken again
+[20:40:48] start afront-h (render 5323a65af389)
+[20:40:48] not yet: s040-b lacks a shader of the guess, taken again
+[20:40:48] start aside-h (render 5323a65af389)
+[20:40:49] not yet: s055-b lacks a shader of the guess, taken again
+[20:40:49] start zside-h (render 5323a65af389)
+[20:40:50] start s095-b (render 8a1adfbc0855)
+[20:40:54] taken afront-h 6s, counts when the translation has its 44 programs
+[20:40:54] taken aside-h 6.2s, counts when the translation has its 44 programs
+[20:40:55] taken zside-h 6.5s, counts when the translation has its 44 programs
+[20:40:57] done auto-translate-5323a65af389 28.5s (1/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:40:57] done afront-h 6s (2/22)
+[20:40:57] done aside-h 6.2s (3/22)
+[20:40:57] done zside-h 6.5s (4/22)
+[20:40:57] 5323a65af389: 3 pictures of the guess count
+[20:41:01] not yet: s095-b lacks a shader of the guess, taken again
+[20:41:01] start s025-h (render 5323a65af389)
+[20:41:15] done s025-h 14s (5/22)
+[20:41:20] start s055-h (render 5323a65af389)
+[20:41:21] start tfront-h (render 5323a65af389)
+[20:41:27] done s055-h 6.9s (6/22)
+[20:41:27] start s095-h (render 5323a65af389)
+[20:41:30] done s095-h 3s (7/22)
+[20:41:30] start tabove-o (render 5323a65af389)
+[20:41:32] done tfront-h 10.6s (8/22)
+[20:41:32] start tback-o (render 5323a65af389)
+[20:41:34] start s080-h (render 5323a65af389)
+[20:41:39] done tabove-o 8.8s (9/22)
+[20:41:39] start ttube-o (render 5323a65af389)
+[20:41:40] done tback-o 8.1s (10/22)
+[20:41:40] start zabove-o (render 5323a65af389)
+[20:41:42] start s040-h (render 5323a65af389)
+[20:41:42] done ttube-o 3.1s (11/22)
+[20:41:42] start zback-o (render 5323a65af389)
+[20:41:42] done zabove-o 2.6s (12/22)
+[20:41:42] start ztube-o (render 5323a65af389)
+[20:41:43] done s080-h 8.9s (13/22)
+[20:41:45] done zback-o 2.5s (14/22)
+[20:41:45] done ztube-o 2.5s (15/22)
+[20:41:47] done s040-h 5.5s (16/22)
+[20:41:52] start s080-b (render 8a1adfbc0855)
+[20:41:58] not yet: s080-b lacks a shader of the guess, taken again
+[20:45:59] done auto-translate-8a1adfbc0855 330.6s (17/22) [translate.py failed (exit 1), see its log; shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:45:59] start s080-b (render 8a1adfbc0855)
+[20:45:59] start s095-b (render 8a1adfbc0855)
+[20:45:59] start s055-b (render 8a1adfbc0855)
+[20:45:59] start s040-b (render 8a1adfbc0855)
+[20:45:59] start s025-b (render 8a1adfbc0855)
+[20:46:05] done s040-b 6.1s (18/22)
+[20:46:05] done s080-b 6.7s (19/22)
+[20:46:06] done s055-b 7.6s (20/22)
+[20:46:07] done s095-b 8.8s (21/22)
+[20:46:08] done s025-b 9s (22/22)
+[20:46:14] metrics.js: 20 pictures in 3.33 s: /Users/flo/surf-gpu-work/out/0102-lip-edge21/metrics.json
+[20:46:19] sheet.js: sheets in 4.7 s
+[20:46:19] 22 of 22 ok in 356 s: /Users/flo/surf-gpu-work/out/0102-lip-edge21/results.json

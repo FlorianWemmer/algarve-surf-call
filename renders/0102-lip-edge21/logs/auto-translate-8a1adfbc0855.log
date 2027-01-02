@@ -1,0 +1,81 @@
+34 programs, 514 parts, 336 KB
+ROUGH 34
+translate: a guess of 34 programs after 6.0 s, page and walk go on; 1 did not translate, the first: SystemExit: 18585a36afcb05 fragment: error[E30015]: undefined identifier
+error[E38000]: no function found matching entry point name 'main'
+ --> /var/folders/j9/8stcmrc11qg_
+Traceback (most recent call last):
+  File "/Users/flo/surf-gpu-kit/research/lab/render/translate.py", line 357, in <module>
+    main(*args, check="--check" in sys.argv, only_page="--page" in sys.argv)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/flo/surf-gpu-kit/research/lab/render/translate.py", line 344, in main
+    exec(compile(ast.Module(last.body, []), str(script), "exec"), wgsl.__dict__)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/flo/surf-gpu-kit/research/lab/render/cache/wt/8a1adfbc0855/research/lab/gpu/wgsl.py", line 315, in <module>
+    write(dict(pool.map(lambda job: translate(job, slangc, folder), collect(three).items())))
+                                                                    ~~~~~~~^^^^^^^
+  File "/Users/flo/surf-gpu-kit/research/lab/render/translate.py", line 326, in fast
+    found = guesses(Walker(lambda early: collected(module, early))) if apart and os.environ.get("ROUGH") and not check else collected(module)
+            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/flo/surf-gpu-kit/research/lab/render/translate.py", line 290, in guesses
+    found = walker.end()
+  File "/Users/flo/surf-gpu-kit/research/lab/render/translate.py", line 174, in end
+    raise self.wrong
+  File "/Users/flo/surf-gpu-kit/research/lab/render/translate.py", line 166, in go
+    self.found = walk(lambda programs: self.news.put(("early", programs)))
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/flo/surf-gpu-kit/research/lab/render/translate.py", line 326, in <lambda>
+    found = guesses(Walker(lambda early: collected(module, early))) if apart and os.environ.get("ROUGH") and not check else collected(module)
+                                         ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/flo/surf-gpu-kit/research/lab/render/translate.py", line 322, in collected
+    return collect.collect(wgsl, module, html, apart=parts, keep=keep, early=early)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/flo/surf-gpu-kit/research/lab/gpu/collect.py", line 331, in collect
+    found, looked = asyncio.run(gather(html.encode("utf-8"), web, three, beaches, pages, apart and apart[0], served, early and (lambda found: early([(whole(v), whole(f), d) for v, f, d in found]))))
+                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/base_events.py", line 724, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/flo/surf-gpu-kit/research/lab/gpu/collect.py", line 307, in gather
+    done = await asyncio.gather(*(one(*job) for job in jobs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/flo/surf-gpu-kit/research/lab/gpu/collect.py", line 305, in one
+    return phone, await walk(browser, origin, module, phone, share, fly, early and opened)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/flo/surf-gpu-kit/research/lab/gpu/collect.py", line 247, in walk
+    await page.goto(f"{origin}#/{beaches[0]}")
+  File "/Users/flo/surf-gpu-tools/venv/lib/python3.15/site-packages/playwright/async_api/_generated.py", line 18620, in goto
+    await self._impl_obj.goto(
+    ...<4 lines>...
+    )
+  File "/Users/flo/surf-gpu-tools/venv/lib/python3.15/site-packages/playwright/_impl/page.py", line 600, in goto
+    return await self._main_frame.goto(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        url=url, timeout=timeout, wait_until=wait_until, referer=referer
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/flo/surf-gpu-tools/venv/lib/python3.15/site-packages/playwright/_impl/frame.py", line 217, in goto
+    await self._channel.goto(
+    ...<4 lines>...
+    )
+  File "/Users/flo/surf-gpu-tools/venv/lib/python3.15/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/Users/flo/surf-gpu-tools/venv/lib/python3.15/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/Users/flo/surf-gpu-tools/venv/lib/python3.15/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/flo/surf-gpu-tools/venv/lib/python3.15/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_RESET at http://localhost:52868/#/amado
+Call log:
+  - navigating to "http://localhost:52868/#/amado", waiting until "load"
+
