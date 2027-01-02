@@ -1,0 +1,179 @@
+{
+ "note": "Lip builder, for the shape builder's early approach (the face fix for barrel reference #1): the lip's hang at the sheet's shoulder end, measured like 000-0-1-2348. gpu/lip-eg-ids 265b37c9 = gpu/early-gather 70750d50 + the part-ID switch; gpu/lip-pcs-ids fba40913 = its base gpu/peel-c-ship b9acabf9 + the same. Both translated here first. F2 Arrifana close at AT -1, -.5, 0, the lip alone and all parts. Measurement only, never for main. Raw only.",
+ "defaults": {
+  "size": "1280x720",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate-lip-eg-ids",
+   "build": "origin/gpu/lip-eg-ids",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "translate-lip-pcs-ids",
+   "build": "origin/gpu/lip-pcs-ids",
+   "keep": true
+  },
+  {
+   "name": "only-eg-lip-at-1.0",
+   "build": [
+    "origin/gpu/lip-eg-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "eg/lip/arrifana-at-1.0.png"
+  },
+  {
+   "name": "only-eg-all-at-1.0",
+   "build": [
+    "origin/gpu/lip-eg-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people",
+   "out": "eg/all/arrifana-at-1.0.png"
+  },
+  {
+   "name": "only-eg-lip-at-0.5",
+   "build": [
+    "origin/gpu/lip-eg-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "eg/lip/arrifana-at-0.5.png"
+  },
+  {
+   "name": "only-eg-all-at-0.5",
+   "build": [
+    "origin/gpu/lip-eg-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people",
+   "out": "eg/all/arrifana-at-0.5.png"
+  },
+  {
+   "name": "only-eg-lip-at0.0",
+   "build": [
+    "origin/gpu/lip-eg-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "eg/lip/arrifana-at0.0.png"
+  },
+  {
+   "name": "only-eg-all-at0.0",
+   "build": [
+    "origin/gpu/lip-eg-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people",
+   "out": "eg/all/arrifana-at0.0.png"
+  },
+  {
+   "name": "only-pcs-lip-at-1.0",
+   "build": [
+    "origin/gpu/lip-pcs-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "pcs/lip/arrifana-at-1.0.png"
+  },
+  {
+   "name": "only-pcs-all-at-1.0",
+   "build": [
+    "origin/gpu/lip-pcs-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people",
+   "out": "pcs/all/arrifana-at-1.0.png"
+  },
+  {
+   "name": "only-pcs-lip-at-0.5",
+   "build": [
+    "origin/gpu/lip-pcs-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "pcs/lip/arrifana-at-0.5.png"
+  },
+  {
+   "name": "only-pcs-all-at-0.5",
+   "build": [
+    "origin/gpu/lip-pcs-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people",
+   "out": "pcs/all/arrifana-at-0.5.png"
+  },
+  {
+   "name": "only-pcs-lip-at0.0",
+   "build": [
+    "origin/gpu/lip-pcs-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "pcs/lip/arrifana-at0.0.png"
+  },
+  {
+   "name": "only-pcs-all-at0.0",
+   "build": [
+    "origin/gpu/lip-pcs-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people",
+   "out": "pcs/all/arrifana-at0.0.png"
+  }
+ ]
+}
