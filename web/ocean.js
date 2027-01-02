@@ -3093,7 +3093,6 @@ float smithLambda(float cosine,float s2){
 }
 // Loss per metre in red, green, blue. Sea, face and lip all take their light from the functions below.
 const vec3 waterAbsorb=vec3(.45,.09,.12);
-const float waterScatter=.5;
 vec3 waterPassed(float metres,float scatter){ return exp(-(waterAbsorb+scatter)*max(metres,0.)); }
 float waterPhase(float cosine){ return .0509/pow(max(.16,1.36-1.2*cosine),1.5); }
 float waterFresnel(float cosine,float sigma){
@@ -3350,7 +3349,10 @@ void main(){
   leaning*=1.+1.3*below;
   body *= 1.-mix(.38,.21,sceneTint[8].x)*leaning/sqrt(1.+leaning*leaning);
 #ifndef JET
-  float frontSide=smoothstep(-.03,.03,swellNormal.z), across=smoothstep(.6,1.4,length(eyeInto.xz)/max(.05,-eyeInto.y));
+  // across: how far the eye's way leads through the crest. Only its run over the crest counts: along the crest it never comes out.
+  vec2 acrossCrest=incidence.xy*inversesqrt(max(dot(incidence.xy,incidence.xy),1.e-6));
+  float run=abs(dot(eyeInto.xz,acrossCrest)), drop=max(0.,-eyeInto.y);
+  float frontSide=smoothstep(-.03,.03,swellNormal.z), across=smoothstep(.6,1.4,run/max(.05,drop));
   vec3 leant=normalize(n+vec3(0.,1.,0.)-normalize(mix(vec3(0.,1.,0.),swellNormal,resolved)));
   leant=normalize(mix(leant,n,frontSide*across));
   body *= mix(.74 + .3*leant.y + .35*leant.z,
@@ -3382,9 +3384,7 @@ void main(){
 #ifdef JET
   body=mix(body,body*mix(vec3(.60,.70,.72),vec3(.80,.90,.88),height0)*mix(.82,1.17,streaks)+rimLight*through*mix(.86,1.13,streaks),wall);
 #else
-  body=mix(body,body*mix(.96,1.04,streaks)+rimLight*through*mix(.96,1.04,streaks),wall*frontSide);
-  vec2 acrossCrest=incidence.xy*inversesqrt(max(dot(incidence.xy,incidence.xy),1.e-6));
-  float run=abs(dot(eyeInto.xz,acrossCrest)), drop=max(0.,-eyeInto.y);
+  body*=mix(1.,mix(.96,1.04,streaks),wall*frontSide);
   float viewThrough=1.-smoothstep(.5,1.,drop/max(1.e-4,run*clamp(1.5*k*H,.02,.58)));
   body+=rimLight*through*(1.-wall)*smoothstep(.6,.95,height0)*smoothstep(.3,.9,H)*viewThrough*frontSide;
 #endif
@@ -3495,25 +3495,17 @@ void main(){
   }
   vec2 onward=plane.xz*inversesqrt(max(dot(plane.xz,plane.xz),1.e-4));
   float fromBehind=max(0.,-dot(sunDir.xz,onward)), toSun=max(0.,-dot(v,sunDir));
-  float crestThick=.1*H*(.7+.36*noiseAt(vec2(world.x*.11+53.,crest.x+.61))+.24*noiseAt(vec2(world.x*.27+31.,crest.x+.37)));
-  float sunPath=(max(0.,.586*H-world.y)+crestThick)*(1.+.3*plane.y/max(.15,length(plane.xz)))/max(.06,sunDir.y+.3*fromBehind);
-  float forwardAll=2.36*waterPhase(toSun), forwardSpread=min(forwardAll,.385);
-  float sunCore=(forwardAll-forwardSpread)*exp(-sunPath/.3);
-  vec3 sunThrough=sunLight*waterPassed(sunPath/.6,waterScatter)*lipSun*wall*smoothstep(.05,.4,fromBehind)*smoothstep(0.,.3,toSun);
-  inner+=sunThrough*(vec3(.32,.32,.32)*forwardSpread+vec3(.34,.32,.22)*sunCore);
-  float sunRim=min(1.,2.*sunCore*lipSun*wall*smoothstep(.05,.4,fromBehind));
   vec3 looking=-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]);
   float intoSun=lipSun*smoothstep(.8,.95,max(toSun,dot(looking,sunDir)));
 #endif
   inner+=.10*tube.y*lipBack*sunLight*vec3(.55,.75,.70);
 #ifndef JET
-  vec2 shoreward=v.xz*inversesqrt(max(dot(v.xz,v.xz),1.e-6));
-  float forward=dot(vec3(.91*shoreward.x,-.41,.91*shoreward.y),-eyeInto);
-  vec3 skyBehind=normalize(vec3(-.98*shoreward.x,.2,-.98*shoreward.y));
-  vec3 behindLight=waterSky(skyBehind);
-  float waterCrossed=2.3*max(0.,.586*H-world.y)+.18*H;
-  inner=sqrt(inner*inner+behindLight*behindLight*vec3(.88,.88,.88)*waterPassed(waterCrossed/.6,waterScatter)
-    *max(0.,8.7*waterPhase(forward)-.59)*faceShare*frontSide*max(0.,1.-tube.y)*smoothstep(.05,.3,dot(v,swellNormal))*(1.-intoSun));
+  // Light that crosses the crest to the eye, in and out again, by the loss on the way to the bed: most under the crest, none at the foot.
+  // The sky's is scattered on its way and has the water's own colour, the sun's comes straight and greener.
+  vec3 crossed=exp(-vec3(.82,.37,.46)*2.*(2.3*max(0.,.586*H-world.y)+.18*H));
+  float passes=wall*frontSide*across, own=luma(inner*inner);
+  inner*=sqrt(1.+.10*passes*luma(crossed*fillLight*fillLight)/max(own,1.e-5));
+  inner=sqrt(inner*inner+.8*passes*lipSun*smoothstep(.05,.4,fromBehind)*(sunDir.y+.3*fromBehind)*waterPhase(toSun)*crossed*sunLight*sunLight);
   float climbs=k*dot(incidence.xy,vec2(ray.x,-ray.z)), crestTurn=mod(crest.x,6.2831853);
   float toWall=(climbs>0. ? 6.2831853-crestTurn : crestTurn)/max(1.e-4,abs(climbs)), belowCrest=max(0.,.62*H-world.y);
   float walled=(1.-smoothstep(-.02-spreadY,.02+spreadY,(ray.y*toWall-belowCrest)/max(.5,toWall)))
@@ -3537,8 +3529,8 @@ void main(){
     c=sqrt(c*c+toned*(max(0.,raised-seenLum)*floorWeight/max(dot(toned,lumW),1.e-6)));
     // Limits hue and chroma in CIELAB, or the lights added up turn a thin crest lime green.
     vec3 fxyz=pow(max(mat3(.4124,.2126,.0193,.3576,.7152,.1192,.1805,.0722,.9505)*(c*c)/vec3(.9505,1.,1.089),vec3(1.e-7)),vec3(1./3.));
-    float litL=116.*fxyz.y, aStar=500.*(fxyz.x-fxyz.y), bStar=min(200.*(fxyz.y-fxyz.z),max(.364*max(0.,-aStar),30.*sunRim));
-    float capC=min(14.5+4.*sunRim,.55*litL);
+    float litL=116.*fxyz.y, aStar=500.*(fxyz.x-fxyz.y), bStar=min(200.*(fxyz.y-fxyz.z),.364*max(0.,-aStar));
+    float capC=min(14.5,.55*litL);
     vec2 abC=vec2(aStar,bStar)*min(1.,capC/max(length(vec2(aStar,bStar)),1.e-4));
     vec3 fBack=vec3(fxyz.y+abC.x/500.,fxyz.y,fxyz.y-abC.y/200.);
     vec3 linBack=mat3(3.2406,-.9689,.0557,-1.5372,1.8758,-.2040,-.4986,.0415,1.0570)*(fBack*fBack*fBack*vec3(.9505,1.,1.089));
