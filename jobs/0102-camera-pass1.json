@@ -1,0 +1,1197 @@
+{
+ "note": "Calculation: places where a lip ends beside crumbling water, as the film and the page see them",
+ "jobs": [
+  {
+   "name": "f-arrifana",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/arrifana.png"
+  },
+  {
+   "name": "f-zavial-beach",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-beach?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/zavial-beach.png"
+  },
+  {
+   "name": "f-ponta-ruiva",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "ponta-ruiva?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/ponta-ruiva.png"
+  },
+  {
+   "name": "f-praia-da-rocha",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "praia-da-rocha?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/praia-da-rocha.png"
+  },
+  {
+   "name": "f-amado",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "amado?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/amado.png"
+  },
+  {
+   "name": "f-cordoama",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "cordoama?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/cordoama.png"
+  },
+  {
+   "name": "f-arrifana-point",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana-point?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/arrifana-point.png"
+  },
+  {
+   "name": "f-bordeira",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "bordeira?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/bordeira.png"
+  },
+  {
+   "name": "f-beliche",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "beliche?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/beliche.png"
+  },
+  {
+   "name": "f-vale-figueira",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "vale-figueira?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/vale-figueira.png"
+  },
+  {
+   "name": "f-tonel",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "tonel?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/tonel.png"
+  },
+  {
+   "name": "f-castelejo",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "castelejo?film=1&pass=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 360,
+    "step": 100
+   },
+   "out": "f/castelejo.png"
+  },
+  {
+   "name": "ps-arrifana",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/arrifana.png"
+  },
+  {
+   "name": "pf-arrifana",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/arrifana.png"
+  },
+  {
+   "name": "df-arrifana",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/arrifana.png"
+  },
+  {
+   "name": "ds-arrifana",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/arrifana.png"
+  },
+  {
+   "name": "ps-arrifana-point",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana-point?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/arrifana-point.png"
+  },
+  {
+   "name": "pf-arrifana-point",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana-point?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/arrifana-point.png"
+  },
+  {
+   "name": "df-arrifana-point",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana-point?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/arrifana-point.png"
+  },
+  {
+   "name": "ds-arrifana-point",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "arrifana-point?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/arrifana-point.png"
+  },
+  {
+   "name": "ps-vale-figueira",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "vale-figueira?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/vale-figueira.png"
+  },
+  {
+   "name": "pf-vale-figueira",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "vale-figueira?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/vale-figueira.png"
+  },
+  {
+   "name": "df-vale-figueira",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "vale-figueira?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/vale-figueira.png"
+  },
+  {
+   "name": "ds-vale-figueira",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "vale-figueira?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/vale-figueira.png"
+  },
+  {
+   "name": "ps-bordeira",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "bordeira?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/bordeira.png"
+  },
+  {
+   "name": "pf-bordeira",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "bordeira?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/bordeira.png"
+  },
+  {
+   "name": "df-bordeira",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "bordeira?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/bordeira.png"
+  },
+  {
+   "name": "ds-bordeira",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "bordeira?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/bordeira.png"
+  },
+  {
+   "name": "ps-carrapateira-left",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "carrapateira-left?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/carrapateira-left.png"
+  },
+  {
+   "name": "pf-carrapateira-left",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "carrapateira-left?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/carrapateira-left.png"
+  },
+  {
+   "name": "df-carrapateira-left",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "carrapateira-left?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/carrapateira-left.png"
+  },
+  {
+   "name": "ds-carrapateira-left",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "carrapateira-left?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/carrapateira-left.png"
+  },
+  {
+   "name": "ps-amado",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "amado?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/amado.png"
+  },
+  {
+   "name": "pf-amado",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "amado?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/amado.png"
+  },
+  {
+   "name": "df-amado",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "amado?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/amado.png"
+  },
+  {
+   "name": "ds-amado",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "amado?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/amado.png"
+  },
+  {
+   "name": "ps-cordoama",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "cordoama?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/cordoama.png"
+  },
+  {
+   "name": "pf-cordoama",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "cordoama?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/cordoama.png"
+  },
+  {
+   "name": "df-cordoama",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "cordoama?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/cordoama.png"
+  },
+  {
+   "name": "ds-cordoama",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "cordoama?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/cordoama.png"
+  },
+  {
+   "name": "ps-castelejo",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "castelejo?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/castelejo.png"
+  },
+  {
+   "name": "pf-castelejo",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "castelejo?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/castelejo.png"
+  },
+  {
+   "name": "df-castelejo",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "castelejo?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/castelejo.png"
+  },
+  {
+   "name": "ds-castelejo",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "castelejo?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/castelejo.png"
+  },
+  {
+   "name": "ps-ponta-ruiva",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "ponta-ruiva?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/ponta-ruiva.png"
+  },
+  {
+   "name": "pf-ponta-ruiva",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "ponta-ruiva?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/ponta-ruiva.png"
+  },
+  {
+   "name": "df-ponta-ruiva",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "ponta-ruiva?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/ponta-ruiva.png"
+  },
+  {
+   "name": "ds-ponta-ruiva",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "ponta-ruiva?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/ponta-ruiva.png"
+  },
+  {
+   "name": "ps-telheiro",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "telheiro?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/telheiro.png"
+  },
+  {
+   "name": "pf-telheiro",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "telheiro?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/telheiro.png"
+  },
+  {
+   "name": "df-telheiro",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "telheiro?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/telheiro.png"
+  },
+  {
+   "name": "ds-telheiro",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "telheiro?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/telheiro.png"
+  },
+  {
+   "name": "ps-tonel",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "tonel?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/tonel.png"
+  },
+  {
+   "name": "pf-tonel",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "tonel?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/tonel.png"
+  },
+  {
+   "name": "df-tonel",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "tonel?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/tonel.png"
+  },
+  {
+   "name": "ds-tonel",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "tonel?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/tonel.png"
+  },
+  {
+   "name": "ps-zavial-point",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/zavial-point.png"
+  },
+  {
+   "name": "pf-zavial-point",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/zavial-point.png"
+  },
+  {
+   "name": "df-zavial-point",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/zavial-point.png"
+  },
+  {
+   "name": "ds-zavial-point",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/zavial-point.png"
+  },
+  {
+   "name": "ps-zavial-beach",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-beach?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/zavial-beach.png"
+  },
+  {
+   "name": "pf-zavial-beach",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-beach?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/zavial-beach.png"
+  },
+  {
+   "name": "df-zavial-beach",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-beach?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/zavial-beach.png"
+  },
+  {
+   "name": "ds-zavial-beach",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-beach?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/zavial-beach.png"
+  },
+  {
+   "name": "ps-cabanas-velhas",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "cabanas-velhas?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/cabanas-velhas.png"
+  },
+  {
+   "name": "pf-cabanas-velhas",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "cabanas-velhas?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/cabanas-velhas.png"
+  },
+  {
+   "name": "df-cabanas-velhas",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "cabanas-velhas?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/cabanas-velhas.png"
+  },
+  {
+   "name": "ds-cabanas-velhas",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "cabanas-velhas?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/cabanas-velhas.png"
+  },
+  {
+   "name": "ps-beliche",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "beliche?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/beliche.png"
+  },
+  {
+   "name": "pf-beliche",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "beliche?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/beliche.png"
+  },
+  {
+   "name": "df-beliche",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "beliche?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/beliche.png"
+  },
+  {
+   "name": "ds-beliche",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "beliche?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/beliche.png"
+  },
+  {
+   "name": "ps-praia-da-rocha",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "praia-da-rocha?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ps/praia-da-rocha.png"
+  },
+  {
+   "name": "pf-praia-da-rocha",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "praia-da-rocha?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "pf/praia-da-rocha.png"
+  },
+  {
+   "name": "df-praia-da-rocha",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "praia-da-rocha?h=11&pass=1&full=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "df/praia-da-rocha.png"
+  },
+  {
+   "name": "ds-praia-da-rocha",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "praia-da-rocha?h=11&pass=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 21,
+    "step": 100
+   },
+   "out": "ds/praia-da-rocha.png"
+  }
+ ]
+}
