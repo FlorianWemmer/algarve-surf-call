@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:03:50Z",
+ "updated": "2027-01-02T13:04:28Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:03:50Z",
+   "beat": "2027-01-02T13:04:28Z",
    "free_gb": 168,
    "gpu_now": 0,
-   "gpu_10min": 41,
+   "gpu_10min": 39,
    "hold": null
   }
  ],
@@ -25,19 +25,9 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-foam-lumps1",
-   "since": "2027-01-02T13:01:39Z",
-   "stage": "pictures",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-foam-through-film",
    "since": "2027-01-02T13:01:45Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 9,
    "total": 9,
    "large": false,
@@ -47,8 +37,8 @@
   {
    "id": "0102-foam-through-gate",
    "since": "2027-01-02T13:02:04Z",
-   "stage": "pictures",
-   "done": 39,
+   "stage": "commit",
+   "done": 73,
    "total": 73,
    "large": true,
    "exclusive": false,
@@ -218,9 +208,27 @@
    "up": 0,
    "parts": 6,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-lumps1",
+   "up": 0,
+   "parts": 10,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:04:02Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 143,
+   "ok": 21,
+   "total": 21,
+   "result": "21/21 ok, JOBS 5, adapter apple/metal-3, render mean 10.4 s",
+   "failed": null,
+   "parts": 10,
+   "uploaded": false,
+   "id": "0102-foam-lumps1"
+  },
   {
    "at": "2027-01-02T13:02:31Z",
    "worker": "mac-metal-ae13",
@@ -702,19 +710,6 @@
    "uploaded": true,
    "commit": "4b7e1db5d42eda04672e2d0c9de2ba58a5eae5c3",
    "id": "0102-foam-edge-mask"
-  },
-  {
-   "at": "2027-01-02T12:27:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 146,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.9 s",
-   "failed": null,
-   "parts": 15,
-   "uploaded": true,
-   "commit": "b9c2e0b70ba6e6e1f5c65446870a57dc30f243f4",
-   "id": "0102-foam-edge-film2"
   }
  ]
 }

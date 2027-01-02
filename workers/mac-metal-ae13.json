@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T13:03:50Z",
+ "beat": "2027-01-02T13:04:28Z",
  "free_gb": 168,
  "gpu_now": 0,
- "gpu_10min": 41,
+ "gpu_10min": 39,
  "hold": null,
  "running": [
   {
@@ -18,18 +18,9 @@
    "exclusive": false
   },
   {
-   "id": "0102-foam-lumps1",
-   "since": "2027-01-02T13:01:39Z",
-   "stage": "pictures",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-foam-through-film",
    "since": "2027-01-02T13:01:45Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 9,
    "total": 9,
    "large": false,
@@ -38,8 +29,8 @@
   {
    "id": "0102-foam-through-gate",
    "since": "2027-01-02T13:02:04Z",
-   "stage": "pictures",
-   "done": 39,
+   "stage": "commit",
+   "done": 73,
    "total": 73,
    "large": true,
    "exclusive": false
@@ -170,6 +161,11 @@
    "id": "0102-one-sheet-cut2",
    "up": 0,
    "parts": 6
+  },
+  {
+   "id": "0102-foam-lumps1",
+   "up": 0,
+   "parts": 10
   }
  ],
  "upload_trouble": null

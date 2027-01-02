@@ -1,18 +1,17 @@
 # Render farm
 
-Written 2027-01-02 13:03 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:04 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:03 | 168 GB | 0 %, 41 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:04 | 168 GB | 0 %, 39 % | working |
 
-## Running (4)
+## Running (3)
 
 - **0102-foam-through-check** 1 of 1, checks, since 13:00, mac-metal-ae13
-- **0102-foam-lumps1** 21 of 21, pictures, since 13:01, mac-metal-ae13
-- **0102-foam-through-film** 9 of 9, pictures, since 13:01, mac-metal-ae13
-- **0102-foam-through-gate** 39 of 73 LARGE, pictures, since 13:02, mac-metal-ae13
+- **0102-foam-through-film** 9 of 9, commit, since 13:01, mac-metal-ae13
+- **0102-foam-through-gate** 73 of 73 LARGE, commit, since 13:02, mac-metal-ae13
 
 ## Waiting (1), in order
 
@@ -45,11 +44,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-strip-first: 0 of 1 parts
 - 0102-veil-t1: 0 of 2 parts
 - 0102-one-sheet-cut2: 0 of 6 parts
+- 0102-foam-lumps1: 0 of 10 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-foam-lumps1 | 01-02 13:04 | 2 min | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 10.4 s | not yet |
 | 0102-one-sheet-cut2 | 01-02 13:02 | 2 min | 13/13 ok, JOBS 5, adapter apple/metal-3 | not yet |
 | 0102-veil-t1 | 01-02 13:01 | 100 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | not yet |
 | 0102-strip-first | 01-02 13:01 | 97 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.3 s | not yet |
@@ -59,4 +60,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-wedge-eye-try | 01-02 12:58 | 4 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | not yet |
 | 0102-veil-base | 01-02 12:58 | 4 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 6.1 s | not yet |
 | 0102-one-sheet-cut1 | 01-02 12:58 | 5 min | 19/19 ok, JOBS 5, adapter apple/metal-3 | not yet |
-| 0102-foam-through2 | 01-02 12:58 | 8 min | 31/31 ok, JOBS 5, adapter apple/metal-3, render mean 18.3 s | not yet |
