@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:20:05Z",
- "free_gb": 176,
- "gpu_now": 38,
- "gpu_10min": 41,
+ "beat": "2027-01-02T13:20:42Z",
+ "free_gb": 184,
+ "gpu_now": 36,
+ "gpu_10min": 40,
  "hold": null,
  "running": [
   {
@@ -56,7 +56,7 @@
   {
    "id": "0102-veil-mA",
    "since": "2027-01-02T13:19:45Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 4,
    "total": 4,
    "large": false,
@@ -66,7 +66,7 @@
    "id": "0102-veil-t3A",
    "since": "2027-01-02T13:19:45Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -75,7 +75,7 @@
    "id": "0102-shade-a2",
    "since": "2027-01-02T13:19:47Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 16,
    "total": 16,
    "large": false,
    "exclusive": false
@@ -103,6 +103,15 @@
    "since": "2027-01-02T13:19:47Z",
    "stage": "pictures",
    "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-4",
+   "since": "2027-01-02T13:20:11Z",
+   "stage": "pictures",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false

@@ -5,26 +5,26 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:20 | 176 GB | 38 %, 41 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:20 | 184 GB | 36 %, 40 % | working |
 
-## Running (11)
+## Running (12)
 
 - **0102-wedge-one-main-fp** 15 of 15, commit, since 13:15, mac-metal-ae13
 - **0102-foam-through-check2** 1 of 1, commit, since 13:15, mac-metal-ae13
 - **0102-wedge-one-today-fp** 17 of 17, commit, since 13:17, mac-metal-ae13
 - **000-0102-strip-3** 5 of 5, commit, since 13:17, mac-metal-ae13
 - **0102-foam-through-gate2** 73 of 73 LARGE, commit, since 13:17, mac-metal-ae13
-- **0102-veil-mA** 4 of 4, pictures, since 13:19, mac-metal-ae13
-- **0102-veil-t3A** 0 of 5, pictures, since 13:19, mac-metal-ae13
-- **0102-shade-a2** 6 of 16, pictures, since 13:19, mac-metal-ae13
+- **0102-veil-mA** 4 of 4, commit, since 13:19, mac-metal-ae13
+- **0102-veil-t3A** 5 of 5, pictures, since 13:19, mac-metal-ae13
+- **0102-shade-a2** 16 of 16, pictures, since 13:19, mac-metal-ae13
 - **0102-sealight-q5** 0 of 5, pictures, since 13:19, mac-metal-ae13
 - **0102-sealight-q6** 0 of 5, pictures, since 13:19, mac-metal-ae13
 - **0102-sealight-w2** 0 of 5, pictures, since 13:19, mac-metal-ae13
+- **000-0102-strip-4** 5 of 5, pictures, since 13:20, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (1), in order
 
-1. 000-0102-strip-4: 4 pictures
-2. 0102-foam-lumps3: 16 pictures
+1. 0102-foam-lumps3: 16 pictures
 
 ## Pictures going up
 
