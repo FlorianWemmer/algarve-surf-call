@@ -1153,7 +1153,8 @@ vec4 waveRow(float m,int row){
   return texelFetch(plunges,ivec2(int(mod(floor(m/6.2831853+.5),${plungeWaves.toFixed(1)})),row),0);
 }
 float rollerFoam=0.;
-// The dense white of a crest without a lip: 1 closed, less where it opens towards its lower edge.
+// The dense white of a crest without a lip: 1 closed, less where it opens towards its lower edge. Past the edge of a young one it runs
+// below 0 and is cut off only at the pixel, not at the corners of the mesh.
 float crestFoam=0.;
 // The small lip of a spilling crest lands spillDepth() below the crest after spillLands(), in H and sqrt(H/g).
 // No branches: SwiftShader compiles them very slowly.
@@ -1483,14 +1484,17 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
         float depth=1.-crestHeight, I=.8*plunge;
         float inner=smoothstep(.3,.7,fresh/(fresh+spilling+1.e-4));
         float late=mix(min(since-lands,6.*activeRoller),3.*fresh,inner); along=mix(along,9.,inner); I=mix(I,again,inner);
-        vec2 roll=max(spilling,fresh)*rollerOn(depth,spillWhite(I,late,along),I);
+        vec3 rolls=spillWhite(I,late,along);
+        vec2 roll=max(spilling,fresh)*rollerOn(depth,rolls,I);
         roll.y*=1.-developed*(1.-inner);
         y+=pass.z*H*roll.y;
         rollerFoam=roll.x*gated;
         vec3 white=spillWhite(I,late,mix(comes,9.,inner));
         float toe=min(1.,white.y*(1.05+.12*lobes+.5*smoothstep(.5,1.6,lobes)*(.55+.45*sin(.83*x+1.1))));
-        crestFoam=max(soft*rollerFoam,gated*max(rolling,soft*fresh)*smoothstep(white.x-.04,white.x,depth)*clamp((1.12*toe-depth)/max(.02,min(.38,.9*toe)),0.,1.));
-        if(crestFoam>0. && lipAny>0.) crestFoam*=1.-lipBeside(x,near);
+        // The roller's own edge is narrower than the mesh is fine, and a slanted one ran in stairs. Here it is wide enough for foam to tear.
+        crestFoam=gated*max(soft*max(spilling,fresh)*smoothstep(rolls.x-.04,rolls.x,depth)*clamp(.5+(rolls.y-.01-depth)/clamp(.8*rolls.y,.06,.3),-8.,1.),
+                            max(rolling,soft*fresh)*smoothstep(white.x-.04,white.x,depth)*clamp((1.12*toe-depth)/max(.02,min(.38,.9*toe)),-8.,1.));
+        if(crestFoam!=0. && lipAny>0.) crestFoam*=1.-lipBeside(x,near);
       }
     }
   }
