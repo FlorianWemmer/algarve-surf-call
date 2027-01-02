@@ -1,43 +1,48 @@
 {
- "updated": "2027-01-02T10:59:22Z",
- "disk_free_gb": 108,
+ "updated": "2027-01-02T10:59:56Z",
+ "disk_free_gb": 109,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:59:22Z",
-   "free_gb": 108,
-   "gpu_now": 55,
+   "beat": "2027-01-02T10:59:56Z",
+   "free_gb": 109,
+   "gpu_now": 61,
    "gpu_10min": 69,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "0102-crater-curb",
-   "since": "2027-01-02T10:54:53Z",
-   "stage": "checks",
-   "done": 31,
-   "total": 31,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-lip-z37",
-   "since": "2027-01-02T10:58:22Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T10:59:28Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 274,
+   "ok": 31,
+   "total": 31,
+   "result": "31/31 ok, JOBS 6, adapter apple/metal-3, render mean 10.0 s; check: gpu/0102-crater ok",
+   "failed": null,
+   "parts": 2,
+   "uploaded": true,
+   "commit": "58daac4cf0ca1f1a709e4a5a976489ec06fd8147",
+   "id": "0102-crater-curb"
+  },
+  {
+   "at": "2027-01-02T10:59:26Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 64,
+   "ok": 8,
+   "total": 8,
+   "result": "8/8 ok, JOBS 6, adapter apple/metal-3, render mean 17.5 s",
+   "failed": null,
+   "parts": 8,
+   "uploaded": true,
+   "commit": "8a0ba04814cbb509bf8b7b5c2a3287ce44aa7ca9",
+   "id": "0102-lip-z37"
+  },
   {
    "at": "2027-01-02T10:59:18Z",
    "worker": "mac-metal-ae13",
@@ -531,32 +536,6 @@
    "uploaded": true,
    "commit": "43f1734f756585810d213f51879e13ac6d546269",
    "id": "000-0119-rise-early2"
-  },
-  {
-   "at": "2027-01-02T01:20:23Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 174,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "ddccd082c7af392e0d735865bbc30ccbdf7964e0",
-   "id": "000-0-0-011722-xl-sand-ship"
-  },
-  {
-   "at": "2027-01-02T01:15:06Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 1183,
-   "ok": 4,
-   "total": 28,
-   "result": "4/28 ok, JOBS 6, adapter apple/metal-3",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 1,
-   "uploaded": true,
-   "commit": "182bbbb15860e24aa1b2d4d5ac7ae71992b7b590",
-   "id": "000-0-1-0041-rise-early"
   }
  ]
 }

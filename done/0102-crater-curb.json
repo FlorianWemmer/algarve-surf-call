@@ -7,5 +7,6 @@
  "result": "31/31 ok, JOBS 6, adapter apple/metal-3, render mean 10.0 s; check: gpu/0102-crater ok",
  "failed": null,
  "parts": 2,
- "uploaded": false
+ "uploaded": true,
+ "commit": "58daac4cf0ca1f1a709e4a5a976489ec06fd8147"
 }
