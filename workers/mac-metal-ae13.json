@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:33:53Z",
+ "beat": "2027-01-02T21:34:31Z",
  "free_gb": 157,
- "gpu_now": 99,
- "gpu_10min": 54,
+ "gpu_now": 69,
+ "gpu_10min": 56,
  "hold": null,
  "running": [
-  {
-   "id": "0102-body-census1",
-   "since": "2027-01-02T21:28:17Z",
-   "stage": "shaders",
-   "done": 30,
-   "total": 30,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-veil-limit2",
    "since": "2027-01-02T21:30:32Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 12,
    "total": 23,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-closeout-crest6",
    "since": "2027-01-02T21:30:32Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 18,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -39,27 +30,21 @@
    "id": "0102-body-cut1",
    "since": "2027-01-02T21:30:35Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 13,
    "total": 14,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-smooth-fold6",
-   "since": "2027-01-02T21:31:13Z",
+   "id": "0102-strip-139",
+   "since": "2027-01-02T21:34:21Z",
    "stage": "pictures",
-   "done": 1,
-   "total": 4,
+   "done": 0,
+   "total": 11,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "0102-camera-longest1",
-   "up": 0,
-   "parts": 1
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }

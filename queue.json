@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T21:33:53Z",
+ "updated": "2027-01-02T21:34:31Z",
  "disk_free_gb": 157,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:33:53Z",
+   "beat": "2027-01-02T21:34:31Z",
    "free_gb": 157,
-   "gpu_now": 99,
-   "gpu_10min": 54,
+   "gpu_now": 69,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-body-census1",
-   "since": "2027-01-02T21:28:17Z",
-   "stage": "shaders",
-   "done": 30,
-   "total": 30,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-limit2",
    "since": "2027-01-02T21:30:32Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 12,
    "total": 23,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-closeout-crest6",
    "since": "2027-01-02T21:30:32Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 18,
    "total": 19,
    "large": false,
    "exclusive": false,
@@ -48,18 +38,18 @@
    "id": "0102-body-cut1",
    "since": "2027-01-02T21:30:35Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 13,
    "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-smooth-fold6",
-   "since": "2027-01-02T21:31:13Z",
+   "id": "0102-strip-139",
+   "since": "2027-01-02T21:34:21Z",
    "stage": "pictures",
-   "done": 1,
-   "total": 4,
+   "done": 0,
+   "total": 11,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -67,10 +57,10 @@
  ],
  "waiting": [
   {
-   "id": "0102-strip-139",
+   "id": "0102-smooth-fold7",
    "kind": "pictures",
-   "total": 11,
-   "pictures": 7,
+   "total": 8,
+   "pictures": 8,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -100,17 +90,6 @@
    ]
   },
   {
-   "id": "0102-smooth-fold7",
-   "kind": "pictures",
-   "total": 8,
-   "pictures": 8,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "0102-body-census2",
    "kind": "pictures",
    "total": 20,
@@ -120,17 +99,49 @@
    "needs": [
     "metal"
    ]
-  }
- ],
- "uploading": [
+  },
   {
-   "id": "0102-camera-longest1",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
+   "id": "0102-camera-longest2",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T21:34:25Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 192,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "33b484d32c69d53d4a39eb0b283873306acd477a",
+   "id": "0102-smooth-fold6"
+  },
+  {
+   "at": "2027-01-02T21:34:06Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 349,
+   "ok": 30,
+   "total": 30,
+   "result": "30/30 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "8c98c7b4af6231a06e469ea108cbc1b8e0f58198",
+   "id": "0102-body-census1"
+  },
   {
    "at": "2027-01-02T21:33:51Z",
    "worker": "mac-metal-ae13",
@@ -140,8 +151,9 @@
    "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 22.3 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "ca233e876cabc2f693653a03b7d1f6c2ecbe45bb",
    "id": "0102-camera-longest1"
   },
   {
@@ -653,31 +665,6 @@
    "here": true,
    "commit": "9b7275482c6c9b5845219ae267348ade41f5f6de",
    "id": "0102-lip-read27"
-  },
-  {
-   "at": "2027-01-02T21:09:02Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 159,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-975cab85 ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "30e842bc14f809d262c49d0b2ab7c35940022b6b",
-   "id": "0102-crater-check-975cab85"
-  },
-  {
-   "at": "2027-01-02T21:08:51Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 0,
-   "ok": 0,
-   "total": 14,
-   "result": "withdrawn",
-   "failed": "withdrawn before it started",
-   "parts": 0,
-   "uploaded": false,
-   "id": "0102-veil-flick3"
   }
  ]
 }
