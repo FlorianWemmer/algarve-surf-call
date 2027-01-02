@@ -1,0 +1,113 @@
+{
+ "note": "Amado 16 h, the shade foam measured as grey: before and after the cure",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-n6-shade",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n6-shade",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama16-3.9-before",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.9,
+   "out": "ama16/3.9-before.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n6-shade",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama16-4.5-before",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 4.5,
+   "out": "ama16/4.5-before.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n6-shade",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama16-5.0-before",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "out": "ama16/5.0-before.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n6-shade",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama16-part-before",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front&parts=1&trial=300",
+   "clock": "2026-12-31T16:00",
+   "at": 4.5,
+   "out": "ama16/part.png"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-n6-p",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n6-p",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama16-3.9-now",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.9,
+   "out": "ama16/3.9-now.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n6-p",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama16-4.5-now",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 4.5,
+   "out": "ama16/4.5-now.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n6-p",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "ama16-5.0-now",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "out": "ama16/5.0-now.png"
+  }
+ ]
+}
