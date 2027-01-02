@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T10:44:14Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 243,
+ "ok": 0,
+ "total": 0,
+ "result": "wavecheck, 7 cases",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}
