@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T21:43:31Z",
- "disk_free_gb": 156,
+ "updated": "2027-01-02T21:44:07Z",
+ "disk_free_gb": 155,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:43:31Z",
-   "free_gb": 156,
-   "gpu_now": 30,
-   "gpu_10min": 50,
+   "beat": "2027-01-02T21:44:07Z",
+   "free_gb": 155,
+   "gpu_now": 0,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-strip-140",
    "since": "2027-01-02T21:39:46Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 22,
    "total": 22,
    "large": false,
    "exclusive": false,
@@ -30,16 +30,6 @@
    "stage": "shaders",
    "done": 45,
    "total": 45,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-body-poses1",
-   "since": "2027-01-02T21:42:11Z",
-   "stage": "pictures",
-   "done": 33,
-   "total": 34,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -57,29 +47,41 @@
   {
    "id": "0102-crater-check-705e089d",
    "since": "2027-01-02T21:43:11Z",
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-late7",
+   "since": "2027-01-02T21:43:54Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 7,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
-  {
-   "id": "0102-crater-late7",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  }
- ],
+ "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T21:43:50Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 99,
+   "ok": 34,
+   "total": 34,
+   "result": "34/34 ok, JOBS 5, adapter apple/metal-3, render mean 4.2 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "0d6664ad9e6ec64a901fa15070653879ebbd1a8f",
+   "id": "0102-body-poses1"
+  },
   {
    "at": "2027-01-02T21:43:16Z",
    "worker": "mac-metal-ae13",
@@ -618,20 +620,6 @@
    "here": true,
    "commit": "0c8d78b7a9af16209a19f15c93f289ebb7c0f794",
    "id": "000-0102-strip-133"
-  },
-  {
-   "at": "2027-01-02T21:16:28Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 200,
-   "ok": 12,
-   "total": 12,
-   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 13.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "290e53be6e2f132423387640347cf1248c8175f4",
-   "id": "0102-white-sway"
   }
  ]
 }
