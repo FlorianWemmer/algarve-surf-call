@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:24:19Z",
- "free_gb": 214,
- "gpu_now": 67,
- "gpu_10min": 38,
+ "beat": "2027-01-02T13:24:52Z",
+ "free_gb": 213,
+ "gpu_now": 0,
+ "gpu_10min": 39,
  "hold": null,
  "running": [
   {
    "id": "0102-shade-b1",
    "since": "2027-01-02T13:22:18Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 13,
    "total": 13,
    "large": false,
@@ -29,7 +29,7 @@
   {
    "id": "0102-foam-through-gate3",
    "since": "2027-01-02T13:22:18Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 73,
    "total": 73,
    "large": true,
@@ -38,8 +38,8 @@
   {
    "id": "000-0102-strip-cut2",
    "since": "2027-01-02T13:24:19Z",
-   "stage": "claim",
-   "done": 0,
+   "stage": "commit",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -47,8 +47,8 @@
   {
    "id": "0102-wedge-tall-riders",
    "since": "2027-01-02T13:24:19Z",
-   "stage": "claim",
-   "done": 0,
+   "stage": "pictures",
+   "done": 8,
    "total": 8,
    "large": false,
    "exclusive": false
