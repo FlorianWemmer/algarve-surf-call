@@ -1,0 +1,45 @@
+[20:10:02] 14 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest8
+[20:10:02] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:10:02] start translate-h (translate f7d9d24b3582)
+[20:10:03] build f7d9d24b3582 (f7d9d24b358223ec3bb3b77fbe927ead27ecce44): page
+[20:10:07] translate-h: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:10:08] start h-meia1 (render f7d9d24b3582)
+[20:10:08] start h-meia2 (render f7d9d24b3582)
+[20:10:22] not yet: h-meia1 lacks a shader of the guess, taken again
+[20:10:24] not yet: h-meia2 lacks a shader of the guess, taken again
+[20:10:27] start h-meia4 (render f7d9d24b3582)
+[20:10:29] translate-h: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:10:30] start h-luz2 (render f7d9d24b3582)
+[20:10:34] done translate-h 30.2s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:10:35] start h-meia2 (render f7d9d24b3582)
+[20:10:35] start h-meia1 (render f7d9d24b3582)
+[20:10:39] taken h-meia4 11.8s, counts when the translation has its 44 programs
+[20:10:39] done h-meia4 11.8s (2/14)
+[20:10:39] f7d9d24b3582: 1 pictures of the guess count
+[20:10:40] start h-salema05 (render f7d9d24b3582)
+[20:10:43] taken h-luz2 12.7s, counts when the translation has its 44 programs
+[20:10:43] done h-luz2 12.7s (3/14)
+[20:10:43] f7d9d24b3582: 1 pictures of the guess count
+[20:10:44] start h-mos2 (render f7d9d24b3582)
+[20:10:47] done h-meia1 12.4s (4/14)
+[20:10:47] done h-meia2 12.7s (5/14)
+[20:10:48] start h-arr (render f7d9d24b3582)
+[20:10:51] start h-bordeira4 (render f7d9d24b3582)
+[20:10:51] done h-salema05 10.9s (6/14)
+[20:10:53] done h-mos2 9.1s (7/14)
+[20:10:57] done h-arr 8.9s (8/14)
+[20:10:57] done h-bordeira4 5.8s (9/14)
+[20:10:58] start h-cor4.15 (render f7d9d24b3582)
+[20:10:58] start h-cor4.6 (render f7d9d24b3582)
+[20:11:02] start h-salema15 (render f7d9d24b3582)
+[20:11:05] start h-luz4 (render f7d9d24b3582)
+[20:11:10] done h-cor4.6 12.1s (10/14)
+[20:11:11] done h-cor4.15 12.7s (11/14)
+[20:11:12] done h-salema15 9.9s (12/14)
+[20:11:13] start h-cor3.7 (render f7d9d24b3582)
+[20:11:14] done h-luz4 9.5s (13/14)
+[20:11:21] done h-cor3.7 7.6s (14/14)
+[20:11:24] metrics.js: 13 pictures in 1.55 s: /Users/flo/surf-gpu-work/out/0102-veil-crest8/metrics.json
+[20:11:27] sheet.js: sheets in 2.6 s
+[20:11:27] lossless.js: 2 pictures (0 as differences) 3.1 -> 1.2 MB (39.1 %), pixels checked, in 0.5 s
+[20:11:28] 14 of 14 ok in 87 s: /Users/flo/surf-gpu-work/out/0102-veil-crest8/results.json
