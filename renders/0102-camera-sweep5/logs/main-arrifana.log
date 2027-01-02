@@ -1,0 +1,19 @@
+{"id":2,"out":"/Users/flo/surf-gpu-work/out/0102-camera-sweep5/s/main-arrifana.png","route":"arrifana?h=11&sweep=3600","size":"390x844","when":"2026-12-31T11:00","mode":"gpu","built":true,"warm":true,"build_s":26.6,"frame_ms":46.63,"total_s":26.7,"adapter":{"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false,"features":27},"software":false,"chrome":"159.0.0.0","three":"cdn 0.172.0","at":0,"zoom":null,"hide":null,"film":{"frames":170,"step":40,"masks":true,"step_min":40,"step_max":40,"cuts":[27]},"frames":0,"font":"Instrument Sans","steady":true,"asked":["8ca9a549b8a70","171131c2cee2ed","1089a94711b3f6","6f1bca9c5c4c4","562a75fd7f680","98fa9180d6314","155d1ab7e014a0","804322051d891","1e257e5e7f1a49","d558f0ba429e3","e975abf7e53a2","f53b6546a7ab8","1f2d39bd470cc8","1681ff9b4947bc","73652676f123b","1d4975eea13f4b","f86b1a53b19d0","155b04d906adb9","13588dab2adff6","594ea4efe2fe9","1b866e1c6c2df5","cd4eecb3df694","575f4a496a261","1c9b6b1c77983d","1b6c66b6f7227d","89a504e26eb38","1646bc6e061bfe","193451407d9771","148175f0d325a0","7ee66a4863fc1","a552f24a617c9","17c7ca7ae7b5e2","c5f52d92c19b2","185429823e8624","1258dde52b41b5","1e33f7ad05c11b","ac806136607c8","b715e871934a6","1bf57530d2165e","5e909bc439f5"],"nowgsl":[],"lipat":{"left":0,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":3936,"near":2},"rides":130,"cut":[],"cuts":[]},"errors":[],"shared":1}
+1s LIPAT {"wave":93,"group":1.218,"shift":7.51,"c":4.04,"T":0.655,"face":1.32,"pitching":0.08243435782617546,"half":-3.01}
+10s LIPAT {"left":54,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":214},"rides":9,"cut":[]}
+10s LIPAT {"left":52,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":468,"near":2},"rides":16,"cut":[]}
+11s LIPAT {"left":49,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":724,"near":2},"rides":25,"cut":[]}
+12s LIPAT {"left":44,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":962,"near":2},"rides":32,"cut":[]}
+12s LIPAT {"left":38,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":1224,"near":2},"rides":42,"cut":[]}
+13s LIPAT {"left":32,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":1468,"near":2},"rides":52,"cut":[]}
+14s LIPAT {"left":28,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":1717,"near":2},"rides":61,"cut":[]}
+15s LIPAT {"left":26,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":2023,"near":2},"rides":69,"cut":[]}
+16s LIPAT {"left":21,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":2317,"near":2},"rides":80,"cut":[]}
+17s LIPAT {"left":18,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":2536,"near":2},"rides":87,"cut":[]}
+19s LIPAT {"left":15,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":2767,"near":2},"rides":95,"cut":[]}
+21s LIPAT {"left":10,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":3034,"near":2},"rides":103,"cut":[]}
+21s LIPAT {"left":7,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":3362,"near":2},"rides":114,"cut":[]}
+21s LIPAT {"left":6,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":3640,"near":2},"rides":120,"cut":[]}
+22s LIPAT {"left":3,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":3872,"near":2},"rides":128,"cut":[]}
+23s LIPAT {"left":0,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":3936,"near":2},"rides":130,"cut":[],"cuts":[]}
+23s LIPAT {"left":0,"total":340.8,"face":1.32,"omega":0.515,"tide":-0.29,"people":33,"T":{"rides":3936,"near":2},"rides":130,"cut":[],"cuts":[]}

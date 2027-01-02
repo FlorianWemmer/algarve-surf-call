@@ -1,0 +1,62 @@
+[20:56:29] 14 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-sweep5
+[20:56:29] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:56:29] start auto-translate-0102-camera-bench-a (translate bdf4ef87054e)
+[20:56:29] start auto-translate-0102-camera-bench-b (translate 4938f7103d17)
+[20:56:31] build bdf4ef87054e (origin/gpu/0102-camera-bench-a): page
+[20:56:31] build 4938f7103d17 (origin/gpu/0102-camera-bench-b): page
+[20:56:35] auto-translate-0102-camera-bench-b: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:56:35] start new-arrifana (render 4938f7103d17)
+[20:56:35] start new-arrifana-point (render 4938f7103d17)
+[20:56:35] start new-castelejo (render 4938f7103d17)
+[20:56:35] start new-tonel (render 4938f7103d17)
+[20:56:35] start new-zavial-point (render 4938f7103d17)
+[20:56:36] auto-translate-0102-camera-bench-a: pictures go on with a guess of 51 programs, each is checked against the translation
+[20:56:40] not yet: new-arrifana-point lacks a shader of the guess, taken again
+[20:56:40] start main-arrifana (render bdf4ef87054e)
+[20:56:40] not yet: new-castelejo lacks a shader of the guess, taken again
+[20:56:40] start main-arrifana-point (render bdf4ef87054e)
+[20:56:41] not yet: new-arrifana lacks a shader of the guess, taken again
+[20:56:41] start main-castelejo (render bdf4ef87054e)
+[20:56:41] not yet: new-zavial-point lacks a shader of the guess, taken again
+[20:56:41] start main-tonel (render bdf4ef87054e)
+[20:56:41] not yet: new-tonel lacks a shader of the guess, taken again
+[20:56:41] start main-zavial-point (render bdf4ef87054e)
+[20:56:54] taken main-arrifana-point 13.2s, counts when the translation has its 40 programs
+[20:56:54] start main-amado (render bdf4ef87054e)
+[20:56:55] taken main-castelejo 14.1s, counts when the translation has its 40 programs
+[20:57:07] taken main-zavial-point 25.8s, counts when the translation has its 40 programs
+[20:57:08] taken main-arrifana 28.2s, counts when the translation has its 40 programs
+[20:57:09] taken main-tonel 27.9s, counts when the translation has its 40 programs
+[20:57:09] taken main-amado 15.7s, counts when the translation has its 40 programs
+[20:57:13] auto-translate-0102-camera-bench-b: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:57:15] start new-tonel (render 4938f7103d17)
+[20:57:23] start new-zavial-point (render 4938f7103d17)
+[20:57:25] done auto-translate-0102-camera-bench-a 51.6s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:57:25] done main-arrifana-point 13.2s (2/14)
+[20:57:25] done main-castelejo 14.1s (3/14)
+[20:57:25] done main-zavial-point 25.8s (4/14)
+[20:57:25] done main-arrifana 28.2s (5/14)
+[20:57:25] done main-tonel 27.9s (6/14)
+[20:57:25] done main-amado 15.7s (7/14)
+[20:57:25] bdf4ef87054e: 6 pictures of the guess count
+[20:57:26] start new-arrifana (render 4938f7103d17)
+[20:57:26] done auto-translate-0102-camera-bench-b 51.9s (8/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:57:49] start new-castelejo (render 4938f7103d17)
+[20:57:53] taken new-tonel 38s, counts when the translation has its 45 programs
+[20:57:53] done new-tonel 38s (9/14)
+[20:57:53] 4938f7103d17: 1 pictures of the guess count
+[20:57:53] start new-amado (render 4938f7103d17)
+[20:57:53] taken new-zavial-point 30.1s, counts when the translation has its 45 programs
+[20:57:53] done new-zavial-point 30.1s (10/14)
+[20:57:53] 4938f7103d17: 1 pictures of the guess count
+[20:58:10] done new-castelejo 21.4s (11/14)
+[20:58:11] taken new-arrifana 45.5s, counts when the translation has its 45 programs
+[20:58:11] done new-arrifana 45.5s (12/14)
+[20:58:11] 4938f7103d17: 1 pictures of the guess count
+[20:58:11] start new-arrifana-point (render 4938f7103d17)
+[20:58:13] done new-amado 20.1s (13/14)
+[20:58:28] done new-arrifana-point 16.7s (14/14)
+[20:58:35] metrics.js: 12 pictures in 4.66 s: /Users/flo/surf-gpu-work/out/0102-camera-sweep5/metrics.json
+[20:58:48] sheet.js: sheets in 11.3 s
+[20:58:48] films: every tenth frame kept, 36 removed
+[20:58:48] 14 of 14 ok in 140 s: /Users/flo/surf-gpu-work/out/0102-camera-sweep5/results.json
