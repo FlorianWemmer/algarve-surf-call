@@ -1,0 +1,37 @@
+[20:36:09] 14 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest20
+[20:36:09] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:36:09] start translate-u (translate 2bc8d091006d)
+[20:36:13] build 2bc8d091006d (2bc8d091006dae1d8a5f2fc170693dd7c38f9275): page
+[20:36:20] translate-u: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:36:47] translate-u: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:36:54] done translate-u 39.1s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:36:55] start u-meia1 (render 2bc8d091006d)
+[20:37:06] done u-meia1 11s (2/14)
+[20:37:17] start u-meia2 (render 2bc8d091006d)
+[20:37:22] start u-meia4 (render 2bc8d091006d)
+[20:37:23] done u-meia2 6.8s (3/14)
+[20:37:24] start u-luz2 (render 2bc8d091006d)
+[20:37:28] done u-meia4 5.8s (4/14)
+[20:37:29] start u-salema05 (render 2bc8d091006d)
+[20:37:31] done u-luz2 7s (5/14)
+[20:37:32] start u-luz4 (render 2bc8d091006d)
+[20:37:35] done u-salema05 5.4s (6/14)
+[20:37:37] done u-luz4 5.2s (7/14)
+[20:37:38] start u-arr (render 2bc8d091006d)
+[20:37:53] done u-arr 14.4s (8/14)
+[20:39:11] start u-mos2 (render 2bc8d091006d)
+[20:39:11] start u-bordeira4 (render 2bc8d091006d)
+[20:39:12] start u-salema15 (render 2bc8d091006d)
+[20:39:17] done u-mos2 6.8s (9/14)
+[20:39:18] start u-cor3.7 (render 2bc8d091006d)
+[20:39:19] done u-bordeira4 7.9s (10/14)
+[20:39:19] done u-salema15 7.5s (11/14)
+[20:39:24] done u-cor3.7 5.6s (12/14)
+[20:39:35] start u-cor4.15 (render 2bc8d091006d)
+[20:39:42] done u-cor4.15 6.7s (13/14)
+[20:40:14] start u-cor4.6 (render 2bc8d091006d)
+[20:40:23] done u-cor4.6 8.7s (14/14)
+[20:40:26] metrics.js: 13 pictures in 2.15 s: /Users/flo/surf-gpu-work/out/0102-veil-crest20/metrics.json
+[20:40:33] sheet.js: sheets in 6.5 s
+[20:40:36] lossless.js: 2 pictures (0 as differences) 3.0 -> 1.2 MB (38.4 %), pixels checked, in 1.2 s
+[20:40:36] 14 of 14 ok in 269 s: /Users/flo/surf-gpu-work/out/0102-veil-crest20/results.json
