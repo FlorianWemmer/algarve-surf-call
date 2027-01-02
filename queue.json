@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T23:05:58Z",
+ "updated": "2027-01-02T23:06:35Z",
  "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T23:05:58Z",
+   "beat": "2027-01-02T23:06:35Z",
    "free_gb": 160,
-   "gpu_now": 99,
-   "gpu_10min": 47,
+   "gpu_now": 100,
+   "gpu_10min": 48,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-camera-trial8",
    "since": "2027-01-02T23:03:23Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 20,
    "total": 29,
    "large": false,
    "exclusive": false,
@@ -47,14 +47,14 @@
  ],
  "waiting": [
   {
-   "id": "000-gate-edc1b0f107",
-   "kind": "gate",
+   "id": "000-0102-release3",
+   "kind": "check",
    "total": 0,
    "pictures": 0,
    "large": false,
-   "exclusive": true,
+   "exclusive": false,
    "needs": [
-    "metal"
+    "cpu"
    ]
   },
   {
@@ -89,10 +89,55 @@
    "needs": [
     "cpu"
    ]
+  },
+  {
+   "id": "0102-body-one5",
+   "kind": "pictures",
+   "total": 13,
+   "pictures": 13,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-pipeline-at",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-smooth-fold15",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T23:06:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 0,
+   "ok": 0,
+   "total": 0,
+   "result": "withdrawn",
+   "failed": "withdrawn before it started",
+   "parts": 0,
+   "uploaded": false,
+   "id": "000-gate-edc1b0f107"
+  },
   {
    "at": "2027-01-02T23:03:26Z",
    "worker": "mac-metal-ae13",
@@ -630,20 +675,6 @@
    "here": true,
    "commit": "79cdb7a1f7191ef42f06d724175c74a53d7fb4ea",
    "id": "0102-crater-speck1"
-  },
-  {
-   "at": "2027-01-02T22:35:15Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 13,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "b2e3dd77dcc95ff1f61cc7ecd97c6f604378a9dd",
-   "id": "0102-crater-card7b"
   }
  ]
 }
