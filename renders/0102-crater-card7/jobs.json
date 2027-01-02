@@ -1,0 +1,91 @@
+{
+ "note": "Crater: the forecast card over the scene on the phone, main and the joint version",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "0477e17b7187b52d694014502d07d0e64ae93e75",
+   "keep": true,
+   "name": "auto-translate-0477e17b7187"
+  },
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2027-01-01T11:00",
+   "name": "arr-1main",
+   "route": "arrifana?h=11",
+   "out": "card/arr-1main.png"
+  },
+  {
+   "build": "0477e17b7187b52d694014502d07d0e64ae93e75",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2027-01-01T11:00",
+   "name": "arr-2ours",
+   "route": "arrifana?h=11",
+   "out": "card/arr-2ours.png"
+  },
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zav-1main",
+   "route": "zavial-point?h=15",
+   "out": "card/zav-1main.png"
+  },
+  {
+   "build": "0477e17b7187b52d694014502d07d0e64ae93e75",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zav-2ours",
+   "route": "zavial-point?h=15",
+   "out": "card/zav-2ours.png"
+  },
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2027-01-01T10:00",
+   "name": "meia-1main",
+   "route": "meia-praia?h=10",
+   "out": "card/meia-1main.png"
+  },
+  {
+   "build": "0477e17b7187b52d694014502d07d0e64ae93e75",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2027-01-01T10:00",
+   "name": "meia-2ours",
+   "route": "meia-praia?h=10",
+   "out": "card/meia-2ours.png"
+  },
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "ama-1main",
+   "route": "amado?h=16",
+   "out": "card/ama-1main.png"
+  },
+  {
+   "build": "0477e17b7187b52d694014502d07d0e64ae93e75",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "ama-2ours",
+   "route": "amado?h=16",
+   "out": "card/ama-2ours.png"
+  }
+ ]
+}

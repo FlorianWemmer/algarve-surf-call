@@ -1,0 +1,41 @@
+[22:30:45] 9 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-card7
+[22:30:45] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:30:45] start auto-translate-0477e17b7187 (translate 0477e17b7187)
+[22:30:50] build 0477e17b7187 (0477e17b7187b52d694014502d07d0e64ae93e75): page
+[22:30:50] build d71befe642b8 (d71befe642b8e2a6445e5e19a3a02c07cc99cebd): page
+[22:31:41] start arr-1main (render d71befe642b8)
+[22:31:41] start zav-1main (render d71befe642b8)
+[22:31:41] start meia-1main (render d71befe642b8)
+[22:31:42] start ama-1main (render d71befe642b8)
+[22:31:43] auto-translate-0477e17b7187: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:31:43] start arr-2ours (render 0477e17b7187)
+[22:31:50] done zav-1main 8.5s (1/9)
+[22:31:50] done arr-1main 8.6s (2/9)
+[22:31:50] done meia-1main 9.3s (3/9)
+[22:31:50] not yet: arr-2ours lacks a shader of the guess, taken again
+[22:31:50] start zav-2ours (render 0477e17b7187)
+[22:31:51] start meia-2ours (render 0477e17b7187)
+[22:31:51] done ama-1main 9.6s (4/9)
+[22:31:56] not yet: zav-2ours lacks a shader of the guess, taken again
+[22:31:57] start ama-2ours (render 0477e17b7187)
+[22:31:58] not yet: meia-2ours lacks a shader of the guess, taken again
+[22:32:09] not yet: ama-2ours lacks a shader of the guess, taken again
+[22:32:26] auto-translate-0477e17b7187: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:32:26] start ama-2ours (render 0477e17b7187)
+[22:32:26] start meia-2ours (render 0477e17b7187)
+[22:32:26] start zav-2ours (render 0477e17b7187)
+[22:32:26] start arr-2ours (render 0477e17b7187)
+[22:32:35] taken meia-2ours 8.5s, counts when the translation has its 50 programs
+[22:32:35] taken ama-2ours 8.6s, counts when the translation has its 50 programs
+[22:32:35] taken zav-2ours 8.9s, counts when the translation has its 50 programs
+[22:32:36] done auto-translate-0477e17b7187 54.5s (5/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:32:36] done meia-2ours 8.5s (6/9)
+[22:32:36] done ama-2ours 8.6s (7/9)
+[22:32:36] done zav-2ours 8.9s (8/9)
+[22:32:36] 0477e17b7187: 3 pictures of the guess count
+[22:32:36] taken arr-2ours 9.9s, counts when the translation has its 50 programs
+[22:32:36] done arr-2ours 9.9s (9/9)
+[22:32:36] 0477e17b7187: 1 pictures of the guess count
+[22:32:37] metrics.js: 8 pictures in 0.37 s: /Users/flo/surf-gpu-work/out/0102-crater-card7/metrics.json
+[22:32:38] sheet.js: sheets in 0.9 s
+[22:32:38] 9 of 9 ok in 113 s: /Users/flo/surf-gpu-work/out/0102-crater-card7/results.json
