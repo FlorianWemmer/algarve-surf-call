@@ -676,19 +676,23 @@ for(const fine of [false,true]) {
 }
 // Hillside properties still get wall fixtures, but a road rules out the terrace.
 {
-  function dress(road,house) {
+  function dress(road,house,entry=-1) {
     const prev={x:0,y:0,length:()=>0,lengthSq:()=>0,distanceTo:()=>8};
-    const facade={prev,p:{x:8,y:0},last:6,roof:9,grade:0,span:2,side:1,house};
+    const facade={prev,p:{x:8,y:0},last:6,roof:9,grade:0,span:2,side:1,house,entry};
     const streets={roads:road ? [{half:3,rows:[{ok:true,x:4,z:-3,edge:1}]}] : []};
     const xyz=[],tri=[];
     complete(page.courtyards([facade],streets,()=>6,xyz,tri,(_,x,y,z)=>xyz.push(x,y,z)/3-1));
     assert.ok(xyz.length && xyz.every(Number.isFinite));
     assert.ok(tri.every(i=>i>=0 && i<xyz.length/3));
+    // No planted box across a ground-floor doorway.
+    if(road && entry>=0) for(let i=0;i<xyz.length;i+=3)
+      assert.ok(Math.abs(xyz[i]-(2+4*entry))>1);
     return Math.min(...xyz.filter((_,i)=>i%3===2));
   }
   for(const house of [.2,.7]) {
     assert.ok(dress(false,house)<-4);
     assert.ok(dress(true,house)>-.5);
+    for(const entry of [0,1]) dress(true,house,entry);
   }
 }
 // A road on a slope is cut in

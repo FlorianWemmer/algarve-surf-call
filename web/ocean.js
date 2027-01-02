@@ -4784,6 +4784,7 @@ function* courtyards(facades,streets,ground,pos,ix,add) {
       const bay=width/b.span;
       for(let j=0;j<b.span;j++) {
         const x=(j+.5)*bay, y=b.roof-2.23;
+        if(j===b.entry && b.roof-b.last+b.grade*(j+.5)<5.2) continue;
         if(y<b.last-b.grade*(j+.5)+.55 || hashed(house+3*j)>.48) continue;
         box(x,.18,y,bay*.45,.33,y+.24,house<.65 ? clay : paint);
         for(let m=-2;m<=2;m++) {
@@ -4849,7 +4850,11 @@ function* courtyards(facades,streets,ground,pos,ix,add) {
         occupied.add(cell(east(centre,z)+x,south(centre,z)+w));
       dressed.add(house);
     }
-    const x=house<.5 ? .85 : width-.85, pot=place(x,1.1,.4);
+    // Put the agave at the end furthest from the door, leaving room for the leaves.
+    const door=b.entry>=0 ? (b.entry+.5)*width/b.span : null;
+    const x=(door==null ? house<.5 : door>=centre) ? .85 : width-.85;
+    if(door!=null && Math.abs(door-x)<.65+.23*width/b.span) continue;
+    const pot=place(x,1.1,.4);
     if(pot) {
       base=pot.top;
       planter(x,1.1,base);
@@ -5008,18 +5013,31 @@ function* village(T,spot,coast,light,load,redraw) {
         const lip=roof+.28+.36*house;
         masonry(rim,[[-.04,roof,1],[-.04,lip,1],[-.22,lip,1],[-.22,roof,.4]],'parapet');
       }
+      // Prefer one broad exposed approach, with a level doorstep, to a door on every elevation.
+      let front=-1,score=-Infinity;
+      const spans=ring.map((p,j)=>{
+        const q=ring.at(j-1), length=p.distanceTo(q);
+        if(!open[j] || length<1.9) return 0;
+        const facing=side*(p.x-q.x)/length;
+        const value=2*facing+Math.min(length,10)*.23-3*Math.abs(heights[j]-heights.at(j-1))/length;
+        if(value>score && roof-Math.max(heights[j],heights.at(j-1))>=2.6) { score=value; front=j; }
+        return Math.max(length>4.4 ? 2 : 1,Math.round(length/(2.94+1.04*hashed(house+7.2)+.38*hashed(house+j))));
+      });
       let prev=ring.at(-1),last=heights.at(-1);
       for(const [j,p] of ring.entries()){
-        const span=!open[j] || p.distanceTo(prev)<1.9 ? 0 : Math.round(p.distanceTo(prev)/3.4),levels=(roof-foot+1)/3;
+        const span=spans[j],levels=(roof-foot+1)/3;
         const grade=(last-heights[j])/Math.max(1,span);
-        const bottom=[0,roof-last,grade], eave=[1,roof-last,grade];
+        const entry=j===front ? Math.floor(hashed(house+1.9)*span) : -1;
+        // Keep the foot-to-eave gradient in the low bit of paint.x and carry the entry bay above it.
+        const code=2*(entry+1);
+        const bottom=[code,roof-last,grade], eave=[code+1,roof-last,grade];
         const i=vertex(prev.x,foot-1,prev.y,bottom,0,levels,foot-1-last);
         vertex(p.x,foot-1,p.y,bottom,span,levels,foot-1-heights[j]);
         vertex(p.x,roof,p.y,eave,span,0,roof-heights[j]);
         vertex(prev.x,roof,prev.y,eave,0,0,roof-last);
         ix.push(i,i+1,i+2,i,i+2,i+3);
         if(span && mid.length()<490 && side*(p.x-prev.x)>.35*p.distanceTo(prev))
-          facades.push({prev,p,side,roof,house,foot,span,grade,last});
+          facades.push({prev,p,side,roof,house,foot,span,grade,last,entry});
         prev=p;last=heights[j];
       }
       draw(ring,'#00ff00',3);
@@ -5036,10 +5054,10 @@ function* village(T,spot,coast,light,load,redraw) {
     const along=p.clone().sub(prev).normalize(), out=new T.Vector2(side*along.y,-side*along.x);
     const width=prev.distanceTo(p), bay=width/b.span;
     // Match the window grid on the plaster. The awning has a sloping sheet and a hanging valance.
-    function ledge(left,right,y,reach,awning) {
+    function ledge(left,right,y,reach,awning,thickness=.12) {
       const k=pos.length/3;
       const drop=awning ? reach*.32 : 0;
-      for(const [t,h] of [[0,0],[reach,drop],[reach,drop+(awning ? .22 : .12)],[0,.12]]) {
+      for(const [t,h] of [[0,0],[reach,drop],[reach,drop+(awning ? .22 : thickness)],[0,thickness]]) {
         for(const x of [left,right]) {
           const u=prev.x+x*along.x+t*out.x, v=prev.y+x*along.y+t*out.y;
           if(awning) vertex(u,y-h,v,[1,-10,-1],(x-left)/.36,h);
@@ -5050,13 +5068,40 @@ function* village(T,spot,coast,light,load,redraw) {
       for(let q=k;q<k+(awning ? 4 : 6);q+=2) ix.push(q,q+1,q+2,q+2,q+1,q+3);
       if(!awning) for(const q of [k,k+1]) ix.push(q,q+2,q+4,q,q+4,q+6);
     }
+    // Three concentric U profiles form the outer bevel and the deep inner return to the glass.
+    // The jambs terminate on the sill or extend just below the sloping entrance threshold.
+    function casing(x,bottom,top,half,depth) {
+      const thick=Math.min(.12,bay*.04);
+      let last;
+      for(const [margin,t,tone] of [[thick,0,.6],[thick*.75,depth,1],[0,depth,1],[0,0,.45]]) {
+        const base=pos.length/3;
+        for(const [s,y] of [[-1,bottom],[-1,top+margin],[1,top+margin],[1,bottom]]) {
+          const d=x+s*(half+margin);
+          vertex(prev.x+along.x*d+out.x*t,y,prev.y+along.y*d+out.y*t,[tone,-9,.94],.90,.82);
+        }
+        if(last!==undefined) for(let j=0;j<3;j++) {
+          const a=last+j,c=base+j;
+          if(side>0) ix.push(a,a+1,c,c,a+1,c+1);
+          else ix.push(a,c,a+1,c,c+1,a+1);
+        }
+        last=base;
+      }
+    }
     if(prev.length()<360) {
       for(let w=0;w<b.span;w++) {
         const centre=(w+.5)*bay, clearance=roof-b.last+b.grade*(w+.5)-.20*Math.abs(b.grade);
+        if(w===b.entry) {
+          const threshold=b.last-b.grade*(w+.5)+.17*Math.abs(b.grade);
+          casing(centre,threshold-.16,threshold+2.22,.17*bay,.14);
+          ledge(centre-.23*bay,centre+.23*bay,threshold+.075,.34,false,.28+.4*Math.abs(b.grade));
+        }
         for(let row=0;row+2.57<=clearance;row+=3) {
+          if(w===b.entry && clearance-row<=4.59) continue;
           const half=bay*.26;
-          if(clearance-row>3.41) ledge(centre-half,centre+half,roof-row-2.24,.20,false);
-          if(house>.62 && hashed(w+house)>.32 && row===0)
+          ledge(centre-half,centre+half,roof-row-2.24,.20,false);
+          if(prev.length()<220 && house<.66)
+            casing(centre,roof-row-2.24,roof-row-.78,bay*(.15+.055*(Math.floor(house*4096)%16)/16),.092);
+          if(house>.62 && hashed(w+house)>.52 && row===0)
             ledge(centre-half,centre+half,roof-row-.46,1.1,true);
         }
       }
@@ -5138,18 +5183,35 @@ function* village(T,spot,coast,light,load,redraw) {
       // Share of a pixel, 2 aa wide, that a strip 2 half_ wide covers, d from its middle.
       vec2 strip(vec2 half_,vec2 d,vec2 aa){ return smoothstep(-aa,aa,d+half_)-smoothstep(-aa,aa,d-half_); }
       float pick(float x){ return fract(sin(x*78.233+floor(whose+.5)*.0761)*43758.5453); }
+      float plaster(vec2 p){
+        vec2 f=fract(p);
+        f=f*f*(3.-2.*f);
+        vec4 v=dot(floor(p),vec2(.1031,.1137))+vec4(0.,.1031,.1137,.2168);
+        v=fract(v);
+        v=fract(v*(v+33.33)*(v+7.13));
+        return mix(mix(v.x,v.y,f.x),mix(v.z,v.w,f.x),f.y);
+      }
       void main(){
         vec3 n=normalize(cross(dFdx(point),dFdy(point)));
         float visible=visibilityAt(point,n);
         bool roof=abs(n.y)>.5;
-        vec3 base=roof ? vec3(.71,.60,.50) : mix(vec3(.50,.48,.44),vec3(.96,.93,.86),paint.x);
+        float entry=floor((paint.x+.5)*.5);
+        vec3 base=roof ? vec3(.71,.60,.50) : mix(vec3(.54,.51,.47),vec3(.96,.93,.86),paint.x-2.*entry);
         if(!roof) {
           float hue=pick(1.);
-          vec3 wash=hue<.70 ? vec3(1.) : hue<.80 ? vec3(1.,.90,.70) : hue<.88 ? vec3(.99,.84,.74) : hue<.94 ? vec3(.86,.93,.98) : vec3(.93,.92,.86);
+          vec3 wash=hue<.48 ? vec3(1.) : hue<.63 ? vec3(1.,.93,.76) : hue<.76 ? vec3(.99,.85,.76) : hue<.87 ? vec3(.77,.90,.98) : vec3(.88,.87,.79);
           base*=wash;
           float band=pick(2.);
-          vec3 trimmed=band<.34 ? vec3(.23,.42,.66) : band<.56 ? vec3(.86,.66,.25) : band<.72 ? vec3(.55,.54,.52) : base;
+          vec3 trimmed=band<.45 ? vec3(.12,.37,.68) : band<.56 ? vec3(.86,.66,.25) : band<.72 ? vec3(.55,.54,.52) : base;
           base=mix(base,trimmed,(1.-smoothstep(.50,.54,paint.a))*step(-.3,paint.a)*step(-8.,paint.g));
+          if(paint.g>0.) {
+            vec2 at=vec2(dot(point.xz,vec2(-n.z,n.x)),point.y);
+            float rain=plaster(at*vec2(3.7,.65)), fleck=plaster(at*16.);
+            float stain=(1.-smoothstep(.15,1.5,paint.a+.48*rain))+.65*(1.-smoothstep(.02,.21,wall.y));
+            float age=pick(22.);
+            base*=1.+(.07+.16*age)*(plaster(at*1.6)-.5)+.10*(fleck-.5)*(1.-smoothstep(.01,.08,fwidth(point.y)))-(.12+.36*age)*rain*stain;
+            base*=mix(vec3(1.),vec3(.86,.81,.75),age*age);
+          }
         }
         if(roof && paint.z>=0. && (paint.z>0. || mapped>0.)) {
           float clay=1.;
@@ -5174,7 +5236,7 @@ function* village(T,spot,coast,light,load,redraw) {
           base*=1.+clay*dot(tileShade,vec2(.105,.021));
         }
         vec3 lit=base*daylight((vec3(.49,.53,.59)+.24*abs(n.y))*sceneTint[6],vec3(.76,.65,.52),directSun*(visible*max(0.,dot(n,sunDir))+(roof ? 0. : .17)),n.y,.20,1.);
-        lit*=mix(.54,1.,smoothstep(-.15,1.8,paint.a));
+        lit*=mix(.69,1.,smoothstep(-.15,1.35,paint.a));
         if(!roof && paint.g>-8.) {
           vec2 cell=fract(wall), d=abs(cell-.5), width=fwidth(wall);
           vec2 aa=clamp(.5*width,vec2(.005),vec2(.27));
@@ -5184,20 +5246,25 @@ function* village(T,spot,coast,light,load,redraw) {
           float sill=clearance-3.*(floor(wall.y)+.75);
           float row=step(.32,sill)*(1.-smoothstep(.42,.88,far));
           float id=floor(wall.x)+17.*floor(wall.y);
-          float wide=.135+.075*pick(13.);
+          float wide=.14+.055*fract(floor(whose+.5)*.0625);
           vec2 trim=strip(vec2(wide+.042,.258),d,aa);
           vec2 glazing=strip(vec2(wide,.216),d,aa);
           float pane=glazing.x*glazing.y;
-          float mullion=strip(vec2(.012),d,aa).x;
+          vec2 bars=strip(vec2(.012,.009),vec2(d.x,abs(cell.y-.40)),aa);
+          float mullion=max(bars.x,bars.y*step(.54,pick(8.)));
           float lintel=smoothstep(.23-aa.y,.23+aa.y,d.y);
           vec3 view=normalize(cameraPosition-point);
           float edge=1.-abs(dot(view,n));
-          vec3 glass=mix(vec3(.055,.095,.13),vec3(.57,.69,.76),.09+.60*edge*edge+.24*pick(id+.6));
+          vec3 ray=reflect(-view,n);
+          float sky=smoothstep(-.07,.12,ray.y+.025*sin(ray.x*32.));
+          vec3 reflection=mix(vec3(.12,.16,.14),vec3(.63,.76,.86),sky)*sceneTint[6];
+          vec3 glass=mix(vec3(.035,.052,.066),reflection,.17+.61*edge*edge+.24*pick(id+.6));
           float curtain=smoothstep(.08,.16,d.x+.10*pick(id+.8)) * step(.54,pick(id+.4));
-          glass=mix(glass,lit*.84,curtain*.75);
+          glass=mix(glass,lit*(.76+.14*sin(129.*cell.x)*(1.-smoothstep(.012,.05,width.x))),curtain*.75);
           float shade=1.-smoothstep(.29,.44,cell.y);
           float sillLight=smoothstep(.7-aa.y,.7+aa.y,cell.y);
-          glass*=.83+.31*cell.y-.34*detail*shade;
+          float reveal=smoothstep(wide-.065,wide,d.x);
+          glass*=.83+.31*cell.y-detail*(.34*shade+.30*reveal);
           vec3 joinery=woodwork(pick(3.));
           vec3 surround=lit*mix(vec3(1.),joinery,step(.55,pick(5.)))*(.85+detail*(.52*sillLight-.38*lintel*(1.-sillLight)));
           vec3 window=mix(surround,glass,pane*(1.-.8*detail*mullion));
@@ -5206,19 +5273,29 @@ function* village(T,spot,coast,light,load,redraw) {
           window=mix(window,slats,shut*pane);
           float dusk=1.-smoothstep(.03,.13,sunDir.y);
           window+=vec3(1.15,.74,.36)*(1.-shut)*pane*dusk*step(pick(id+.7),.42)/max(.3,sceneTint[0].x);
-          float door=step(2.25,mod(clearance-.41,3.)+.41)*step(pick(floor(wall.x)+.1),.24)*step(paint.a,2.31);
+          float entrance=1.-step(.5,abs(floor(wall.x)+1.-entry));
+          float door=entrance*step(sill,2.34);
           vec2 shutter=strip(vec2(.074,.228),vec2(abs(d.x-wide-.13),d.y),aa);
           lit=mix(lit,slats,shutter.x*shutter.y*row*(1.-door)*(1.-shut)*step(.41,pick(7.)));
           lit=mix(lit,window,row*trim.x*trim.y*(1.-door));
-          vec3 wood=woodwork(pick(id+.5));
-          float leaf=(1.-smoothstep(.145-aa.x,.145+aa.x,d.x))*(1.-smoothstep(2.08,2.14,paint.a))*step(.02,paint.a);
-          float frame=(1.-smoothstep(.185-aa.x,.185+aa.x,d.x))*(1.-smoothstep(2.24,2.30,paint.a))*step(.0,paint.a);
-          lit=mix(lit,mix(lit*.82,lit*wood,leaf),door*frame*(1.-smoothstep(.42,.88,far)));
+          vec3 wood=woodwork(pick(12.));
+          // The panel stays level with its stone step even on a hillside.
+          float doorY=paint.a+paint.b*(.5-cell.x)-.17*abs(paint.b);
+          float leaf=(1.-smoothstep(.145-aa.x,.145+aa.x,d.x))*(1.-smoothstep(2.08,2.14,doorY))*step(.02,doorY);
+          float frame=(1.-smoothstep(.185-aa.x,.185+aa.x,d.x))*(1.-smoothstep(2.24,2.30,doorY))*step(.0,doorY);
+          vec2 panel=abs(vec2(d.x-.071,fract(doorY*1.5)-.5));
+          vec2 inset=strip(vec2(.053,.39),panel,aa*vec2(1.,4.5));
+          vec3 oak=lit*wood*(1.-.27*detail*inset.x*inset.y-.35*smoothstep(.11,.15,d.x));
+          float light=step(.48,pick(9.))*smoothstep(1.33,1.38,doorY)*(1.-smoothstep(1.93,1.98,doorY))*(1.-smoothstep(.10,.12,d.x));
+          oak=mix(oak,glass,light*(1.-bars.x));
+          float knob=length(vec2(3.*(cell.x-.60),doorY-1.02));
+          oak=mix(oak,vec3(.71,.52,.25),detail*(1.-smoothstep(.03,.065,knob)));
+          lit=mix(lit,mix(lit*mix(vec3(.89),joinery,step(.73,pick(5.))),oak,leaf),entrance*frame*(1.-smoothstep(.42,.88,far)));
           float ledge=1.-smoothstep(.01,.048+aa.y,abs(wall.y-.063));
           lit*=1.+detail*(.16*(1.-smoothstep(.015,.054,wall.y))-.53*ledge);
         }
         // Garden objects carry their own RGB in the otherwise unused wall coordinates.
-        if(paint.g< -10.5) {
+        if(paint.g< -10.5 && paint.z<0.) {
           lit=vec3(paint.x,wall)*daylight((vec3(.49,.53,.59)+.22*n.y)*sceneTint[6],vec3(.76,.65,.52),
               directSun*visible*max(0.,dot(n,sunDir)),n.y,.18,dot(n,sunDir));
           lit*=mix(.58,1.,smoothstep(0.,.7,paint.a));
