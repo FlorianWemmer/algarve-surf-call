@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-02T22:34:58Z",
+ "updated": "2027-01-02T22:35:31Z",
  "disk_free_gb": 153,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:34:58Z",
+   "beat": "2027-01-02T22:35:31Z",
    "free_gb": 153,
    "gpu_now": 1,
    "gpu_10min": 35,
@@ -17,6 +17,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T22:35:15Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 13,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "b2e3dd77dcc95ff1f61cc7ecd97c6f604378a9dd",
+   "id": "0102-crater-card7b"
+  },
   {
    "at": "2027-01-02T22:34:54Z",
    "worker": "mac-metal-ae13",
@@ -557,20 +571,6 @@
    "here": true,
    "commit": "f1ae1d37cdcbeb4282ec04d66c906c2f4ffcd3b1",
    "id": "0102-camera-trial5"
-  },
-  {
-   "at": "2027-01-02T22:09:25Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 559,
-   "ok": 60,
-   "total": 60,
-   "result": "60/60 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "e92248474af555f0812e9c42799222dd0dd17ca0",
-   "id": "0102-body-falls1"
   }
  ]
 }
