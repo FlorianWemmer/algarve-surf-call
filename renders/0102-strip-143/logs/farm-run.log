@@ -1,0 +1,32 @@
+[22:05:23] 7 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-143
+[22:05:23] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:05:23] start tpan-a (translate 21f8146ea525)
+[22:05:23] start tgapa (translate 24a8e841c909)
+[22:05:27] build 21f8146ea525 (origin/gpu/0102-one-strip-pan-a): page
+[22:05:27] build 24a8e841c909 (origin/gpu/0102-one-strip-gapa): page
+[22:05:32] tgapa: pictures go on with a guess of 34 programs, each is checked against the translation
+[22:05:33] tpan-a: pictures go on with a guess of 34 programs, each is checked against the translation
+[22:05:40] start carra-gap (render 24a8e841c909)
+[22:05:49] start pan-gap (render 24a8e841c909)
+[22:05:59] tpan-a: pictures go on with a guess of 66 programs, each is checked against the translation
+[22:06:01] tgapa: pictures go on with a guess of 66 programs, each is checked against the translation
+[22:06:06] not yet: carra-gap lacks a shader of the guess, taken again
+[22:06:06] start carra-gap (render 24a8e841c909)
+[22:06:10] taken pan-gap 20.3s, counts when the translation has its 44 programs
+[22:06:14] done tpan-a 46.1s (1/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:06:17] done tgapa 48.9s (2/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:06:17] done pan-gap 20.3s (3/7)
+[22:06:17] 24a8e841c909: 1 pictures of the guess count
+[22:06:17] taken carra-gap 10.9s, counts when the translation has its 44 programs
+[22:06:17] done carra-gap 10.9s (4/7)
+[22:06:17] 24a8e841c909: 1 pictures of the guess count
+[22:06:19] start carra-page (render 21f8146ea525)
+[22:06:31] done carra-page 12.2s (5/7)
+[22:06:39] start arr-gap (render 24a8e841c909)
+[22:06:40] start arr-page (render 21f8146ea525)
+[22:06:55] done arr-gap 15.8s (6/7)
+[22:06:58] done arr-page 18.2s (7/7)
+[22:07:17] metrics.js: 5 pictures in 16.08 s: /Users/flo/surf-gpu-work/out/0102-strip-143/metrics.json
+[22:07:27] sheet.js: sheets in 8.4 s
+[22:07:37] lossless.js: 10 pictures (0 as differences) 12.9 -> 4.1 MB (31.8 %), pixels checked, in 8.2 s
+[22:07:39] 7 of 7 ok in 136 s: /Users/flo/surf-gpu-work/out/0102-strip-143/results.json

@@ -1,0 +1,75 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "film/arr-page.film/no-surf.png": {
+   "file": "film/arr-page.film/no-surf.webp",
+   "base": null,
+   "pixels": "91993c5a31f48108",
+   "bytes": 846356,
+   "png": 1955971
+  },
+  "film/arr-page.film/no-water.png": {
+   "file": "film/arr-page.film/no-water.webp",
+   "base": null,
+   "pixels": "df460d9857291929",
+   "bytes": 740660,
+   "png": 1701404
+  },
+  "film/carra-page.film/no-surf.png": {
+   "file": "film/carra-page.film/no-surf.webp",
+   "base": null,
+   "pixels": "e847ee308c68d890",
+   "bytes": 750624,
+   "png": 1850619
+  },
+  "film/carra-page.film/no-water.png": {
+   "file": "film/carra-page.film/no-water.webp",
+   "base": null,
+   "pixels": "ddb8cac2817c6b43",
+   "bytes": 710360,
+   "png": 1661718
+  },
+  "film/arr-gap.film/no-surf.png": {
+   "file": "film/arr-gap.film/no-surf.webp",
+   "base": null,
+   "pixels": "cf68f059163948b6",
+   "bytes": 215566,
+   "png": 914763
+  },
+  "film/arr-gap.film/no-water.png": {
+   "file": "film/arr-gap.film/no-water.webp",
+   "base": null,
+   "pixels": "031351d763d0279d",
+   "bytes": 73680,
+   "png": 773150
+  },
+  "film/carra-gap.film/no-surf.png": {
+   "file": "film/carra-gap.film/no-surf.webp",
+   "base": null,
+   "pixels": "2232ce89bdc222c5",
+   "bytes": 221544,
+   "png": 995715
+  },
+  "film/carra-gap.film/no-water.png": {
+   "file": "film/carra-gap.film/no-water.webp",
+   "base": null,
+   "pixels": "8f0e6a070b632aa1",
+   "bytes": 137948,
+   "png": 1018231
+  },
+  "film/pan-gap.film/no-surf.png": {
+   "file": "film/pan-gap.film/no-surf.webp",
+   "base": null,
+   "pixels": "dcb9f484f0f7ecfb",
+   "bytes": 260170,
+   "png": 1038964
+  },
+  "film/pan-gap.film/no-water.png": {
+   "file": "film/pan-gap.film/no-water.webp",
+   "base": null,
+   "pixels": "408cd25097b780fb",
+   "bytes": 152306,
+   "png": 1030191
+  }
+ }
+}
