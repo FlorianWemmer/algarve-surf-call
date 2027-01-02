@@ -1,0 +1,59 @@
+{
+ "note": "Closeout: the lip's lobes on phone and desktop, now and wide enough for a phone",
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-closeout-rag3",
+   "clock": "2027-01-01T15:00",
+   "name": "phone-new",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.42,
+   "out": "lobe/phone-new.png",
+   "film": {
+    "frames": 16,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-one-body-meas5",
+   "clock": "2027-01-01T15:00",
+   "name": "desk-now",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.42,
+   "out": "lobe/desk-now.png",
+   "film": {
+    "frames": 16,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-closeout-rag3",
+   "clock": "2027-01-01T15:00",
+   "name": "desk-new",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.42,
+   "out": "lobe/desk-new.png",
+   "film": {
+    "frames": 16,
+    "step": 40,
+    "keep": true
+   }
+  }
+ ]
+}
