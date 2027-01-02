@@ -2,40 +2,33 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T11:10:06Z",
+ "beat": "2027-01-02T11:10:41Z",
  "free_gb": 106,
- "gpu_now": 55,
+ "gpu_now": 5,
  "gpu_10min": 48,
  "hold": "PAUSE: update of the kit and farm.py",
  "running": [
   {
-   "id": "0102-lip-slab1",
-   "since": "2027-01-02T11:06:45Z",
-   "stage": "pictures",
-   "done": 62,
-   "total": 62,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-wedge-check-crater",
    "since": "2027-01-02T11:06:48Z",
    "stage": "pictures",
-   "done": 74,
+   "done": 104,
    "total": 104,
    "large": true,
    "exclusive": false
-  },
-  {
-   "id": "0102-camera-try1",
-   "since": "2027-01-02T11:06:56Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-camera-try1",
+   "up": 0,
+   "parts": 11
+  },
+  {
+   "id": "0102-lip-slab1",
+   "up": 0,
+   "parts": 7
+  }
+ ],
  "upload_trouble": null
 }

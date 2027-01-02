@@ -1,53 +1,70 @@
 {
- "updated": "2027-01-02T11:10:06Z",
+ "updated": "2027-01-02T11:10:41Z",
  "disk_free_gb": 106,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T11:10:06Z",
+   "beat": "2027-01-02T11:10:41Z",
    "free_gb": 106,
-   "gpu_now": 55,
+   "gpu_now": 5,
    "gpu_10min": 48,
    "hold": "PAUSE: update of the kit and farm.py"
   }
  ],
  "running": [
   {
-   "id": "0102-lip-slab1",
-   "since": "2027-01-02T11:06:45Z",
-   "stage": "pictures",
-   "done": 62,
-   "total": 62,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-check-crater",
    "since": "2027-01-02T11:06:48Z",
    "stage": "pictures",
-   "done": 74,
+   "done": 104,
    "total": 104,
    "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-camera-try1",
-   "since": "2027-01-02T11:06:56Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 4,
-   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-camera-try1",
+   "up": 0,
+   "parts": 11,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-slab1",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T11:10:32Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 217,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 49.3 s",
+   "failed": null,
+   "parts": 11,
+   "uploaded": false,
+   "id": "0102-camera-try1"
+  },
+  {
+   "at": "2027-01-02T11:10:32Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 227,
+   "ok": 59,
+   "total": 62,
+   "result": "59/62 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 7,
+   "uploaded": false,
+   "id": "0102-lip-slab1"
+  },
   {
    "at": "2027-01-02T11:09:40Z",
    "worker": "mac-metal-ae13",
@@ -541,32 +558,6 @@
    "uploaded": true,
    "commit": "962fe55ef5965832e2d526d3176da899e7b3795d",
    "id": "000-0-2-1016-pipeline-newform-check"
-  },
-  {
-   "at": "2027-01-02T10:14:15Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 40,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 8.0 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "f8913f84ebd805895610cab4dacc161b67a79871",
-   "id": "000-0-2-1015-pipeline-newform"
-  },
-  {
-   "at": "2027-01-02T01:46:55Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 60,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "4e158dc8399a2e8c25490c82d5be40fe77f8a494",
-   "id": "000-0-0-014550-xl-aerial-foot"
   }
  ]
 }
