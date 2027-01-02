@@ -4181,28 +4181,72 @@ function* indexHeights(geometry,step) {
 }
 
 // Sorts parts into nx by nz cells of equal count. gpu/renderer.js skips the cells outside the view.
-function inCells(T,geometry,parts,nx,nz,at,boxed) {
-  const x=new Float32Array(parts), z=new Float32Array(parts), order=Uint32Array.from({length:parts},(_,i)=>i);
-  for (let i=0;i<parts;i++) [x[i],z[i]]=at(i);
-  order.sort((a,b)=>x[a]-x[b]);
-  geometry.cells=[];
+// x and z: the middle of each part.
+function* inCells(T,geometry,x,z,nx,nz,boxed) {
+  const parts=x.length, order=ranked(x), cells=[];
   for (let i=0;i<nx;i++) {
-    const from=Math.round(parts*i/nx), strip=order.subarray(from,Math.round(parts*(i+1)/nx)).sort((a,b)=>z[a]-z[b]);
+    yield;
+    const from=Math.round(parts*i/nx), across=order.slice(from,Math.round(parts*(i+1)/nx));
+    const strip=ranked(Float32Array.from(across,part=>z[part])).map(k=>across[k]);
+    order.set(strip,from);
     for (let j=0;j<nz;j++) {
       const start=Math.round(strip.length*j/nz), end=Math.round(strip.length*(j+1)/nz), box=new T.Box3();
       for (let k=start;k<end;k++) boxed(strip[k],box);
-      if (end>start) geometry.cells.push({start:from+start,count:end-start,box});
+      if (end>start) cells.push({start:from+start,count:end-start,box});
     }
   }
+  yield;
+  geometry.cells=cells;
   return order;
 }
-function meshInCells(T,geometry,nx,nz) {
-  const index=geometry.index.array, p=geometry.attributes.position, v=new T.Vector3(), sorted=new index.constructor(index.length);
-  const order=inCells(T,geometry,index.length/3,nx,nz,i=>[p.getX(index[3*i])+p.getX(index[3*i+1])+p.getX(index[3*i+2]),p.getZ(index[3*i])+p.getZ(index[3*i+1])+p.getZ(index[3*i+2])],
-    (i,box)=>{ for (let k=0;k<3;k++) box.expandByPoint(v.fromBufferAttribute(p,index[3*i+k])); });
-  order.forEach((from,to)=>{ for (let k=0;k<3;k++) sorted[3*to+k]=index[3*from+k]; });
+// The places of these numbers from the smallest to the largest, equal ones in the order they have: a radix sort by the
+// bits of the floats, many times faster than sort() with a function that compares.
+function ranked(values) {
+  const n=values.length, keys=new Uint32Array(Float32Array.from(values).buffer);
+  let places=new Uint32Array(n), next=new Uint32Array(n);
+  for (let i=0;i<n;i++) {
+    places[i]=i;
+    keys[i]=keys[i]>>>31 ? ~keys[i] : keys[i]|2**31;
+  }
+  for (const shift of [0,11,22]) {
+    const starts=new Uint32Array(2049);
+    for (let i=0;i<n;i++) starts[(keys[i]>>>shift&2047)+1]++;
+    for (let k=1;k<2049;k++) starts[k]+=starts[k-1];
+    for (let i=0;i<n;i++) next[starts[keys[places[i]]>>>shift&2047]++]=places[i];
+    [places,next]=[next,places];
+  }
+  return places;
+}
+function* meshInCells(T,geometry,nx,nz) {
+  const index=geometry.index.array, p=geometry.attributes.position.array, v=new T.Vector3(), sorted=new index.constructor(index.length);
+  const x=new Float32Array(index.length/3), z=new Float32Array(index.length/3);
+  for (let i=0;i<x.length;i++) {
+    const a=3*index[3*i], b=3*index[3*i+1], c=3*index[3*i+2];
+    x[i]=p[a]+p[b]+p[c];
+    z[i]=p[a+2]+p[b+2]+p[c+2];
+  }
+  yield;
+  const order=yield* inCells(T,geometry,x,z,nx,nz,(i,box)=>{ for (let k=0;k<3;k++) box.expandByPoint(v.fromArray(p,3*index[3*i+k])); });
+  for (let to=0;to<order.length;to++) for (let k=0;k<3;k++) sorted[3*to+k]=index[3*order[to]+k];
   for (const cell of geometry.cells) { cell.start*=3; cell.count*=3; }
   geometry.setIndex(new T.BufferAttribute(sorted,1));
+}
+// geometry.computeVertexNormals() in slices.
+function* vertexNormals(T,geometry) {
+  const p=geometry.attributes.position.array, index=geometry.index.array, normal=new Float32Array(p.length);
+  for (let i=0;i<index.length;i+=3) {
+    if (i%90000===0) yield;
+    const a=3*index[i], b=3*index[i+1], c=3*index[i+2];
+    const ux=p[c]-p[b], uy=p[c+1]-p[b+1], uz=p[c+2]-p[b+2], vx=p[a]-p[b], vy=p[a+1]-p[b+1], vz=p[a+2]-p[b+2];
+    const x=uy*vz-uz*vy, y=uz*vx-ux*vz, z=ux*vy-uy*vx;
+    for (const j of [a,b,c]) { normal[j]+=x; normal[j+1]+=y; normal[j+2]+=z; }
+  }
+  yield;
+  for (let j=0;j<normal.length;j+=3) {
+    const length=Math.sqrt(normal[j]**2+normal[j+1]**2+normal[j+2]**2) || 1;
+    for (let k=0;k<3;k++) normal[j+k]/=length;
+  }
+  geometry.setAttribute('normal',new T.BufferAttribute(normal,3));
 }
 
 function twig(T) {
@@ -4249,8 +4293,9 @@ function* scrub(T,coast,fine,pixelHeight) {
     faces.push(4*k,4*k+1,4*k+2,4*k,4*k+2,4*k+3);
   }
   const geometry=new T.InstancedBufferGeometry(), v=new T.Vector3(), laid=new Float32Array(4*n);
-  inCells(T,geometry,n,8,8,i=>[at[4*i],at[4*i+2]],(i,box)=>{ for (const s of [-6,6]) box.expandByPoint(v.set(at[4*i]+s,at[4*i+1]+s,at[4*i+2]+s)); })
-    .forEach((from,to)=>laid.set(at.subarray(4*from,4*from+4),4*to));
+  const along=axis=>Float32Array.from({length:n},(_,i)=>at[4*i+axis]);
+  const order=yield* inCells(T,geometry,along(0),along(2),8,8,(i,box)=>{ for (const s of [-6,6]) box.expandByPoint(v.set(at[4*i]+s,at[4*i+1]+s,at[4*i+2]+s)); });
+  for (let to=0;to<n;to++) for (let k=0;k<4;k++) laid[4*to+k]=at[4*order[to]+k];
   geometry.setAttribute('position',new T.Float32BufferAttribute(corners,3));
   geometry.setAttribute('uv',new T.Float32BufferAttribute(marks,2));
   geometry.setIndex(faces);
@@ -4617,7 +4662,7 @@ function plainHip(ring,size,house) {
 }
 
 // Draws the rocks as a height map, a byte for -3.1 to 2 m. The water shader decodes it as r*5.1-3.1.
-function rockContact(texture, geometry, bearing, start, cx=0, cz=-29, span=survey.cell_m*survey.n) {
+function* rockContact(texture, geometry, bearing, start, cx=0, cz=-29, span=survey.cell_m*survey.n) {
   const {width:n,data}=texture.image, scale=n/span;
   const c=scale*Math.cos(bearing),s=scale*Math.sin(bearing),mid=(n-1)/2;
   const {position}=geometry.attributes, indices=geometry.index.array;
@@ -4646,6 +4691,7 @@ function rockContact(texture, geometry, bearing, start, cx=0, cz=-29, span=surve
   const left=Math.max(1,xMin-7),right=Math.min(n-2,xMax+7);
   const first=Math.max(1,yMin-7),last=Math.min(n-2,yMax+7);
   for(const step of [1,-1]) {
+    yield;
     for(let y=first;y<=last;y++) {
       const row=(step>0 ? y : first+last-y)*n;
       for(let x=left;x<=right;x++) {
@@ -5109,10 +5155,11 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   geometry.setAttribute('stack',new T.BufferAttribute(stack,1));
   yield;
   geometry.setIndex(indices);
-  geometry.computeVertexNormals();
+  yield* vertexNormals(T,geometry);
   yield;
-  rockContact(rockBed.value,geometry,bearing,firstRockIndex);
-  meshInCells(T,geometry,10,10);
+  yield* rockContact(rockBed.value,geometry,bearing,firstRockIndex);
+  yield;
+  yield* meshInCells(T,geometry,10,10);
   yield;
   geometry.userData.streets=streets;
   geometry.userData.ground=geometry.userData.height=yield* indexHeights(geometry,step/3);
@@ -7853,7 +7900,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
   };
   ground.onerror=()=>awaiting.delete(relief);
   ground.src='terrain.png';
-  meshInCells(T,map,12,12);
+  complete(meshInCells(T,map,12,12));
   const region = new T.Group(), centre = new T.Vector2();
   // Survey window. R, G: decimetres + 2048 in 16 bits, B: weight, A: a detailed rock mesh stands here.
   const tileSize=257, step=survey.cell_m, channels=4;
@@ -8006,7 +8053,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
       stackSpan.value=size;
       if(!p.contact) {
         p.contact=smoothMap(T,new Uint8Array(size*size),size,size,T.RedFormat);
-        rockContact(p.contact,landmarks.mesh.geometry,0,0,p.x,p.z,size);
+        complete(rockContact(p.contact,landmarks.mesh.geometry,0,0,p.x,p.z,size));
       }
       stackBed.value=p.contact;
     }
@@ -8660,7 +8707,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
   grid.setAttribute('evenRows',new T.BufferAttribute(even,2));
-  meshInCells(T,grid,14,9);
+  complete(meshInCells(T,grid,14,9));
   grid.nearFirst=true;
   // Culling boxes have to hold all that the shader moves: bay, orbit, height and the mirror in onCrest().
   grid.shifted=box=>{

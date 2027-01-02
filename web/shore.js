@@ -860,21 +860,26 @@ function* roadRows(ways,height,town) {
 // Cut the ground for the roads and fill it up below them. Triangles near a road on a slope are halved until they are `size`
 // metres long, always with their neighbour, so no gap opens. Then every corner moves into the profile of the road.
 function* gradeRoads(vertices,indices,roads,size) {
-  const cell=8, bins=new Map(), bank=2.4, reach=7, block=32, cuttings=new Set();
+  const cell=8, all=new Map(), dug=new Map(), bank=2.4, reach=7, block=32, cuttings=new Set(), named=(a,b)=>(a+4096)*8192+b+4096;
   for (const {half,rows} of roads) for (const [i,row] of rows.entries()) {
     if (!row.ok) continue;
     const before=rows[i-1]?.ok ? rows[i-1] : row, after=rows[i+1]?.ok ? rows[i+1] : row, climb=(after.y-before.y)/Math.max(1,after.s-before.s);
-    const key=Math.floor(row.x/cell)+','+Math.floor(row.z/cell);
-    if (!bins.has(key)) bins.set(key,[]);
-    bins.get(key).push({...row,climb,wide:half+row.edge+.55*size});
+    const key=named(Math.floor(row.x/cell),Math.floor(row.z/cell)), kept={...row,climb,wide:half+row.edge+.55*size};
+    for (const bins of row.dug ? [all,dug] : [all]) {
+      if (!bins.has(key)) bins.set(key,[]);
+      bins.get(key).push(kept);
+    }
     if (row.dug) for (let a=-1;a<=1;a++) for (let b=-1;b<=1;b++) cuttings.add((Math.floor(row.x/block)+a)*4096+Math.floor(row.z/block)+b);
   }
   if (!cuttings.size) return;
   // Most of the ground lies far from any cutting. Rule that out before searching.
   const mayCut=(x,z,far)=>far>block || cuttings.has(Math.floor(x/block)*4096+Math.floor(z/block));
-  const close=(x,z,far)=>{
+  const close=(bins,x,z,far)=>{
     const found=[], i=Math.floor(x/cell), j=Math.floor(z/cell), n=Math.ceil(far/cell);
-    for (let a=i-n;a<=i+n;a++) for (let b=j-n;b<=j+n;b++) for (const row of bins.get(a+','+b) ?? []) if (Math.hypot(row.x-x,row.z-z)<far) found.push(row);
+    for (let a=i-n;a<=i+n;a++) for (let b=j-n;b<=j+n;b++) {
+      const bin=bins.get(named(a,b));
+      if (bin) for (const row of bin) if ((row.x-x)**2+(row.z-z)**2<far*far) found.push(row);
+    }
     return found;
   };
   const at=i=>[vertices[3*i],vertices[3*i+1],vertices[3*i+2]];
@@ -882,13 +887,12 @@ function* gradeRoads(vertices,indices,roads,size) {
   for (let i=0;i<indices.length;i+=3) open.push(i);
   for (let round=0;open.length && round<7;round++) {
     const mids=new Map(), again=[], wanted=new Map();
-    const edge=(a,b)=>a<b ? a+','+b : b+','+a;
+    const edge=(a,b)=>a<b ? a*2**24+b : b*2**24+a;
     const split=(a,b)=>{
+      const x=vertices[3*a], z=vertices[3*a+2], u=vertices[3*b], v=vertices[3*b+2], d=Math.sqrt((x-u)**2+(z-v)**2), far=reach+3+.5*d;
+      if (d<=size || !mayCut(.5*(x+u),.5*(z+v),far)) return false;
       const k=edge(a,b);
-      if (!wanted.has(k)) {
-        const [x,,z]=at(a), [u,,v]=at(b), d=Math.hypot(x-u,z-v), far=reach+3+.5*d;
-        wanted.set(k,d>size && mayCut(.5*(x+u),.5*(z+v),far) && close(.5*(x+u),.5*(z+v),far).some(row=>row.dug));
-      }
+      if (!wanted.has(k)) wanted.set(k,close(dug,.5*(x+u),.5*(z+v),far).length>0);
       return wanted.get(k);
     };
     const mid=(a,b)=>{
@@ -918,8 +922,8 @@ function* gradeRoads(vertices,indices,roads,size) {
     const [x,y,z]=at(i);
     let under=null, low=-Infinity, high=Infinity, rim=null, rims=0;
     if (!mayCut(x,z,reach+6)) continue;
-    const near=close(x,z,reach+6);
-    if (!near.some(row=>row.dug)) continue;
+    if (!close(dug,x,z,reach+6).length) continue;
+    const near=close(all,x,z,reach+6);
     for (const row of near) {
       const dx=x-row.x, dz=z-row.z, across=dx*row.c-dz*row.t;
       // Beyond the end of a row the next one is responsible. On the outside of a bend they lie further apart.
