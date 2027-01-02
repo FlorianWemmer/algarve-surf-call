@@ -5568,6 +5568,11 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
       varying float feature;
       ${grain3}
       void main(){
+        if(inMirror() && point.y<0.) discard;
+        // Through 1.5 m of water the sea never shows the bed, not even in a trough. Four pixels stop together, by the
+        // highest of them: the others would take their slopes from one that stopped.
+        vec2 lean=vec2(dFdx(point.y),dFdy(point.y));
+        if(point.y+dot(lean,.5-mod(floor(gl_FragCoord.xy),2.))+.5*(abs(lean.x)+abs(lean.y))<-1.5){ gl_FragColor=vec4(0.,0.,0.,1.); return; }
         vec2 en=mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bed.xz+vec2(0.,29.));
         float schist=max(slate,amado*(1.-smoothstep(-300.,-160.,en.y))), redbed=amado*smoothstep(60.,260.,en.y);
         vec3 dx=dFdx(bed), dy=dFdy(bed);
@@ -5895,8 +5900,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         #endif
         vec3 eye=normalize(cameraPosition-point);
         if (!inMirror() && sand>.01 && point.y<1.6) colour=shallows(colour,point,eye,tilt,sand*(1.-smoothstep(.75,1.6,point.y)),open);
-        if (inMirror() && point.y<0.) discard;
-        gl_FragColor=vec4(air(colour,point,1.),1.);
+        gl_FragColor=vec4(point.y<-1.4 ? vec3(0.) : air(colour,point,1.),1.);
       }`
   }));
 }
