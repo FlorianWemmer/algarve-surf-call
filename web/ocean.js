@@ -2557,7 +2557,6 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
   const group=new T.Group();
   // apart: metres between columns. Tiles are read blurred to twice that, or single columns show as streaks.
   const liftLod=`
-attribute float apart;
 float liftLod(){
   return log2(max(.5,2.*apart)*float(textureSize(heapTile,0).x)/${heapRepeat.toFixed(1)});
 }
@@ -2570,16 +2569,14 @@ vec4 alongCrest(vec2 at,float rate){
     for (let k=0;k<6;k++) u-=(u*(46+66*u*u)-a)/(46+198*u*u);
     return (46+198*u*u)*2/columns;
   };
-  const strips=[], aparts=[], indices=[];
+  const strips=[], indices=[];
   for (let order=0;order<2;order++) for (let j=0;j<=rows;j++) for (let i=0;i<=columns;i++) {
     const at=strips.length/3, u=2*i/columns-1;
-    strips.push(u*(46+66*u*u),j/rows,order);
-    aparts.push((46+198*u*u)*2/columns);
+    strips.push(u,j/rows,order);
     if (i<columns && j<rows) indices.push(at,at+columns+1,at+1,at+1,at+columns+1,at+columns+2);
   }
   const shell=new T.BufferGeometry();
   shell.setAttribute('position',new T.Float32BufferAttribute(strips,3));
-  shell.setAttribute('apart',new T.Float32BufferAttribute(aparts,1));
   shell.setIndex(indices);
   const white=vertexShader=>new T.ShaderMaterial({
     // Blended, its colour times what it hides. The rows run from the sea to the beach, so those behind are drawn first.
@@ -2637,9 +2634,11 @@ vec4 alongCrest(vec2 at,float rate){
         // Metres of way through the froth, over the water and through its rounding at a rim, times how densely it packs: lumps of three
         // sizes with gaps between them. At 1 it hides 95 %.
         float packed=exp(7.5*(here.r-heapMean.r)+1.6*clumps+2.*w2*(d.r-.5))*(1.-.6*gap);
-        // What rises above the crest runs out towards its outline, lump by lump.
-        float outline=mix(1.,smoothstep(.12,.36,rim*(1.+.45*clamp((here.r-heapMean.r)/.055,-2.,2.))),smoothstep(-.02,.12,above));
-        float way=clear*min(max(0.,place.y-heapBase.y),3.*tall*rim*outline);
+        // The heap (facing 2) runs out towards its outline, lump by lump. On a round edge rim*rim grows evenly with the metres from the outline,
+        // so its slope tells them. The angle alone would also thin out a broad top that is seen flat, and the water would show in its middle.
+        float edgeOn=rim*rim, inwards=pixelAt*edgeOn/max(1.e-5,length(vec2(dFdx(edgeOn),dFdy(edgeOn))));
+        float outline=facing<1.5 ? 1. : smoothstep(0.,max(.16*tall,3.*pixelAt)*(1.-.35*clamp((here.r-heapMean.r)/.055,-2.,2.)),inwards);
+        float way=clear*min(max(0.,place.y-heapBase.y),3.*tall*(facing<1.5 ? rim : 1.))*outline;
         float thick=way/max(.12,.28*tall)*packed*smoothstep(.05,.45,torn);
         float alpha=foamHides(thick);
         // Films of real waves show no water in the middle of a rolling front: what would be a hole there is shade between the lumps.
@@ -2657,7 +2656,9 @@ vec4 alongCrest(vec2 at,float rate){
         gl_FragColor=vec4(alpha*air(c,place,1.),alpha);
       }`
   });
-  group.add(new T.Mesh(shell,white(waves+rollerShader+liftLod+`
+  // In columns as the sea's, a few pixels wide for the camera: evenly laid out they would show as corners in its upper edge.
+  group.add(new T.Mesh(shell,white(waves+rollerShader+laneShader+`
+      float apart=1.;`+liftLod+`
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, fore, heapRunning, foot, pixelAt, above, middle, facing;
       uniform float pixelHeight;
@@ -2667,9 +2668,12 @@ vec4 alongCrest(vec2 at,float rate){
         foot=0.;
         above=0.;
         middle=0.;
-        facing=1.;
+        facing=2.;
         if(incidence.y<.38 || face<=.35) return;
-        float x=position.x, reach=rollerLength(), down=mix(-.55,1.08,position.y)*reach;
+        vec3 lane=laneAt(position.x);
+        if(abs(lane.x)>110.) return;
+        apart=max(.02,lane.y*${(2/columns).toFixed(7)});
+        float x=lane.x, reach=rollerLength(), down=mix(-.55,1.08,position.y)*reach;
         vec3 line, p, q, left=vec3(-1.,0.,0.), right=vec3(1.,0.,0.);
         float strength=0., H=0., heap=1., taper=0., ends=1.;
         for(int i=0;i<4;i++){
@@ -2933,7 +2937,8 @@ vec4 alongCrest(vec2 at,float rate){
   loose.setAttribute('apart',new T.BufferAttribute(Float32Array.from({length:drops},(_,i)=>apartAt(seeds[3*i])),1));
   group.add(new T.Points(loose,new T.ShaderMaterial({
     uniforms,transparent:true,depthWrite:false,...seeThrough(T),
-    vertexShader:waves+rollerShader+liftLod+`
+    vertexShader:waves+rollerShader+`
+attribute float apart;`+liftLod+`
       uniform float pixelHeight;
       varying vec2 patchUV;
       varying vec3 place;
