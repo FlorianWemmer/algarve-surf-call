@@ -5,15 +5,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:00 | 155 GB | 31 %, 30 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:00 | 156 GB | 19 %, 30 % | working |
 
-## Running (1)
+## Running (4)
 
-- **0102-strip-142** 6 of 12, pictures, since 21:59, mac-metal-ae13
+- **0102-veil-check23** 0 of 1, pictures, since 22:00, mac-metal-ae13
+- **0102-veil-limit3** 0 of 40, pictures, since 22:00, mac-metal-ae13
+- **0102-body-falls1** 0 of 60, pictures, since 22:00, mac-metal-ae13
+- **0102-camera-trial5** 0 of 25, pictures, since 22:00, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 0102-body-reel1: 36 pictures
 
 ## Pictures going up
 
@@ -23,6 +26,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-strip-142 | 01-02 22:00 | 84 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 11.4 s | numbers, pictures here |
 | 0102-smooth-fold8 | 01-02 21:59 | 48 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.3 s | numbers, pictures here |
 | 0102-strip-141 | 01-02 21:58 | 4 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 69.2 s | numbers, pictures here |
 | 0102-camera-trial4 | 01-02 21:58 | 12 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 197.3 s | numbers, pictures here |
@@ -32,4 +36,3 @@ All up.
 | 0102-body-census3 | 01-02 21:48 | 8 min | 45/45 ok, JOBS 5, adapter apple/metal-3, render mean 7.4 s | numbers, pictures here |
 | 0102-crater-late7 | 01-02 21:45 | 107 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 25.4 s | numbers, pictures here |
 | 0102-strip-140 | 01-02 21:45 | 5 min | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 19.7 s | numbers, pictures here |
-| 0102-body-poses1 | 01-02 21:43 | 99 s | 34/34 ok, JOBS 5, adapter apple/metal-3, render mean 4.2 s | numbers, pictures here |
