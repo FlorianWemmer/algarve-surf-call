@@ -5,8 +5,10 @@ const path = require('node:path');
 const vm = require('node:vm');
 // A scene script without its import and export lines
 const script = name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8').replace(/^(?:import|export) \{[^}]*\}.*/gm,'');
+// Scripts with names of their own inside: only what is listed comes out.
+const sealed = (name,...out)=>`const {${out}}=(()=>{${fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8').replace(/^export (?=function)/gm,'')}\nreturn {${out}};})();`;
 // In a function, not at the top of a context: there every name is looked up on the global object, four times slower.
-const inside=vm.runInNewContext('((Math,atob)=>{'+['shore','surfer','gpu/outline','ocean'].map(script).join('\n')+'\n;return name=>eval(name)})(Math,atob)',{atob});
+const inside=vm.runInNewContext('(Math=>{'+[script('shore'),script('surfer'),sealed('gpu/outline','outline','bakeHeight'),script('ocean')].join('\n')+'\n;return name=>eval(name)})(Math)');
 // Everything the three scripts declare, by name.
 const page=new Proxy({},{get:(_,name)=>inside(name)});
 const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,
@@ -1450,7 +1452,7 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
 }
 // Every wave is drawn from one outline (gpu/outline.js): a round summit, a back longer than the front, and ahead of the face only downhill
 {
-  const {outline}=page, N=800;
+  const {outline:curve}=page, outline=(...a)=>{ const [x,y]=curve(...a); return {x,y}; }, N=800;
   for (const P of [0,.5,1]) for (const age of [-2.5,-1.8,-1,-.5,-.2]) {
     const line=Array.from({length:N+1},(_,i)=>outline(i/N,age,P)), top=line.reduce((m,q,i)=>q.y>line[m].y ? i : m,0), summit=line[top];
     const down=d=>{ let i=top; while (i>0 && line[i].x>summit.x-d) i--; return summit.y-line[i].y; };
@@ -1473,7 +1475,7 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
 // The face stands up before it throws (gpu/outline.js) as in photos: 45 degrees .74 of the throw's time before, 60 at .35, 75 at .145,
 // 90 at 0. Slowly and without a jump, or a sharp rim rings a bowl beside the barrel. The fold only joins in over the last of it
 {
-  const {outline}=page, steepest=(t,P)=>{ let most=0; for (let i=0;i<600;i++) { const a=outline(i/600,t,P), b=outline((i+1)/600,t,P); if (b.x>0) most=Math.max(most,Math.atan2(a.y-b.y,b.x-a.x)*180/Math.PI); } return most; };
+  const {outline:curve}=page, outline=(...a)=>{ const [x,y]=curve(...a); return {x,y}; }, steepest=(t,P)=>{ let most=0; for (let i=0;i<600;i++) { const a=outline(i/600,t,P), b=outline((i+1)/600,t,P); if (b.x>0) most=Math.max(most,Math.atan2(a.y-b.y,b.x-a.x)*180/Math.PI); } return most; };
   for (const P of [.5,1]) {
     for (const [t,angle] of [[-.74,45],[-.35,60],[-.145,75],[0,90]]) assert.ok(Math.abs(steepest(t,P)-angle)<10,`${steepest(t,P).toFixed(0)} degrees at ${t}, in photos ${angle}`);
     for (let t=-3;t<0;t+=.05) { const more=steepest(t+.05,P)-steepest(t,P); assert.ok(more>-.5 && more<8,`the face stands up by ${more.toFixed(1)} degrees in .05 at ${t.toFixed(2)}`); }

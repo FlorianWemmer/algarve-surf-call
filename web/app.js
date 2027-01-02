@@ -1371,7 +1371,7 @@ const sources = () => `<summary>Sources${icon('chevron-down', 20)}</summary><div
 let updateOcean, sea, sceneOpen = false, sceneGone = '', unloading = false;
 addEventListener('pagehide', () => unloading = true); addEventListener('pageshow', () => unloading = false);
 const graphics = async () => {
-  const [{prepare, createRenderer}, {createSurf}, {createSea}] = await Promise.all([import('./gpu/renderer.js'), import('./gpu/surf.js'), import('./gpu/sea.js'), import('./gpu/lip.js')]), kit = await prepare('gpu/', 'BUILD_ID');
+  const [{prepare, createRenderer}, {createSurf}, {createSea}, {createOutline}] = await Promise.all([import('./gpu/renderer.js'), import('./gpu/surf.js'), import('./gpu/sea.js'), import('./gpu/outline.js'), import('./gpu/lip.js')]), kit = await prepare('gpu/', 'BUILD_ID');
   if (!kit) throw new Error('This browser has no WebGPU');
   // A phone may take the graphics card away in the background: open the page again. A crash or a second loss within two minutes would only come back
   kit.device.lost.then(e => {
@@ -1382,7 +1382,7 @@ const graphics = async () => {
     updateOcean = null; sceneOpen = false; sceneGone = 'The 3D view stopped. Everything else works.';
     $('ocean').hidden = true; $('scene').classList.remove('wait'); $('status').hidden = false; $('status').textContent = sceneGone;
   });
-  return (T, canvas) => Object.assign(createRenderer(T, canvas, kit), {simulate: createSurf, windSea: createSea});
+  return (T, canvas) => Object.assign(createRenderer(T, canvas, kit), {simulate: createSurf, windSea: createSea, outline: createOutline});
 };
 // A page kept from before an update meets files from after it: look for a new page, once in ten minutes
 async function outdated() {
