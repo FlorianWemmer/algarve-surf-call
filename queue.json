@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:17:54Z",
- "disk_free_gb": 154,
+ "updated": "2027-01-02T22:18:29Z",
+ "disk_free_gb": 153,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:17:54Z",
-   "free_gb": 154,
-   "gpu_now": 95,
-   "gpu_10min": 55,
+   "beat": "2027-01-02T22:18:29Z",
+   "free_gb": 153,
+   "gpu_now": 99,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
@@ -58,7 +58,7 @@
    "id": "0102-veil-limit4",
    "since": "2027-01-02T22:16:51Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 9,
    "total": 19,
    "large": false,
    "exclusive": false,
@@ -68,18 +68,8 @@
    "id": "0102-camera-trial6",
    "since": "2027-01-02T22:17:00Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 6,
    "total": 11,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0102-strip-147",
-   "since": "2027-01-02T22:17:09Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 2,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -88,6 +78,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T22:18:18Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 69,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 10.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "7e58b360a355648552e43edf7fe5ca8c77aa7b97",
+   "id": "000-0102-strip-147"
+  },
   {
    "at": "2027-01-02T22:17:29Z",
    "worker": "mac-metal-ae13",
@@ -628,20 +632,6 @@
    "here": true,
    "commit": "aa60c3469a5c05d726f67d077f07c43aafddb2fa",
    "id": "0102-smooth-fold5"
-  },
-  {
-   "at": "2027-01-02T21:30:29Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 190,
-   "ok": 7,
-   "total": 7,
-   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 5.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "b45c3e93a3649ada10b985418047cb62aa7d8084",
-   "id": "0102-veil-noise1"
   }
  ]
 }
