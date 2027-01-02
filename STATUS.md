@@ -5,29 +5,30 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:40 | 164 GB | 0 %, 30 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:40 | 164 GB | 0 %, 31 % | working |
 
-## Running (4)
+## Running (3)
 
-- **0102-power-tally-now** 94 of 95 LARGE, pictures, since 20:35, mac-metal-ae13
-- **0102-veil-crest20** 13 of 14, pictures, since 20:35, mac-metal-ae13
-- **0102-power-tally-wait** 23 of 95 LARGE, pictures, since 20:37, mac-metal-ae13
-- **0102-white-foot** 5 of 17, pictures, since 20:38, mac-metal-ae13
+- **0102-power-tally-wait** 63 of 95 LARGE, pictures, since 20:37, mac-metal-ae13
+- **0102-white-foot** 8 of 17, pictures, since 20:38, mac-metal-ae13
+- **0102-lip-edge21** 0 of 22, pictures, since 20:40, mac-metal-ae13
 
 ## Waiting (3), in order
 
-1. 0102-lip-edge21: 20 pictures
-2. 0102-lip-edgefilm21: 6 pictures
-3. 0102-power-spread: 10 pictures
+1. 0102-crater-tubeband: 10 pictures
+2. 0102-power-spread: 10 pictures
+3. 0102-lip-edgefilm21: 6 pictures
 
 ## Pictures going up
 
-All up.
+- 0102-veil-crest20: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-crest20 | 01-02 20:40 | 4 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | not yet |
+| 0102-power-tally-now | 01-02 20:40 | 4 min | 95/95 ok, JOBS 5, adapter apple/metal-3, render mean 5.4 s | numbers, pictures here |
 | 0102-crater-people | 01-02 20:38 | 2 min | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 11.0 s | numbers, pictures here |
 | 0102-power-tally0 | 01-02 20:38 | 5 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 23.4 s | numbers, pictures here |
 | 0102-camera-who2 | 01-02 20:37 | 40 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | numbers, pictures here |
@@ -36,5 +37,3 @@ All up.
 | 0102-veil-crest19 | 01-02 20:35 | 4 min | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 12.9 s | numbers, pictures here |
 | 0102-strip-129 | 01-02 20:35 | 3 min | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | numbers, pictures here |
 | 0102-camera-who1 | 01-02 20:35 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.9 s | numbers, pictures here |
-| 0102-white-sheets | 01-02 20:34 | 5 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | numbers, pictures here |
-| 0102-white-gap22 | 01-02 20:32 | 2 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.8 s | numbers, pictures here |
