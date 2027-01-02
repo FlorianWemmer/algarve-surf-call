@@ -1,0 +1,58 @@
+{
+ "note": "Tube builder, debug: why the underside dimming changed nothing. The sheet in false colour (R the factor, G held, B facing), the barrel film and 3 views. Raw only.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 295,
+    "step": 100
+   },
+   "name": "underdbg-film",
+   "build": [
+    "20bf03d5e70b2ca6cdfcbbac1b55a333aee10472"
+   ],
+   "out": "flap/phone/arrifana.png"
+  },
+  {
+   "name": "amaclose-at-1.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/amado-at-1.5.png",
+   "build": [
+    "96ca6a0d5b2a0a99bc15a9b5287447eba9b87f48"
+   ]
+  },
+  {
+   "name": "zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "out": "close/zavial-at-0.5.png",
+   "build": [
+    "96ca6a0d5b2a0a99bc15a9b5287447eba9b87f48"
+   ]
+  },
+  {
+   "name": "phone3-tonel",
+   "route": "tonel?h=16",
+   "out": "phone3/tonel.png",
+   "build": [
+    "96ca6a0d5b2a0a99bc15a9b5287447eba9b87f48"
+   ]
+  }
+ ]
+}
