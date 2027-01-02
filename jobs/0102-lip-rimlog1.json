@@ -1,0 +1,17 @@
+{
+ "note": "Log what is drawn of the lip's rim",
+ "jobs": [
+  {
+   "name": "afront-L",
+   "build": "e069588e0a0475fa9eb03432296b69df54c3fbc8",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "out": "afront-L.png"
+  }
+ ]
+}
