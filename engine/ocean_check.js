@@ -695,6 +695,25 @@ for(const fine of [false,true]) {
     for(const entry of [0,1]) dress(true,house,entry);
   }
 }
+// Parallel parking on the Arrifana descent leaves a passing lane and
+// avoids junctions, switchbacks and gaps in the road mesh.
+{
+  const rows=Array.from({length:121},(_,i)=>({x:0,z:2.5*i,y:60-.4*i,c:1,t:0,yaw:i===90 ? 1 : 0,
+    free:2.5*Math.abs(i-30),ok:i!==60}));
+  const bays=page.descentParking([{half:2.25,rows}],.8);
+  assert.ok(bays.length>15);
+  for(const [x,q] of bays){
+    const z=-29-q;
+    assert.ok(2.25+x-.95>=2.8);
+    for(const i of [30,60,90]) assert.ok(Math.abs(z-2.5*i)>5);
+  }
+  assert.equal(page.descentParking([{half:1.9,rows}],.8).length,0);
+  // Rotating the descent must rotate its parked cars to the same shoulder.
+  const angled=rows.map(r=>({...r,x:.6*r.z,z:.8*r.z,c:.8,t:.6,yaw:r.yaw+Math.atan2(.6,.8)}));
+  const rotated=page.descentParking([{half:2.25,rows:angled}],.8);
+  assert.equal(rotated.length,bays.length);
+  for(const [x,q] of rotated) assert.ok(Math.abs(.8*x+.6*(q+29)-1.67)<1e-8);
+}
 // A road on a slope is cut in
 {
   const xyz=[], tri=[], n=9, slope=.7;

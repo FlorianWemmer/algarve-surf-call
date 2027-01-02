@@ -11389,7 +11389,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       lineup.bases.length=Math.min(1,lineup.bases.length);
       if (lineup.bases.length) lineup.bases[0].chase=0;
     } else planTrips(lineup,{access:survey.access?.[spot.id],offset,lateral,level:lineup.level,bend:x=>bendAt(arc,width,x),laneDepth});
-    life.settle(survey.access?.[spot.id],{offset,lateral,level:lineup.level,crowd:crowd?.[0],crew:lineup.crew,paved:(x,z)=>!!coast.geometry.userData.paved?.(x+lateral,z-offset)});
+    life.settle(survey.access?.[spot.id],{offset,lateral,level:lineup.level,crowd:crowd?.[0],crew:lineup.crew,
+      descent:spot.id==='arrifana' ? coast.geometry.userData.streets?.roads : undefined,paved:(x,z)=>!!coast.geometry.userData.paved?.(x+lateral,z-offset)});
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? day().breaker?.[spot.id]?.[S.hour]?.[1] ?? 0;
     const profiles=traceProfiles(section,offset,width,arc,uniforms.tide.value,h[0],uniforms.closing.value,profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data,k);

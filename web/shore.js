@@ -466,6 +466,26 @@ const landShader=main=>atmosphere+landLight+`
   uniform float directSun;
   varying vec3 point;
 `+main;
+// The surveyed stalls at Arrifana cover the plateau. The long switchback
+// down to the beach has parallel parking on one side and a single clear lane.
+function descentParking(roads,full) {
+  const bays=[];
+  for(const {half,rows} of roads) {
+    const drop=rows[0].y-rows.at(-1).y;
+    if(!(Math.abs(drop)>35 && half>=2.2 && half<=2.5)) continue;
+    const downhill=drop>0 ? 1 : -1;
+    for(let i=4;i<rows.length-4;i+=3) {
+      const r=rows[i],near=rows.slice(i-2,i+3);
+      if(near.some(q=>!q.ok || q.free<5 || Math.abs(turnTo(r.yaw,q.yaw))>.15)) continue;
+      const progress=downhill>0 ? i/rows.length : 1-i/rows.length;
+      if(hashed(i+.4)>.20+.35*full+.60*progress) continue;
+      // Leave at least 2.8 m clear. The outer wheels sit on the paved shoulder.
+      const d=downhill*(half-.58);
+      bays.push([r.x+d*r.c,-29-r.z+d*r.t,r.yaw,-i]);
+    }
+  }
+  return bays;
+}
 // Cars, lamps, trees and the shadows under them and under everybody on land. `settle` puts the standing things of a beach
 // in place, `move` drives the rest by the clock.
 function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
@@ -764,7 +784,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate=true;
     for (const name of ['state','box',...rises]) if (mesh.geometry.attributes[name]) mesh.geometry.attributes[name].needsUpdate=true;
   };
-  function settle(access,{offset,lateral,level:height,crowd,paved,crew}) {
+  function settle(access,{offset,lateral,level:height,crowd,paved,crew,descent=[]}) {
     level=height;
     parked=[];roads=[];trees=[];rounds.clear();trips=(crew ?? []).map(b=>b.trip);
     for (const mesh of [...all,...casting]) { mesh.count=0; mesh.visible=false; }
@@ -789,14 +809,24 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
       for (let a=i-1;a<=i+1;a++) for (let b=j-1;b<=j+1;b++) if (lanes.get(a+','+b)?.some(p=>boxesTouch(p,spot,.15))) return true;
       return false;
     };
-    for (const [n,stall] of access.stalls.entries()) {
+    const bays=descentParking(descent,full);
+    for (let i=-bays.length;i<access.stalls.length;i++) {
       if (parked.length>=mostParked) break;
-      if (hashed(n)>(n<60 ? full : .5*full+.1)) continue;
+      const roadside=i<0, stall=roadside ? bays[i+bays.length] : access.stalls[i];
+      if (!roadside && hashed(i)>(bays.length ? .28*full : i<60 ? full : .5*full+.1)) continue;
+      // Keep the same car in each bay as the crowd rises and falls.
+      const n=roadside ? stall[3] : i;
       const pick=hashed(n+.5), kind=pick<.44 ? 0 : pick<.68 ? 1 : 2;
       const spot={...place(stall),yaw:stall[2]+(hashed(n+.2)<.3 ? Math.PI : 0)+.05*(hashed(n+.7)-.5),kind,paint:paints[Math.floor(hashed(n+.9)*paints.length)]};
       const stands=carStands(spot,level), {pitch,lean}=stands, {length,width}=carKinds[kind], s=Math.sin(spot.yaw), c=Math.cos(spot.yaw);
-      const onRoad=[-.5,0,.5].some(a=>[-.5,.5].some(b=>paved(spot.x+a*length*s+b*width*c,spot.z+a*length*c-b*width*s)));
-      if (Math.max(Math.abs(pitch),Math.abs(lean))>.2 || onRoad || blocked(spot) || parked.some(p=>boxesTouch(p,spot))) continue;
+      const unsafe=[-.5,0,.5].some(a=>[-.5,.5].some(b=>{
+        const x=spot.x+a*length*s+b*width*c, z=spot.z+a*length*c-b*width*s;
+        if(!roadside) return paved(x,z);
+        // Reject a dropped shoulder or a bank sticking through the body.
+        const y=stands.y+a*length*Math.tan(pitch)+b*width*Math.tan(lean);
+        return !(Math.abs(level(x,z)-y)<.23);
+      }));
+      if (Math.max(Math.abs(pitch),Math.abs(lean))>.2 || unsafe || blocked(spot) || parked.some(p=>boxesTouch(p,spot))) continue;
       parked.push({...spot,kept:{stands}});
       if (Number.isFinite(stands.y)) { standCar(casting[kind],spot,stands); casting[kind].count++; }
     }
