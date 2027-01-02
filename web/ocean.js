@@ -3320,6 +3320,9 @@ void main(){
   vec3 ray = reflect(-v,n);
   float dip=ray.y;
   if(dip<0.) ray.y=.11*(1.-exp(5.*dip));
+  // On a face many ripples cross the horizon: their spread rounds it off, or each one would mirror the land as a thin line.
+  float low=dip-.11;
+  ray.y=mix(ray.y,.11+.5*(low+sqrt(low*low+.02)),wallSlope*(1.-unresolved)*smoothstep(.12,.55,face*crest.w));
   float slopeVariance=.003+.00512*max(breeze,2.7);
   float lost=clamp(sea.z,0.,1.);
   float variance=slopeVariance*max(unresolved,lost);
@@ -3561,9 +3564,11 @@ void main(){
   float passes=wall*frontSide*across, own=luma(inner*inner);
   inner*=sqrt(1.+.10*passes*luma(crossed*fillLight*fillLight)/max(own,1.e-5));
   inner=sqrt(inner*inner+.8*passes*lipSun*smoothstep(.05,.4,fromBehind)*(sunDir.y+.3*fromBehind)*waterPhase(toSun)*crossed*sunLight*sunLight);
-  float climbs=k*dot(incidence.xy,vec2(ray.x,-ray.z)), crestTurn=mod(crest.x,6.2831853);
+  // On a face, the share of the ripples that mirror the wave's own wall: the ray at the slope of the wave, and their spread around it.
+  vec3 wallRay=mix(ray,reflect(-v,plane),wall); float wallBlur=mix(.02+spreadY,2.66*sqrt(slopeVariance),wall);
+  float climbs=k*dot(incidence.xy,vec2(wallRay.x,-wallRay.z)), crestTurn=mod(crest.x,6.2831853);
   float toWall=(climbs>0. ? 6.2831853-crestTurn : crestTurn)/max(1.e-4,abs(climbs)), belowCrest=max(0.,.62*H-world.y);
-  float walled=(1.-smoothstep(-.02-spreadY,.02+spreadY,(ray.y*toWall-belowCrest)/max(.5,toWall)))
+  float walled=(1.-smoothstep(-wallBlur,wallBlur,(wallRay.y*toWall-belowCrest)/max(.5,toWall)))
     *smoothstep(.12,.55,H)*smoothstep(.15,.8,belowCrest);
   bounce=mix(bounce,inner,walled);
 #endif
