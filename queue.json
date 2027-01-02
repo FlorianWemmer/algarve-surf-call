@@ -1,39 +1,52 @@
 {
- "updated": "2027-01-02T12:11:01Z",
- "disk_free_gb": 195,
+ "updated": "2027-01-02T12:11:35Z",
+ "disk_free_gb": 194,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:11:01Z",
-   "free_gb": 195,
-   "gpu_now": 15,
-   "gpu_10min": 51,
+   "beat": "2027-01-02T12:11:35Z",
+   "free_gb": 194,
+   "gpu_now": 51,
+   "gpu_10min": 52,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "0102-sealight-t9old",
+   "since": "2027-01-02T12:11:02Z",
+   "stage": "commit",
+   "done": 3,
+   "total": 3,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-slab-lab",
+   "since": "2027-01-02T12:11:08Z",
+   "stage": "pictures",
+   "done": 3,
+   "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-rides",
+   "since": "2027-01-02T12:11:19Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [
-  {
-   "id": "0102-crater-back",
-   "up": 9,
-   "parts": 21,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-lip-slab-check",
-   "up": 0,
-   "parts": 4,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-lip-slab-gate",
-   "up": 0,
-   "parts": 8,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-sealight-through-gate2",
    "up": 0,
@@ -81,7 +94,8 @@
    "result": "85/85 ok, JOBS 5, adapter apple/metal-3, render mean 3.0 s",
    "failed": null,
    "parts": 8,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "8f66eae2398b3f03b4b8a6e8a28e1d1171c196b5",
    "id": "0102-lip-slab-gate"
   },
   {
@@ -93,7 +107,8 @@
    "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s; check: gpu/0102-lip-slab ok",
    "failed": null,
    "parts": 4,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "a40cec67fc5bce137705c88e11efbdbadb80d838",
    "id": "0102-lip-slab-check"
   },
   {
@@ -105,7 +120,8 @@
    "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s; check: gpu/0102-crater-back ok, gpu/0102-crater-closeface ok",
    "failed": null,
    "parts": 21,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "845da05c7b4a66983e63f5cf6971a1e7a818d1b0",
    "id": "0102-crater-back"
   },
   {
