@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 17:28 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:29 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:28 | 154 GB | 50 %, 35 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:29 | 154 GB | 26 %, 35 % | working |
 
 ## Running (5)
 
-- **0102-white-whole1** 20 of 20, pictures, since 17:25, mac-metal-ae13
-- **000-0102-strip-71** 2 of 4, pictures, since 17:27, mac-metal-ae13
-- **0102-veil-front6** 5 of 5, pictures, since 17:27, mac-metal-ae13
-- **0102-power-strips5** 3 of 14, pictures, since 17:28, mac-metal-ae13
-- **0102-closeout-lobe** 0 of 5, pictures, since 17:28, mac-metal-ae13
+- **0102-white-whole1** 20 of 20, commit, since 17:25, mac-metal-ae13
+- **000-0102-strip-71** 4 of 4, pictures, since 17:27, mac-metal-ae13
+- **0102-power-strips5** 6 of 14, pictures, since 17:28, mac-metal-ae13
+- **0102-closeout-lobe** 3 of 5, pictures, since 17:28, mac-metal-ae13
+- **000-0102-white-sheets2** 0 of 6, pictures, since 17:28, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -127,12 +127,14 @@ Nothing.
 - 0102-veil-front5: 0 of 1 parts
 - 0102-camera-dive8: 0 of 10 parts
 - 0102-smooth-jump1: 0 of 6 parts
+- 0102-veil-front6: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-front6 | 01-02 17:28 | 53 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.9 s | not yet |
 | 000-0102-white-sheets1 | 01-02 17:28 | 108 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | not yet |
 | 0102-smooth-jump1 | 01-02 17:28 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | not yet |
 | 0102-camera-dive8 | 01-02 17:28 | 2 min | 32/32 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s | not yet |
@@ -142,4 +144,3 @@ Nothing.
 | 000-0102-strip-70 | 01-02 17:25 | 76 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | yes |
 | 0102-veil-front4 | 01-02 17:25 | 70 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 6.6 s | not yet |
 | 0102-power-strips4 | 01-02 17:25 | 70 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 7.7 s | not yet |
-| 0102-sealight-edge-check | 01-02 17:24 | 76 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-sealight-edge ok | not yet |

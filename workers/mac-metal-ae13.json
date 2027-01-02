@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:28:26Z",
+ "beat": "2027-01-02T17:29:02Z",
  "free_gb": 154,
- "gpu_now": 50,
+ "gpu_now": 26,
  "gpu_10min": 35,
  "hold": null,
  "running": [
   {
    "id": "0102-white-whole1",
    "since": "2027-01-02T17:25:35Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 20,
    "total": 20,
    "large": false,
@@ -21,17 +21,8 @@
    "id": "000-0102-strip-71",
    "since": "2027-01-02T17:27:42Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 4,
    "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-front6",
-   "since": "2027-01-02T17:27:45Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
    "large": false,
    "exclusive": false
   },
@@ -39,7 +30,7 @@
    "id": "0102-power-strips5",
    "since": "2027-01-02T17:28:03Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 6,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -48,8 +39,17 @@
    "id": "0102-closeout-lobe",
    "since": "2027-01-02T17:28:03Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-white-sheets2",
+   "since": "2027-01-02T17:28:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false
   }
@@ -584,6 +584,11 @@
    "id": "0102-smooth-jump1",
    "up": 0,
    "parts": 6
+  },
+  {
+   "id": "0102-veil-front6",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
