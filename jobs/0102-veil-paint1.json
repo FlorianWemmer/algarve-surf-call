@@ -1,0 +1,72 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 900,
+  "hide": "riders,people"
+ },
+ "note": "Veil: what makes the dark patches in the crest white",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "f172578b0d038e85a7b614e9c68ff1a19d294db8",
+   "keep": true,
+   "name": "translate-p1"
+  },
+  {
+   "name": "p1-meia1",
+   "build": "f172578b0d038e85a7b614e9c68ff1a19d294db8",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.0,
+   "out": "p1/meia1.png"
+  },
+  {
+   "name": "p1-salema05",
+   "build": "f172578b0d038e85a7b614e9c68ff1a19d294db8",
+   "route": "salema?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.5,
+   "out": "p1/salema05.png"
+  },
+  {
+   "name": "p1-mos2",
+   "build": "f172578b0d038e85a7b614e9c68ff1a19d294db8",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "p1/mos2.png"
+  },
+  {
+   "type": "translate",
+   "build": "8d035dca3e364719262b4f5ad66560ee2221a1f9",
+   "keep": true,
+   "name": "translate-p2"
+  },
+  {
+   "name": "p2-meia1",
+   "build": "8d035dca3e364719262b4f5ad66560ee2221a1f9",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.0,
+   "out": "p2/meia1.png"
+  },
+  {
+   "name": "p2-salema05",
+   "build": "8d035dca3e364719262b4f5ad66560ee2221a1f9",
+   "route": "salema?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.5,
+   "out": "p2/salema05.png"
+  },
+  {
+   "name": "p2-mos2",
+   "build": "8d035dca3e364719262b4f5ad66560ee2221a1f9",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "p2/mos2.png"
+  }
+ ]
+}
