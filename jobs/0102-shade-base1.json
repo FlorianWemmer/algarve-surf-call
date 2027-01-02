@@ -1,0 +1,121 @@
+{
+ "note": "Main on the shade's own base, at the same size",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "cf1391cf5d1ac5e6e87c64eb3eeac511a2ebfe78",
+   "keep": true,
+   "name": "trn"
+  },
+  {
+   "build": "cf1391cf5d1ac5e6e87c64eb3eeac511a2ebfe78",
+   "name": "main-amado",
+   "route": "amado?h=16&life=1&eye=front&test=clock",
+   "clock": "2026-12-31T16:30",
+   "at": 2.0,
+   "out": "clock/main/amado.png",
+   "film": {
+    "frames": 8,
+    "step": 35,
+    "keep": true
+   }
+  },
+  {
+   "build": "cf1391cf5d1ac5e6e87c64eb3eeac511a2ebfe78",
+   "name": "main-tonel",
+   "route": "tonel?h=16&life=1&eye=front&test=clock",
+   "clock": "2026-12-31T16:30",
+   "at": 2.0,
+   "out": "clock/main/tonel.png",
+   "film": {
+    "frames": 8,
+    "step": 35,
+    "keep": true
+   }
+  },
+  {
+   "build": "cf1391cf5d1ac5e6e87c64eb3eeac511a2ebfe78",
+   "name": "main-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side&test=clock",
+   "clock": "2026-12-31T12:00",
+   "at": 1.8,
+   "out": "clock/main/rocha.png",
+   "film": {
+    "frames": 8,
+    "step": 35,
+    "keep": true
+   }
+  },
+  {
+   "build": "cf1391cf5d1ac5e6e87c64eb3eeac511a2ebfe78",
+   "name": "main-rocha2",
+   "route": "praia-da-rocha?h=12&life=1&eye=side&test=clock",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "out": "clock/main/rocha2.png",
+   "film": {
+    "frames": 8,
+    "step": 35,
+    "keep": true
+   }
+  },
+  {
+   "build": "cf1391cf5d1ac5e6e87c64eb3eeac511a2ebfe78",
+   "name": "main-beliche",
+   "route": "beliche?h=12&life=1&eye=front&test=clock",
+   "clock": "2026-12-31T12:00",
+   "at": 1.0,
+   "out": "clock/main/beliche.png",
+   "film": {
+    "frames": 8,
+    "step": 35,
+    "keep": true
+   }
+  },
+  {
+   "build": "cf1391cf5d1ac5e6e87c64eb3eeac511a2ebfe78",
+   "name": "film-main-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 1.4,
+   "out": "film/main/amado.png",
+   "film": {
+    "frames": 90,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "build": "cf1391cf5d1ac5e6e87c64eb3eeac511a2ebfe78",
+   "name": "film-main-tonel",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 1.4,
+   "out": "film/main/tonel.png",
+   "film": {
+    "frames": 90,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "build": "cf1391cf5d1ac5e6e87c64eb3eeac511a2ebfe78",
+   "name": "film-main-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 1.2,
+   "out": "film/main/rocha.png",
+   "film": {
+    "frames": 90,
+    "step": 33.333,
+    "keep": true
+   }
+  }
+ ]
+}
