@@ -17,13 +17,13 @@ Nothing.
 
 ## Pictures going up
 
-- 000-0-1-0140-critic-final: 15 of 20 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0-1-0140-critic-final | 01-02 01:34 | 82 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 42.6 s | not yet |
+| 000-0-1-0140-critic-final | 01-02 01:34 | 82 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 42.6 s | yes |
 | 000-0-0-012404-xl-early-g-main | 01-02 01:25 | 58 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-1-0001-rise-early2 | 01-02 01:21 | 3 min | 21/21 ok, JOBS 6, adapter apple/metal-3 | yes |
 | 000-0119-rise-early2 | 01-02 01:20 | 2 min | 21/21 ok, JOBS 6, adapter apple/metal-3 | yes |
