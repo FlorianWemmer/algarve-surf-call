@@ -3247,7 +3247,7 @@ function finish(T,renderer,fine) {
         meters.reverse();
       }
       metered=now;
-      develop.uniforms.occlusion.value=view ? .70 : 0;
+      develop.uniforms.occlusion.value=view && S.trial!==505 ? .70 : 0;
       hollowed=!!view;
       if (view && !age) {
         const u=occlude.uniforms, m=view.matrixWorld.elements;
@@ -4022,7 +4022,8 @@ void main(){
 #ifndef JET
   // lipThin: 1 in the thin water of the lip, as thick as it is from side to side there. Its edge is round, once there is one: before
   // the throw the same line lies on the thick crest of a standing wave. It gets thin slowly, or the lip's light begins in a dark tip.
-  float lipH=max(.5,face*crest.w), toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05+lipH*(1.-smoothstep(-1.2,.4,-follows.x-4.))), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/lipH));
+  float lipH=max(.5,face*crest.w), toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05+lipH*(1.-smoothstep(-1.2,.4,-follows.x-4.))), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/lipH)); vec3 lipProbe=vec3(0.);
+  if(trial==506.) lipThin*=step(0.,tube.w);
   float drawn=smoothstep(.20,.55,abs(swellNormal.z))*(1.-smoothstep(12.,45.,r))
     *smoothstep(.3,1.2,face*crest.w);
   vec2 u=unfoldedRest, ux=unfoldedX, uy=unfoldedY;
@@ -4305,7 +4306,15 @@ void main(){
     }
   }
   float lipBack=directSun*smoothstep(-.1,.8,-sunDir.z);
-  bounce=mix(bounce,sceneTint[6]*vec3(.30,.47,.46)+lipBack*sceneTint[5]*vec3(.10,.30,.25),.8*tube.y);
+  bounce=mix(bounce,sceneTint[6]*vec3(.30,.47,.46)+lipBack*sceneTint[5]*vec3(.10,.30,.25)
+,.8*tube.y
+#ifndef JET
+*(trial==503. ? 0. : 1.)
+#endif
+);
+#ifndef JET
+  if(trial==504.) shade=0.;
+#endif
   float diffuseShade=directSun*shade*clamp(sunDir.y/.20,0.,1.);
   vec3 fillLight=sceneTint[6], sunLight=sceneTint[5];
   body*=mix(1.,.76,sceneTint[7].y);
@@ -4316,7 +4325,7 @@ void main(){
 #ifdef JET
   body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.x);
 #else
-  body*=min(1.-hidden*across,1.-.5*tube.x);
+  body*=min(1.-hidden*across,1.-.5*tube.x*(trial==501. ? 0. : 1.));
 #endif
   bounce=mix(bounce,vec3(luma(bounce)),.14);
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
@@ -4398,7 +4407,9 @@ void main(){
     float lipWay=lipDepth*clamp(1.+.8*streaks,.7,1.4)/max(.22,abs(dot(swellNormal,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
     vec3 lipPassed=exp(-vec3(.82,.37,.46)*(1.1+2.4*lipWay+1.2*min(toTip,1.5))), skyThrough=horizonLight(-v);
     vec3 lit=lipPassed*(.24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight);
-    vec3 behind=mix(.35*inner*inner,lipPassed*skyThrough*skyThrough,roof);
+    vec3 behind=mix((trial==502. ? 1. : .35)*inner*inner,lipPassed*skyThrough*skyThrough,roof);
+    if(trial==507.) behind=mix(.35*inner*inner,lipPassed*skyThrough*skyThrough*mix(.35,1.,smoothstep(0.,.25,-v.y)),smoothstep(0.,.25,-tube.w));
+    lipProbe=vec3(lipClear,roof,lipDepth/lipH);
     inner=sqrt(mix(inner*inner,mix(.6*inner*inner+lit,behind,lipClear),lipThin));
   }
   // On a face, the share of the ripples that mirror the wave's own wall: the ray at the slope of the wave, and their spread around it.
@@ -4776,6 +4787,8 @@ void main(){
     float part=follows.y<.02 ? 0. : tube.w>=0. ? 1. : swellNormal.y<0. ? 2. : 3.;
     gl_FragColor=vec4((part+.5)/8.,cover,fract(follows.z/8.),1.);
   }
+  if(trial==305.) gl_FragColor=vec4(lipProbe,1.);
+  if(trial==306.) gl_FragColor=vec4(clamp(.5+tube.w/4.,0.,1.),.5-.5*v.y,.5+.5*swellNormal.y,1.);
   if(trial==303.) gl_FragColor=vec4(fresnel,tube.y,lipThin,1.);
   if(trial==304.) gl_FragColor=vec4(clamp(vec3(luma(inner*inner),luma(bounce*bounce),tube.x),0.,1.),1.);
   if(trial==301.) gl_FragColor=vec4(fract(world/8.),1.);
