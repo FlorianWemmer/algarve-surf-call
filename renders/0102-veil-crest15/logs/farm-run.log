@@ -1,0 +1,66 @@
+[20:25:09] 14 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest15
+[20:25:10] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:25:10] start translate-o (translate 42b76bf18c82)
+[20:25:10] build 42b76bf18c82 (42b76bf18c82a6678fdd33e80ac0b8f8a8b6563e): page
+[20:25:11] translate-o: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:25:11] start o-meia1 (render 42b76bf18c82)
+[20:25:11] start o-meia2 (render 42b76bf18c82)
+[20:25:11] start o-meia4 (render 42b76bf18c82)
+[20:25:11] start o-luz2 (render 42b76bf18c82)
+[20:25:11] start o-luz4 (render 42b76bf18c82)
+[20:25:19] not yet: o-meia2 lacks a shader of the guess, taken again
+[20:25:20] not yet: o-meia4 lacks a shader of the guess, taken again
+[20:25:20] not yet: o-meia1 lacks a shader of the guess, taken again
+[20:25:20] not yet: o-luz4 lacks a shader of the guess, taken again
+[20:25:20] translate-o: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:25:20] start o-luz4 (render 42b76bf18c82)
+[20:25:20] start o-meia1 (render 42b76bf18c82)
+[20:25:20] start o-meia4 (render 42b76bf18c82)
+[20:25:20] start o-meia2 (render 42b76bf18c82)
+[20:25:21] not yet: o-luz2 lacks a shader of the guess, taken again
+[20:25:21] start o-luz2 (render 42b76bf18c82)
+[20:25:26] taken o-luz2 5s, counts when the translation has its 44 programs
+[20:25:26] start o-salema05 (render 42b76bf18c82)
+[20:25:28] taken o-meia4 7.6s, counts when the translation has its 44 programs
+[20:25:28] start o-mos2 (render 42b76bf18c82)
+[20:25:28] taken o-luz4 7.7s, counts when the translation has its 44 programs
+[20:25:28] start o-bordeira4 (render 42b76bf18c82)
+[20:25:28] taken o-salema05 2.8s, counts when the translation has its 44 programs
+[20:25:28] start o-arr (render 42b76bf18c82)
+[20:25:29] taken o-meia1 8s, counts when the translation has its 44 programs
+[20:25:29] start o-salema15 (render 42b76bf18c82)
+[20:25:29] taken o-meia2 8.6s, counts when the translation has its 44 programs
+[20:25:29] start o-cor3.7 (render 42b76bf18c82)
+[20:25:30] taken o-bordeira4 1.8s, counts when the translation has its 43 programs
+[20:25:30] start o-cor4.15 (render 42b76bf18c82)
+[20:25:30] taken o-mos2 2s, counts when the translation has its 44 programs
+[20:25:30] start o-cor4.6 (render 42b76bf18c82)
+[20:25:31] done translate-o 20.6s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:25:31] done o-luz2 5s (2/14)
+[20:25:31] done o-meia4 7.6s (3/14)
+[20:25:31] done o-luz4 7.7s (4/14)
+[20:25:31] done o-salema05 2.8s (5/14)
+[20:25:31] done o-meia1 8s (6/14)
+[20:25:31] done o-meia2 8.6s (7/14)
+[20:25:31] done o-bordeira4 1.8s (8/14)
+[20:25:31] done o-mos2 2s (9/14)
+[20:25:31] 42b76bf18c82: 8 pictures of the guess count
+[20:25:31] taken o-salema15 2.7s, counts when the translation has its 44 programs
+[20:25:31] done o-salema15 2.7s (10/14)
+[20:25:31] 42b76bf18c82: 1 pictures of the guess count
+[20:25:32] taken o-arr 3.3s, counts when the translation has its 44 programs
+[20:25:32] done o-arr 3.3s (11/14)
+[20:25:32] 42b76bf18c82: 1 pictures of the guess count
+[20:25:35] taken o-cor3.7 5.5s, counts when the translation has its 45 programs
+[20:25:35] done o-cor3.7 5.5s (12/14)
+[20:25:35] 42b76bf18c82: 1 pictures of the guess count
+[20:25:36] taken o-cor4.6 5.8s, counts when the translation has its 45 programs
+[20:25:36] done o-cor4.6 5.8s (13/14)
+[20:25:36] 42b76bf18c82: 1 pictures of the guess count
+[20:25:36] taken o-cor4.15 6.2s, counts when the translation has its 45 programs
+[20:25:36] done o-cor4.15 6.2s (14/14)
+[20:25:36] 42b76bf18c82: 1 pictures of the guess count
+[20:25:37] metrics.js: 13 pictures in 0.37 s: /Users/flo/surf-gpu-work/out/0102-veil-crest15/metrics.json
+[20:25:38] sheet.js: sheets in 0.8 s
+[20:25:38] lossless.js: 2 pictures (0 as differences) 3.0 -> 1.2 MB (38.4 %), pixels checked, in 0.2 s
+[20:25:38] 14 of 14 ok in 30 s: /Users/flo/surf-gpu-work/out/0102-veil-crest15/results.json
