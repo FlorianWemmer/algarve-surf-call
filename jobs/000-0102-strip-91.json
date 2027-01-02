@@ -1,0 +1,56 @@
+{
+ "note": "Strip: what the dots on Amado's crest are",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-one-strip-joint13-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 4.1,
+   "name": "bare",
+   "build": "origin/gpu/0102-one-strip-joint13-meas",
+   "hide": "riders,people,heap,spray",
+   "out": "bare.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 4.1,
+   "name": "noheap",
+   "build": "origin/gpu/0102-one-strip-joint13-meas",
+   "hide": "riders,people,heap",
+   "out": "noheap.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 4.1,
+   "name": "gap",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "gap.png"
+  }
+ ]
+}
