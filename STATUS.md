@@ -5,16 +5,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:40 | 160 GB | 26 %, 35 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:40 | 159 GB | 41 %, 35 % | working |
 
-## Running (6)
+## Running (4)
 
-- **0102-veil-mp4** 13 of 13, commit, since 16:37, mac-metal-ae13
 - **0102-sealight-t41** 12 of 12, shaders, since 16:37, mac-metal-ae13
-- **0102-white-flicker2** 15 of 31, pictures, since 16:37, mac-metal-ae13
-- **0102-wedge-rows4** 5 of 5, pictures, since 16:38, mac-metal-ae13
+- **0102-white-flicker2** 19 of 31, pictures, since 16:37, mac-metal-ae13
 - **0102-camera-dive1** 0 of 31, pictures, since 16:39, mac-metal-ae13
-- **0102-veil-gate9** 0 of 66 LARGE, pictures, since 16:39, mac-metal-ae13
+- **0102-veil-gate9** 14 of 66 LARGE, pictures, since 16:39, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -22,8 +20,7 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-striplip-16: 9 of 13 parts
-- 0102-smooth-band1: 0 of 19 parts
+- 0102-smooth-band1: 6 of 19 parts
 - 0102-crater-check9: 0 of 1 parts
 - 0102-sealight-lichen-gate2: 0 of 7 parts
 - 0102-closeout-meet-still: 0 of 3 parts
@@ -133,12 +130,16 @@ Nothing.
 - 0102-strip-56: 0 of 3 parts
 - 0102-crater-bars2: 0 of 1 parts
 - 0102-crater-trystrip: 0 of 15 parts
+- 0102-veil-mp4: 0 of 5 parts
+- 0102-wedge-rows4: 0 of 5 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-wedge-rows4 | 01-02 16:40 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.7 s | not yet |
+| 0102-veil-mp4 | 01-02 16:40 | 3 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | not yet |
 | 0102-crater-trystrip | 01-02 16:39 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 18.0 s | not yet |
 | 000-0102-strip-58 | 01-02 16:39 | 100 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.7 s | yes |
 | 0102-crater-next4 | 01-02 16:39 | 6 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 13.3 s; check: gpu/0102-one-body-next4 ok | not yet |
@@ -147,5 +148,3 @@ Nothing.
 | 0102-crater-bars1 | 01-02 16:37 | 93 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
 | 000-0102-strip-57 | 01-02 16:36 | 87 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.1 s | yes |
 | 0102-smooth-foot1 | 01-02 16:36 | 5 min | 15/15 ok, JOBS 5, adapter apple/metal-3, render mean 14.4 s; check: gpu/0102-smooth-foot ok | not yet |
-| 000-sealight-n3-cut | 01-02 16:36 | 54 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | yes |
-| 0102-closeout-side-check | 01-02 16:35 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout3 ok | not yet |
