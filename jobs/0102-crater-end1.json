@@ -1,0 +1,57 @@
+{
+ "note": "Crater: whose is the upright end of the white at Arrifana 191",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "end-all",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "at": 5.4,
+   "out": "end-all.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "end-noheap",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "at": 5.4,
+   "out": "end-noheap.png",
+   "hide": "riders,people,heap"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "end-nospray",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "at": 5.4,
+   "out": "end-nospray.png",
+   "hide": "riders,people,spray"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "end-nolip",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "at": 5.4,
+   "out": "end-nolip.png",
+   "hide": "riders,people,lip"
+  }
+ ]
+}
