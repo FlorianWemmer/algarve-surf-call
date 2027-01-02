@@ -4331,6 +4331,10 @@ void main(){
   body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.x);
 #else
   body*=min(1.-hidden*across,1.-.5*tube.x*(trial==501. ? 0. : 1.));
+  if(trial==524. || trial==525.){
+    float ownShare=clamp(mix(1.,faceLight,resolved)*(1.-.5*tube.x)*(1.-.5*tube.x),.02,1.);
+    body*=sqrt(1.+follows.y*(1.-frontSide)*smoothstep(0.,.25,-tube.w)*exp(-vec3(.82,.37,.46)*(trial==525. ? 1.6 : 1.2)*lipDepth)*(1./ownShare-1.));
+  }
 #endif
   bounce=mix(bounce,vec3(luma(bounce)),.14);
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
