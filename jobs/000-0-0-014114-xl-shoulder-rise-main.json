@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/shoulder-rise-main): 271a389b",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-shoulder-rise-main", "keep": true}
+ ]
+}
