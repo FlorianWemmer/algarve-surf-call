@@ -1,0 +1,131 @@
+{
+ "note": "Closeout: the uneven lip edge on next6, Arrifana, Tonel, Zavial point",
+ "jobs": [
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": 0,
+   "film": {
+    "frames": 32,
+    "step": 60,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-one-body-meas6",
+   "name": "arrifana-now",
+   "out": "u/arrifana-now.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": 0,
+   "film": {
+    "frames": 32,
+    "step": 60,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-closeout-uneven-meas",
+   "name": "arrifana-new",
+   "out": "u/arrifana-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T16:00",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 0,
+   "film": {
+    "frames": 32,
+    "step": 60,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-one-body-meas6",
+   "name": "tonel-now",
+   "out": "u/tonel-now.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T16:00",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 0,
+   "film": {
+    "frames": 32,
+    "step": 60,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-closeout-uneven-meas",
+   "name": "tonel-new",
+   "out": "u/tonel-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.3,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-one-body-meas6",
+   "name": "zavial-now",
+   "out": "u/zavial-now.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.3,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-closeout-uneven-meas",
+   "name": "zavial-new",
+   "out": "u/zavial-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "clock": "2026-12-31T16:00",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 0,
+   "film": {
+    "frames": 32,
+    "step": 60,
+    "keep": true
+   },
+   "build": "origin/gpu/0102-closeout-uneven-meas",
+   "name": "tonel-desk",
+   "out": "u/tonel-desk.png"
+  }
+ ]
+}
