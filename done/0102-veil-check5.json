@@ -7,5 +7,6 @@
  "result": "check: gpu/0102-veil-main ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "01702b51702b75be68a56efc8e2fe3bfb2f796c0"
 }

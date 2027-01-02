@@ -5,15 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:12 | 158 GB | 39 %, 40 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:12 | 157 GB | 46 %, 41 % | working |
 
 ## Running (5)
 
-- **000-0102-white-thin1** 11 of 14, pictures, since 17:10, mac-metal-ae13
-- **000-0102-white-thin3** 4 of 9, pictures, since 17:10, mac-metal-ae13
-- **000-0102-white-edge1** 5 of 12, pictures, since 17:10, mac-metal-ae13
-- **0102-camera-dive4** 8 of 30, pictures, since 17:10, mac-metal-ae13
-- **0102-power-strips3** 1 of 3, pictures, since 17:10, mac-metal-ae13
+- **000-0102-white-thin1** 13 of 14, pictures, since 17:10, mac-metal-ae13
+- **000-0102-white-thin3** 8 of 9, pictures, since 17:10, mac-metal-ae13
+- **000-0102-white-edge1** 8 of 12, pictures, since 17:10, mac-metal-ae13
+- **0102-camera-dive4** 14 of 30, pictures, since 17:10, mac-metal-ae13
+- **0102-power-strips3** 2 of 3, pictures, since 17:10, mac-metal-ae13
 
 ## Waiting (9), in order
 
@@ -29,10 +29,6 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-crater-meet2: 12 of 13 parts
-- 0102-smooth-bend1: 0 of 15 parts
-- 0102-crater-open1: 0 of 1 parts
-- 0102-veil-check5: 0 of 1 parts
 - 0102-veil-real6: 0 of 28 parts
 - 0102-strip-holes8: 0 of 19 parts
 - 0102-crater-meet3: 0 of 17 parts
