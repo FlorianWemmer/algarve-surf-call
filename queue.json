@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:56:25Z",
- "disk_free_gb": 197,
+ "updated": "2027-01-02T11:56:59Z",
+ "disk_free_gb": 196,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T11:56:25Z",
-   "free_gb": 197,
-   "gpu_now": 37,
-   "gpu_10min": 54,
+   "beat": "2027-01-02T11:56:59Z",
+   "free_gb": 196,
+   "gpu_now": 74,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "0102-crater-face",
    "since": "2027-01-02T11:51:33Z",
-   "stage": "checks",
+   "stage": "commit",
    "done": 8,
    "total": 8,
    "large": false,
@@ -38,7 +38,7 @@
    "id": "0102-wedge-judge-face",
    "since": "2027-01-02T11:54:26Z",
    "stage": "pictures",
-   "done": 81,
+   "done": 101,
    "total": 102,
    "large": true,
    "exclusive": false,
@@ -59,7 +59,7 @@
  "uploading": [
   {
    "id": "0102-lip-slab6",
-   "up": 2,
+   "up": 10,
    "parts": 12,
    "worker": "mac-metal-ae13"
   },
