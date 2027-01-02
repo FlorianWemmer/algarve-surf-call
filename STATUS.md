@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-02 18:31 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 18:32 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:31 | 152 GB | 63 %, 59 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:32 | 151 GB | 63 %, 56 % | working |
 
 ## Running (6)
 
 - **0102-camera-under11** 47 of 47, pictures, since 18:27, mac-metal-ae13
-- **0102-closeout-pair** 6 of 6, commit, since 18:27, mac-metal-ae13
 - **0102-smooth-cells5** checks, since 18:30, mac-metal-ae13
-- **0102-crater-preview** 6 of 12, pictures, since 18:30, mac-metal-ae13
-- **0102-lip-edge1** 0 of 15, pictures, since 18:30, mac-metal-ae13
-- **000-0102-strip-98** 0 of 5, pictures, since 18:30, mac-metal-ae13
+- **0102-crater-preview** 7 of 12, pictures, since 18:30, mac-metal-ae13
+- **0102-lip-edge1** 2 of 15, pictures, since 18:30, mac-metal-ae13
+- **000-0102-strip-98** 3 of 5, pictures, since 18:30, mac-metal-ae13
+- **000-0102-strip-100** 0 of 4, pictures, since 18:32, mac-metal-ae13
 
 ## Waiting (5), in order
 
@@ -128,6 +128,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-smooth-cells4: 0 of 30 parts
 - 0102-white-flick6: 0 of 22 parts
 - 0102-veil-top1: 0 of 1 parts
+- 0102-closeout-pair: 0 of 18 parts
 - c2-check: 0 of 1 parts
 - mac-metal-ae13 cannot send: git push: fatal: '/var/empty/uploads-held-size-quota' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the r
 
@@ -135,6 +136,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-closeout-pair | 01-02 18:32 | 4 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 18.2 s | not yet |
 | 000-0102-strip-96 | 01-02 18:30 | 3 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 15.3 s | not yet |
 | 0102-veil-top1 | 01-02 18:30 | 3 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 11.8 s | not yet |
 | 0102-white-flick6 | 01-02 18:30 | 3 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 21.5 s | not yet |
@@ -144,4 +146,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-white-check7 | 01-02 18:13 | 104 s | 2/2 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-next6 ok, gpu/0102-white-pair6 ok | not yet |
 | 0102-veil-real14 | 01-02 18:12 | 93 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 19.9 s | not yet |
 | 0102-veil-map6 | 01-02 18:12 | 78 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
-| 000-0102-strip-93 | 01-02 18:11 | 52 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.4 s | yes |
