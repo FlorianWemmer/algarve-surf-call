@@ -1788,15 +1788,17 @@ function waveMaps(T,renderer,uniforms,fine) {
     ${sweptShader}
     const int rows=${sweptRows(fine)}, edge=${Math.floor(sweptTip*sweptRows(fine))};
     vec2 placeAt(int c,int row){ return texelFetch(tracedPlaces,ivec2(c,row),0).xy; }
-    // Both lead ahead, a piece of the curve from row r on by step and the floor from row f on, so each is walked once. Where the piece
-    // first goes under the floor: height, place, its row, the floor's row. gap: how far it stood above before.
+    // A piece of the curve from row r on by step, over the floor from row f on. At its foot the lip curls back, and the floor's row goes
+    // back with it. Where the piece first goes under the floor: height, place, its row, the floor's row. gap: how far it stood above before.
     bool meets(int c,int r,int step_,int last_,int f,float least,out vec4 at,out float gap){
       vec2 a=placeAt(c,f), b=placeAt(c,f+1), last=vec2(0.);
       float above=-1.;
+      int first=f;
       gap=0.;
-      for(int i=0;i<2*rows;i++){
+      for(int i=0;i<3*rows;i++){
         vec2 p=placeAt(c,r);
         if(p.y>b.y && f<rows-2){ f++; a=b; b=placeAt(c,f+1); continue; }
+        if(p.y<a.y && f>first){ f--; b=a; a=placeAt(c,f); continue; }
         float over=p.y<a.y ? 1.e-3 : p.x-mix(a.x,b.x,clamp((p.y-a.y)/max(1.e-4,b.y-a.y),0.,1.));
         if(over<0. && above>=0. && gap>least){
           float t=above/(above-over);
