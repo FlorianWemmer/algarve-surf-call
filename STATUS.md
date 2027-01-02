@@ -5,15 +5,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:57 | 128 GB | 45 %, 53 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:57 | 128 GB | 78 %, 56 % | working |
 
-## Running (5)
+## Running (4)
 
 - **000-0-1-0050-field-rhythm2** 87 of 87 LARGE, pictures, since 00:48, mac-metal-ae13
-- **000-0-1-0052-foamlook-c4** 64 of 64 LARGE, shaders, since 00:50, mac-metal-ae13
 - **000-0-1-0041-rise-early** 4 of 28, pictures, since 00:55, mac-metal-ae13
-- **000-0053-aerial-foot** 13 of 120 LARGE, pictures, since 00:55, mac-metal-ae13
-- **000-0-1-0056-lip-clock** 0 of 40, pictures, since 00:56, mac-metal-ae13
+- **000-0053-aerial-foot** 19 of 120 LARGE, pictures, since 00:55, mac-metal-ae13
+- **000-0-1-0056-lip-clock** 5 of 40, pictures, since 00:56, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -27,6 +26,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0-1-0052-foamlook-c4 | 01-02 00:57 | 7 min | 64/64 ok, JOBS 6, adapter apple/metal-3, render mean 7.5 s | yes |
 | 000-0-0-005142-xl-aerial-lines-main | 01-02 00:55 | 3 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-1-0043-tube-slab | 01-02 00:55 | 6 min | 100/100 ok, JOBS 6, adapter apple/metal-3, render mean 5.9 s | yes |
 | 000-0-1-0048-foamlook-k | 01-02 00:55 | 17 min | 130/130 ok, JOBS 6, adapter apple/metal-3, render mean 6.0 s | yes |
@@ -36,4 +36,3 @@ All up.
 | 000-0045-aerial-split | 01-02 00:48 | 6 min | 49/49 ok, JOBS 6, adapter apple/metal-3, render mean 7.5 s | yes |
 | 000-0-0-004308-xl-sea-face-chop4 | 01-02 00:48 | 2 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 007dn-holes-proof | 01-02 00:47 | 7 min | 43/43 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
-| 000-2345-rise-f2 | 01-02 00:47 | 8 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 12.4 s | yes |

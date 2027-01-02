@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:57:12Z",
+ "updated": "2027-01-02T00:57:47Z",
  "disk_free_gb": 128,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:57:12Z",
+   "beat": "2027-01-02T00:57:47Z",
    "free_gb": 128,
-   "gpu_now": 45,
-   "gpu_10min": 53,
+   "gpu_now": 78,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
@@ -20,16 +20,6 @@
    "stage": "pictures",
    "done": 87,
    "total": 87,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-0052-foamlook-c4",
-   "since": "2027-01-02T00:50:06Z",
-   "stage": "shaders",
-   "done": 64,
-   "total": 64,
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,7 +38,7 @@
    "id": "000-0053-aerial-foot",
    "since": "2027-01-02T00:55:25Z",
    "stage": "pictures",
-   "done": 13,
+   "done": 19,
    "total": 120,
    "large": true,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "000-0-1-0056-lip-clock",
    "since": "2027-01-02T00:56:42Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 40,
    "large": false,
    "exclusive": false,
@@ -68,6 +58,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T00:57:32Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 447,
+   "ok": 64,
+   "total": 64,
+   "result": "64/64 ok, JOBS 6, adapter apple/metal-3, render mean 7.5 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": true,
+   "commit": "f424ec2e8095b1855492de87c1ab1012dd6924e9",
+   "id": "000-0-1-0052-foamlook-c4"
+  },
   {
    "at": "2027-01-02T00:55:47Z",
    "worker": "mac-metal-ae13",
@@ -574,19 +577,6 @@
    "uploaded": true,
    "commit": "b4c0cb3931519d930863bba80fedc65bd30736d1",
    "id": "000-2226-grey-meas"
-  },
-  {
-   "at": "2027-01-02T00:11:25Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 64,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "4a0044844bc77c10a4bb6f616671cb3733dbb077",
-   "id": "000-0-0-000925-xl-reform"
   }
  ]
 }
