@@ -1,55 +1,25 @@
 {
- "updated": "2027-01-02T13:41:12Z",
- "disk_free_gb": 206,
+ "updated": "2027-01-02T13:41:47Z",
+ "disk_free_gb": 211,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:32:27Z",
-   "beat": "2027-01-02T13:41:12Z",
-   "free_gb": 206,
-   "gpu_now": 43,
-   "gpu_10min": 33,
+   "beat": "2027-01-02T13:41:47Z",
+   "free_gb": 211,
+   "gpu_now": 0,
+   "gpu_10min": 32,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-wedge-one-now-fp",
-   "since": "2027-01-02T13:39:25Z",
-   "stage": "commit",
-   "done": 17,
-   "total": 17,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-one-white1",
-   "since": "2027-01-02T13:40:35Z",
+   "id": "0102-wedge-one-now-r",
+   "since": "2027-01-02T13:41:41Z",
    "stage": "pictures",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0102-strip-8",
-   "since": "2027-01-02T13:40:42Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 7,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-shade-e4",
-   "since": "2027-01-02T13:40:51Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 5,
+   "done": 1,
+   "total": 3,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -59,8 +29,14 @@
  "uploading": [
   {
    "id": "000-0102-strip-film2",
-   "up": 0,
+   "up": 6,
    "parts": 23,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-8",
+   "up": 0,
+   "parts": 1,
    "worker": "mac-metal-ae13"
   },
   {
@@ -382,6 +358,24 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-wedge-one-now-fp",
+   "up": 0,
+   "parts": 93,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-one-white1",
+   "up": 0,
+   "parts": 13,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-shade-e4",
+   "up": 0,
+   "parts": 3,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -389,6 +383,54 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:41:38Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 63,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s",
+   "failed": null,
+   "parts": 13,
+   "uploaded": false,
+   "id": "0102-one-white1"
+  },
+  {
+   "at": "2027-01-02T13:41:36Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 45,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "0102-shade-e4"
+  },
+  {
+   "at": "2027-01-02T13:41:35Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 53,
+   "ok": 7,
+   "total": 7,
+   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0102-strip-8"
+  },
+  {
+   "at": "2027-01-02T13:41:24Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 119,
+   "ok": 17,
+   "total": 17,
+   "result": "17/17 ok, JOBS 5, adapter apple/metal-3, render mean 12.4 s",
+   "failed": null,
+   "parts": 93,
+   "uploaded": false,
+   "id": "0102-wedge-one-now-fp"
+  },
   {
    "at": "2027-01-02T13:40:24Z",
    "worker": "mac-metal-ae13",
@@ -824,54 +866,6 @@
    "parts": 3,
    "uploaded": false,
    "id": "0102-veil-t4"
-  },
-  {
-   "at": "2027-01-02T13:28:45Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 91,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 16.7 s",
-   "failed": null,
-   "parts": 25,
-   "uploaded": false,
-   "id": "0102-foam-slow1"
-  },
-  {
-   "at": "2027-01-02T13:28:26Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 72,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": false,
-   "id": "0102-sealight-q9"
-  },
-  {
-   "at": "2027-01-02T13:28:08Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 54,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": false,
-   "id": "0102-sealight-q10"
-  },
-  {
-   "at": "2027-01-02T13:27:14Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 76,
-   "ok": 41,
-   "total": 41,
-   "result": "41/41 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s",
-   "failed": null,
-   "parts": 28,
-   "uploaded": false,
-   "id": "0102-shade-c1"
   }
  ]
 }
