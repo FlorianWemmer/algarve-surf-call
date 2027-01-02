@@ -1,28 +1,29 @@
 # Render farm
 
-Written 2027-01-02 13:36 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:37 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:36 | 213 GB | 59 %, 26 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:37 | 213 GB | 58 %, 27 % | working |
 
 ## Running (6)
 
 - **0102-crater-close** 16 of 16, commit, since 13:32, mac-metal-ae13
 - **000-0102-strip-film1** 5 of 5, commit, since 13:35, mac-metal-ae13
-- **0102-sealight-water-judge** 1 of 4, pictures, since 13:35, mac-metal-ae13
-- **0102-veil-t6** 5 of 38, pictures, since 13:35, mac-metal-ae13
-- **0102-crater-close2** 6 of 8, pictures, since 13:35, mac-metal-ae13
-- **0102-striplip-3** 2 of 6, pictures, since 13:35, mac-metal-ae13
+- **0102-sealight-water-judge** 4 of 4, pictures, since 13:35, mac-metal-ae13
+- **0102-veil-t6** 12 of 38, pictures, since 13:35, mac-metal-ae13
+- **0102-crater-close2** 8 of 8, pictures, since 13:35, mac-metal-ae13
+- **0102-striplip-3** 6 of 6, pictures, since 13:35, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (2), in order
 
-1. c2-check: check
+1. 0102-shade-e2: other
+2. c2-check: check
 
 ## Pictures going up
 
-- 0102-wedge-one-main-fp: 43 of 96 parts
+- 0102-wedge-one-main-fp: 56 of 96 parts
 - 0102-foam-through-check2: 0 of 1 parts
 - 0102-foam-through-gate2: 0 of 8 parts
 - 0102-wedge-one-today-fp: 0 of 95 parts
