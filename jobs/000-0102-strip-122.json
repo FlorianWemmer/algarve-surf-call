@@ -1,0 +1,65 @@
+{
+ "note": "Strip: throw times along the crest where a lip ends",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tg",
+   "build": "origin/gpu/0102-one-strip-gapw",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "build": "origin/gpu/0102-one-strip-gapw",
+   "hide": "riders,people",
+   "film": {
+    "frames": 4,
+    "step": 33.333,
+    "keep": true
+   },
+   "name": "zavial",
+   "route": "zavial-point?h=15&life=1&eye=side&cols=1&from=12&to=30",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "film/zavial.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "build": "origin/gpu/0102-one-strip-gapw",
+   "hide": "riders,people",
+   "film": {
+    "frames": 4,
+    "step": 33.333,
+    "keep": true
+   },
+   "name": "carra",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side&cols=1&from=28&to=48",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "film/carra.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "build": "origin/gpu/0102-one-strip-gapw",
+   "hide": "riders,people",
+   "film": {
+    "frames": 4,
+    "step": 33.333,
+    "keep": true
+   },
+   "name": "arri",
+   "route": "arrifana?h=16&life=1&hold=80,1,32&eye=side&cols=1&from=24&to=42",
+   "clock": "2026-12-31T16:00",
+   "at": 0.7,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "film/arri.png"
+  }
+ ]
+}
