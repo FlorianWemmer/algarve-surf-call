@@ -1,0 +1,77 @@
+{
+ "note": "Strip: which input gives a colour without a value",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t-sky",
+   "build": "origin/gpu/0102-one-strip-dots-sky",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t-both",
+   "build": "origin/gpu/0102-one-strip-dots-both",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t-norm",
+   "build": "origin/gpu/0102-one-strip-dots-norm",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.74,
+   "film": {
+    "frames": 10,
+    "step": 80,
+    "keep": true
+   },
+   "name": "sky",
+   "build": "origin/gpu/0102-one-strip-dots-sky",
+   "out": "film/sky.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.74,
+   "film": {
+    "frames": 10,
+    "step": 80,
+    "keep": true
+   },
+   "name": "both",
+   "build": "origin/gpu/0102-one-strip-dots-both",
+   "out": "film/both.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.74,
+   "film": {
+    "frames": 10,
+    "step": 80,
+    "keep": true
+   },
+   "name": "norm",
+   "build": "origin/gpu/0102-one-strip-dots-norm",
+   "out": "film/norm.png"
+  }
+ ]
+}
