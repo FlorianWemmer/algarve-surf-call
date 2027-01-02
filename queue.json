@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T22:04:55Z",
+ "updated": "2027-01-02T22:05:30Z",
  "disk_free_gb": 154,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:04:55Z",
+   "beat": "2027-01-02T22:05:30Z",
    "free_gb": 154,
-   "gpu_now": 98,
-   "gpu_10min": 37,
+   "gpu_now": 0,
+   "gpu_10min": 38,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-veil-check23",
-   "since": "2027-01-02T22:00:04Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-veil-limit3",
    "since": "2027-01-02T22:00:04Z",
@@ -48,7 +38,7 @@
    "id": "0102-camera-trial5",
    "since": "2027-01-02T22:00:13Z",
    "stage": "pictures",
-   "done": 13,
+   "done": 19,
    "total": 25,
    "large": false,
    "exclusive": false,
@@ -63,20 +53,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-strip-143",
+   "since": "2027-01-02T22:05:15Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-strip-143",
-   "kind": "pictures",
-   "total": 7,
-   "pictures": 5,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-body-reel1",
    "kind": "pictures",
@@ -91,6 +80,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T22:05:15Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 310,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crestfix ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "0ab0890f4308282e67e8e77ea705ea74d7e6e220",
+   "id": "0102-veil-check23"
+  },
   {
    "at": "2027-01-02T22:00:26Z",
    "worker": "mac-metal-ae13",
@@ -631,20 +633,6 @@
    "here": true,
    "commit": "41946861a2fc1a0b4544f3ff4fa2fb51aa1a8f87",
    "id": "0102-closeout-clock"
-  },
-  {
-   "at": "2027-01-02T21:22:27Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 237,
-   "ok": 7,
-   "total": 7,
-   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 10.0 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "2ec7b6787360d503b4fc7c1b752396956d17f050",
-   "id": "0102-crater-rim7"
   }
  ]
 }
