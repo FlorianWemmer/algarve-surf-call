@@ -2,25 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:08:43Z",
+ "beat": "2027-01-02T18:09:24Z",
  "free_gb": 156,
- "gpu_now": 13,
+ "gpu_now": 33,
  "gpu_10min": 30,
  "hold": null,
  "running": [
   {
-   "id": "0102-white-heap8",
-   "since": "2027-01-02T18:05:15Z",
-   "stage": "commit",
-   "done": 11,
-   "total": 11,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-veil-last12",
    "since": "2027-01-02T18:07:05Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 8,
    "total": 8,
    "large": false,
@@ -30,7 +21,7 @@
    "id": "0102-smooth-cells3",
    "since": "2027-01-02T18:07:54Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 22,
    "total": 22,
    "large": false,
    "exclusive": false
@@ -38,8 +29,8 @@
   {
    "id": "0102-veil-num14",
    "since": "2027-01-02T18:08:00Z",
-   "stage": "pictures",
-   "done": 13,
+   "stage": "shaders",
+   "done": 17,
    "total": 17,
    "large": false,
    "exclusive": false
@@ -48,21 +39,25 @@
    "id": "0102-white-heap10",
    "since": "2027-01-02T18:08:28Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 8,
    "total": 13,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-91",
+   "since": "2027-01-02T18:09:16Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-89",
-   "up": 0,
-   "parts": 4
-  },
-  {
    "id": "0102-white-flicker3",
-   "up": 30,
+   "up": 47,
    "parts": 64
   },
   {
@@ -534,6 +529,11 @@
    "id": "0102-lip-streaks3",
    "up": 0,
    "parts": 2
+  },
+  {
+   "id": "0102-white-heap8",
+   "up": 0,
+   "parts": 23
   },
   {
    "id": "0102-crater-tip4",
