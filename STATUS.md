@@ -5,20 +5,20 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:26 | 140 GB | 81 %, 67 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:26 | 139 GB | 31 %, 65 % | working |
 
 ## Running (6)
 
 - **000-2236-cinema-barrels-m2235** 12 of 12, pictures, since 00:08, mac-metal-ae13
 - **000-0-1-0018-early-g** 78 of 78 LARGE, commit, since 00:17, mac-metal-ae13
-- **000-0-1-0022-foamlook-t37diag** 9 of 9, pictures, since 00:22, mac-metal-ae13
-- **000-0-1-0003-tube-slabdbg2** 2 of 2, commit, since 00:24, mac-metal-ae13
-- **000-0-1-0025-field-rhythm** 50 of 78 LARGE, pictures, since 00:24, mac-metal-ae13
+- **000-0-1-0022-foamlook-t37diag** 9 of 9, shaders, since 00:22, mac-metal-ae13
+- **000-0-1-0025-field-rhythm** 78 of 78 LARGE, pictures, since 00:24, mac-metal-ae13
 - **000-0-1-0025-lip-state** 0 of 4, pictures, since 00:25, mac-metal-ae13
+- **000-0010-rise-main-gate** 3 of 61, pictures, since 00:26, mac-metal-ae13
 
 ## Waiting (10), in order
 
-1. 000-0010-rise-main-gate: 60 pictures
+1. 000-0-0-002620-xl-reform-zm: other
 2. 000-0026-aerial-ship: 84 pictures LARGE
 3. 000-2237-cinema-film-m2235: 21 pictures
 4. 000-2310-barrel-ref-fine: other
@@ -37,6 +37,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0-1-0003-tube-slabdbg2 | 01-02 00:26 | 2 min | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 21.4 s | yes |
 | 000-0-1-0020-lip-hang-early | 01-02 00:25 | 5 min | 14/14 ok, JOBS 6, adapter apple/metal-3, render mean 7.2 s | yes |
 | 000-2227-foamlook-8 | 01-02 00:24 | 16 min | 135/135 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s | yes |
 | 000-0-2300-shoulder-cuts2 | 01-02 00:23 | 20 min | run.js rc=1 (results.json written; see logs/) | yes |
@@ -46,4 +47,3 @@ All up.
 | 000-0-1-0010-sand4 | 01-02 00:17 | 5 min | 14/14 ok, JOBS 6, adapter apple/metal-3, render mean 3.0 s | yes |
 | 000-0-1-0015-ride-films-hold | 01-02 00:16 | 109 s | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 19.6 s | yes |
 | 000-2226-grey-meas | 01-02 00:15 | 9 min | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 3.1 s | yes |
-| 000-0-0-000925-xl-reform | 01-02 00:11 | 64 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
