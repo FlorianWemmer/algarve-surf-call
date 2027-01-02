@@ -1,0 +1,7 @@
+quick_compile: side by side
+8ac23e9d83165     15.0 s   244 MB  ok, kept from 2027-01-02T20:07Z
+18793758f818f5    23.6 s   256 MB  ok, kept from 2027-01-02T20:08Z
+fca101294958a     13.1 s   242 MB  ok, kept from 2027-01-02T20:08Z
+60885de630248      5.3 s   258 MB  ok, kept from 2027-01-02T20:08Z
+1866fabd92010e    95.3 s   291 MB  ok
+All 5 programs compile within 375 MB

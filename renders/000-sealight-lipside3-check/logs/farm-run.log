@@ -1,0 +1,4 @@
+[20:13:25] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-sealight-lipside3-check
+[20:13:25] start shaders-origin-gpu-0102-sealight-lipside3 (translate 45ad318a955d)
+[20:13:50] done shaders-origin-gpu-0102-sealight-lipside3 23.8s (1/1) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:13:50] 1 of 1 ok in 26 s: /Users/flo/surf-gpu-work/out/000-sealight-lipside3-check/results.json
