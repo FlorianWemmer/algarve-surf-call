@@ -1,0 +1,10 @@
+{
+ "note": "Veil: check of the crest fix on next7 ec833fd4",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-veil-crestfix",
+   "name": "check-veil-crestfix"
+  }
+ ]
+}
