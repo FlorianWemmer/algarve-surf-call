@@ -272,7 +272,7 @@ const GAIN=.5;
 
 // Where the white of a front ends along the crest, it ends aslant and torn: at one height it reaches over times the face further than at
 // the other. torn: by how much of that it varies.
-export const whiteClimb={over:.65,torn:.6};
+export const whiteClimb={over:0,torn:0};
 
 // 0 where water that wells up clears the lace, 1 in the threads between, which lie along the way the bore ran.
 const OPENING=`
