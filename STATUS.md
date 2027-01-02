@@ -5,23 +5,24 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:37 | 108 GB | 35 %, 41 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:37 | 109 GB | 35 %, 38 % | working |
 
 ## Running (6)
 
 - **0102-wedge-films** 43 of 43, pictures, since 10:24, mac-metal-ae13
-- **0102-wedge-labs2** 41 of 51, pictures, since 10:28, mac-metal-ae13
-- **0102-sealight-diag1** 44 of 103 LARGE, pictures, since 10:28, mac-metal-ae13
-- **0102-foam-try1** 100 of 100 LARGE, shaders, since 10:29, mac-metal-ae13
+- **0102-wedge-labs2** 47 of 51, pictures, since 10:28, mac-metal-ae13
+- **0102-sealight-diag1** 52 of 103 LARGE, pictures, since 10:28, mac-metal-ae13
+- **0102-foam-try1** 100 of 100 LARGE, commit, since 10:29, mac-metal-ae13
 - **0102-tools-films** 3 of 3, pictures, since 10:30, mac-metal-ae13
 - **0102-closeout-base-film** 3 of 3, pictures, since 10:34, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (5), in order
 
 1. 0102-closeout-wavecheck-base: wavecheck
 2. 0102-crater-film: 4 pictures
 3. 0102-lip-base-ats: other
 4. 0102-lip-zoom: 18 pictures
+5. 0102-sealight-diag2: 78 pictures LARGE
 
 ## Pictures going up
 
