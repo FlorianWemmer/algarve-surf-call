@@ -1,45 +1,47 @@
 # Render farm
 
-Written 2027-01-02 00:09 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:10 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:09 | 146 GB | 33 %, 50 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:10 | 146 GB | 73 %, 52 % | working |
 
 ## Running (6)
 
-- **000-0-2300-shoulder-cuts2** 10 of 31, pictures, since 00:03, mac-metal-ae13
-- **000-2221-lcol-g** 31 of 94 LARGE, pictures, since 00:05, mac-metal-ae13
-- **000-2226-grey-meas** 0 of 30, pictures, since 00:05, mac-metal-ae13
+- **000-0-2300-shoulder-cuts2** 16 of 31, pictures, since 00:03, mac-metal-ae13
+- **000-2221-lcol-g** 38 of 94 LARGE, pictures, since 00:05, mac-metal-ae13
+- **000-2226-grey-meas** 2 of 30, pictures, since 00:05, mac-metal-ae13
 - **000-0-1-0001-tube-underdbg** 5 of 6, pictures, since 00:07, mac-metal-ae13
 - **000-2227-foamlook-8** 3 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
 - **000-2236-cinema-barrels-m2235** 0 of 12, pictures, since 00:08, mac-metal-ae13
 
-## Waiting (11), in order
+## Waiting (13), in order
 
-1. 000-2237-cinema-film-m2235: 21 pictures
-2. 000-2310-barrel-ref-fine: other
-3. 000-2325-aerial-v2-film: 12 pictures
-4. 000-2327-lcol-shoulder: 54 pictures
-5. 000-2331-aerial-refs: 16 pictures
-6. 000-2335-peel-sections-gate: 64 pictures LARGE
-7. 000-2338-aerial-v2-gate: 90 pictures LARGE
-8. 000-2338-shoulder-rx-film: 1 pictures
-9. 000-2345-rise-f2: 18 pictures
-10. 007dn-holes-proof: 42 pictures
-11. 009-2217-shoulder-ids: 83 pictures LARGE
+1. 000-0-0-000925-xl-reform: other
+2. 000-0010-sand4: 13 pictures
+3. 000-2237-cinema-film-m2235: 21 pictures
+4. 000-2310-barrel-ref-fine: other
+5. 000-2325-aerial-v2-film: 12 pictures
+6. 000-2327-lcol-shoulder: 54 pictures
+7. 000-2331-aerial-refs: 16 pictures
+8. 000-2335-peel-sections-gate: 64 pictures LARGE
+9. 000-2338-aerial-v2-gate: 90 pictures LARGE
+10. 000-2338-shoulder-rx-film: 1 pictures
+11. 000-2345-rise-f2: 18 pictures
+12. 007dn-holes-proof: 42 pictures
+13. 009-2217-shoulder-ids: 83 pictures LARGE
 
 ## Pictures going up
 
-- 000-0-1-2355-early-approach: 22 of 48 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 000-0005-barrel-ref-main00 | 01-02 00:08 | 4 min | 20/20 ok, JOBS 6, adapter apple/metal-3, render mean 14.7 s | yes |
-| 000-0-1-2355-early-approach | 01-02 00:08 | 9 min | run.js rc=1 (results.json written; see logs/) | not yet |
+| 000-0-1-2355-early-approach | 01-02 00:08 | 9 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 000-0-1-2358-early-gather | 01-02 00:07 | 5 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 000-0-1-0005-lip-arc2 | 01-02 00:05 | 2 min | 41/41 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | yes |
 | 000-0-1-2350-shoulder-rise | 01-02 00:05 | 11 min | 42/42 ok, JOBS 6, adapter apple/metal-3, render mean 10.1 s | yes |
