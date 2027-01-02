@@ -1,0 +1,28 @@
+{
+ "note": "Crater: no fold ahead of a set's first wave; its farm check",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "f-zavial-front",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": -0.6,
+   "out": "f-zavial-front.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-one-body-next4",
+   "name": "check-next4"
+  }
+ ]
+}
