@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T01:01:50Z",
+ "beat": "2027-01-02T01:02:22Z",
  "free_gb": 126,
- "gpu_now": 85,
+ "gpu_now": 87,
  "gpu_10min": 53,
  "hold": null,
  "running": [
@@ -30,18 +30,12 @@
    "id": "000-0053-aerial-foot",
    "since": "2027-01-02T00:55:25Z",
    "stage": "pictures",
-   "done": 36,
+   "done": 49,
    "total": 120,
    "large": true,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-0-1-0056-lip-clock",
-   "up": 7,
-   "parts": 24
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
