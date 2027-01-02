@@ -19,7 +19,7 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,
   breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,
   tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestFade,crestSeedOf,setShader,barField,breakPlan,barsAt,barFocus,peelDrive,peelWait,peelRow,ownLine,crestHigh,
-  bars,barSure,barTexels,barWaves,barUnevenDrawn,barOrigin,throwOdds,throwLaw,heightPush,bedPush,hourPush,luckPush,landsAt,lipEdge,strengthOf,strengthAt,throwLong,throwLeast,wholeThrow,waitedThrow,waitSlope,waitCells,throwOuter,lipCarry,throwEven,throwsWith,bedSlope,bedTable,bedAt,wavePush,plungeTable,plungeRows,
+  bars,barSure,barTexels,barWaves,barUnevenDrawn,barOrigin,throwOdds,throwLaw,heightPush,bedPush,hourPush,luckPush,landsAt,lipEdge,strengthOf,strengthAt,throwLong,throwLeast,throwCompany,companyCells,wholeThrow,waitedThrow,waitSlope,waitCells,throwOuter,lipCarry,throwEven,throwsWith,bedSlope,bedTable,bedAt,wavePush,plungeTable,plungeRows,
   plungeAt,throwsAt,waveDraw,lipSpan,lipDrop,lipTime,plungeWaves,lipAge,crestPlan,
   crestPlanAt,planRange,refractionLag,planStep,lipThrow,sweptRows,sweptTip,sweptClose,sweptAt,seaLanes,laneKnots,rowReach,rowMiddle,surfRows,throwFirst,peelSlope,peelAside,peelAsides}=page;
 
@@ -1650,26 +1650,35 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   // No stretch of lip and no gap in one is shorter than throwLong faces, whatever the columns decide for themselves, and a lip gets weaker toward
   // its ends. Water that does not break starts nothing, and nowhere along the crest does the throw jump in time. The pass in waveMaps() does the same
   {
-    const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8'), later=.5*peelSlope, numbers={throwLong,throwCells:513,throwHalf:128,lipEdge,lipCarry,peelSlope,throwOuter,waitSlope,waitCells};
+    const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8'), later=.5*peelSlope, numbers={throwLong,throwCompany,companyCells,throwCells:513,throwHalf:128,lipEdge,lipCarry,peelSlope,throwOuter,waitSlope,waitCells};
     const pass=start=>{ const from=ocean.indexOf(start); return ocean.slice(from,ocean.indexOf('`}));',from)).replace(/\$\{((?:[^{}]|\{[^}]*\})*)\}/g,(_,v)=>new Function(...Object.keys(numbers),'return '+v)(...Object.values(numbers))).replace(/(\d)\.(?!\d)/g,'$1')
-      .replace(/texelFetch\(throwsEach,ivec2\((.*),cell\.y\),0\)/,'row($1)').replace(/texelFetch\(throwsAlone,(\w+)\+ivec2\(0,3\),0\)/g,'low($1.x)').replace(/texelFetch\(throwsAlone,(\w+),0\)/g,'row($1.x)').replace('void main()','function main(cell)').replace(/ivec2 cell=[^;]*;/,'').replace(/ivec2\((.*),cell\.y\)/,'{x:$1}').replace(/return vec2\(last,first\)/,'return {x:last,y:first}')
-      .replace(/gl_FragColor=vec4\((.*)\);/,'return [$1];').replace('here.yzw','here.y,here.z,here.w').replace(/\b(?:float|int)\(([\w.-]+)\)/g,'($1)').replace(/(?:bool|float|vec2|vec4) (\w+)\(([^)]*)\)\{/g,(_,name,args)=>`function ${name}(${args.replace(/\w+ (\w+)/g,'$1')}){`).replace(/\b(?:float|vec2|vec4|ivec2|int) (?=[a-zA-Z]+=)/g,'let '); };
+      .replace(/texelFetch\(throwsEach,ivec2\((.*),cell\.y\),0\)/,'row($1)').replace(/texelFetch\(throwsAlone,(\w+)\+ivec2\(0,3\),0\)/g,'low($1.x)').replace(/texelFetch\(throwsAlone,(\w+),0\)/g,'row($1.x)').replace('void main()','function main(cell)').replace(/ivec2 cell=[^;]*;/,'').replace(/ivec2\((.*),cell\.y\)/,'{x:$1}').replace(/return vec3\(last,first,high\)/,'return {x:last,y:first,z:high}')
+      .replace(/gl_FragColor=vec4\((.*)\);/,'return [$1];').replace('here.yzw','here.y,here.z,here.w').replace(/\b(?:float|int)\(([\w.-]+)\)/g,'($1)').replace(/(?:bool|float|vec3|vec4) (\w+)\(([^)]*)\)\{/g,(_,name,args)=>`function ${name}(${args.replace(/\w+ (\w+)/g,'$1')}){`).replace(/\b(?:float|vec3|vec4|ivec2|int) (?=[a-zA-Z]+=)/g,'let '); };
     const library='const {floor,abs,min,max}=Math, mix=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>min(b,max(a,v)), fract=v=>v-floor(v), smoothstep=(a,b,v)=>{ const t=clamp((v-a)/(b-a),0,1); return t*t*(3-2*t); };';
     const stretch=pass('    vec4 each(ivec2 cell'), wait=pass('    void main(){\n      ivec2 cell=ivec2(gl_FragCoord.xy);\n      vec4 here=texelFetch(throwsAlone');
     const run=(row,face)=>new Function('row','face','later','carry',library+stretch+';return main')(row,face,later,lipCarry), waits=(row,low,incidence)=>new Function('row','low','incidence',library+wait+';return main')(row,low,incidence);
-    let seed=7, beside=0; const draw=()=>(seed=(16807*seed)%2147483647)/2147483647;
+    let seed=7, beside=0, alone=0, between=0; const draw=()=>(seed=(16807*seed)%2147483647)/2147483647;
     for (const face of [1.1,2,3.3,5,9]) for (let round=0;round<12;round++) {
       const least=throwLeast(face), row=[], P=.45+.55*draw(); let on=0, when=5, way=1;
       for (let i=0;i<513;i++) {
         if (draw()<[.5,.15,.03][round%3]) on=[1,0,-1][Math.floor(3*draw())];
         if (draw()<.05 || when<-6 || when>24) way=when<-6 ? 1 : when>24 ? -1 : -way;
-        when+=way*later*draw(); row.push([when,i<46 || i>465 ? 0 : on,1,on>0 ? P : .3]);
+        when+=way*later*draw(); row.push([when,i<46 || i>465 ? 0 : on,1+.2*Math.sin(.05*i),on>0 ? P : .3]);
       }
-      const at=i=>row[Math.min(512,Math.max(0,i))], now=row.map((_,c)=>wholeThrow(i=>at(c+i),least)), main=run(i=>({x:at(i)[0],y:at(i)[1],z:1,w:2+.9*at(i)[3]}),face);
+      const at=i=>row[Math.min(512,Math.max(0,i))], now=row.map((_,c)=>wholeThrow(i=>at(c+i),least,0)), main=run(i=>({x:at(i)[0],y:at(i)[1],z:at(i)[2],w:2+.9*at(i)[3]}),face), wide=2*face;
       for (let c=1,since=0,first=true;c<513;c++) if (now[c][1]!==now[c-1][1]) { assert.ok(first || c-since>=least,`${now[c-1][1] ? 'a lip' : 'a gap'} of ${c-since} cells at face ${face}`); since=c; first=false; }
       for (let c=0;c<513;c++) {
-        const [when,lip,,strong]=now[c], drawn=main({x:c,y:0});
-        near(drawn[0],when,1e-4); near(drawn[1],lip,1e-9); near((drawn[3]-2)/.9,strong,1e-9);
+        const [when,lip,,strong]=now[c], drawn=main({x:c,y:0}), kept=wholeThrow(i=>at(c+i),least,wide);
+        near(drawn[0],kept[0],1e-4); near(drawn[1],kept[1],1e-5); near((drawn[3]-2)/.9,kept[3],1e-5);
+        // Who throws by itself on a short stretch crumbles, at the moment it would have thrown
+        near(kept[0],when,1e-9);
+        if (lip) {
+          let a=c, b=c; while (now[a-1][1]) a--; while (now[b+1][1]) b++;
+          const long=(b-a+1)/wide/Math.max(...row.slice(a,b+1).map(r=>r[2])), share=Math.min(1,Math.max(0,(long-throwCompany[0])/(throwCompany[1]-throwCompany[0])));
+          // (the tallest may stand in a short gap, which has no lip of its own)
+          if (Math.abs(kept[1]-share*share*(3-2*share))>.06) assert.fail(`a stretch of ${long.toFixed(2)} wave heights throws ${kept[1].toFixed(2)}`);
+          if (!kept[1]) { alone++; assert.ok(kept[3]<=lipEdge[0]+1e-9); } else if (kept[1]<1) between++; else near(kept[3],strong,1e-9);
+        } else assert.ok(!kept[1] && Math.abs(kept[3]-strong)<1e-9);
         assert.ok(when>=at(c)[0]-1e-9,'no column comes earlier than the peel');
         if (c) assert.ok(Math.abs(when-now[c-1][0])<=later+1e-9,`the throw jumps by ${Math.abs(when-now[c-1][0]).toFixed(2)} m from one cell to the next`);
         if (!lip) assert.ok(strong<=lipEdge[0]);
@@ -1680,7 +1689,7 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
         if (lip && Array.from({length:2*least+1},(_,i)=>now[c+i-least]?.[1]).every(v=>v===1)) { near(strong,Math.max(lipEdge[1],at(c)[3]),1e-9); near(when,at(c)[0],1e-9); }
       }
     }
-    assert.ok(beside>50);
+    assert.ok(beside>50 && alone>500 && between>50,`${beside} ${alone} ${between}`);
     // Nobody throws long before a neighbour, whatever bank, bend and the swell's angle do: the early one waits, and only as long as it must
     let held=0;
     for (const slant of [0,.4,-.5]) for (let round=0;round<9;round++) {
