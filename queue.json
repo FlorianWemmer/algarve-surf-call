@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T15:56:26Z",
+ "updated": "2027-01-02T15:56:59Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:56:26Z",
+   "beat": "2027-01-02T15:56:59Z",
    "free_gb": 167,
-   "gpu_now": 0,
+   "gpu_now": 57,
    "gpu_10min": 36,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-smooth-next1",
    "since": "2027-01-02T15:54:13Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 11,
    "total": 25,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-sealight-cut-gate",
    "since": "2027-01-02T15:54:30Z",
    "stage": "pictures",
-   "done": 47,
+   "done": 55,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -37,7 +37,7 @@
   {
    "id": "000-0102-white-film7",
    "since": "2027-01-02T15:55:33Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 10,
    "total": 10,
    "large": false,
@@ -58,14 +58,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "000-0102-strip-44",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-shade-film2",
-   "up": 45,
+   "up": 54,
    "parts": 58,
    "worker": "mac-metal-ae13"
   },
@@ -638,7 +632,8 @@
    "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "2e3f8456b62a4921beed51aa9065897369d7eebd",
    "id": "000-0102-strip-44"
   },
   {

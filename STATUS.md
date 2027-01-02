@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:56 | 167 GB | 0 %, 36 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:56 | 167 GB | 57 %, 36 % | working |
 
 ## Running (4)
 
-- **0102-smooth-next1** 10 of 25, pictures, since 15:54, mac-metal-ae13
-- **0102-sealight-cut-gate** 47 of 61, pictures, since 15:54, mac-metal-ae13
-- **000-0102-white-film7** 10 of 10, pictures, since 15:55, mac-metal-ae13
+- **0102-smooth-next1** 11 of 25, pictures, since 15:54, mac-metal-ae13
+- **0102-sealight-cut-gate** 55 of 61, pictures, since 15:54, mac-metal-ae13
+- **000-0102-white-film7** 10 of 10, commit, since 15:55, mac-metal-ae13
 - **000-0102-white-gate8** 0 of 37, pictures, since 15:56, mac-metal-ae13
 
 ## Waiting (0), in order
@@ -20,8 +20,7 @@ Nothing.
 
 ## Pictures going up
 
-- 000-0102-strip-44: 0 of 1 parts
-- 0102-shade-film2: 45 of 58 parts
+- 0102-shade-film2: 54 of 58 parts
 - 0102-strip-holes3: 0 of 9 parts
 - 0102-striplip-14: 0 of 14 parts
 - 0102-veil-calm4: 0 of 4 parts
@@ -120,7 +119,7 @@ Nothing.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0102-strip-44 | 01-02 15:56 | 71 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s | not yet |
+| 000-0102-strip-44 | 01-02 15:56 | 71 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s | yes |
 | 0102-sealight-blink2 | 01-02 15:55 | 67 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.8 s | not yet |
 | 0102-sealight-face-gate2 | 01-02 15:53 | 103 s | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.1 s; check: gpu/0102-sealight-face ok | not yet |
 | 000-0102-strip-43 | 01-02 15:53 | 51 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | yes |
