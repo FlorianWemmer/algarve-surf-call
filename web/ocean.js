@@ -2525,9 +2525,14 @@ vec4 alongCrest(vec2 at,float rate){
   // White water that the lip throws up where it lands, in five thin pieces on the breaking wave's columns: a layer on the water across
   // the landing line, a little up the lip's front (row 0) and ahead to wherever its front is (last row), three sheets that stand
   // on the line, free and torn at the top, and the floor of the tube, white from the line inwards. Each is 0 thick at its edges. Size over time follows a computed landing, in D and sqrt(D/g).
-  // Where lip and water meet, seen from outside: s on the lip and on the water. The lip's edge itself dives under.
   const onSwept=`
-      const float lipMeets=.365, waterMeets=.82;
+      uniform highp sampler2D metPlaces;
+      // Where lip and water meet, seen from outside, where acrossAt() stands: s on the lip and on the water. The lip's edge dives under.
+      vec2 meets(){
+        vec3 sum=vec3(0.);
+        for(int k=0;k<4;k++){ vec4 m=texelFetch(metPlaces,ivec2(firstAcross+k,1),0); sum+=max(0.,weightAcross[k])*step(1.e-3,m.z)*vec3(m.xy,1.); }
+        return sum.z>1.e-4 ? sum.xy/sum.z : vec2(.363,.81);
+      }
       // Place on the swept surface at s, where acrossAt() stands, and how it runs on along the curve.
       vec4 onSwept(float s,int onwards){
         int R=textureSize(sweptPlaces,0).y/2;
@@ -2571,7 +2576,7 @@ vec4 alongCrest(vec2 at,float rate){
         body=0.;
         foot=0.;
         vec3 lane=laneAt(position.x);
-        float wide=max(.05,lane.y*${(2/(rows>30 ? seaGrids.fine : seaGrids.phone)[0][0]).toFixed(7)}), sheet=position.z, way=0., nearer=.35, found=waterMeets;
+        float wide=max(.05,lane.y*${(2/(rows>30 ? seaGrids.fine : seaGrids.phone)[0][0]).toFixed(7)}), sheet=position.z, way=0., nearer=.35, found=0.;
         if(face<=1. || lipAny<=0. || acrossAt(lane.x)<0.) return;
         vec3 dx=vec3(0.), dq=vec3(0.);
         // This place, its neighbour columns and a step onwards, for the normal. A column that has not touched yet lies flat on the line,
@@ -2582,7 +2587,8 @@ vec4 alongCrest(vec2 at,float rate){
           vec4 crest=crestAcross(0,weightAcross), f=crestAcross(1,weightAcross), e=crestAcross(2,weightAcross), l=crestAcross(4,weightAcross), at, on;
           // The wave's number is a seed: a whole number again after the reading between columns, or the noise jumps.
           f.w=floor(f.w+.5);
-          float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=waterMeets, far=0., thick=0., edge=1.;
+          vec2 met=meets();
+          float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=met.y, far=0., thick=0., edge=1.;
           // No two places along the line throw alike, but all throw: bursts about as wide as they are high, and single fingers in them.
           float uneven=1.+.25*uneven1(x,1.3*D,41.*f.w+7.*sheet,wide)+.25*uneven1(x,.4*D,43.*f.w+7.*sheet,wide);
           float burst=.5+.5*uneven1(x,.9*D,47.*f.w+11.*sheet,wide), finger=.5+.5*uneven1(x,.28*D,53.*f.w+13.*sheet,wide), lean=uneven1(x,.55*D,59.*f.w+17.*sheet,wide);
@@ -2591,14 +2597,14 @@ vec4 alongCrest(vec2 at,float rate){
           if(sheet<.5 || sheet>3.5){
             float front=(.05*smoothstep(0.,.05,t)+.75*(1.-exp(-t/.8))+.17*t)*uneven, back=(.10*smoothstep(0.,.1,t)+.10*smoothstep(.1,.8,t)+.30*smoothstep(.8,1.45,t)+.34*smoothstep(1.45,2.,t))*uneven;
             bool inside=sheet>3.5, lip=q<.3 && !inside;
-            if(lip) s=lipMeets;
+            if(lip) s=met.x;
             else if(!inside){ // Not beyond 2.5 heights ahead, where the sea takes over: there it would be cut straight.
               float most=(onSwept(.96,0).w-onSwept(s,0).w)/D*(.85+.15*uneven1(x,.5*D,61.*f.w,wide));
               front=most*(1.-exp(-front/max(.05,most)));
             }
             far=inside ? -.55*smoothstep(.3,1.5,t)*uneven*q : lip ? (q/.3-1.)*back : (q-.3)/.7*front;
             // Searched once, its neighbours lie at the same s.
-            if(i==0){ s=sweptFrom(s,far*D,lip ? 0 : 1,lip ? .05 : inside ? .70 : waterMeets,lip ? lipMeets : inside ? waterMeets : .96,D); found=s; }
+            if(i==0){ s=sweptFrom(s,far*D,lip ? 0 : 1,lip ? .05 : inside ? .70 : met.y,lip ? met.x : inside ? met.y : .96,D); found=s; }
             else if(i==3) s=found+.02*(inside ? -.55*smoothstep(.3,1.5,t)*uneven : lip ? back/.3 : front/.7)*D/max(2.5*D,length(onSwept(found,1).xy));
             else s=found;
             at=onSwept(s,0); on=onSwept(s,1);
@@ -2762,7 +2768,7 @@ vec4 alongCrest(vec2 at,float rate){
       vec3 g=fract(sin(vec3(91.7,173.3,311.9)*(position.z+position.y*7.+.37*f.w))*24634.6345);
       float up=2.05*exp(-.33*leaves)*(.45+.55*g.x), ahead=2.*exp(-leaves/.3)-.15+.5*(g.y-.5), aside=.6*(g.z-.5), rise=up*age-.5*age*age;
       if(rise<-.05) return;
-      vec4 at=onSwept(waterMeets,0);
+      vec4 at=onSwept(meets().y,0);
       cut=g.xy*7.;
       vec3 p=vec3(x,at.x+e.y,at.y)+D*vec3(aside*age,rise,ahead*age/(1.+.3*age));
       float size=fract(g.x*17.+g.y*5.);
