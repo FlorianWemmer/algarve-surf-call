@@ -1,18 +1,18 @@
 # Render farm
 
-Written 2027-01-02 10:56 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 10:57 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:56 | 107 GB | 37 %, 66 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:57 | 107 GB | 44 %, 66 % | working |
 
 ## Running (4)
 
-- **0102-wedge-beliche** 15 of 15, pictures, since 10:54, mac-metal-ae13
-- **0102-camera-main** 3 of 4, pictures, since 10:54, mac-metal-ae13
-- **0102-sealight-try1** 0 of 69 LARGE, pictures, since 10:54, mac-metal-ae13
-- **0102-crater-curb** 11 of 31, pictures, since 10:54, mac-metal-ae13
+- **0102-wedge-beliche** 15 of 15, commit, since 10:54, mac-metal-ae13
+- **0102-camera-main** 4 of 4, pictures, since 10:54, mac-metal-ae13
+- **0102-sealight-try1** 9 of 69 LARGE, pictures, since 10:54, mac-metal-ae13
+- **0102-crater-curb** 21 of 31, pictures, since 10:54, mac-metal-ae13
 
 ## Waiting (3), in order
 
@@ -22,7 +22,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-wedge-throw: 40 of 71 parts
+- 0102-wedge-throw: 53 of 71 parts
 
 ## Last 10 finished
 
