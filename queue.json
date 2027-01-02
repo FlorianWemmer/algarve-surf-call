@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:12:01Z",
- "disk_free_gb": 163,
+ "updated": "2027-01-02T16:12:39Z",
+ "disk_free_gb": 162,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:12:01Z",
-   "free_gb": 163,
-   "gpu_now": 82,
-   "gpu_10min": 44,
+   "beat": "2027-01-02T16:12:39Z",
+   "free_gb": 162,
+   "gpu_now": 43,
+   "gpu_10min": 45,
    "hold": null
   }
  ],
@@ -37,7 +37,7 @@
   {
    "id": "000-0102-white-wet1",
    "since": "2027-01-02T16:10:18Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 57,
    "total": 57,
    "large": false,
@@ -58,7 +58,7 @@
    "id": "0102-crater-crumble3",
    "since": "2027-01-02T16:10:25Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 13,
    "total": 17,
    "large": false,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "0102-veil-t10",
    "since": "2027-01-02T16:10:25Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 4,
    "total": 17,
    "large": false,
    "exclusive": false,
@@ -78,7 +78,7 @@
    "id": "000-0102-strip-49",
    "since": "2027-01-02T16:11:28Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -112,7 +112,7 @@
  "uploading": [
   {
    "id": "0102-shade-base1",
-   "up": 8,
+   "up": 23,
    "parts": 39,
    "worker": "mac-metal-ae13"
   },
