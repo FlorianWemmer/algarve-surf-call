@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:36 | 119 GB | 19 %, 65 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:36 | 122 GB | 52 %, 65 % | working |
 
 ## Running (6)
 
@@ -14,7 +14,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-1-0040-lip-flight** 4 of 4, shaders, since 00:32, mac-metal-ae13
 - **000-0-1-0040-critic-mid** 3 of 3, pictures, since 00:33, mac-metal-ae13
 - **000-2325-aerial-v2-film** 12 of 12, pictures, since 00:34, mac-metal-ae13
-- **000-2335-peel-sections-gate** 0 of 66 LARGE, pictures, since 00:35, mac-metal-ae13
+- **000-2335-peel-sections-gate** 30 of 66 LARGE, pictures, since 00:35, mac-metal-ae13
 
 ## Waiting (3), in order
 

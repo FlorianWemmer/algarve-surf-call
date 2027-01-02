@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T00:36:13Z",
- "disk_free_gb": 119,
+ "updated": "2027-01-02T00:36:49Z",
+ "disk_free_gb": 122,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:36:13Z",
-   "free_gb": 119,
-   "gpu_now": 19,
+   "beat": "2027-01-02T00:36:49Z",
+   "free_gb": 122,
+   "gpu_now": 52,
    "gpu_10min": 65,
    "hold": null
   }
@@ -68,7 +68,7 @@
    "id": "000-2335-peel-sections-gate",
    "since": "2027-01-02T00:35:58Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 30,
    "total": 66,
    "large": true,
    "exclusive": false,
