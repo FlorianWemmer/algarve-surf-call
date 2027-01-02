@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:50:43Z",
- "disk_free_gb": 160,
+ "updated": "2027-01-02T16:51:26Z",
+ "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:50:43Z",
-   "free_gb": 160,
-   "gpu_now": 25,
-   "gpu_10min": 31,
+   "beat": "2027-01-02T16:51:26Z",
+   "free_gb": 159,
+   "gpu_now": 72,
+   "gpu_10min": 32,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-veil-gate10",
    "since": "2027-01-02T16:48:46Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 19,
    "total": 66,
    "large": true,
    "exclusive": false,
@@ -27,29 +27,39 @@
   {
    "id": "0102-power-strips1",
    "since": "2027-01-02T16:48:53Z",
-   "stage": "pictures",
-   "done": 12,
+   "stage": "shaders",
+   "done": 13,
    "total": 13,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-sealight-seam1",
-   "since": "2027-01-02T16:48:53Z",
+   "id": "0102-strip-holes12",
+   "since": "2027-01-02T16:50:50Z",
    "stage": "pictures",
    "done": 0,
-   "total": 8,
+   "total": 21,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-closeout-early2",
-   "since": "2027-01-02T16:49:56Z",
+   "id": "0102-white-flicker3",
+   "since": "2027-01-02T16:51:06Z",
    "stage": "pictures",
-   "done": 3,
-   "total": 3,
+   "done": 0,
+   "total": 21,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-foam4",
+   "since": "2027-01-02T16:51:14Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 16,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -57,32 +67,10 @@
  ],
  "waiting": [
   {
-   "id": "0102-strip-holes12",
+   "id": "0102-crater-fold1",
    "kind": "pictures",
-   "total": 21,
-   "pictures": 20,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-white-flicker3",
-   "kind": "pictures",
-   "total": 21,
-   "pictures": 14,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-wedge-foam4",
-   "kind": "pictures",
-   "total": 16,
-   "pictures": 15,
+   "total": 1,
+   "pictures": 1,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -99,12 +87,23 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-crater-trystrip2",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-veil-real",
-   "up": 16,
+   "up": 32,
    "parts": 57,
    "worker": "mac-metal-ae13"
   },
@@ -793,6 +792,18 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-closeout-early2",
+   "up": 0,
+   "parts": 10,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-seam1",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -800,6 +811,30 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T16:51:15Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 142,
+   "ok": 8,
+   "total": 8,
+   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-sealight-seam1"
+  },
+  {
+   "at": "2027-01-02T16:51:13Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 77,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 5, adapter apple/metal-3, render mean 17.0 s",
+   "failed": null,
+   "parts": 10,
+   "uploaded": false,
+   "id": "0102-closeout-early2"
+  },
   {
    "at": "2027-01-02T16:50:40Z",
    "worker": "mac-metal-ae13",
@@ -1260,30 +1295,6 @@
    "parts": 13,
    "uploaded": false,
    "id": "0102-crater-after191"
-  },
-  {
-   "at": "2027-01-02T16:31:19Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 187,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 17.1 s",
-   "failed": null,
-   "parts": 18,
-   "uploaded": false,
-   "id": "0102-closeout-side"
-  },
-  {
-   "at": "2027-01-02T16:29:48Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 95,
-   "ok": 0,
-   "total": 10,
-   "result": "0/10 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-veil-mp3"
   }
  ]
 }
