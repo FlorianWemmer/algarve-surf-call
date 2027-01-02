@@ -1,0 +1,20 @@
+[23:18:56] 3 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-fan1
+[23:18:56] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[23:18:56] start translate-power (translate 1a1e4b0bdfc7)
+[23:19:10] build 1a1e4b0bdfc7 (1a1e4b0bdfc7a2a2aeae9c8dc954617e9fb335a5): page
+[23:19:10] build 65eb5069f7f6 (65eb5069f7f604786d67d5f1fd0db638bf368853): page
+[23:19:50] translate-power: pictures go on with a guess of 66 programs, each is checked against the translation
+[23:20:03] start main-page (render 65eb5069f7f6)
+[23:20:07] start power-page (render 1a1e4b0bdfc7)
+[23:20:14] done main-page 11.1s (1/3)
+[23:20:16] not yet: power-page lacks a shader of the guess, taken again
+[23:20:27] translate-power: pictures go on with a guess of 67 programs, each is checked against the translation
+[23:20:42] start power-page (render 1a1e4b0bdfc7)
+[23:20:42] done translate-power 56.5s (2/3) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:20:50] taken power-page 8.4s, counts when the translation has its 49 programs
+[23:20:50] done power-page 8.4s (3/3)
+[23:20:50] 1a1e4b0bdfc7: 1 pictures of the guess count
+[23:20:57] metrics.js: 2 pictures in 3.57 s: /Users/flo/surf-gpu-work/out/0102-white-fan1/metrics.json
+[23:21:03] sheet.js: sheets in 5.5 s
+[23:21:05] lossless.js: 4 pictures (0 as differences) 3.7 -> 1.1 MB (29.1 %), pixels checked, in 0.8 s
+[23:21:05] 3 of 3 ok in 130 s: /Users/flo/surf-gpu-work/out/0102-white-fan1/results.json
