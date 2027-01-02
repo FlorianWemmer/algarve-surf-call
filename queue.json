@@ -1,25 +1,45 @@
 {
- "updated": "2027-01-02T20:28:47Z",
+ "updated": "2027-01-02T20:29:21Z",
  "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:28:47Z",
+   "beat": "2027-01-02T20:29:21Z",
    "free_gb": 165,
-   "gpu_now": 0,
-   "gpu_10min": 15,
+   "gpu_now": 36,
+   "gpu_10min": 16,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-check-4f16c8da",
-   "since": "2027-01-02T20:27:51Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
+   "id": "0102-veil-crest18",
+   "since": "2027-01-02T20:28:57Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-which",
+   "since": "2027-01-02T20:29:14Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-sealight-power",
+   "since": "2027-01-02T20:29:21Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -28,6 +48,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:29:03Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 72,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-4f16c8da ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "35c38d488768f786825ef2264044ad3fe925681d",
+   "id": "0102-crater-check-4f16c8da"
+  },
   {
    "at": "2027-01-02T20:28:42Z",
    "worker": "mac-metal-ae13",
@@ -568,20 +601,6 @@
    "here": true,
    "commit": "653f7f9955fbe5749697db05ecd3017a9e6f0149",
    "id": "000-sealight-side7"
-  },
-  {
-   "at": "2027-01-02T20:07:25Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 172,
-   "ok": 12,
-   "total": 12,
-   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "here": true,
-   "commit": "d6d47301625f7f57c884680e41bb9d7211e3e377",
-   "id": "0102-lip-read13"
   }
  ]
 }
