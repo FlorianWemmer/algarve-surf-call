@@ -1,0 +1,141 @@
+{
+ "note": "Does lip-slab remove the critic's panels and tiles? Main 690c158e against lip-slab on the same base, close cameras",
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "main-tonel16-front",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "out": "main/tonel16-front.png",
+   "build": "f193783223f8d8910a532d1d01352a859a75ee39"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "slab-tonel16-front",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "out": "slab/tonel16-front.png",
+   "build": "887603e51127a56ecb02960d4c6ea9eac0d5bb31"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "main-vale-figueira15-front",
+   "route": "vale-figueira?h=15&life=1&eye=front",
+   "clock": "2026-12-31T15:00",
+   "out": "main/vale-figueira15-front.png",
+   "build": "f193783223f8d8910a532d1d01352a859a75ee39"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "slab-vale-figueira15-front",
+   "route": "vale-figueira?h=15&life=1&eye=front",
+   "clock": "2026-12-31T15:00",
+   "out": "slab/vale-figueira15-front.png",
+   "build": "887603e51127a56ecb02960d4c6ea9eac0d5bb31"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "main-cordoama9-front",
+   "route": "cordoama?h=9&life=1&eye=front",
+   "clock": "2026-12-31T09:00",
+   "out": "main/cordoama9-front.png",
+   "build": "f193783223f8d8910a532d1d01352a859a75ee39"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "slab-cordoama9-front",
+   "route": "cordoama?h=9&life=1&eye=front",
+   "clock": "2026-12-31T09:00",
+   "out": "slab/cordoama9-front.png",
+   "build": "887603e51127a56ecb02960d4c6ea9eac0d5bb31"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "main-tonel16-side",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "out": "main/tonel16-side.png",
+   "build": "f193783223f8d8910a532d1d01352a859a75ee39"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "at": -1.5,
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   },
+   "name": "slab-tonel16-side",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "out": "slab/tonel16-side.png",
+   "build": "887603e51127a56ecb02960d4c6ea9eac0d5bb31"
+  }
+ ]
+}
