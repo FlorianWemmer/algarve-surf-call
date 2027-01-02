@@ -1,0 +1,38 @@
+{
+ "note": "Smooth: mesh and normals",
+ "defaults": {
+  "raw": "only",
+  "timeout": 400,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "name": "rowlog-zb-film",
+   "build": "origin/gpu/0102-smooth-rowlog-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37&bare=facet",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "rowlog/zb-film.png",
+   "film": {
+    "frames": 52,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "bend-zb-film",
+   "build": "origin/gpu/0102-smooth-bend-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37&bare=facet",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "bend/zb-film.png",
+   "film": {
+    "frames": 52,
+    "step": 33.333,
+    "keep": true
+   }
+  }
+ ]
+}
