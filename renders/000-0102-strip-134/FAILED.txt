@@ -1,0 +1,45 @@
+000-0102-strip-134: run.js rc=1 (results.json written; see logs/)
+
+--- last 80 lines of logs/farm-run.log ---
+[21:17:32] 7 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-134
+[21:17:32] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:17:32] start tb (translate 9f6abcb30e4b)
+[21:17:32] start ta (translate e70f19659eab)
+[21:17:32] start ts (translate b1586a5b6309)
+[21:17:34] tb: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:17:34] start own (render 9f6abcb30e4b)
+[21:17:34] start sea-b (render 9f6abcb30e4b)
+[21:17:34] ta: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:17:34] start sea-a (render e70f19659eab)
+[21:17:34] ts: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:17:34] start ownshare (render b1586a5b6309)
+[21:17:35] not yet: own failed, taken again
+[21:17:35] not yet: ownshare failed, taken again
+[21:17:47] not yet: sea-b lacks a shader of the guess, taken again
+[21:17:47] not yet: sea-a lacks a shader of the guess, taken again
+[21:17:48] ts: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:17:48] start ownshare (render b1586a5b6309)
+[21:17:48] tb: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:17:48] start sea-b (render 9f6abcb30e4b)
+[21:17:48] start own (render 9f6abcb30e4b)
+[21:17:51] not yet: own failed, taken again
+[21:17:51] not yet: ownshare failed, taken again
+[21:17:57] taken sea-b 9.2s, counts when the translation has its 44 programs
+[21:17:57] done ts 25.3s (1/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:17:57] start ownshare (render b1586a5b6309)
+[21:17:58] done tb 25.6s (2/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:17:58] done sea-b 9.2s (3/7)
+[21:17:58] 9f6abcb30e4b: 1 pictures of the guess count
+[21:17:58] start own (render 9f6abcb30e4b)
+[21:18:00] FAILED ownshare 2s (4/7) [taken again in a browser of its own: ERR HIDE: unknown part deep sea; parts: sky,land,sea,lip,heap,spray,riders,people]
+[21:18:01] FAILED own 2.2s (5/7) [taken again in a browser of its own: ERR HIDE: unknown part deep sea; parts: sky,land,sea,lip,heap,spray,riders,people]
+[21:18:03] ta: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:18:03] start sea-a (render e70f19659eab)
+[21:18:10] taken sea-a 6.8s, counts when the translation has its 44 programs
+[21:18:13] done ta 40.4s (6/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:18:13] done sea-a 6.8s (7/7)
+[21:18:13] e70f19659eab: 1 pictures of the guess count
+[21:18:13] metrics.js: 4 pictures in 0.58 s: /Users/flo/surf-gpu-work/out/000-0102-strip-134/metrics.json
+[21:18:14] sheet.js: sheets in 1.0 s
+[21:18:15] lossless.js: 4 pictures (0 as differences) 4.2 -> 0.8 MB (18.6 %), pixels checked, in 0.3 s
+[21:18:16] 5 of 7 ok in 44 s: /Users/flo/surf-gpu-work/out/000-0102-strip-134/results.json

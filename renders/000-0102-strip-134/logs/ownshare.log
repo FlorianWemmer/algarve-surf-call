@@ -1,0 +1,2 @@
+HIDE: unknown part deep sea; parts: sky,land,sea,lip,heap,spray,riders,people
+usage: node scene.js <out.png> [route] [WxH] [YYYY-MM-DDTHH:MM]
