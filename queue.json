@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:11:23Z",
- "disk_free_gb": 120,
+ "updated": "2027-01-02T11:11:55Z",
+ "disk_free_gb": 119,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:11:21Z",
-   "beat": "2027-01-02T11:11:23Z",
-   "free_gb": 120,
-   "gpu_now": null,
-   "gpu_10min": null,
+   "beat": "2027-01-02T11:11:55Z",
+   "free_gb": 119,
+   "gpu_now": 84,
+   "gpu_10min": 59,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "0102-foam-newmain",
    "since": "2027-01-02T11:11:23Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 25,
    "total": 44,
    "large": false,
    "exclusive": false,
@@ -27,7 +27,7 @@
   {
    "id": "0102-sealight-try3",
    "since": "2027-01-02T11:11:23Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 63,
    "large": true,
@@ -37,9 +37,9 @@
   {
    "id": "0102-ship-a-check",
    "since": "2027-01-02T11:11:23Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,15 +47,27 @@
   {
    "id": "0102-ship-a-gate",
    "since": "2027-01-02T11:11:23Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 60,
+   "total": 61,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-lip-slab2",
+   "kind": "pictures",
+   "total": 31,
+   "pictures": 28,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "0102-wedge-check-crater",

@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:11:21Z",
- "beat": "2027-01-02T11:11:23Z",
- "free_gb": 120,
- "gpu_now": null,
- "gpu_10min": null,
+ "beat": "2027-01-02T11:11:55Z",
+ "free_gb": 119,
+ "gpu_now": 84,
+ "gpu_10min": 59,
  "hold": null,
  "running": [
   {
    "id": "0102-foam-newmain",
    "since": "2027-01-02T11:11:23Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 25,
    "total": 44,
    "large": false,
    "exclusive": false
@@ -20,7 +20,7 @@
   {
    "id": "0102-sealight-try3",
    "since": "2027-01-02T11:11:23Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 63,
    "large": true,
@@ -29,18 +29,18 @@
   {
    "id": "0102-ship-a-check",
    "since": "2027-01-02T11:11:23Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-ship-a-gate",
    "since": "2027-01-02T11:11:23Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 60,
+   "total": 61,
    "large": false,
    "exclusive": false
   }
@@ -52,5 +52,5 @@
    "parts": 34
   }
  ],
- "upload_trouble": null
+ "upload_trouble": "git var: Committer identity unknown *** Please tell me who you are. Run git config --global user.email \"you@example.com\" git config --global user.name \"Your Name\" to set your account's default identit"
 }

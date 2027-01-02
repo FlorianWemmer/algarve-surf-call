@@ -5,22 +5,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:11 | 11:11 | 120 GB | None %, None % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:11 | 11:11 | 119 GB | 84 %, 59 % | working |
 
 ## Running (4)
 
-- **0102-foam-newmain** 0 of 44, prepare, since 11:11, mac-metal-ae13
-- **0102-sealight-try3** 0 of 63 LARGE, prepare, since 11:11, mac-metal-ae13
-- **0102-ship-a-check** prepare, since 11:11, mac-metal-ae13
-- **0102-ship-a-gate** 0 of 60, prepare, since 11:11, mac-metal-ae13
+- **0102-foam-newmain** 25 of 44, pictures, since 11:11, mac-metal-ae13
+- **0102-sealight-try3** 0 of 63 LARGE, pictures, since 11:11, mac-metal-ae13
+- **0102-ship-a-check** 0 of 1, pictures, since 11:11, mac-metal-ae13
+- **0102-ship-a-gate** 0 of 61, pictures, since 11:11, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 0102-lip-slab2: 28 pictures
 
 ## Pictures going up
 
 - 0102-wedge-check-crater: 0 of 34 parts
+- mac-metal-ae13 cannot send: git var: Committer identity unknown *** Please tell me who you are. Run git config --global user.email "you@example.com" git config --global user.name "Your Name" to set your account's default identit
 
 ## Last 10 finished
 
