@@ -43,7 +43,6 @@
 const fs=require('fs');const path=require('path');
 const K=require('../chrome.js'), {chromium}=K.playwright();
 const env=process.env, T0=Date.now(), el=()=>+((Date.now()-T0)/1000).toFixed(1);
-const THREE_FILE=K.threePath(), THREE=THREE_FILE && fs.readFileSync(THREE_FILE,'utf8');
 const BASE=env.BASE||'http://127.0.0.1:8891';
 const [out=path.join(K.KIT,'out/lab'),spot='amado?h=16',when='2026-12-31T16:30']=process.argv.slice(2);
 fs.mkdirSync(out,{recursive:true});
@@ -71,7 +70,10 @@ function surfPatch(body){
   const warm=['const WARM=12, HISTORY=300;','const warm=30, coarse=.6;'].find(a=>body.split(a).length===2);
   if (!warm) { console.warn('lab: surf.js warm-up not found, kept as the page has it'); return body; }
   rep(warm,warm.replace(/12|30/,'1.5'));
-  rep('for (let i=23;i>=0;i--) { uniforms.clock.value=now-.06*i; advance(.06,true); }','for (let i=5;i>=0;i--) { uniforms.clock.value=now-.24*i; advance(.24,true); }');
+  // The same loop on one line, or on several since 2 Jan 2027.
+  const loop=/for \(let i=23;i>=0;i--\) \{(?:\s*if \(i%8===7\) renderer\.flush\(\);)?\s*uniforms\.clock\.value=now-\.06\*i;\s*advance\(\.06,true(,!i)?\);\s*\}/g;
+  if (body.match(loop)?.length!==1) throw new Error('lab: surf.js changed: its warm-up loop');
+  body=body.replace(loop,(_,last='')=>`for (let i=5;i>=0;i--) { uniforms.clock.value=now-.24*i; advance(.24,true${last}); }`);
   return body;
 }
 function labPatch(body){
@@ -103,10 +105,11 @@ function labPatch(body){
  p.on('console',m=>{const t=m.text(); if(/^LAB/.test(t)) console.log(el()+'s',t.slice(0,400)); else if(opt.trace&&/^TRACE/.test(t)) console.log(el()+'s',t.slice(0,700));
    if(['error','warning'].includes(m.type())&&!/^LIPAT|^LAB/.test(t)) log.push(m.type()+'@'+el()+': '+t.slice(0,200)); if(/^LIPAT/.test(t)) log.push(t.slice(0,300));});
  p.on('pageerror',e=>log.push('PAGEERROR@'+el()+' '+e.message));
- if (THREE) await p.route('**/three.module.min.js',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:THREE}));
+ await K.three(p);
  await p.route(/windy\.com|youtube|beachcam/,r=>r.fulfill({contentType:'text/html',body:'<body style="background:#33566b"></body>'}));
  await p.addInitScript(([at,half])=>{window.__lipAt=at??0; if (at==null) window.__lipAtHalf=half;},[opt.at0,opt.open]);
- await p.route('**/index.html*',async r=>{let res; try { res=await r.fetch(); } catch(e) { log.push('PAGEERROR server: '+e.message.slice(0,80)); return r.abort(); } r.fulfill({response:res,body:labPatch(lipAt(await res.text()))});});
+ // The scene's code is part of index.html, or since 2 Jan 2027 a file of its own.
+ await p.route(/\/(index\.html|ocean\.js)(\?|$)/,async r=>{let res; try { res=await r.fetch(); } catch(e) { log.push('PAGEERROR server: '+e.message.slice(0,80)); return r.abort(); } const body=await res.text(); r.fulfill({response:res,body:body.includes('function oceanScene(') ? labPatch(lipAt(body)) : body});});
  await p.route('**/gpu/surf.js*',async r=>{let res; try { res=await r.fetch(); } catch(e) { log.push('PAGEERROR server: '+e.message.slice(0,80)); return r.abort(); } r.fulfill({response:res,body:surfPatch(await res.text())});});
  await p.addInitScript(()=>localStorage.setItem('surf-profile',JSON.stringify({level:'advanced'})));
  const target=new Date(when+':00'+(when.slice(5,7)>'03'&&when.slice(5,7)<'11'?'+01:00':'+00:00')).getTime();

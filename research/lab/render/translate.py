@@ -18,7 +18,7 @@ import ast, hashlib, os, subprocess, sys, tempfile, time, types
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
-KNOWN = {"c7674c2f83", "4d4da9e79a"}        # sha1 of wgsl.py from "BLIND = " to its end
+KNOWN = {"c7674c2f83", "4d4da9e79a", "a0c3503c4e"}        # sha1 of wgsl.py from "BLIND = " to its end
 
 
 def slang_cache(slangc):

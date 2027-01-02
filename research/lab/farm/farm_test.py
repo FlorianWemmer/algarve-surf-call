@@ -332,6 +332,19 @@ def case_large():
         farm.setting = lambda n: {"MAX_UP": .01}.get(n, 0); got = names(); assert got == {"results.json", "LEFT_OUT.txt", "x/a.raw.webp", *(f"x/a.film/{i:03d}.webp" for i in (0, 10, 20))}, got; assert names() == got
     finally: farm.setting = old; shutil.rmtree(d)
 
+def case_form():
+    """Old and new pages: the shader fingerprint is what the branch's own wgsl.py says; programs are counted in both forms of shaders.json; the wave check that fits."""
+    old = farm.show; glsl = "const A = 1; // one\nconst G = `uniform float a; /* b */\n float  c;`;\n"; new = ("import re, hashlib\nfrom replay import ROOT\n" "def uncommented(s):\n    return re.sub(r'//[^\\n]*|/\\*[\\s\\S]*?\\*/', '', s)\n"
+        "def bare(s):\n    return re.sub(r'\\s', '', uncommented(s))\ndef digest():\n    return 'own' + str(len(bare(''.join((ROOT / 'web' / f).read_text(encoding='utf-8') for f in ('ocean.js', 'shore.js')))))\nraise SystemExit('only functions are taken')\n")
+    tree = {"web/ocean.js": glsl, "web/shore.js": "", "research/lab/gpu/wgsl.py": new}
+    try:
+        farm.show = lambda what: tree.get(what.partition(":")[2]); assert farm.own_digest("x") == "own40", farm.own_digest("x"); d = farm.digests("x"); assert d[0] == "own40" and len(d) in (2, 3), d
+        tree["web/ocean.js"] = glsl.replace("// one", "// two  words"); assert farm.digests("x")[0] == "own40"          # a comment needs no translation
+        tree["web/ocean.js"] = glsl.replace("float  c", "float  cc"); assert farm.digests("x")[0] == "own41"            # new GLSL does
+        for broken in (None, "def digest(:", "def digest():\n    return 1/0\n", "x = 1\n"):
+            tree["research/lab/gpu/wgsl.py"] = broken; assert farm.own_digest("x") is None and len(farm.digests("x")) in (1, 2), broken
+    finally: farm.show = old
+
 def case_room():
     """Cleaning: with room on the disk nothing younger than two days goes; without, the longest unused first, none of the last 6 hours."""
     b = Bed("room", CLEAN=1, CLEAN_EVERY=0, ROOM_GB=0); w = b.worker(); b.jobs(**{"007a": 1}); w.start(); until("up", lambda: b.up("007a")); w.term(); note, hours = {}, {"new": 1, "day": 24, "seven": 7}

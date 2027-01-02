@@ -6,7 +6,7 @@
 //   env  BASE    the page server (default http://127.0.0.1:8766)
 //        GPU=1   the real graphics card instead of SwiftShader; CHROME which browser (see chrome.js)
 //        WARM    the warm shader cache to start from and to update (default cache/warm/default-<mode>); COLD=1 without it
-//        THREE   three.module.min.js r160 (default cache/three.module.min.js; without one the page loads it from jsdelivr)
+//        THREE   three.module.min.js r160, for the pages that ask for it (chrome.js threePath: each page gets the version it asks for)
 //        FRAMES  frames drawn after the scene opens before the picture (default 0: the first picture the page fades in)
 //        STEP    ms the page sees between drawn frames (default 16.7, a 60 Hz screen)
 //        AT      seconds from the break of the set's biggest wave (patches.js): opens there with the scene clock frozen
@@ -52,7 +52,6 @@
 const fs=require('fs');const path=require('path');
 const C=require('./chrome.js'), P=require('./patches.js'), F=require('./font.js'), {chromium}=C.playwright();
 const env=process.env, SERVE=process.argv[2]==='--serve', on=x=>!!x && x!=='0';
-const THREE_FILE=C.threePath(), THREE=THREE_FILE && fs.readFileSync(THREE_FILE,'utf8');
 // What one picture needs. Undefined means the default.
 function job(o) {
   const [w,h]=String(o.size||'1440x900').split('x').map(Number), at=o.at!=null && o.at!=='' ? +o.at : null, hide=o.hide||'';
@@ -87,21 +86,26 @@ async function picture(ctx,o,warm) {
    if (Date.now()-stood.at>STILL*1000 && !gaveUp) { gaveUp=`the page stopped drawing after an error: ${threw}`; onGiveUp(); } },2000) : null;
  p.on('pageerror',e=>{threw=threw||String(e.stack||e.message).split('\n').slice(0,3).map(x=>x.trim()).join(' ').slice(0,260);log.push('PAGEERROR@'+T()+' '+e.message); if(/No WGSL/.test(e.message))nowgsl.push(e.message.slice(0,300));});
  let crashed=false; p.on('crash',()=>{crashed=true;gaveUp='the page crashed';onGiveUp();});
- if (THREE) await p.route('**/three.module.min.js',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:THREE}));
+ const from=await C.three(p);
  await p.route(/windy\.com|youtube|beachcam/,r=>r.fulfill({contentType:'text/html',body:'<body style="background:#33566b"></body>'}));
  const font=await F.use(p,o.base);
  // A film needs the same two hooks for its last two frames. A build without them gives a film without those.
- let masks=!!o.film;
+ let masks=!!o.film, patched=!(o.at!=null || o.hide || o.film);
  if (o.film) { await p.addInitScript('window.__hideParts='+P.HIDE_IN_PAGE);
    const dir=out.replace(/\.png$/,'')+'.film'; fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true});
    await p.exposeFunction('__frame',(name,png)=>fs.writeFileSync(path.join(dir,name+'.png'),Buffer.from(png.slice(png.indexOf(',')+1),'base64'))); }
  if (at!=null || hide || o.film) {
    if (at!=null) await p.addInitScript(v=>{window.__lipAt=v},at);
-   await p.route('**/index.html*',async r=>{const res=await r.fetch(); let body=await res.text();
+   // The scene's code is part of index.html, or since 2 Jan 2027 a file of its own.
+   await p.route(/\/(index\.html|ocean\.js)(\?|$)/,async r=>{const res=await r.fetch(), script=/\/ocean\.js/.test(r.request().url()); let body=await res.text();
+     if (!body.includes('function oceanScene(')) return r.fulfill({response:res,body});
+     patched=true;
      // A hook that is gone would give a picture of another moment: stop at once instead.
      try { if (at!=null) body=P.lipAt(body); if (hide) body=P.hide(body);
        if (o.film) try { let b=body; if (at==null) b=P.lipAt(b); if (!hide) b=P.hide(b); body=b; } catch(e) { masks=false; log.push('FILM without wave pixels: '+e.message); }
-       if (o.film) body=body.replace(/<head[^>]*>/,m=>m+`<script>window.__masks=${masks}</script>`); } catch(e) { patchError=e.message; body='<!doctype html><title>patch failed</title><script>window.__taken=null</script>'; }
+       const note=`window.__masks=${masks}`;
+       if (o.film) body=script ? body+`\n;${note};` : body.replace(/<head[^>]*>/,m=>m+`<script>${note}</script>`); } catch(e) { patchError=e.message;
+         body=script ? "window.__taken=null; throw new Error('patch failed');" : '<!doctype html><title>patch failed</title><script>window.__taken=null</script>'; }
      r.fulfill({response:res,body});});
    if (hide) await p.addInitScript(P.HIDE_IN_PAGE,hide);
  }
@@ -121,6 +125,7 @@ async function picture(ctx,o,warm) {
    givenUp.then(()=>{throw new Error('3D view gave up')})]); } catch(e) { built=false; if (!gaveUp) log.unshift('WAIT '+e.message.slice(0,200)); }
  clearInterval(looks);
  if (gaveUp) { built=false; log.unshift('GAVE UP '+gaveUp); }
+ if (!patched && built) patchError='oceanScene() is neither in index.html nor in ocean.js: nothing was patched';
  if (patchError) { built=false; log.unshift('PATCH '+patchError); }
  const first=(Date.now()-t0)/1000, only=o.raw==='only';
  let ms=-1, adapter=null, chrome=null, held=null;
@@ -143,7 +148,7 @@ async function picture(ctx,o,warm) {
  }
  const errors=log.filter(l=>!/favicon|windy|webcam/.test(l));
  const r={id:o.id,out,route:o.route,size:`${w}x${h}`,when,mode:C.MODE,built,warm,build_s:+first.toFixed(1),frame_ms:+(+ms).toFixed(C.GPU?2:0),
-   total_s:+((Date.now()-t0)/1000).toFixed(1),adapter,software:adapter ? C.software(adapter) : null,chrome,three:THREE_FILE?'local':'cdn',at,zoom:o.zoom ? o.zoom.join(',') : null,hide:hide||null,
+   total_s:+((Date.now()-t0)/1000).toFixed(1),adapter,software:adapter ? C.software(adapter) : null,chrome,three:from.three||null,at,zoom:o.zoom ? o.zoom.join(',') : null,hide:hide||null,
    film:o.film ? {...o.film,masks,...await p.evaluate(()=>window.__filmed||null).catch(()=>null)} : undefined,frames:o.frames,font,steady:o.steady && !held?.late,nowgsl,lipat,errors:errors.slice(0,on(o.debug)?12:6)};
  await Promise.race([p.close().catch(()=>{}),new Promise(r=>setTimeout(r,1000*C.DEFAULTS.close))]);
  return {r,crashed};

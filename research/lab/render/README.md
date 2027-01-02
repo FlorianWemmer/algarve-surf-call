@@ -42,7 +42,16 @@ mkdir -p cache
 curl -L https://registry.npmjs.org/three/-/three-0.160.0.tgz | tar xz -C cache --strip-components=2 package/build/three.module.min.js
 ```
 
-- **three.js r160** is what the page loads from jsdelivr. The local copy keeps renders offline and identical. npm tarball
+- **Two forms of the page.** Until 2 Jan 2027 the page is one file and loads three.js r160. Since then (main 57a559daf)
+  `ocean.js`, `shore.js`, `surfer.js` and `cinema.js` are modules of their own and the page loads three.js 0.172
+  (`three.core.min.js`). The kit knows both: it patches the file that holds `oceanScene()`, shows the module's functions to the
+  wave lab and the wave check, and gives each page the three.js it asks for. Without a local copy of that version
+  (`cache/three/<version>/<file>`) the page loads it from the network; `three` in results.json says which.
+  Compared on 2 Jan (d19319033 and 28d905fdf): every kind of job runs on both; 8 views came out the same twice, byte for byte,
+  alone and four at once; both translations are the committed `shaders.json`, byte for byte, and the old walk finds the same
+  45 programs. `farm/quick_ocean.js` makes the same 4,477,202 assertions as main's `ocean_check.js`, on the same inputs, in 5 s
+  instead of 21, and says the same about 7 deliberate faults.
+- **three.js r160** is what the pages before that load from jsdelivr. The local copy keeps renders offline and identical. npm tarball
   sha1 `cd1e4dbd01aee0719280a9086d75545db52b7a8f`; `three.module.min.js` sha256
   `3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6`. Elsewhere: `THREE=/path/three.module.min.js`.
 - **Chrome.** The reference machine runs Chrome for Testing 159.0.8154.112. The same build for this machine:

@@ -319,12 +319,14 @@ async function translateIn(j,s,dir,three) {
   if (r.code!==0) { restore();
     return {ok:false,seconds:r.seconds,exit:r.code,walk:r.walk,warnings:['wgsl.py failed, see the log',r.why].filter(Boolean),tail:r.out.trim().split('\n').slice(-5)}; }
   const made=fs.readFileSync(file), json=JSON.parse(made), old=was ? JSON.parse(was) : {};
-  const keys=Object.keys(json).filter(k=>k!=='source'), had=Object.keys(old).filter(k=>k!=='source');
+  // By key: all of the file but "source", and since 2 Jan 2027 what stands under "programs", with the code in shared "parts".
+  const programs=f=>f.programs && f.parts ? f.programs : Object.fromEntries(Object.entries(f).filter(([k])=>k!=='source'));
+  const now=programs(json), then=programs(old), keys=Object.keys(now), had=Object.keys(then);
   const dest=path.join(OUT,j.out); fs.mkdirSync(path.dirname(dest),{recursive:true}); fs.copyFileSync(file,dest);
   restore(); if (j.keep) s.shaders=made;
   const same=was ? sha256(made)===sha256(was) : false;
   return {ok:true,seconds:r.seconds,exit:r.code,walk:r.walk,files:[j.out],sha256:sha256(made),committed_sha256:was ? sha256(was) : null,same_as_commit:same,
-    source:json.source,committed_source:old.source||null,programs:keys.length,added:keys.filter(k=>!(k in old)).length,removed:had.filter(k=>!(k in json)).length,
+    source:json.source,committed_source:old.source||null,programs:keys.length,added:keys.filter(k=>!(k in then)).length,removed:had.filter(k=>!(k in now)).length,
     kept:!!j.keep,warnings:same ? [r.why].filter(Boolean) : [r.why,'shaders.json of this commit is not what its GLSL translates to'+(j.keep ? ' (kept: the pictures of this build in this run use the new one)' : '')].filter(Boolean),
     tail:r.out.trim().split('\n').slice(-2)};
 }

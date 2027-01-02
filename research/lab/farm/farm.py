@@ -54,7 +54,7 @@ Environment only: FARM_TOOLS, FARM_CLONE, FARM_KIT, FARM_WORK (folders), KIND (m
 times below. A second machine: clone with --filter=blob:none, so that it does not get the other machines' pictures.
 Never main, never a force push, never a branch deleted. Tests: farm_test.py.
 """
-import faulthandler, fcntl, hashlib, json, os, random, re, shutil, signal, socket, subprocess, sys, threading, time, traceback, uuid
+import ast, faulthandler, fcntl, hashlib, json, os, random, re, shutil, signal, socket, subprocess, sys, threading, time, traceback, uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -341,10 +341,25 @@ def describe(id, raw):
 
 CONSTS = (r"^const [^\n]*(?:\n[ \t}\])][^\n]*)*",      # digest() in research/lab/gpu/wgsl.py since 1 Jan 2027: a const counts whole, over several lines
           r"^const [^\n]*;$")                          # before: one line each. A build counts as translated if either fingerprint matches.
+def own_digest(sha):
+    """What digest() of that commit's own research/lab/gpu/wgsl.py says: it changes now and then (on 2 Jan 2027 comments and spaces stopped counting).
+    Only the functions of that file are taken, and its web/ is read from git. None when it does not work like that."""
+    class File:
+        def __init__(self, path): self.path = path
+        def __truediv__(self, name): return File(f"{self.path}/{name}".lstrip("/"))
+        def read_text(self, **_): return show(f"{sha}:{self.path}").replace("\r\n", "\n")
+    try:
+        tree = ast.parse(show(f"{sha}:research/lab/gpu/wgsl.py") or ""); own = {"ROOT": File(""), "re": re, "hashlib": hashlib, "json": json}
+        exec(compile(ast.Module([f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name in ("digest", "uncommented", "bare")], []), "wgsl.py", "exec"), own)
+        made = own["digest"](); return made if isinstance(made, str) else None
+    except Exception: return None
+
+ONE_FILE = "28d905fdfcbb"                              # main's last commit whose page held the scene's code in index.html
 def digests(sha):
+    own = own_digest(sha)
     text = "".join((show(f"{sha}:web/{f}") or "").replace("\r\n", "\n") for f in ("ocean.js", "shore.js"))
     glsl = [t for t in re.findall(r"`(?:[^`\\]|\\.)*`", text) if re.search(r"\b(?:uniform|varying|vec[234]|float)\b", t)]
-    return [hashlib.sha256("\n".join(glsl + re.findall(c, text, re.M)).encode()).hexdigest()[:16] for c in CONSTS]
+    return list(dict.fromkeys(filter(None, [own, *(hashlib.sha256("\n".join(glsl + re.findall(c, text, re.M)).encode()).hexdigest()[:16] for c in CONSTS)])))
 
 def translations_needed(raw, checks, notes):
     """Builds whose shaders.json does not match their GLSL and that the file does not translate itself: gpu/* branches, and commits
@@ -982,7 +997,7 @@ class Farm:
                 if fetch(f"gpu/{n}"): log(f"{r.id}: gpu/{n} is gone"); return row
                 tip = rev(f"origin/gpu/{n}"); wt = self.worktree(n, tip); row["commit"] = row["commit"] or tip
                 if file: shutil.copyfile(file, wt / path)
-                row["programs"] = max(0, len(read_json(wt / path, {})) - 1)
+                made = read_json(wt / path, {}); row["programs"] = len(made["programs"]) if isinstance(made.get("programs"), dict) else max(0, len(made) - 1)
                 same = git("diff", "--quiet", "--", path, cwd=wt, check=False) is not None
                 if same and file: log(f"gpu/{n}: shaders.json already as translated")
                 if same and not compile_log: return row
@@ -1020,7 +1035,7 @@ class Farm:
         env.setdefault("COMPILE_JOBS", "3")            # programs at a time, where the script knows that
         # Another copy than the build's own reads the build's shaders.json by its path.
         tool = fits[0] if fits[0].is_relative_to(wt) else Path(shutil.copy2(fits[0], wt / "research/lab/gpu/compile_check.farm.js"))
-        return self.node_check(r, wt, tool, to, "heavy programs compile within", env)
+        return self.node_check(r, wt, tool, to, "programs compile within", env)
 
     def checks(self, r, builds):
         """{"type": "check"}: is this candidate fit to ship, without a picture."""
@@ -1044,15 +1059,18 @@ class Farm:
         n = re.sub(r"^origin/", "", b); self.at(r, "wavecheck"); t = time.monotonic()
         if n in ("", "main") or not re.fullmatch(r"[\w./-]+", n): return self.fail(r, f"wavecheck: no valid build in the job file ('{n}')")
         if not rev(f"origin/{n}"): return self.fail(r, f"wavecheck: fetch of {n} failed")
-        fetch("main"); tree = git("rev-parse", "--verify", "--quiet", "origin/main:research/lab/wavecheck", check=False)
+        # The newest wave check, or for a page that is still one file (before 2 Jan 2027) the last one that reads such a page. And its own three.js.
+        fetch("main"); app = show(f"origin/{n}:web/app.js") or ""; main = "origin/main" if "import('./ocean.js')" in app or not rev(ONE_FILE) else ONE_FILE
+        three = re.search(r"https://cdn\.jsdelivr\.net/npm/three@[\d.]+/build/[\w.]+\.js", app)
+        tree = git("rev-parse", "--verify", "--quiet", f"{main}:research/lab/wavecheck", check=False)
         if not tree: return self.fail(r, "wavecheck: research/lab/wavecheck is not on main")
         tools = S / "tools" / tree.decode().strip()[:12]; tools.mkdir(parents=True, exist_ok=True)
-        for p, s in listing("origin/main", "research/lab/wavecheck/").items():
+        for p, s in listing(main, "research/lab/wavecheck/").items():
             f = tools / Path(p).name
             if f.suffix in (".sh", ".js", ".py") and not f.exists(): f.write_bytes(blobs([s])[s]); f.chmod(0o755)
         with lock("wt:wc-" + n):
             wt = self.worktree("wc-" + n, f"origin/{n}"); log(f"{r.id}: wavecheck of {n} at {git('rev-parse', '--short', 'HEAD', cwd=wt).decode().strip()}")
-            rc = self.spawn(r, [tools / "run_all.sh", wt, r.out / wc], r.out / f"logs/{wc}-run.log", W, dict(ENV, KIT=str(R)))
+            rc = self.spawn(r, [tools / "run_all.sh", wt, r.out / wc], r.out / f"logs/{wc}-run.log", W, dict(ENV, KIT=str(R), THREE_URL=three[0] if three else ""))
         shutil.copyfile(r.out / f"logs/{wc}-run.log", r.out / "logs/farm-run.log")
         if rc < 0: raise Machine("killed", f"the wave check was killed (signal {-rc})")
         if not (r.out / wc / "summary.json").exists(): self.fail(r, f"wavecheck of {n} rc={rc}, no summary.json" + (": its shaders are not translated, queue a translate job first" if rc == 4 else ""))

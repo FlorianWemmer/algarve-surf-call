@@ -59,10 +59,21 @@ function gpuCount() {
 }
 function defaultJobs() { return GPU ? gpuCount() : Math.max(1,Math.floor(os.cpus().length/2)); }
 
-// Three.js r160, as the page loads it from jsdelivr: a local copy keeps renders offline and the same everywhere.
-function threePath() {
-  for (const p of [env.THREE, path.join(KIT,'cache/three.module.min.js')]) if (p && fs.existsSync(p)) return path.resolve(p);
+// Three.js as the page asks for it at jsdelivr: a local copy keeps renders offline. Each page gets the version in its address:
+// r160 until 2 Jan 2027 (THREE or cache/three.module.min.js, also without an address), any other from cache/three/<version>/<file>.
+// Without a copy of that version the page loads it from the network, as a visitor does; never another version instead.
+// THREE_URL: the address, for scripts that ask without one (the wave check; the farm sets it from the build).
+function threePath(url) {
+  const [,version,file]=String(url||env.THREE_URL||'').match(/three@([\d.]+)\/build\/([\w.]+\.js)/)||[];
+  const places=version && version!=='0.160.0' ? [path.join(KIT,'cache/three',version,file)] : [env.THREE, path.join(KIT,'cache/three.module.min.js')];
+  for (const p of places) if (p && fs.existsSync(p)) return path.resolve(p);
   return null;
+}
+// For a page that is about to open. from.three says afterwards where its three.js came from.
+async function three(page,from={}) {
+  await page.route('**/three@*/**',r=>{ const url=r.request().url(), file=threePath(url); from.three=(file ? 'local ' : 'cdn ')+(url.match(/three@([\d.]+)/)?.[1]||'');
+    return file ? r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},path:file}) : r.continue(); });
+  return from;
 }
 
 // ---- the warm shader cache ----
@@ -133,4 +144,4 @@ async function probe() {
   } finally { await b.close(); }
 }
 
-module.exports={playwright,GPU,MODE,KIT,args,launchOptions,DEFAULTS,defaultJobs,gpuCount,threePath,profile,keep,has,ADAPTER,software,probe};
+module.exports={playwright,GPU,MODE,KIT,args,launchOptions,DEFAULTS,defaultJobs,gpuCount,threePath,three,profile,keep,has,ADAPTER,software,probe};

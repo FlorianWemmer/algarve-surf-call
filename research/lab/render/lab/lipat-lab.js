@@ -2,6 +2,14 @@
 // at wave*P+2+AT, AT = window.__lipAt, or, with window.__lipAtHalf, at the predicted break of the set's highest crest
 // ("half" of the LIPAT line) plus that offset, so every beach opens just before its throw. The clock then stands still
 // unless the lab moves it.
+// The lab and the wave check call the scene's functions by name. In a page of one script every name is there; a module keeps
+// its names, so ocean.js as a file of its own (since 2 Jan 2027) shows them here: its own and those it imports.
+function shown(body){
+  if (!/^export \{/m.test(body)) return body;
+  const names=new Set([...body.matchAll(/^(?:async )?(?:function\*?|const|let|var|class) ([\w$]+)/gm)].map(m=>m[1]));
+  for (const [,list] of body.matchAll(/^import \{([^}]*)\} from/gm)) for (const n of list.split(',')) if (n.trim()) names.add(n.trim().split(/\s+as\s+/).pop());
+  return body+`\n;for (const [name,get] of Object.entries({${[...names].map(n=>`${n}:()=>${n}`).join(',')}})) if (!(name in globalThis)) Object.defineProperty(globalThis,name,{configurable:true,get});\n`;
+}
 module.exports=function lipAtLab(body){
   const hook='function bestWave() {', reveal='uniforms.clock.value=opens-(moving ? .5 : 0);';
   // The clock's tick, with or without the film's pace (main since 1 Jan 2027 multiplies by cinema.pace), as patches.js.
@@ -9,7 +17,7 @@ module.exports=function lipAtLab(body){
     'if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);'];
   const tick=ticks.find(k=>body.split(k).length===2) ?? ticks[0];
   for (const k of [hook,reveal,tick]) if (body.split(k).length!==2) throw new Error('lipAtLab: hook not unique, ocean.js changed: '+k.slice(0,40));
-  return body.replace(hook,hook+`
+  return shown(body).replace(hook,hook+`
     if (window.__lipAt!=null) {
       const u=uniforms, P=2*Math.PI/u.omega.value, plan=u.setPlan.value, H=u.setHeights.value;
       let n=0, top=1;

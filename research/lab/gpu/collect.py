@@ -30,6 +30,8 @@ addEventListener('DOMContentLoaded',()=>{
 });
 """
 SEEN = """()=>[...new Map(__materials.map(m=>{ const d={...m.defines}; return [m.vertexShader+m.fragmentShader+JSON.stringify(d),[m.vertexShader,m.fragmentShader,d]]; })).values()]"""
+# What the scene still loads: a name of the page's own script, and since 2 Jan 2027 one of ocean.js, a module of its own.
+LOADS = b"\n;globalThis.__awaiting=()=>awaiting.size;\n"
 LIMIT = 120000
 
 
@@ -47,6 +49,8 @@ def server(html, web):
                 code, body, kind = 200, html, "text/html; charset=utf-8"
             elif web in file.parents and file.is_file():
                 code, body, kind = 200, file.read_bytes(), guess_type(file.name)[0] or "application/octet-stream"
+                if path == "/ocean.js":
+                    body += LOADS
             else:
                 code, body, kind = 204, b"", "text/plain"
             self.send_response(code)
@@ -71,8 +75,8 @@ async def walk(browser, origin, module, phone, beaches, fly):
     page = await context.new_page()
     gave_up = []
     page.on("console", lambda m: gave_up.append(m.text[:400]) if m.text.startswith("3D view:") else None)
-    await page.route("**/three.module.min.js", lambda r: r.fulfill(body=module, content_type="application/javascript", headers={"Access-Control-Allow-Origin": "*"}))
-    await page.route(lambda url: not url.startswith(origin) and not url.endswith("/three.module.min.js"), lambda r: r.fulfill(status=204))
+    await page.route("**/three@*/**", lambda r: r.fulfill(body=module, content_type="application/javascript", headers={"Access-Control-Allow-Origin": "*"}))
+    await page.route(lambda url: not url.startswith(origin) and "/three@" not in url, lambda r: r.fulfill(status=204))
     await page.add_init_script("localStorage.setItem('surf-level','advanced')")
 
     async def until(what, test):
@@ -146,7 +150,7 @@ def collect(wgsl, three, html=None, pages=None):
     """What wgsl.collect() returned: {key: (vertex, fragment, defines)}. `wgsl` is that module, of any branch."""
     html = html or wgsl.archived_page()
     assert html.count(GATE) == 1 and html.count(MARK) == 1
-    html = html.replace(GATE, ".js'), () => __blind])").replace("<head>", "<head><script>" + wgsl.BLIND + NOTE + "</script>", 1).replace(MARK, "__noted(oceanScene,()=>S.overview,()=>awaiting.size)(three,")
+    html = html.replace(GATE, ".js'), () => __blind])").replace("<head>", "<head><script>" + wgsl.BLIND + NOTE + "</script>", 1).replace(MARK, "__noted(oceanScene,()=>S.overview,()=>(window.__awaiting||(()=>awaiting.size))())(three,")
     web = (wgsl.ROOT / "web").resolve()
     beaches = sorted(p.stem for p in (web / "land").glob("*.webp"))
     pages = pages or int(os.environ.get("COLLECT_PAGES") or max(1, min(6, (os.cpu_count() or 4) // 2)))
