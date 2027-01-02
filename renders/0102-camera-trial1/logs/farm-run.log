@@ -1,0 +1,91 @@
+[21:09:58] 31 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-trial1
+[21:09:58] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:09:58] start auto-translate-0102-camera-bench-b (translate 0464dabce9ea)
+[21:10:00] build 0464dabce9ea (origin/gpu/0102-camera-bench-b): page
+[21:10:02] auto-translate-0102-camera-bench-b: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:10:02] start off-arrifana (render 0464dabce9ea)
+[21:10:02] start off-arrifana-point (render 0464dabce9ea)
+[21:10:02] start off-castelejo (render 0464dabce9ea)
+[21:10:02] start off-tonel (render 0464dabce9ea)
+[21:10:03] start off-zavial-point (render 0464dabce9ea)
+[21:10:07] not yet: off-castelejo lacks a shader of the guess, taken again
+[21:10:08] not yet: off-arrifana-point lacks a shader of the guess, taken again
+[21:10:08] not yet: off-tonel lacks a shader of the guess, taken again
+[21:10:08] not yet: off-arrifana lacks a shader of the guess, taken again
+[21:10:09] not yet: off-zavial-point lacks a shader of the guess, taken again
+[21:10:19] auto-translate-0102-camera-bench-b: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:10:19] start off-zavial-point (render 0464dabce9ea)
+[21:10:19] start off-arrifana (render 0464dabce9ea)
+[21:10:19] start off-tonel (render 0464dabce9ea)
+[21:10:19] start off-arrifana-point (render 0464dabce9ea)
+[21:10:19] start off-castelejo (render 0464dabce9ea)
+[21:10:37] done auto-translate-0102-camera-bench-b 36.4s (1/31) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:10:38] taken off-castelejo 18.1s, counts when the translation has its 45 programs
+[21:10:38] done off-castelejo 18.1s (2/31)
+[21:10:38] 0464dabce9ea: 1 pictures of the guess count
+[21:10:38] start off-amado (render 0464dabce9ea)
+[21:10:45] taken off-arrifana-point 25.5s, counts when the translation has its 45 programs
+[21:10:45] done off-arrifana-point 25.5s (3/31)
+[21:10:45] 0464dabce9ea: 1 pictures of the guess count
+[21:10:45] start a75-arrifana (render 0464dabce9ea)
+[21:10:59] taken off-zavial-point 39.5s, counts when the translation has its 45 programs
+[21:10:59] done off-zavial-point 39.5s (4/31)
+[21:10:59] 0464dabce9ea: 1 pictures of the guess count
+[21:10:59] start a75-arrifana-point (render 0464dabce9ea)
+[21:11:03] FAILED a75-arrifana 18.2s (5/31) [the page reported 1 kind of error, the first: PAGEERROR@3s lineStep is not defined]
+[21:11:03] start a75-castelejo (render 0464dabce9ea)
+[21:11:04] taken off-tonel 44.6s, counts when the translation has its 45 programs
+[21:11:04] done off-tonel 44.6s (6/31)
+[21:11:04] 0464dabce9ea: 1 pictures of the guess count
+[21:11:04] start a75-tonel (render 0464dabce9ea)
+[21:11:05] done off-amado 27.2s (7/31)
+[21:11:05] start a75-zavial-point (render 0464dabce9ea)
+[21:11:07] taken off-arrifana 47.3s, counts when the translation has its 45 programs
+[21:11:07] done off-arrifana 47.3s (8/31)
+[21:11:07] 0464dabce9ea: 1 pictures of the guess count
+[21:11:07] start a75-amado (render 0464dabce9ea)
+[21:11:16] FAILED a75-arrifana-point 16.9s (9/31) [the page reported 1 kind of error, the first: PAGEERROR@3s lineStep is not defined]
+[21:11:16] start a60-arrifana (render 0464dabce9ea)
+[21:11:19] FAILED a75-tonel 14.5s (10/31) [the page reported 1 kind of error, the first: PAGEERROR@2s lineStep is not defined]
+[21:11:19] start a60-arrifana-point (render 0464dabce9ea)
+[21:11:24] FAILED a75-amado 17.4s (11/31) [the page reported 1 kind of error, the first: PAGEERROR@3s lineStep is not defined]
+[21:11:24] start a60-castelejo (render 0464dabce9ea)
+[21:11:24] FAILED a75-zavial-point 19.7s (12/31) [the page reported 1 kind of error, the first: PAGEERROR@3s lineStep is not defined]
+[21:11:24] start a60-tonel (render 0464dabce9ea)
+[21:11:28] FAILED a75-castelejo 24.6s (13/31) [the page reported 1 kind of error, the first: PAGEERROR@2s lineStep is not defined]
+[21:11:28] start a60-zavial-point (render 0464dabce9ea)
+[21:11:36] FAILED a60-arrifana 19.8s (14/31) [the page reported 1 kind of error, the first: PAGEERROR@1s lineStep is not defined]
+[21:11:36] start a60-amado (render 0464dabce9ea)
+[21:11:37] FAILED a60-arrifana-point 18.8s (15/31) [the page reported 1 kind of error, the first: PAGEERROR@1s lineStep is not defined]
+[21:11:37] start a45-arrifana (render 0464dabce9ea)
+[21:11:49] FAILED a60-tonel 24.7s (16/31) [the page reported 1 kind of error, the first: PAGEERROR@5s lineStep is not defined]
+[21:11:49] start a45-arrifana-point (render 0464dabce9ea)
+[21:11:54] FAILED a60-castelejo 29.6s (17/31) [the page reported 1 kind of error, the first: PAGEERROR@7s lineStep is not defined]
+[21:11:54] start a45-castelejo (render 0464dabce9ea)
+[21:11:55] FAILED a60-zavial-point 27s (18/31) [the page reported 1 kind of error, the first: PAGEERROR@4s lineStep is not defined]
+[21:11:59] FAILED a60-amado 23.6s (19/31) [the page reported 1 kind of error, the first: PAGEERROR@2s lineStep is not defined]
+[21:12:00] FAILED a45-arrifana 22.8s (20/31) [the page reported 1 kind of error, the first: PAGEERROR@2s lineStep is not defined]
+[21:12:00] start a45-tonel (render 0464dabce9ea)
+[21:12:08] FAILED a45-arrifana-point 18.9s (21/31) [the page reported 1 kind of error, the first: PAGEERROR@2s lineStep is not defined]
+[21:12:15] start a60o-arrifana (render 0464dabce9ea)
+[21:12:19] FAILED a45-castelejo 25s (22/31) [the page reported 1 kind of error, the first: PAGEERROR@3s lineStep is not defined]
+[21:12:19] start a45-amado (render 0464dabce9ea)
+[21:12:23] start a60o-arrifana-point (render 0464dabce9ea)
+[21:12:24] FAILED a45-tonel 23.4s (23/31) [the page reported 1 kind of error, the first: PAGEERROR@2s lineStep is not defined]
+[21:12:27] start a45-zavial-point (render 0464dabce9ea)
+[21:12:32] FAILED a60o-arrifana 16.5s (24/31) [the page reported 1 kind of error, the first: PAGEERROR@1s lineStep is not defined]
+[21:12:32] start a60o-tonel (render 0464dabce9ea)
+[21:12:35] FAILED a45-amado 16.3s (25/31) [the page reported 1 kind of error, the first: PAGEERROR@1s lineStep is not defined]
+[21:12:35] start a60o-zavial-point (render 0464dabce9ea)
+[21:12:39] FAILED a60o-arrifana-point 15.9s (26/31) [the page reported 1 kind of error, the first: PAGEERROR@1s lineStep is not defined]
+[21:12:39] start a60o-amado (render 0464dabce9ea)
+[21:12:43] FAILED a45-zavial-point 16.1s (27/31) [the page reported 1 kind of error, the first: PAGEERROR@1s lineStep is not defined]
+[21:12:48] FAILED a60o-tonel 16.2s (28/31) [the page reported 1 kind of error, the first: PAGEERROR@1s lineStep is not defined]
+[21:12:51] FAILED a60o-zavial-point 15.8s (29/31) [the page reported 1 kind of error, the first: PAGEERROR@1s lineStep is not defined]
+[21:12:52] start a60o-castelejo (render 0464dabce9ea)
+[21:12:55] FAILED a60o-amado 16.2s (30/31) [the page reported 1 kind of error, the first: PAGEERROR@1s lineStep is not defined]
+[21:13:12] FAILED a60o-castelejo 20.7s (31/31) [the page reported 1 kind of error, the first: PAGEERROR@2s lineStep is not defined]
+[21:13:13] metrics.js: 30 pictures in 0.32 s: /Users/flo/surf-gpu-work/out/0102-camera-trial1/metrics.json
+[21:13:16] sheet.js: sheets in 3.1 s
+[21:13:16] films: every tenth frame kept, 18 removed
+[21:13:21] 7 of 31 ok in 204 s: /Users/flo/surf-gpu-work/out/0102-camera-trial1/results.json
