@@ -1,0 +1,10 @@
+{
+ "note": "Veil: check",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-veil-main",
+   "name": "check-veil-main"
+  }
+ ]
+}
