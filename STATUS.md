@@ -5,25 +5,26 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:24 | 199 GB | 34 %, 36 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:24 | 198 GB | 42 %, 35 % | working |
 
-## Running (4)
+## Running (5)
 
-- **0102-strip-14b** 5 of 9, pictures, since 14:21, mac-metal-ae13
-- **0102-crater-band** 5 of 6, pictures, since 14:23, mac-metal-ae13
-- **0102-shade-still2** 0 of 56, pictures, since 14:23, mac-metal-ae13
+- **0102-strip-14b** 6 of 9, pictures, since 14:21, mac-metal-ae13
+- **0102-crater-band** 6 of 6, shaders, since 14:23, mac-metal-ae13
+- **0102-shade-still2** 13 of 56, pictures, since 14:23, mac-metal-ae13
 - **0102-crater-tally3** 0 of 10, pictures, since 14:23, mac-metal-ae13
+- **0102-smooth-lip2** 0 of 6, pictures, since 14:24, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (4), in order
 
-1. 0102-crater-body5: 6 pictures
+1. 0102-closeout-peel4: 10 pictures
+2. 0102-power-body2: 12 pictures
+3. 0102-smooth-body2: 36 pictures
+4. 0102-crater-body5: 6 pictures
 
 ## Pictures going up
 
-- 0102-power-one1: 0 of 2 parts
-- 0102-sheet-band2: 0 of 1 parts
-- 0102-sealight-water-cloud: 0 of 1 parts
-- 0102-crater-body2: 0 of 37 parts
+- 0102-crater-body2: 6 of 37 parts
 - 0102-one-white4: 0 of 13 parts
 - 0102-shade-s1: 0 of 16 parts
 - 0102-veil-pack: 0 of 1 parts

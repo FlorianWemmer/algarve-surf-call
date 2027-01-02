@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:24:14Z",
- "disk_free_gb": 199,
+ "updated": "2027-01-02T14:24:50Z",
+ "disk_free_gb": 198,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:52:42Z",
-   "beat": "2027-01-02T14:24:14Z",
-   "free_gb": 199,
-   "gpu_now": 34,
-   "gpu_10min": 36,
+   "beat": "2027-01-02T14:24:50Z",
+   "free_gb": 198,
+   "gpu_now": 42,
+   "gpu_10min": 35,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-strip-14b",
    "since": "2027-01-02T14:21:23Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 6,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -27,8 +27,8 @@
   {
    "id": "0102-crater-band",
    "since": "2027-01-02T14:23:35Z",
-   "stage": "pictures",
-   "done": 5,
+   "stage": "shaders",
+   "done": 6,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-shade-still2",
    "since": "2027-01-02T14:23:45Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 13,
    "total": 56,
    "large": false,
    "exclusive": false,
@@ -53,9 +53,52 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-smooth-lip2",
+   "since": "2027-01-02T14:24:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
+  {
+   "id": "0102-closeout-peel4",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 10,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-power-body2",
+   "kind": "pictures",
+   "total": 13,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-smooth-body2",
+   "kind": "pictures",
+   "total": 38,
+   "pictures": 36,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-crater-body5",
    "kind": "pictures",
@@ -70,26 +113,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-power-one1",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sheet-band2",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-water-cloud",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-body2",
-   "up": 0,
+   "up": 6,
    "parts": 37,
    "worker": "mac-metal-ae13"
   },
