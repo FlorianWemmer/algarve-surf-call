@@ -1879,7 +1879,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       ivec2 at=ivec2(gl_FragCoord.xy);
       gl_FragColor=vec4(0.,3.1415927,9.,0.);
       if(texelFetch(crestColumns,ivec2(at.x,2),0).w<=0.) return;
-      float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, top=3.1415927, thick=9., into=0.;
+      float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, top=3.1415927, thick=9., next=9., into=0.;
       vec2 P=texelFetch(tracedPlaces,at,0).yx, T=normalize(texelFetch(sweptPlaces,at+ivec2(0,rows),0).yx+vec2(1.e-5,0.)), N=vec2(-T.y,T.x), last=vec2(0.);
       vec4 sunk=texelFetch(metPlaces,ivec2(at.x,2),0), end=texelFetch(metPlaces,ivec2(at.x,3),0);
       for(int i=0;i<parts;i++){
@@ -1890,13 +1890,18 @@ function waveMaps(T,renderer,uniforms,fine) {
         bool within=row<=edge ? n>sunk.z : n<sunk.x || (n>sunk.y && n<sunk.w);
         if(row<at.y && dot(b,N)>.004*D) top=min(top,max(0.,atan(b.y,b.x)));
         float den=across(-N,e), t=across(a,e)/(abs(den)<1.e-5 ? 1.e-5 : den), k=across(a,-N)/(abs(den)<1.e-5 ? 1.e-5 : den);
-        if(i>0 && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D && t<thick){ thick=t; into=within ? 1. : 0.; }
+        if(i>0 && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D){
+          if(t<thick){ next=thick; thick=t; into=within ? 1. : 0.; } else next=min(next,t);
+        }
       }
       // Light passes the landed curtain as long as there is air behind it. Towards the end of the tube, and where it is hardly open,
       // the water gets solid by degrees.
-      float deep=distance(texelFetch(metPlaces,ivec2(at.x,0),0).xy,texelFetch(tracedPlaces,ivec2(at.x,edge),0).xy);
+      vec2 tip=texelFetch(tracedPlaces,ivec2(at.x,edge),0).xy;
+      float deep=distance(texelFetch(metPlaces,ivec2(at.x,0),0).xy,tip);
       float solid=end.w*smoothstep(0.,.5*D,deep)*max(max(into,1.-smoothstep(0.,.5*D,distance(P-thick*N,end.yx))),1.-smoothstep(.03*D,.15*D,end.z));
-      thick=min(9.,thick+3.*D*solid*solid);
+      // So it does towards the back of the tube, where ever less air follows before the next water. Behind it there is none at all.
+      float close=(1.-smoothstep(0.,.5*D,next-thick))*smoothstep(.2*D,.6*D,distance(P,tip.yx));
+      thick=min(9.,thick+D*max(3.*solid*solid,.4*close));
       float f=atan(N.y,N.x), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
       // Last: how far the water over this place stands out of its plane. 0 on a face that hides nothing, so that nothing starts at once.
       float shut=texelFetch(metPlaces,ivec2(at.x,1),0).w;
