@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T23:03:18Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 93,
+ "ok": 0,
+ "total": 0,
+ "result": "gate: 9d0c155057cf ok",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}
