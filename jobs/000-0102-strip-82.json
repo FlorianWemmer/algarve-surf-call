@@ -1,0 +1,63 @@
+{
+ "note": "Strip: which white layer makes the dots",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-one-strip-joint11-meas",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.02,
+   "name": "z-noheap",
+   "build": "origin/gpu/0102-one-strip-joint11-meas",
+   "hide": "riders,people,heap",
+   "out": "z-noheap.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.02,
+   "name": "z-nospray",
+   "build": "origin/gpu/0102-one-strip-joint11-meas",
+   "hide": "riders,people,spray",
+   "out": "z-nospray.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 4.0,
+   "name": "a-noheap",
+   "build": "origin/gpu/0102-one-strip-joint11-meas",
+   "hide": "riders,people,heap",
+   "out": "a-noheap.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 4.0,
+   "name": "a-nospray",
+   "build": "origin/gpu/0102-one-strip-joint11-meas",
+   "hide": "riders,people,spray",
+   "out": "a-nospray.png"
+  }
+ ]
+}
