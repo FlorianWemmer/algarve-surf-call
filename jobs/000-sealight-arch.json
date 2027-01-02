@@ -1,0 +1,94 @@
+{
+ "note": "Amado noon: a white arch over the crest with sky beneath it",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-n8",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "arch2.6",
+   "route": "amado?h=12&life=1&eye=front",
+   "clock": "2026-12-31T12:00",
+   "at": 2.6,
+   "out": "arch/2.6.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "arch3.0",
+   "route": "amado?h=12&life=1&eye=front",
+   "clock": "2026-12-31T12:00",
+   "at": 3.0,
+   "out": "arch/3.0.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "arch3.4",
+   "route": "amado?h=12&life=1&eye=front",
+   "clock": "2026-12-31T12:00",
+   "at": 3.4,
+   "out": "arch/3.4.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "arch3.8",
+   "route": "amado?h=12&life=1&eye=front",
+   "clock": "2026-12-31T12:00",
+   "at": 3.8,
+   "out": "arch/3.8.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "arch4.4",
+   "route": "amado?h=12&life=1&eye=front",
+   "clock": "2026-12-31T12:00",
+   "at": 4.4,
+   "out": "arch/4.4.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "archpart",
+   "route": "amado?h=12&life=1&eye=front&parts=1&trial=300",
+   "clock": "2026-12-31T12:00",
+   "at": 3.4,
+   "out": "arch/part.png"
+  }
+ ]
+}
