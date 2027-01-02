@@ -1,0 +1,12 @@
+{
+ "date": "2027-01-02",
+ "from": "11:00",
+ "to": "11:10",
+ "spot": "beliche",
+ "surfed": false,
+ "crowd": 12,
+ "notes": "Florian: fine. Group video from the cliff at 11:00: peaks breaking in sections about 100 m long, about 12 surfers in view; seen from above, no size. An earlier clip in the half dark (about 07:30) showed lines breaking across the bay. Whether they surfed it is not known.",
+ "by": "Florian",
+ "predicted_m": 0.99,
+ "model_m": 1.16
+}

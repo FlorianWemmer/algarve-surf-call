@@ -3127,13 +3127,19 @@ function finish(T,renderer,fine) {
   // Mean log brightness of the water (what lies under 1.5 to 4 m), or of the whole picture with little in view.
   // Looks at 16 x 16 points, all of them for a first picture, then 16 with each, one in every row and column.
   // x: the result. yzw: running means of all, of the water and of its share, in full floats: half ones lose small steps.
-  const meter=pass(sounding+`
+  const meter=pass('uniform float hidden;'+sounding+`
     void main(){
       vec3 sum=vec3(0.);
       int rounds=keep>0. ? 1 : 16;
       for(int j=0;j<rounds;j++) for(int i=0;i<16;i++){
         vec2 p=(vec2(float(i),mod(float(7*i+j)+seed,16.))+.5)/16.;
-        float l=textureLod(glare,p,4.).a, w=0., d=texelFetch(depths,pixelAt(p),0).r;
+        float d=texelFetch(depths,pixelAt(p),0).r, w=0., l;
+        // Behind the forecast nothing is drawn: the water right above it stands for what lies there, and goes on getting
+        // darker towards the eye as it does there.
+        float under=d<.0001 ? hidden-p.y : 0.;
+        if(under>0.){ p.y=hidden; d=texelFetch(depths,pixelAt(p),0).r; }
+        l=textureLod(glare,p,4.).a;
+        if(under>0.) l-=.7*min(under,.2)/.12*clamp(textureLod(glare,p+vec2(0.,.12),4.).a-l,0.,.4);
         if(occlusion>0. && d<1.){
           vec4 q=unproject*vec4(2.*vec3(p,d)-1.,1.);
           w=1.-smoothstep(1.5,4.,dot(upward.xyz,q.xyz/q.w)+upward.w);
@@ -3142,7 +3148,7 @@ function finish(T,renderer,fine) {
       }
       sum=mix(sum/float(16*rounds),texelFetch(light,ivec2(0),0).gba,keep);
       gl_FragColor=vec4(mix(sum.x,sum.y/max(sum.z,1.e-4),smoothstep(.03,.12,sum.z)),sum);
-    }`), meters=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type:T.FloatType,depthBuffer:false}));
+    }`), hidden=meter.uniforms.hidden={value:0}, meters=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type:T.FloatType,depthBuffer:false}));
   let metered=0, filmed={};
   // Grading: upscale, occlusion, glare, white balance, exposure, tone curve, motion blur, dither.
   const develop=pass(`
@@ -3286,9 +3292,10 @@ function finish(T,renderer,fine) {
     },
     // keep: share of the last picture. view: the camera, or null for no occlusion. tint: hourLight().
     // direct: share of the sun. calm: height in metres above which nothing moves. adapt: seconds. take: film shot. stands: how wide
-    // froth lays shade on the water, in metres.
-    end(grade,low,keep,cloud,view,tint,direct=0,calm=0,adapt=0,take=null,stands=0) {
+    // froth lays shade on the water, in metres. top: of what the forecast hides, from 0 to 1.
+    end(grade,low,keep,cloud,view,tint,direct=0,calm=0,adapt=0,take=null,stands=0,top=0) {
       renderer.finer=[1,1];
+      hidden.value=top+.04;
       develop.uniforms.grade.value=grade;
       const balance=develop.uniforms.balance.value.set(1,1,1);
       if (tint) {
@@ -5558,7 +5565,7 @@ function groundCover(T,sites,uniforms) {
     uniforms:{...uniforms,blades:{value:groundCover.blades??=meadow(T)}},vertexShader:`
       attribute vec4 bush;
       attribute vec2 grade;
-      uniform sampler2D ortho,roadMask;
+      uniform sampler2D ortho,roadMask,sandMap;
       uniform float hasYards;
       uniform vec4 bedFrame;
       uniform float mapped,tide;
@@ -5587,6 +5594,7 @@ function groundCover(T,sites,uniforms) {
           if(max(lot.r,lot.b)>.25) return;
         }
         vec2 place=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bush.xz+offset+vec2(0.,29.))/1600.;
+        if(textureLod(sandMap,vec2(place.x,1.-place.y),0.).r>.45) return;
         vec3 cover=textureLod(ortho,place,1.).rgb;
         float dry=smoothstep(.24,.56,dot(cover,vec3(.3,.59,.11)));
         if(!stone && dry>.56+.39*fract(seed*53.)) return;
@@ -5723,7 +5731,7 @@ function* scrub(T,coast,fine,pixelHeight) {
   const bushes=new T.Mesh(geometry,new T.ShaderMaterial({uniforms:{...coverUniforms,pixelHeight,sprig:{value:scrub.twig??=twig(T)}},side:T.DoubleSide,alphaToCoverage:true,vertexShader:`
       attribute vec4 bush;
       attribute vec2 grade;
-      uniform sampler2D ortho,roadMask;
+      uniform sampler2D ortho,roadMask,sandMap;
       uniform float hasYards;
       uniform vec4 bedFrame;
       uniform float mapped, tide, pixelHeight;
@@ -5737,6 +5745,7 @@ function* scrub(T,coast,fine,pixelHeight) {
         // Keep plants through blue shadows, let bright paths and exposed rock interrupt the cover.
         float grows=mapped*(1.-smoothstep(.42,.57,light))*(1.-smoothstep(.065,.17,light-wide));
         grows*=mix(.65,1.,smoothstep(-.055,.025,seen.g-seen.b));
+        if(bush.y<7.) grows*=1.-smoothstep(.15,.55,textureLod(sandMap,vec2(place.x,1.-place.y),0.).r);
         vec4 eye=viewMatrix*modelMatrix*vec4(bush.xyz,1.);
         float size=(.53+1.06*bush.w*bush.w)*(1.+.34*(1.-smoothstep(.14,.37,light)))*smoothstep(.10,.65,grows)*(1.-smoothstep(560.,720.,-eye.z));
         gl_Position=vec4(2.,2.,2.,1.);
@@ -5860,7 +5869,7 @@ function* groves(T,coast,fine,uniforms,pixelHeight) {
     vertexShader:`
       attribute vec4 bush;
       attribute vec2 grade;
-      uniform sampler2D ortho,roadMask;
+      uniform sampler2D ortho,roadMask,sandMap;
       uniform vec4 bedFrame;
       uniform float mapped,hasYards,tide,pixelHeight;
       varying vec3 point,tint,slope;
@@ -5877,7 +5886,7 @@ function* groves(T,coast,fine,uniforms,pixelHeight) {
         vec3 seen=textureLod(ortho,place,2.).rgb;
         float lightness=dot(seen,vec3(.3,.59,.11));
         float grows=1.-smoothstep(.35,.55,lightness);
-        if(grows<.1) return;
+        if(grows<.1 || (bush.y<7. && textureLod(sandMap,vec2(place.x,1.-place.y),0.).r>.4)) return;
         if(hasYards>.5){
           vec3 lot=textureLod(roadMask,.5+bush.xz/1600.,0.).rgb;
           if(max(lot.r,lot.b)>.15) return;
@@ -6434,6 +6443,27 @@ function cafeFront(kind,width,depth,seed,box,point,ix) {
   }
 }
 
+// A ridge is a shared edge where the two roof planes slope away from
+// each other. Compare their cross slopes to skip valleys and triangulation.
+function roofFolds(pos,base,triangles) {
+  const edges=new Map(), folds=[];
+  for(let i=0;i<triangles.length;i+=3) for(let j=0;j<3;j++) {
+    let a=base+triangles[i+j], b=base+triangles[i+(j+1)%3];
+    if(a>b) [a,b]=[b,a];
+    const k=3*(base+triangles[i+(j+2)%3]), key=a+','+b;
+    a*=3; b*=3;
+    const x=pos[b]-pos[a], z=pos[b+2]-pos[a+2], span=Math.hypot(x,z);
+    if(span<.28) continue;
+    const u=pos[k]-pos[a],v=pos[k+2]-pos[a+2], side=(x*v-z*u)/span;
+    if(Math.abs(side)<.015) continue;
+    const slope=(pos[k+1]-pos[a+1]-(pos[b+1]-pos[a+1])*(x*u+z*v)/(span*span))/Math.abs(side);
+    const other=edges.get(key);
+    if(other && other.side*side<0 && slope+other.slope<-.16) folds.push([a,b,z/span,-x/span,span]);
+    edges.set(key,{side,slope});
+  }
+  return folds;
+}
+
 // Houses and roads from OpenStreetMap. A positive size is a building height, a negative one a road width.
 function* village(T,spot,coast,light,load,redraw) {
   const {tide,sunDir,directSun,groundDepth,groundVP,sceneTint}=light;
@@ -6441,7 +6471,7 @@ function* village(T,spot,coast,light,load,redraw) {
   if(!key)return;
   const area=survey.villages[key];
   const [ox,oy]=area.offsets[spot.id],a=spot.facing*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
-  const pos=[],uv=[],col=[],ix=[],houses=[],h=coast.geometry.userData.height;
+  const contacts=[],pos=[],uv=[],col=[],ix=[],houses=[],h=coast.geometry.userData.height;
   const canvas=document.createElement('canvas');
   canvas.width=canvas.height=1536;
   const ctx=canvas.getContext('2d');
@@ -6515,23 +6545,48 @@ function* village(T,spot,coast,light,load,redraw) {
       const roof=top+size,base=pos.length/3;
       const mid=ring.reduce((a,p)=>a.add(p),new T.Vector2()).multiplyScalar(1/ring.length);
       const drawn=area.roofs[v.join(',')], simple=drawn ? null : plainHip(ring,size,house), hip=drawn ?? simple, tile=hip?.[2];
+      // Bounds on these two channels are disjoint from shop intervals
+      // and glass tangents. Roof coordinates can take any signed value.
       const roofVertex=(p,rise)=>{
         const x=.7*p.x+.3*mid.x,z=.7*p.y+.3*mid.y+29;
         const u=p.x-mid.x,v=p.y-mid.y;
         // tint on roofs: metres along and across the house, red of the tiles. Red 0: colour from the photo.
         const frame=[u*axis.x+v*axis.y,v*axis.x-u*axis.y,tile ? tile[0]/255 : 0];
-        if(tile) return vertex(p.x,roof+rise,p.y,frame,tile[1]/255,tile[2]/255);
-        return vertex(p.x,roof+rise,p.y,frame,.5+(c*x-s*z)/1600,.5-(s*x+c*z)/1600);
+        const id=tile ? vertex(p.x,roof+rise,p.y,frame,tile[1]/255,tile[2]/255)
+          : vertex(p.x,roof+rise,p.y,frame,.5+(c*x-s*z)/1600,.5-(s*x+c*z)/1600);
+        houses[3*id+1]=hip ? -2 : -4;
+        return id;
       };
       for(const p of ring)roofVertex(p,0);
       if(hip){
         const [ridges,triangles]=hip;
         for(const [e,n,rise] of ridges) roofVertex(simple ? new T.Vector2(e,n) : local(e-.1*ox,n-.1*oy),rise);
         for(const j of triangles) ix.push(base+j);
+        if(mid.length()<460) {
+          // Raised half-round barrel caps, in the same batch as the roof.
+          for(const [a,b,nx,nz,span] of roofFolds(pos,base,triangles)) {
+            const start=pos.length/3;
+            for(let j=0;j<=5;j++) {
+              const angle=Math.PI*j/5, w=.145*Math.cos(angle), lift=.145*Math.sin(angle)-.026;
+              for(const k of [a,b]) {
+                const id=vertex(pos[k]+nx*w,pos[k+1]+lift,pos[k+2]+nz*w,
+                  [k===a ? 0 : Math.hypot(span,pos[b+1]-pos[a+1]),j/5,tile ? tile[0]/255 : .76],
+                  tile ? tile[1]/255 : .40,tile ? tile[2]/255 : .25);
+                houses[3*id+1]=-3;
+              }
+              const u=start+2*j;
+              if(j) ix.push(u-2,u-1,u,u,u-1,u+1);
+            }
+          }
+        }
         if (size<7 && house<.7) {
           // The mean of a concave footprint can be outside the house. Anchor the flue on a ridge.
           const [e,n,rise]=ridges.reduce((a,b)=>a[2]>b[2] ? a : b);
           const at=simple ? new T.Vector2(e,n).lerp(mid,.25) : local(e-.1*ox,n-.1*oy);
+          // Roof vertices precede the caps. Interpolate the offset to the flue.
+          for(let i=base;i<base+ring.length+ridges.length;i++) {
+            contacts.push(i,pos[3*i]-at.x,pos[3*i+2]-at.y,1);
+          }
           const rim=roof+rise+.48+.34*house;
           const shaft=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[at.x,at.y,a*axis.x-b*axis.y,a*axis.y+b*axis.x]);
           masonry(shaft,[[.26,roof,1],[.26,rim,1],[.19,rim,-.5],[.19,rim+.18,-.5],
@@ -6562,14 +6617,17 @@ function* village(T,spot,coast,light,load,redraw) {
           vertex(q.x,roof-fall,q.y,[.94,-9,.94],.90,.82);
           vertex(q.x,roof-drop-thickness,q.y,[.68,-9,.94],.90,.82);
           vertex(p.x,roof-drop-thickness,p.y,[.33,-9,.94],.90,.82);
-          return {i,taper};
+          // A terrace and its overhang meet at the wall but only the
+          // terrace receives the parapet contact shade.
+          const inner=!hip && ring.length===4 && mid.length()<460 ? roofVertex(p,0) : base+j;
+          return {i,taper,inner};
         });
         for(let j=0;j<ring.length;j++) if(open[j]) {
           const k=(j+ring.length-1)%ring.length;
           const a=side<0 ? k : j, b=side<0 ? j : k, u=edge[a].i, w=edge[b].i;
           if(edge[a].taper && edge[b].taper) continue;
-          if(!edge[a].taper) ix.push(base+a,u,w,u+2,u+3,w+3);
-          if(!edge[b].taper) ix.push(base+a,w,base+b,u+2,w+3,w+2);
+          if(!edge[a].taper) ix.push(edge[a].inner,u,w,u+2,u+3,w+3);
+          if(!edge[b].taper) ix.push(edge[a].inner,w,edge[b].inner,u+2,w+3,w+2);
           ix.push(u+1,u+2,w+2,u+1,w+2,w+1);
         }
       }
@@ -6586,6 +6644,20 @@ function* village(T,spot,coast,light,load,redraw) {
         if(mid.length()<300) profile.push([.012,lip,.52],[.012,lip+.074,1],[-.25,lip+.074,1],[-.25,lip,.62]);
         profile.push([-.22,lip,.82],[-.22,roof,.4]);
         masonry(rim,profile,'parapet');
+        // Linear distances remain exact across either diagonal of a convex
+        // quadrilateral, including skew terraces. Keep the overhang clear.
+        if(ring.length===4 && ring.every((p,j)=>{
+          const a=ring.at(j-1),b=ring[(j+1)%4];
+          return side*(p.x-a.x)*(b.y-p.y)>side*(p.y-a.y)*(b.x-p.x);
+        })) ring.forEach((p,j)=>{
+          const d=ring.map((q,k)=>{
+            const a=ring.at(k-1);
+            return side*((q.x-a.x)*(p.y-a.y)-(q.y-a.y)*(p.x-a.x))/q.distanceTo(a);
+          });
+          contacts.push(base+j,d[0],d[1],d[2]);
+          houses[3*(base+j)+1]=-5;
+          houses[3*(base+j)+2]=d[3];
+        });
       }
       // Prefer one broad exposed approach, with a level doorstep, to a door on every elevation.
       let front=-1,score=-Infinity;
@@ -6784,6 +6856,11 @@ function* village(T,spot,coast,light,load,redraw) {
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('pigment',new T.Float32BufferAttribute(col,4));
   const decks=new Float32Array(pos.length/3*4);
+  // Roof and wall vertices are separate, so they can share the attribute.
+  for(let i=0;i<contacts.length;i+=4) {
+    const j=4*contacts[i];
+    decks[j]=contacts[i+1]; decks[j+1]=contacts[i+2]; decks[j+2]=contacts[i+3];
+  }
   // Interpolate distance to both slab ends in metres across each bay.
   for(const b of facades) if(b.decks) {
     const bay=b.prev.distanceTo(b.p)/b.span;
@@ -6861,7 +6938,8 @@ function* village(T,spot,coast,light,load,redraw) {
       void main(){
         vec3 n=normalize(cross(dFdx(point),dFdy(point)));
         float visible=visibilityAt(point,n);
-        bool roof=abs(n.y)>.5;
+        bool surface=shopRange.x< -1.5, cap=surface && abs(shopRange.x+3.)<.5;
+        bool roof=surface || abs(n.y)>.5;
         float entry=floor((paint.x+.5)*.5);
         vec3 base=roof ? vec3(.71,.60,.50) : mix(vec3(.54,.51,.47),vec3(.96,.93,.86),paint.x-2.*entry);
         if(!roof) {
@@ -6880,33 +6958,66 @@ function* village(T,spot,coast,light,load,redraw) {
             base*=mix(vec3(1.),vec3(.86,.81,.75),age*age);
           }
         }
-        if(roof && paint.z>=0. && (paint.z>0. || mapped>0.)) {
+        if(surface) {
+          if(n.y<0.) n=-n;
           float clay=1.;
           if(paint.z>0.) {
             base=mix(vec3(.75,.395,.245),photoTone(vec3(paint.z,wall)),.72);
-          } else {
+          } else if(mapped>0.) {
             vec3 rgb=texture2D(ortho,wall).rgb;
             clay=smoothstep(.04,.16,rgb.r-rgb.g);
             base=mix(vec3(.82,.80,.76),vec3(.75,.395,.245),clay)*clamp(rgb.r+.10,.60,1.);
             vec4 tile=street((wall-.5)*1600.);
             base=mix(base,tile.rgb,tile.a*.72);
-            base/=mix(vec3(1.),photoLight(n*sign(n.y)),.8);
+            base/=mix(vec3(1.),photoLight(n),.8);
+          } else clay=0.;
+          if(cap) {
+            float run=paint.x/.37, aa=fwidth(run);
+            float seam=1.-smoothstep(.035,.08+aa,min(fract(run),1.-fract(run)));
+            base*=1.04-.30*seam*(1.-smoothstep(.12,.45,aa))-.28*smoothstep(.29,.5,abs(paint.y-.5));
+          } else if(shopRange.x> -2.5) {
+            // The cross product in house coordinates gives downhill in
+            // plan. Match its sign to the outward normal on either winding.
+            vec3 frame=vec3(paint.xy,point.y);
+            vec3 dx=dFdx(frame),dy=dFdy(frame);
+            vec3 plane=cross(dx,dy);
+            if(n.y>.05 && n.y<.9999 && dot(plane.xy,plane.xy)>0.) {
+              vec2 fall=sign(plane.z)*normalize(plane.xy);
+              mat2 axes=mat2(vec2(fall.y,-fall.x)/.22,fall/(.34*n.y));
+              vec2 courses=paint.xy*axes;
+              vec2 footprint=abs(dx.xy*axes)+abs(dy.xy*axes);
+              vec2 detail=1.-smoothstep(vec2(.15),vec2(.48),footprint);
+              float roll=6.283185*courses.x, groove=.5-.5*cos(roll);
+              float row=fract(courses.y+.035*cos(roll)*detail.x);
+              float lap=1.-smoothstep(.01,.13+footprint.y*.43,row);
+              float fired=plaster(floor(courses+vec2(.5,0.))+.5)-.5;
+              // Curved clay and a turned-down lip. Only perturb lighting,
+              // leaving the shadow projection on the original roof plane.
+              vec3 across=normalize(vec3(n.z,0.,-n.x));
+              vec3 down=cross(across,n);
+              n=normalize(n+clay*(across*.64*sin(roll)*detail.x+
+                down*(.38*smoothstep(.83,1.,row)-.07)*detail.y));
+              float occlusion=.27*groove*groove*detail.x+.36*lap*detail.y;
+              base*=1.+clay*(.10*detail.x-occlusion+.25*fired*detail.x*detail.y);
+            }
+            if(balcony.z>.5) {
+              float dist=length(max(abs(balcony.xy)-.26,vec2(0.)));
+              base*=1.-.55*(1.-smoothstep(0.,.43,dist));
+            }
+          } else {
+            // A flat terrace has grout, not barrel tiles, even when its
+            // photographed surface is terracotta.
+            vec2 p=paint.xy/.46, aa=fwidth(p);
+            vec2 joint=strip(vec2(.012),abs(fract(p)-.5),max(aa*.5,vec2(.001)));
+            base*=1.-.22*max(joint.x,joint.y)*(1.-smoothstep(.18,.65,max(aa.x,aa.y)));
+            if(shopRange.x< -4.5) {
+              float edge=min(min(balcony.x,balcony.y),min(balcony.z,shopRange.y));
+              base*=1.-.48*(1.-smoothstep(.20,.79,edge));
+            }
           }
-          vec3 frame=vec3(paint.xy,point.y);
-          vec3 dx=dFdx(frame),dy=dFdy(frame);
-          vec2 fall=abs(n.y)>.9999 ? vec2(0.,1.) : normalize(cross(dx,dy).xy);
-          mat2 tileAxes=mat2(vec2(fall.y,-fall.x)/.22,fall/.34);
-          vec2 courses=paint.xy*tileAxes;
-          vec2 footprint=abs(dx.xy*tileAxes)+abs(dy.xy*tileAxes);
-          vec2 detail=1.-smoothstep(vec2(.15),vec2(.48),footprint);
-          vec2 tileShade=cos(6.283185*courses)*detail;
-          // Individual curved tiles have a pale ridge, a dark overlap and a fired colour.
-          float joint=1.-smoothstep(.025,.10,fract(courses.y));
-          float fired=plaster(floor(courses)+.5)-.5;
-          base*=1.+clay*(dot(tileShade,vec2(.15,.041))-.27*joint*detail.y+.23*fired*detail.x*detail.y);
-        }
+        } else if(roof && paint.g< -8.5 && paint.g> -9.5) base=vec3(.94,.90,.82);
         vec3 lit=base*daylight((vec3(.49,.53,.59)+.24*abs(n.y))*sceneTint[6],vec3(.76,.65,.52),directSun*(visible*max(0.,dot(n,sunDir))+(roof ? 0. : .17)),n.y,.20,1.);
-        if(roof && paint.g< -8.5 && paint.g> -9.5) lit*=mix(.38,1.,paint.x);
+        if(!surface && roof && paint.g< -8.5 && paint.g> -9.5) lit*=mix(.38,1.,paint.x);
         lit*=mix(.69,1.,smoothstep(-.15,1.35,paint.a));
         if(!roof && paint.g>-8.) {
           vec2 cell=fract(wall), d=abs(cell-.5), width=fwidth(wall);
@@ -7343,9 +7454,12 @@ function woodland(T,land,fine,exposed) {
   mesh.layers.set(1);
   mesh.frustumCulled=false;
   land.add(mesh);
-  land.userData.plantTrees=photo=>{
+  land.userData.surveyCover=photo=>{
     const pixels=coverPixels(photo);
     if(!pixels) return;
+    const beach=local.sandMap.value;
+    beachMask(land.geometry.userData,pixels,local.bedFrame.value,beach.image.data);
+    beach.needsUpdate=true;
     const n=geometry.instanceCount=woodlandSites(land.geometry.userData,pixels,local.bedFrame.value,exposed,sites.array);
     sites.needsUpdate=true;
     // Stamp contact shade into the same ground map as the nearby scrub.
@@ -7359,8 +7473,44 @@ function woodland(T,land,fine,exposed) {
         }
     }
     roots.needsUpdate=true;
-    delete land.userData.plantTrees;
+    delete land.userData.surveyCover;
   };
+}
+
+// Trace dry sand inland from the tidal strip on the 5 m photo grid.
+// An isolated dark cell surrounded by sand is often a parasol or towel.
+// Neither those holes nor a sharpening pass should change the material.
+function beachMask({soil,paved,rooftop},pixels,{x:c,y:s},mask) {
+  const n=320, warm=new Uint8Array(n*n), queue=new Uint32Array(n*n);
+  let end=0;
+  for(let i=0;i<warm.length;i++) {
+    const j=i*4;
+    if(pixels[j]>143 && pixels[j+1]>115 && pixels[j]-pixels[j+2]>15 && pixels[j+3]>235) warm[i]=1;
+  }
+  const open=new Uint8Array(n*n);
+  for(let v=1;v<n-1;v++) for(let u=1;u<n-1;u++) {
+    const i=v*n+u;
+    if(!warm[i]) {
+      if(pixels[4*i+3]<236) continue;
+      const near=warm[i-1]+warm[i+1]+warm[i-n]+warm[i+n]+warm[i-n-1]+warm[i-n+1]+warm[i+n-1]+warm[i+n+1];
+      if(near<5) continue;
+    }
+    const east=(u-159.5)*5,south=(v-159.5)*5,x=c*east+s*south,z=c*south-s*east-29;
+    const y=soil(x,z);
+    if(!(y>-.6 && y<6.8) || paved?.(x,z) || rooftop?.(x,z)>-Infinity) continue;
+    if(y<=2.35) {
+      queue[end++]=i;
+      mask[i]=255;
+    } else open[i]=1;
+  }
+  for(let j=0;j<end;j++) {
+    const i=queue[j];
+    for(const k of [i-1,i+1,i-n,i+n]) if(open[k]) {
+      open[k]=0;
+      mask[k]=255;
+      queue[end++]=k;
+    }
+  }
 }
 
 // A common 5 m grid for the beach and tree surveys.
@@ -7730,11 +7880,13 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   // Keep the bare soil for planting. Later height queries also include roofs and paving.
   const soil=yield* indexHeights(geometry,step/(fine ? 6 : 3));
   Object.assign(geometry.userData,{soil,ground:soil,height:soil});
+  const sandMap=smoothMap(T,new Uint8Array(320*320),320,320,T.RedFormat);
+  geometry.addEventListener('dispose',()=>sandMap.dispose());
   const scrubSteps=fine ? 12 : 7;
   const [flownAzimuth,flownAltitude,flownSky]=photoSun[spot.id] ?? [0,90,0], turn=flownAzimuth*Math.PI/180-bearing, rise=flownAltitude*Math.PI/180;
   const flown=new T.Vector4(Math.sin(turn)*Math.cos(rise),Math.sin(rise),-Math.cos(turn)*Math.cos(rise),flownSky);
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    uniforms:{grain:{value:grain},rockTile,rockSlope,cliffScan,cliffNormal,scanReady,soilScan,soilNormal,soilReady,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
+    uniforms:{sandMap:{value:sandMap},grain:{value:grain},rockTile,rockSlope,cliffScan,cliffNormal,scanReady,soilScan,soilNormal,soilReady,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},photoSun:{value:flown},
       figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
       slate:{value:slate},
@@ -7759,7 +7911,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
       uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
       uniform sampler2D ortho, rockTile, rockSlope, slopeTile, shoreMirror;
-      uniform sampler2D cliffScan, cliffNormal, roots, soilScan, soilNormal;
+      uniform sampler2D cliffScan, cliffNormal, roots, soilScan, soilNormal, sandMap;
       uniform float scanReady, soilReady;
       uniform mat4 shoreMatrix;
       uniform float omega,k,face,shoreWeight;
@@ -7836,6 +7988,25 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec2 f=fract(q)-.5-.16*(h-.5);
         float turn=6.2832*h.x, d=length(vec2(cos(turn)*f.x+sin(turn)*f.y,.68*(cos(turn)*f.y-sin(turn)*f.x)));
         return (1.-smoothstep(.01,.18+.05*h.y,d))*(.45+.55*h.y)-.28*smoothstep(.14,.21,d)*(1.-smoothstep(.21,.28,d));
+      }
+      // Alternating heels and forefeet follow interrupted, curving paths.
+      // Distances are in metres, with a narrow raised rim of displaced sand.
+      float footTrail(vec2 p){
+        float lane=floor(p.y/6.);
+        float phase=lane*43.71;
+        float along=p.x+.14*sin(.71*p.x+phase);
+        float stride=along/.64+phase;
+        float side=mod(floor(stride),2.)*2.-1.;
+        float across=p.y-6.*lane-3.+1.35*sin(.17*p.x+phase)+.39*sin(.51*p.x-phase);
+        vec2 f=vec2(.64*(fract(stride)-.5),across-.095*side);
+        if(abs(f.y)>.15) return 0.;
+        f.y+=side*.16*f.x;
+        float heel=length((f+vec2(.077,0.))*vec2(19.,22.));
+        float toe=length((f-vec2(.052,0.))*vec2(12.,17.));
+        float arch=length((f+vec2(.018,.016*side))*vec2(15.,30.));
+        float d=min(min(heel,toe),arch);
+        float fade=smoothstep(-.54,.54,sin(.23*along+phase)+.48*cos(.67*along-phase));
+        return fade*((1.-smoothstep(.35,1.13,d))-.19*smoothstep(.96,1.23,d)*(1.-smoothstep(1.23,1.56,d)));
       }
       vec2 rippled(vec2 q){ return (texture2D(slopeTile,q).rg*255.-128.)/127.; }
       vec4 untiled(vec2 uv,vec2 dx,vec2 dy){
@@ -7921,10 +8092,13 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         cover=photoTone(cover/flown);
         float extentEN=max(abs(en.x),abs(en.y));
         float landPhoto=mapped*(1.-stone)*(1.-smoothstep(710.,785.,extentEN));
-        float pale=landPhoto*smoothstep(.73,.87,cover.r)*smoothstep(.065,.13,cover.r-cover.b);
+        float strandMask=texture2D(sandMap,.5+en*vec2(1.,-1.)/1600.).r;
+        float pale=landPhoto*smoothstep(.14,.64,strandMask+.16*(macro.r-.5)+.07*(chips.g-.5));
         float flatLand=landPhoto*smoothstep(.91,.98,up)*smoothstep(.6,1.1,bed.y)*(1.-smoothstep(6.,9.,bed.y));
         float sand=(1.-stone)*smoothstep(.946,.989,up+.082*pale+.017*(chips.g-.5))*
                    (1.-smoothstep(2.4,3.35,bed.y+.65*macro.r+.42*(chips.r-.5)-.26*pale));
+        // Keep the survey rock mask and steep banks intact at the dry edge.
+        sand=max(sand,pale*smoothstep(.91,.974,up)*(1.-smoothstep(5.8,7.,bed.y)));
         float west=zavial*smoothstep(-120.,100.,bed.x);
         float pictured=finely*landPhoto*(1.-sand)*smoothstep(1.4,3.2,bed.y)*smoothstep(.34,.62,up);
         vec3 around=texture2D(ortho,.5+en/1600.,4.6).rgb/flown;
@@ -7935,7 +8109,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         cover=mix(cover,photoTone(around),steepFace);
         pictured*=1.-steepFace;
         float canopy=.44*macro.r+.35*ledge.b+.21*chips.b;
-        float plants=(1.-stone)*smoothstep(3.,8.,bed.y)*
+        float plants=(1.-sand)*(1.-stone)*smoothstep(3.,8.,bed.y)*
                      smoothstep(.72,.94,up+.23*(macro.g-.5)+.09*west)*
                      smoothstep(.04,.49,canopy+.14*west);
         float cliff=(1.-stone)*(1.-smoothstep(.66,.96,up));
@@ -7990,24 +8164,31 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           ${fine ? 'pocks=untiled(bed.xz*.21,dx.xz*.21,dy.xz*.21).rgb;' : 'pocks=textureGrad(foamTile,bed.xz*.21,dx.xz*.21,dy.xz*.21).rgb;'}
           ${fine ? 'steps=untiled(bed.xz*.47,dx.xz*.47,dy.xz*.47).rgb;' : 'steps=textureGrad(foamTile,bed.xz*.47,dx.xz*.47,dy.xz*.47).rgb;'}
         }
-        float trodden=dry*mix(.45,1.,smoothstep(.40,.62,texture2D(grain,bed.xz*.00021+.3).g));
-        float pressed=0.;
+        float trodden=dry*mix(.16,.92,smoothstep(.40,.62,texture2D(grain,bed.xz*.00021+.3).g));
+        float pressed=0.,prints=0.;
+        if(eyeRange<43. && sand>.08 && point.y>.5){
+          vec2 path=bed.xz+.035*(pocks.rg-.5);
+          prints=max(footTrail(mat2(.96,.28,-.28,.96)*path),footTrail(mat2(.28,-.96,.96,.28)*path+3.14));
+          prints*=smoothstep(.5,1.2,point.y)*(1.-smoothstep(.018,.064,covers))*(1.-smoothstep(23.,43.,eyeRange));
+        }
         if(eyeRange<70. && trodden*sand>.02){
-          vec2 q=bed.xz+.35*(dimples.rg-.5);
+          vec2 q=bed.xz+.065*(dimples.rg-.5);
           pressed=max(hollow(q*1.45),max(hollow(mat2(.8,.6,-.6,.8)*q*1.8+7.3),max(hollow(mat2(.35,-.94,.94,.35)*q*1.6+5.7),.7*hollow(mat2(.6,-.8,.8,.6)*q*2.6+3.1))))*(1.-smoothstep(28.,70.,eyeRange));
         }
-        float drifted=0.;
+        float ripple=0.;
         if(${fine} && eyeRange<36. && dry*sand>.02){
           // No normalize() of what can be zero long: WGSL leaves it undefined, and some GPUs give NaN.
           vec2 wind=windVelocity+vec2(.3,.1); wind*=inversesqrt(max(1.e-6,dot(wind,wind)));
           vec2 warp=textureGrad(grain,bed.xz*.0105,dx.xz*.0105,dy.xz*.0105).rg-.5;
-          float phase=dot(bed.xz,wind)/.085+9.*warp.x+3.*(textureGrad(grain,bed.xz*.041+.5,dx.xz*.041,dy.xz*.041).b-.5);
+          float phase=dot(bed.xz,wind)/.054+4.*warp.x+.86*(textureGrad(grain,bed.xz*.041+.5,dx.xz*.041,dy.xz*.041).b-.5);
           float crest=fract(phase/6.2832);
           float shape=crest<.72 ? crest/.72 : (1.-crest)/.28;
-          drifted=.0045*shape*shape*(3.-2.*shape)*(1.-.75*trodden)*smoothstep(.2,.45,.5+warp.y)
+          ripple=shape*shape*(3.-2.*shape)*(1.-.84*trodden)*smoothstep(.14,.64,.5+warp.y)
                   *(1.-smoothstep(.012,.032,covers))*(1.-smoothstep(22.,36.,eyeRange));
+          ripple*=dry;
         }
-        float sandRelief=(1.-smoothstep(45.,190.,eyeRange))*(trodden*(.075*pocks.b+.09*dimples.b)+.006*pocks.g)-.055*trodden*pressed+drifted;
+        // Differentiate smooth height profiles, not quantised foam texels.
+        float sandRelief=.004*ripple-.013*trodden*pressed-.012*prints;
         vec3 bush=vec3(.5), twig=vec3(.5);
         float scrub=(1.-stone)*(1.-sand)*smoothstep(2.5,6.,bed.y)*smoothstep(.60,.86,up);
         if(scrub>.004){ bush=texture2D(foamTile,bed.xz*.034+.1).rgb; twig=texture2D(foamTile,bed.zx*.16).rgb; }
@@ -8090,7 +8271,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           vec2 a=textureGrad(soilNormal,u,dx.xz/3.7,dy.xz/3.7).xy;
           vec2 b=textureGrad(soilNormal,v,rotate*dx.xz/6.1,rotate*dy.xz/6.1).xy;
           vec2 bump=mix(2.*a-1.,(2.*b-1.)*rotate,grainMix);
-          n=normalize(n+loose*(1.-.72*sand)*vec3(bump.x,0.,bump.y));
+          n=normalize(n+loose*(1.-.94*sand)*vec3(bump.x,0.,bump.y));
         }
         float square=dot(n,sunDir), open=visibilityAt(point,flatN);
         float direct=directSun*open*mix(max(0.,square),.5*(square+sqrt(square*square+.0256)),earth);
@@ -8116,14 +8297,19 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float mark=point.y-foreshore*swashReach(foreshore)+.28*(macro.r-.5)+mix(.04,.13,firm)*(ledge.b-.5)+.046*firm*(chips.g-.5);
         float damp=mix(wet,1.-smoothstep(-.11,.11,mark),.46);
         float residual=.56*(1.-smoothstep(-.37,.16,bed.y-recentHigh+mix(.05,.18,firm)*(ledge.g-.5)));
-        vec3 beach=mix(vec3(.884,.726,.574),vec3(.473,.431,.397),max(damp,residual));
-        beach*=1.-trodden*(.34*pressed+.10*(1.-smoothstep(.25,.6,pocks.b)));
+        // Pale wind-sorted crests and darker consolidated hollows. Use
+        // broad sediment changes at distance, with finer grains up close.
+        float sorting=.49*macro.g+.19*dimples.r+.32*ledge.b;
+        vec3 dryTone=mix(vec3(.865,.738,.567),vec3(.947,.837,.673),smoothstep(.27,.73,sorting));
+        vec3 beach=mix(dryTone,vec3(.482,.423,.355),max(damp,residual));
+        beach*=1.+.072*ripple-.28*prints+.065*dry*(steps.r-.5)+.04*(dimples.b-.5);
+        beach*=1.-trodden*(.23*pressed+.065*(1.-smoothstep(.25,.6,pocks.b)));
         float drift_=bed.y-recentHigh+.16*(macro.r-.5)+.10*(ledge.b-.5), line=1.-smoothstep(.0,.055,abs(drift_-.03)), older=1.-smoothstep(.0,.05,abs(drift_-.34));
         beach*=1.-(.42*line+.20*older)*smoothstep(.46,.66,.55*steps.b+.45*grit.r)*mix(.4,1.,firm);
-        beach*=.93+.14*texture2D(grain,bed.xz*.00043+.7).b;
+        beach*=.953+.094*texture2D(grain,bed.xz*.00043+.7).b;
         float trace=1.-smoothstep(.014,.072,abs(mark+.029*(grit.r-.5)));
-        beach*=.82+.10*macro.b+.105*grit.r+.052*chips.r+.056*ledge.g+.041*pale;
-        beach*=speckle;
+        beach*=.905+.055*macro.b+.057*grit.r+.035*chips.r+.038*ledge.g+.019*pale;
+        beach*=mix(1.,speckle,.75);
         // Broken bands of shell grit and wrack left by the receding tide.
         float strand=(1.-smoothstep(.03,.27,abs(drift_-.06)))*sand;
         if(strand>.001 && eyeRange<62.){
@@ -8140,7 +8326,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         shrub*=.57+.43*ledge.g+.26*chips.b+.20*grit.r;
         vec3 colour=mix(mix(rock,beach,sand),shrub,plants);
         float bluff=landPhoto*smoothstep(4.,9.,bed.y)*smoothstep(.74,.97,up);
-        float blend=max(bluff,flatLand*(1.-sand*max(damp,.7*pale)));
+        float blend=(1.-sand)*max(bluff,flatLand);
         float fineCover=mix(.40+.30*ledge.g+.46*chips.b+.29*grit.g,.86+.08*grit.r+.07*chips.r,flatLand);
         colour=mix(colour,cover*fineCover,.85*blend);
         colour*=mix(1.,.58+.62*smoothstep(.30,.72,.65*bush.b+.35*twig.b),scrub*growing*(1.-.7*barren));
@@ -8151,7 +8337,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         shown*=1.+smoothstep(.55,.85,up)*(.34*litter+(.20+.30*leafy)*tufts);
         shown*=1.+close*(.20*(grit.g-.5)+.30*(chips.b-.5)+1.1*leafy*(texture2D(foamTile,bed.xz*.31).g-.5)+(1.-leafy)*(1.-smoothstep(.66,.95,up))*(.85*(bed3.y-.45)+.22*(bed3.x-1.6)));
         colour=mix(colour,shown,.96*pictured)*mix(1.,speckle,earth);
-        float growth=landPhoto*smoothstep(1.7,2.9,bed.y)*smoothstep(.74,.87,up)*(1.-smoothstep(.52,.74,dot(cover,vec3(.3,.59,.11))))
+        float growth=landPhoto*(1.-sand)*smoothstep(1.7,2.9,bed.y)*smoothstep(.74,.87,up)*(1.-smoothstep(.52,.74,dot(cover,vec3(.3,.59,.11))))
           *(1.-smoothstep(500.,780.,eyeRange))*step(0.,cameraPosition.y);
         #ifdef LOCAL_ROADS
           growth*=1.-lot.a;
@@ -8209,7 +8395,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float herbs=leafy*smoothstep(.23,.72,.54*canopy+.46*chips.b);
         vec3 dust=mix(path,gritColour*(.63+.64*gravel),loose);
         colour=mix(colour,mix(dust,moss*(.58+.79*gritColour),herbs),drySoil*mix(.48,.94,loose));
-        colour*=1.+sand*loose*.48*(gritColour-vec3(.68,.605,.495));
+        colour*=1.+sand*loose*.13*(gritColour-vec3(.68,.605,.495));
         colour=mix(colour,mineral,.89*exposure);
         float levelness=smoothstep(.45,.9,up);
         colour*=1.-.16*schist*(1.-sand)*levelness;
@@ -8331,7 +8517,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec3 eye=normalize(cameraPosition-point);
         vec2 seedUV=.5+(bed.xz+vec2(0.,29.))/1152.;
         float canopyShade=texture2D(roots,seedUV).r*(1.-smoothstep(.39,.57,dot(aerial.rgb,vec3(.3,.59,.11))));
-        colour*=1.-.53*mapped*canopyShade*smoothstep(.50,.78,up)*(1.-smoothstep(340.,620.,eyeRange));
+        colour*=1.-.53*(1.-sand)*mapped*canopyShade*smoothstep(.50,.78,up)*(1.-smoothstep(340.,620.,eyeRange));
         if (!inMirror() && sand>.01 && point.y<1.6) colour=shallows(colour,point,eye,tilt,sand*(1.-smoothstep(.75,1.6,point.y)),open);
         gl_FragColor=vec4(point.y<-1.4 ? vec3(0.) : hillAir(colour,point,1.),1.);
       }`
@@ -10721,7 +10907,8 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
     const buffer = document.createElement('canvas');
     buffer.width=w;
     buffer.height=h;
-    const ctx=buffer.getContext('2d');
+    // Heights are read back at once. From the graphics card that waits for all the programs in the making.
+    const ctx=buffer.getContext('2d',{willReadFrequently:!!source});
     ctx.fillStyle=source ? '#000' : '#063548';
     ctx.fillRect(0,0,w,h);
     ctx.scale(w/(14*width),h/(14*height));
@@ -11702,6 +11889,25 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   sky.frustumCulled=false;
   scene.add(sky);
 
+  // On phones the forecast hides a fifth of the picture. There this stands before everything else, so that nothing is
+  // shaded in vain.
+  const cover=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:{place:{value:new T.Vector4()},tone:{value:new T.Vector3()}},
+    vertexShader:'uniform vec4 place;void main(){gl_Position=vec4(mix(place.xy,place.zw,.5*position.xy+.5),-.9999,1.);}',
+    fragmentShader:'uniform vec3 tone;void main(){gl_FragColor=vec4(tone,1.);}'}));
+  cover.name='cover';
+  cover.renderOrder=-2;
+  cover.frustumCulled=false;
+  scene.add(cover);
+  const covered=new T.Vector4();
+  // Only while the forecast lies still, and not at its round corners.
+  function conceal(w,h,wanted) {
+    const {left,right,top,bottom}=wanted && onScene('board') || {left:0,right:0,top:0,bottom:0}, {place,tone}=cover.material.uniforms;
+    place.value.set(2*(left+8)/w-1,1-2*(bottom-8)/h,2*(right-8)/w-1,1-2*(top+8)/h);
+    cover.visible=right>left && place.value.equals(covered);
+    covered.copy(place.value);
+    tone.value.set(.25,.40,.40).multiply(uniforms.sceneTint.value[0]);
+  }
+
   // Haze hides the sea beyond seaHorizon, so the edge of the grid does not show.
   let lanes=new Float32Array(2*laneKnots+4);
   const laneOf=u=>{
@@ -12511,7 +12717,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       const local=coast.material.uniforms;
       local.ortho.value=photo===beach ? texture : null;
       local.mapped.value=photo===beach ? 1 : 0;
-      if(photo===beach && texture) coast.userData.plantTrees?.(texture);
+      if(photo===beach && texture) coast.userData.surveyCover?.(texture);
       local.finely.value=photo===beach && fine===beach ? 1 : 0;
       sharpen();
     }
@@ -12598,6 +12804,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       scene.background.setRGB(.025*tint.x,.16*tint.y,.218*tint.z);
       overview.detail.value=near;
       waterGroup.visible=near>0;
+      conceal(w,h,!volume && near===1 && !take && S.mode==='full');
       const rows=Math.round(canvas.height*share);
       const settled=near===1 && moving && shot.eye.distanceTo(camera.position)<1.e-3 && shot.turn.angleTo(camera.quaternion)<1.e-4;
       crisp+=((settled ? 1 : .4)-crisp)*Math.min(1,6*dt);
@@ -12701,7 +12908,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       const keep=moving && !flight && ticked>0 && ticked<.06 ? .45*Math.exp(-ticked/.036)*Math.exp(-swung*9) : 0;
       shot.time=uniforms.clock.value;
       shot.eye.copy(camera.position);
-      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value,2+1.6*uniforms.face.value,moving && (waterGroup.visible || preview) ? 1.5 : 0,take,.6*Math.min(3,uniforms.face.value));
+      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value,2+1.6*uniforms.face.value,moving && (waterGroup.visible || preview) ? 1.5 : 0,take,.6*Math.min(3,uniforms.face.value),cover.visible ? .5+.5*covered.w : 0);
       camera.updateProjectionMatrix();
       if (veil.left>0) {
         veil.mesh.material.uniforms.strength.value=smoothstep(veil.left/veil.length,0,1);
