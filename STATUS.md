@@ -5,16 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:09 | 154 GB | 93 %, 50 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:09 | 153 GB | 94 %, 54 % | working |
 
-## Running (6)
+## Running (5)
 
 - **0102-veil-limit3** 23 of 40, pictures, since 22:00, mac-metal-ae13
-- **0102-body-falls1** 60 of 60, shaders, since 22:00, mac-metal-ae13
 - **0102-camera-trial5** 25 of 25, shaders, since 22:00, mac-metal-ae13
-- **0102-body-reel1** 39 of 39, shaders, since 22:06, mac-metal-ae13
 - **0102-camera-linecheck** 1 of 1, checks, since 22:06, mac-metal-ae13
-- **0102-camera-film2** 6 of 25, pictures, since 22:07, mac-metal-ae13
+- **0102-camera-film2** 18 of 25, pictures, since 22:07, mac-metal-ae13
+- **0102-strip-144** 0 of 10, pictures, since 22:09, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -28,6 +27,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-body-falls1 | 01-02 22:09 | 9 min | 60/60 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s | numbers, pictures here |
+| 0102-body-reel1 | 01-02 22:09 | 2 min | 39/39 ok, JOBS 5, adapter apple/metal-3, render mean 11.6 s | numbers, pictures here |
 | 0102-strip-143 | 01-02 22:07 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s | numbers, pictures here |
 | 0102-smooth-fold9 | 01-02 22:06 | 3 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.0 s | numbers, pictures here |
 | 0102-veil-check23 | 01-02 22:05 | 5 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crestfix ok | yes |
@@ -36,5 +37,3 @@ All up.
 | 0102-strip-141 | 01-02 21:58 | 4 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 69.2 s | numbers, pictures here |
 | 0102-camera-trial4 | 01-02 21:58 | 12 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 197.3 s | numbers, pictures here |
 | 0102-camera-longest3 | 01-02 21:58 | 12 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 36.9 s | numbers, pictures here |
-| 0102-crater-check-705e089d | 01-02 21:50 | 7 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-705e089d ok | yes |
-| 0102-crater-check-74b69698 | 01-02 21:49 | 6 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-74b69698 ok | yes |
