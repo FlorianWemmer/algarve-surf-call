@@ -433,9 +433,13 @@ const strengthAt=(P,lip)=>{ const much=softly(lip,0,1), low=Math.min(P,lipEdge[0
 // a shorter one would never be whole. Toward its ends it gets weaker over the same length.
 // Water that does not break starts nothing, it follows its neighbours as an open shoulder: the lip beside it begins inside and comes later
 // toward that end, peelSlope m per metre of crest, and the shoulder goes on like that.
+// A lip needs company: water that throws by itself between crumbling neighbours is a curtain with two cut ends. Up to the first length of
+// throwCompany, in wave heights, such a stretch crumbles, from the second it throws whole. wide: cells as long as a face is high.
 const throwLong=1.5, throwLeast=face=>Math.min(18,Math.max(1,Math.round(throwLong*face*(throwCells-1)/(2*throwHalf))));
-function wholeThrow(each,least) {
-  const later=peelSlope*2*throwHalf/(throwCells-1), reach=(from,way)=>{ let last=0, first=0; for (let i=1;i-last<=least && last<2*least;i++) if (each(from+way*i)[1]>0) { last=i; first||=i; } return [last,first]; };
+const throwCompany=[4,5], companyCells=170;
+function wholeThrow(each,least,wide) {
+  const later=peelSlope*2*throwHalf/(throwCells-1);
+  const reach=(from,way,most=2*least)=>{ let last=0, first=0, high=0; for (let i=1;i<=companyCells && i-last<=least && last<most;i++) { const cell=each(from+way*i); if (cell[1]>0) { last=i; first||=i; high=Math.max(high,cell[2]); } } return [last,first,high]; };
   // When the breaking water on these sides, i cells away or more, gets here as a shoulder, if that is before most. All sides at once: the near one ends the search.
   const followed=(sides,i,most)=>{
     for (;sides.length && later*i+throwOuter<most;i++) sides=sides.filter(way=>{
@@ -446,11 +450,12 @@ function wholeThrow(each,least) {
     });
     return most;
   };
-  const [run,own,tall,P]=each(0), [a,from]=reach(0,-1), [b,to]=reach(0,1);
+  const [run,own,tall,P]=each(0), most=Math.max(2*least,1.5*throwCompany[1]*wide*tall), [a,from,left]=reach(0,-1,most), [b,to,right]=reach(0,1,most);
   if ((own>0 || from && to && from+to-1<least) && a+b+1>=least) {
     const far=Math.min(least,(a+b+1)>>1), inside=a<far && each(-a-1)[1]<0 ? far-a : b<far && each(b+1)[1]<0 ? b-far : 0;
     const when=Math.min(lipCarry,each(inside)[0]+later*Math.abs(inside));
-    return [inside ? followed([-Math.sign(inside)],(inside>0 ? a : b)+1,when) : when,1,tall,lipEdge[1]+Math.max(0,P-lipEdge[1])*softly(Math.min(a,b)+.5,0,least)];
+    const lip=softly((a+b+1)/Math.max(1e-6,wide*Math.max(tall,left,right)),...throwCompany), strong=lipEdge[1]+Math.max(0,P-lipEdge[1])*softly(Math.min(a,b)+.5,0,least);
+    return [inside ? followed([-Math.sign(inside)],(inside>0 ? a : b)+1,when) : when,lip,tall,lipEdge[0]+(strong-lipEdge[0])*lip];
   }
   const when=own<0 ? followed([-1,1],1,lipCarry) : run;
   return [when,0,tall,Math.min(P,lipEdge[0])];
@@ -2022,16 +2027,17 @@ function waveMaps(T,renderer,uniforms,fine) {
     const float later=${(peelSlope*2*throwHalf/(throwCells-1)).toFixed(6)}, carry=${lipCarry.toFixed(1)};
     vec4 each(ivec2 cell,int i){ return texelFetch(throwsEach,ivec2(clamp(cell.x+i,0,${throwCells-1}),cell.y),0); }
     bool same(vec4 a,vec4 b){ return abs(floor(a.w)-floor(b.w))<.5; }
-    // Cells of lip to one side, over short gaps, and the first of them. Beyond the end of this wave it goes on as here.
-    vec2 reached(ivec2 cell,int way,float least){
+    // Cells of lip to one side, over short gaps, the first of them, and the tallest. Beyond the end of this wave it goes on as here.
+    vec3 reached(ivec2 cell,int way,float least,float most){
       vec4 here=each(cell,0);
-      float last=0., first=0.;
-      for(int i=1;i<=54;i++){
-        if(float(i)-last>least || last>=2.*least) break;
+      float last=0., first=0., high=0.;
+      for(int i=1;i<=${companyCells};i++){
+        if(float(i)-last>least || last>=most) break;
         vec4 there=each(cell,way*i);
-        if((same(here,there) ? there.y : here.y)>.5){ last=float(i); if(first<.5) first=last; }
+        if(!same(here,there)) there=here;
+        if(there.y>.5){ last=float(i); high=max(high,there.z); if(first<.5) first=last; }
       }
-      return vec2(last,first);
+      return vec3(last,first,high);
     }
     // When the breaking water to one side, so many cells away or more, gets here as a shoulder, if that is before most.
     float followed(ivec2 cell,int way,int away,float most){
@@ -2045,23 +2051,25 @@ function waveMaps(T,renderer,uniforms,fine) {
       }
       if(at==0) return most;
       ivec2 first=ivec2(clamp(cell.x+way*at,0,${throwCells-1}),cell.y);
-      float whole=each(first,0).y>.5 ? reached(first,way,least).x+1. : 0., far=float(at)+(whole<least ? 0. : min(least,floor(.5*whole)));
+      float whole=each(first,0).y>.5 ? reached(first,way,least,2.*least).x+1. : 0., far=float(at)+(whole<least ? 0. : min(least,floor(.5*whole)));
       return min(most,each(cell,way*int(far)).x+later*far);
     }
     void main(){
       ivec2 cell=ivec2(gl_FragCoord.xy);
       vec4 here=each(cell,0);
       float least=clamp(floor(${(throwLong*(throwCells-1)/(2*throwHalf)).toFixed(6)}*face+.5),1.,18.), P=fract(here.w)/.9, run=here.x, lip=0.;
-      vec2 a=reached(cell,-1,least), b=reached(cell,1,least);
+      float wide=${((throwCells-1)/(2*throwHalf)).toFixed(6)}*face, most=max(2.*least,${(1.5*throwCompany[1]).toFixed(2)}*wide*here.z);
+      vec3 a=reached(cell,-1,least,most), b=reached(cell,1,least,most);
       if((here.y>.5 || (a.y>.5 && b.y>.5 && a.y+b.y-1.<least)) && a.x+b.x+1.>=least){
         float far=min(least,floor(.5*(a.x+b.x+1.))), inside=0.;
         if(a.x<far && each(cell,-int(a.x)-1).y<-.5) inside=far-a.x;
         else if(b.x<far && each(cell,int(b.x)+1).y<-.5) inside=b.x-far;
-        lip=1.;
+        lip=smoothstep(${throwCompany[0].toFixed(1)},${throwCompany[1].toFixed(1)},(a.x+b.x+1.)/max(1.e-6,wide*max(here.z,max(a.z,b.z))));
         run=min(carry,each(cell,int(inside)).x+later*abs(inside));
         if(inside>0.) run=followed(cell,-1,int(a.x)+1,run);
         if(inside<0.) run=followed(cell,1,int(b.x)+1,run);
         P=${lipEdge[1].toFixed(2)}+max(0.,P-${lipEdge[1].toFixed(2)})*smoothstep(0.,least,min(a.x,b.x)+.5);
+        P=mix(${lipEdge[0].toFixed(2)},P,lip);
       }else{
         if(here.y<-.5) run=followed(cell,1,1,followed(cell,-1,1,carry));
         P=min(P,${lipEdge[0].toFixed(2)});
@@ -10232,7 +10240,7 @@ function makeRider(T,scene,sea,camera,volume) {
   function throwCell(n,c) {
     const key=n*throwCells+c;
     if (stretched.has(key)) return stretched.get(key);
-    const cell=wholeThrow(i=>throwWaits(n,clamp(c+i,0,throwCells-1)),throwLeast(sea.face.value));
+    const cell=wholeThrow(i=>throwWaits(n,clamp(c+i,0,throwCells-1)),throwLeast(sea.face.value),sea.face.value*(throwCells-1)/(2*throwHalf));
     stretched.set(key,cell);
     return cell;
   }
