@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:52:59Z",
+ "updated": "2027-01-02T10:53:35Z",
  "disk_free_gb": 110,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:52:59Z",
+   "beat": "2027-01-02T10:53:35Z",
    "free_gb": 110,
-   "gpu_now": 71,
-   "gpu_10min": 58,
+   "gpu_now": 75,
+   "gpu_10min": 59,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "0102-wedge-labs3",
    "since": "2027-01-02T10:46:16Z",
-   "stage": "pictures",
-   "done": 89,
+   "stage": "shaders",
+   "done": 110,
    "total": 110,
    "large": false,
    "exclusive": false,
