@@ -74,13 +74,20 @@ class Chrome {
       return result.value;
     };
     tab.until = async (what, f, ...args) => {
-      for (const start = Date.now(); Date.now() - start < STEP_MS; await sleep(50)) if (await tab.run(f, ...args)) return;
-      throw new Error(`${what}: not within ${STEP_MS / 1000} s`);
+      let longest = 0;
+      for (const start = Date.now(); Date.now() - start < STEP_MS; await sleep(50)) {
+        const asked = Date.now();
+        if (await tab.run(f, ...args)) return;
+        longest = Math.max(longest, Date.now() - asked);
+      }
+      const at = await tab.run(() => `${location.href}, ${document.readyState}`);
+      throw new Error(`${what}: not within ${STEP_MS / 1000} s; now the tab is at ${at}` + (longest > 1000 ? `; it stood still for ${(longest / 1000).toFixed(1)} s, blocked by the page itself or by another tab of this Chrome` : ""));
     };
     await Promise.all([send("Page.enable"), send("Runtime.enable"), send("Log.enable"), send("Network.enable")]);
     await send("Network.setBlockedURLs", {urls: setup.block || (setup.scene ? [] : ["https://*"])});
     await send("Page.addScriptToEvaluateOnNewDocument", {source: `(${prepare})(${JSON.stringify(setup)})`});
-    await send("Page.navigate", {url});
+    const {errorText} = await send("Page.navigate", {url});
+    if (errorText) throw new Error(`Chrome did not open the page: ${errorText}`);
     await tab.until("the start page", () => location.protocol === "http:" && document.readyState !== "loading");
     return tab;
   }
@@ -244,14 +251,17 @@ async function main() {
     fs.readFile(file, (error, body) => response.writeHead(error ? 404 : 200, {"content-type": types[path.extname(file)] || "application/octet-stream"}).end(body));
   });
   await new Promise(done => server.listen(0, "127.0.0.1", done));
-  const url = `http://127.0.0.1:${server.address().port}/${path.basename(page)}#/`, chrome = new Chrome();
+  const url = `http://127.0.0.1:${server.address().port}/${path.basename(page)}#/`;
+  // The 3D scene in a Chrome of its own. In software it keeps the one graphics process of its Chrome busy for half a minute and more, and every tab
+  // beside it stands still meanwhile: any case could run out of time.
+  const chrome = new Chrome(), drawing = new Chrome();
 
   // Opens the page, judges it and gives back what the start page said, or null when something is wrong.
   async function visit(name, setup, judge) {
     const start = Date.now();
     let tab, screen, bad;
     try {
-      tab = await chrome.open(url, {note: NOTE, ...setup});
+      tab = await (setup.scene && !setup.block ? drawing : chrome).open(url, {note: NOTE, ...setup});
       screen = await tab.run(readScreen);
       bad = [...startPage(screen), ...await judge(screen, tab)];
     } catch (error) { bad = [error.message]; }
@@ -307,7 +317,7 @@ async function main() {
   const jobs = [scene, blocked, ...LEVELS.map(level => () => looks(level)), ...LEVELS.flatMap(level => [() => visit(`${level} now`, {level}, () => []), () => clarity(level, 8)]),
     () => clarity("advanced", 8, "beginner"), () => clarity("advanced", 12.75, "beginner")];
   await Promise.all(Array.from({length: WORKERS}, async () => { while (jobs.length) await jobs.shift()(); }));
-  await chrome.close();
+  await Promise.all([chrome.close(), drawing.close()]);
   server.close();
   console.log(`\n${failed.length ? `the page is broken for ${failed.join(", ")}` : "all good"}: ${cases} cases in ${((Date.now() - started) / 1000).toFixed(1)} s`);
   process.exit(failed.length ? 1 : 0);
