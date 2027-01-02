@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:57:00Z",
+ "beat": "2027-01-02T10:57:36Z",
  "free_gb": 107,
- "gpu_now": 44,
+ "gpu_now": 78,
  "gpu_10min": 66,
  "hold": null,
  "running": [
-  {
-   "id": "0102-wedge-beliche",
-   "since": "2027-01-02T10:54:38Z",
-   "stage": "commit",
-   "done": 15,
-   "total": 15,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-main",
    "since": "2027-01-02T10:54:49Z",
@@ -30,7 +21,7 @@
    "id": "0102-sealight-try1",
    "since": "2027-01-02T10:54:49Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 31,
    "total": 69,
    "large": true,
    "exclusive": false
@@ -39,8 +30,17 @@
    "id": "0102-crater-curb",
    "since": "2027-01-02T10:54:53Z",
    "stage": "pictures",
-   "done": 21,
+   "done": 31,
    "total": 31,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-probe",
+   "since": "2027-01-02T10:57:15Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   }
@@ -48,8 +48,13 @@
  "uploading": [
   {
    "id": "0102-wedge-throw",
-   "up": 53,
+   "up": 66,
    "parts": 71
+  },
+  {
+   "id": "0102-wedge-beliche",
+   "up": 0,
+   "parts": 8
   }
  ],
  "upload_trouble": null

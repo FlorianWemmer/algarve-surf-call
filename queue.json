@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T10:57:00Z",
+ "updated": "2027-01-02T10:57:36Z",
  "disk_free_gb": 107,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:57:00Z",
+   "beat": "2027-01-02T10:57:36Z",
    "free_gb": 107,
-   "gpu_now": 44,
+   "gpu_now": 78,
    "gpu_10min": 66,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-wedge-beliche",
-   "since": "2027-01-02T10:54:38Z",
-   "stage": "commit",
-   "done": 15,
-   "total": 15,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-camera-main",
    "since": "2027-01-02T10:54:49Z",
@@ -38,7 +28,7 @@
    "id": "0102-sealight-try1",
    "since": "2027-01-02T10:54:49Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 31,
    "total": 69,
    "large": true,
    "exclusive": false,
@@ -48,25 +38,24 @@
    "id": "0102-crater-curb",
    "since": "2027-01-02T10:54:53Z",
    "stage": "pictures",
-   "done": 21,
+   "done": 31,
    "total": 31,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-probe",
+   "since": "2027-01-02T10:57:15Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-crater-probe",
-   "kind": "pictures",
-   "total": 1,
-   "pictures": 1,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-lip-z37",
    "kind": "pictures",
@@ -93,12 +82,30 @@
  "uploading": [
   {
    "id": "0102-wedge-throw",
-   "up": 53,
+   "up": 66,
    "parts": 71,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-beliche",
+   "up": 0,
+   "parts": 8,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T10:57:09Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 151,
+   "ok": 3,
+   "total": 15,
+   "result": "3/15 ok, JOBS 6, adapter apple/metal-3, render mean 8.4 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 8,
+   "uploaded": false,
+   "id": "0102-wedge-beliche"
+  },
   {
    "at": "2027-01-02T10:54:44Z",
    "worker": "mac-metal-ae13",
@@ -604,19 +611,6 @@
    "uploaded": true,
    "commit": "8c2d01bfc19d058480517da392eeca25a46888aa",
    "id": "000-0-0-010616-xl-foamlook-r2"
-  },
-  {
-   "at": "2027-01-02T01:05:22Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 597,
-   "ok": 120,
-   "total": 120,
-   "result": "120/120 ok, JOBS 6, adapter apple/metal-3, render mean 3.1 s",
-   "failed": null,
-   "parts": 23,
-   "uploaded": true,
-   "commit": "b63f8cd3d7a26216f4b88ece967ab08a362db5fd",
-   "id": "000-0053-aerial-foot"
   }
  ]
 }
