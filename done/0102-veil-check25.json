@@ -7,5 +7,6 @@
  "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crestfix ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "3297496d614417fa3f066e05ef950ac115ff3c45"
 }

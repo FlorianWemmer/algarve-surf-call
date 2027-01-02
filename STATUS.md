@@ -5,15 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:25 | 153 GB | 0 %, 47 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:25 | 153 GB | 60 %, 44 % | working |
 
-## Running (5)
+## Running (1)
 
-- **0102-body-page2** 24 of 24, shaders, since 22:19, mac-metal-ae13
-- **0102-body-reel2** 26 of 26, shaders, since 22:19, mac-metal-ae13
-- **0102-veil-check25** 1 of 1, checks, since 22:21, mac-metal-ae13
-- **0102-veil-limit5** 18 of 19, pictures, since 22:23, mac-metal-ae13
-- **0102-camera-filmtime** 9 of 9, pictures, since 22:24, mac-metal-ae13
+- **0102-strip-151** 0 of 13, pictures, since 22:25, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -27,13 +23,13 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-body-reel2 | 01-02 22:25 | 5 min | 26/26 ok, JOBS 5, adapter apple/metal-3, render mean 11.2 s | numbers, pictures here |
+| 0102-body-page2 | 01-02 22:25 | 5 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | numbers, pictures here |
+| 0102-veil-check25 | 01-02 22:25 | 4 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crestfix ok | yes |
+| 0102-veil-limit5 | 01-02 22:25 | 101 s | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | numbers, pictures here |
+| 0102-camera-filmtime | 01-02 22:25 | 74 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 16.8 s | numbers, pictures here |
 | 0102-strip-150 | 01-02 22:24 | 2 min | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 16.9 s | numbers, pictures here |
 | 0102-camera-longest4 | 01-02 22:24 | 4 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 20.3 s | numbers, pictures here |
 | 000-0102-strip-149 | 01-02 22:20 | 75 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 13.8 s | numbers, pictures here |
 | 0102-camera-clash3 | 01-02 22:20 | 56 s | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 4.6 s | numbers, pictures here |
 | 0102-camera-clash2 | 01-02 22:19 | 7 min | 57/57 ok, JOBS 5, adapter apple/metal-3, render mean 6.3 s | numbers, pictures here |
-| 0102-camera-trial6 | 01-02 22:19 | 2 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 22.3 s | numbers, pictures here |
-| 000-0102-strip-148 | 01-02 22:19 | 31 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 6.2 s | numbers, pictures here |
-| 0102-veil-check24 | 01-02 22:19 | 3 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crestfix ok | yes |
-| 0102-veil-limit4 | 01-02 22:19 | 2 min | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | numbers, pictures here |
-| 0102-body-falls2 | 01-02 22:18 | 6 min | 45/45 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s | numbers, pictures here |
