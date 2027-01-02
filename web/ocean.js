@@ -3693,9 +3693,9 @@ void main(){
     }
     amount=clamp(amount,0.,1.);
     float drawn=wall*(1.-smoothstep(.1,.8,max(froth,impactFoam)));
-    float proud=0., heaps=0.;
+    float proud=0.;
 #ifndef JET
-    proud=landing; heaps=1.;
+    proud=landing;
     amount*=1.-.45*drawn;
     film.y+=.55*drawn*world.y; filmX.y+=.55*drawn*pixelX.y; filmY.y+=.55*drawn*pixelY.y;
     vec2 trueX=dFdx(film), trueY=dFdy(film);
@@ -3711,7 +3711,6 @@ void main(){
     float mist=mix(max(amount,min(1.,1.5*older)),max(amount,max(left_.r,min(1.,1.5*left_.g))),simulated)*gate*(1.-.6*drawn);
     float film_=foamHides(mist*(.05*eddy+.35*young));
     if(amount>.003 || someOf>0.){
-    proud=max(proud,heaps*smoothstep(.35,.75,young)*smoothstep(.10,.50,shade));
     float fresher=max(max(young,smoothstep(.1,.6,washYoung)),smoothstep(.17,.8,runup));
     vec3 sizes=1.-smoothstep(vec3(.50,.13,.035),vec3(1.8,.45,.12),vec3(pixel));
     float rim=.035+.13*smoothstep(.01,.5,pixel), resolves=1.-smoothstep(.45,1.6,pixel);
