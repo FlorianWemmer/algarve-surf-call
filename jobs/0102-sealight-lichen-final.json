@@ -1,0 +1,40 @@
+{
+ "defaults": {
+  "build": [
+   "72b16e7df1bef8f49b603c1810938bd84cab37d1",
+   "origin/gpu/0102-sealight-lichen72"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-lichen",
+   "keep": true
+  },
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-sealight-lichen"
+  },
+  {
+   "name": "phone3-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "phone3/arrifana.png",
+   "build": "origin/gpu/0102-sealight-lichen"
+  },
+  {
+   "name": "phone3-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "phone3/beliche.png",
+   "build": "origin/gpu/0102-sealight-lichen"
+  }
+ ],
+ "note": "Lichen on the newest main: translation and check"
+}
