@@ -2,41 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:32:27Z",
- "beat": "2027-01-02T13:50:50Z",
+ "beat": "2027-01-02T13:51:26Z",
  "free_gb": 209,
  "gpu_now": 0,
- "gpu_10min": 30,
+ "gpu_10min": 28,
  "hold": "PAUSE: update of farm.py, about two minutes",
- "running": [
-  {
-   "id": "0102-smooth-lanes",
-   "since": "2027-01-02T13:46:23Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 21,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
-   "id": "0102-foam-through-film3",
-   "up": 56,
-   "parts": 67
-  },
-  {
-   "id": "0102-foam-through-gate3",
-   "up": 0,
-   "parts": 8
-  },
-  {
-   "id": "0102-shade-b1",
-   "up": 0,
-   "parts": 11
-  },
-  {
    "id": "0102-wedge-tall-riders",
-   "up": 0,
+   "up": 3,
    "parts": 29
   },
   {
@@ -331,6 +306,11 @@
   },
   {
    "id": "0102-veil-pack",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-smooth-lanes",
    "up": 0,
    "parts": 1
   },
