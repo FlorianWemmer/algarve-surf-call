@@ -943,7 +943,7 @@ const lipCarry=lipRun+12*peelSlope;
 //   sweptPlaces, lower half: y, z, label behind, label ahead. Upper half: the same per s.
 const sweptRows=(fine=true)=>fine ? 120 : 76, sweptTip=.4;
 // Rows per piece of the curve, from the end at the sea (q 0) to the lip's edge (q 1), for the back and the front: how close they stand at
-// both ends. At the sea they have to follow its chop as its own rows do, at the edge the round where the lip meets the water.
+// both ends. At the sea they have to follow its chop as its own rows do, at the edge the round where the lip runs into the water.
 const sweptClose=[[.45,.5],[.7,.6]];
 const sweptAt=(q,[a,b])=>q*(a+q*(3-2*a-b+q*(a+b-2)));
 const lipForm=`
@@ -1673,56 +1673,6 @@ function waveMaps(T,renderer,uniforms,fine) {
       q.xy+=from*dot(far,swing);
       gl_FragColor=upper>.5 ? vec4(b.y*q1.y,b.y*q1.x*e.z,rests) : vec4(a.x+b.y*q.y,a.y+b.y*e.z*q.x,b.y*q.zw);
     }`);
-  // Where the lip meets the water both run into each other in a round, outside and in the tube: each side of the corner gives way by
-  // (sqrt(d d + e e) - d) / 2 along both of its legs, d from the corner, which makes a hyperbola of it. It begins while the lip comes near.
-  const joined=inRows(2*sweptRows(fine),`
-    uniform highp sampler2D tracedPlaces;
-    ${sweptShader}
-    const int R=${sweptRows(fine)}, E=${Math.floor(sweptTip*sweptRows(fine))};
-    int column; float lean;
-    vec2 placeAt(int r){ return texelFetch(tracedPlaces,ivec2(column,r),0).yx/vec2(lean,1.); }
-    void main(){
-      ivec2 at=ivec2(gl_FragCoord.xy);
-      column=at.x;
-      int row=at.y<R ? at.y : at.y-R;
-      vec4 own=texelFetch(tracedPlaces,at,0), b=texelFetch(crestColumns,ivec2(column,1),0), e=texelFetch(crestColumns,ivec2(column,2),0);
-      gl_FragColor=own;
-      if(e.w<=0. || b.x<.55 || b.x>1.95) return;
-      lean=e.z;
-      float D=b.y, tip=outlineTip(), least=1.e9, over=0.;
-      vec2 edge=placeAt(E);
-      int from=int(sweptRow(.66,float(R),tip)), to=int(sweptRow(.95,float(R),tip)), first=from;
-      vec2 before=placeAt(from);
-      for(int r=from;r<to;r++){
-        vec2 next=placeAt(r+1), way=next-before;
-        float t=clamp(dot(edge-before,way)/max(1.e-8,dot(way,way)),0.,1.), far=length(edge-before-t*way);
-        if(far<least){ least=far; first=r; over=t; }
-        before=next;
-      }
-      float near=(1.-smoothstep(0.,.3*D,least))*smoothstep(.55,.8,b.x)*(1.-smoothstep(1.7,1.95,b.x));
-      if(near<=0.) return;
-      // The rows on both sides of the corner: the water ahead begins at first + 1, the tube's floor ends at first.
-      vec2 ahead=placeAt(first+1), floor_=placeAt(first), corner=.5*(edge+mix(floor_,ahead,over)), inner=placeAt(E+1);
-      vec2 up=normalize(placeAt(E-5)-edge), on=normalize(placeAt(first+7)-ahead), under=normalize(placeAt(E+6)-inner), back=normalize(placeAt(first-5)-floor_);
-      vec4 lengths=texelFetch(tracedPlaces,ivec2(column,row),0), atFloor=texelFetch(tracedPlaces,ivec2(column,first),0), atAhead=texelFetch(tracedPlaces,ivec2(column,first+1),0);
-      vec4 atEdge=texelFetch(tracedPlaces,ivec2(column,E),0), atInner=texelFetch(tracedPlaces,ivec2(column,E+1),0);
-      bool outside=row<=E || row>first, falls=row<=E || row>E+1 && row<=first && row>=from-8;
-      float d=row<=E ? abs(lengths.z-atEdge.z) : row>first ? abs(lengths.w-atAhead.w) : falls ? abs(lengths.w-atFloor.w) : abs(lengths.w-atInner.w);
-      float round_=outside ? D*(.14+.25*smoothstep(1.,1.8,b.x)) : min(.10*D,.12*abs(atFloor.w-atInner.w));
-      vec2 legs=outside ? up+on : under+back, gap=corner-(row<=E ? edge : row>first ? ahead : falls ? floor_ : inner);
-      float r=sqrt(d*d+round_*round_), give=.5*(r-d), giving=.5*(d/r-1.);
-      // Both end half a height from the corner.
-      float u=clamp(d/(.5*D),0.,1.), fade=1.-u*u*u*(u*(6.*u-15.)+10.), fading=-30.*u*u*(u-1.)*(u-1.)/(.5*D);
-      vec2 moved=near*fade*(give*legs+gap);
-      if(at.y<R){ gl_FragColor.yx+=moved*vec2(lean,1.); return; }
-      vec2 way=own.yx/vec2(lean,1.);
-      float pace=length(way);
-      // The edge itself is round: near the corner the sheet's own direction counts.
-      vec2 leg=row<=E ? -up : row>first ? on : falls ? -back : under;
-      way=mix(way,leg*pace,near*(1.-smoothstep(.0,.06*D,d)));
-      way+=(falls ? -pace : pace)*near*((fade*giving+fading*give)*legs+fading*gap);
-      gl_FragColor.yx=way*vec2(lean,1.);
-    }`);
   // What lip and wall do to the light of each place, in the plane of its column: share of the sky they hide, the angle over the
   // horizon ahead where they begin, metres of water under it to the other side of the sheet (9: none).
   const shaded=inRows(sweptRows(fine),`
@@ -1823,7 +1773,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       uniforms.clock.value=now;
     },
     since:()=>kept===null ? null : uniforms.clock.value-kept};
-  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,drawnPlaces:drawnTo[1].texture,crestColumns:evened[1].texture,tracedPlaces:swept[1].texture,sweptPlaces:joined[1].texture,sweptLight:shaded[1].texture,parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,drawnTo,swept,joined,shaded,[recall,remembered[0]]],draw(throwing) {
+  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,drawnPlaces:drawnTo[1].texture,crestColumns:evened[1].texture,sweptPlaces:swept[1].texture,sweptLight:shaded[1].texture,parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,drawnTo,swept,shaded,[recall,remembered[0]]],draw(throwing) {
     renderer.setRenderTarget(line);
     renderer.render(spread,flat);
     renderer.setRenderTarget(waves_);
@@ -1832,7 +1782,7 @@ function waveMaps(T,renderer,uniforms,fine) {
     if (throwing) {
       renderer.setRenderTarget(lip);
       renderer.render(quad,flat);
-      for (const [mesh,into] of [thrown,evened,drawnTo,swept,joined,shaded]) { renderer.setRenderTarget(into); renderer.render(mesh,flat); }
+      for (const [mesh,into] of [thrown,evened,drawnTo,swept,shaded]) { renderer.setRenderTarget(into); renderer.render(mesh,flat); }
     }
     renderer.setRenderTarget(null);
   }};
@@ -1863,7 +1813,7 @@ function breaker(T,material,outline,fine) {
   shape.setIndex(new T.BufferAttribute(new Uint32Array(index),1));
   const mesh=new T.Mesh(shape,material);
   mesh.frustumCulled=false;
-  mesh.renderOrder=.5;
+  mesh.renderOrder=.45;
   return mesh;
 }
 
@@ -2008,16 +1958,15 @@ void main() {
     else if(i==2) dx+=p;
     else dz=p-world;
   }
-  // The sea steps aside by where its water is drawn, and the breaking wave ends there, a hair farther: an overlap shows, both are a
-  // little see-through.
-  float at=(world.z-wave.C.z)/max(.1,wave.D*wave.lean), within=min(10.*(wave.on-.01),min(at+1.8,2.85-at));
-  if(!own) follows.x=wave.on>0. ? within : -1.;
+  // The sea steps aside by where its water is drawn. The breaking wave reaches a little farther, is drawn first and lies nearer: of two
+  // layers there only one may show, they are a little see-through.
+  if(!own){ float at=(world.z-wave.C.z)/max(.1,wave.D*wave.lean); follows.x=min(10.*(wave.on-.05),min(at+1.8,2.85-at)); }
   else {
     // Metres along the curve, counted from the end on this side of the lip's edge, where they are the sea's own.
     bool behind=float(cell.y)<=floor(${sweptTip}*float(here.y));
     ivec2 end=ivec2(cell.x,behind ? 0 : here.y-1);
     vec2 label=texelFetch(sweptPlaces,cell,0).zw-texelFetch(sweptPlaces,end,0).zw;
-    follows=vec3(-min(40.*(within+.004),4.+wave.age),on,rest.z-base.z-wave.off+texelFetch(sweptPlaces,end+ivec2(0,here.y),0).z+wave.lean*(behind ? label.x : label.y));
+    follows=vec3(-4.-wave.age,on,rest.z-base.z-wave.off+texelFetch(sweptPlaces,end+ivec2(0,here.y),0).z+wave.lean*(behind ? label.x : label.y));
     float green=on*(1.-smoothstep(1.2,2.2,wave.age));
     crest.yz*=1.-green; frontAge*=1.-green; rolled*=1.-green;
     // Over the lip and its tube the chop is that of the crest: both sides of the sheet move together.
@@ -9165,7 +9114,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     }
   }
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
-  Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},sweptLight:{value:null},thrownColumns:{value:null},drawnPlaces:{value:null},tracedPlaces:{value:null},outlineNet:{value:outline?.net}});
+  Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},sweptLight:{value:null},thrownColumns:{value:null},drawnPlaces:{value:null},outlineNet:{value:outline?.net}});
   uniforms.throws={value:null};
   const lipMesh=breaker(T,sea.material,outline,volume);
   waterGroup.add(lipMesh);
@@ -9346,7 +9295,6 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   uniforms.crestColumns.value=maps.crestColumns;
   uniforms.sweptPlaces.value=maps.sweptPlaces;
   uniforms.drawnPlaces.value=maps.drawnPlaces;
-  uniforms.tracedPlaces.value=maps.tracedPlaces;
   uniforms.sweptLight.value=maps.sweptLight;
   waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();
