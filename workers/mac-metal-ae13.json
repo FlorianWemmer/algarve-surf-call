@@ -2,63 +2,36 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T19:52:22Z",
- "free_gb": 168,
- "gpu_now": 7,
- "gpu_10min": 23,
+ "beat": "2027-01-02T19:52:58Z",
+ "free_gb": 167,
+ "gpu_now": 0,
+ "gpu_10min": 22,
  "hold": null,
  "running": [
   {
-   "id": "0102-smooth-bar4",
-   "since": "2027-01-02T19:48:40Z",
-   "stage": "checks",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-check8",
-   "since": "2027-01-02T19:49:58Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-crest3",
-   "since": "2027-01-02T19:50:55Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 9,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-corner",
-   "since": "2027-01-02T19:50:56Z",
-   "stage": "pictures",
-   "done": 22,
-   "total": 24,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-band1",
-   "since": "2027-01-02T19:51:17Z",
-   "stage": "pictures",
-   "done": 2,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-lip-rimlog1",
-   "since": "2027-01-02T19:51:55Z",
+   "id": "000-sealight-side3",
+   "since": "2027-01-02T19:52:49Z",
    "stage": "pictures",
    "done": 0,
-   "total": 2,
+   "total": 22,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-strip-127",
+   "since": "2027-01-02T19:52:49Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 13,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-mouth18",
+   "since": "2027-01-02T19:52:51Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false
   }
