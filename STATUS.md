@@ -5,22 +5,25 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:42 | 210 GB | 49 %, 32 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:42 | 210 GB | 61 %, 32 % | working |
 
-## Running (4)
+## Running (5)
 
-- **0102-shade-check1** 0 of 1, pictures, since 13:41, mac-metal-ae13
-- **0102-shade-film1** 3 of 7, pictures, since 13:41, mac-metal-ae13
-- **000-0102-strip-9** 4 of 4, shaders, since 13:41, mac-metal-ae13
-- **0102-veil-check** 0 of 1, pictures, since 13:42, mac-metal-ae13
+- **0102-shade-check1** 1 of 1, checks, since 13:41, mac-metal-ae13
+- **0102-shade-film1** 7 of 7, pictures, since 13:41, mac-metal-ae13
+- **0102-veil-check** 1 of 1, checks, since 13:42, mac-metal-ae13
+- **0102-veil-gate** 29 of 61, pictures, since 13:42, mac-metal-ae13
+- **0102-power-first** 0 of 5, pictures, since 13:42, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (3), in order
 
-1. 0102-veil-gate: 60 pictures
+1. 0102-sealight-water-gate: 60 pictures
+2. 0102-crater-body1: 6 pictures
+3. 0102-power-check: check
 
 ## Pictures going up
 
-- 0102-wedge-one-main-fp: 80 of 96 parts
+- 0102-wedge-one-main-fp: 93 of 96 parts
 - 0102-foam-through-check2: 0 of 1 parts
 - 0102-foam-through-gate2: 0 of 8 parts
 - 0102-wedge-one-today-fp: 0 of 95 parts
@@ -83,6 +86,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-strip-9 | 01-02 13:42 | 24 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 4.9 s | yes |
 | 0102-wedge-one-now-r | 01-02 13:42 | 39 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 11.1 s | not yet |
 | 0102-one-white1 | 01-02 13:41 | 63 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s | not yet |
 | 0102-shade-e4 | 01-02 13:41 | 45 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
@@ -92,4 +96,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-striplip-4 | 01-02 13:40 | 76 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | not yet |
 | 000-0102-strip-film2 | 01-02 13:40 | 111 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 19.7 s | yes |
 | 0102-smooth-base | 01-02 13:39 | 2 min | 41/41 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | not yet |
-| c2-check | 01-02 13:39 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout2 ok | not yet |

@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:32:27Z",
- "beat": "2027-01-02T13:42:20Z",
+ "beat": "2027-01-02T13:42:54Z",
  "free_gb": 210,
- "gpu_now": 49,
+ "gpu_now": 61,
  "gpu_10min": 32,
  "hold": null,
  "running": [
   {
    "id": "0102-shade-check1",
    "since": "2027-01-02T13:41:56Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
@@ -21,26 +21,35 @@
    "id": "0102-shade-film1",
    "since": "2027-01-02T13:41:56Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 7,
    "total": 7,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-9",
-   "since": "2027-01-02T13:41:58Z",
-   "stage": "shaders",
-   "done": 4,
-   "total": 4,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-veil-check",
    "since": "2027-01-02T13:42:06Z",
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-gate",
+   "since": "2027-01-02T13:42:20Z",
+   "stage": "pictures",
+   "done": 29,
+   "total": 61,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-power-first",
+   "since": "2027-01-02T13:42:30Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
@@ -48,7 +57,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-main-fp",
-   "up": 80,
+   "up": 93,
    "parts": 96
   },
   {
