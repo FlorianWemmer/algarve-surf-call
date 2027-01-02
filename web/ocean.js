@@ -12613,7 +12613,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       renderer.scope('camera');
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       animate(dt);
-      const take=cinema.on ? cinema.step(dt) : S.shoot ? {eye:S.shoot.slice(1,4),look:S.shoot.slice(4,7),lens:S.shoot[7],roll:0,pan:0,tilt:0,close:true,blind:null,shot:null} : null;
+      const take=cinema.on ? cinema.step(dt) : S.shoot?.length>1 ? {eye:S.shoot.slice(1,4),look:S.shoot.slice(4,7),lens:S.shoot[7],roll:0,pan:0,tilt:0,close:true,blind:null,shot:null} : null;
       if (S.shoot) uniforms.clock.value=S.shoot[0];
       if (take) view=seenBy(take);
       tuneResolution(ms-previous,take?.shot);
