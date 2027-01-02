@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T14:44:03Z",
+ "beat": "2027-01-02T14:44:40Z",
  "free_gb": 193,
- "gpu_now": 22,
- "gpu_10min": 37,
+ "gpu_now": 0,
+ "gpu_10min": 36,
  "hold": null,
  "running": [
   {
@@ -14,15 +14,6 @@
    "stage": "pictures",
    "done": 0,
    "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-smooth-move2",
-   "since": "2027-01-02T14:43:01Z",
-   "stage": "pictures",
-   "done": 10,
-   "total": 10,
    "large": false,
    "exclusive": false
   },
@@ -39,8 +30,17 @@
    "id": "0102-crater-body7",
    "since": "2027-01-02T14:43:28Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 8,
    "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-striplip-12",
+   "since": "2027-01-02T14:44:32Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 15,
    "large": false,
    "exclusive": false
   }
@@ -48,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-base",
-   "up": 63,
+   "up": 82,
    "parts": 84
   },
   {
@@ -345,6 +345,11 @@
    "id": "0102-shade-wide2",
    "up": 0,
    "parts": 14
+  },
+  {
+   "id": "0102-smooth-move2",
+   "up": 0,
+   "parts": 27
   },
   {
    "id": "c2-check",

@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:44:03Z",
+ "updated": "2027-01-02T14:44:40Z",
  "disk_free_gb": 193,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:44:03Z",
+   "beat": "2027-01-02T14:44:40Z",
    "free_gb": 193,
-   "gpu_now": 22,
-   "gpu_10min": 37,
+   "gpu_now": 0,
+   "gpu_10min": 36,
    "hold": null
   }
  ],
@@ -20,16 +20,6 @@
    "stage": "pictures",
    "done": 0,
    "total": 4,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-smooth-move2",
-   "since": "2027-01-02T14:43:01Z",
-   "stage": "pictures",
-   "done": 10,
-   "total": 10,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,14 +38,35 @@
    "id": "0102-crater-body7",
    "since": "2027-01-02T14:43:28Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 8,
    "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-striplip-12",
+   "since": "2027-01-02T14:44:32Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 15,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
+  {
+   "id": "0102-power-end2",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-sealight-dark3",
    "kind": "pictures",
@@ -82,7 +93,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-base",
-   "up": 63,
+   "up": 82,
    "parts": 84,
    "worker": "mac-metal-ae13"
   },
@@ -441,6 +452,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-smooth-move2",
+   "up": 0,
+   "parts": 27,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -448,6 +465,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T14:44:34Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 93,
+   "ok": 6,
+   "total": 10,
+   "result": "6/10 ok, JOBS 5, adapter apple/metal-3, render mean 11.6 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 27,
+   "uploaded": false,
+   "id": "0102-smooth-move2"
+  },
   {
    "at": "2027-01-02T14:43:34Z",
    "worker": "mac-metal-ae13",
@@ -921,18 +950,6 @@
    "parts": 63,
    "uploaded": false,
    "id": "0102-shade-still2"
-  },
-  {
-   "at": "2027-01-02T14:27:52Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 131,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s; check: gpu/0102-one-body NOT ok",
-   "failed": null,
-   "parts": 32,
-   "uploaded": false,
-   "id": "0102-crater-body5"
   }
  ]
 }
