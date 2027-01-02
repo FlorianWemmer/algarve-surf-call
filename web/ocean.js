@@ -4541,10 +4541,31 @@ function* village(T,spot,coast,light,load,redraw) {
     ctx.stroke();
   }
 
-  // tint on walls: 0 foot to 1 eave, wall height above ground, its change per window. g=-9: a chimney.
+  // tint on walls: 0 foot to 1 eave, wall height above ground, its change per window. g=-9: plain masonry.
   const vertex=(x,y,z,tint,u=0,v=0,clearance=2)=>{uv.push(u,v);col.push(...tint,clearance);houses.push(house);return pos.push(x,y,z)/3-1};
   const local=(e,n)=>new T.Vector2(c*e-s*n,-29-s*e-c*n);
-  const walls=new Map(), yards=[];
+  const walls=new Map(), yards=[], balconies=[];
+  // Sweep a masonry profile up a closed outline. Shared corners keep the additions in the house batch.
+  // Vertical faces use wall shade, horizontal caps use the roof colour channels.
+  function masonry(outline,profile,kind) {
+    const n=outline.length, start=pos.length/3;
+    // Clockwise in x,z gives upward caps and outward walls.
+    if(outline.reduce((sum,[x,z],j)=>sum+outline.at(j-1)[0]*z-outline.at(j-1)[1]*x,0)>0) outline.reverse();
+    // A balcony meets the existing facade on the fourth side.
+    const sides=kind==='balcony' ? n-1 : n;
+    let last;
+    for(const [offset,y,shade] of profile) {
+      const base=pos.length/3;
+      for(const [x,z,dx,dz] of outline) vertex(x+offset*dx,y,z+offset*dz,[shade,-9,.94],.90,.82);
+      if(last!==undefined) for(let j=0;j<sides;j++) {
+        const k=(j+1)%n;
+        ix.push(last+j,last+k,base+k,last+j,base+k,base+j);
+      }
+      last=base;
+    }
+    if(kind!=='parapet') ix.push(last,last+1,last+2,last,last+2,last+3);
+    if(kind==='balcony') ix.push(start,start+2,start+1,start,start+3,start+2);
+  }
   let count=0, house=0;
   for (const [size,...v] of area.ways) {
     if (count++%40===0) yield;
@@ -4581,18 +4602,26 @@ function* village(T,spot,coast,light,load,redraw) {
         for(const [e,n,rise] of ridges) roofVertex(simple ? new T.Vector2(e,n) : local(e-.1*ox,n-.1*oy),rise);
         for(const j of triangles) ix.push(base+j);
         if (size<7 && house<.7) {
-          const [e,n,rise]=ridges[0], from=simple ? new T.Vector2(e,n) : local(e-.1*ox,n-.1*oy);
-          const at=from.lerp(mid,.35).addScaledVector(axis,.6*(house-.3)), top=roof+rise+.75, foot=roof+.4*rise;
-          const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[at.x+.26*(a*axis.x-b*axis.y),at.y+.26*(a*axis.y+b*axis.x)]);
-          for (let j=0;j<4;j++) {
-            const [a,b]=[corners[j],corners[(j+1)%4]], k=vertex(a[0],foot,a[1],[1,-9,0],0,5,6);
-            vertex(b[0],foot,b[1],[1,-9,0],0,5,6);
-            vertex(b[0],top,b[1],[1,-9,0],0,5,6);
-            vertex(a[0],top,a[1],[1,-9,0],0,5,6);
-            ix.push(k,k+1,k+2,k,k+2,k+3);
-          }
+          // The mean of a concave footprint can be outside the house. Anchor the flue on a ridge.
+          const [e,n,rise]=ridges.reduce((a,b)=>a[2]>b[2] ? a : b);
+          const at=simple ? new T.Vector2(e,n).lerp(mid,.25) : local(e-.1*ox,n-.1*oy);
+          const rim=roof+rise+.48+.34*house;
+          const shaft=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[at.x,at.y,a*axis.x-b*axis.y,a*axis.y+b*axis.x]);
+          masonry(shaft,[[.26,roof,1],[.26,rim,1],[.19,rim,-.5],[.19,rim+.18,-.5],
+            [.32,rim+.18,1],[.32,rim+.27,1],[.18,rim+.27,1],[.18,rim+.37+.18*house,1]],'chimney');
         }
       } else for(const face of faces)ix.push(...face.map(j=>j+base));
+      const side=T.ShapeUtils.isClockWise(ring) ? -1 : 1;
+      // Low parapets around flat roof terraces. Limit mitres at sharp corners and skip tiny setbacks.
+      if(!hip && mid.length()<460 && ring.every((p,j)=>p.distanceTo(ring.at(j-1))>1)) {
+        const rim=ring.map((p,j)=>{
+          const a=p.clone().sub(ring.at(j-1)).normalize(), b=ring[(j+1)%ring.length].clone().sub(p).normalize();
+          const scale=side/Math.max(.6,1+a.dot(b));
+          return [p.x,p.y,(a.y+b.y)*scale,-(a.x+b.x)*scale];
+        });
+        const lip=roof+.28+.36*house;
+        masonry(rim,[[-.04,roof,1],[-.04,lip,1],[-.22,lip,1],[-.22,roof,.4]],'parapet');
+      }
       let prev=ring.at(-1),last=heights.at(-1);
       for(const [j,p] of ring.entries()){
         const span=p.distanceTo(prev)<1.9 ? 0 : Math.round(p.distanceTo(prev)/3.4),levels=(roof-foot+1)/3;
@@ -4609,6 +4638,8 @@ function* village(T,spot,coast,light,load,redraw) {
           const first=walls.get(key);
           if(first===undefined) walls.set(key,i);
           else for(const wall of [first,i]) uv[2*wall+2]=uv[2*wall+4]=0;
+          if(span>=2 && roof-Math.max(last,heights[j])>=5.8 && mid.length()<490 && side*(p.x-prev.x)>.65*p.distanceTo(prev))
+            balconies.push({i,prev,p,side,roof,house,foot});
         }
         prev=p;last=heights[j];
       }
@@ -4616,6 +4647,24 @@ function* village(T,spot,coast,light,load,redraw) {
       yards.push(ring);
     }else{
       draw(ring,'#ff0000',-size,false);
+    }
+  }
+  // Wait for both sides of party walls to be known before projecting sea-facing balconies.
+  for(const [j,b] of balconies.entries()) {
+    if(j%32===0) yield;
+    const {i,prev,p,side,roof}=b;
+    if(!uv[2*i+2]) continue;
+    house=b.house;
+    const along=p.clone().sub(prev).normalize(), out=new T.Vector2(side*along.y,-side*along.x);
+    const a=prev.clone().addScaledVector(along,.55), z=p.clone().addScaledVector(along,-.55);
+    const depth=.95+.45*house;
+    const outline=[[a,1,0],[a,1,depth],[z,-1,depth],[z,-1,0]].map(([q,d,t])=>
+      [q.x+t*out.x,q.y+t*out.y,d*along.x-(t ? out.x : 0),d*along.y-(t ? out.y : 0)]);
+    const ground=Math.max(b.foot,...outline.map(([x,z])=>h(x,z)),h((a.x+z.x)/2+depth*out.x,(a.y+z.y)/2+depth*out.y));
+    if(!Number.isFinite(ground)) continue;
+    for(let floor=3;roof-floor>ground+2.2;floor+=3) {
+      const y=roof-floor;
+      masonry(outline,[[0,y-.18,.48],[0,y+.84,1],[.14,y+.84,1],[.14,y,.55]],'balcony');
     }
   }
   ctx.globalCompositeOperation='lighter';
