@@ -1,0 +1,53 @@
+{
+ "note": "Lip baseline: the sheet's nodes at the moments of the close stills",
+ "jobs": [
+  {
+   "type": "lab",
+   "build": "55c39da29bb34565f0ff8f88d7759fbb9f1c6562",
+   "name": "ats-main-arr",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/ats-arr",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "ATS": "-1,-0.5,0,0.5",
+    "SIDE": "480x270",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "55c39da29bb34565f0ff8f88d7759fbb9f1c6562",
+   "name": "ats-main-zav",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/ats-zav",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "ATS": "-1.5,-1,-0.5,0,0.5",
+    "SIDE": "480x270",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "55c39da29bb34565f0ff8f88d7759fbb9f1c6562",
+   "name": "ats-main-ama",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ats-ama",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "ATS": "-1,-0.5,0,0.5",
+    "SIDE": "480x270",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  }
+ ]
+}
