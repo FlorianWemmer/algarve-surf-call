@@ -19,7 +19,7 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestFade,crestSeedOf,setShader,barField,breakPlan,barsAt,barFocus,peelDrive,peelWait,peelRow,ownLine,crestHigh,
   bars,barSure,barTexels,barWaves,barUnevenDrawn,barOrigin,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,
   plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,lipAge,crestPlan,
-  crestPlanAt,planRange,refractionLag,planStep,lipThrow,sweptRows,sweptTip,sweptClose,sweptAt,overturnRows,throwFirst,peelSlope}=page;
+  crestPlanAt,planRange,refractionLag,planStep,lipThrow,sweptRows,sweptTip,sweptClose,sweptAt,seaLanes,laneKnots,rowReach,rowMiddle,surfRows,throwFirst,peelSlope}=page;
 
 // The outline of the breaking wave as the page reads it (web/gpu/outline.js): [heights ahead of the crest, heights below it] at s
 const {outline:waveOutline,createOutline}=new Function(fs.readFileSync(path.join(__dirname,'../web/gpu/outline.js'),'utf8').replace(/^export /gm,'')+'\nreturn {outline,createOutline};')();
@@ -1161,11 +1161,6 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   // Beside the break they may widen by a seventh of the way
   rows.slice(1).forEach((d,i)=>{ if (d>-30 && d<80) assert.ok(step[i]<.7+Math.max(0,5.9-rows[i],d-46.4)/7,`${step[i]} m between rows at ${d} m`); });
   assert.ok(rows[0]<-1300 && rows[rows.length-1]>1180);
-  // onCrest() in ocean.js works out from two numbers where the rows lie
-  rows.forEach((d,i)=>{
-    const j=i-shares[0]-shares[1], at=j<0 ? j*rows.pitch : rows.pitch*Math.expm1(rows.growth*j)/Math.expm1(rows.growth);
-    if (i>=shares[0]) assert.ok(Math.abs(d-46.32-at)<.01,`row ${i} at ${d} m`);
-  });
 }
 // White water is aerated water in the light of the land, not a glossy grey texture
 {
@@ -1471,18 +1466,30 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     }
   }
 }
-// The rows ahead of a throwing crest (onCrest(), overturnRows)
+// The columns of the sea (seaLanes()): in order, and under 16 pixels of the screen apart on every wave in view, under 20 in the far grid, from close by and
+// from the beach, on a phone and on a computer with two pixels to each of the page
 {
-  const {at,spread,gain}=overturnRows;
-  for (const face of [1,1.6,2.5,3.5]) {
-    const f=Math.max(1,face), o0=at*f, s=spread*f, moved=o=>o-gain*((o-o0)*Math.exp(-(((o-o0)/s)**2))+o0*Math.exp(-((o0/s)**2)));
-    assert.ok(Math.abs(moved(0))<1e-12,'the row on the crest stays on it');
-    let last=-Infinity;
-    for (let o=-4*f;o<=6*f;o+=.001*f) { const y=moved(o), rate=(moved(o+1e-4)-moved(o-1e-4))/2e-4;
-      assert.ok(y>last && 1/rate>=.7,`rows out of order or thinned at ${o.toFixed(2)} m, face ${face}`); last=y;
-      if (o>=.17*f && o<=.33*f) assert.ok(1/rate>=3,`only ${(1/rate).toFixed(2)} times the rows at the nose, face ${face}`); }
+  const unit=v=>{ const l=Math.hypot(...v); return v.map(x=>x/l); }, cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], named=([x,y,z])=>({x,y,z});
+  const seen=(eye,look,lens,w,h)=>{ const ahead=unit(look.map((v,i)=>v-eye[i])), right=unit(cross(ahead,[0,1,0])), tanY=Math.tan(lens*Math.PI/360); return {eye:named(eye),right:named(right),up:named(cross(right,ahead)),ahead:named(ahead),tanY,tanX:tanY*w/h,focal:.5*h/tanY}; };
+  for (const [grids,w,h] of [[seaGrids.phone,780,1688],[seaGrids.fine,2880,1800]]) for (const high of [1,2.5]) for (const way of [-1,1]) for (const skew of [0,.3]) {
+    const lines=[21,-29,-84,-139].flatMap(z=>[[z,skew,high],[z+1.5*high,skew,high]]);
+    for (const [eye,look,lens,grid] of [[[3*way,1.6,-16],[0,.9,-29],34,0],[[9.4*way,1.25,-24],[-way,1,-28.6],46,0],[[6*way,2.2,16],[0,1,-29],18,0],[[6*way,2.2,16],[0,1,-29],18,1],[[20*way,14,40],[0,0,-29],50,1]]) {
+      const camera=seen(eye,look,lens,w,h), {place,edge}=seaLanes(camera,lines,grids[grid][0]), name=`${w}x${h}, eye ${eye}, face ${high}`;
+      assert.ok(place.length===2*laneKnots+4 && place.every(Number.isFinite) && edge<(grid ? 20 : 16),`columns ${edge.toFixed(1)} pixels wide: ${name}`);
+      for (let k=0;k<laneKnots;k++) {
+        const a=place[2*k], m=place[2*k+1], b=place[2*k+2], n=place[2*k+3];
+        assert.ok(b>a && m>0 && m<=3.01*(b-a) && n<=3.01*(b-a),`columns out of order at ${a.toFixed(1)} m: ${name}`);
+      }
+    }
   }
 }
+// The rows that gather on a wave (onCrest()): in order, closest on its face, at their rim five times as far apart as at rest, and at rest where the gathering ends
+for (const w of [.25,.65,2,5,10]) for (const reach of [8,rowReach]) {
+  const share=Math.min(w,.5*reach), a=Math.asinh(reach/share)/reach, moved=q=>share*Math.sinh(a*q), rate=q=>share*a*Math.cosh(a*q);
+  assert.ok(Math.abs(moved(reach)-reach)<1e-9 && Math.abs(moved(-reach)+reach)<1e-9,'the gathered rows do not join the rows at rest');
+  for (let q=-reach;q<=reach;q+=.05) assert.ok(rate(q)>0 && rate(q)<5.2 && rate(0)<=rate(q),`rows ${rate(q).toFixed(2)} times as far apart ${q.toFixed(1)} m from the middle, ${w} m`);
+}
+assert.ok(rowMiddle>.1 && rowMiddle<.6 && surfRows.wide>=40);
 // The face stands up before it throws as in photos: 45 degrees .74 of the throw's time before, 60 at .35, 75 at .145, upright at 0,
 // and only its top: farther down it never stands upright then
 {
