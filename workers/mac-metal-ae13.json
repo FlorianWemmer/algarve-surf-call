@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:27:18Z",
+ "beat": "2027-01-02T12:27:58Z",
  "free_gb": 191,
- "gpu_now": 85,
- "gpu_10min": 54,
+ "gpu_now": 64,
+ "gpu_10min": 58,
  "hold": null,
  "running": [
   {
    "id": "0102-crater-own",
    "since": "2027-01-02T12:25:14Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 23,
    "total": 23,
    "large": false,
@@ -20,7 +20,7 @@
   {
    "id": "0102-critic-front",
    "since": "2027-01-02T12:25:14Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 12,
    "total": 12,
    "large": false,
@@ -29,40 +29,33 @@
   {
    "id": "0102-critic-side",
    "since": "2027-01-02T12:25:14Z",
-   "stage": "pictures",
-   "done": 7,
+   "stage": "commit",
+   "done": 12,
    "total": 12,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-foam-edge-film2",
-   "since": "2027-01-02T12:25:14Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-foam-edge-mask",
    "since": "2027-01-02T12:25:14Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-foam-edge-mask2",
-   "since": "2027-01-02T12:25:14Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "commit",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-foam-edge-film2",
+   "up": 7,
+   "parts": 15
+  },
+  {
+   "id": "0102-foam-edge-mask2",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }

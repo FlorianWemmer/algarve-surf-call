@@ -5,16 +5,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:27 | 191 GB | 85 %, 54 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:27 | 191 GB | 64 %, 58 % | working |
 
-## Running (6)
+## Running (4)
 
-- **0102-crater-own** 23 of 23, shaders, since 12:25, mac-metal-ae13
-- **0102-critic-front** 12 of 12, pictures, since 12:25, mac-metal-ae13
-- **0102-critic-side** 7 of 12, pictures, since 12:25, mac-metal-ae13
-- **0102-foam-edge-film2** 5 of 5, pictures, since 12:25, mac-metal-ae13
-- **0102-foam-edge-mask** 3 of 4, pictures, since 12:25, mac-metal-ae13
-- **0102-foam-edge-mask2** 1 of 4, pictures, since 12:25, mac-metal-ae13
+- **0102-crater-own** 23 of 23, commit, since 12:25, mac-metal-ae13
+- **0102-critic-front** 12 of 12, commit, since 12:25, mac-metal-ae13
+- **0102-critic-side** 12 of 12, commit, since 12:25, mac-metal-ae13
+- **0102-foam-edge-mask** 4 of 4, commit, since 12:25, mac-metal-ae13
 
 ## Waiting (5), in order
 
@@ -26,12 +24,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-All up.
+- 0102-foam-edge-film2: 7 of 15 parts
+- 0102-foam-edge-mask2: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-foam-edge-film2 | 01-02 12:27 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.9 s | not yet |
+| 0102-foam-edge-mask2 | 01-02 12:27 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s | not yet |
 | 0102-foam-edge-draws | 01-02 12:25 | 58 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | yes |
 | 0102-closeout-wavecheck4base | 01-02 12:24 | 2 min | wavecheck, 7 cases | yes |
 | 0102-critic-probe2 | 01-02 12:24 | 106 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | yes |
@@ -40,5 +41,3 @@ All up.
 | 0102-closeout-reel | 01-02 12:22 | 95 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 29.4 s | yes |
 | 0102-closeout-gate4 | 01-02 12:21 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | yes |
 | 0102-crater-ridge2 | 01-02 12:20 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | yes |
-| 0102-critic-probe | 01-02 12:20 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | yes |
-| 0102-closeout-above4 | 01-02 12:20 | 2 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | yes |
