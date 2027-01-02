@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-02 16:18 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:19 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:18 | 159 GB | 13 %, 27 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:19 | 159 GB | 56 %, 28 % | working |
 
 ## Running (4)
 
-- **000-0102-strip-52** 3 of 6, pictures, since 16:17, mac-metal-ae13
-- **0102-crater-who1** 4 of 13, pictures, since 16:17, mac-metal-ae13
-- **0102-strip-holes10** 0 of 21, pictures, since 16:17, mac-metal-ae13
+- **000-0102-strip-52** 6 of 6, pictures, since 16:17, mac-metal-ae13
+- **0102-crater-who1** 11 of 13, pictures, since 16:17, mac-metal-ae13
+- **0102-strip-holes10** 3 of 21, pictures, since 16:17, mac-metal-ae13
 - **0102-veil-mp1** 0 of 21, pictures, since 16:18, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (7), in order
 
 1. 000-gate-d5a801db59-2: gate, exclusive
 2. 0102-sealight-n3-law: 9 pictures
@@ -22,10 +22,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 4. 0102-one-white19: 6 pictures
 5. 0102-sealight-n3-old: 9 pictures
 6. 0102-wedge-one-next3: 13 pictures
+7. 0102-crater-sky1: 2 pictures
 
 ## Pictures going up
 
-- 0102-crater-body8: 10 of 70 parts
+- 0102-crater-body8: 20 of 70 parts
 - 0102-power-fin3: 0 of 3 parts
 - 0102-white-gate4: 0 of 4 parts
 - 0102-sealight-dark5: 0 of 1 parts

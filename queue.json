@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:18:33Z",
+ "updated": "2027-01-02T16:19:08Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:18:33Z",
+   "beat": "2027-01-02T16:19:08Z",
    "free_gb": 159,
-   "gpu_now": 13,
-   "gpu_10min": 27,
+   "gpu_now": 56,
+   "gpu_10min": 28,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "000-0102-strip-52",
    "since": "2027-01-02T16:17:56Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 6,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-crater-who1",
    "since": "2027-01-02T16:17:56Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 11,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-strip-holes10",
    "since": "2027-01-02T16:17:56Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -121,12 +121,23 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-crater-sky1",
+   "kind": "pictures",
+   "total": 2,
+   "pictures": 2,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-crater-body8",
-   "up": 10,
+   "up": 20,
    "parts": 70,
    "worker": "mac-metal-ae13"
   },
