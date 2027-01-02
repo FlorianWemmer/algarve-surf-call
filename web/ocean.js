@@ -4141,7 +4141,8 @@ function offshoreDistance(spot, tide, face) {
   }
   return 0;
 }
-// Splits steep dry triangles. Neighbours share each midpoint, so there are no cracks. Survey points stay.
+// Splits steep dry triangles. Further out than 350 m the last time only at the foot, where sand meets rock: the
+// others would be a few pixels large. Neighbours share each midpoint, so there are no cracks. Survey points stay.
 function* refineCliffs(vertices,indices,step,n,samples,fine,schist) {
   // Measured midpoints as pairs: step to the next key on the half-step grid, height in decimetres.
   const heights=new Map();
@@ -4156,15 +4157,17 @@ function* refineCliffs(vertices,indices,step,n,samples,fine,schist) {
     const grade=(Math.max(y(a),y(b),y(c))-Math.min(y(a),y(b),y(c)))/step;
     for (const j of [a,b,c]) slope[j]=Math.max(slope[j],grade);
   }
-  const edges=new Map(), surveyed=new Set();
+  const edges=new Map(), surveyed=new Set(), passes=fine ? 3 : 2;
+  let reach=Infinity;
   function midpoint(a,b) {
     if (Math.max(y(a),y(b))<2 || slope[a]+slope[b]<.68) return 0;
+    const x=.5*(vertices[3*a]+vertices[3*b]), z=.5*(vertices[3*a+2]+vertices[3*b+2]);
+    if (Math.min(y(a),y(b))>8 && Math.hypot(x,z+29)>reach) return 0;
     const key=Math.min(a,b)*1000000+Math.max(a,b);
     let m=edges.get(key);
     if (m===undefined) {
       m=slope.length;
       edges.set(key,m);
-      const x=.5*(vertices[3*a]+vertices[3*b]), z=.5*(vertices[3*a+2]+vertices[3*b+2]);
       const h=.5*(y(a)+y(b)), grade=.5*(slope[a]+slope[b]);
       slope.push(grade);
       if (a<n*n && b<n*n && Math.min(y(a),y(b))>=2.5) {
@@ -4185,7 +4188,8 @@ function* refineCliffs(vertices,indices,step,n,samples,fine,schist) {
     }
     return m;
   }
-  for (let pass=0;pass<(fine ? 3 : 2);pass++) {
+  for (let pass=0;pass<passes;pass++) {
+    if (pass) reach=350*(passes-pass);
     const triangles=pass ? indices.splice(0) : source;
     for (let i=0;i<triangles.length;i+=3) {
       if (i%2400===0) yield;
