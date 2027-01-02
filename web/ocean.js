@@ -4414,6 +4414,10 @@ void main(){
   float passes=wall*frontSide*across*(1.-lipThin), own=luma(inner*inner);
   inner*=sqrt(1.+.10*passes*luma(crossed*fillLight*fillLight)/max(own,1.e-5));
   inner=sqrt(inner*inner+.8*passes*lipSun*smoothstep(.05,.4,fromBehind)*(sunDir.y+.3*fromBehind)*waterPhase(toSun)*crossed*sunLight*sunLight);
+  // The lip's inner side hardly sees the sky. Its light comes in on the outer side and through the water between, the less the thicker it is.
+  float inLip=follows.y*(1.-frontSide)*(1.-lipThin)*smoothstep(0.,.25,-tube.w);
+  vec3 outerLight=follows.y>0. ? .24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight : vec3(0.);
+  inner=sqrt(inner*inner+inLip*exp(-vec3(.82,.37,.46)*(1.1+1.2*max(0.,lipDepth)))*outerLight);
   if(lipThin>0.){
     // Little water scatters little light and lets through what lies behind it: the dark tube, or the sky over its roof.
     // It hangs in streaks, thicker and thinner.
@@ -4421,7 +4425,7 @@ void main(){
     float streaks=.55*grainAt(vec2(2.6*rest.x,.14*tube.w),2.6*lipPixel)+.45*grainAt(vec2(7.5*rest.x,.4*tube.w+9.),7.5*lipPixel)-.5;
     float lipWay=lipDepth*clamp(1.+.8*streaks,.7,1.4)/max(.22,abs(dot(swellNormal,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
     vec3 lipPassed=exp(-vec3(.82,.37,.46)*(1.1+2.4*lipWay+1.2*min(toTip,1.5))), skyThrough=horizonLight(-v);
-    vec3 lit=lipPassed*(.24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight);
+    vec3 lit=lipPassed*outerLight;
     vec3 behind=mix(.35*inner*inner,lipPassed*skyThrough*skyThrough,roof);
     inner=sqrt(mix(inner*inner,mix(.6*inner*inner+lit,behind,lipClear),lipThin));
   }
