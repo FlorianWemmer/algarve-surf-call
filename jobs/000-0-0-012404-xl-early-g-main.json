@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/early-g-main): 91230924",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-early-g-main", "keep": true}
+ ]
+}
