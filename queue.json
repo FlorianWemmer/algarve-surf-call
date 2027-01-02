@@ -1,33 +1,41 @@
 {
- "updated": "2027-01-02T01:34:29Z",
- "disk_free_gb": 122,
+ "updated": "2027-01-02T01:35:02Z",
+ "disk_free_gb": 125,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:34:29Z",
-   "free_gb": 122,
-   "gpu_now": 52,
+   "beat": "2027-01-02T01:35:02Z",
+   "free_gb": 125,
+   "gpu_now": 0,
    "gpu_10min": 7,
    "hold": null
   }
  ],
- "running": [
+ "running": [],
+ "waiting": [],
+ "uploading": [
   {
    "id": "000-0-1-0140-critic-final",
-   "since": "2027-01-02T01:33:24Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false,
+   "up": 15,
+   "parts": 20,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T01:34:46Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 82,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 42.6 s",
+   "failed": null,
+   "parts": 20,
+   "uploaded": false,
+   "id": "000-0-1-0140-critic-final"
+  },
   {
    "at": "2027-01-02T01:25:10Z",
    "worker": "mac-metal-ae13",
@@ -534,19 +542,6 @@
    "uploaded": true,
    "commit": "1043e308e6dcd902494d20e3593f6c52eea05abf",
    "id": "000-0-0-002620-xl-reform-zm"
-  },
-  {
-   "at": "2027-01-02T00:30:30Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 274,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 9.0 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "e806b2f1b88d517a28b8c3c482cc6c6bc6b73a67",
-   "id": "000-0-1-0025-lip-state"
   }
  ]
 }
