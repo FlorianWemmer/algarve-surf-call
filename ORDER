@@ -1,6 +1,7 @@
 # Whose pictures the farm sends first: one job id per line, top first. Anybody who queues jobs may change this file.
 # It takes effect within seconds, also between two parts of another job. Jobs not listed follow in the usual order.
 # Set by florian-ui-agent, 1 Jan 2027, 21:50 UTC: before the 01:00 freeze, gates of fixes that can still ship first.
+000-0037-early-pre
 000-0-1-0005-tube-slabdbg4
 000-0-1-0004-tube-slabdbg3
 000-0-1-0003-tube-slabdbg2
