@@ -1,0 +1,152 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 900,
+  "hide": "riders,people"
+ },
+ "note": "Veil: crest white over time, dense on top, and its clock",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "d7ceca637cb6c7618af7a18514268a3edce0a338",
+   "keep": true,
+   "name": "translate-b"
+  },
+  {
+   "type": "translate",
+   "build": "1651e18f82829b2daca18415e508cd31e89d0969",
+   "keep": true,
+   "name": "translate-see2"
+  },
+  {
+   "name": "b-meia1",
+   "build": "d7ceca637cb6c7618af7a18514268a3edce0a338",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.0,
+   "out": "b/meia1.png"
+  },
+  {
+   "name": "see2-meia1",
+   "build": "1651e18f82829b2daca18415e508cd31e89d0969",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.0,
+   "out": "see2/meia1.png"
+  },
+  {
+   "name": "b-meia2",
+   "build": "d7ceca637cb6c7618af7a18514268a3edce0a338",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "out": "b/meia2.png"
+  },
+  {
+   "name": "see2-meia2",
+   "build": "1651e18f82829b2daca18415e508cd31e89d0969",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "out": "see2/meia2.png"
+  },
+  {
+   "name": "b-meia4",
+   "build": "d7ceca637cb6c7618af7a18514268a3edce0a338",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 4.0,
+   "out": "b/meia4.png"
+  },
+  {
+   "name": "see2-meia4",
+   "build": "1651e18f82829b2daca18415e508cd31e89d0969",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 4.0,
+   "out": "see2/meia4.png"
+  },
+  {
+   "name": "b-luz2",
+   "build": "d7ceca637cb6c7618af7a18514268a3edce0a338",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "b/luz2.png"
+  },
+  {
+   "name": "see2-luz2",
+   "build": "1651e18f82829b2daca18415e508cd31e89d0969",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "see2/luz2.png"
+  },
+  {
+   "name": "b-luz4",
+   "build": "d7ceca637cb6c7618af7a18514268a3edce0a338",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 4.0,
+   "out": "b/luz4.png"
+  },
+  {
+   "name": "see2-luz4",
+   "build": "1651e18f82829b2daca18415e508cd31e89d0969",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 4.0,
+   "out": "see2/luz4.png"
+  },
+  {
+   "name": "b-salema05",
+   "build": "d7ceca637cb6c7618af7a18514268a3edce0a338",
+   "route": "salema?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.5,
+   "out": "b/salema05.png"
+  },
+  {
+   "name": "see2-salema05",
+   "build": "1651e18f82829b2daca18415e508cd31e89d0969",
+   "route": "salema?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.5,
+   "out": "see2/salema05.png"
+  },
+  {
+   "name": "b-mos2",
+   "build": "d7ceca637cb6c7618af7a18514268a3edce0a338",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "b/mos2.png"
+  },
+  {
+   "name": "see2-mos2",
+   "build": "1651e18f82829b2daca18415e508cd31e89d0969",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "see2/mos2.png"
+  },
+  {
+   "name": "b-bordeira4",
+   "build": "d7ceca637cb6c7618af7a18514268a3edce0a338",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "out": "b/bordeira4.png"
+  },
+  {
+   "name": "see2-bordeira4",
+   "build": "1651e18f82829b2daca18415e508cd31e89d0969",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "out": "see2/bordeira4.png"
+  }
+ ]
+}

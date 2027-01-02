@@ -1,0 +1,73 @@
+[19:47:37] 18 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest2
+[19:47:37] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:47:37] start translate-b (translate d7ceca637cb6)
+[19:47:37] start translate-see2 (translate 1651e18f8282)
+[19:47:43] build d7ceca637cb6 (d7ceca637cb6c7618af7a18514268a3edce0a338): page
+[19:47:43] build 1651e18f8282 (1651e18f82829b2daca18415e508cd31e89d0969): page
+[19:47:53] translate-b: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:47:54] translate-see2: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:48:05] start b-meia1 (render d7ceca637cb6)
+[19:48:13] start b-meia2 (render d7ceca637cb6)
+[19:48:14] start b-meia4 (render d7ceca637cb6)
+[19:48:21] not yet: b-meia1 lacks a shader of the guess, taken again
+[19:48:26] start see2-meia1 (render 1651e18f8282)
+[19:48:30] not yet: b-meia2 lacks a shader of the guess, taken again
+[19:48:30] not yet: b-meia4 lacks a shader of the guess, taken again
+[19:48:30] start see2-meia4 (render 1651e18f8282)
+[19:48:33] start b-luz2 (render d7ceca637cb6)
+[19:48:36] not yet: see2-meia1 lacks a shader of the guess, taken again
+[19:48:36] not yet: see2-meia4 lacks a shader of the guess, taken again
+[19:48:40] start b-luz4 (render d7ceca637cb6)
+[19:48:43] not yet: b-luz2 lacks a shader of the guess, taken again
+[19:48:48] start see2-meia2 (render 1651e18f8282)
+[19:48:51] not yet: b-luz4 lacks a shader of the guess, taken again
+[19:48:51] translate-b: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:48:51] start b-luz4 (render d7ceca637cb6)
+[19:48:52] start b-luz2 (render d7ceca637cb6)
+[19:48:55] done translate-b 69.7s (1/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:49:00] taken b-luz4 8.8s, counts when the translation has its 44 programs
+[19:49:00] done b-luz4 8.8s (2/18)
+[19:49:00] d7ceca637cb6: 1 pictures of the guess count
+[19:49:00] not yet: see2-meia2 lacks a shader of the guess, taken again
+[19:49:06] taken b-luz2 14.3s, counts when the translation has its 44 programs
+[19:49:06] done b-luz2 14.3s (3/18)
+[19:49:06] d7ceca637cb6: 1 pictures of the guess count
+[19:49:06] start b-mos2 (render d7ceca637cb6)
+[19:49:10] done b-mos2 3.2s (4/18)
+[19:49:10] start b-bordeira4 (render d7ceca637cb6)
+[19:49:13] done b-bordeira4 3.4s (5/18)
+[19:49:16] start b-meia4 (render d7ceca637cb6)
+[19:49:19] start b-meia2 (render d7ceca637cb6)
+[19:49:19] start b-salema05 (render d7ceca637cb6)
+[19:49:23] start b-meia1 (render d7ceca637cb6)
+[19:49:25] done b-meia4 8.8s (6/18)
+[19:49:28] done b-meia2 8.7s (7/18)
+[19:49:30] done b-salema05 10.5s (8/18)
+[19:49:35] done b-meia1 12.1s (9/18)
+[19:49:41] translate-see2: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:49:41] start see2-meia2 (render 1651e18f8282)
+[19:49:41] start see2-meia4 (render 1651e18f8282)
+[19:49:41] start see2-meia1 (render 1651e18f8282)
+[19:49:49] done translate-see2 123.2s (10/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:49:51] start see2-luz2 (render 1651e18f8282)
+[19:49:51] taken see2-meia2 10.3s, counts when the translation has its 44 programs
+[19:49:51] done see2-meia2 10.3s (11/18)
+[19:49:51] 1651e18f8282: 1 pictures of the guess count
+[19:49:51] start see2-salema05 (render 1651e18f8282)
+[19:49:52] taken see2-meia1 10.5s, counts when the translation has its 44 programs
+[19:49:52] done see2-meia1 10.5s (12/18)
+[19:49:52] 1651e18f8282: 1 pictures of the guess count
+[19:49:52] start see2-mos2 (render 1651e18f8282)
+[19:49:53] start see2-luz4 (render 1651e18f8282)
+[19:49:53] taken see2-meia4 12.1s, counts when the translation has its 44 programs
+[19:49:53] done see2-meia4 12.1s (13/18)
+[19:49:53] 1651e18f8282: 1 pictures of the guess count
+[19:49:53] start see2-bordeira4 (render 1651e18f8282)
+[19:49:53] done see2-salema05 1.8s (14/18)
+[19:49:53] done see2-mos2 1.6s (15/18)
+[19:49:55] done see2-bordeira4 1.4s (16/18)
+[19:49:57] done see2-luz2 5.8s (17/18)
+[19:49:59] done see2-luz4 5.9s (18/18)
+[19:50:05] metrics.js: 16 pictures in 4.05 s: /Users/flo/surf-gpu-work/out/0102-veil-crest2/metrics.json
+[19:50:12] sheet.js: sheets in 5.1 s
+[19:50:12] 18 of 18 ok in 156 s: /Users/flo/surf-gpu-work/out/0102-veil-crest2/results.json
