@@ -1,0 +1,331 @@
+{
+ "note": "Calculation: bodyboarders whom the foam carries on instead of throwing them off",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-body-sweep-c",
+   "keep": true,
+   "name": "auto-translate-0102-body-sweep-c"
+  },
+  {
+   "name": "foam-arrifana-02-11",
+   "build": "origin/gpu/0102-body-sweep-c",
+   "route": "arrifana?d=2027-01-02&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/foam-arrifana-02-11.png"
+  },
+  {
+   "name": "foam-zavial-point-02-11",
+   "build": "origin/gpu/0102-body-sweep-c",
+   "route": "zavial-point?d=2027-01-02&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/foam-zavial-point-02-11.png"
+  },
+  {
+   "name": "foam-zavial-beach-02-13",
+   "build": "origin/gpu/0102-body-sweep-c",
+   "route": "zavial-beach?d=2027-01-02&h=13&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/foam-zavial-beach-02-13.png"
+  },
+  {
+   "name": "foam-tonel-02-11",
+   "build": "origin/gpu/0102-body-sweep-c",
+   "route": "tonel?d=2027-01-02&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/foam-tonel-02-11.png"
+  },
+  {
+   "name": "foam-barranco-02-13",
+   "build": "origin/gpu/0102-body-sweep-c",
+   "route": "barranco?d=2027-01-02&h=13&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/foam-barranco-02-13.png"
+  },
+  {
+   "name": "foam-amado-02-11",
+   "build": "origin/gpu/0102-body-sweep-c",
+   "route": "amado?d=2027-01-02&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/foam-amado-02-11.png"
+  },
+  {
+   "name": "foam-arrifana-01-11",
+   "build": "origin/gpu/0102-body-sweep-c",
+   "route": "arrifana?d=2027-01-01&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/foam-arrifana-01-11.png"
+  },
+  {
+   "name": "foam-zavial-beach-01-11",
+   "build": "origin/gpu/0102-body-sweep-c",
+   "route": "zavial-beach?d=2027-01-01&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/foam-zavial-beach-01-11.png"
+  },
+  {
+   "name": "foam-amado-01-15",
+   "build": "origin/gpu/0102-body-sweep-c",
+   "route": "amado?d=2027-01-01&h=15&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/foam-amado-01-15.png"
+  },
+  {
+   "name": "foam-tonel-01-13",
+   "build": "origin/gpu/0102-body-sweep-c",
+   "route": "tonel?d=2027-01-01&h=13&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/foam-tonel-01-13.png"
+  },
+  {
+   "name": "many-arrifana-31-11",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?d=2026-12-31&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/many-arrifana-31-11.png"
+  },
+  {
+   "name": "many-castelejo-31-11",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "castelejo?d=2026-12-31&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/many-castelejo-31-11.png"
+  },
+  {
+   "name": "many-carrapateira-left-31-11",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "carrapateira-left?d=2026-12-31&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/many-carrapateira-left-31-11.png"
+  },
+  {
+   "name": "many-bordeira-31-11",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "bordeira?d=2026-12-31&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/many-bordeira-31-11.png"
+  },
+  {
+   "name": "many-zavial-point-31-15",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "zavial-point?d=2026-12-31&h=15&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/many-zavial-point-31-15.png"
+  },
+  {
+   "name": "few-arrifana-31-11",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "arrifana?d=2026-12-31&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/few-arrifana-31-11.png"
+  },
+  {
+   "name": "few-castelejo-31-11",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "castelejo?d=2026-12-31&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/few-castelejo-31-11.png"
+  },
+  {
+   "name": "few-carrapateira-left-31-11",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "carrapateira-left?d=2026-12-31&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/few-carrapateira-left-31-11.png"
+  },
+  {
+   "name": "few-bordeira-31-11",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "bordeira?d=2026-12-31&h=11&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/few-bordeira-31-11.png"
+  },
+  {
+   "name": "few-zavial-point-31-15",
+   "build": "origin/gpu/0102-body-sweep-a",
+   "route": "zavial-point?d=2026-12-31&h=15&census=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 40
+   },
+   "out": "c/few-zavial-point-31-15.png"
+  }
+ ]
+}

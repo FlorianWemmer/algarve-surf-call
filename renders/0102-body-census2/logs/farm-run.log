@@ -1,0 +1,76 @@
+[21:36:11] 21 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-body-census2
+[21:36:11] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:36:11] start auto-translate-0102-body-sweep-c (translate 76cffaf5b880)
+[21:36:22] build 76cffaf5b880 (origin/gpu/0102-body-sweep-c): page
+[21:36:22] build df6c5c50e2ff (origin/gpu/0102-body-sweep-b): page
+[21:36:22] build ab5a089ed66b (origin/gpu/0102-body-sweep-a): page
+[21:36:23] start many-arrifana-31-11 (render df6c5c50e2ff)
+[21:36:23] start many-castelejo-31-11 (render df6c5c50e2ff)
+[21:36:23] start many-carrapateira-left-31-11 (render df6c5c50e2ff)
+[21:36:23] start many-bordeira-31-11 (render df6c5c50e2ff)
+[21:36:23] start many-zavial-point-31-15 (render df6c5c50e2ff)
+[21:36:27] auto-translate-0102-body-sweep-c: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:36:39] done many-carrapateira-left-31-11 16.7s (1/21)
+[21:36:39] start foam-arrifana-02-11 (render 76cffaf5b880)
+[21:36:40] done many-castelejo-31-11 17.1s (2/21)
+[21:36:40] start foam-zavial-point-02-11 (render 76cffaf5b880)
+[21:36:40] done many-bordeira-31-11 17.6s (3/21)
+[21:36:40] start foam-zavial-beach-02-13 (render 76cffaf5b880)
+[21:36:44] done many-arrifana-31-11 20.9s (4/21)
+[21:36:44] start foam-tonel-02-11 (render 76cffaf5b880)
+[21:36:45] done many-zavial-point-31-15 22.6s (5/21)
+[21:36:45] start foam-barranco-02-13 (render 76cffaf5b880)
+[21:36:47] not yet: foam-arrifana-02-11 lacks a shader of the guess, taken again
+[21:36:47] start few-arrifana-31-11 (render ab5a089ed66b)
+[21:36:48] not yet: foam-zavial-point-02-11 lacks a shader of the guess, taken again
+[21:36:48] start few-castelejo-31-11 (render ab5a089ed66b)
+[21:36:49] not yet: foam-zavial-beach-02-13 lacks a shader of the guess, taken again
+[21:36:49] start few-carrapateira-left-31-11 (render ab5a089ed66b)
+[21:36:51] not yet: foam-tonel-02-11 lacks a shader of the guess, taken again
+[21:36:51] start few-bordeira-31-11 (render ab5a089ed66b)
+[21:36:51] not yet: foam-barranco-02-13 lacks a shader of the guess, taken again
+[21:36:51] start few-zavial-point-31-15 (render ab5a089ed66b)
+[21:36:54] auto-translate-0102-body-sweep-c: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:37:07] done few-castelejo-31-11 19s (6/21)
+[21:37:07] start foam-barranco-02-13 (render 76cffaf5b880)
+[21:37:08] done few-carrapateira-left-31-11 19.5s (7/21)
+[21:37:08] start foam-tonel-02-11 (render 76cffaf5b880)
+[21:37:10] done few-bordeira-31-11 19.5s (8/21)
+[21:37:10] start foam-zavial-beach-02-13 (render 76cffaf5b880)
+[21:37:11] done few-arrifana-31-11 23.7s (9/21)
+[21:37:11] start foam-zavial-point-02-11 (render 76cffaf5b880)
+[21:37:12] done few-zavial-point-31-15 20.9s (10/21)
+[21:37:12] start foam-arrifana-02-11 (render 76cffaf5b880)
+[21:37:14] taken foam-barranco-02-13 7.2s, counts when the translation has its 49 programs
+[21:37:14] start foam-amado-02-11 (render 76cffaf5b880)
+[21:37:16] taken foam-tonel-02-11 7.8s, counts when the translation has its 49 programs
+[21:37:16] start foam-arrifana-01-11 (render 76cffaf5b880)
+[21:37:21] done auto-translate-0102-body-sweep-c 57.7s (11/21) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:37:21] done foam-barranco-02-13 7.2s (12/21)
+[21:37:21] done foam-tonel-02-11 7.8s (13/21)
+[21:37:21] 76cffaf5b880: 2 pictures of the guess count
+[21:37:21] taken foam-zavial-beach-02-13 11.1s, counts when the translation has its 49 programs
+[21:37:21] done foam-zavial-beach-02-13 11.1s (14/21)
+[21:37:21] 76cffaf5b880: 1 pictures of the guess count
+[21:37:21] start foam-zavial-beach-01-11 (render 76cffaf5b880)
+[21:37:22] taken foam-zavial-point-02-11 11.4s, counts when the translation has its 49 programs
+[21:37:22] done foam-zavial-point-02-11 11.4s (15/21)
+[21:37:22] 76cffaf5b880: 1 pictures of the guess count
+[21:37:22] start foam-amado-01-15 (render 76cffaf5b880)
+[21:37:23] taken foam-arrifana-02-11 10.9s, counts when the translation has its 49 programs
+[21:37:23] done foam-arrifana-02-11 10.9s (16/21)
+[21:37:23] 76cffaf5b880: 1 pictures of the guess count
+[21:37:23] start foam-tonel-01-13 (render 76cffaf5b880)
+[21:37:23] taken foam-amado-02-11 8.9s, counts when the translation has its 49 programs
+[21:37:23] done foam-amado-02-11 8.9s (17/21)
+[21:37:23] 76cffaf5b880: 1 pictures of the guess count
+[21:37:30] taken foam-arrifana-01-11 13.7s, counts when the translation has its 49 programs
+[21:37:30] done foam-arrifana-01-11 13.7s (18/21)
+[21:37:30] 76cffaf5b880: 1 pictures of the guess count
+[21:37:31] done foam-zavial-beach-01-11 9.4s (19/21)
+[21:37:31] done foam-tonel-01-13 8.4s (20/21)
+[21:37:31] done foam-amado-01-15 8.9s (21/21)
+[21:37:38] metrics.js: 20 pictures in 5.19 s: /Users/flo/surf-gpu-work/out/0102-body-census2/metrics.json
+[21:37:44] sheet.js: sheets in 5.8 s
+[21:37:44] films: every tenth frame kept, 60 removed
+[21:37:44] 21 of 21 ok in 97 s: /Users/flo/surf-gpu-work/out/0102-body-census2/results.json
