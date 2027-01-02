@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T13:07:11Z",
+ "beat": "2027-01-02T13:07:46Z",
  "free_gb": 172,
- "gpu_now": 84,
- "gpu_10min": 34,
+ "gpu_now": 17,
+ "gpu_10min": 32,
  "hold": null,
  "running": [
   {
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 10,
    "total": 25,
    "large": false,
    "exclusive": true
@@ -21,7 +21,7 @@
  "uploading": [
   {
    "id": "0102-critic-air",
-   "up": 61,
+   "up": 90,
    "parts": 110
   },
   {

@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:07:11Z",
+ "updated": "2027-01-02T13:07:46Z",
  "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:07:11Z",
+   "beat": "2027-01-02T13:07:46Z",
    "free_gb": 172,
-   "gpu_now": 84,
-   "gpu_10min": 34,
+   "gpu_now": 17,
+   "gpu_10min": 32,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 10,
    "total": 25,
    "large": false,
    "exclusive": true,
@@ -77,17 +77,6 @@
    "pictures": 72,
    "large": true,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-foam-through-trace2",
-   "kind": "pictures",
-   "total": 25,
-   "pictures": 24,
-   "large": false,
-   "exclusive": true,
    "needs": [
     "metal"
    ]
@@ -162,7 +151,7 @@
  "uploading": [
   {
    "id": "0102-critic-air",
-   "up": 61,
+   "up": 90,
    "parts": 110,
    "worker": "mac-metal-ae13"
   },
