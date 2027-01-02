@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:44:26Z",
+ "beat": "2027-01-02T16:45:31Z",
  "free_gb": 160,
- "gpu_now": 10,
- "gpu_10min": 31,
+ "gpu_now": 0,
+ "gpu_10min": 30,
  "hold": null,
- "running": [
-  {
-   "id": "0102-page-check-gate",
-   "since": "2027-01-02T16:43:58Z",
-   "stage": "gate",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": true
-  }
- ],
+ "running": [],
  "uploading": [
   {
    "id": "0102-wedge-one-white2",
@@ -573,6 +563,11 @@
    "id": "0102-white-flicker2",
    "up": 0,
    "parts": 96
+  },
+  {
+   "id": "0102-page-check-gate",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",

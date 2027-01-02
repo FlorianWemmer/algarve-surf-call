@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-02 16:44 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:45 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:44 | 160 GB | 10 %, 31 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:45 | 160 GB | 0 %, 30 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **0102-page-check-gate** gate, since 16:43, mac-metal-ae13, exclusive
+Nothing.
 
 ## Waiting (12), in order
 
@@ -139,12 +139,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-camera-dive1: 0 of 2 parts
 - 0102-veil-gate9: 0 of 7 parts
 - 0102-white-flicker2: 0 of 96 parts
+- 0102-page-check-gate: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-page-check-gate | 01-02 16:45 | 93 s | gate: 0e4d018fdd61 ok, gpu/0102-page-check ok | not yet |
 | 0102-white-flicker2 | 01-02 16:43 | 5 min | 31/31 ok, JOBS 5, adapter apple/metal-3, render mean 16.2 s | not yet |
 | 0102-strip-holes11 | 01-02 16:43 | 0 s | withdrawn before it started | not yet |
 | 0102-veil-gate9 | 01-02 16:43 | 3 min | 66/66 ok, JOBS 5, adapter apple/metal-3, render mean 5.4 s | not yet |
@@ -154,4 +156,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-wedge-rows4 | 01-02 16:40 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.7 s | not yet |
 | 0102-veil-mp4 | 01-02 16:40 | 3 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | not yet |
 | 0102-crater-trystrip | 01-02 16:39 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 18.0 s | not yet |
-| 000-0102-strip-58 | 01-02 16:39 | 100 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.7 s | yes |
