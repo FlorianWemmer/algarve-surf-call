@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:12:53Z",
+ "updated": "2027-01-02T00:13:25Z",
  "disk_free_gb": 146,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:12:53Z",
+   "beat": "2027-01-02T00:13:25Z",
    "free_gb": 146,
-   "gpu_now": 84,
-   "gpu_10min": 54,
+   "gpu_now": 81,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "000-2221-lcol-g",
    "since": "2027-01-02T00:05:09Z",
    "stage": "pictures",
-   "done": 91,
+   "done": 93,
    "total": 94,
    "large": true,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "000-2226-grey-meas",
    "since": "2027-01-02T00:05:57Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 12,
    "total": 30,
    "large": false,
    "exclusive": false,
