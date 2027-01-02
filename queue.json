@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-02T01:20:37Z",
+ "updated": "2027-01-02T01:21:10Z",
  "disk_free_gb": 126,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:20:37Z",
+   "beat": "2027-01-02T01:21:10Z",
    "free_gb": 126,
    "gpu_now": 0,
    "gpu_10min": 9,
@@ -14,16 +14,6 @@
   }
  ],
  "running": [
-  {
-   "id": "000-0119-rise-early2",
-   "since": "2027-01-02T01:18:00Z",
-   "stage": "shaders",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "000-0-1-0001-rise-early2",
    "since": "2027-01-02T01:18:09Z",
@@ -38,6 +28,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T01:20:50Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 169,
+   "ok": 21,
+   "total": 21,
+   "result": "21/21 ok, JOBS 6, adapter apple/metal-3",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "43f1734f756585810d213f51879e13ac6d546269",
+   "id": "000-0119-rise-early2"
+  },
   {
    "at": "2027-01-02T01:20:23Z",
    "worker": "mac-metal-ae13",
@@ -544,19 +547,6 @@
    "uploaded": true,
    "commit": "8e51823ab8ee41ea3bbfbe963db138208e69750c",
    "id": "000-2236-cinema-barrels-m2235"
-  },
-  {
-   "at": "2027-01-02T00:26:52Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 580,
-   "ok": 78,
-   "total": 78,
-   "result": "78/78 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
-   "failed": null,
-   "parts": 28,
-   "uploaded": true,
-   "commit": "ec7fc50521139f5018e37268487225a26752d6a9",
-   "id": "000-0-1-0018-early-g"
   }
  ]
 }
