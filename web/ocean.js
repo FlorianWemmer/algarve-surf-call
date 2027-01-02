@@ -7553,7 +7553,7 @@ function makeRider(T,scene,sea,camera,volume) {
   scene.add(model);
   // Footings: the GPU finds the water under each board once, one column per place and heading.
   // Rows: bow, tail, middle (w: bend of the bay), then x, z and yaw. w elsewhere: how far the face overturns.
-  const mostFootings=512, footingRows=4, footings=new T.BufferGeometry(), under=new Float32Array(3*footingRows*mostFootings);
+  const mostFootings=512, footingRows=6, footings=new T.BufferGeometry(), under=new Float32Array(3*footingRows*mostFootings);
   let footed=0, footedAt=[];
   footings.setAttribute('position',new T.BufferAttribute(under,3));
   footings.setAttribute('slot',new T.BufferAttribute(Float32Array.from({length:2*footingRows*mostFootings},(_,i)=>{ const n=i>>1; return i%2 ? n%footingRows : Math.floor(n/footingRows); }),2));
@@ -7562,6 +7562,25 @@ function makeRider(T,scene,sea,camera,volume) {
     vertexShader:waves+bedShader+`
       attribute vec2 slot;
       varying vec4 found;
+      vec4 lipThere(float x,float z){
+        Swept w=sweptColumn(x);
+        vec4 r=vec4(0.,99.,99.,99.);
+        if(w.on<=0.) return r;
+        int R=textureSize(sweptPlaces,0).y/2, c=int(w.column+.5);
+        float n=0.;
+        vec2 a=texelFetch(sweptPlaces,ivec2(c,0),0).xy;
+        for(int i=1;i<R;i++){
+          vec2 b=texelFetch(sweptPlaces,ivec2(c,i),0).xy;
+          if((a.y<=z)!=(b.y<=z)){
+            float y=mix(a.x,b.x,(z-a.y)/(b.y-a.y)); n+=1.;
+            if(y<r.w) r=vec4(0.,r.w,r.y,y); else if(y<r.y) r=vec4(0.,y,r.y,r.w); else if(y<r.z) r.z=y;
+          }
+          a=b;
+        }
+        r.x=step(2.5,n);
+        return r;
+      }
+      vec4 lipAbout(float x,float z){ Swept w=sweptColumn(x); return vec4(w.age,(z-w.C.z)/max(.01,w.D*w.lean),w.D,w.on); }
       void main(){
         vec4 unused;
         vec3 dir=vec3(sin(position.z),0.,cos(position.z));
@@ -7572,7 +7591,9 @@ function makeRider(T,scene,sea,camera,volume) {
         if(slot.y<1.5) found.xyz=mix(found.xyz,middle+aside,abs(passed-mine));
         found.y=overBed(found.xyz);
         found.w=slot.y>1.5 && slot.y<2.5 ? (halfWidth>0. ? contour(position.x) : 0.) : turned;
-        if(slot.y>2.5) found.xyz=position;
+        if(slot.y>2.5 && slot.y<3.5) found.xyz=position;
+        if(slot.y>3.5 && slot.y<4.5) found=lipThere(position.x,found.z);
+        if(slot.y>4.5) found=lipAbout(position.x,found.z);
         gl_PointSize=1.;
         gl_Position=vec4(2.*(slot+.5)/vec2(${mostFootings.toFixed(1)},${footingRows.toFixed(1)})-1.,0.,1.);
       }`,
@@ -7601,6 +7622,7 @@ function makeRider(T,scene,sea,camera,volume) {
     });
   }
   // Places the cinema camera asks about take the first columns. Their water is read back later, into felt.
+  let labels=[], now={};
   let probes=[], felt=[];
   const probe=list=>{ if (!list.length) felt=[]; probes=list; };
   const face=material.clone();
@@ -7873,6 +7895,7 @@ function makeRider(T,scene,sea,camera,volume) {
     if (goofy) for (const i of [1,2,4,8,12]) bone.matrix.elements[i]*=-1;
     const {foot,duck}=mesh.geometry.attributes;
     foot.setXY(mesh.count,footingOf(anchor.x,anchor.z,angles.x)+.45*calm,angles.y);
+    if (hull) Object.assign(now,{col:footed-1,calm,duck:dive.x,x:anchor.x,z:anchor.z});
     duck.setXYZW(mesh.count,dive.x,dive.y,shine ?? (hull ? 1 : bare(color) ? (person?.female ? .08 : .14)+.02*color.hair : woven.has(color) ? .3 : .62),grounded);
     bone.matrix.elements[13]+=anchor.y;
     mesh.setMatrixAt(mesh.count,bone.matrix);
@@ -8935,13 +8958,14 @@ function makeRider(T,scene,sea,camera,volume) {
     if (turn) {
       const t=clock-turn.pops;
       if (turn.line && t>-2.5 && t<turn.line.time) (base.route ?? route).riders.push({x:0,z:0,t,ride:turn.line.time,wipe:turn.line.end==='fall' && turn.line.time<3,height:turn.line.height,right:turn.line.way>0,wave:turn.wave,...(t>0 ? onWave(turn,t) : {x:turn.x0,z:-turn.d0})});
-      if (t>=0 && clock<turn.back) return drawTurn(turn,clock);
+      if (t>=0 && clock<turn.back) { now.kind=t>turn.line.time ? 'after a ride' : 'rides'; now.t=t; now.wave=turn.wave; now.end=turn.line.end; now.left=turn.line.time-t; now.way=turn.line.way; now.tall=person.kind==='body' ? .4 : 1.15*size; return drawTurn(turn,clock); }
     }
     const m=turn ? visitMotion(base,i,clock,{person:paddling(turn,clock)},turn,c=>paddling(turn,c)) : trip && trip.person.sit!==1 ? visitMotion(base,i,clock,trip,base.trip,c=>roundAt(base,c).person) : waitingMotion(base,i,clock);
     const {yaw,travelYaw,distance,track,height,breaking,diveTime,stand=0,floor=0,carry=1,dress=1,rise=0,dip=1}=m;
     anchor.set((m.x??base.x)-distance*Math.sin(travelYaw),0,(m.z??base.z)-distance*Math.cos(travelYaw));
     correctDrift(track,height,breaking);
     figure(anchor.x,anchor.z,m.sprint ? 48 : 20,!!stand);
+    now.kind=stand ? 'walks' : turn ? 'paddles for a ride' : 'waits';
     if (!stand && !turn && unseen(anchor.x,anchor.z)) return;
     angles.set(yaw,0);
     const heavy=kind.hull==='round', flat=lies(), held=divePose(flat ? 1.25*diveTime : diveTime,m,heavy ? 1 : person.skill,flat ? .55 : kind.long);
@@ -9005,7 +9029,8 @@ function makeRider(T,scene,sea,camera,volume) {
     footed=0;
     for (const place of probes) footingOf(...place);
     for (const mesh of model.children) mesh.count=0;
-    for (const [i,base] of route.bases.entries()) surfer(route,base,i);
+    labels=[];
+    for (const [i,base] of route.bases.entries()) { now={i,kind:'other'}; labels.push(now); surfer(route,base,i); }
     // The next wave, a little in every picture, so that no picture has to wait for it.
     if (route.limit>0) for (const peak of [route,...route.others]) planAt(peak,sea.clock.value+tau/sea.omega.value,.3);
     const far=([x,z])=>Math.hypot(camera.position.x-x,camera.position.z-riderZ(sea,x,z));
@@ -9026,7 +9051,7 @@ function makeRider(T,scene,sea,camera,volume) {
       mesh.instanceColor.needsUpdate=true;
     }
   }
-  return {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt:()=>felt,through(who) { eyes=who; },throwAt,parts:[[footingPoints,footingView]]};
+  return {labelled:()=>labels,footingView,paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt:()=>felt,through(who) { eyes=who; },throwAt,parts:[[footingPoints,footingView]]};
 }
 
 // WMO weather codes with a closed sky: overcast (3), fog and all kinds of rain (45 and up).
@@ -10190,7 +10215,61 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const riders=new T.Group();
   riders.name='surfers';
   reflected.add(riders);
-  const {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through,throwAt,parts:riderParts} = makeRider(T,riders,uniforms,camera,volume);
+  const {labelled,footingView,paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through,throwAt,parts:riderParts} = makeRider(T,riders,uniforms,camera,volume);
+  const W={from:600,at:600,step:.1,spans:[],busy:false,T:{},rides:new Map(),all:new Set(),cuts:[],done:false};
+  function sweepSome() {
+    W.length??=+(new URLSearchParams(location.hash.split('?')[1]).get('sweep') ?? 0);
+    if (!W.length || W.busy || W.done) return;
+    const was=uniforms.clock.value, clock=uniforms.clock, end=W.from+W.length, r=v=>+v.toFixed(3), id=beach.spot.id, rows=6, columns=128, size=16*columns*rows, batch=200;
+    try {
+      if (W.at<end) { // when does anybody ride?
+        for (let k=0;k<1500 && W.at<end;k++,W.at+=W.step) { clock.value=W.at; paddle(lineup); if (labelled().some(l=>l.kind==='rides')) { const s=W.spans.at(-1); if (s && W.at-s[1]<6) s[1]=W.at; else W.spans.push([W.at,W.at]); } }
+        W.total=W.spans.reduce((a,s)=>a+s[1]-s[0],0);
+      } else {
+        const device=renderer.device, lists=[];
+        W.buffer??=device.createBuffer({size:size*batch,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
+        while (lists.length<batch) {
+          const s=W.spans[0]; if (!s) break;
+          W.c??=s[0]-3.5;
+          if (W.c>s[1]+.05) { W.spans.shift(); W.c=undefined; continue; }
+          clock.value=W.c-.5*W.step; surf.update(id);
+          clock.value=W.c; paddle(lineup); surf.update(id);
+          const who=labelled().filter(l=>l.kind==='rides' && l.col!==undefined && l.col<columns);
+          if (who.length) { stand(renderer); renderer.grab(footingView,columns,W.buffer,lists.length*size); lists.push([W.c,who]); }
+          renderer.flush();
+          W.c+=W.step;
+        }
+        if (!lists.length) W.done=true;
+        else {
+          W.busy=true;
+          W.buffer.mapAsync(GPUMapMode.READ).then(()=>{
+            const all=new Float32Array(W.buffer.getMappedRange().slice(0)); W.buffer.unmap();
+            lists.forEach(([c,who],n)=>{ const at=(k,l)=>{ const o=n*size/4+4*columns*k+4*l.col; return [all[o],all[o+1],all[o+2],all[o+3]]; };
+              for (const l of who) {
+                const [bow,tail,mid,,lip,about]=[0,1,2,3,4,5].map(k=>at(k,l)), q=W.T, key=l.i+'/'+l.wave, add=k=>{ q[k]=(q[k]??0)+1; };
+                add('rides'); W.all.add(key);
+                const e=[0,1,2].map(j=>bow[j]-tail[j]), len=Math.hypot(...e)||1, f=e.map(v=>v/len), up=[-f[0]*f[1],1-f[1]*f[1],-f[2]*f[1]], ul=Math.hypot(...up)||1, lift=Math.max(0,[0,1,2].reduce((a,j)=>a+(.5*(bow[j]+tail[j])-mid[j])*up[j]/ul,0));
+                const y=mid[1]+lift*up[1]/ul, ends=Math.max(y+.9*f[1],y-.9*f[1]), [age,u,D,on]=about;
+                if (!(age>.26 && on>.5)) continue;
+                add('near'); if (!(lip[0]>.5)) continue;
+                add('lip there');
+                const [,low,high]=lip, when=age<1 ? 'flying' : 'landed', what=y>=low && y<=high ? 'inside' : y<low && ends>high ? 'through' : y<low && low<y+l.tall && high>y+.2 ? 'body' : y<low ? 'under' : 'above';
+                add(what+', '+when); if ((what==='inside' || what==='through') && high-low>.15) add('board cut, lip over 15 cm, '+when);
+                if (what==='under' || what==='above') continue;
+                W.cuts.push([key,what,when,c,l.x,y,mid[2],l.way,low,high,age,l.t,l.left].map(v=>typeof v==='number' ? r(v) : v));
+                const ride=W.rides.get(key) ?? {inside:0,through:0,body:0,worst:null}; W.rides.set(key,ride); ride[what]++;
+                const score=what==='body' ? high-low : 1+Math.min(high-low,9); if (!ride.worst || score>ride.worst[0]) ride.worst=[score,what,c,l.t,l.left,l.end,age,u,D,l.x,mid[2],y,low,high,f[1]].map(v=>typeof v==='number' ? r(v) : v);
+              } });
+            W.busy=false;
+            say();
+          });
+        }
+      }
+    } catch (e) { W.done=true; console.warn('LIPAT '+JSON.stringify({failed:String(e.stack).slice(0,500)})); }
+    clock.value=was; paddle(lineup); surf.update(id); stand(renderer);
+    function say() { console.warn('LIPAT '+JSON.stringify({left:W.spans.length,total:r(W.total),face:r(uniforms.face.value),omega:r(uniforms.omega.value),tide:r(uniforms.tide.value),people:lineup.bases.length,T:W.T,rides:W.all.size,cut:[...W.rides].map(([k,q])=>[k,q.inside,q.through,q.body,...q.worst]),cuts:W.spans.length ? undefined : W.cuts})); }
+    if (W.done) say();
+  }
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   camera.layers.enable(1);
   const targetView = new T.WebGLRenderTarget(1,1,{
@@ -10868,7 +10947,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       animate(dt);
-      const take=cinema.on ? cinema.step(dt) : null;
+      const take=cinema.on ? cinema.step(dt) : S.shoot ? {eye:S.shoot.slice(1,4),look:S.shoot.slice(4,7),lens:S.shoot[7],roll:0,pan:0,tilt:0,close:true,blind:null,shot:null} : null;
+      if (S.shoot) uniforms.clock.value=S.shoot[0];
       if (take) view=seenBy(take);
       tuneResolution(ms-previous,take?.shot);
       previous = ms;
@@ -10965,6 +11045,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         surf.update(beach.spot.id);
         windSea.update();
         stand(renderer);
+        if (lineup.bases.length && uniforms.face.value>0) sweepSome();
         renderer.scope('shadows');
         followGround(focus,floor);
         castShadows();
