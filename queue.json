@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:10:27Z",
+ "updated": "2027-01-02T13:11:00Z",
  "disk_free_gb": 178,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:10:27Z",
+   "beat": "2027-01-02T13:11:00Z",
    "free_gb": 178,
-   "gpu_now": 86,
-   "gpu_10min": 38,
+   "gpu_now": 0,
+   "gpu_10min": 40,
    "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 19,
+   "done": 21,
    "total": 25,
    "large": false,
    "exclusive": true,
@@ -168,24 +168,23 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-wedge-one-main-fp",
+   "kind": "pictures",
+   "total": 15,
+   "pictures": 15,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
-   "id": "0102-sealight-q1",
-   "up": 2,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-through1",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-foam-now-films",
-   "up": 0,
+   "up": 27,
    "parts": 38,
    "worker": "mac-metal-ae13"
   },
@@ -572,7 +571,8 @@
    "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "0eee27499c8b419c89c9a1052e14c6965773ca8f",
    "id": "0102-foam-through1"
   },
   {
@@ -584,7 +584,8 @@
    "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 11.6 s",
    "failed": null,
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c0c25cc95ab7b5e760c1b726afe5f4d5750bf11c",
    "id": "0102-sealight-q1"
   },
   {

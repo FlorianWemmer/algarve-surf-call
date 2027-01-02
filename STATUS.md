@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-02 13:10 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:11 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:10 | 178 GB | 86 %, 38 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:11 | 178 GB | 0 %, 40 % | PAUSE: update of farm.py, about two minutes |
 
 ## Running (1)
 
-- **0102-foam-through-trace** 19 of 25, pictures, since 13:04, mac-metal-ae13, exclusive
+- **0102-foam-through-trace** 21 of 25, pictures, since 13:04, mac-metal-ae13, exclusive
 
-## Waiting (13), in order
+## Waiting (14), in order
 
 1. 0102-crater-one1: 4 pictures
 2. 0102-foam-lumps2: 20 pictures
@@ -26,12 +26,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 11. 0102-strip-cut1: other
 12. 0102-strip-second: 3 pictures
 13. 0102-veil-t2: 20 pictures
+14. 0102-wedge-one-main-fp: 15 pictures
 
 ## Pictures going up
 
-- 0102-sealight-q1: 2 of 3 parts
-- 0102-foam-through1: 0 of 2 parts
-- 0102-foam-now-films: 0 of 38 parts
+- 0102-foam-now-films: 27 of 38 parts
 - 0102-foam-now-stills: 0 of 2 parts
 - 0102-codemap-passes: 0 of 1 parts
 - 0102-wedge-eye-q1: 0 of 1 parts

@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T13:10:27Z",
+ "beat": "2027-01-02T13:11:00Z",
  "free_gb": 178,
- "gpu_now": 86,
- "gpu_10min": 38,
+ "gpu_now": 0,
+ "gpu_10min": 40,
  "hold": "PAUSE: update of farm.py, about two minutes",
  "running": [
   {
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 19,
+   "done": 21,
    "total": 25,
    "large": false,
    "exclusive": true
@@ -20,18 +20,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-sealight-q1",
-   "up": 2,
-   "parts": 3
-  },
-  {
-   "id": "0102-foam-through1",
-   "up": 0,
-   "parts": 2
-  },
-  {
    "id": "0102-foam-now-films",
-   "up": 0,
+   "up": 27,
    "parts": 38
   },
   {
