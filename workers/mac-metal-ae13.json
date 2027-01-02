@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:32:27Z",
- "beat": "2027-01-02T13:44:49Z",
+ "beat": "2027-01-02T13:45:29Z",
  "free_gb": 209,
- "gpu_now": 52,
- "gpu_10min": 36,
+ "gpu_now": 28,
+ "gpu_10min": 37,
  "hold": null,
  "running": [
   {
-   "id": "0102-sheet-band",
-   "since": "2027-01-02T13:43:47Z",
-   "stage": "pictures",
-   "done": 1,
-   "total": 3,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-sealight-water-gate",
    "since": "2027-01-02T13:44:16Z",
-   "stage": "pictures",
-   "done": 28,
+   "stage": "checks",
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -43,12 +34,21 @@
    "total": 7,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-10",
+   "since": "2027-01-02T13:45:10Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
    "id": "0102-wedge-one-today-fp",
-   "up": 21,
+   "up": 35,
    "parts": 95
   },
   {
@@ -345,6 +345,11 @@
    "id": "0102-veil-gate",
    "up": 0,
    "parts": 7
+  },
+  {
+   "id": "0102-sheet-band",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",

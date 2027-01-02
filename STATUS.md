@@ -1,18 +1,18 @@
 # Render farm
 
-Written 2027-01-02 13:44 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:45 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:44 | 209 GB | 52 %, 36 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:45 | 209 GB | 28 %, 37 % | working |
 
 ## Running (4)
 
-- **0102-sheet-band** 1 of 3, pictures, since 13:43, mac-metal-ae13
-- **0102-sealight-water-gate** 28 of 61, pictures, since 13:44, mac-metal-ae13
+- **0102-sealight-water-gate** 61 of 61, checks, since 13:44, mac-metal-ae13
 - **0102-power-check** 0 of 1, pictures, since 13:44, mac-metal-ae13
 - **0102-crater-body1** 0 of 7, pictures, since 13:44, mac-metal-ae13
+- **000-0102-strip-10** 0 of 8, pictures, since 13:45, mac-metal-ae13
 
 ## Waiting (1), in order
 
@@ -20,7 +20,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-wedge-one-today-fp: 21 of 95 parts
+- 0102-wedge-one-today-fp: 35 of 95 parts
 - 0102-veil-mA: 0 of 1 parts
 - 0102-shade-a2: 0 of 11 parts
 - 0102-veil-t3A: 0 of 1 parts
@@ -80,12 +80,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-shade-check1: 0 of 1 parts
 - 0102-veil-check: 0 of 1 parts
 - 0102-veil-gate: 0 of 7 parts
+- 0102-sheet-band: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-sheet-band | 01-02 13:45 | 79 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 6.2 s | not yet |
 | 0102-veil-gate | 01-02 13:44 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | not yet |
 | 0102-shade-film1 | 01-02 13:44 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 15.0 s | not yet |
 | 0102-veil-check | 01-02 13:44 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-ship ok | not yet |
@@ -95,4 +97,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 000-0102-strip-9 | 01-02 13:42 | 24 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 4.9 s | yes |
 | 0102-wedge-one-now-r | 01-02 13:42 | 39 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 11.1 s | not yet |
 | 0102-one-white1 | 01-02 13:41 | 63 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s | not yet |
-| 0102-shade-e4 | 01-02 13:41 | 45 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
