@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T19:07:16Z",
+ "updated": "2027-01-02T19:07:52Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:07:16Z",
+   "beat": "2027-01-02T19:07:52Z",
    "free_gb": 167,
-   "gpu_now": 30,
-   "gpu_10min": 30,
+   "gpu_now": 39,
+   "gpu_10min": 29,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "0102-smooth-rim2",
    "since": "2027-01-02T19:06:55Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -48,14 +48,36 @@
    "id": "0102-strip-113",
    "since": "2027-01-02T19:06:58Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-white-weld9",
+   "since": "2027-01-02T19:07:41Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-veil-ends4",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
   {
