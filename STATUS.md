@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:12 | 178 GB | 89 %, 44 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:12 | 178 GB | 0 %, 41 % | PAUSE: update of farm.py, about two minutes |
 
-## Running (1)
+## Running (0)
 
-- **0102-foam-through-trace** 24 of 25, pictures, since 13:04, mac-metal-ae13, exclusive
+Nothing.
 
 ## Waiting (18), in order
 
@@ -34,8 +34,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-lip-slabclose: 19 of 38 parts
-- 0102-foam-through2: 0 of 141 parts
+- 0102-foam-through2: 8 of 141 parts
 - 0102-one-sheet-cut1: 0 of 10 parts
 - 0102-veil-base: 0 of 2 parts
 - 0102-wedge-eye-try: 0 of 14 parts
@@ -49,11 +48,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-foam-through-film: 0 of 67 parts
 - 0102-foam-through-gate: 0 of 7 parts
 - 0102-foam-through-check: 0 of 1 parts
+- 0102-foam-through-trace: 0 of 6 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-foam-through-trace | 01-02 13:12 | 7 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 18.1 s | not yet |
 | 0102-foam-through-check | 01-02 13:04 | 4 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-foam-through NOT ok | not yet |
 | 0102-foam-through-gate | 01-02 13:04 | 2 min | 73/73 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | not yet |
 | 0102-foam-through-film | 01-02 13:04 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 23.4 s | not yet |
@@ -63,4 +64,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-strip-first | 01-02 13:01 | 97 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.3 s | not yet |
 | 0102-sealight-q2 | 01-02 13:00 | 28 s | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-wedge-one-main | 01-02 12:59 | 4 min | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-sealight-t11 | 01-02 12:58 | 5 min | 33/33 ok, JOBS 5, adapter apple/metal-3, render mean 7.0 s | not yet |

@@ -1,30 +1,19 @@
 {
- "updated": "2027-01-02T13:12:04Z",
+ "updated": "2027-01-02T13:12:37Z",
  "disk_free_gb": 178,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:12:04Z",
+   "beat": "2027-01-02T13:12:37Z",
    "free_gb": 178,
-   "gpu_now": 89,
-   "gpu_10min": 44,
+   "gpu_now": 0,
+   "gpu_10min": 41,
    "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
- "running": [
-  {
-   "id": "0102-foam-through-trace",
-   "since": "2027-01-02T13:04:49Z",
-   "stage": "pictures",
-   "done": 24,
-   "total": 25,
-   "large": false,
-   "exclusive": true,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [
   {
    "id": "000-0102-strip-cut1",
@@ -227,14 +216,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-lip-slabclose",
-   "up": 19,
-   "parts": 38,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-foam-through2",
-   "up": 0,
+   "up": 8,
    "parts": 141,
    "worker": "mac-metal-ae13"
   },
@@ -315,9 +298,27 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-through-trace",
+   "up": 0,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:12:13Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 444,
+   "ok": 25,
+   "total": 25,
+   "result": "25/25 ok, JOBS 5, adapter apple/metal-3, render mean 18.1 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "0102-foam-through-trace"
+  },
   {
    "at": "2027-01-02T13:04:46Z",
    "worker": "mac-metal-ae13",
@@ -495,7 +496,8 @@
    "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 16.5 s",
    "failed": null,
    "parts": 38,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "159da13f241e2c9b0968f8e478c49387309dc5e2",
    "id": "0102-lip-slabclose"
   },
   {
@@ -809,19 +811,6 @@
    "uploaded": true,
    "commit": "3d5d6cac7481b4095571476d51d99546e52f5065",
    "id": "0102-camera-wave2"
-  },
-  {
-   "at": "2027-01-02T12:28:52Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 218,
-   "ok": 12,
-   "total": 12,
-   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 17.5 s",
-   "failed": null,
-   "parts": 58,
-   "uploaded": true,
-   "commit": "302868fb5691d1cd67e25b2a32b585cc59c9d234",
-   "id": "0102-critic-side"
   }
  ]
 }
