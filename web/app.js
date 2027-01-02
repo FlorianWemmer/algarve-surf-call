@@ -1613,7 +1613,7 @@ function start() {
   // Measurement only, never for main: pose=pitch,range (radians, share of the usual distance) looks down from the air,
   // film=1 opens the film of the coast and holds its resolution, which the page would lower for frames as far apart as a harness takes them.
   const words = new URLSearchParams(location.hash.split('?')[1]);
-  if (words.get('life')) S.life = {eye: words.get('eye')};
+  if (words.get('life')) S.life = {eye: words.get('eye'), fixed: words.get('fix')?.split(',').map(Number)};
   if (words.get('pose')) S.pose = words.get('pose').split(',').map(Number);
   profileChanged(); drawFoot(); route();
   if (S.held = !!(words.get('film') || words.get('eye') || words.get('full'))) { openScene(false); if (words.get('film')) film(true); }
