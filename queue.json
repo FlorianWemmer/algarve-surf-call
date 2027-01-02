@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:31:41Z",
+ "updated": "2027-01-02T16:32:17Z",
  "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:31:41Z",
+   "beat": "2027-01-02T16:32:17Z",
    "free_gb": 163,
-   "gpu_now": 55,
-   "gpu_10min": 24,
+   "gpu_now": 58,
+   "gpu_10min": 25,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "0102-wedge-one-next3",
    "since": "2027-01-02T16:28:12Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 15,
    "total": 15,
    "large": false,
@@ -28,7 +28,7 @@
    "id": "0102-white-flicker1",
    "since": "2027-01-02T16:28:12Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 23,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -47,7 +47,7 @@
   {
    "id": "0102-crater-after191",
    "since": "2027-01-02T16:29:09Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 5,
    "total": 5,
    "large": false,
@@ -63,20 +63,29 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-one-white-check6",
+   "since": "2027-01-02T16:31:53Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-z305b",
+   "since": "2027-01-02T16:31:54Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-one-white-check6",
-   "kind": "check",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
   {
    "id": "0102-closeout-side-check",
    "kind": "check",
@@ -124,14 +133,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-closeout-meet",
-   "up": 38,
-   "parts": 49,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-one-white17",
-   "up": 0,
+   "up": 2,
    "parts": 25,
    "worker": "mac-metal-ae13"
   },

@@ -1,32 +1,32 @@
 # Render farm
 
-Written 2027-01-02 16:31 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:32 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:31 | 163 GB | 55 %, 24 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:32 | 163 GB | 58 %, 25 % | working |
 
-## Running (5)
+## Running (7)
 
-- **0102-wedge-one-next3** 15 of 15, pictures, since 16:28, mac-metal-ae13
-- **0102-white-flicker1** 16 of 27, pictures, since 16:28, mac-metal-ae13
+- **0102-wedge-one-next3** 15 of 15, commit, since 16:28, mac-metal-ae13
+- **0102-white-flicker1** 23 of 27, pictures, since 16:28, mac-metal-ae13
 - **0102-sealight-meia1** 5 of 5, shaders, since 16:28, mac-metal-ae13
-- **0102-crater-after191** 5 of 5, pictures, since 16:29, mac-metal-ae13
+- **0102-crater-after191** 5 of 5, commit, since 16:29, mac-metal-ae13
 - **0102-smooth-foot1** 0 of 15, pictures, since 16:31, mac-metal-ae13
+- **0102-one-white-check6** 0 of 1, pictures, since 16:31, mac-metal-ae13
+- **0102-crater-z305b** 0 of 3, pictures, since 16:31, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (4), in order
 
-1. 0102-one-white-check6: check
-2. 0102-closeout-side-check: check
-3. 0102-veil-check9: check
-4. 0102-strip-56: 18 pictures
-5. 0102-crater-next4: 12 pictures
+1. 0102-closeout-side-check: check
+2. 0102-veil-check9: check
+3. 0102-strip-56: 18 pictures
+4. 0102-crater-next4: 12 pictures
 
 ## Pictures going up
 
-- 0102-closeout-meet: 38 of 49 parts
-- 0102-one-white17: 0 of 25 parts
+- 0102-one-white17: 2 of 25 parts
 - 0102-wedge-one-main2: 0 of 109 parts
 - 0102-sealight-lichen4: 0 of 1 parts
 - 0102-crater-crumble1: 0 of 38 parts
