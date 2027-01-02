@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T17:55:16Z",
+ "updated": "2027-01-02T17:55:50Z",
  "disk_free_gb": 157,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T17:55:16Z",
+   "beat": "2027-01-02T17:55:50Z",
    "free_gb": 157,
-   "gpu_now": 91,
-   "gpu_10min": 48,
+   "gpu_now": 59,
+   "gpu_10min": 50,
    "hold": null
   }
  ],
@@ -17,19 +17,9 @@
   {
    "id": "0102-crater-next6",
    "since": "2027-01-02T17:47:59Z",
-   "stage": "checks",
+   "stage": "commit",
    "done": 8,
    "total": 8,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-uneven-check",
-   "since": "2027-01-02T17:52:11Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -38,7 +28,7 @@
    "id": "0102-camera-under8",
    "since": "2027-01-02T17:52:19Z",
    "stage": "pictures",
-   "done": 43,
+   "done": 47,
    "total": 47,
    "large": false,
    "exclusive": false,
@@ -48,7 +38,7 @@
    "id": "0102-white-heap7",
    "since": "2027-01-02T17:54:39Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 10,
    "total": 22,
    "large": false,
    "exclusive": false,
@@ -57,26 +47,25 @@
   {
    "id": "000-0102-strip-85",
    "since": "2027-01-02T17:55:16Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 2,
    "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-check14",
+   "since": "2027-01-02T17:55:26Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-veil-check14",
-   "kind": "check",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
   {
    "id": "0102-smooth-cells1",
    "kind": "pictures",
@@ -109,42 +98,23 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-crater-next6b",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-84",
-   "up": 0,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-white-flicker1",
-   "up": 71,
-   "parts": 81,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-one-white-check6",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-veil-check9",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-side-check",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-smooth-foot1",
-   "up": 0,
+   "up": 11,
    "parts": 26,
    "worker": "mac-metal-ae13"
   },
@@ -755,6 +725,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-closeout-uneven-check",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -762,6 +738,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T17:55:20Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 189,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout-uneven ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-closeout-uneven-check"
+  },
   {
    "at": "2027-01-02T17:55:10Z",
    "worker": "mac-metal-ae13",
@@ -783,7 +771,8 @@
    "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.2 s",
    "failed": null,
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "a9a25e48cf84c18220c8e25b5639a6cc54026b13",
    "id": "000-0102-strip-84"
   },
   {
@@ -1237,18 +1226,6 @@
    "parts": 29,
    "uploaded": false,
    "id": "0102-strip-holes14"
-  },
-  {
-   "at": "2027-01-02T17:34:29Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 52,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.6 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-power-strips6"
   }
  ]
 }

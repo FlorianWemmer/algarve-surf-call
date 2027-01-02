@@ -2,27 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:55:16Z",
+ "beat": "2027-01-02T17:55:50Z",
  "free_gb": 157,
- "gpu_now": 91,
- "gpu_10min": 48,
+ "gpu_now": 59,
+ "gpu_10min": 50,
  "hold": null,
  "running": [
   {
    "id": "0102-crater-next6",
    "since": "2027-01-02T17:47:59Z",
-   "stage": "checks",
+   "stage": "commit",
    "done": 8,
    "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-uneven-check",
-   "since": "2027-01-02T17:52:11Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
    "large": false,
    "exclusive": false
   },
@@ -30,7 +21,7 @@
    "id": "0102-camera-under8",
    "since": "2027-01-02T17:52:19Z",
    "stage": "pictures",
-   "done": 43,
+   "done": 47,
    "total": 47,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-white-heap7",
    "since": "2027-01-02T17:54:39Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 10,
    "total": 22,
    "large": false,
    "exclusive": false
@@ -47,42 +38,26 @@
   {
    "id": "000-0102-strip-85",
    "since": "2027-01-02T17:55:16Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 2,
    "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-check14",
+   "since": "2027-01-02T17:55:26Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-84",
-   "up": 0,
-   "parts": 3
-  },
-  {
-   "id": "0102-white-flicker1",
-   "up": 71,
-   "parts": 81
-  },
-  {
-   "id": "0102-one-white-check6",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-check9",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-closeout-side-check",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-smooth-foot1",
-   "up": 0,
+   "up": 11,
    "parts": 26
   },
   {
@@ -589,6 +564,11 @@
    "id": "0102-camera-under7",
    "up": 0,
    "parts": 27
+  },
+  {
+   "id": "0102-closeout-uneven-check",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
