@@ -2418,7 +2418,7 @@ function finish(T,renderer,fine) {
     }`);
   const history=fine ? [0,1].map(()=>new T.WebGLRenderTarget(1,1,{type,depthBuffer:false})) : [];
   let rested=0;
-  let films=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{depthBuffer:false})), exposed=false, age=0, hollowed=false;
+  let films=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{depthBuffer:false})), exposed=false, age=0, rests=false, hollowed=false;
   const size=new T.Vector2(), drawn=new T.Vector2(), ahead=new T.Vector3();
   return {
     passes:[[bright,glare],[meter,meters[0]],[occlude,hollow[0]],[smoothen,hollow[1]],[develop,films[0]],...fine ? [[resolve,history[0]]] : []].map(([m,t])=>[new T.Mesh(quad.geometry,m),t]),
@@ -2453,7 +2453,9 @@ function finish(T,renderer,fine) {
         smoothen.uniforms.step.value.set(1/hollow[0].width,1/hollow[0].height);
         bright.uniforms.texel.value.set(.125/glare.width,.125/glare.height);
       }
-      age=fine || !still || !exposed || !hollowed || age>=2 ? 0 : age+1;
+      // At rest the shade in hollows is renewed every third picture, and smoothed in the one after.
+      rests=!fine && still && exposed && hollowed;
+      age=!rests || age>=2 ? 0 : age+1;
       renderer.keepsDepth=!age;
       renderer.setRenderTarget(frame);
     },
@@ -2521,7 +2523,7 @@ function finish(T,renderer,fine) {
       develop.uniforms.occlusion.value=view ? .70 : 0;
       hollowed=!!view;
       if (view && !age) {
-        for (const m of [occlude,smoothen]) m.uniforms.unproject.value.copy(view.projectionMatrixInverse);
+        occlude.uniforms.unproject.value.copy(view.projectionMatrixInverse);
         occlude.uniforms.project.value.copy(view.projectionMatrix);
         const sun=occlude.uniforms.sunView.value.set(0,0,0);
         if (tint) {
@@ -2529,6 +2531,9 @@ function finish(T,renderer,fine) {
           sun.set(tint[7].x*flat,e,tint[7].z*flat).transformDirection(view.matrixWorldInverse).multiplyScalar(direct);
         }
         draw(occlude,hollow[0]);
+      }
+      if (view && (!rests || age===1)) {
+        smoothen.uniforms.unproject.value.copy(view.projectionMatrixInverse);
         smoothen.uniforms.shut.value=hollow[0].texture;
         draw(smoothen,hollow[1]);
         develop.uniforms.shut.value=hollow[1].texture;
