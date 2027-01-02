@@ -1,0 +1,82 @@
+[22:19:22] 20 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-clash3
+[22:19:22] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:19:22] start auto-translate-0102-camera-bench-b (translate b74e5139e01a)
+[22:19:22] build b74e5139e01a (origin/gpu/0102-camera-bench-b): page
+[22:19:23] auto-translate-0102-camera-bench-b: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:19:23] start left-1 (render b74e5139e01a)
+[22:19:23] start left-2 (render b74e5139e01a)
+[22:19:23] start left-3 (render b74e5139e01a)
+[22:19:23] start left-4 (render b74e5139e01a)
+[22:19:23] start left-5 (render b74e5139e01a)
+[22:19:33] not yet: left-4 lacks a shader of the guess, taken again
+[22:19:34] not yet: left-5 lacks a shader of the guess, taken again
+[22:19:34] auto-translate-0102-camera-bench-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:19:34] start left-5 (render b74e5139e01a)
+[22:19:34] start left-4 (render b74e5139e01a)
+[22:19:35] not yet: left-3 lacks a shader of the guess, taken again
+[22:19:35] start left-3 (render b74e5139e01a)
+[22:19:35] not yet: left-1 lacks a shader of the guess, taken again
+[22:19:35] start left-1 (render b74e5139e01a)
+[22:19:36] not yet: left-2 lacks a shader of the guess, taken again
+[22:19:36] start left-2 (render b74e5139e01a)
+[22:19:41] taken left-3 6.4s, counts when the translation has its 49 programs
+[22:19:41] start left-6 (render b74e5139e01a)
+[22:19:42] taken left-1 7.1s, counts when the translation has its 49 programs
+[22:19:42] start left-7 (render b74e5139e01a)
+[22:19:42] taken left-2 6.6s, counts when the translation has its 49 programs
+[22:19:42] start left-8 (render b74e5139e01a)
+[22:19:44] taken left-5 10s, counts when the translation has its 49 programs
+[22:19:44] start left-9 (render b74e5139e01a)
+[22:19:44] taken left-4 10.1s, counts when the translation has its 49 programs
+[22:19:44] start left-10 (render b74e5139e01a)
+[22:19:44] taken left-6 3.4s, counts when the translation has its 49 programs
+[22:19:44] start left-11 (render b74e5139e01a)
+[22:19:46] taken left-8 3.7s, counts when the translation has its 49 programs
+[22:19:46] start left-12 (render b74e5139e01a)
+[22:19:46] taken left-7 4s, counts when the translation has its 49 programs
+[22:19:46] start left-13 (render b74e5139e01a)
+[22:19:48] taken left-9 3.6s, counts when the translation has its 49 programs
+[22:19:48] start left-14 (render b74e5139e01a)
+[22:19:48] taken left-11 3.4s, counts when the translation has its 49 programs
+[22:19:48] start left-15 (render b74e5139e01a)
+[22:19:48] taken left-10 3.6s, counts when the translation has its 49 programs
+[22:19:48] start left-16 (render b74e5139e01a)
+[22:19:49] taken left-13 3.2s, counts when the translation has its 49 programs
+[22:19:49] start left-17 (render b74e5139e01a)
+[22:19:50] taken left-12 3.8s, counts when the translation has its 49 programs
+[22:19:50] start left-18 (render b74e5139e01a)
+[22:19:51] done auto-translate-0102-camera-bench-b 28.4s (1/20)
+[22:19:51] done left-3 6.4s (2/20)
+[22:19:51] done left-1 7.1s (3/20)
+[22:19:51] done left-2 6.6s (4/20)
+[22:19:51] done left-5 10s (5/20)
+[22:19:51] done left-4 10.1s (6/20)
+[22:19:51] done left-6 3.4s (7/20)
+[22:19:51] done left-8 3.7s (8/20)
+[22:19:51] done left-7 4s (9/20)
+[22:19:51] done left-9 3.6s (10/20)
+[22:19:51] done left-11 3.4s (11/20)
+[22:19:51] done left-10 3.6s (12/20)
+[22:19:51] done left-13 3.2s (13/20)
+[22:19:51] done left-12 3.8s (14/20)
+[22:19:51] b74e5139e01a: 13 pictures of the guess count
+[22:19:51] taken left-14 3.3s, counts when the translation has its 49 programs
+[22:19:51] done left-14 3.3s (15/20)
+[22:19:51] b74e5139e01a: 1 pictures of the guess count
+[22:19:51] start left-19 (render b74e5139e01a)
+[22:19:51] taken left-15 3.3s, counts when the translation has its 49 programs
+[22:19:51] done left-15 3.3s (16/20)
+[22:19:51] b74e5139e01a: 1 pictures of the guess count
+[22:19:51] taken left-16 3.2s, counts when the translation has its 49 programs
+[22:19:51] done left-16 3.2s (17/20)
+[22:19:51] b74e5139e01a: 1 pictures of the guess count
+[22:19:53] taken left-18 2.9s, counts when the translation has its 49 programs
+[22:19:53] done left-18 2.9s (18/20)
+[22:19:53] b74e5139e01a: 1 pictures of the guess count
+[22:19:53] taken left-17 3.2s, counts when the translation has its 49 programs
+[22:19:53] done left-17 3.2s (19/20)
+[22:19:53] b74e5139e01a: 1 pictures of the guess count
+[22:19:54] done left-19 2.7s (20/20)
+[22:19:56] metrics.js: 19 pictures in 0.75 s: /Users/flo/surf-gpu-work/out/0102-camera-clash3/metrics.json
+[22:20:08] sheet.js: sheets in 11.4 s
+[22:20:08] 20 of 20 ok in 46 s: /Users/flo/surf-gpu-work/out/0102-camera-clash3/results.json
