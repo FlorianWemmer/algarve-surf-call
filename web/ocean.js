@@ -4947,7 +4947,7 @@ void main(){
   // So the swell's lean counts on the face and as far as the ray runs across rather than down. The chop keeps its own.
 #ifndef JET
   vec3 eyeInto=refract(-v,plane,.75);
-  float frontSide=smoothstep(-.03,.03,swellNormal.z), across=smoothstep(.35,1.,length(eyeInto.xz)/max(.05,-eyeInto.y));
+  float frontSide=smoothstep(-.03,.03,swellNormal.z), across=smoothstep(.6,1.4,length(eyeInto.xz)/max(.05,-eyeInto.y));
   vec3 leant=normalize(n+vec3(0.,1.,0.)-normalize(mix(vec3(0.,1.,0.),swellNormal,resolved)));
   leant=normalize(mix(leant,n,frontSide*across));
   body *= mix(.74 + .3*leant.y + .35*leant.z,
@@ -5154,7 +5154,7 @@ void main(){
   // black (L* 9 on a frozen frame, face to sky .13 where photos give about .28).
   // The foot a wall hides the sky from is a face's: wallSlope reads the slope either way, and the back's lower half
   // was shaded as if a wall stood over it. The body a face looks into, as far as the eye's ray runs across (above).
-  body*=min(min(1.-hidden,1.-.5*tube.y),min(1.-.28*wall*frontSide*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)*across))
+  body*=min(min(1.-hidden*across,1.-.5*tube.y),min(1.-.28*wall*frontSide*across*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)*across))
     *mix(vec3(1.),vec3(.68,1.,.98),tube.y);
 #endif
   // Reflected and scattered light add up as energy. Mixing the display
