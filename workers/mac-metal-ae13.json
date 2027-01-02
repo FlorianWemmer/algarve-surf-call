@@ -2,26 +2,62 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:07:32Z",
+ "beat": "2027-01-02T16:08:06Z",
  "free_gb": 166,
- "gpu_now": 79,
- "gpu_10min": 48,
+ "gpu_now": 40,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
-   "id": "000-0102-white-time2",
-   "since": "2027-01-02T16:00:33Z",
+   "id": "000-0102-strip-46",
+   "since": "2027-01-02T16:07:50Z",
    "stage": "pictures",
-   "done": 24,
-   "total": 25,
+   "done": 0,
+   "total": 6,
    "large": false,
-   "exclusive": true
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-face-final",
+   "since": "2027-01-02T16:07:50Z",
+   "stage": "pictures",
+   "done": 5,
+   "total": 11,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-one-white3-fr",
+   "since": "2027-01-02T16:07:50Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-one-main3-fr",
+   "since": "2027-01-02T16:07:50Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-loud3",
+   "since": "2027-01-02T16:07:55Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
    "id": "000-0102-white-film8",
-   "up": 5,
+   "up": 13,
    "parts": 46
   },
   {
@@ -38,6 +74,11 @@
    "id": "000-0102-white-gate9",
    "up": 0,
    "parts": 8
+  },
+  {
+   "id": "000-0102-white-time2",
+   "up": 0,
+   "parts": 7
   },
   {
    "id": "0102-smooth-step1",

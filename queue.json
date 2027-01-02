@@ -1,69 +1,109 @@
 {
- "updated": "2027-01-02T16:07:32Z",
+ "updated": "2027-01-02T16:08:06Z",
  "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:07:32Z",
+   "beat": "2027-01-02T16:08:06Z",
    "free_gb": 166,
-   "gpu_now": 79,
-   "gpu_10min": 48,
+   "gpu_now": 40,
+   "gpu_10min": 49,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-0102-white-time2",
-   "since": "2027-01-02T16:00:33Z",
+   "id": "000-0102-strip-46",
+   "since": "2027-01-02T16:07:50Z",
    "stage": "pictures",
-   "done": 24,
-   "total": 25,
+   "done": 0,
+   "total": 6,
    "large": false,
-   "exclusive": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-face-final",
+   "since": "2027-01-02T16:07:50Z",
+   "stage": "pictures",
+   "done": 5,
+   "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-one-white3-fr",
+   "since": "2027-01-02T16:07:50Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-one-main3-fr",
+   "since": "2027-01-02T16:07:50Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-loud3",
+   "since": "2027-01-02T16:07:55Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
   {
-   "id": "000-0102-strip-46",
+   "id": "0102-smooth-next2",
    "kind": "pictures",
-   "total": 6,
+   "total": 12,
+   "pictures": 10,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-veil-t10",
+   "kind": "pictures",
+   "total": 16,
+   "pictures": 16,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-crater-crumble3",
+   "kind": "pictures",
+   "total": 15,
+   "pictures": 15,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-veil-real8",
+   "kind": "pictures",
+   "total": 4,
    "pictures": 4,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-sealight-face-final",
-   "kind": "pictures",
-   "total": 11,
-   "pictures": 10,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-wedge-one-white3-fr",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 10,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-wedge-one-main3-fr",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 10,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -74,7 +114,7 @@
  "uploading": [
   {
    "id": "000-0102-white-film8",
-   "up": 5,
+   "up": 13,
    "parts": 46,
    "worker": "mac-metal-ae13"
   },
@@ -94,6 +134,12 @@
    "id": "000-0102-white-gate9",
    "up": 0,
    "parts": 8,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-white-time2",
+   "up": 0,
+   "parts": 7,
    "worker": "mac-metal-ae13"
   },
   {
@@ -645,6 +691,18 @@
  ],
  "done": [
   {
+   "at": "2027-01-02T16:07:47Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 434,
+   "ok": 25,
+   "total": 25,
+   "result": "25/25 ok, JOBS 5, adapter apple/metal-3, render mean 17.7 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "000-0102-white-time2"
+  },
+  {
    "at": "2027-01-02T16:00:28Z",
    "worker": "mac-metal-ae13",
    "seconds": 62,
@@ -1119,18 +1177,6 @@
    "parts": 11,
    "uploaded": false,
    "id": "0102-veil-last"
-  },
-  {
-   "at": "2027-01-02T15:44:31Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 89,
-   "ok": 25,
-   "total": 25,
-   "result": "25/25 ok, JOBS 5, adapter apple/metal-3, render mean 3.1 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": false,
-   "id": "0102-sealight-facing"
   }
  ]
 }
