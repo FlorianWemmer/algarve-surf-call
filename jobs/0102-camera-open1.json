@@ -1,0 +1,269 @@
+{
+ "note": "How the page opens at twelve beaches, main and the new wave with the riders line",
+ "jobs": [
+  {
+   "name": "main-arrifana",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "arrifana",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-arrifana.png"
+  },
+  {
+   "name": "main-zavial-beach",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "zavial-beach",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-zavial-beach.png"
+  },
+  {
+   "name": "main-ponta-ruiva",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "ponta-ruiva",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-ponta-ruiva.png"
+  },
+  {
+   "name": "main-praia-da-rocha",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "praia-da-rocha",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-praia-da-rocha.png"
+  },
+  {
+   "name": "main-amado",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "amado",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-amado.png"
+  },
+  {
+   "name": "main-cordoama",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "cordoama",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-cordoama.png"
+  },
+  {
+   "name": "main-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "arrifana-point",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-arrifana-point.png"
+  },
+  {
+   "name": "main-bordeira",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-bordeira.png"
+  },
+  {
+   "name": "main-beliche",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "beliche",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-beliche.png"
+  },
+  {
+   "name": "main-vale-figueira",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "vale-figueira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-vale-figueira.png"
+  },
+  {
+   "name": "main-tonel",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "tonel",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-tonel.png"
+  },
+  {
+   "name": "main-castelejo",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "castelejo",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/main-castelejo.png"
+  },
+  {
+   "name": "new-arrifana",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "arrifana",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-arrifana.png"
+  },
+  {
+   "name": "new-zavial-beach",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "zavial-beach",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-zavial-beach.png"
+  },
+  {
+   "name": "new-ponta-ruiva",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "ponta-ruiva",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-ponta-ruiva.png"
+  },
+  {
+   "name": "new-praia-da-rocha",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "praia-da-rocha",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-praia-da-rocha.png"
+  },
+  {
+   "name": "new-amado",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "amado",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-amado.png"
+  },
+  {
+   "name": "new-cordoama",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "cordoama",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-cordoama.png"
+  },
+  {
+   "name": "new-arrifana-point",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "arrifana-point",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-arrifana-point.png"
+  },
+  {
+   "name": "new-bordeira",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-bordeira.png"
+  },
+  {
+   "name": "new-beliche",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "beliche",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-beliche.png"
+  },
+  {
+   "name": "new-vale-figueira",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "vale-figueira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-vale-figueira.png"
+  },
+  {
+   "name": "new-tonel",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "tonel",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-tonel.png"
+  },
+  {
+   "name": "new-castelejo",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "castelejo",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/new-castelejo.png"
+  }
+ ]
+}

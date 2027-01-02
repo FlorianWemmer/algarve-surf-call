@@ -1,0 +1,101 @@
+{
+ "note": "Main: riders cut by the lip, counted like the new wave, an hour at six places",
+ "jobs": [
+  {
+   "name": "main-arrifana",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/main-arrifana.png"
+  },
+  {
+   "name": "main-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana-point?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/main-arrifana-point.png"
+  },
+  {
+   "name": "main-castelejo",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "castelejo?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/main-castelejo.png"
+  },
+  {
+   "name": "main-tonel",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/main-tonel.png"
+  },
+  {
+   "name": "main-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&sweep=3600",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/main-zavial-point.png"
+  },
+  {
+   "name": "main-amado",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "amado?h=16&sweep=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/main-amado.png"
+  }
+ ]
+}
