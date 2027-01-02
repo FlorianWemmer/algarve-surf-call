@@ -1,27 +1,26 @@
 # Render farm
 
-Written 2027-01-02 23:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 23:17 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 23:16 | 159 GB | 84 %, 87 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 23:17 | 159 GB | 92 %, 86 % | working |
 
-## Running (2)
+## Running (4)
 
-- **0102-smooth-fold14** 1 of 1, checks, since 23:14, mac-metal-ae13
-- **0102-white-check12** 1 of 1, checks, since 23:14, mac-metal-ae13
+- **0102-body-one5** 0 of 14, pictures, since 23:16, mac-metal-ae13
+- **0102-smooth-fold15** 0 of 14, pictures, since 23:16, mac-metal-ae13
+- **0102-camera-plates3** 0 of 41, pictures, since 23:16, mac-metal-ae13
+- **0102-pipeline-at** 0 of 6, pictures, since 23:16, mac-metal-ae13
 
-## Waiting (8), in order
+## Waiting (5), in order
 
-1. 0102-body-one5: 13 pictures
-2. 0102-camera-plates3: 39 pictures
-3. 0102-pipeline-at: 6 pictures
-4. 0102-power-company2: 10 pictures
-5. 0102-smooth-fold15: 12 pictures
-6. 0102-body-check2: check
-7. 0102-camera-trial9: 18 pictures
-8. 0102-power-company3: check
+1. 0102-power-company2: 10 pictures
+2. 0102-veil-paint3: 20 pictures
+3. 0102-body-check2: check
+4. 0102-camera-trial9: 18 pictures
+5. 0102-power-company3: check
 
 ## Pictures going up
 
@@ -31,6 +30,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-white-check12 | 01-02 23:16 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-rope ok | yes |
+| 0102-smooth-fold14 | 01-02 23:16 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-smooth-folds3 ok | yes |
 | 0102-veil-down1 | 01-02 23:16 | 2 min | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 12.9 s | numbers, pictures here |
 | 000-0102-strip-160 | 01-02 23:15 | 106 s | run.js rc=1 (results.json written; see logs/) | numbers, pictures here |
 | 0102-camera-trial8 | 01-02 23:14 | 10 min | 29/29 ok, JOBS 5, adapter apple/metal-3, render mean 89.4 s | numbers, pictures here |
@@ -39,5 +40,3 @@ All up.
 | 000-0102-release4 | 01-02 23:10 | 0 s | withdrawn before it started | not yet |
 | 000-0102-release3 | 01-02 23:08 | 0 s | withdrawn before it started | not yet |
 | 000-gate-edc1b0f107 | 01-02 23:06 | 0 s | withdrawn before it started | not yet |
-| 0102-body-one4 | 01-02 23:03 | 3 s | run.js rc=2, no results.json: run.js: two jobs write the same out: p/walk-+15.png | yes |
-| 000-gate-9d0c155057 | 01-02 23:03 | 93 s | gate: 9d0c155057cf ok | yes |

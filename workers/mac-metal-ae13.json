@@ -2,27 +2,45 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T23:16:38Z",
+ "beat": "2027-01-02T23:17:14Z",
  "free_gb": 159,
- "gpu_now": 84,
- "gpu_10min": 87,
+ "gpu_now": 92,
+ "gpu_10min": 86,
  "hold": null,
  "running": [
   {
-   "id": "0102-smooth-fold14",
-   "since": "2027-01-02T23:14:10Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
+   "id": "0102-body-one5",
+   "since": "2027-01-02T23:16:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-white-check12",
-   "since": "2027-01-02T23:14:10Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
+   "id": "0102-smooth-fold15",
+   "since": "2027-01-02T23:16:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-plates3",
+   "since": "2027-01-02T23:16:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 41,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-pipeline-at",
+   "since": "2027-01-02T23:16:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false
   }

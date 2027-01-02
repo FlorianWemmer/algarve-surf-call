@@ -1,74 +1,61 @@
 {
- "updated": "2027-01-02T23:16:38Z",
+ "updated": "2027-01-02T23:17:14Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T23:16:38Z",
+   "beat": "2027-01-02T23:17:14Z",
    "free_gb": 159,
-   "gpu_now": 84,
-   "gpu_10min": 87,
+   "gpu_now": 92,
+   "gpu_10min": 86,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-smooth-fold14",
-   "since": "2027-01-02T23:14:10Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
+   "id": "0102-body-one5",
+   "since": "2027-01-02T23:16:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-white-check12",
-   "since": "2027-01-02T23:14:10Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
+   "id": "0102-smooth-fold15",
+   "since": "2027-01-02T23:16:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-plates3",
+   "since": "2027-01-02T23:16:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 41,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-pipeline-at",
+   "since": "2027-01-02T23:16:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-body-one5",
-   "kind": "pictures",
-   "total": 13,
-   "pictures": 13,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-camera-plates3",
-   "kind": "pictures",
-   "total": 39,
-   "pictures": 39,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-pipeline-at",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-power-company2",
    "kind": "pictures",
@@ -81,10 +68,10 @@
    ]
   },
   {
-   "id": "0102-smooth-fold15",
+   "id": "0102-veil-paint3",
    "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
+   "total": 21,
+   "pictures": 20,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -127,6 +114,32 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T23:16:55Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 165,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-rope ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "5f24af4a869ec7697b287a7e18702356cf1099e1",
+   "id": "0102-white-check12"
+  },
+  {
+   "at": "2027-01-02T23:16:52Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 162,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-smooth-folds3 ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "e6271c31fbeaeb64471ff001e70f6ed45fa7ccad",
+   "id": "0102-smooth-fold14"
+  },
   {
    "at": "2027-01-02T23:16:33Z",
    "worker": "mac-metal-ae13",
@@ -644,34 +657,6 @@
    "here": true,
    "commit": "b6ae71664767b586f3bb3de9ae1668391d1e5a3d",
    "id": "0102-body-white1"
-  },
-  {
-   "at": "2027-01-02T22:43:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 237,
-   "ok": 9,
-   "total": 9,
-   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 12.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "8ef752acc1afd164ff251891445c59b2d46445d7",
-   "id": "000-0102-strip-155"
-  },
-  {
-   "at": "2027-01-02T22:43:07Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 38,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.7 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "a3f90b926e08605552b9547c3e6982189a5418e5",
-   "id": "0102-crater-row1"
   }
  ]
 }
