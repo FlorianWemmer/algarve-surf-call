@@ -1,0 +1,81 @@
+{
+ "note": "Irregular edge of the lip: closed along the crest, with gaps in its white",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "3611e2f16059ebb3f049639b6b2190833a909aa9",
+   "keep": true,
+   "name": "auto-translate-3611e2f16059"
+  },
+  {
+   "name": "film-h",
+   "build": "3611e2f16059ebb3f049639b6b2190833a909aa9",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.35,
+   "film": {
+    "frames": 24,
+    "step": 75,
+    "keep": true
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "out": "film-h.png"
+  },
+  {
+   "name": "afront-h",
+   "build": "3611e2f16059ebb3f049639b6b2190833a909aa9",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "afront-h.png"
+  },
+  {
+   "name": "aside-h",
+   "build": "3611e2f16059ebb3f049639b6b2190833a909aa9",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "aside-h.png"
+  },
+  {
+   "name": "zside-h",
+   "build": "3611e2f16059ebb3f049639b6b2190833a909aa9",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "zside-h.png"
+  },
+  {
+   "name": "tfront-h",
+   "build": "3611e2f16059ebb3f049639b6b2190833a909aa9",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.65,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "tfront-h.png"
+  }
+ ]
+}

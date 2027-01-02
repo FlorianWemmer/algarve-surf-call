@@ -1,0 +1,2 @@
+32 pictures (26 MB) are on the machine that made them, in out/0102-lip-edge24, and not on this branch: GitHub's size quota.
+`farm.py send 0102-lip-edge24` there sends them up, as does "upload": true in a job file.

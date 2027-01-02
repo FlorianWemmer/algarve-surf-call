@@ -1,0 +1,38 @@
+[20:58:54] 6 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-edge24
+[20:58:54] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:58:54] start auto-translate-3611e2f16059 (translate 3611e2f16059)
+[20:58:55] build 3611e2f16059 (3611e2f16059ebb3f049639b6b2190833a909aa9): page
+[20:58:57] auto-translate-3611e2f16059: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:58:57] start film-h (render 3611e2f16059)
+[20:58:57] start afront-h (render 3611e2f16059)
+[20:58:57] start aside-h (render 3611e2f16059)
+[20:58:57] start zside-h (render 3611e2f16059)
+[20:59:04] start tfront-h (render 3611e2f16059)
+[20:59:07] not yet: afront-h lacks a shader of the guess, taken again
+[20:59:07] not yet: aside-h lacks a shader of the guess, taken again
+[20:59:08] not yet: film-h lacks a shader of the guess, taken again
+[20:59:08] auto-translate-3611e2f16059: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:59:08] start film-h (render 3611e2f16059)
+[20:59:08] start aside-h (render 3611e2f16059)
+[20:59:08] start afront-h (render 3611e2f16059)
+[20:59:08] not yet: zside-h lacks a shader of the guess, taken again
+[20:59:08] start zside-h (render 3611e2f16059)
+[20:59:13] taken tfront-h 9.1s, counts when the translation has its 44 programs
+[20:59:14] taken zside-h 5.4s, counts when the translation has its 44 programs
+[20:59:17] done auto-translate-3611e2f16059 21.2s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:59:17] done tfront-h 9.1s (2/6)
+[20:59:17] done zside-h 5.4s (3/6)
+[20:59:17] 3611e2f16059: 2 pictures of the guess count
+[20:59:17] taken aside-h 9s, counts when the translation has its 44 programs
+[20:59:17] done aside-h 9s (4/6)
+[20:59:17] 3611e2f16059: 1 pictures of the guess count
+[20:59:17] taken afront-h 9.1s, counts when the translation has its 44 programs
+[20:59:17] done afront-h 9.1s (5/6)
+[20:59:17] 3611e2f16059: 1 pictures of the guess count
+[20:59:19] taken film-h 11s, counts when the translation has its 44 programs
+[20:59:19] done film-h 11s (6/6)
+[20:59:19] 3611e2f16059: 1 pictures of the guess count
+[20:59:20] metrics.js: 5 pictures in 0.41 s: /Users/flo/surf-gpu-work/out/0102-lip-edge24/metrics.json
+[20:59:21] sheet.js: sheets in 0.9 s
+[20:59:21] lossless.js: 2 pictures (0 as differences) 3.2 -> 1.4 MB (42.0 %), pixels checked, in 0.2 s
+[20:59:21] 6 of 6 ok in 27 s: /Users/flo/surf-gpu-work/out/0102-lip-edge24/results.json
