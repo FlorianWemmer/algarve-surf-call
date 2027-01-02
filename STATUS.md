@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-02 11:28 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 11:29 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:28 | 11:28 | 201 GB | 43 %, 42 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:28 | 11:29 | 200 GB | 51 %, 51 % | working |
 
 ## Running (2)
 
-- **0102-wedge-check-onset** 22 of 64, pictures, since 11:28, mac-metal-ae13
+- **0102-wedge-check-onset** 40 of 64, pictures, since 11:28, mac-metal-ae13
 - **0102-farm-time** 0 of 2, pictures, since 11:28, mac-metal-ae13
 
 ## Waiting (0), in order
@@ -18,8 +18,7 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-camera-try3: 31 of 45 parts
-- 0102-crater-z37: 0 of 3 parts
+- 0102-crater-z37: 1 of 3 parts
 - 0102-closeout-check1: 0 of 1 parts
 - 0102-lip-slab3: 0 of 6 parts
 - 0102-sealight-try4: 0 of 16 parts
@@ -32,7 +31,7 @@ Nothing.
 | 0102-lip-slab3 | 01-02 11:26 | 3 min | 57/57 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s | not yet |
 | 0102-closeout-check1 | 01-02 11:26 | 3 min | 1/1 ok, JOBS 6, adapter ?/?; check: gpu/0102-closeout ok | not yet |
 | 0102-crater-z37 | 01-02 11:26 | 3 min | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 13.1 s | not yet |
-| 0102-camera-try3 | 01-02 11:26 | 3 min | 22/22 ok, JOBS 6, adapter apple/metal-3, render mean 17.0 s | not yet |
+| 0102-camera-try3 | 01-02 11:26 | 3 min | 22/22 ok, JOBS 6, adapter apple/metal-3, render mean 17.0 s | yes |
 | 0102-wedge-floor | 01-02 11:26 | 2 min | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 25.6 s | yes |
 | 0102-crater-gate | 01-02 11:22 | 4 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 7.4 s | yes |
 | 0102-foam-edge1 | 01-02 11:22 | 3 min | 49/49 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |

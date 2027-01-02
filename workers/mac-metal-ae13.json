@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:28:04Z",
- "beat": "2027-01-02T11:28:39Z",
- "free_gb": 201,
- "gpu_now": 43,
- "gpu_10min": 42,
+ "beat": "2027-01-02T11:29:13Z",
+ "free_gb": 200,
+ "gpu_now": 51,
+ "gpu_10min": 51,
  "hold": null,
  "running": [
   {
    "id": "0102-wedge-check-onset",
    "since": "2027-01-02T11:28:06Z",
    "stage": "pictures",
-   "done": 22,
+   "done": 40,
    "total": 64,
    "large": false,
    "exclusive": false
@@ -29,13 +29,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-camera-try3",
-   "up": 31,
-   "parts": 45
-  },
-  {
    "id": "0102-crater-z37",
-   "up": 0,
+   "up": 1,
    "parts": 3
   },
   {
