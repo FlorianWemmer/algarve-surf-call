@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:35:18Z",
- "disk_free_gb": 110,
+ "updated": "2027-01-02T10:35:54Z",
+ "disk_free_gb": 109,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:35:18Z",
-   "free_gb": 110,
-   "gpu_now": 24,
-   "gpu_10min": 49,
+   "beat": "2027-01-02T10:35:54Z",
+   "free_gb": 109,
+   "gpu_now": 38,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-wedge-labs2",
    "since": "2027-01-02T10:28:03Z",
    "stage": "pictures",
-   "done": 33,
+   "done": 35,
    "total": 51,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-sealight-diag1",
    "since": "2027-01-02T10:28:50Z",
    "stage": "pictures",
-   "done": 38,
+   "done": 42,
    "total": 103,
    "large": true,
    "exclusive": false,
@@ -124,7 +124,7 @@
  "uploading": [
   {
    "id": "0102-tools-hooks",
-   "up": 22,
+   "up": 36,
    "parts": 49,
    "worker": "mac-metal-ae13"
   }

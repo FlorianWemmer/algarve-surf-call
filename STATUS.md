@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:35 | 110 GB | 24 %, 49 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:35 | 109 GB | 38 %, 47 % | working |
 
 ## Running (6)
 
 - **0102-wedge-films** 43 of 43, pictures, since 10:24, mac-metal-ae13
-- **0102-wedge-labs2** 33 of 51, pictures, since 10:28, mac-metal-ae13
-- **0102-sealight-diag1** 38 of 103 LARGE, pictures, since 10:28, mac-metal-ae13
+- **0102-wedge-labs2** 35 of 51, pictures, since 10:28, mac-metal-ae13
+- **0102-sealight-diag1** 42 of 103 LARGE, pictures, since 10:28, mac-metal-ae13
 - **0102-foam-try1** 100 of 100 LARGE, pictures, since 10:29, mac-metal-ae13
 - **0102-tools-films** 3 of 3, pictures, since 10:30, mac-metal-ae13
 - **0102-closeout-base-film** 1 of 3, pictures, since 10:34, mac-metal-ae13
@@ -25,7 +25,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-tools-hooks: 22 of 49 parts
+- 0102-tools-hooks: 36 of 49 parts
 
 ## Last 10 finished
 
