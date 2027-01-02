@@ -1888,7 +1888,8 @@ function waveMaps(T,renderer,uniforms,fine) {
         last=q;
         float n=float(row);
         bool within=row<=edge ? n>sunk.z : n<sunk.x || (n>sunk.y && n<sunk.w);
-        if(row<at.y && dot(b,N)>.004*D) top=min(top,max(0.,atan(b.y,b.x)));
+        // Seaward and lower it lies under the horizon behind, beyond 180 degrees, and hides nothing.
+        if(row<at.y && dot(b,N)>.004*D && (b.x>0. || b.y>0.)) top=min(top,max(0.,atan(b.y,b.x)));
         float den=across(-N,e), t=across(a,e)/(abs(den)<1.e-5 ? 1.e-5 : den), k=across(a,-N)/(abs(den)<1.e-5 ? 1.e-5 : den);
         if(i>0 && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D){
           if(t<thick){ next=thick; thick=t; into=within ? 1. : 0.; } else next=min(next,t);
@@ -3870,6 +3871,7 @@ float focusing(vec2 src,vec3 sun,float height){
 uniform vec4 bedFrame;
 uniform float lateral;
 uniform float tide;
+uniform float look;
 float wallHides(float below,float away){
   away+=.5;
   return .45*below*below/(below*below+away*away)*smoothstep(.15,.8,below);
@@ -4001,6 +4003,7 @@ void main(){
   // lipThin: 1 in the thin water of the lip, as thick as it is from side to side there. Its edge is round, once there is one: before
   // the throw the same line lies on the thick crest of a standing wave. It gets thin slowly, or the lip's light begins in a dark tip.
   float lipH=max(.5,face*crest.w), toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05+lipH*(1.-smoothstep(-1.2,.4,-follows.x-4.))), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/lipH));
+  if(look>4.5 && look<5.5) lipThin=0.;
   float drawn=smoothstep(.20,.55,abs(swellNormal.z))*(1.-smoothstep(12.,45.,r))
     *smoothstep(.3,1.2,face*crest.w);
   vec2 u=unfoldedRest, ux=unfoldedX, uy=unfoldedY;
@@ -4283,7 +4286,7 @@ void main(){
     }
   }
   float lipBack=directSun*smoothstep(-.1,.8,-sunDir.z);
-  bounce=mix(bounce,sceneTint[6]*vec3(.30,.47,.46)+lipBack*sceneTint[5]*vec3(.10,.30,.25),.8*tube.y);
+  bounce=mix(bounce,sceneTint[6]*vec3(.30,.47,.46)+lipBack*sceneTint[5]*vec3(.10,.30,.25),look>5.5 && look<6.5 ? 0. : .8*tube.y);
   float diffuseShade=directSun*shade*clamp(sunDir.y/.20,0.,1.);
   vec3 fillLight=sceneTint[6], sunLight=sceneTint[5];
   body*=mix(1.,.76,sceneTint[7].y);
@@ -4294,7 +4297,7 @@ void main(){
 #ifdef JET
   body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.x);
 #else
-  body*=min(1.-hidden*across,1.-.5*tube.x);
+  body*=min(1.-hidden*across,look>5.5 && look<6.5 ? 1. : 1.-.5*tube.x);
 #endif
   bounce=mix(bounce,vec3(luma(bounce)),.14);
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
@@ -4730,6 +4733,9 @@ void main(){
   alpha*=smoothstep(parts-partEdge,parts+partEdge,billows);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
+#ifndef JET
+  if(look>.5 && look<4.5) gl_FragColor=vec4(look<1.5 ? vec3(lipThin,tube.z/3.,follows.y) : look<2.5 ? vec3(tube.x,tube.y,hidden) : look<3.5 ? inner : bounce,1.);
+#endif
 #ifndef JET
   // At the horizon the middle of a pixel can lie past the edge of the sea. Its place comes out far too distant or behind the camera.
   float inFront=dot(cameraPosition-world,vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
@@ -10061,6 +10067,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   lipMesh.renderOrder=.45;
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
+  uniforms.look={value:+(/look=(\d+)/.exec(location.hash)?.[1] ?? 0)};
   const puffs=whitewater(T,uniforms,{rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
   lipMesh.name='lip';
   puffs.name='whitewater';
