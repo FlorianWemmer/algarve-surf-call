@@ -6,7 +6,7 @@ const vm = require('node:vm');
 // A scene script without its import and export lines
 const script = name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8').replace(/^(?:import|export) \{[^}]*\}.*/gm,'');
 // In a function, not at the top of a context: there every name is looked up on the global object, four times slower.
-const inside=vm.runInNewContext('(Math=>{'+['shore','surfer','ocean'].map(script).join('\n')+'\n;return name=>eval(name)})(Math)');
+const inside=vm.runInNewContext('(Math=>{'+['shore','surfer','gpu/outline','ocean'].map(script).join('\n')+'\n;return name=>eval(name)})(Math)');
 // Everything the three scripts declare, by name.
 const page=new Proxy({},{get:(_,name)=>inside(name)});
 const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,
@@ -1448,22 +1448,14 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     const omega=2*Math.PI/T; let k=omega*omega/9.81; for (let i=0;i<40;i++) k=omega*omega/(9.81*Math.tanh(k*depth));
   }
 }
-// The back of a shoaling crest (backWidth in unfolded()) grows long against its front with the Ursell number, as Ruessink et al. (2012)
-// with the wave form of Abreu et al. (2010) give it
+// Every wave is drawn from one outline (gpu/outline.js): a round summit, a back longer than the front, and ahead of the face only downhill
 {
-  const ss=(a,b,x)=>{ const v=Math.min(Math.max((x-a)/(b-a),0),1); return v*v*(3-2*v); };
-  const narrow=(phi,N,U,width=true)=>{ const slope=Math.sin(phi), peak=Math.cos(phi), p=1+1.45*U/(U+3.26),
-    w=width ? 1+(p*p-1)*ss(-.15,.15,slope)*ss(-1,0,peak) : 1; return Math.exp(N*(Math.cos(phi+.55*slope)-1)/w); };
-  const half=(f,dir)=>{ let x=0; while (f(x)>.5) x+=dir*1e-3; return Math.abs(x); };
-  for (const T of [8,12,16]) for (const face of [.8,1.5,2.5,4]) for (const group of [.6,1,1.3]) for (const out of [-20,0,35,75,150,300]) {
-    const omega=2*Math.PI/T, Ur=2.24*group/(omega*omega*face)*Math.pow(1+.0195*Math.max(0,out)/face,-2.29), U=Math.pow(Ur,1.82);
-    let k=omega/Math.sqrt(9.81*face/.78); for (let i=0;i<40;i++) k=omega*omega/(9.81*Math.tanh(k*face/.78));
-    const own=Math.min(8,Math.max(3.5,.27/(k*k*face*face))), far=ss(28,200,out);
-    for (const N of [own*(1-far)+3.5*far,3.5,8]) {
-      const f=phi=>narrow(phi,N,U);
-      let last=f(0);
-      for (let phi=.002;phi<=Math.PI;phi+=.002) { const v=f(phi);  last=v; }
-    }
+  const {outline}=page, N=800;
+  for (const P of [0,.5,1]) for (const age of [-2.5,-1.8,-1,-.5,-.2]) {
+    const line=Array.from({length:N+1},(_,i)=>outline(i/N,age,P)), top=line.reduce((m,q,i)=>q.y>line[m].y ? i : m,0), summit=line[top];
+    const down=d=>{ let i=top; while (i>0 && line[i].x>summit.x-d) i--; return summit.y-line[i].y; };
+    assert.ok(down(.5)>.03 && down(.5)<.09 && down(1)>.14 && down(1)<.27,`age ${age}, hardness ${P}: ${down(.5).toFixed(3)} and ${down(1).toFixed(3)} H behind the crest`);
+    for (let i=top;i<N;i++) assert.ok(line[i+1].y<line[i].y+2e-3,`a hill ahead of the face at ${line[i].x.toFixed(2)} H, age ${age}, hardness ${P}`);
   }
 }
 // The rows ahead of a throwing crest (onCrest(), overturnRows)
@@ -1478,20 +1470,15 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
       if (o>=.17*f && o<=.33*f) assert.ok(1/rate>=3,`only ${(1/rate).toFixed(2)} times the rows at the nose, face ${face}`); }
   }
 }
-// The face stands up before it throws (stood in overturned()) as in photos: 45 degrees .74 of the throw's time before, 60 at .35,
-// 75 at .145, 90 at 0, here from the 41 degrees of a shoaled face. Slowly, or a sharp rim rings a bowl beside the barrel
+// The face stands up before it throws (gpu/outline.js) as in photos: 45 degrees .74 of the throw's time before, 60 at .35, 75 at .145,
+// 90 at 0. Slowly and without a jump, or a sharp rim rings a bowl beside the barrel. The fold only joins in over the last of it
 {
-  const {rise}=overturnFoot, on=t=>{ const stood=Math.min(Math.max(1+t/rise,0),1); return stood*stood*(2-stood); };
-  const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-  assert.ok(ocean.includes('stood=clamp(1.+t/${overturnFoot.rise.toFixed(2)},0.,1.);') && ocean.includes('*stood*stood*(2.-stood)*'),'the onset in overturned() is another one');
-  for (const [t,angle] of [[-.74,45],[-.35,60],[-.145,75],[0,90]]) {
-    const face=Math.atan2(1,(1-on(t))*1.15)*180/Math.PI;
-    assert.ok(Math.abs(face-angle)<10,`${face.toFixed(0)} degrees at ${t}, in photos ${angle}`);
+  const {outline}=page, steepest=(t,P)=>{ let most=0; for (let i=0;i<600;i++) { const a=outline(i/600,t,P), b=outline((i+1)/600,t,P); if (b.x>0) most=Math.max(most,Math.atan2(a.y-b.y,b.x-a.x)*180/Math.PI); } return most; };
+  for (const P of [.5,1]) {
+    for (const [t,angle] of [[-.74,45],[-.35,60],[-.145,75],[0,90]]) assert.ok(Math.abs(steepest(t,P)-angle)<10,`${steepest(t,P).toFixed(0)} degrees at ${t}, in photos ${angle}`);
+    for (let t=-3;t<0;t+=.05) { const more=steepest(t+.05,P)-steepest(t,P); assert.ok(more>-.5 && more<8,`the face stands up by ${more.toFixed(1)} degrees in .05 at ${t.toFixed(2)}`); }
   }
-  for (let t=-3;t<1;t+=.01) {
-    assert.ok(on(t+.01)>=on(t) && on(t+.01)-on(t)<.015,`the fold comes on too fast at ${t.toFixed(2)}`);
-    assert.ok(Math.abs(t)<.011 || Math.abs(on(t+.01)-2*on(t)+on(t-.01))<5.5e-4,`the fold has an edge at ${t.toFixed(2)}`);
-  }
+  assert.ok(overturnFoot.rise<=.35,'the fold stands a wall before the outline has one');
 }
 // Ahead of the wall the fold's rows join the sea's own without bunching up: there a little height is a curb in front of the barrel.
 // Places in H at .1 T, the sea's from the steepest of three beaches

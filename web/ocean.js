@@ -5,6 +5,7 @@ import {
   paddlePose, pair, plus, popUp, pose, pronePose, rideLine, ridePose, scaled, seatPose, sitPose, size3, slidePose, slideUp, softly, spillOf, spills,
   surferOf, swimPose, tailOf, takeoffs, tethered, trailOf, tumblePose, unit3, vec, wadePace, wadePose, weightAt} from './surfer.js';
 import {direct, reelHour} from './cinema.js';
+import {heightTable} from './gpu/outline.js';
 // The surf scene. Metres and seconds: x along the beach, y up, +z toward the shore.
 // Random numbers from 0 to 1, the same after every start.
 function seeded(seed) {
@@ -443,7 +444,7 @@ const lipSpan=P=>lipThrow.span[0]+lipThrow.span[1]*P, lipDrop=P=>lipThrow.drop[0
 const lipTime=P=>(lipThrow.up+Math.sqrt(lipThrow.up**2+2*lipThrow.fall*lipDrop(P)))/lipThrow.fall;
 const lipGrow=P=>lipThrow.grow[0]+lipThrow.grow[1]*P;
 // The overturned face in H: an upright wall that runs into the trough on a quarter circle of radius r.
-const overturnFoot={r:.55,soft:.12,vary:.06,taper:[.25,.75],run:.82,flat:.5,rise:.9,tight:.1};
+const overturnFoot={r:.55,soft:.12,vary:.06,taper:[.25,.75],run:.82,flat:.5,rise:.3,tight:.1};
 const faceNose=[.17,.10];
 // Age of a throw: 0 face vertical, .26 the tip leaves, 1 it lands.
 function lipAge(P,sec,H) {
@@ -632,7 +633,9 @@ function patterned(T,data,size,anisotropy,wrap=T.RepeatWrapping) {
   return map;
 }
 function waveUniforms(T) {
-  return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
+  const heights=heightTable(), heightMap=smoothMap(T,heights.data,heights.width,heights.height);
+  heightMap.type=T.HalfFloatType;
+  return {heightMap:{value:heightMap},face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
           closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},crestSeed:{value:new T.Vector4()},peelGain:{value:.065},sectionBands:{value:1},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
           bankLine:{value:Object.assign(smoothMap(T,new Uint8Array(4*barTexels*barWaves).map((_,i)=>[128,255,128,0][i%4]),barTexels,barWaves),{wrapT:T.RepeatWrapping})},
@@ -1089,6 +1092,14 @@ float carrier(float phase){ return 6.2831853*floor((phase+2.)/6.2831853); }
 float permute289(float x){ return mod((34.*x+1.)*x,289.); }
 float waveSeed(float m,float salt){ return permute289(permute289(mod(floor(m/6.2831853+.5),289.))+17.*salt)/289.; }
 float jetWave=0.;
+// Height of a wave over its trough, 1 at the crest (gpu/outline.js). ahead: place before the crest in wave heights, age: as lipAgeOf().
+uniform sampler2D heightMap;
+float outlineHeight(float ahead,float age,float P){
+  float p=2.*clamp(P,0.,1.), low=min(1.,floor(p)), behind=1./cosh(.46*min(ahead,0.));
+  vec2 uv=vec2((clamp((ahead+2.)/5.,0.,1.)*127.+.5)/128.,(clamp((age+3.)/5.5,0.,1.)*63.+.5)/192.);
+  float h=mix(textureLod(heightMap,uv+vec2(0.,low/3.),0.).r,textureLod(heightMap,uv+vec2(0.,(low+1.)/3.),0.).r,p-low);
+  return ahead<-2. ? h*behind*behind/.4731 : h;
+}
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
 // Where the profile maps hold a place: metres past the bank. nextPage: the sizes above the face.
 vec2 profileCell(float x,float distance){ return vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+clamp(distance/${shoreStep.toFixed(1)},0.,${(profileSize-1).toFixed(1)}))/${profileRows.toFixed(1)}); }
@@ -1213,27 +1224,28 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float peak = cos(phase), slope = sin(phase);
   float toBank=bank-d+slope/(k*max(.38,incidence.y)), run=max(0.,toBank);
   float lip=peeling(x,time-(bank-d)*k*incidence.y/omega,phase-slope,run-ownLine(x,group));
-  // The open shoulder ahead of the peel leans and steepens less until the peel is within 14 m.
-  float nearPeel=1.-smoothstep(0.,14.,run-.5*(toBank+sqrt(toBank*toBank+1.))-(seam+.125*(face-1.5+abs(face-1.5))*pitching)/peelGain);
   float loss=group*mix(1.,mix(max(attenuation,1.),attenuation,lip),beach*(1.-smoothstep(0.,6.,db)));
   // Half the wave height. crestRise() also sets lag, which the next lines need.
   float a = .5*face*loss*shoal*crestRise(x,phase,d-bank);
   a*=lag;
-  float leans=breaking*mix(.7,1.,nearPeel);
-  float travel = min(.72/k,excursion*loss*shoal*lag*(1.+.39*leans));
+  float travel = min(.72/k,excursion*loss*shoal*lag);
   float p2 = peak*peak;
   vec3 pass = 1.-smoothstep(vec3(1.2),vec3(3.14),stepAngle*vec3(1.,2.,3.));
   float form = (pass.x*peak + pass.y*.18*(2.*p2-1.) + pass.z*.05*peak*(4.*p2-3.))/1.05;
-  float narrowness=mix(clamp(.27/max(.01,k*k*face*face),3.5,8.),3.5,smoothstep(28.,200.,d-bank));
-  float gathered=smoothstep(-40.,-15.,d-bank)*(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle*sqrt(narrowness/3.5)));
-  float ursell=pow(max(0.,2.24*group/(omega*omega*max(.1,face))),1.82)*pow(1.+.0195*max(0.,d-bank)/max(.1,face),-4.17);
-  float pitched=1.+1.45*ursell/(ursell+3.26), backWidth=1.+(pitched*pitched-1.)*smoothstep(-.15,.15,slope)*smoothstep(-1.,0.,peak);
-  float narrow=exp(narrowness*(cos(phase+.55*slope)-1.)/backWidth);
-  form=mix(form,2.*narrow-.5,gathered);
+  float gathered=smoothstep(-40.,-15.,d-bank)*(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle));
+  // Place before the nearest crest and the age of its throw there: one outline from swell to white water.
+  float rate=k*incidence.y, near=6.2831853*floor(phase/6.2831853+.5), off=phase-near, tall=max(.1,2.*a);
+  float place=(pass.x*travel*slope*incidence.y-off/rate)/tall;
+  float throwing=throwsOf(near), hard=throwing*plungeOf(near);
+  float born=lipAgeOf(hard,(off+(bank-clamp(throwRun(x,near).x,-7.,${lipCarry.toFixed(1)})-d)*rate)/omega,tall);
+  // Out in deeper water the same wave is longer for its height (solitary wave).
+  place/=pow(1.+.0195*max(0.,d-bank)/max(.1,face),1.5);
+  float crestHeight=outlineHeight(place,born,hard)*(1.-smoothstep(2.2,3.14,abs(off)))/mix(1.,.72,smoothstep(1.,2.5,born));
+  form=mix(form,2.*crestHeight-.5,gathered);
+  level=2.*a*gathered*crestHeight;
   float y=a*form;
   if(sideAmp>0.) y=y*sqrt(1.-sideAmp*sideAmp)+a*sideAmp*sidePass*cos(sidePhase);
-  float cap = max(0.,peak);
-  float z = -d + pass.x*travel*slope*incidence.y + leans*a*(.26*peak+.19*cap*cap*cap*cap);
+  float z = -d + pass.x*travel*slope*incidence.y;
   float stepLength=max(max(cell.x,cell.y),.05);
   float radius=.70*a;
   float sheet=plunge*smoothstep(.9,1.5,2.*a)*(1.-smoothstep(5.,14.,abs(db)));
@@ -1243,8 +1255,6 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   lifted=textureLod(seaHeight,vec3(lies/seaPatch.x,0.),max(0.,log2(stepLength*seaCells/seaPatch.x*1.6))).x/(1.+sheet*radius*radius*1.6)
         +textureLod(seaHeight,vec3(lies/seaPatch.y,1.),max(0.,log2(stepLength*seaCells/seaPatch.y*1.6))).x/(1.+sheet*radius*radius*7.);
   y+=lifted;
-  float crossSea = 1.-smoothstep(22.,95.,abs(x)+abs(d-29.));
-  y += a*crossSea*(1.-p2)*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
   H=2.*a;
   float outer=incidence.y<.3 ? 1. : smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x));
   float again=0.;
@@ -1257,11 +1267,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float curl=max(outer,1.-jetted)*breaking*plunge*smoothstep(.5,1.6,face*group)*(.23+.77*lip)
              *smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle));
   curl=max(curl,fresh*again/.8*smoothstep(.2,.6,H)*smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle)));
-  float nose=smoothstep(-.22,.04,slope)*(1.-smoothstep(.04,.43,slope));
   float drop=smoothstep(-.13,.04,slope)*(1.-smoothstep(.04,.23,slope));
-  float wall=smoothstep(.05,.28,-slope)*(1.-smoothstep(.29,.85,-slope));
-  z+=a*curl*(1.02*nose-.21*wall);
-  y+=a*curl*(.23*nose-.34*drop-.55*wall);
   float localGroup=min(1.,loss/max(1./170.,profile.z));
   float fill=profile.w;
   float settled=fill*smoothstep(0.,16.,min(run,(seam-.375)/peelGain));
@@ -1280,29 +1286,15 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
     float shape=approach+inside*developed;
     if(shape>0.){
       float orbital=1.-travel*rate*incidence.y;
-      float boil=sin(1.53*x-2.4*time)*cos(.76*x+1.7*time);
       float ahead=uneven*(3.2*crestLead(x,phase-slope)+1.6*sin(.113*x+.31*(phase-slope)+1.7));
       ahead/=1.+.6*abs(ahead);
       float gated=smoothstep(.38,.48,incidence.y)*smoothstep(.1,.18,H);
       float since=(age+ahead+.35)*sqrt(face/max(.1,H)), lands=spillLands(.8*plunge);
       onset=mix(1.,max(developed,smoothstep(-.1,.3,since-lands)),gated);
-      float gather=smoothstep(-3.4,-.35,age+ahead)*mix(.7,1.,nearPeel);
-      // The face starts as wide as the swell's own front: a wider one stands as a ridge where the break begins.
-      float steep=mix(3.3,2.05-.3*smoothstep(.6,1.,plunge),smoothstep(0.,.3,plunge))*(1.-.42*ahead);
-      float width=mix(mix(1.75*orbital/sqrt(narrowness),steep*H*rate,gather),(2.7+.4*crossSea*boil)*H*rate,developed);
-      angle+=travel*rate*incidence.y*slope;
-      float front=clamp(width,.24,3.14159265);
-      float toe=min(.5*run,2.91*H);
-      frontAge=developed*min(3.14159265,toe*rate/orbital)/omega*smoothstep(.2,.3,H);
-      float s=angle>3.14159265 ? angle-6.2831853 : angle, t=s/front, n=2.5+3.*gather*mix(.15,.42+.08*plunge,smoothstep(0.,.3,plunge))*(1.-.6*developed);
-      float back=cos(3.14159265*(t<1. ? abs(s) : 6.2831853-s)/(6.2831853-front)), span=2.-front/3.14159265, q=clamp(2.*t+.2,0.,1.);
-      float P=mix(mix(exp(2.4*narrowness*span*span*(back-1.)/backWidth),.5+.5*back,developed),pow(max(1.-abs(t),0.),n)*(1.+n*abs(t)),q*q*q*(q*(q*6.-15.)+10.)*step(t,1.));
-      float energy=pass.z*shape*smoothstep(.25,.8,H);
-      level=2.*a*energy*P;
-      y+=a*energy*(2.*P-.83+.33*gathered-form);
+      frontAge=developed*min(3.14159265,min(.5*run,2.91*H)*rate/orbital)/omega*smoothstep(.2,.3,H);
       float spilling=max(outer,1.-jetted)*breaking*smoothstep(.3,.45,seam);
-      if(max(spilling,fresh)>0. && abs(t-.5)<.5){
-        float depth=1.-P, I=.8*plunge;
+      if(max(spilling,fresh)>0. && abs(place-1.1)<1.1){
+        float depth=1.-crestHeight, I=.8*plunge;
         float along=max(0.,seam-.3)/(.3*max(.4,H));
         float inner=smoothstep(.3,.7,fresh/(fresh+spilling+1.e-4));
         float late=mix(min(since-lands,6.*activeRoller),3.*fresh,inner); along=mix(along,9.,inner); I=mix(I,again,inner);
@@ -1418,7 +1410,7 @@ vec2 hermite(vec2 a,vec2 ta,vec2 b,vec2 tb,float v){
 // Set by overturned(): how far the last point moved onto the wall, 0 to 1. Callers reduce its white by it.
 float turned=0.;
 // Rolls the rows ahead of a throwing crest into nose, underside and wall. u: metres ahead at rest.
-// It comes on slowly, over rise throw times until the face stands at 0, or a sharp rim rings a bowl beside the barrel.
+// The outline stands the face up. The fold only takes over at the throw, over the last rise throw times before it.
 // The nose must match gpu/lip.js, where the sheet starts.
 vec3 overturned(vec3 p,vec3 C,vec4 j,float u){
   float t=j.z, w=min(j.w,1.), stood=clamp(1.+t/${overturnFoot.rise.toFixed(2)},0.,1.);
