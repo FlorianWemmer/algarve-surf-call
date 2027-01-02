@@ -5,13 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 23:12 | 159 GB | 99 %, 86 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 23:12 | 159 GB | 99 %, 91 % | working |
 
-## Running (3)
+## Running (1)
 
 - **0102-camera-trial8** 26 of 29, pictures, since 23:03, mac-metal-ae13
-- **0102-strip-159** 9 of 14, pictures, since 23:03, mac-metal-ae13
-- **0102-power-company1** 23 of 24, pictures, since 23:03, mac-metal-ae13
 
 ## Waiting (7), in order
 
@@ -20,8 +18,8 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 3. 0102-white-check12: check
 4. 0102-body-one5: 13 pictures
 5. 0102-pipeline-at: 6 pictures
-6. 0102-smooth-fold15: 12 pictures
-7. 0102-power-company2: 10 pictures
+6. 0102-power-company2: 10 pictures
+7. 0102-smooth-fold15: 12 pictures
 
 ## Pictures going up
 
@@ -31,6 +29,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-strip-159 | 01-02 23:12 | 9 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s | numbers, pictures here |
+| 0102-power-company1 | 01-02 23:12 | 9 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 2.4 s | numbers, pictures here |
 | 000-0102-release4 | 01-02 23:10 | 0 s | withdrawn before it started | not yet |
 | 000-0102-release3 | 01-02 23:08 | 0 s | withdrawn before it started | not yet |
 | 000-gate-edc1b0f107 | 01-02 23:06 | 0 s | withdrawn before it started | not yet |
@@ -39,5 +39,3 @@ All up.
 | 0102-camera-boards1 | 01-02 23:01 | 4 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 0102-white-sink | 01-02 23:01 | 89 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 12.5 s | numbers, pictures here |
 | 0102-camera-trial7 | 01-02 23:01 | 8 min | 26/26 ok, JOBS 5, adapter apple/metal-3, render mean 26.7 s | numbers, pictures here |
-| 0102-smooth-fold13 | 01-02 23:00 | 3 min | 28/28 ok, JOBS 5, adapter apple/metal-3, render mean 12.0 s | numbers, pictures here |
-| 0102-crater-hook8 | 01-02 23:00 | 2 min | run.js rc=1 (results.json written; see logs/) | numbers, pictures here |

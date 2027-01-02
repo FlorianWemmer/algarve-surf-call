@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T23:12:03Z",
+ "updated": "2027-01-02T23:12:39Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T23:12:03Z",
+   "beat": "2027-01-02T23:12:39Z",
    "free_gb": 159,
    "gpu_now": 99,
-   "gpu_10min": 86,
+   "gpu_10min": 91,
    "hold": null
   }
  ],
@@ -20,26 +20,6 @@
    "stage": "pictures",
    "done": 26,
    "total": 29,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-strip-159",
-   "since": "2027-01-02T23:03:23Z",
-   "stage": "pictures",
-   "done": 9,
-   "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-power-company1",
-   "since": "2027-01-02T23:03:23Z",
-   "stage": "pictures",
-   "done": 23,
-   "total": 24,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -102,17 +82,6 @@
    ]
   },
   {
-   "id": "0102-smooth-fold15",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "0102-power-company2",
    "kind": "pictures",
    "total": 10,
@@ -122,10 +91,49 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-smooth-fold15",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T23:12:34Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 552,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "00741a852b4ddb737a7f4e583e68ad327ee76da6",
+   "id": "0102-strip-159"
+  },
+  {
+   "at": "2027-01-02T23:12:27Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 544,
+   "ok": 24,
+   "total": 24,
+   "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 2.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "4d706431e2a4e2184d2953af5f07b7b52e7bb4a6",
+   "id": "0102-power-company1"
+  },
   {
    "at": "2027-01-02T23:10:52Z",
    "worker": "mac-metal-ae13",
@@ -643,34 +651,6 @@
    "here": true,
    "commit": "5c404cc152a08f7f7aef2a0e329f9568a6548869",
    "id": "0102-crater-dots2"
-  },
-  {
-   "at": "2027-01-02T22:39:13Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 59,
-   "ok": 20,
-   "total": 20,
-   "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "a0de6102ca30cdf44f05a5e6857b815448dfc430",
-   "id": "0102-crater-dots1"
-  },
-  {
-   "at": "2027-01-02T22:38:49Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 66,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 10.6 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "51cfd4030efcca4c4e96c0914d052f1d15300ffd",
-   "id": "0102-body-film2"
   }
  ]
 }
