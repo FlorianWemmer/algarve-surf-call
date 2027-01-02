@@ -1,0 +1,65 @@
+{
+ "note": "Strip: shut tube however deep the edge lies, and the age in colours",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t7",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tc",
+   "build": "origin/gpu/0102-one-strip-ages",
+   "keep": true
+  },
+  {
+   "name": "amado-1-new",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "hide": "riders,people",
+   "out": "amado-1-new.png"
+  },
+  {
+   "name": "arrifana-side",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 2.4,
+   "hide": "riders,people",
+   "out": "arrifana-side.png"
+  },
+  {
+   "name": "amado-1-new-age",
+   "build": "origin/gpu/0102-one-strip-ages",
+   "size": "390x844",
+   "dpr": 2,
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "hide": "riders,people,heap,spray",
+   "out": "amado-1-new-age.png"
+  },
+  {
+   "name": "arrifana-side-age",
+   "build": "origin/gpu/0102-one-strip-ages",
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 2.4,
+   "hide": "riders,people,heap,spray",
+   "out": "arrifana-side-age.png"
+  }
+ ]
+}
