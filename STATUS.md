@@ -5,12 +5,12 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:48 | 150 GB | 100 %, 30 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:48 | 150 GB | 32 %, 29 % | working |
 
 ## Running (2)
 
-- **0102-wedge-one-n7try-r-try** 1 of 7, pictures, since 22:47, mac-metal-ae13
-- **0102-body-one1** 0 of 12, prepare, since 22:48, mac-metal-ae13
+- **0102-body-one1** 0 of 13, pictures, since 22:48, mac-metal-ae13
+- **0102-veil-check27** 1 of 1, checks, since 22:48, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -24,6 +24,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-wedge-one-n7try-r-try | 01-02 22:48 | 50 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s | numbers, pictures here |
 | 0102-crater-check-0396cfdd | 01-02 22:47 | 78 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-0396cfdd ok | yes |
 | 000-0102-strip-157 | 01-02 22:47 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 18.2 s | numbers, pictures here |
 | 0102-closeout-fade | 01-02 22:47 | 119 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 19.0 s | numbers, pictures here |
@@ -33,4 +34,3 @@ All up.
 | 000-0102-strip-156 | 01-02 22:44 | 41 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | numbers, pictures here |
 | 0102-body-white1 | 01-02 22:43 | 2 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s | numbers, pictures here |
 | 000-0102-strip-155 | 01-02 22:43 | 3 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 12.3 s | numbers, pictures here |
-| 0102-crater-row1 | 01-02 22:43 | 38 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.7 s | numbers, pictures here |

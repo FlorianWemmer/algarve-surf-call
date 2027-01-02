@@ -1,35 +1,35 @@
 {
- "updated": "2027-01-02T22:48:06Z",
+ "updated": "2027-01-02T22:48:42Z",
  "disk_free_gb": 150,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:48:06Z",
+   "beat": "2027-01-02T22:48:42Z",
    "free_gb": 150,
-   "gpu_now": 100,
-   "gpu_10min": 30,
+   "gpu_now": 32,
+   "gpu_10min": 29,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-wedge-one-n7try-r-try",
-   "since": "2027-01-02T22:47:27Z",
+   "id": "0102-body-one1",
+   "since": "2027-01-02T22:48:06Z",
    "stage": "pictures",
-   "done": 1,
-   "total": 7,
+   "done": 0,
+   "total": 13,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-body-one1",
-   "since": "2027-01-02T22:48:06Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 12,
+   "id": "0102-veil-check27",
+   "since": "2027-01-02T22:48:07Z",
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -38,6 +38,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T22:48:17Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 50,
+   "ok": 7,
+   "total": 7,
+   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "637c614c88c4d0a343b08738493f581f8cf76055",
+   "id": "0102-wedge-one-n7try-r-try"
+  },
   {
    "at": "2027-01-02T22:47:49Z",
    "worker": "mac-metal-ae13",
@@ -578,20 +592,6 @@
    "here": true,
    "commit": "9a61be5271aedd4cc789794a4c23435d2375c5f6",
    "id": "0102-camera-longest4"
-  },
-  {
-   "at": "2027-01-02T22:20:51Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 75,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 13.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "c273e01c47ac724dc9ac5b499e8d9e7626aabe06",
-   "id": "000-0102-strip-149"
   }
  ]
 }
