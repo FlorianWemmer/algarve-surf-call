@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:47 | 112 GB | 66 %, 51 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:47 | 112 GB | 44 %, 52 % | working |
 
 ## Running (4)
 
-- **0102-foam-try2** 20 of 41, pictures, since 10:46, mac-metal-ae13
-- **0102-lip-end1** 35 of 78 LARGE, pictures, since 10:46, mac-metal-ae13
-- **0102-wedge-labs3** 3 of 110, pictures, since 10:46, mac-metal-ae13
+- **0102-foam-try2** 40 of 41, pictures, since 10:46, mac-metal-ae13
+- **0102-lip-end1** 40 of 78 LARGE, pictures, since 10:46, mac-metal-ae13
+- **0102-wedge-labs3** 4 of 110, pictures, since 10:46, mac-metal-ae13
 - **0102-foam-try2b** 0 of 28, pictures, since 10:46, mac-metal-ae13
 
 ## Waiting (1), in order
@@ -20,15 +20,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-sealight-diag2: 5 of 7 parts
-- 0102-crater-film: 0 of 26 parts
+- 0102-crater-film: 12 of 26 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 0102-crater-film | 01-02 10:45 | 4 min | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 76.0 s | not yet |
-| 0102-sealight-diag2 | 01-02 10:45 | 106 s | 79/79 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s | not yet |
+| 0102-sealight-diag2 | 01-02 10:45 | 106 s | 79/79 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s | yes |
 | 0102-wedge-films | 01-02 10:44 | 20 min | 43/43 ok, JOBS 6, adapter apple/metal-3, render mean 18.5 s | yes |
 | 0102-closeout-wavecheck-base | 01-02 10:44 | 4 min | wavecheck, 7 cases | yes |
 | 0102-lip-zoom | 01-02 10:44 | 41 s | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | yes |

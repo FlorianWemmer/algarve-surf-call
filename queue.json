@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:47:25Z",
+ "updated": "2027-01-02T10:47:59Z",
  "disk_free_gb": 112,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:47:25Z",
+   "beat": "2027-01-02T10:47:59Z",
    "free_gb": 112,
-   "gpu_now": 66,
-   "gpu_10min": 51,
+   "gpu_now": 44,
+   "gpu_10min": 52,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-foam-try2",
    "since": "2027-01-02T10:46:08Z",
    "stage": "pictures",
-   "done": 20,
+   "done": 40,
    "total": 41,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-lip-end1",
    "since": "2027-01-02T10:46:16Z",
    "stage": "pictures",
-   "done": 35,
+   "done": 40,
    "total": 78,
    "large": true,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-wedge-labs3",
    "since": "2027-01-02T10:46:16Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 4,
    "total": 110,
    "large": false,
    "exclusive": false,
@@ -70,14 +70,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-sealight-diag2",
-   "up": 5,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-film",
-   "up": 0,
+   "up": 12,
    "parts": 26,
    "worker": "mac-metal-ae13"
   }
@@ -104,7 +98,8 @@
    "result": "79/79 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "2bd881430ca9f1e96bdbe84ebe8be29299f8332e",
    "id": "0102-sealight-diag2"
   },
   {
