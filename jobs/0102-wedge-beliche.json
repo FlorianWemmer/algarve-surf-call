@@ -1,0 +1,276 @@
+{
+ "note": "Wedge at Beliche: no column throws at 12:00, so cuts at 15:00 and 17:00 and the 12:00 sea filmed on both builds",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "keep": true
+  },
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-beliche15-x0",
+   "route": "beliche?h=15",
+   "clock": "2026-12-31T15:00",
+   "out": "lab/main/beliche15-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "0",
+    "XR": "10"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-beliche15-x-30",
+   "route": "beliche?h=15",
+   "clock": "2026-12-31T15:00",
+   "out": "lab/main/beliche15-x-30",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "-30",
+    "XR": "20"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-beliche15-x30",
+   "route": "beliche?h=15",
+   "clock": "2026-12-31T15:00",
+   "out": "lab/main/beliche15-x30",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "30",
+    "XR": "20"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-beliche17-x0",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "lab/main/beliche17-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "0",
+    "XR": "10"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-beliche17-x-30",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "lab/main/beliche17-x-30",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "-30",
+    "XR": "20"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-beliche17-x30",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "lab/main/beliche17-x30",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "30",
+    "XR": "20"
+   }
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-beliche12-sea",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "at": -7.2,
+   "raw": "only",
+   "size": "390x844",
+   "dpr": 2,
+   "frames": 2,
+   "step": 400,
+   "hide": "lip,heap,spray,riders,people",
+   "film": {
+    "frames": 36,
+    "step": 200,
+    "keep": true
+   },
+   "out": "main/beliche12-sea.png"
+  },
+  {
+   "type": "lab",
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "name": "before-beliche15-x0",
+   "route": "beliche?h=15",
+   "clock": "2026-12-31T15:00",
+   "out": "lab/before/beliche15-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "0",
+    "XR": "10"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "name": "before-beliche15-x-30",
+   "route": "beliche?h=15",
+   "clock": "2026-12-31T15:00",
+   "out": "lab/before/beliche15-x-30",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "-30",
+    "XR": "20"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "name": "before-beliche15-x30",
+   "route": "beliche?h=15",
+   "clock": "2026-12-31T15:00",
+   "out": "lab/before/beliche15-x30",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "30",
+    "XR": "20"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "name": "before-beliche17-x0",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "lab/before/beliche17-x0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "0",
+    "XR": "10"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "name": "before-beliche17-x-30",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "lab/before/beliche17-x-30",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "-30",
+    "XR": "20"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "name": "before-beliche17-x30",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "lab/before/beliche17-x30",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.6",
+    "SIDE": "1080x360",
+    "FRAME": "-3,6,-1.1",
+    "TN": "-4.4,-3.6,-2.8,-2.2,-1.6,-1.2,-0.8,-0.5,-0.3,-0.15,0,0.15,0.35,0.6",
+    "XCUT": "30",
+    "XR": "20"
+   }
+  },
+  {
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "name": "before-beliche12-sea",
+   "route": "beliche?h=12",
+   "clock": "2026-12-31T12:00",
+   "at": -7.2,
+   "raw": "only",
+   "size": "390x844",
+   "dpr": 2,
+   "frames": 2,
+   "step": 400,
+   "hide": "lip,heap,spray,riders,people",
+   "film": {
+    "frames": 36,
+    "step": 200,
+    "keep": true
+   },
+   "out": "before/beliche12-sea.png"
+  }
+ ]
+}
