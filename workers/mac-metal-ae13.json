@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T14:36:16Z",
+ "beat": "2027-01-02T14:36:54Z",
  "free_gb": 196,
- "gpu_now": 37,
+ "gpu_now": 26,
  "gpu_10min": 26,
  "hold": null,
  "running": [
@@ -18,38 +18,38 @@
    "exclusive": false
   },
   {
-   "id": "0102-strip-15b",
-   "since": "2027-01-02T14:32:41Z",
-   "stage": "commit",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-wedge-one-base-b",
    "since": "2027-01-02T14:35:15Z",
-   "stage": "pictures",
-   "done": 4,
+   "stage": "commit",
+   "done": 5,
    "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-one-white10",
-   "since": "2027-01-02T14:35:48Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 4,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-smooth-move1",
    "since": "2027-01-02T14:36:16Z",
+   "stage": "pictures",
+   "done": 3,
+   "total": 9,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-17",
+   "since": "2027-01-02T14:36:20Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-power-body3",
+   "since": "2027-01-02T14:36:49Z",
    "stage": "prepare",
    "done": 0,
-   "total": 9,
+   "total": 13,
    "large": false,
    "exclusive": false
   }
@@ -57,7 +57,7 @@
  "uploading": [
   {
    "id": "0102-closeout-peel2",
-   "up": 28,
+   "up": 47,
    "parts": 122
   },
   {
@@ -269,6 +269,16 @@
    "id": "0102-smooth-body2",
    "up": 0,
    "parts": 4
+  },
+  {
+   "id": "0102-strip-15b",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-one-white10",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
