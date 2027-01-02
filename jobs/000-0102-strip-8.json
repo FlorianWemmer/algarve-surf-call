@@ -1,0 +1,64 @@
+{
+ "note": "Strip: whose are the line and the sliver (strip 0 and main), and where the lip's lower end lies in age",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 1.5,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "trp",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "keep": true
+  },
+  {
+   "name": "line-0",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side&strip=0",
+   "clock": "2026-12-31T11:00",
+   "at": -0.955,
+   "out": "line-0.png"
+  },
+  {
+   "name": "sliver-0",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=front&strip=0",
+   "clock": "2026-12-31T11:00",
+   "at": -1.2,
+   "out": "sliver-0.png"
+  },
+  {
+   "name": "age-arrifana",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.5,
+   "out": "age-arrifana.png"
+  },
+  {
+   "name": "age-tonel",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "out": "age-tonel.png"
+  },
+  {
+   "name": "age-front",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.6,
+   "out": "age-front.png"
+  }
+ ]
+}
