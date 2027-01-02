@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:46:06Z",
+ "beat": "2027-01-02T16:46:46Z",
  "free_gb": 160,
- "gpu_now": 11,
- "gpu_10min": 30,
+ "gpu_now": 16,
+ "gpu_10min": 31,
  "hold": null,
  "running": [
   {
    "id": "0102-veil-check10",
    "since": "2027-01-02T16:45:34Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-wedge-net1",
    "since": "2027-01-02T16:45:34Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false
@@ -30,17 +30,8 @@
    "id": "0102-closeout-next4-above",
    "since": "2027-01-02T16:45:34Z",
    "stage": "pictures",
-   "done": 1,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-mirror",
-   "since": "2027-01-02T16:45:34Z",
-   "stage": "pictures",
    "done": 4,
-   "total": 7,
+   "total": 4,
    "large": false,
    "exclusive": false
   },
@@ -48,8 +39,17 @@
    "id": "0102-closeout-next4-meet",
    "since": "2027-01-02T16:45:34Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-ribbon1",
+   "since": "2027-01-02T16:46:22Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false
   }
@@ -57,7 +57,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-white2",
-   "up": 72,
+   "up": 81,
    "parts": 83
   },
   {
@@ -617,6 +617,11 @@
   },
   {
    "id": "0102-crater-bars3",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-sealight-mirror",
    "up": 0,
    "parts": 1
   },

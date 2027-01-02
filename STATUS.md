@@ -5,29 +5,30 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:46 | 160 GB | 11 %, 30 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:46 | 160 GB | 16 %, 31 % | working |
 
 ## Running (5)
 
-- **0102-veil-check10** 0 of 1, pictures, since 16:45, mac-metal-ae13
-- **0102-wedge-net1** 0 of 3, pictures, since 16:45, mac-metal-ae13
-- **0102-closeout-next4-above** 1 of 4, pictures, since 16:45, mac-metal-ae13
-- **0102-sealight-mirror** 4 of 7, pictures, since 16:45, mac-metal-ae13
-- **0102-closeout-next4-meet** 0 of 4, pictures, since 16:45, mac-metal-ae13
+- **0102-veil-check10** 1 of 1, checks, since 16:45, mac-metal-ae13
+- **0102-wedge-net1** 3 of 3, pictures, since 16:45, mac-metal-ae13
+- **0102-closeout-next4-above** 4 of 4, pictures, since 16:45, mac-metal-ae13
+- **0102-closeout-next4-meet** 4 of 4, pictures, since 16:45, mac-metal-ae13
+- **0102-white-ribbon1** 0 of 8, pictures, since 16:46, mac-metal-ae13
 
-## Waiting (7), in order
+## Waiting (8), in order
 
 1. 0102-strip-60: 7 pictures
 2. 0102-camera-dive2: 36 pictures
 3. 0102-power-strips1: 12 pictures
-4. 0102-veil-gate10: 66 pictures LARGE
-5. 0102-camera-dive3: 30 pictures
-6. 0102-strip-holes12: 20 pictures
-7. 0102-sealight-seam1: 7 pictures
+4. 0102-sealight-seam1: 7 pictures
+5. 0102-veil-gate10: 66 pictures LARGE
+6. 0102-camera-dive3: 30 pictures
+7. 0102-strip-holes12: 20 pictures
+8. 0102-white-flicker3: 14 pictures
 
 ## Pictures going up
 
-- 0102-wedge-one-white2: 72 of 83 parts
+- 0102-wedge-one-white2: 81 of 83 parts
 - 0102-striplip-17: 0 of 17 parts
 - 0102-crater-eyes1: 0 of 1 parts
 - 0102-power-bed: 0 of 2 parts
@@ -140,12 +141,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-white-flicker2: 0 of 96 parts
 - 0102-page-check-gate: 0 of 1 parts
 - 0102-crater-bars3: 0 of 1 parts
+- 0102-sealight-mirror: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-sealight-mirror | 01-02 16:46 | 64 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 11.2 s | not yet |
 | 0102-crater-bars3 | 01-02 16:45 | 19 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 3.0 s | not yet |
 | 0102-page-check-gate | 01-02 16:45 | 93 s | gate: 0e4d018fdd61 ok, gpu/0102-page-check ok | not yet |
 | 0102-white-flicker2 | 01-02 16:43 | 5 min | 31/31 ok, JOBS 5, adapter apple/metal-3, render mean 16.2 s | not yet |
@@ -155,4 +158,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-camera-dive1 | 01-02 16:42 | 3 min | 31/31 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s | not yet |
 | 0102-sealight-t41 | 01-02 16:41 | 3 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | not yet |
 | 0102-wedge-rows4 | 01-02 16:40 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.7 s | not yet |
-| 0102-veil-mp4 | 01-02 16:40 | 3 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | not yet |
