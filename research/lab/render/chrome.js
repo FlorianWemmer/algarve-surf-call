@@ -33,7 +33,7 @@ const COMMON=['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disab
 
 function args() {
   const card=env.GPU_ARGS ? env.GPU_ARGS.split(/\s+/).filter(Boolean) : (CARD[process.platform]||CARD.linux);
-  return [...COMMON.slice(0,1),...(GPU ? card : SOFT),...COMMON.slice(1),...(env.CHROME_ARGS||'').split(/\s+/).filter(Boolean)];
+  return [...COMMON.slice(0,1),...(GPU ? card : SOFT),...COMMON.slice(1),`--gpu-disk-cache-size-kb=${CACHE_KB}`,...(env.CHROME_ARGS||'').split(/\s+/).filter(Boolean)];
 }
 
 // Options for chromium.launch / launchPersistentContext.
@@ -81,23 +81,50 @@ async function three(page,from={}) {
 // They are per graphics adapter and driver: a SwiftShader cache does nothing on a card, and the other way round.
 const CACHES=['Default/DawnWebGPUCache','Default/GPUCache','Default/DawnGraphiteCache','GPUPersistentCache'];
 const has=dir=>fs.existsSync(path.join(dir,'Default/DawnWebGPUCache'));
-function count(dir) { let n=0; const walk=d=>{ for (const e of fs.readdirSync(d,{withFileTypes:true})) e.isDirectory() ? walk(path.join(d,e.name)) : n++; }; try { walk(dir); } catch(_) {} return n; }
-function copyCaches(from,to) {
-  for (const c of CACHES) if (fs.existsSync(path.join(from,c))) { fs.mkdirSync(path.join(to,c),{recursive:true}); fs.cpSync(path.join(from,c),path.join(to,c),{recursive:true}); }
+// What the index of such a cache says (Chrome's disk_cache, blockfile format): the last external file and the entries, both of
+// which grow with everything it takes in, and its bytes.
+function filled(dir) {
+  try { const f=fs.openSync(path.join(dir,'Default/DawnWebGPUCache/index')), b=Buffer.alloc(56); try { fs.readSync(f,b,0,56,0); } finally { fs.closeSync(f); }
+    return b.readUInt32LE(0)===0xc103cac3 ? {last:b.readInt32LE(16),entries:b.readInt32LE(8),bytes:Number(b.readBigInt64LE(48))} : null; } catch(_) { return null; }
 }
+const newer=(a,b)=>!!a && (!b || a.last>b.last || a.last===b.last && a.entries>b.entries);
+// Chrome gives this cache 6 MB, hardly ever trims it in our short runs, and throws it away whole when it opens one of 80 MB more
+// than that. So from 1 Jan 2027, 23:12, at 90.2 MB, every browser of the farm began without a shader and compiled them all
+// (the first picture of a browser took 10 s, the next 3). Now the limit is far above WARM_MAX, where it begins again from empty.
+const CACHE_KB=262144, WARM_MAX=150e6;
+// As a clone where the disk can do that (APFS, Btrfs): no second copy of 90 MB for every browser.
+function clone(from,to) {
+  fs.mkdirSync(to,{recursive:true});
+  for (const e of fs.readdirSync(from,{withFileTypes:true})) { const a=path.join(from,e.name), b=path.join(to,e.name); if (e.isDirectory()) clone(a,b); else fs.copyFileSync(a,b,fs.constants.COPYFILE_FICLONE); }
+}
+function copyCaches(from,to) { for (const c of CACHES) if (fs.existsSync(path.join(from,c))) clone(path.join(from,c),path.join(to,c)); }
 // A fresh profile for one run, with the warm caches copied in. Returns {work, warm}.
 function profile(golden,cold) {
   const root=env.PROFILES||path.join(KIT,'cache/profiles');
   fs.mkdirSync(root,{recursive:true});
-  const work=fs.mkdtempSync(path.join(root,'run-'));
+  const work=fs.mkdtempSync(path.join(root,'run-')), mine=()=>fs.writeFileSync(path.join(work,'.owner'),String(process.pid)); mine();
   let warm=false;
-  if (!cold && has(golden)) for (let k=0;k<2 && !warm;k++) { try { copyCaches(golden,work); warm=true; } catch(_) { fs.rmSync(work,{recursive:true,force:true}); fs.mkdirSync(work); } }
+  if (!cold && has(golden)) for (let k=0;k<2 && !warm;k++) { try { copyCaches(golden,work); warm=true; } catch(_) { fs.rmSync(work,{recursive:true,force:true}); fs.mkdirSync(work); mine(); } }
   return {work,warm,root};
 }
-// After a run: its caches become the warm ones, if they hold more than those (written aside, then swapped in).
+// What nobody needs any more: profiles whose process is gone (a browser that was killed leaves 14 MB; without a note of its
+// process after two hours), and warm caches of single builds but the newest four (43 MB each; on a card all builds share one).
+// So cache/warm stays under about 1 GB: four of those, and the shared, lab and base ones of at most WARM_MAX. Returns what went.
+function sweep(cache) {
+  const gone=[], ls=d=>{ try { return fs.readdirSync(d); } catch(_) { return []; } }, age=f=>{ try { return (Date.now()-fs.statSync(f).mtimeMs)/36e5; } catch(_) { return 0; } };
+  const drop=f=>{ try { fs.rmSync(f,{recursive:true,force:true}); gone.push(f); } catch(_) {} }, alive=pid=>{ try { process.kill(pid,0); return true; } catch(e) { return e.code==='EPERM'; } };
+  const root=env.PROFILES||path.join(cache,'profiles'), warm=path.join(cache,'warm');
+  for (const n of ls(root)) if (/^(run|next|old)-/.test(n)) { const f=path.join(root,n); let pid=0; try { pid=+fs.readFileSync(path.join(f,'.owner'),'utf8'); } catch(_) {}
+    if (pid ? !alive(pid) || age(f)>24 : age(f)>2) drop(f); }
+  ls(warm).filter(n=>/^[0-9a-f]{12}-(gpu|swiftshader)$/.test(n)).map(n=>path.join(warm,n)).sort((a,b)=>age(a)-age(b)).slice(4).forEach(drop);
+  return gone;
+}
+// After a run: its caches become the warm ones, if they took in more than those (written aside, then swapped in).
 function keep(work,golden,root) {
   if (!fs.existsSync(path.join(work,'Default/DawnWebGPUCache'))) return false;
-  if (has(golden) && count(path.join(work,'Default/DawnWebGPUCache'))<=count(path.join(golden,'Default/DawnWebGPUCache'))) return false;
+  const now=filled(work);
+  if (now?.bytes>WARM_MAX) { const old=path.join(root,'old-'+process.pid+'-'+Date.now()); try { fs.renameSync(golden,old); fs.rmSync(old,{recursive:true,force:true}); } catch(_) {} return false; }
+  if (has(golden) && !newer(now,filled(golden))) return false;
   let next=null;
   try {
     next=fs.mkdtempSync(path.join(root,'next-')); copyCaches(work,next);
@@ -144,4 +171,4 @@ async function probe() {
   } finally { await b.close(); }
 }
 
-module.exports={playwright,GPU,MODE,KIT,args,launchOptions,DEFAULTS,defaultJobs,gpuCount,threePath,three,profile,keep,has,ADAPTER,software,probe};
+module.exports={playwright,GPU,MODE,KIT,args,launchOptions,DEFAULTS,defaultJobs,gpuCount,threePath,three,profile,keep,sweep,has,ADAPTER,software,probe};

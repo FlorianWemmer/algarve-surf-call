@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // All pictures of a run on one sheet, and the boxes of its jobs side by side at full size.
 //
-//   node research/lab/render/sheet.js OUT
+//   node research/lab/render/sheet.js OUT [--wait]      --wait: opens its browser, then waits for a line on stdin (run.js)
 //
 // Writes OUT/sheet.webp: every view small, one row per view, one column per build (or whatever else the job file varies: a
 // parameter in the route, hide), with the numbers of metrics.json if it is there. When all variants do not fit beside each
@@ -14,7 +14,7 @@
 // renders, all equally high. The photos are other people's, freely licensed and only made smaller.
 // Needs the kit's Chrome (chrome.js, env CHROME); it lays out and encodes the sheets, no graphics card is used.
 const fs=require('fs'), path=require('path'), {pathToFileURL}=require('url'), {spawnSync}=require('child_process');
-const C=require('./chrome.js'), M=require('./metrics.js'), R=require('./refs.js');
+const {isMainThread}=require('worker_threads'), os=require('os'), C=require('./chrome.js'), M=require('./metrics.js'), R=require('./refs.js'), PNG=require('./png.js');
 const WIDTH=2400, HIGHEST=12000, esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const by=(list,f)=>{ const m=new Map(); for (const x of list) { const k=f(x); if (!m.has(k)) m.set(k,[]); m.get(k).push(x); } return m; };
 
@@ -39,10 +39,22 @@ function numbers(r) {
 const size=(file,cache=new Map())=>{ if (!cache.has(file)) { const b=Buffer.alloc(32), f=fs.openSync(file); fs.readSync(f,b,0,32,0); fs.closeSync(f);
   cache.set(file,b.latin1Slice(12,16)==='VP8L' ? [(b.readUInt32LE(21)&0x3fff)+1,((b.readUInt32LE(21)>>>14)&0x3fff)+1] : [b.readUInt32BE(16),b.readUInt32BE(20)]); } return cache.get(file); };
 
-function overview(list,M_) {
+// The small pictures of the overview are made by worker threads, each pixel the mean of the area it covers, as Chrome's own
+// reduction is nearly. Chrome took 4 to 8 s to draw 30 full-size ones into a sheet (2 Jan 2027, the farm's Mac at work).
+M.serve(__filename,{small({file,w,h,to}) {
+  const {w:W0,h:H0,ch,data}=M.read(file);
+  const spans=(n,from)=>Array.from({length:n},(_,k)=>{ const a=k*from/n, b=(k+1)*from/n, i0=Math.floor(a), i1=Math.min(from,Math.ceil(b-1e-9)); return [i0,Float32Array.from({length:i1-i0},(_,i)=>(Math.min(b,i0+i+1)-Math.max(a,i0+i))*n/from)]; });
+  const X=spans(w,W0), row=new Float32Array(w*3), out=new Uint8Array(w*h*3); let q=0;
+  for (const [y0,wy] of spans(h,H0)) { row.fill(0);
+    for (let j=0;j<wy.length;j++) { const at=(y0+j)*W0*ch, f=wy[j];
+      for (let x=0,o=0;x<w;x++,o+=3) { const [x0,wx]=X[x]; let r=0, g=0, b=0; for (let i=0,p=at+x0*ch;i<wx.length;i++,p+=ch) { const k=wx[i]; r+=k*data[p]; g+=k*data[p+1]; b+=k*data[p+2]; } row[o]+=f*r; row[o+1]+=f*g; row[o+2]+=f*b; } }
+    for (let i=0;i<row.length;i++) out[q++]=row[i]+.5; }
+  fs.writeFileSync(to,PNG.encode({w,h,ch:3,data:out},1,[1])); return {};
+}});
+function overview(list,M_,small) {
   const rows=[], one=[...by(list,p=>p.view).values()].every(g=>g.length===1), area=one ? 110000 : 66000;
   const cell=(file,label,text)=>{ const [w,h]=size(file), s=Math.min(1,Math.sqrt(area/(w*h))), cw=Math.round(w*s), ch=Math.round(h*s);
-    return {w:cw+12,h:ch+66,html:`<figure style="width:${cw}px"><img src="${pathToFileURL(file)}" width=${cw} height=${ch}><figcaption><b>${esc(label)}</b><br>${text}</figcaption></figure>`}; };
+    return {w:cw+12,h:ch+66,html:`<figure style="width:${cw}px"><img src="${pathToFileURL(s<1 ? small(file,cw,ch) : file)}" width=${cw} height=${ch}><figcaption><b>${esc(label)}</b><br>${text}</figcaption></figure>`}; };
   const groups=one ? by(list,p=>where(p)+' · '+p.clock) : by(list,p=>p.view);
   for (const g of groups.values()) { const p=g[0];
     rows.push({title:one ? `${where(p)} · ${p.clock}` : [where(p),p.size,when(p),p.clock,g[0].out.split('/').pop().replace('.png','')].filter(Boolean).join(' · '),
@@ -85,15 +97,18 @@ function pages(rows) {
 }
 const width=rows=>Math.min(WIDTH,24+Math.max(400,...rows.map(r=>r.cells.reduce((a,c)=>a+c.w,0))));
 
-async function run(out) {
+const browser=()=>C.playwright().chromium.launch({...C.launchOptions(),args:['--disable-gpu','--force-color-profile=srgb','--no-sandbox','--allow-file-access-from-files']});
+async function run(out,launch=null) {
   const t0=performance.now(), list=variants(M.pictures(out).filter(p=>p.ok && p.file)); if (!list.length) return [];
   // A wrong name among the refs costs its own sheet, never the others.
-  const photos=fs.mkdtempSync(path.join(require('os').tmpdir(),'refs-')), said=path.join(out,'sheet-refs.txt'); let against=[]; fs.rmSync(said,{force:true});
+  const photos=fs.mkdtempSync(path.join(os.tmpdir(),'refs-')), said=path.join(out,'sheet-refs.txt'); let against=[]; fs.rmSync(said,{force:true});
   if (list.some(p=>p.refs)) try { against=pages(beside(list,photos)); } catch(e) { fs.writeFileSync(said,`No sheet-refs.webp: ${e.message}\n`); console.error('sheet.js: '+e.message); }
   let numbers={}, about=''; try { numbers=JSON.parse(fs.readFileSync(path.join(out,'metrics.json'),'utf8')).pictures; about='. Below each picture: median and 95th percentile of L*, pixels above L* 80, stripe score; then what changed against the first of its view'; } catch(_) {}
-  const title=`${path.basename(path.resolve(out))}: ${list.length} pictures${about}`, made=[];
-  const jobs=[...pages(overview(list,numbers)).map((rows,i)=>({name:'sheet'+(i ? '-'+(i+1) : ''),rows,lossy:true})),...against.map((rows,i)=>({name:'sheet-refs'+(i ? '-'+(i+1) : ''),rows,lossy:true,refs:true})),...pages(crops(list,numbers)).filter(r=>r.length).map((rows,i)=>({name:'sheet-boxes'+(i ? '-'+(i+1) : ''),rows}))];
-  const b=await C.playwright().chromium.launch({...C.launchOptions(),args:['--disable-gpu','--force-color-profile=srgb','--no-sandbox','--allow-file-access-from-files']});
+  const title=`${path.basename(path.resolve(out))}: ${list.length} pictures${about}`, made=[], tiny=[], small=(file,w,h)=>{ const to=path.join(photos,`s${tiny.length}.png`); tiny.push({file,w,h,to}); return to; };
+  const jobs=[...pages(overview(list,numbers,small)).map((rows,i)=>({name:'sheet'+(i ? '-'+(i+1) : ''),rows,lossy:true})),...against.map((rows,i)=>({name:'sheet-refs'+(i ? '-'+(i+1) : ''),rows,lossy:true,refs:true})),...pages(crops(list,numbers)).filter(r=>r.length).map((rows,i)=>({name:'sheet-boxes'+(i ? '-'+(i+1) : ''),rows}))];
+  launch=launch||browser(); launch.catch(()=>{});
+  const P=M.pool(Math.min(M.WORKERS,tiny.length||1),__filename), bad=(await Promise.all(tiny.map(t=>P.run('small',t)))).find(r=>r.error); P.close();
+  const b=await launch; if (bad) { await b.close(); throw new Error(bad.error); }
   try {
     await Promise.all(jobs.map(async({name,rows,lossy,refs})=>{
       const html=path.join(out,name+'.html'), p=await b.newPage({viewport:{width:width(rows),height:900},deviceScaleFactor:1});
@@ -102,7 +117,8 @@ async function run(out) {
         await p.goto(pathToFileURL(path.resolve(html)).href,{waitUntil:'load'});
         await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))));
         const box=await p.evaluate(()=>({x:0,y:0,width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,scale:1}));
-        const cdp=await p.context().newCDPSession(p), shot=await cdp.send('Page.captureScreenshot',{format:lossy ? 'webp' : 'png',...lossy ? {quality:90} : {},clip:box,captureBeyondViewport:true});
+        await p.setViewportSize({width:box.width,height:box.height});      // drawn once: a picture beyond the window is drawn again for it
+        const cdp=await p.context().newCDPSession(p), shot=await cdp.send('Page.captureScreenshot',{format:lossy ? 'webp' : 'png',...lossy ? {quality:90} : {},optimizeForSpeed:true,clip:box,captureBeyondViewport:true});
         const file=path.join(out,name+(lossy ? '.webp' : '.png')); fs.writeFileSync(file,Buffer.from(shot.data,'base64')); let last=file;
         if (!lossy) { const w=file.replace(/png$/,'webp'); if (spawnSync('cwebp',['-quiet','-lossless','-exact','-z','2',file,'-o',w]).status===0) { fs.rmSync(file); last=w; } }
         made.push({file:last,w:box.width,h:box.height,bytes:fs.statSync(last).size,...lossy ? {} : {crops:(await p.$$eval('.crop',l=>l.map(e=>{ const r=e.getBoundingClientRect(); return [r.x,r.y]; }))).map((at,i)=>({at,...rows.flatMap(r=>r.cells)[i].crop}))}});
@@ -112,7 +128,10 @@ async function run(out) {
   made.seconds=(performance.now()-t0)/1000; return made.sort((a,b)=>a.file<b.file ? -1 : 1), made;
 }
 module.exports={run};
-if (require.main===module) {
+if (require.main===module && isMainThread) {
+  const wait=process.argv[3]==='--wait', early=wait ? browser() : null; early?.catch(()=>{});
   if (!process.argv[2]) { console.error('usage: node sheet.js OUT'); process.exit(2); }
-  run(process.argv[2]).then(m=>{ for (const s of m) console.log(`${s.file}  ${s.w}x${s.h}  ${(s.bytes/1e6).toFixed(2)} MB`); console.log(`sheets in ${(m.seconds||0).toFixed(1)} s`); }).catch(e=>{ console.error('sheet.js:',e.message); process.exit(1); });
+  // Nothing to do after all, or run.js is gone: stdin ends without a line.
+  const go=!wait ? Promise.resolve(true) : new Promise(r=>{ process.stdin.once('data',()=>r(true)); process.stdin.once('end',()=>r(false)); });
+  go.then(async yes=>{ if (!yes) { await (await early).close(); process.exit(0); } return run(process.argv[2],early); }).then(m=>{ for (const s of m) console.log(`${s.file}  ${s.w}x${s.h}  ${(s.bytes/1e6).toFixed(2)} MB`); console.log(`sheets in ${(m.seconds||0).toFixed(1)} s`); return early?.then(b=>b.close()).catch(()=>{}); }).then(()=>process.exit(0)).catch(e=>{ console.error('sheet.js:',e.message); process.exit(1); });
 }

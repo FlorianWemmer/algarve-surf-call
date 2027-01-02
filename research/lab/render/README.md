@@ -15,7 +15,11 @@ warm, and a close frame of the breaking wave (1280x720, six drawn frames) takes 
 | `scene.js` | one picture of a served page (the harness); `run.js` calls it, it also runs alone |
 | `slots.js` | slots shared by all runs on a machine: browsers, translations, one process per build checkout |
 | `font.js` | the page's web font, the same in every picture |
-| `translate.py`, `../gpu/collect.py` | the branch's own `wgsl.py` without its fixed waits |
+| `translate.py`, `../gpu/collect.py` | the branch's own `wgsl.py` without its fixed waits. Only the text of GLSL edited: put together from the last walk, no browser, 1 to 5 s plus slangc for the changed stages |
+| `film.js` | measures a film's frames in the page while it runs and packs the ones that stay; `metrics.js` takes its sums |
+| `checkout.js` | a new checkout as an APFS clone of its neighbour: a few MB instead of 64 to 90 |
+| `../farm/farm.py` | the Mac's queue. `farm.py submit jobs.json --wait` starts a file on that machine within a second |
+| `../farm/quick_*.js`, `wave_all.js` | the same checks as the branch's own, side by side and without repeating what has not changed |
 | `forecast_cache.py` | the forecast of a page build, calculated once for all commits with the same engine, data and taste |
 | `chrome.js` | which Chrome, its flags for SwiftShader or the card, the warm shader cache, `--probe` |
 | `patches.js` | rewrites of the served page in flight, never of tracked files: `AT` (frozen wave clock) and `HIDE` |

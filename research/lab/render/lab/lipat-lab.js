@@ -10,6 +10,14 @@ function shown(body){
   for (const [,list] of body.matchAll(/^import \{([^}]*)\} from/gm)) for (const n of list.split(',')) if (n.trim()) names.add(n.trim().split(/\s+as\s+/).pop());
   return body+`\n;for (const [name,get] of Object.entries({${[...names].map(n=>`${n}:()=>${n}`).join(',')}})) if (!(name in globalThis)) Object.defineProperty(globalThis,name,{configurable:true,get});\n`;
 }
+// Since 2 Jan 2027 the page's renderer collects its passes and sends them only after the running task. The lab and the wave check
+// draw and copy a texture out in the same task: the copy came first and held the picture before (the side view's masks were one
+// part off, the wave check one step late). So what was drawn is sent before any copy is asked for. Not in the
+// renderer's own recording: its read() copies there, and that one is still open.
+const FIRST=`
+;{ const E=globalThis.GPUCommandEncoder?.prototype, copy=E?.copyTextureToBuffer;
+   if (copy && !copy.sends) { E.copyTextureToBuffer=function(...a) { const r=window.__lab?.renderer; if (r?.flush && r.recording?.()!==this) r.flush(); return copy.apply(this,a); }; E.copyTextureToBuffer.sends=true; } }
+`;
 module.exports=function lipAtLab(body){
   const hook='function bestWave() {', reveal='uniforms.clock.value=opens-(moving ? .5 : 0);';
   // The clock's tick, with or without the film's pace (main since 1 Jan 2027 multiplies by cinema.pace), as patches.js.
@@ -17,7 +25,8 @@ module.exports=function lipAtLab(body){
     'if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);'];
   const tick=ticks.find(k=>body.split(k).length===2) ?? ticks[0];
   for (const k of [hook,reveal,tick]) if (body.split(k).length!==2) throw new Error('lipAtLab: hook not unique, ocean.js changed: '+k.slice(0,40));
-  return shown(body).replace(hook,hook+`
+  // In a page of one script the code sits inside <script>: there it goes in front of the hook's function.
+  return (/^export \{/m.test(body) ? shown(body)+FIRST : body.replace(hook,FIRST+hook)).replace(hook,hook+`
     if (window.__lipAt!=null) {
       const u=uniforms, P=2*Math.PI/u.omega.value, plan=u.setPlan.value, H=u.setHeights.value;
       let n=0, top=1;

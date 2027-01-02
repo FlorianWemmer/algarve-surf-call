@@ -66,7 +66,7 @@
 //   and frames; they have no absolute threshold. 8-bit pictures change in steps of about 0.4 L* (more in the dark).
 const fs=require('fs'), path=require('path'), os=require('os'), crypto=require('crypto'), {execFileSync}=require('child_process');
 const W=require('worker_threads'), PNG=require('./png.js');
-const WORKERS=Math.min(8,os.cpus().length);      // more only cost time to start, and the renders run beside them
+const WORKERS=Math.max(1,+process.env.WORKERS||Math.min(8,os.cpus().length));      // more only cost time to start; run.js gives fewer, for it is not alone
 const EDGE=5, SEEN=2.3, MASK=5, MOVES=2, BINS=100;     // BINS per unit of L* or Delta E
 
 // ---------- colour ----------
@@ -254,16 +254,25 @@ function bases(list,other) {
   const of=p=>{ const b=!other && p.against ? list.find(x=>x.out===p.against) : first.get(p.view); return b && b!==p && b.ok && b.file ? b : null; };
   return list.map(p=>{ const b=of(p), been=new Set([p]); for (let x=b;x;x=other ? null : of(x)) { if (been.has(x)) return null; been.add(x); } return b; });   // no going round in circles
 }
+// Frames per part of a film of n frames. film.js, which sums while the film runs, uses the same parts.
+const filmPart=n=>Math.max(4,Math.ceil((n-1)/12));
+function summed(dir) {
+  let s; try { s=JSON.parse(fs.readFileSync(path.join(dir,'sums.json'),'utf8')); } catch(_) { return null; } if (s.error) return s;
+  const b=fs.readFileSync(path.join(dir,'sums.f32')), n=s.w*s.h; if (b.length!==16*n) return {error:'sums.f32 is cut off'};
+  const all=new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length)); ['first','second','lo','hi'].forEach((k,i)=>{ s[k]=all.subarray(i*n,(i+1)*n); }); return s;
+}
 async function film(P,dir,boxes,frames,before) {
-  const files=fs.existsSync(dir) ? fs.readdirSync(dir).filter(f=>/^\d+\.png$/.test(f)).sort().map(f=>path.join(dir,f)) : [], n=files.length;
+  const files=fs.existsSync(dir) ? fs.readdirSync(dir).filter(f=>/^\d+\.(png|webp)$/.test(f)).sort().map(f=>path.join(dir,f)) : [], sums=summed(dir), n=sums?.frames||files.length;
+  if (sums?.error) return {error:sums.error};
   // run.js keeps every tenth frame only, after the film was measured: those numbers stay.
   if (frames && n!==frames) return before?.frames===frames ? before : {error:`${n} of ${frames} frames in ${path.basename(dir)}`};
   if (n<3) return {error:`${n} frames in ${path.basename(dir)}: a film needs 3`};
-  const size=Math.max(4,Math.ceil((n-1)/12)), cuts=[]; for (let f=1;f<n;f+=size) cuts.push([f,Math.min(n,f+size)]);
+  const size=filmPart(n), cuts=[]; if (!sums) for (let f=1;f<n;f+=size) cuts.push([f,Math.min(n,f+size)]);
   const has=k=>fs.existsSync(path.join(dir,k+'.png')), masks=['no-water','no-surf'].filter(has);
   const [hidden,last,...parts]=await Promise.all([Promise.all(masks.map(k=>P.run('picture',{file:path.join(dir,k+'.png'),bare:true,keep:true}))),
-    P.run('picture',{file:files[n-1],bare:true,keep:true}),...cuts.map(([from,to])=>P.run('film',{files,from,to}))]);
+    P.run('picture',{file:files[files.length-1],bare:true,keep:true}),...cuts.map(([from,to])=>P.run('film',{files,from,to}))]);
   const bad=[...hidden,last,...parts].find(p=>p.error); if (bad) return {error:bad.error};
+  if (sums) parts.push(sums);
   const {w,h,first,second,lo,hi}=parts[0], px=w*h;
   for (const p of parts.slice(1)) { if (p.w!==w || p.h!==h) return {error:'the page changed the size of its canvas during the film'};
     for (let i=0;i<px;i++) { first[i]+=p.first[i]; second[i]+=p.second[i]; if (p.lo[i]<lo[i]) lo[i]=p.lo[i]; if (p.hi[i]>hi[i]) hi[i]=p.hi[i]; } }
@@ -313,7 +322,7 @@ function table({pictures}) {
   const wide=rows[0].map((_,i)=>Math.max(...rows.filter(r=>r.length>2).map(r=>(r[i]||'').length)));
   return rows.map(r=>r.map((x,i)=>r.length<3 ? x : i ? x.padStart(wide[i]) : x.padEnd(wide[0])).join('  ').trimEnd()).join('\n');
 }
-module.exports={run,serve,WORKERS,pictures,bases,table,read,pixelHash,lab,lightness,measure,compare,film,pool};
+module.exports={run,serve,WORKERS,pictures,bases,table,read,pixelHash,lab,lightness,measure,compare,film,filmPart,lightnessTables:[F,Float64Array.from(YR),Float64Array.from(YG),Float64Array.from(YB)],pool};
 
 if (require.main===module && W.isMainThread) {
   const a=process.argv.slice(2), opt=k=>{ const i=a.indexOf(k); return i<0 ? null : a.splice(i,2)[1]; }, flag=k=>{ const i=a.indexOf(k); return i>=0 && !!a.splice(i,1); };

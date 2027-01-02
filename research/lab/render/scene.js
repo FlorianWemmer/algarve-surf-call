@@ -92,8 +92,8 @@ async function picture(ctx,o,warm) {
  // A film needs the same two hooks for its last two frames. A build without them gives a film without those.
  let masks=!!o.film, patched=!(o.at!=null || o.hide || o.film);
  if (o.film) { await p.addInitScript('window.__hideParts='+P.HIDE_IN_PAGE);
-   const dir=out.replace(/\.png$/,'')+'.film'; fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true});
-   await p.exposeFunction('__frame',(name,png)=>fs.writeFileSync(path.join(dir,name+'.png'),Buffer.from(png.slice(png.indexOf(',')+1),'base64'))); }
+   const dir=out.replace(/\.png$/,'')+'.film';
+   await require('./film.js').into(p,dir,o.film); }
  if (at!=null || hide || o.film) {
    if (at!=null) await p.addInitScript(v=>{window.__lipAt=v},at);
    // The scene's code is part of index.html, or since 2 Jan 2027 a file of its own.
@@ -266,31 +266,33 @@ function OFFSCREEN() {
   window.requestAnimationFrame=cb=>{ list.push([++id,cb]); if (!armed && !frozen) { armed=true; (opt.film ? gate.then(()=>busy) : gate).then(()=>window.__settled?.()).then(()=>raf(run)); } return id; };
   window.cancelAnimationFrame=i=>{ dead.add(i); };
   // Copy the canvas now: commands already submitted are in it, later ones are not.
-  async function grab(more) {
+  async function grab(more,name) {
     const o=cfg.get(ctx), t=ctx.__tex, d=o.device, w=t.width, h=t.height, bpr=Math.ceil(w*4/256)*256;
     const buf=d.createBuffer({size:bpr*h,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
     const e=d.createCommandEncoder(); e.copyTextureToBuffer({texture:t},{buffer:buf,bytesPerRow:bpr},[w,h]); d.queue.submit([e.finish()]);
     const ms=window.__lastFrameGpu?.()??-1;
     frozen=!more;
     await buf.mapAsync(GPUMapMode.READ);
-    const src=new Uint8Array(buf.getMappedRange()), px=new Uint8ClampedArray(w*h*4), bgra=o.format.startsWith('bgra');
+    const src=new Uint8Array(buf.getMappedRange()), bgra=o.format.startsWith('bgra');
+    if (name) { await window.__film.take(name,src,w,h,bpr,bgra); if (name!=='000') { buf.unmap(); buf.destroy(); return null; } }
+    const px=new Uint8ClampedArray(w*h*4);
     for (let y=0;y<h;y++) for (let x=0;x<w;x++) { const s=y*bpr+x*4, q=(y*w+x)*4; px[q]=src[s+(bgra?2:0)]; px[q+1]=src[s+1]; px[q+2]=src[s+(bgra?0:2)]; px[q+3]=255; }
     buf.unmap(); buf.destroy();
     const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').putImageData(new ImageData(px,w,h),0,0);
     const shot={png:c.toDataURL('image/png'),ms:await ms,width:w,height:h}; if (!opt.film) window.__taken=shot; return shot;
   }
-  // The picture, then the film: one frame after every frame that drew. The next waits until this one is on disk.
+  // The picture, then the film: one frame after every frame that drew. The next waits until film.js has measured this one.
   function film() {
     const {frames,step}=opt.film, last=frames+(window.__masks ? 2 : 0), at=[], cuts=[]; let k=0, first=null;
     const sharp=()=>{ const before=window.__kitBefore; window.__kitBefore=()=>{ const v=window.__kit?.veil; if (v?.left>0) { v.left=0; cuts.push(k); } before?.(); }; };
     const next=()=>{
       const i=k++, name=i<frames ? String(i).padStart(3,'0') : i===frames ? 'no-surf' : 'no-water', end=k===last;
       if (i<frames) at.push(window.__clock ? window.__clock.now : performance.now());
-      busy=grab(!end).then(s=>{ if (!i) first=s; return window.__frame(name,s.png); });
+      busy=grab(!end,name).then(s=>{ if (!i) first=s; });
       // For the frames from here on: what this one drew is already on its way to the graphics card.
       if (!i) { opt.step=step; window.__lipAt=null; sharp(); }
       if (k>=frames && !end) { window.__lipAt=0; window.__hideParts((opt.hide ? opt.hide+',' : '')+(k===frames ? 'lip,heap,spray' : 'lip,heap,spray,sea')); sharp(); }
-      if (end) { window.__frameDrawn=null; busy.then(()=>{ const d=at.slice(1).map((t,i)=>t-at[i]); window.__filmed={step_min:+Math.min(...d).toFixed(2),step_max:+Math.max(...d).toFixed(2),cuts}; window.__taken=first; }); }
+      if (end) { window.__frameDrawn=null; busy.then(()=>window.__film.end()).then(()=>{ const d=at.slice(1).map((t,i)=>t-at[i]); window.__filmed={step_min:+Math.min(...d).toFixed(2),step_max:+Math.max(...d).toFixed(2),cuts}; window.__taken=first; }); }
     };
     window.__frameDrawn=()=>queueMicrotask(next); next();
   }

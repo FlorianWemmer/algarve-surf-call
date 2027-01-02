@@ -147,7 +147,7 @@ class Worker:
         import hashlib; (self.tools / ".kit-npm").write_text(hashlib.sha1(b"{}\n").hexdigest()[:12])
         (self.tools / "sources.json").write_text(json.dumps(bed.sources))
         self.env = {**os.environ, **ME, "FARM_TOOLS": str(self.tools), "FARM_CLONE": str(self.clone), "FARM_KIT": str(self.kit), "FARM_WORK": str(self.work), "WORKER": name, "KIND": "metal",
-                    "EVENTS": str(bed.events), "POLL": ".3", "STATUS_EVERY": ".7", "BEAT": "2", "BACKOFF": ".3", "MIN_GB": "0", "STOP_GB": "0", "MAINT": "0", "WATCH_EVERY": ".5", **{k: str(v) for k, v in env.items()}}
+                    "EVENTS": str(bed.events), "POLL": ".3", "STATUS_EVERY": ".7", "BEAT": "2", "BACKOFF": ".3", "MIN_GB": "0", "STOP_GB": "0", "MAINT": "0", "SPARE": "0", "WATCH_EVERY": ".5", **{k: str(v) for k, v in env.items()}}
     def cmd(self, *a): return subprocess.run([sys.executable, str(HERE / "farm.py"), *a], env=self.env, capture_output=True, text=True, timeout=40)
     def start(self, what="run"):
         o = open(self.tools / "farm.out", "a"); p = subprocess.Popen([sys.executable, str(HERE / "farm.py"), what], env=self.env, stdout=o, stderr=o, start_new_session=True); self.bed.procs.append(p); self.p = p; return p
@@ -171,6 +171,10 @@ def case_choose():
     assert ids(farm.choose([q("0001-perf", True), q("007c")], [], 4, others_first=True)) == ["0001-perf"], "but a ship candidate does not wait for sweeps"
     assert ids(farm.choose([q("007z-perf", True, 0), q("007a", False, 990)], [], 4, now=1000)) == ["007z-perf"], "patience"
     assert ids(farm.choose([q("007z-perf", True, 0), q("0009-ship", False, 990)], [], 4, now=1000)) == ["0009-ship"], "patience counts within a lane"
+    small = lambda i: {**q(i), "small": True}
+    assert ids(farm.choose([q("007a"), small("007b"), small("007c"), small("007d")], [q("x"), q("y")], 2, spare=2)) == ["007b", "007c"], "small files pass, two at most"
+    assert ids(farm.choose([small("007b")], [q("x", True)], 2, spare=2)) == [] and ids(farm.choose([q("007a", True), small("007b")], [q("x"), q("y")], 2, spare=2)) == [], "but nothing exclusive"
+    assert farm.describe("a", [{}])["small"] and not farm.describe("a", [{}] * 5)["small"] and not farm.describe("a", [{"film": {"frames": 400}}])["small"] and not farm.describe("a", {"type": "check", "build": "b"})["small"]
     # Files keep coming with early names: both kinds get through.
     wait, run, turn, seen = [q("007m-perf", True, 0), q("007n-perf", True, 0)], [], False, []
     for t in range(40):
@@ -182,6 +186,20 @@ def case_choose():
     assert farm.describe("007be-boot4-a", [{}])["exclusive"] and farm.describe("007x", [{"trace": True}])["exclusive"] and not farm.describe("007-grid", {"exclusive": False, "jobs": []})["exclusive"]
     assert farm.describe("007x", {"type": "check", "build": "origin/gpu/a"})["needs"] == ["cpu"]
     for path in ("a b.png", 'x"y', "é/ü.png", "-a"): assert farm.quoted(path)
+
+def case_submit():
+    """Submitted on this machine: it starts at once although the queue is looked at rarely, and stands on claude/gpu-jobs afterwards; --wait says how it ended."""
+    b = Bed("submit", FILES=1, SPARE=1, POLL=4); w = b.worker(); b.jobs(**{"007z": {"jobs": [{"name": f"p{i}", "sleep": 900} for i in range(9)]}}); w.start(); until("the large one runs", lambda: b.starts() == ["007z"]); time.sleep(.5)
+    d = b.dir / "mine"; d.mkdir(); f = lambda n, doc: ((d / f"{n}.json").write_text(doc if isinstance(doc, str) else json.dumps(doc)), str(d / f"{n}.json"))[1]
+    t = time.monotonic(); o = w.cmd("submit", f("0102-a", [{"name": "p"}]), "--wait"); took = time.monotonic() - t
+    assert o.returncode == 0 and "0102-a: 1/1 ok" in o.stdout and b.starts() == ["007z", "0102-a"] and not b.seen("end")[1:], (took, o.stdout, o.stderr)      # beside the large one, which still runs
+    o = w.cmd("submit", f("0102-b", [{"name": "p", "bad": 1}]), f("0102-c", [{"name": "p"}]), "--wait"); assert o.returncode == 1 and "0102-b: FAILED" in o.stdout and "0102-c: 1/1 ok" in o.stdout, o.stdout
+    for name, doc, why in (("0102-a", [{}], "used already"), ("007z", [{}], "used already"), ("0102-d", "{no json", "Expecting"), ("0102-e", {"x": 1}, "not a job file"), ("0102 f", [{}], "letters, digits")):
+        o = w.cmd("submit", f(name, doc)); assert o.returncode == 2 and why in o.stdout, (name, o.stdout, o.stderr)
+    until("all on the branch", lambda: {f"jobs/0102-{x}.json" for x in "abc"} <= set(b.files(farm.QUEUE))); assert "FARM.md" in b.files(farm.QUEUE) and "jobs/007z.json" in b.files(farm.QUEUE)
+    until("the inbox is empty", lambda: not list((w.tools / "farm/inbox").glob("*.json"))); b.jobs(**{"0102-g": 1}); until("up", lambda: b.up("0102-a", "0102-b", "0102-c", "0102-g", "007z")); b.complete("0102-a", "0102-c", "0102-g", "007z")
+    assert sorted(b.starts()) == ["007z", "0102-a", "0102-b", "0102-c", "0102-g"], b.starts()
+    w.term(); o = w.cmd("submit", f("0102-h", [{"name": "p"}])); assert o.returncode == 0 and "not running" in o.stdout; w.start(); until("it waited", lambda: b.up("0102-h")); assert w.cmd("wait", "0102-h").returncode == 0
 
 def case_order():
     """Name order, two at once, results in parts with the numbers first, ship candidates up first, the status branch."""
@@ -347,14 +365,18 @@ def case_form():
 
 def case_room():
     """Cleaning: with room on the disk nothing younger than two days goes; without, the longest unused first, none of the last 6 hours."""
+    def aged(d, h):
+        t = time.time() - h * 3600
+        for f in (Path(d) / ".git", git(d, "rev-parse", "--path-format=absolute", "--git-path", "index")): os.utime(f, (t, t))
+        return farm.stamp(t)
     b = Bed("room", CLEAN=1, CLEAN_EVERY=0, ROOM_GB=0); w = b.worker(); b.jobs(**{"007a": 1}); w.start(); until("up", lambda: b.up("007a")); w.term(); note, hours = {}, {"new": 1, "day": 24, "seven": 7}
     for n, h in hours.items():
-        d = w.work / "wt" / n; git(w.clone, "worktree", "add", "-q", "--detach", str(d), "origin/main"); t = time.time() - h * 3600; os.utime(git(d, "rev-parse", "--path-format=absolute", "--git-path", "index"), (t, t)); note[str(d)] = farm.stamp(t)
+        d = w.work / "wt" / n; git(w.clone, "worktree", "add", "-q", "--detach", str(d), "origin/main"); note[str(d)] = aged(d, h)
     (w.tools / "farm/worktrees.json").write_text(json.dumps(note)); here = lambda: {n for n in hours if (w.work / "wt" / n).exists()}
     w.start(); time.sleep(2); assert here() == set(hours), here(); (w.tools / "ROOM_GB").write_text("1000000"); until("the old ones go", lambda: here() == {"new"}); time.sleep(.6)
     # too full to start a file: the cleaning goes on all the same
-    d = w.work / "wt/late"; hours["late"] = 9; git(w.clone, "worktree", "add", "-q", "--detach", str(d), "origin/main"); t = time.time() - 9 * 3600; os.utime(git(d, "rev-parse", "--path-format=absolute", "--git-path", "index"), (t, t))
-    (w.tools / "MIN_GB").write_text("1000000"); until("on hold", lambda: "on hold, disk" in w.log()); f = w.tools / "farm/worktrees.json"; f.write_text(json.dumps({**json.loads(f.read_text()), str(d): farm.stamp(t)})); until("late goes", lambda: here() == {"new"})
+    d = w.work / "wt/late"; hours["late"] = 9; git(w.clone, "worktree", "add", "-q", "--detach", str(d), "origin/main"); t = aged(d, 9)
+    (w.tools / "MIN_GB").write_text("1000000"); until("on hold", lambda: "on hold, disk" in w.log()); f = w.tools / "farm/worktrees.json"; f.write_text(json.dumps({**json.loads(f.read_text()), str(d): t})); until("late goes", lambda: here() == {"new"})
     assert here() == {"new"} and [re.search(r"wt/(\w+): ", l)[1] for l in w.log().splitlines() if "cleaned " in l] == ["day", "seven", "late"], w.log()[-600:]
 
 def case_uporder():
@@ -436,8 +458,64 @@ def case_switch():
     (s1, e1), (s2, e2) = sorted((s, e) for _, s, e in b.spans()); assert s2 >= e1, "a kit without slots: one at a time"; assert len(b.done()) == 32 and not b.state("done/000-old.json").get("at")
     until("idle", lambda: not b.state().get("running")); w.term(); a = w.work / "out/007a"; u = w.tools / "farm/uploaded.json"; d = json.loads(u.read_text()); d["007a"]["at"] = "2026-01-01T00:00:00Z"; u.write_text(json.dumps(d)); os.utime(a, (1, 1))
     wt = w.work / "wt/gone"; git(w.clone, "worktree", "add", "-q", "--detach", str(wt), "origin/main"); fresh = w.work / "wt/fresh"; git(w.clone, "worktree", "add", "-q", "--detach", str(fresh), "origin/main")
-    os.utime(git(wt, "rev-parse", "--path-format=absolute", "--git-path", "index"), (1, 1)); (w.tools / "farm/worktrees.json").write_text(json.dumps({str(wt): "2026-01-01T00:00:00Z", str(fresh): "2026-01-01T00:00:00Z", str(w.work / "out/mine"): "2026-01-01T00:00:00Z"}))
+    os.utime(git(wt, "rev-parse", "--path-format=absolute", "--git-path", "index"), (1, 1)); os.utime(wt / ".git", (1, 1)); (w.tools / "farm/worktrees.json").write_text(json.dumps({str(wt): "2026-01-01T00:00:00Z", str(fresh): "2026-01-01T00:00:00Z", str(w.work / "out/mine"): "2026-01-01T00:00:00Z"}))
     w.start(); until("cleaned", lambda: not a.exists() and not wt.exists()); time.sleep(.5); assert (o / "x").exists() and fresh.exists() and (w.work / "out/007b").exists() and w.log().count("cleaned ") == 2, [l for l in w.log().splitlines() if "cleaned" in l]
+
+def case_wave():
+    """The wave check's cases side by side: same files, lines and exit codes; a case that fails beside others counts only when it fails alone too."""
+    d = BASE / "wave"; shutil.rmtree(d, ignore_errors=True); [(d / x).mkdir(parents=True) for x in ("tools", "co/web", "kit/lab")]; (d / "co/web/index.html").write_text("x"); shutil.copy2(HERE.parent / "render/slots.js", d / "kit/slots.js")
+    (d / "tools/run_all.sh").write_text('CASES=${CASES:-"a:2027-01-05:9 b:2027-01-01:11 c:2027-01-01:10"}\nTN=-1,0,1\n'); (d / "kit/build_page.py").write_text("import os, sys\nsys.exit(os.path.exists('NOBUILD') and 'no such page' or 0)\n")
+    (d / "tools/wavecheck.js").write_text("""const fs=require('fs'), [out,spot,day,hour]=process.argv.slice(2), T=process.env.T, n=fs.existsSync(T+'/'+spot) ? +fs.readFileSync(T+'/'+spot,'utf8') : 0; fs.writeFileSync(T+'/'+spot,String(n+1)); fs.appendFileSync(T+'/events','+'); fs.mkdirSync(out,{recursive:true});
+setTimeout(()=>{ fs.appendFileSync(T+'/events','-'); if ((process.env.BAD||'')===spot && n<+process.env.TIMES) { console.log('3s ERROR '+process.env.WHY); process.exit(2); } fs.writeFileSync(out+'/wavecheck.json',JSON.stringify({spot,day,hour})); },400);""")
+    (d / "kit/lab/lab.js").write_text("const fs=require('fs'); fs.mkdirSync(process.argv[2],{recursive:true}); if (process.argv[3].startsWith('c')) { console.log('LAB no throwing column'); process.exit(2); } fs.writeFileSync(process.argv[2]+'/lab.json','{}');")
+    (d / "tools/analyse.py").write_text("import glob, json, os, sys\nos.environ.get('NOSUM') and sys.exit('no numbers')\njson.dump(sorted(json.load(open(f))['spot'] for f in glob.glob(sys.argv[1] + '/*/wavecheck.json')), open(sys.argv[1] + '/summary.json', 'w'))\n")
+    def go(name, **env):
+        t = d / f"t-{name}"; t.mkdir(); w = d / f"w-{name}"; e = {**{k: v for k, v in os.environ.items() if k != "CASES"}, "KIT": str(d / "kit"), "SLOTS": str(d / "slots"), "T": str(t), "LANES": "3", "GPU_SLOTS": "3", "TIMES": "9", "WHY": "x", **env}
+        r = subprocess.run(["node", HERE / "wave_all.js", d / "tools", d / "co", w], capture_output=True, text=True, env=e, timeout=60); log = (w / "run.log").read_text(); ev = (t / "events").read_text() if (t / "events").exists() else ""
+        assert not list((d / "slots").glob("*.held")) if (d / "slots").exists() else True; return r.returncode, r.stdout, log, json.loads((w / "summary.json").read_text()) if (w / "summary.json").exists() else None, ev
+    rc, out, log, s, ev = go("good"); assert rc == 0 and s == ["a", "b", "c"] and ev.startswith("+++") and all(f"{c} done" in log for c in ("a-0105-9", "b-0101-11", "c-0101-10")) and "wavecheck done" in out, (rc, out, log, s, ev)
+    rc, out, log, s, ev = go("once", BAD="b", TIMES="1"); assert rc == 0 and s == ["a", "b", "c"] and "measured again alone: good" in log and "failed (exit" not in out, (rc, out, log, s)
+    rc, out, log, s, ev = go("bad", BAD="b"); assert rc == 1 and s == ["a", "c"] and "b-0101-11: wavecheck failed (exit 2): 3s ERROR x" in out and ev.count("+") == 4, (rc, out, log, s, ev)
+    rc, out, log, s, ev = go("untranslated", BAD="a", WHY="web/gpu/shaders.json has no translation for program 12"); assert rc == 4 and s is None and "stopped: translate" in out, (rc, out, log, s)
+    rc, out, log, s, ev = go("nosum", NOSUM="1"); assert rc == 3 and "analyse failed: no numbers" in out, (rc, out)
+    (d / "co/NOBUILD").write_text(""); rc, out, log, s, ev = go("nobuild"); assert rc == 2 and "page build failed: no such page" in out and not ev, (rc, out)
+    assert subprocess.run(["node", HERE / "wave_all.js", "--knows", d / "tools"]).returncode == 1, "another run_all.sh runs as it is"; shutil.rmtree(d)
+
+def case_compile():
+    """Heavy programs side by side: a no is measured again alone; a yes with room is kept while nothing that matters has changed, a no never."""
+    d = BASE / "compile"; shutil.rmtree(d, ignore_errors=True); [(d / f"node_modules/{x}").mkdir(parents=True) for x in ("playwright", "playwright-core")]
+    for x in ("playwright", "playwright-core"): (d / f"node_modules/{x}/package.json").write_text('{"version": "1.0.0", "main": "index.js"}'); (d / f"node_modules/{x}/index.js").write_text("")
+    script = """#!/usr/bin/env node
+"use strict";
+const fs=require('fs'), wgsl=(parts,s)=>s.parts.map(i=>parts[i]).join(''), {parts,programs}=JSON.parse(fs.readFileSync(__dirname+'/shaders.json','utf8'));
+const limit=+process.env.COMPILE_MB || 375; let now=0;
+async function check(key) {
+  const {mb,flaky}=programs[key], beside=++now>1; fs.appendFileSync(__dirname+'/events',key+(beside ? '* ' : ' ')); await new Promise(r=>setTimeout(r,150)); now--; const ok=mb<=limit && !(flaky && beside);
+  console.log(`${key.padEnd(15)} ${(1.5).toFixed(1).padStart(6)} s ${String(mb).padStart(5)} MB  ${ok ? 'ok' : 'FAIL over'}`); return ok;
+}
+(async()=>{
+  const named=process.argv.slice(2), keys=named.length ? named : Object.keys(programs);
+  let failed=0;
+  for (const key of keys) if (!await check(key)) failed++;
+  console.log(failed ? `${failed} of ${keys.length} programs failed` : `All ${keys.length} programs compile within ${limit} MB`);
+  process.exit(failed ? 1 : 0);
+})();
+"""
+    chrome = d / "chrome"; chrome.write_text("#!/bin/sh\necho Chrome 1\n"); chrome.chmod(0o755); (d / "compile_check.js").write_text(script)
+    P = {k: {"mb": 200, "vertex": {"parts": [i]}, "fragment": {"parts": [0]}} for i, k in enumerate("abcd")}; parts = ["p0", "p1", "p2", "p3"]
+    def go(tool=HERE / "quick_compile.js", **env):
+        (d / "events").unlink(missing_ok=True); (d / "shaders.json").write_text(json.dumps({"parts": parts, "programs": P})); e = {**os.environ, "NODE_PATH": str(d / "node_modules"), "CHROME": str(chrome), "COMPILE_KEPT": str(d / "kept"), "COMPILE_JOBS": "4", **env}
+        r = subprocess.run(["node", *([tool] if tool else []), d / "compile_check.js"], capture_output=True, text=True, env=e, timeout=60); ev = (d / "events").read_text().split() if (d / "events").exists() else []; return r.returncode, r.stdout, sorted(x.rstrip("*") for x in ev), r.stderr
+    rc, out, ev, err = go(); assert rc == 0 and ev == list("abcd") and "All 4 programs compile within 375 MB" in out and (d / "events").read_text().count("*") == 3, (rc, out, ev, err)
+    rc, out, ev, err = go(); assert rc == 0 and ev == [] and out.count("ok, kept from") == 4, (rc, out, ev, err)
+    parts[1] = "new code"; rc, out, ev, err = go(); assert rc == 0 and ev == ["b"], (out, ev)                                    # its code
+    chrome.write_text("#!/bin/sh\necho Chrome 2\n"); assert go()[2] == list("abcd") and go()[2] == []                            # another Chrome
+    assert go(COMPILE_MB="300")[2] == list("abcd"); (d / "compile_check.js").write_text(script.replace("now=0;", "now=0; ")); assert go()[2] == list("abcd")     # the limit, the script
+    P["c"].update(mb=400, fragment={"parts": [1]}); rc, out, ev, err = go(); assert rc == 1 and ev == ["c", "c"] and out.strip().endswith("1 of 4 programs failed") and "again, alone: c" in out, (out, ev); assert go()[2] == ["c", "c"], "a no is never kept"
+    P["c"].update(mb=370); rc, out, ev, err = go(); assert rc == 0 and ev == ["c", "c"] and go()[2] == ["c", "c"], "near the limit it is measured alone, and every time"
+    P["c"].update(mb=200); P["d"].update(flaky=1, fragment={"parts": [2]}); P["a"].update(fragment={"parts": [3]}); rc, out, ev, err = go(); assert rc == 0 and "again, alone: d" in out and ev == list("acdd"), (out, ev)
+    (d / "compile_check.js").write_text(script.replace("for (const key of keys) if (!await check(key)) failed++;", "for (const k of keys) if (!await check(k)) failed++;")); rc, out, ev, err = go(); assert "as it is" in out and ev == list("abcd") and rc == 0, (out, ev, err)
+    shutil.rmtree(d)
 
 
 def run(name, f):

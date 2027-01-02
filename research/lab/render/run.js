@@ -28,7 +28,7 @@
 //      FETCH=0 never git fetch (default: fetch once when a job names a branch, or a commit that is not here; the code
 //              branches only, never claude/mac-renders with its gigabytes of pictures)
 //      SLOTS   a folder shared by all runs on this machine (slots.js): GPU_SLOTS pictures at once among them (default JOBS),
-//              TRANSLATIONS quick ones (default 2), PRIO says whose turn is first (lower first, default 5)
+//              TRANSLATIONS quick ones (default 2), AFTER_SLOTS steps after the pictures (default 2, WORKERS threads each, default 4), PRIO says whose turn is first (lower first, default 5)
 //      SHARED=0  a browser for every picture (default with GPU=1: a browser takes up to 24 of them, one after another)
 //      TRANSLATE=old  every translation with the branch's own wgsl.py alone, waits and all (4 minutes more)
 //      WRAP    a command put before every browser run, e.g. "flock /path/to/lock" on a machine shared with others
@@ -95,7 +95,7 @@ function run(cmd,args,opts,logFile,killAfter,wrap=false) {
   // A child in its own process group, so that a timeout also ends its browser. Resolves {code, out, seconds}.
   return new Promise(res=>{
     const start=Date.now(), full=[...(wrap ? WRAP : []),cmd,...args];
-    const ch=spawn(full[0],full.slice(1),{...opts,detached:true,stdio:['ignore','pipe','pipe']}); children.add(ch); ch.on('close',()=>children.delete(ch)); if (args.some(a=>/scene\.js$/.test(a)) && !opts.env?.TRACE && !opts.env?.DRAWS) behind(ch);
+    const ch=spawn(full[0],full.slice(1),{...opts,detached:true,stdio:['ignore','pipe','pipe']}); children.add(ch); ch.on('close',()=>children.delete(ch)); if (opts.behind || args.some(a=>/scene\.js$/.test(a)) && !opts.env?.TRACE && !opts.env?.DRAWS) behind(ch);
     let out='', timer=null, killed=false;
     const log=logFile ? fs.createWriteStream(logFile) : null;
     ch.stdout.on('data',d=>{ out+=d; log?.write(d); });
@@ -110,14 +110,14 @@ const memo=new Map(), once=(k,f)=>{ if (!memo.has(k)) memo.set(k,f()); return me
 async function alone(s,work) { const release=await S.take('build-'+s.tag,1,PRIO); try { return await work(); } finally { release(); } }
 function checkout(s) {
   return once('co:'+s.key,async()=>s.local ? s.dir : alone(s,()=>{
+    const D=require('./checkout.js');
+    D.touch(s.dir);                                                 // the farm removes what was not used for a while
     // Left alone when it is as the commit has it: another run may be serving it.
     const clean=()=>{ try { return git(['-C',s.dir,'rev-parse','HEAD'])===s.sha && !git(['-C',s.dir,'status','--porcelain','-uno']); } catch(_) { return false; } };
     if (fs.existsSync(path.join(s.dir,'.git'))) {
       if (!clean()) { git(['-C',s.dir,'checkout','-q','--detach','-f',s.sha]); git(['-C',s.dir,'reset','-q','--hard',s.sha]); }
     } else {
-      try { git(['-C',ROOT,'worktree','prune']); } catch(_) {}
-      fs.rmSync(s.dir,{recursive:true,force:true}); fs.mkdirSync(path.dirname(s.dir),{recursive:true});
-      git(['-C',ROOT,'worktree','add','-q','--detach',s.dir,s.sha]);
+      D.make(ROOT,s.dir,s.sha,[path.dirname(s.dir)]);               // on a Mac a clone of the last one used: 3 MB instead of 90
     }
     return s.dir;
   }));
@@ -278,7 +278,7 @@ async function render(j,s,b) {
     r=await run('node',[path.join(KIT,'scene.js'),png,j.route,j.size,j.clock],{cwd:ROOT,env:childEnv(j,base,warm)},log,limit,true);
     scene=lastJson(r.out)||{};
   }
-  const film=j.film && exists(stem+'.film') ? fs.readdirSync(stem+'.film').sort().map(f=>path.join(stem+'.film',f)) : [];
+  const film=j.film && exists(stem+'.film') ? fs.readdirSync(stem+'.film').filter(f=>/\.(png|webp)$/.test(f)).sort().map(f=>path.join(stem+'.film',f)) : [];
   const files=[png,raw,...film].filter(exists).map(f=>path.relative(OUT,f));
   if (scene.nowgsl?.length) warnings.push(`No WGSL: ${scene.nowgsl.length} message(s); translate this build (type "translate")`);
   if (C.GPU && scene.software===true) warnings.push('GPU=1 but the page got a software adapter: check GPU_ARGS / --probe');
@@ -361,16 +361,24 @@ async function after() {
 // Of a film every tenth frame stays ("keep": true: all), also of one that failed or was not measured: 600 frames are 1.2 GB,
 // and what goes up stays on the branch of pictures for good.
 function thin() {
-  let n=0; for (const r of results.jobs) if (r.type==='render' && r.film && !r.film.keep) {
-    const dir=path.join(OUT,r.out.replace(/\.png$/,'')+'.film'), drop=exists(dir) ? fs.readdirSync(dir).filter(f=>f.endsWith('.png') && !/^\d*0\.png$/.test(f)) : [];
+  let n=0; for (const r of results.jobs) if (r.type==='render' && r.film) {
+    const dir=path.join(OUT,r.out.replace(/\.png$/,'')+'.film'); for (const f of ['sums.json','sums.f32']) fs.rmSync(path.join(dir,f),{force:true}); if (r.film.keep) continue;
+    const drop=exists(dir) ? fs.readdirSync(dir).filter(f=>/\.(png|webp)$/.test(f) && !/^\d*0\.(png|webp)$/.test(f)) : [];
     for (const f of drop) { fs.rmSync(path.join(dir,f),{force:true}); n++; }
     r.files=(r.files||[]).filter(f=>exists(path.join(OUT,f)));
   }
   if (n) say(`films: every tenth frame kept, ${n} removed`);
 }
+// What comes after the pictures (numbers, sheets, packing) shares the machine: AFTER_SLOTS of these steps at once over all runs,
+// WORKERS threads each, behind everything else. On 2 Jan 2027 three runs at once took 8 cores each and the load was 200.
+const AFTER_SLOTS=Math.max(1,+(env.AFTER_SLOTS||2)), AFTER={...env,WORKERS:env.WORKERS||String(Math.max(1,Math.min(4,Math.floor(os.cpus().length/AFTER_SLOTS))))};
+async function afterwards(name,args,log,limit) {
+  const release=await S.take('after',AFTER_SLOTS,PRIO);
+  try { return await run('node',[path.join(KIT,name),...args],{cwd:ROOT,env:AFTER,behind:true},path.join(OUT,'logs',log),limit); } finally { release(); }
+}
 async function numbers() {
   const made=results.jobs.filter(r=>r.type==='render' && r.ok); if (!made.length || DRY || env.METRICS==='0') return;
-  const step=async(name,...args)=>{ const r=await run('node',[path.join(KIT,name),...args],{cwd:ROOT,env},path.join(OUT,'logs',name.replace('.js','.log')),limit);
+  const step=async(name,...args)=>{ const r=await afterwards(name,args,name.replace('.js','.log'),limit);
     say(`${name}: ${r.code===0 ? r.out.trim().split('\n').pop() : 'FAILED, see logs/'+name.replace('.js','.log')}`); results.after[name]={ok:r.code===0,seconds:r.seconds}; return r.code===0; };
   // 4800 frames of 780x1288 took 163 s on the busy Mac (1 Jan 2027); until then every run had 300.
   const limit=300+Math.ceil(made.reduce((a,r)=>a+(r.film?.frames||0),0)/4); results.after={};
@@ -402,6 +410,7 @@ async function main() {
   const jobs=load(arg), asked=JSON.parse(fs.readFileSync(arg,'utf8')), pack=asked.webp??asked.defaults?.webp??env.WEBP;
   const PACK=pack===true || pack==='1' ? 'whole' : pack && pack!=='0' ? String(pack) : null;
   if (PACK && !['whole','delta'].includes(PACK)) throw new Error('webp: true or "delta"');
+  env.PACK=PACK||'';                                               // film.js writes a film's frames in the right form at once
   fs.mkdirSync(path.join(OUT,'logs'),{recursive:true});
   fs.copyFileSync(arg,path.join(OUT,'jobs.json'));
   if (!C.threePath()) say('no local three.module.min.js (env THREE or cache/three.module.min.js): the pages load it from jsdelivr');
@@ -491,9 +500,10 @@ async function main() {
   results.finished=new Date().toISOString(); save();
   // pack renames the raw pictures in results.json; png writes what stays PNG again, smaller, under the same name.
   if (!DRY && results.jobs.some(r=>r.type==='render' && r.ok)) for (const [what,...more] of [PACK && ['pack',...PACK==='delta' ? ['--delta'] : []],env.SHRINK!=='0' && ['png']].filter(Boolean)) {
-    const r=await run('node',[path.join(KIT,'lossless.js'),what,OUT,...more],{cwd:ROOT,env},path.join(OUT,'logs',`lossless-${what}.log`),600), said=r.out.trim().split('\n')[0];
+    const r=await afterwards('lossless.js',[what,OUT,...more],`lossless-${what}.log`,1200), said=r.out.trim().split('\n')[0];
     if (r.code!==0 || !/^0 pictures/.test(said)) say(`lossless.js: ${r.code===0 ? said : 'FAILED, the PNGs stay, see logs/lossless-'+what+'.log'}`); }
   for (const s of builds.values()) s.server?.close();
+  const swept=DRY ? [] : C.sweep(CACHE); if (swept.length) say(`cleaned: ${swept.length} old profiles and warm caches`);
   const bad=results.jobs.filter(r=>!r.ok);
   say(`${results.jobs.length-bad.length} of ${results.jobs.length} ok in ${((Date.now()-t0)/1000).toFixed(0)} s: ${path.join(OUT,'results.json')}`);
   process.exit(bad.length ? 1 : 0);

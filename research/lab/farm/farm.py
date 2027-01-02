@@ -14,6 +14,10 @@ New: claude/farm-state (written only by the farm):
   farm.py             the loop (one per machine; a second one says so and ends)
   farm.py watch       keeps the loop alive: starts it when it is gone, unless the file PAUSE exists
   farm.py status      is it alive, and the last STATUS.md
+  farm.py submit FILE [--wait]   from this machine: starts within a second, without the way over GitHub. The farm puts the file on
+                      claude/gpu-jobs itself, for everybody to see. --wait returns when it is done: 0 good, 1 not; says where the
+                      pictures are. Several files at once are fine; the id is the file's name
+  farm.py wait ID     the same for a file that is queued already
   farm.py requeue ID  run this file again
   farm.py post ID     commit the translations and publish an out folder that already ran (no browser)
   farm.py stop        PAUSE, let the running files finish and their pictures go up, then end the loop
@@ -42,10 +46,12 @@ translations, run.js, shaders onto their branches, commit, done. run.js takes br
 
 Settings: a file of that name in ~/surf-gpu-tools (read again every time), else the environment, else the default:
   FILES 4      job files at once                      JOBS 6       pictures at once per file (run.js)
+  SPARE 2      small files (up to 4 pictures, no long film) that may run beyond FILES: they never wait behind large ones
   GPU_SLOTS    browsers on the card, all files together (JOBS)     CPU_SLOTS  the same for work without it (cores)
   MIN_GB 20    free disk below which nothing starts   STOP_GB 8    below this, running files stop and run again later
-  CLEAN 0      1: remove the farm's own checkouts unused for 2 days, and out/<id> a day after it is on the remote
-  ROOM_GB 100  with CLEAN: when less is free, checkouts go sooner, the longest unused first, none used in the last 6 hours
+  CLEAN 0      1: remove checkouts unused for 2 days, and out/<id> a day after it is on the remote, also while files run
+  BUDGET_GB 40 with CLEAN: what the farm may keep in all (checkouts, out/, shader caches, git). Above that, and with less than
+  ROOM_GB 100  free, they go sooner, the longest unused first, but nothing used or sent up in the last 6 hours
   MAINT 1      merge git's packs when idle, once a day at most (0: never)
   MAX_UP 2000  MB one job may send; above that only every tenth frame of its films goes up, and LEFT_OUT.txt says so
   WEBP 1       raw pictures go up as lossless WebP, 42 % of the PNG (0: PNG). A job file decides for itself with "webp": false,
@@ -54,7 +60,7 @@ Environment only: FARM_TOOLS, FARM_CLONE, FARM_KIT, FARM_WORK (folders), KIND (m
 times below. A second machine: clone with --filter=blob:none, so that it does not get the other machines' pictures.
 Never main, never a force push, never a branch deleted. Tests: farm_test.py.
 """
-import ast, faulthandler, fcntl, hashlib, json, os, random, re, shutil, signal, socket, subprocess, sys, threading, time, traceback, uuid
+import ast, ctypes, faulthandler, fcntl, hashlib, json, os, random, re, shutil, signal, socket, struct, subprocess, sys, threading, time, traceback, uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -66,9 +72,9 @@ C = Path(ENV.get("FARM_CLONE", Path.home() / "surf-gpu"))                # the c
 K = Path(ENV.get("FARM_KIT", Path.home() / "surf-gpu-kit"))              # worktree of the kit's branch
 W = Path(ENV.get("FARM_WORK", Path.home() / "surf-gpu-work"))
 R, OUTS, WT, S = K / "research/lab/render", W / "out", W / "wt", T / "farm"   # S: the farm's own notes
-DONE, LOG = T / "done.txt", T / "farm.log"
+DONE, LOG, INBOX = T / "done.txt", T / "farm.log", S / "inbox"
 QUEUE, STATE, RENDERS, KITS = "claude/gpu-jobs", "claude/farm-state", "claude/mac-renders", "claude/loving-allen-ogemzt"
-DEFAULTS = {"FILES": 4, "JOBS": 6, "GPU_SLOTS": 0, "CPU_SLOTS": 0, "MIN_GB": 20, "STOP_GB": 8, "CLEAN": 0, "MAINT": 1, "WEBP": 1, "ROOM_GB": 100, "MAX_UP": 2000}
+DEFAULTS = {"FILES": 4, "SPARE": 2, "JOBS": 6, "GPU_SLOTS": 0, "CPU_SLOTS": 0, "MIN_GB": 20, "STOP_GB": 8, "CLEAN": 0, "MAINT": 1, "WEBP": 1, "ROOM_GB": 100, "BUDGET_GB": 40, "MAX_UP": 2000}
 POLL = float(ENV.get("POLL", 5))                       # s between two looks at the queue
 STATUS_EVERY = float(ENV.get("STATUS_EVERY", 30))      # s between two STATUS.md, at least
 BEAT = float(ENV.get("BEAT", 120))                     # s between two signs of life while files run (idle: 2.5 times that)
@@ -78,6 +84,7 @@ PATIENCE = float(ENV.get("PATIENCE", 900))             # s after which a waiting
 FILE_LIMIT = float(ENV.get("FILE_LIMIT", 14400))       # s for one run.js or wave check
 CHUNK = int(ENV.get("CHUNK", 8_000_000))               # bytes per pushed part
 AIM, PUSH_MAX = float(ENV.get("AIM", 12)), int(ENV.get("PUSH_MAX", 64_000_000))     # s and bytes: how long one push should take, and how large it may get
+UP_GB = float(ENV.get("UP_GB", 1))                     # how large the repository of the pictures may get before it is made again
 LARGE = 60                                             # pictures from which a file is called large in the status
 CO = "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 MARK = "--in-place-of=farm.sh"   # in our command line: the old farm.sh and watchdog.sh look for "farm.sh" there and leave us alone
@@ -204,9 +211,23 @@ def lock(name):
     """One lock per name, inside this process: only one farm runs per machine, so no lock files."""
     with locks_mu: return locks.setdefault(name, threading.RLock())
 
+UP = S / "up.git"                                      # only for what goes up, see Uploads.renew()
+here = threading.local()
+def repo(): return getattr(here, "repo", C)
+def genv(): return GIT_ENV if repo() == C else {**GIT_ENV, "GIT_NO_LAZY_FETCH": "1"}       # there, a picture that only the remote has is never fetched by the way
+class inside:
+    """with inside(UP): git(), commits(), fetch() and push() of this thread work in that repository."""
+    def __init__(self, where): self.where = where
+    def __enter__(self): self.before = repo(); here.repo = self.where
+    def __exit__(self, *_): here.repo = self.before
+def pictures(f):
+    def run(*a, **k):
+        with inside(UP): return f(*a, **k)
+    return run
+
 def git(*a, cwd=None, input=None, timeout=300, check=True, cancel=None):
     for i in range(6):                                 # another git in the same clone holds a lock for a moment
-        code, o, e = call([*GIT, "-C", cwd or C, *a], env=GIT_ENV, input=input, timeout=timeout, cancel=cancel)
+        code, o, e = call([*GIT, "-C", cwd or repo(), *a], env=genv(), input=input, timeout=timeout, cancel=cancel)
         err = e.decode(errors="replace").strip()
         if code == 0 or not BUSY.search(err) or a[0] == "push": break
         time.sleep(.2 * 2**i)
@@ -223,15 +244,15 @@ def show(what):
 
 def ancestor(a, b): return git("merge-base", "--is-ancestor", a, b, check=False) is not None
 
-def fetch(*branches, timeout=600, cancel=None):
+def fetch(*branches, timeout=600, cancel=None, depth=0):
     """Always by name. Returns the branches the remote does not have; raises Net."""
     left, missing, tries = sorted(set(branches)), [], 0
     while left:
         held = [lock("ref:" + b) for b in left]
         for l in held: l.acquire()
         try:
-            code, _, e = call([*GIT, "-C", C, "fetch", "-q", "--no-tags", "--no-write-fetch-head", "origin",
-                               *(f"+refs/heads/{b}:refs/remotes/origin/{b}" for b in left)], env=GIT_ENV, timeout=timeout, cancel=cancel)
+            code, _, e = call([*GIT, "-C", repo(), "fetch", "-q", "--no-tags", "--no-write-fetch-head", *([f"--depth={depth}"] if depth else []), "origin",
+                               *(f"+refs/heads/{b}:refs/remotes/origin/{b}" for b in left)], env=genv(), timeout=timeout, cancel=cancel)
         finally:
             for l in held: l.release()
         if code == 0: break
@@ -243,8 +264,8 @@ def fetch(*branches, timeout=600, cancel=None):
 
 def push(commit, branch, timeout=120, cancel=None):
     """True, or False when the branch has moved meanwhile; raises Net. Never forced."""
-    if branch not in (STATE, RENDERS) and not GPU_BRANCH.fullmatch(branch): raise ValueError(f"the farm never pushes to {branch}")
-    code, _, e = call([*GIT, "-C", C, "push", "-q", "origin", f"{commit}:refs/heads/{branch}"], env=GIT_ENV, timeout=timeout, cancel=cancel)
+    if branch not in (STATE, RENDERS, QUEUE) and not GPU_BRANCH.fullmatch(branch): raise ValueError(f"the farm never pushes to {branch}")
+    code, _, e = call([*GIT, "-C", repo(), "push", "-q", "--no-thin", "origin", f"{commit}:refs/heads/{branch}"], env=genv(), timeout=timeout, cancel=cancel)
     err = e.decode(errors="replace").strip()
     if code == 0: return True
     if MOVED.search(err): return False
@@ -259,7 +280,7 @@ def commits(todo):
     """Write commits without any checkout: [(ref, parent or None, message, {path: bytes, Path, blob id or None})]. None
     removes the file or folder. Returns their ids."""
     who = git("var", "GIT_COMMITTER_IDENT").strip()
-    p = subprocess.Popen([*GIT, "-C", str(C), "fast-import", "--quiet", "--force", "--done", "--depth=0"], env=GIT_ENV, stdin=subprocess.PIPE,
+    p = subprocess.Popen([*GIT, "-C", str(repo()), "fast-import", "--quiet", "--force", "--done", "--depth=0"], env=genv(), stdin=subprocess.PIPE,
                          stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
     guard = threading.Timer(900, p.kill); guard.start()
     try:
@@ -291,6 +312,17 @@ def weigh(ids):
     """{id: bytes} of many blobs."""
     o = git("cat-file", "--batch-check=%(objectname) %(objectsize)", input="".join(f"{s}\n" for s in ids).encode()) or b""
     return {l.split()[0]: int(l.split()[1]) for l in o.decode().splitlines() if l.split()[-1].isdigit()}
+
+def disk(folder):
+    """Bytes that would come free without this folder. A file that is a clone of another (APFS) counts with what is its own."""
+    total, ask, got = 0, struct.pack("HHIIIII", 5, 0, 0, 0, 0, 0, 0x8), ctypes.create_string_buffer(64)          # getattrlist(ATTR_CMNEXT_PRIVATESIZE)
+    for at, _, names in os.walk(folder):
+        for n in names:
+            p = os.path.join(at, n)
+            try: total += struct.unpack_from("<Iq", got.raw)[1] if LIBC and not LIBC.getattrlist(os.fsencode(p), ask, got, 64, ctypes.c_ulong(0x21)) else os.lstat(p).st_blocks * 512
+            except OSError: pass
+    return total
+LIBC = ctypes.CDLL(None) if sys.platform == "darwin" else None
 
 def address():
     """This machine's address on the way out, or None without a network. Nothing is sent."""
@@ -336,7 +368,8 @@ def describe(id, raw):
     quiet = flag if flag is not None else bool(re.search(r"perf|cost|boot|grid|depth", id, re.I) or any(j.get("trace") or j.get("draws") or j.get("exclusive") for j in jobs))
     needs = (raw.get("needs") if isinstance(raw, dict) else None) or next((j["needs"] for j in jobs if j.get("needs")), None)
     if not needs: needs = "metal" if wc or any(j.get("type") != "translate" for j in jobs) else "cpu"
-    return {"id": id, "total": len(jobs), "pictures": pictures, "large": pictures > LARGE, "exclusive": bool(quiet), "needs": [str(n) for n in aslist(needs)],
+    frames = max([f.get("frames") or 0 for j in jobs if isinstance(f := j.get("film"), dict)], default=0)
+    return {"id": id, "total": len(jobs), "pictures": pictures, "large": pictures > LARGE, "exclusive": bool(quiet), "small": 0 < pictures <= 4 and frames <= 60 and not wc and not ck, "needs": [str(n) for n in aslist(needs)],
             "kind": "check" if ck and not pictures else "wavecheck" if wc and not pictures else "pictures" if pictures else "other"}
 
 CONSTS = (r"^const [^\n]*(?:\n[ \t}\])][^\n]*)*",      # digest() in research/lab/gpu/wgsl.py since 1 Jan 2027: a const counts whole, over several lines
@@ -388,11 +421,11 @@ def translations_needed(raw, checks, notes):
 
 
 # ---------- what starts next ----------
-def choose(waiting, running, files, others_first=False, now=0.0):
+def choose(waiting, running, files, others_first=False, now=0.0, spare=0):
     """The waiting files to start now. Name order; an exclusive file waits until nothing runs, and nothing that comes after it
     starts meanwhile, so it gets its turn. After an exclusive file the others of its lane (same first three characters: 000
     are ship candidates, 007 sweeps) get one round before the next exclusive one. An exclusive file that has waited PATIENCE
-    goes to the head of its lane, whatever arrives with an earlier name."""
+    goes to the head of its lane, whatever arrives with an earlier name. Small files may take `spare` places beyond `files`."""
     if not waiting or any(r["exclusive"] for r in running): return []
     lane = lambda w: w["id"][:3]
     order = sorted(waiting, key=lambda w: (lane(w), not (w["exclusive"] and now - w.get("since", now) > PATIENCE), w["id"]))
@@ -401,8 +434,9 @@ def choose(waiting, running, files, others_first=False, now=0.0):
         if w["exclusive"]:
             if others_first and any(not x["exclusive"] and lane(x) == lane(w) for x in order): continue
             return start if running or start else [w]
-        if len(running) + len(start) >= files: break
-        start.append(w)
+        n = len(running) + len(start)
+        if n >= files + spare: break
+        if n < files or w.get("small"): start.append(w)
     return start
 
 
@@ -538,7 +572,7 @@ class State:
     def pages(self, v):
         f, now = self.farm, time.time(); me = f.note(); v.put(f"workers/{f.worker}.json", me)
         workers = {n: w for n, w in v.all("workers").items() if now - when(w.get("beat")) < 7 * 86400}
-        claims, done = v.all("claims"), v.all("done"); queue = f.queue
+        claims, done = v.all("claims"), v.all("done"); queue = f.known()
         running = [dict(r, worker=n) for n, w in workers.items() if now - when(w.get("beat")) < CLAIM_TTL for r in w.get("running", [])]
         ids = {r["id"] for r in running}
         up = [dict(u, worker=n) for n, w in workers.items() for u in w.get("uploading", [])]
@@ -613,11 +647,36 @@ class Uploads:
 
     def refs(self, id): return f"refs/farm/out/{id.replace('.', '_')}/"       # a dot at some places is no valid ref
 
+    def renew(self):
+        """The repository in which results become commits: what waits, and soon the tip of claude/mac-renders without its pictures
+        (3 MB). The clone kept every picture ever sent, 28 GB by 2 Jan 2027. This one is made again when it has grown over UP_GB,
+        so they are gone with it. What waits comes along; a commit that is lost all the same is made again from out/<id>."""
+        new, old = UP.with_name("up.new.git"), UP if (UP / "HEAD").exists() else C; shutil.rmtree(new, ignore_errors=True); t = time.monotonic()
+        with lock("up"):
+            new.parent.mkdir(parents=True, exist_ok=True); subprocess.run(["git", "init", "-q", "--bare", str(new)], check=True, env=GIT_ENV, stdout=subprocess.DEVNULL)
+            keys = [l.split("\n", 1) for l in (git("config", "-z", "--get-regexp", r"^(user|http|credential|url|core\.sshcommand)\b", cwd=old, check=False) or b"").decode().split("\0") if "\n" in l]
+            for k, v in [*keys, ("remote.origin.url", git("config", "remote.origin.url", cwd=old).decode().strip()), ("remote.origin.fetch", f"+refs/heads/{RENDERS}:refs/remotes/origin/{RENDERS}"), ("remote.origin.promisor", "true"), ("remote.origin.partialclonefilter", "blob:none"), ("pack.window", "0")]: git("config", "--add", k, v, cwd=new)
+            with inside(new):
+                wait = git("for-each-ref", "--format=%(refname)", "refs/farm/out/", cwd=old).decode().split()
+                if wait: git("fetch", "-q", "--no-tags", "--no-write-fetch-head", old, "+refs/farm/out/*:refs/farm/out/*", timeout=900)
+            if old == UP: shutil.rmtree(UP)
+            new.rename(UP)
+            if old == C and wait: git("update-ref", "--stdin", input="".join(f"delete {r}\n" for r in wait).encode(), cwd=C, check=False)
+        log(f"pusher: a fresh repository for the pictures in {time.monotonic() - t:.0f} s, {len(wait)} waiting commits taken along")
+
+    def bring(self, ids):
+        """Files that are in the clone only, for commits of the old farm."""
+        pack = git("pack-objects", "--stdout", "-q", input="".join(f"{i}\n" for i in ids).encode(), cwd=C)
+        if ids: git("index-pack", "--stdin", input=pack, cwd=UP)
+
+    def grown(self): return not (UP / "HEAD").exists() or disk(UP) > UP_GB * 2**30 and not any("files" in m for m, _ in self.waiting()) and not (S / "pushing.json").exists()
+
     def order(self):
         """What goes up first: the ids in the file ORDER of this machine (~/surf-gpu-tools), then those in ORDER on claude/gpu-jobs,
         one per line, # for remarks. Anybody who queues jobs may write the second one. Everything else follows as before."""
-        tip = rev(f"origin/{QUEUE}")
-        if self.seen[0] != tip: self.seen = tip, (show(f"{tip}:ORDER") or "") if tip else ""
+        with inside(C):
+            tip = rev(f"origin/{QUEUE}")
+            if self.seen[0] != tip: self.seen = tip, (show(f"{tip}:ORDER") or "") if tip else ""
         ids = [l.split("#")[0].strip().removesuffix(".json") for l in ((read(T / "ORDER") or "") + "\n" + self.seen[1]).splitlines()]
         return {id: i for i, id in reversed(list(enumerate(i for i in ids if i)))}
 
@@ -635,12 +694,14 @@ class Uploads:
         name = lambda i: f", last part ({what})" if i == len(parts) else f", part {i} ({what})"
         text = [f"Renders: {id} on {where}{name(i) if len(parts) > 1 else f' ({what})'}\n\n{CO}\n" for i in range(1, len(parts) + 1)]
         at = stamp()
-        made = commits([(f"{self.refs(id)}{at.replace(':', '')}-{i}", None, t, {f"renders/{id}/{rel}": out / rel for rel in p}) for i, (p, t) in enumerate(zip(parts, text), 1)])
-        point("committed")
-        with self.mu:
-            ups = read_json(S / "uploaded.json", {})
-            if ups.pop(id, None): write(S / "uploaded.json", json.dumps(ups, indent=0))      # an earlier run of this file
-            write(S / "spool" / f"{id}.json", json.dumps({"id": id, "run": run, "at": at, "up": 0, "parts": made, "text": text, "what": what}))
+        if not (UP / "HEAD").exists(): self.renew()
+        with lock("up"), inside(UP):
+            made = commits([(f"{self.refs(id)}{at.replace(':', '')}-{i}", None, t, {f"renders/{id}/{rel}": out / rel for rel in p}) for i, (p, t) in enumerate(zip(parts, text), 1)])
+            point("committed")
+            with self.mu:
+                ups = read_json(S / "uploaded.json", {})
+                if ups.pop(id, None): write(S / "uploaded.json", json.dumps(ups, indent=0))      # an earlier run of this file
+                write(S / "spool" / f"{id}.json", json.dumps({"id": id, "run": run, "at": at, "up": 0, "parts": made, "text": text, "what": what}))
         return len(parts)
 
     def adopt(self):
@@ -653,6 +714,8 @@ class Uploads:
             files = {path: (head.split()[3] if head.split()[4] != "D" else None) for head, path in zip(rows[::2], rows[1::2])}
             if files and all(p.startswith("renders/") for p in files): todo.append((c, files, git("log", "-1", "--format=%B", c).decode()))
         log(f"adopting {len(todo)} commits of the old farm that were not sent")
+        if not (UP / "HEAD").exists(): self.renew()
+        self.bring({v for _, files, _ in todo for v in files.values() if v})
         for i, (c, files, text) in enumerate(todo):
             write(S / "spool" / f"0-old-{i:04d}.json", json.dumps({"id": f"0-old-{i:04d}", "at": stamp(), "up": 0, "parts": [c], "text": [text], "what": "", "files": files}))
         write(S / "adopted", old)
@@ -683,15 +746,17 @@ class Uploads:
                 if more or size >= self.room or len(picked) >= 40: return picked
         return picked
 
+    @pictures
     def one(self):
         """One push. False when there is nothing to send."""
+        if self.grown(): self.renew()
         if (S / "pushing.json").exists(): fetch(RENDERS, timeout=1800, cancel=self.cancel); self.book()     # killed or cut off in the middle: did it arrive?
         with self.mu: todo = self.waiting()
         if not todo: return False
         todo_parts = sum(len(x["parts"]) - x["up"] for x, _ in todo); push_ = self.pieces(todo)
         if not push_: return True
         size = sum(x["bytes"] for x in push_); self.size = size; start = time.monotonic(); self.address = address()
-        if not rev(f"origin/{RENDERS}"): fetch(RENDERS, timeout=1800, cancel=self.cancel)      # else only when a push says that it moved
+        if not rev(f"origin/{RENDERS}"): fetch(RENDERS, timeout=1800, cancel=self.cancel, depth=1)      # else only when a push says that it moved
         tree = lambda c: git("rev-parse", f"{c}^{{tree}}")
         for _ in range(8):
             tip = at = rev(f"origin/{RENDERS}"); notes = []
@@ -761,7 +826,7 @@ FAULTS = [("disk", r"ENOSPC|No space left on device"),
 
 class Farm:
     def __init__(self):
-        for d in (S / "running", S / "spool", S / "requests", S / "slots", OUTS, WT): d.mkdir(parents=True, exist_ok=True)
+        for d in (S / "running", S / "spool", S / "requests", S / "slots", INBOX, OUTS, WT): d.mkdir(parents=True, exist_ok=True)
         DONE.touch()
         self.kind = ENV.get("KIND") or ("metal" if sys.platform == "darwin" else "cpu")
         name = ENV.get("WORKER") or (read(S / "worker") or "").strip()
@@ -769,10 +834,11 @@ class Farm:
         write(S / "worker", name + "\n"); self.worker, self.born = name, stamp()
         self.mu, self.wake, self.stop = threading.RLock(), threading.Event(), threading.Event()
         self.running, self.queue, self.metas, self.finished, self.seen_at = {}, {}, {}, set(), {}
-        self.tips, self.read_at, self.finished_then, self.kit_at = {}, None, set(), None
+        self.tips, self.read_at, self.finished_then, self.kit_at = {}, None, set(), None; self.local, self.listed, self.posted = {}, set(), set()
         self.tries = read_json(S / "tries.json", {}); self.holding = None; self.others_first = False
         self.chrome_sick = None; self.gpu = []; self.page = ""; self.offline = None; self.last_probe = self.npm_after = -1e9; self.repacking = False
         self.state, self.uploads = State(self), Uploads(self); self.last_clean = time.monotonic(); self.last_look = -1e9
+        self.cleaning, self.over, self.weights, self.spared = False, False, {}, set()
 
     def runs(self):
         with self.mu: return list(self.running.values())
@@ -835,7 +901,7 @@ class Farm:
     def read_queue(self):
         tip = self.tips.get(QUEUE)
         if not tip or tip == self.read_at and not (self.finished_then - self.finished): return          # as it was, and nothing to run again
-        found = {p[5:-5]: s for p, s in listing(tip, "jobs/").items() if p.count("/") == 1 and p.endswith(".json")}
+        found = {p[5:-5]: s for p, s in listing(tip, "jobs/").items() if p.count("/") == 1 and p.endswith(".json")}; self.listed = set(found)
         new = {s for i, s in found.items() if (i, s) not in self.metas and i not in self.finished}
         texts = blobs(new)
         for i, s in found.items():
@@ -846,13 +912,46 @@ class Farm:
             q["text"] = texts[s]; self.metas[i, s] = q
         self.queue = {i: q for i, s in found.items() if (q := self.metas.get((i, s)))}; self.read_at, self.finished_then = tip, set(self.finished)
 
+    def read_inbox(self):
+        """The files of farm.py submit: known at once. They leave the inbox when the branch has them."""
+        found = {}
+        for p in sorted(INBOX.glob("*.json")):
+            i = p.stem
+            if i in self.listed: p.unlink(missing_ok=True); self.posted.discard(i); continue
+            if i in self.local: found[i] = self.local[i]; continue
+            try:
+                text = p.read_bytes()
+                try: q = describe(i, json.loads(text))
+                except Exception as e: q = {"id": i, "total": 0, "pictures": 0, "large": False, "exclusive": False, "needs": ["cpu"], "kind": "broken", "bad": str(e)[:200]}
+                q["text"] = text; found[i] = q; log(f"{i}: submitted here")
+            except OSError: continue                   # taken back just now
+        self.local = found
+
+    def known(self): return {**self.queue, **self.local}
+
+    def post_inbox(self):
+        """Puts submitted files on claude/gpu-jobs. Nothing waits for it."""
+        trouble = None
+        while not self.stop.wait(min(.5, POLL)):
+            try:
+                todo = {p.stem: p for p in INBOX.glob("*.json") if p.stem in self.local and p.stem not in self.posted}
+                if not todo or self.offline: continue
+                for _ in range(8):
+                    tip = rev(f"origin/{QUEUE}"); have = listing(tip, "jobs/")
+                    new = {f"jobs/{i}.json": self.local[i]["text"] for i in todo if f"jobs/{i}.json" not in have and i in self.local}
+                    if not new or push(commits([("refs/farm/queue", tip, f"GPU jobs: {', '.join(sorted(todo))} (submitted on {self.worker})", new)])[0], QUEUE): self.posted |= set(todo); trouble = None; break
+                    fetch(QUEUE, timeout=60)           # somebody else queued a file meanwhile
+            except Exception as e:
+                if not trouble: log(f"submitted files are not on {QUEUE} yet: {brief(e, 200)}")
+                trouble = e; self.stop.wait(POLL)
+
     def waiting(self):
         now, v, out = time.monotonic(), self.state.view(), []
         busy = {r.id for r in self.runs()}
-        for i, q in self.queue.items():
+        for i, q in self.known().items():
             if i in self.finished or i in busy or not set(q["needs"]) <= caps(self.kind): continue
             if (self.tries.get(i) or {}).get("after", 0) > time.time() or self.state.held(v.get(f"claims/{i}.json")): continue
-            out.append({"id": i, "exclusive": q["exclusive"], "since": self.seen_at.setdefault(i, now)})
+            out.append({"id": i, "exclusive": q["exclusive"], "small": q.get("small"), "since": self.seen_at.setdefault(i, now)})
         return out
 
     # ----- one job file, in its own thread
@@ -963,9 +1062,7 @@ class Farm:
         d = WT / re.sub(r"[^\w.-]", "_", name); self.used(d)
         for i in range(3):
             if not (d / ".git").exists():
-                with lock("worktrees"):
-                    if d.exists(): shutil.rmtree(d)
-                    git("worktree", "add", "-q", "-f", "--detach", d, commit)
+                with lock("worktrees"): self.checkout(d, commit)
             try: unlock_index(d); git("checkout", "-q", "--detach", "-f", commit, cwd=d); git("clean", "-qfd", "web/gpu", "research/lab/gpu", cwd=d); break
             except Machine as e:
                 if e.kind == "disk" or i == 2: raise
@@ -975,8 +1072,16 @@ class Farm:
         if (C / "data/raw").is_dir(): shutil.copytree(C / "data/raw", d / "data/raw", dirs_exist_ok=True)
         return d
 
+    def checkout(self, d, commit):
+        """A new one, where it can as a clone of its neighbour (render/checkout.js): 3 MB instead of 90."""
+        tool = R / "checkout.js"; shutil.rmtree(d, ignore_errors=True)
+        if tool.exists() and call(["node", tool, C, d, commit, WT, R / "cache/wt"], env=GIT_ENV, timeout=300)[0] == 0: return
+        shutil.rmtree(d, ignore_errors=True); git("worktree", "add", "-q", "-f", "--detach", d, commit)
+
     def used(self, path):
-        with lock("used"): u = read_json(S / "worktrees.json", {}); u[str(path)] = stamp(); write(S / "worktrees.json", json.dumps(u, indent=0))
+        with lock("used"):
+            u = read_json(S / "worktrees.json", {}); u[str(path)] = stamp(); write(S / "worktrees.json", json.dumps(u, indent=0))
+            if (Path(path) / ".git").is_file(): os.utime(Path(path) / ".git")
 
     # ----- shaders onto their gpu/* branch
     def shaders_of(self, r):
@@ -1016,12 +1121,12 @@ class Farm:
             raise Net(f"gpu/{n} moves too fast")
 
     def node_check(self, r, cwd, script, to, passed=None, env=None):
-        to = r.out / "logs" / to; t = time.monotonic(); quick = R.parent / "farm/quick_ocean.js"
-        # The same assertions four times as fast, for branches that have the slow way of running the scene's code. Only the branch's own file, untouched, can say no.
-        for cmd in ([["node", quick, script]] if Path(script).name == "ocean_check.js" and quick.exists() else []) + [["node", script]]:
+        to = r.out / "logs" / to; t = time.monotonic(); quick = R.parent / "farm" / {"ocean_check.js": "quick_ocean.js", "compile_check.js": "quick_compile.js"}.get(Path(script).name, "none")
+        # The same assertions four times as fast, and the heavy programs side by side. Only the branch's own file, untouched, can say no.
+        for cmd in ([["node", quick, script]] if quick.exists() else []) + [["node", script]]:
             to.unlink(missing_ok=True); rc = self.spawn(r, cmd, to, cwd, env, limit=1800, note=False)
             said = [l for l in (read(to) or "").splitlines() if l.strip()]; ok = rc == 0 and (passed is None or any(passed in l for l in said))
-            if ok or rc < 0: break
+            if ok or rc < 0 or said and re.fullmatch(r"\d+ of \d+ programs failed", said[-1]): break      # quick_compile.js has measured those again alone, by the branch's own check()
         if rc < 0: raise Machine("killed", f"{Path(script).name} was killed (signal {-rc})")
         why = next((l for l in said if re.search(r"Error", l)), None) if not ok else None
         return {"ok": ok, "seconds": round(time.monotonic() - t, 1), "log": f"logs/{to.name}", "said": (why or (said[-1] if said else f"exit {rc}"))[:300]}
@@ -1032,7 +1137,7 @@ class Farm:
         if not fits: return {"ok": None, "seconds": 0, "log": None, "said": f"not run: no compile_check.js for {sys.platform}, neither in the build nor in the kit"}
         mac = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; env = dict(ENV, NODE_PATH=str(R / "node_modules"))
         if os.path.exists(mac): env.setdefault("CHROME", mac)
-        env.setdefault("COMPILE_JOBS", "3")            # programs at a time, where the script knows that
+        env.setdefault("COMPILE_JOBS", "3"); env.setdefault("COMPILE_KEPT", str(S / "compiled"))      # programs at a time; verdicts kept
         # Another copy than the build's own reads the build's shaders.json by its path.
         tool = fits[0] if fits[0].is_relative_to(wt) else Path(shutil.copy2(fits[0], wt / "research/lab/gpu/compile_check.farm.js"))
         return self.node_check(r, wt, tool, to, "programs compile within", env)
@@ -1070,7 +1175,9 @@ class Farm:
             if f.suffix in (".sh", ".js", ".py") and not f.exists(): f.write_bytes(blobs([s])[s]); f.chmod(0o755)
         with lock("wt:wc-" + n):
             wt = self.worktree("wc-" + n, f"origin/{n}"); log(f"{r.id}: wavecheck of {n} at {git('rev-parse', '--short', 'HEAD', cwd=wt).decode().strip()}")
-            rc = self.spawn(r, [tools / "run_all.sh", wt, r.out / wc], r.out / f"logs/{wc}-run.log", W, dict(ENV, KIT=str(R), THREE_URL=three[0] if three else ""))
+            quick = R.parent / "farm/wave_all.js"; quick = quick.exists() and call(["node", quick, "--knows", tools])[0] == 0 and quick       # the same steps, several cases at once
+            env = dict(ENV, KIT=str(R), THREE_URL=three[0] if three else "", SLOTS=ENV.get("SLOTS") or str(S / "slots"), PRIO=r.id, GPU_SLOTS=str(setting("GPU_SLOTS") or setting("JOBS")), LAB_WARM=str(W / "wavecheck/warm/lab-fine-gpu"))
+            rc = self.spawn(r, [*(["node", quick, tools] if quick else [tools / "run_all.sh"]), wt, r.out / wc], r.out / f"logs/{wc}-run.log", W, env)
         shutil.copyfile(r.out / f"logs/{wc}-run.log", r.out / "logs/farm-run.log")
         if rc < 0: raise Machine("killed", f"the wave check was killed (signal {-rc})")
         if not (r.out / wc / "summary.json").exists(): self.fail(r, f"wavecheck of {n} rc={rc}, no summary.json" + (": its shaders are not translated, queue a translate job first" if rc == 4 else ""))
@@ -1139,15 +1246,18 @@ class Farm:
             else: return self.chrome_sick
         return None
 
-    def tick(self):
-        (S / "alive").touch()
+    def tick(self, net=True):
+        """With net False only what was submitted here is new: no look at the remote, so it starts at once."""
+        (S / "alive").touch(); self.tidy()
         try:
-            self.tips = self.state.refresh(QUEUE, KITS)
-            if self.offline: log("network is back"); self.offline = None
-            self.merge_done(); self.read_queue()
+            if net:
+                self.tips = self.state.refresh(QUEUE, KITS)
+                if self.offline: log("network is back"); self.offline = None
+                self.merge_done(); self.read_queue()
         except Net as e:
             if not self.offline: log(f"fetch failed: {str(e)[:200]}")
             self.offline = brief(e, 120)
+        self.read_inbox()
         v = self.state.view()
         for r in self.runs():
             if r.sure and self.state.held(v.get(f"claims/{r.id}.json")) and not r.cancel: log(f"{r.id}: {v.get(f'claims/{r.id}.json')['worker']} has taken it over"); r.cancel = "claim lost"
@@ -1165,52 +1275,114 @@ class Farm:
             except Machine as e:
                 if not (self.holding or "").startswith("kit"): log(f"kit not updated: {e}")
                 self.holding = f"kit not updated: {brief(e, 120)}"; return
-        files = setting("FILES") if "GPU_SLOTS" in (read(R / "run.js") or "") else 1
+        shares = "GPU_SLOTS" in (read(R / "run.js") or ""); files = setting("FILES") if shares else 1
         busy = [r.q for r in running] + ([{"id": "git", "exclusive": False}] if self.repacking else [])        # nothing exclusive beside a repack
-        for q in choose(self.waiting(), busy, files + self.repacking, self.others_first, time.monotonic()):
-            r = Run(self.queue[q["id"]])
+        for q in choose(self.waiting(), busy, files + self.repacking, self.others_first, time.monotonic(), setting("SPARE") if shares else 0):
+            r = Run(self.known()[q["id"]])
             with self.mu: self.running[r.id] = r; self.others_first = self.others_first and r.q["exclusive"]
             threading.Thread(target=self.work, args=(r,), name=r.id, daemon=True).start()
         if not self.runs(): self.idle()
 
     def idle(self):
-        """Nothing runs: tidy up. Git's own maintenance is off in this clone, it wrote a full copy of 9 GB per commit."""
-        if setting("CLEAN") and time.monotonic() - self.last_clean > float(ENV.get("CLEAN_EVERY", 300)): self.last_clean = time.monotonic(); self.clean()
+        """Nothing runs: merge git's packs. Its own maintenance is off in this clone, it wrote a full copy of 9 GB per commit."""
         last = read_json(S / "maintenance.json", {})
         if not setting("MAINT") or self.repacking or self.waiting() or self.uploads.waiting() or time.time() - when(last.get("at")) < 86400 or time.monotonic() - self.last_look < 300: return
         self.last_look = time.monotonic()
         n = dict(l.split(": ", 1) for l in git("count-objects", "-v").decode().splitlines() if ": " in l)
         if int(n["count"]) < 5000 and int(n["packs"]) < 50: return
-        need = int(n["size-pack"]) / 2**20 + setting("MIN_GB")                 # it writes a full copy before it removes the old packs
+        need = (int(n["size-pack"]) / 2**10 - max((p.stat().st_size for p in (C / ".git/objects/pack").glob("*.pack")), default=0) / 2**20) / 2**10 + setting("MIN_GB")      # the small packs become one before they go, a large one stays as it is
         if free_gb() < need: log(f"git: packs not merged, that needs {need:.0f} GB free"); return
         if any(re.search(r"\bgit\b.*\s(repack|gc)(\s|$)", c) for _, c in processes().values()): return      # not our own "-c gc.auto=0"
         write(S / "maintenance.json", json.dumps({"at": stamp(), **n}))
         def repack():
             t = time.monotonic()
-            try: git("repack", "-a", "-d", "-k", "-l", "-q", timeout=3600, cancel=self.stopping); log(f"git: {n['packs']} packs and {n['count']} loose objects merged in {time.monotonic() - t:.0f} s")
+            try: git("repack", "--geometric=2", "-d", "-l", "-q", timeout=3600, cancel=self.stopping); log(f"git: {n['packs']} packs and {n['count']} loose objects merged in {time.monotonic() - t:.0f} s")
             except (Machine, Cancelled) as e: log(f"git: packs not merged: {str(e)[:200]}")
             finally: self.repacking = False
         self.repacking = True; threading.Thread(target=repack, name="repack", daemon=True).start()
 
+    def tidy(self):
+        """Cleaning goes on beside the files that run, in a thread of its own."""
+        if not setting("CLEAN") or self.cleaning or time.monotonic() - self.last_clean < float(ENV.get("CLEAN_EVERY", 300)): return
+        self.last_clean = time.monotonic(); self.cleaning = True
+        def go():
+            try: self.clean()
+            except (Machine, Cancelled, OSError) as e: log(f"cleaning: {str(e)[:200]}")
+            except Exception: log("cleaning: " + traceback.format_exc().replace("\n", " | "))
+            finally: self.cleaning = False
+        threading.Thread(target=go, name="clean", daemon=True).start()
+
+    def last_used(self, d, note):
+        """When a checkout was last used: our note, the date of its .git (run.js sets it), or git's index, whichever is latest."""
+        try:
+            g = d / ".git"; index = Path(g.read_text().partition("gitdir:")[2].strip()) / "index"
+            return max(when(note), g.stat().st_mtime, index.stat().st_mtime if index.exists() else 0)
+        except OSError: return max(when(note), d.stat().st_mtime) if d.exists() else 0
+
     def clean(self):
-        """Only what the farm made and can make again, each one logged."""
-        u = read_json(S / "worktrees.json", {}); tight = lambda: free_gb() < setting("ROOM_GB")       # on 1 Jan 2027: 45 new checkouts an hour, 86 MB each
-        for p in sorted((p for p, at in u.items() if when(at) < time.time() - 6 * 3600), key=lambda p: when(u[p]))[:40]:
-            old = time.time() - (6 * 3600 if tight() else 2 * 86400)
-            if when(u[p]) >= old: break                # the others were used later still
-            d = Path(p); ours = WT in d.parents or R / "cache/wt" in d.parents; seen = None
-            if ours and d.exists():                    # every checkout rewrites the index, also one by a run.js that is not ours
-                index = git("rev-parse", "--git-path", "index", cwd=d, check=False); i = Path(d, index.decode().strip()) if index else d; seen = i.stat().st_mtime if i.exists() else 0
-                if seen < old: git("worktree", "remove", "--force", d, check=False); shutil.rmtree(d, ignore_errors=True); log(f"cleaned {d}: checkout not used since {u[p]}"); seen = None
-            with lock("used"):
-                now = read_json(S / "worktrees.json", {}); now.pop(p, None)
-                if seen: now[p] = stamp(seen)
-                write(S / "worktrees.json", json.dumps(now, indent=0))
-        for id, d in list(read_json(S / "uploaded.json", {}).items()):
-            out = OUTS / id
-            if out.is_dir() and when(d["at"]) < time.time() - 86400 and out.stat().st_mtime < time.time() - 86400 and not (S / "spool" / f"{id}.json").exists() \
-                    and ancestor(d["commit"], f"origin/{RENDERS}") and git("cat-file", "-e", f"{d['commit']}:renders/{id}", check=False) is not None:
-                shutil.rmtree(out); log(f"cleaned {out}: on {RENDERS} since {d['at']}")
+        """Keeps the farm inside BUDGET_GB. Only what it made and can make again, or what is proven to be on the remote; each one logged."""
+        now, young = time.time(), 6 * 3600; notes = read_json(S / "worktrees.json", {}); ups = read_json(S / "uploaded.json", {}); items = []
+        for root in (WT, R / "cache/wt"):
+            for d in (root.iterdir() if root.is_dir() else ()):
+                if not d.is_dir() or d.is_symlink(): continue
+                if d.name.startswith(".trash-") or d.name.endswith(".part"):        # left by a kill
+                    if now - d.stat().st_mtime > young: shutil.rmtree(d, ignore_errors=True)
+                    continue
+                at = self.last_used(d, notes.get(str(d))); items.append((at, "checkout", d, self.weight(d, at)))
+        busy = {r.id for r in self.runs()}
+        for d in (OUTS.iterdir() if OUTS.is_dir() else ()):
+            if not d.is_dir() or d.is_symlink(): continue
+            id, prev, _ = d.name.partition(".prev-"); up = ups.get(id)
+            if not up or id in busy or (S / "spool" / f"{id}.json").exists(): items.append((now, "waits", d, self.weight(d, d.stat().st_mtime))); continue
+            at = max(when(up["at"]), d.stat().st_mtime); items.append((at, "earlier try" if prev else "pictures", d, self.weight(d, at)))
+        fixed = {"shader caches": disk(R / "cache/warm"), "git": disk(C / ".git") + disk(UP)}
+        kept = sum(w for *_, w in items) + sum(fixed.values()) + (90 * 2**20 if items else 0)      # clones count with what is theirs alone; what they share, once
+        start, gone = kept, 0
+        for at, kind, d, size in sorted(items, key=lambda x: x[0]):
+            if now - at < young or self.stop.is_set(): break
+            tight = free_gb() < setting("ROOM_GB") or kept > setting("BUDGET_GB") * 2**30
+            if kind == "waits" or not tight and now - at < (2 * 86400 if kind == "checkout" else 86400): continue
+            if self.drop(d, at, notes) if kind == "checkout" else self.drop_pictures(d, kind, ups): kept -= size; gone += 1
+        with lock("used"):                             # notes of folders that are gone
+            u = read_json(S / "worktrees.json", {}); left = {p: at for p, at in u.items() if Path(p).exists()}
+            if left != u: write(S / "worktrees.json", json.dumps(left, indent=0))
+        self.weights = {p: v for p, v in self.weights.items() if p.exists()}
+        over = kept > setting("BUDGET_GB") * 2**30
+        if gone or over != self.over: log(f"disk: the farm keeps {kept / 2**30:.1f} GB of {setting('BUDGET_GB')} (was {start / 2**30:.1f}, {gone} folders removed; {', '.join(f'{k} {v / 2**30:.1f}' for k, v in fixed.items())}), {free_gb():.0f} GB free" + (": over, but the rest is in use, not sent up yet, or younger than 6 hours" if over else ""))
+        self.over = over
+
+    def weight(self, d, at):
+        """What a folder alone takes. Measured again when it was used since, and every 6 hours: its relatives come and go."""
+        old = self.weights.get(d)
+        if not old or old[0] != at or time.time() - old[1] > 21600: old = self.weights[d] = (at, time.time(), disk(d))
+        return old[2]
+
+    def drop(self, d, before, notes):
+        """A checkout, unless somebody used it a moment ago or changed a file in it. It loses its name first: who wants it then makes a new one."""
+        changed = git("--no-optional-locks", "-c", "core.fileMode=false", "status", "--porcelain", "-uall", cwd=d, check=False)
+        if changed is not None and [l for l in changed.decode(errors="replace").splitlines() if l[3:] != "web/gpu/shaders.json"]:
+            if d not in self.spared: self.spared.add(d); log(f"{d}: unused, but it has changes that are nowhere else; left alone")
+            return False
+        trash = d.with_name(f".trash-{d.name}-{os.getpid()}")
+        with lock("used"):
+            if self.last_used(d, read_json(S / "worktrees.json", {}).get(str(d))) > before: return False
+            admin = (read(d / ".git") or "").partition("gitdir:")[2].strip(); d.rename(trash)
+        if admin and Path(admin).parent == C / ".git/worktrees" and not (d / ".git").exists() and Path((read(Path(admin) / "gitdir") or "").strip()).parent == d: shutil.rmtree(admin, ignore_errors=True)
+        shutil.rmtree(trash, ignore_errors=True); log(f"cleaned {d}: checkout not used since {stamp(before)}"); return True
+
+    def drop_pictures(self, d, kind, ups):
+        """out/<id>, when every picture and every number in it is on the remote with the same content. An earlier try goes once a later one is there."""
+        if kind == "pictures":
+            with inside(UP): there = listing(f"origin/{RENDERS}", f"renders/{d.name}/") if (UP / "HEAD").exists() else {}
+            mine = sorted(p for p in d.rglob("*") if p.suffix in (".png", ".webp", ".json") and p.is_file() and not p.is_symlink() and not {"warm", "profiles"} & set(p.relative_to(d).parts))
+            ids = (git("hash-object", "--no-filters", "--stdin-paths", input="".join(f"{p}\n" for p in mine).encode()) or b"").decode().split() if mine else []
+            left_out = f"renders/{d.name}/LEFT_OUT.txt" in there      # only every tenth frame was meant to go up
+            lost = [p for p, i in zip(mine, ids) if there.get(f"renders/{d.name}/{p.relative_to(d).as_posix()}") != i and not (left_out and re.search(r"\.film/\d+[1-9]\.", str(p)))]
+            if not there or len(ids) != len(mine) or lost:
+                if d not in self.spared: self.spared.add(d); log(f"{d}: not removed, {len(lost) or 'all'} files of it are not on {RENDERS} as they are here: {', '.join(p.name for p in lost[:3])}")
+                return False
+        if (S / "spool" / f"{d.name}.json").exists() or d.name in self.running: return False
+        shutil.rmtree(d, ignore_errors=True); log(f"cleaned {d}: {'an earlier try, a later one is' if kind != 'pictures' else 'every file is'} on {RENDERS} since {ups[d.name.partition('.prev-')[0]]['at']}"); return True
 
     def sample(self):
         """GPU use every 5 s, into the gpu-util.log of whatever renders (ioreg, no sudo): the measure for JOBS and FILES."""
@@ -1234,8 +1406,9 @@ class Farm:
             if m.get("cmd") and m.get("pid") in ps and m["cmd"] in ps[m["pid"]][1]: log(f"{p.stem}: still running from before, stopped"); kill_tree(m["pid"])
             if p.stem in self.done_lines(): p.unlink()
         known = {c for m, _ in self.uploads.waiting() for c in m["parts"]}
-        for l in git("for-each-ref", "--format=%(objectname) %(refname)", "refs/farm/out/").decode().splitlines():
-            if l.split()[0] not in known: git("update-ref", "-d", l.split()[1])
+        for where in (C, UP) if (UP / "HEAD").exists() else (C,):
+            for l in git("for-each-ref", "--format=%(objectname) %(refname)", "refs/farm/out/", cwd=where).decode().splitlines():
+                if l.split()[0] not in known: git("update-ref", "-d", l.split()[1], cwd=where)
         for m, p in self.uploads.waiting():            # committed, killed before it was noted as done
             note = S / "running" / f"{m['id']}.json"
             if m.get("run") and m["run"] == read_json(note, {}).get("run"): log(f"{m['id']}: was committed before the stop"); self.add_done([m["id"]]); note.unlink()
@@ -1269,15 +1442,24 @@ class Farm:
         mine = {i for i, c in self.state.view().all("claims").items() if c.get("worker") == self.worker}
         for i in mine: self.state.op("release", i)
         log(f"farm up (pid {os.getpid()}, {self.worker}, FILES {setting('FILES')}, JOBS {setting('JOBS')}, every {POLL:g} s)")
-        service = [threading.Thread(target=f, name=n, daemon=True) for n, f in (("state", self.state.loop), ("pusher", self.uploads.loop), ("gpu", self.sample))]
+        service = [threading.Thread(target=f, name=n, daemon=True) for n, f in (("state", self.state.loop), ("pusher", self.uploads.loop), ("gpu", self.sample), ("inbox", self.post_inbox))]
         for t in service: t.start()
+        net = True
         while not self.stop.is_set():
             self.wake.clear()
-            try: self.requests(); self.tick(); write(S / "now.json", json.dumps({"hold": self.holding, "running": [r.id for r in self.runs()]}))
+            try: self.requests(); self.tick(net); write(S / "now.json", json.dumps({"hold": self.holding, "running": [r.id for r in self.runs()]}))
             except OSError as e: log(f"loop: {e}")
             except Exception as e: log(f"loop: {e}" if isinstance(e, Machine) else "loop: " + traceback.format_exc().replace("\n", " | "))
-            self.wake.wait(POLL if not self.offline else min(30, POLL * 3))
+            net = self.nap(POLL if not self.offline else min(30, POLL * 3))
         self.end(service)
+
+    def nap(self, limit):
+        """Until the time is over or a file has ended (True), or something new lies in the inbox (False)."""
+        end = time.monotonic() + limit
+        while (left := end - time.monotonic()) > 0:
+            if self.wake.wait(min(.2, left)): return True
+            if {n[:-5] for n in os.listdir(INBOX) if n.endswith(".json") and n[0] != "."} - set(self.local): return False
+        return True
 
     def end(self, service):
         """SIGTERM: what is being committed finishes, everything else stops and runs again. Under 40 s."""
@@ -1349,11 +1531,38 @@ def status():
     except Net: print("(no network: the last state this machine knows)\n")
     print(show(f"origin/{STATE}:STATUS.md") or "No STATUS.md yet."); return 0
 
+def submit(a):
+    """farm.py submit FILE ... [--wait], farm.py wait ID ..."""
+    wait, names, ids = "--wait" in a or a[0] == "wait", [x for x in a[1:] if x != "--wait"], []
+    if not names or any(x.startswith("-") for x in names): print("farm.py submit FILE ... [--wait]   or   farm.py wait ID ..."); return 2
+    for x in names:
+        i = x if a[0] == "wait" else Path(x).stem; ids.append(i)
+        if a[0] == "wait": continue
+        try: text = Path(x).read_bytes(); q = describe(i, json.loads(text))
+        except (OSError, ValueError, JobFault, AttributeError, TypeError) as e: print(f"{x}: {e}"); return 2
+        if not NAME.fullmatch(i): print(f"{i}: a name for a job file has only letters, digits, . _ -"); return 2
+        if i in (read(DONE) or "").split() or (INBOX / f"{i}.json").exists() or show(f"origin/{QUEUE}:jobs/{i}.json") is not None: print(f"{i}: this id was used already. Take a new one (or: farm.py requeue {i})"); return 2
+        INBOX.mkdir(parents=True, exist_ok=True); tmp = INBOX / f".{i}.{os.getpid()}"; tmp.write_bytes(text); os.replace(tmp, INBOX / f"{i}.json")
+        print(f"{i}: submitted, {q['total'] or 1} job(s); results in {OUTS / i}", flush=True)
+    l = single("farm.lock")
+    if l: l.close(); print("The farm is not running on this machine: the files wait for it.", flush=True)
+    if not wait: return 0
+    bad, left = 0, list(ids)
+    while left:
+        ended = read_json(S / "ended.json", {})
+        for i in [i for i in left if i in ended]:
+            e = ended[i]; left.remove(i); bad += bool(e.get("failed")); sheet = OUTS / i / "sheet.webp"
+            print(f"{i}: {'FAILED, ' + str(e['failed']) if e.get('failed') else e.get('result')}, {e.get('seconds')} s; {sheet if sheet.exists() else OUTS / i}", flush=True)
+        for i in [i for i in left if i in (read(DONE) or "").split() and i not in read_json(S / "ended.json", {})]: left.remove(i); print(f"{i}: done before; {OUTS / i}", flush=True)
+        if left: time.sleep(.2)
+    return 1 if bad else 0
+
 def main(a):
     what, id = a[0] if a else "run", a[1] if len(a) > 1 else ""
     if what in ("-h", "--help", "help"): print(__doc__); return 0
     if what == "status": return status()
     if what == "watch": return watch()
+    if what in ("submit", "wait"): return submit(a)
     if what in ("requeue", "post") and not NAME.fullmatch(id): print(f"farm.py {what} <id>"); return 2
     if what == "requeue":
         if id not in (read(DONE) or "").split(): print(f"{id} is not in done.txt: it waits or runs already"); return 1
