@@ -1,0 +1,43 @@
+{
+ "note": "Strip: which input of the white jumps at the edge of the patch",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "ta",
+   "build": "origin/gpu/0102-one-strip-ina",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-ina",
+   "name": "ina",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "ina.png"
+  },
+  {
+   "type": "translate",
+   "name": "tb",
+   "build": "origin/gpu/0102-one-strip-inb",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-inb",
+   "name": "inb",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "inb.png"
+  }
+ ]
+}
