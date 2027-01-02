@@ -2141,6 +2141,12 @@ void main() {
     int edge=int(floor(${sweptTip}*float(here)));
     bool behind=row<=edge;
     vec2 toEdge=placeAcross(edge+(behind ? 0 : 1),weightAcross).zw-placeHere.zw;
+    // The curve is longer than the same water at rest. Both sides share the difference, so that the ripples run on over the crest. What a
+    // thrown lip adds, over .7 heights, stays a jump at its edge.
+    vec2 whole=vec2(placeAcross(edge,weightAcross).z-placeAcross(0,weightAcross).z,placeAcross(here-1,weightAcross).w-placeAcross(edge+1,weightAcross).w);
+    float surplus=max(placeAcross(2*here-1,weightAcross).z-placeAcross(here,weightAcross).z-wave.lean*(whole.x+whole.y),-.7*wave.D*wave.lean);
+    float nearEdge=clamp(behind ? 1.-toEdge.x/max(.01,whole.x) : 1.+toEdge.y/max(.01,whole.y),0.,1.);
+    follows.z+=(behind ? .5 : -.5)*surplus*nearEdge*nearEdge*(3.-2.*nearEdge);
     // The mirror shows the lip above its own angle, and whatever points down shows dark water, ahead or behind.
     float darkly=max(smoothstep(-.25,.25,seen-shadow.y),smoothstep(0.,.5,-mirrored.y));
     tube=vec4(on*shadow.x,on*darkly*smoothstep(0.,.6,shadow.w),shadow.z,behind ? toEdge.x+4.*smoothstep(1.,1.3,wave.age) : toEdge.y);
