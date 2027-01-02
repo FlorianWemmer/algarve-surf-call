@@ -7,5 +7,6 @@
  "result": "check: gpu/0102-power-strips ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "24e10183f48681f6689f474bd1b2372f13c55215"
 }

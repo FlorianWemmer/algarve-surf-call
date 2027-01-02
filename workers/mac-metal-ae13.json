@@ -2,335 +2,52 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:35:58Z",
- "beat": "2027-01-02T18:40:10Z",
- "free_gb": 151,
- "gpu_now": 32,
- "gpu_10min": 56,
+ "beat": "2027-01-02T18:40:45Z",
+ "free_gb": 168,
+ "gpu_now": 35,
+ "gpu_10min": 54,
  "hold": null,
  "running": [
   {
-   "id": "0102-camera-under12",
-   "since": "2027-01-02T18:35:59Z",
-   "stage": "pictures",
-   "done": 47,
-   "total": 47,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-pair",
-   "since": "2027-01-02T18:35:59Z",
-   "stage": "shaders",
-   "done": 16,
-   "total": 16,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-inner1",
-   "since": "2027-01-02T18:35:59Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-lip-edge2",
-   "since": "2027-01-02T18:38:32Z",
-   "stage": "pictures",
-   "done": 20,
-   "total": 20,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-104",
-   "since": "2027-01-02T18:39:07Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 3,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-block",
-   "since": "2027-01-02T18:39:59Z",
+   "id": "0102-strip-101",
+   "since": "2027-01-02T18:40:19Z",
    "stage": "pictures",
    "done": 0,
-   "total": 3,
+   "total": 12,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-map7",
+   "since": "2027-01-02T18:40:23Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-rim1",
+   "since": "2027-01-02T18:40:23Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 19,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-read2",
+   "since": "2027-01-02T18:40:26Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-white-closed1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-dive6",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-foot3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-next5",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-dive7",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-front3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-five1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-edge-check",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-power-strips4",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-front4",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-closeout-rag",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-front5",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-dive8",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-jump1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-front6",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-whole1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-closeout-lobe",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-front7",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-front8",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-power-strips5",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-front10",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-stay1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-front9",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-strip-holes14",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-power-strips6",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-stay2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-front11",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-heap3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-stay3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-glow-check",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-power-strips7",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-heap4",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-closeout-lobes",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-lip-streaks1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-check12",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-stay4",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-gate12",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-heap5b",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-lip-streaks2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-next5b",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under4",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-closeout-lobes-check",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under5",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-near12",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under6",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-joint4",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-heap6",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-closeout-uneven",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-gate13",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under7",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-next6",
+   "id": "000-0102-strip-104",
    "up": 0,
    "parts": 1
   },
@@ -526,6 +243,31 @@
   },
   {
    "id": "0102-smooth-cells5",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-crater-pair",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-lip-edge2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-camera-under12",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-white-inner1",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-closeout-block",
    "up": 0,
    "parts": 1
   },

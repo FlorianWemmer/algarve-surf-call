@@ -7,5 +7,6 @@
  "result": "check: gpu/0102-smooth-stay ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "bcaa638a59863f0dcd8e0815a6610924e72742b2"
 }
