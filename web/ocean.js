@@ -8937,7 +8937,9 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const eye=camera.position, close=lineup.people?.some(p=>!p.ashore && Math.hypot(p.x-eye.x,riderZ(uniforms,p.x,p.z)-eye.z)<62);
     uniforms.sunkWeight.value=close ? 1 : 0;
     if (!close) return;
+    // Never more than 900 rows: seen through moving water.
     renderer.getDrawingBufferSize(sunkSize).multiplyScalar(volume ? share : .5*share);
+    sunkSize.multiplyScalar(Math.min(1,900/sunkSize.y));
     sunkView.setSize(Math.max(1,Math.round(sunkSize.x)),Math.max(1,Math.round(sunkSize.y)));
     uniforms.sinking.value=1;
     renderer.setRenderTarget(sunkView);
@@ -9284,6 +9286,10 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       if (u>=1) easing=null;
     }
     veil.left=Math.max(0,veil.left-tick);
+    if (!veil.left && veil.mesh.material.uniforms.picture.value) {
+      veil.mesh.material.uniforms.picture.value.dispose();
+      veil.mesh.material.uniforms.picture.value=null;
+    }
     if (!flight) {
       settle(dt);
       view.r += (target-view.r)*(reduce.matches ? 1 : 1-Math.exp(-haste*dt));

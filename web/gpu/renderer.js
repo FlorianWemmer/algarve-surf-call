@@ -253,7 +253,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
 
   // ---- targets ----
   const surfaces=new WeakMap();
-  // The finished picture goes to the canvas without a copy. Only once something is drawn over it the screen gets a
+  // The finished picture goes to the canvas without a copy. Only while something is drawn over it the screen has a
   // picture of its own.
   let screen=null, finished=null;
   const drop=owned=>{ for (const x of owned ?? []) { if (finished?.gpu===x) finished=null; destroy(x); } };
@@ -666,6 +666,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   function show() { presents=true; recording(); }
   function present() {
     presents=false;
+    if (finished && screen) { destroy(screen.colour); screen=null; }
     const ends=timing && clock;
     blit('turn',(finished ?? surface(null)).view,context.getCurrentTexture().createView(),shown,ends ? {querySet:clock.querySet,endOfPassWriteIndex:1} : undefined);
     if (!ends) return;
