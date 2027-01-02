@@ -1,43 +1,41 @@
 {
- "updated": "2027-01-02T11:39:08Z",
+ "updated": "2027-01-02T11:39:12Z",
  "disk_free_gb": 201,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
-   "since": "2027-01-02T11:28:04Z",
-   "beat": "2027-01-02T11:39:08Z",
+   "since": "2027-01-02T11:39:10Z",
+   "beat": "2027-01-02T11:39:12Z",
    "free_gb": 201,
-   "gpu_now": 93,
-   "gpu_10min": 46,
-   "hold": "stopped"
+   "gpu_now": null,
+   "gpu_10min": null,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "0102-closeout-wavecheck1",
-   "kind": "wavecheck",
+   "since": "2027-01-02T11:39:11Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 0,
-   "pictures": 0,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-crater-shots",
-   "kind": "pictures",
+   "since": "2027-01-02T11:39:11Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 11,
-   "pictures": 9,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [],
  "done": [
   {
