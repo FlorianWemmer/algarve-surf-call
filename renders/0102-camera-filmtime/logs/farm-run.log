@@ -1,0 +1,42 @@
+[22:24:07] 9 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-filmtime
+[22:24:07] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:24:07] start auto-translate-0102-camera-bench-a (translate 1083e9e84d04)
+[22:24:18] auto-translate-0102-camera-bench-a: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:24:19] start off-zavial-beach (render 1083e9e84d04)
+[22:24:19] start off-arrifana-point (render 1083e9e84d04)
+[22:24:20] start off-tonel (render 1083e9e84d04)
+[22:24:30] auto-translate-0102-camera-bench-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:24:32] not yet: off-zavial-beach lacks a shader of the guess, taken again
+[22:24:32] start off-zavial-beach (render 1083e9e84d04)
+[22:24:33] not yet: off-arrifana-point lacks a shader of the guess, taken again
+[22:24:33] start off-arrifana-point (render 1083e9e84d04)
+[22:24:37] start on-zavial-beach (render 1083e9e84d04)
+[22:24:38] start off-castelejo (render 1083e9e84d04)
+[22:24:42] taken off-tonel 22.1s, counts when the translation has its 50 programs
+[22:24:42] start on-arrifana-point (render 1083e9e84d04)
+[22:24:43] done auto-translate-0102-camera-bench-a 35.4s (1/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:24:43] done off-tonel 22.1s (2/9)
+[22:24:43] 1083e9e84d04: 1 pictures of the guess count
+[22:24:50] taken off-zavial-beach 18.1s, counts when the translation has its 49 programs
+[22:24:50] done off-zavial-beach 18.1s (3/9)
+[22:24:50] 1083e9e84d04: 1 pictures of the guess count
+[22:24:50] start on-tonel (render 1083e9e84d04)
+[22:24:51] taken off-arrifana-point 17.8s, counts when the translation has its 50 programs
+[22:24:51] done off-arrifana-point 17.8s (4/9)
+[22:24:51] 1083e9e84d04: 1 pictures of the guess count
+[22:24:51] start on-castelejo (render 1083e9e84d04)
+[22:24:55] taken on-zavial-beach 18.1s, counts when the translation has its 49 programs
+[22:24:55] done on-zavial-beach 18.1s (5/9)
+[22:24:55] 1083e9e84d04: 1 pictures of the guess count
+[22:24:56] taken on-arrifana-point 13.9s, counts when the translation has its 50 programs
+[22:24:56] done on-arrifana-point 13.9s (6/9)
+[22:24:56] 1083e9e84d04: 1 pictures of the guess count
+[22:24:56] taken off-castelejo 18.6s, counts when the translation has its 50 programs
+[22:24:56] done off-castelejo 18.6s (7/9)
+[22:24:56] 1083e9e84d04: 1 pictures of the guess count
+[22:25:03] done on-tonel 12.7s (8/9)
+[22:25:04] done on-castelejo 12.8s (9/9)
+[22:25:06] metrics.js: 8 pictures in 1.83 s: /Users/flo/surf-gpu-work/out/0102-camera-filmtime/metrics.json
+[22:25:15] sheet.js: sheets in 8.5 s
+[22:25:15] films: every tenth frame kept, 24 removed
+[22:25:15] 9 of 9 ok in 69 s: /Users/flo/surf-gpu-work/out/0102-camera-filmtime/results.json

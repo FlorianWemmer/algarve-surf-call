@@ -1,0 +1,123 @@
+{
+ "note": "Longest picture of the riders in the page film, without and with the lip",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "keep": true,
+   "name": "auto-translate-0102-camera-bench-a"
+  },
+  {
+   "name": "off-zavial-beach",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-beach?film=1&longest=1&lipage=0",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 500,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "f/off-zavial-beach.png"
+  },
+  {
+   "name": "off-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana-point?film=1&longest=1&lipage=0",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 500,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "f/off-arrifana-point.png"
+  },
+  {
+   "name": "off-tonel",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?film=1&longest=1&lipage=0",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 500,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "f/off-tonel.png"
+  },
+  {
+   "name": "off-castelejo",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "castelejo?film=1&longest=1&lipage=0",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 500,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "f/off-castelejo.png"
+  },
+  {
+   "name": "on-zavial-beach",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-beach?film=1&longest=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 500,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "f/on-zavial-beach.png"
+  },
+  {
+   "name": "on-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana-point?film=1&longest=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 500,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "f/on-arrifana-point.png"
+  },
+  {
+   "name": "on-tonel",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?film=1&longest=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 500,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "f/on-tonel.png"
+  },
+  {
+   "name": "on-castelejo",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "castelejo?film=1&longest=1",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 500,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "f/on-castelejo.png"
+  }
+ ]
+}
