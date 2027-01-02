@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:37:58Z",
- "disk_free_gb": 186,
+ "updated": "2027-01-02T12:38:37Z",
+ "disk_free_gb": 185,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:37:58Z",
-   "free_gb": 186,
-   "gpu_now": 78,
-   "gpu_10min": 49,
+   "beat": "2027-01-02T12:38:37Z",
+   "free_gb": 185,
+   "gpu_now": 99,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "0102-closeout-gate5",
    "since": "2027-01-02T12:35:26Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 60,
    "total": 60,
    "large": false,
@@ -27,7 +27,7 @@
   {
    "id": "0102-closeout-reel5",
    "since": "2027-01-02T12:35:44Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 7,
    "total": 7,
    "large": false,
@@ -126,7 +126,7 @@
  "uploading": [
   {
    "id": "0102-critic-front",
-   "up": 32,
+   "up": 38,
    "parts": 53,
    "worker": "mac-metal-ae13"
   },
