@@ -1,0 +1,1 @@
+{"note":"power: a column waits for its late neighbours, check","jobs":[{"type":"check","name":"check","build":"origin/gpu/0102-power-hold"}]}
