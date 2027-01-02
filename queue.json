@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T21:47:36Z",
+ "updated": "2027-01-02T21:48:35Z",
  "disk_free_gb": 155,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:47:36Z",
+   "beat": "2027-01-02T21:48:35Z",
    "free_gb": 155,
-   "gpu_now": 49,
-   "gpu_10min": 42,
+   "gpu_now": 0,
+   "gpu_10min": 45,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-body-census3",
-   "since": "2027-01-02T21:39:46Z",
-   "stage": "shaders",
-   "done": 45,
-   "total": 45,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-crater-check-74b69698",
    "since": "2027-01-02T21:42:42Z",
@@ -47,8 +37,8 @@
   {
    "id": "0102-camera-longest3",
    "since": "2027-01-02T21:45:37Z",
-   "stage": "pictures",
-   "done": 12,
+   "stage": "shaders",
+   "done": 13,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "0102-camera-trial4",
    "since": "2027-01-02T21:45:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -66,8 +56,28 @@
   }
  ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-body-census3",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T21:48:08Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 502,
+   "ok": 45,
+   "total": 45,
+   "result": "45/45 ok, JOBS 5, adapter apple/metal-3, render mean 7.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "here": true,
+   "id": "0102-body-census3"
+  },
   {
    "at": "2027-01-02T21:45:41Z",
    "worker": "mac-metal-ae13",
@@ -606,20 +616,6 @@
    "uploaded": true,
    "commit": "626e4e4ce2489774b91b064ded2a0d83b7117c7d",
    "id": "0102-veil-check20"
-  },
-  {
-   "at": "2027-01-02T21:17:31Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 60,
-   "ok": 10,
-   "total": 10,
-   "result": "10/10 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "7432a95d4aa4e21df45c4321c1b25b162d5a31fc",
-   "id": "0102-smooth-fold2"
   }
  ]
 }
