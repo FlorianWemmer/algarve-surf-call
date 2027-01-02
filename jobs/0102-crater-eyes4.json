@@ -1,0 +1,365 @@
+{
+ "note": "Crater: the film at all twelve places, main against joint, air between eye and water",
+ "jobs": [
+  {
+   "name": "main-00",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/00.png"
+  },
+  {
+   "name": "body-00",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/00.png"
+  },
+  {
+   "name": "main-02",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=2",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/02.png"
+  },
+  {
+   "name": "body-02",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=2",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/02.png"
+  },
+  {
+   "name": "main-03",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=3",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/03.png"
+  },
+  {
+   "name": "body-03",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=3",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/03.png"
+  },
+  {
+   "name": "main-04",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=4",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/04.png"
+  },
+  {
+   "name": "body-04",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=4",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/04.png"
+  },
+  {
+   "name": "main-05",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=5",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/05.png"
+  },
+  {
+   "name": "body-05",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=5",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/05.png"
+  },
+  {
+   "name": "main-06",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=6",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/06.png"
+  },
+  {
+   "name": "body-06",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=6",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/06.png"
+  },
+  {
+   "name": "main-07",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=7",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/07.png"
+  },
+  {
+   "name": "body-07",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=7",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/07.png"
+  },
+  {
+   "name": "main-08",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=8",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/08.png"
+  },
+  {
+   "name": "body-08",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=8",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/08.png"
+  },
+  {
+   "name": "main-09",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=9",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/09.png"
+  },
+  {
+   "name": "body-09",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=9",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/09.png"
+  },
+  {
+   "name": "main-10",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=10",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/10.png"
+  },
+  {
+   "name": "body-10",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=10",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/10.png"
+  },
+  {
+   "name": "main-11",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=11",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/11.png"
+  },
+  {
+   "name": "body-11",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=11",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/11.png"
+  },
+  {
+   "name": "main-01",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/01.png"
+  },
+  {
+   "name": "body-01",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/01.png"
+  }
+ ]
+}

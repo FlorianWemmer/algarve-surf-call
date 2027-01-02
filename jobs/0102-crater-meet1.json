@@ -1,0 +1,41 @@
+{
+ "note": "Crater: the lip's end where two breaks meet, joint version with power's law",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-crater-meet-power",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bordeira-power",
+   "route": "bordeira?h=11&life=1&hold=22,1&cam=25,3.2,10,25,0.6,-8,50",
+   "at": 3.3,
+   "film": {
+    "frames": 40,
+    "step": 66.667,
+    "keep": true
+   },
+   "out": "film/bordeira-power.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-meet-power",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-power",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,10,20,0.6,-8,50",
+   "at": 6.0,
+   "film": {
+    "frames": 30,
+    "step": 80,
+    "keep": true
+   },
+   "out": "film/arrifana-power.png",
+   "hide": "riders,people"
+  }
+ ]
+}
