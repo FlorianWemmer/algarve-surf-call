@@ -1,0 +1,178 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 900,
+  "hide": "riders,people"
+ },
+ "note": "Veil: seconds since breaking, painted, at five soft beaches",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "keep": true,
+   "name": "translate-sec"
+  },
+  {
+   "name": "sec-meia0.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.7,
+   "out": "sec/meia0.7.png"
+  },
+  {
+   "name": "sec-meia1.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.7,
+   "out": "sec/meia1.7.png"
+  },
+  {
+   "name": "sec-meia2.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.7,
+   "out": "sec/meia2.7.png"
+  },
+  {
+   "name": "sec-meia3.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 3.7,
+   "out": "sec/meia3.7.png"
+  },
+  {
+   "name": "sec-mos0.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "porto-de-mos?h=10&life=1&fix=22,30,1,323.8,.8823&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.7,
+   "out": "sec/mos0.7.png"
+  },
+  {
+   "name": "sec-mos1.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "porto-de-mos?h=10&life=1&fix=22,30,1,323.8,.8823&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.7,
+   "out": "sec/mos1.7.png"
+  },
+  {
+   "name": "sec-mos2.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "porto-de-mos?h=10&life=1&fix=22,30,1,323.8,.8823&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.7,
+   "out": "sec/mos2.7.png"
+  },
+  {
+   "name": "sec-mos3.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "porto-de-mos?h=10&life=1&fix=22,30,1,323.8,.8823&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 3.7,
+   "out": "sec/mos3.7.png"
+  },
+  {
+   "name": "sec-luz0.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "luz-beach?h=10&life=1&fix=92,36,1,1352.7,.8741&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.7,
+   "out": "sec/luz0.7.png"
+  },
+  {
+   "name": "sec-luz1.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "luz-beach?h=10&life=1&fix=92,36,1,1352.7,.8741&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.7,
+   "out": "sec/luz1.7.png"
+  },
+  {
+   "name": "sec-luz2.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "luz-beach?h=10&life=1&fix=92,36,1,1352.7,.8741&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.7,
+   "out": "sec/luz2.7.png"
+  },
+  {
+   "name": "sec-luz3.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "luz-beach?h=10&life=1&fix=92,36,1,1352.7,.8741&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 3.7,
+   "out": "sec/luz3.7.png"
+  },
+  {
+   "name": "sec-salema0.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "salema?h=10&life=1&fix=91,0,-1,1349.2,.5737&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.7,
+   "out": "sec/salema0.7.png"
+  },
+  {
+   "name": "sec-salema1.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "salema?h=10&life=1&fix=91,0,-1,1349.2,.5737&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.7,
+   "out": "sec/salema1.7.png"
+  },
+  {
+   "name": "sec-salema2.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "salema?h=10&life=1&fix=91,0,-1,1349.2,.5737&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.7,
+   "out": "sec/salema2.7.png"
+  },
+  {
+   "name": "sec-salema3.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "salema?h=10&life=1&fix=91,0,-1,1349.2,.5737&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 3.7,
+   "out": "sec/salema3.7.png"
+  },
+  {
+   "name": "sec-rocha0.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "praia-da-rocha?h=12&life=2&eye=front&fix=22,10,1,324.6,.8915",
+   "clock": "2027-01-01T12:00",
+   "at": 0.7,
+   "out": "sec/rocha0.7.png"
+  },
+  {
+   "name": "sec-rocha1.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "praia-da-rocha?h=12&life=2&eye=front&fix=22,10,1,324.6,.8915",
+   "clock": "2027-01-01T12:00",
+   "at": 1.7,
+   "out": "sec/rocha1.7.png"
+  },
+  {
+   "name": "sec-rocha2.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "praia-da-rocha?h=12&life=2&eye=front&fix=22,10,1,324.6,.8915",
+   "clock": "2027-01-01T12:00",
+   "at": 2.7,
+   "out": "sec/rocha2.7.png"
+  },
+  {
+   "name": "sec-rocha3.7",
+   "build": "f18945b66cc1a2360cfabdc203aa850807646e57",
+   "route": "praia-da-rocha?h=12&life=2&eye=front&fix=22,10,1,324.6,.8915",
+   "clock": "2027-01-01T12:00",
+   "at": 3.7,
+   "out": "sec/rocha3.7.png"
+  }
+ ]
+}
