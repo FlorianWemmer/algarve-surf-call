@@ -2,58 +2,38 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:23:09Z",
- "beat": "2027-01-02T11:26:01Z",
+ "beat": "2027-01-02T11:26:37Z",
  "free_gb": 203,
- "gpu_now": 74,
- "gpu_10min": 60,
+ "gpu_now": 63,
+ "gpu_10min": 54,
  "hold": "PAUSE: update of the kit and farm.py",
- "running": [
+ "running": [],
+ "uploading": [
   {
-   "id": "0102-camera-try3",
-   "since": "2027-01-02T11:23:11Z",
-   "stage": "commit",
-   "done": 22,
-   "total": 22,
-   "large": false,
-   "exclusive": false
+   "id": "0102-wedge-floor",
+   "up": 13,
+   "parts": 21
   },
   {
-   "id": "0102-closeout-check1",
-   "since": "2027-01-02T11:23:11Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
+   "id": "0102-camera-try3",
+   "up": 0,
+   "parts": 45
   },
   {
    "id": "0102-crater-z37",
-   "since": "2027-01-02T11:23:11Z",
-   "stage": "commit",
-   "done": 3,
-   "total": 3,
-   "large": false,
-   "exclusive": false
+   "up": 0,
+   "parts": 3
+  },
+  {
+   "id": "0102-closeout-check1",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "0102-lip-slab3",
-   "since": "2027-01-02T11:23:11Z",
-   "stage": "pictures",
-   "done": 57,
-   "total": 57,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-wedge-floor",
-   "since": "2027-01-02T11:23:11Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
+   "up": 0,
+   "parts": 6
   }
  ],
- "uploading": [],
  "upload_trouble": null
 }

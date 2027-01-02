@@ -5,15 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:23 | 11:26 | 203 GB | 74 %, 60 % | PAUSE: update of the kit and farm.py |
+| mac-metal-ae13 | metal | 2027-01-02 11:23 | 11:26 | 203 GB | 63 %, 54 % | PAUSE: update of the kit and farm.py |
 
-## Running (5)
+## Running (0)
 
-- **0102-camera-try3** 22 of 22, commit, since 11:23, mac-metal-ae13
-- **0102-closeout-check1** 1 of 1, checks, since 11:23, mac-metal-ae13
-- **0102-crater-z37** 3 of 3, commit, since 11:23, mac-metal-ae13
-- **0102-lip-slab3** 57 of 57, pictures, since 11:23, mac-metal-ae13
-- **0102-wedge-floor** 4 of 4, commit, since 11:23, mac-metal-ae13
+Nothing.
 
 ## Waiting (2), in order
 
@@ -22,19 +18,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-All up.
+- 0102-wedge-floor: 13 of 21 parts
+- 0102-camera-try3: 0 of 45 parts
+- 0102-crater-z37: 0 of 3 parts
+- 0102-closeout-check1: 0 of 1 parts
+- 0102-lip-slab3: 0 of 6 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-lip-slab3 | 01-02 11:26 | 3 min | 57/57 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s | not yet |
+| 0102-closeout-check1 | 01-02 11:26 | 3 min | 1/1 ok, JOBS 6, adapter ?/?; check: gpu/0102-closeout ok | not yet |
+| 0102-crater-z37 | 01-02 11:26 | 3 min | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 13.1 s | not yet |
+| 0102-camera-try3 | 01-02 11:26 | 3 min | 22/22 ok, JOBS 6, adapter apple/metal-3, render mean 17.0 s | not yet |
+| 0102-wedge-floor | 01-02 11:26 | 2 min | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 25.6 s | not yet |
 | 0102-crater-gate | 01-02 11:22 | 4 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 7.4 s | yes |
 | 0102-foam-edge1 | 01-02 11:22 | 3 min | 49/49 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
 | 0102-crater-closeout | 01-02 11:22 | 3 min | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 14.0 s | yes |
 | 0102-crater-onset | 01-02 11:17 | 2 min | 34/34 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s; check: gpu/0102-crater ok | yes |
 | 0102-ship-b-check | 01-02 11:17 | 2 min | 1/1 ok, JOBS 6, adapter ?/?; check: gpu/0102-ship-b ok | yes |
-| 0102-camera-try2 | 01-02 11:17 | 2 min | 9/9 ok, JOBS 6, adapter apple/metal-3, render mean 27.6 s | yes |
-| 0102-wedge-check-crater-z37 | 01-02 11:16 | 72 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 20.6 s | yes |
-| 0102-ship-a-gate | 01-02 11:15 | 3 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 7.6 s | yes |
-| 0102-lip-slab2 | 01-02 11:15 | 59 s | 31/31 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
-| 0102-sealight-try3 | 01-02 11:14 | 3 min | 63/63 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s | yes |
