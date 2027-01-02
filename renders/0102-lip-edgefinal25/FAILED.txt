@@ -1,0 +1,4 @@
+0102-lip-edgefinal25: run.js rc=2, no results.json: run.js: unknown build: a925dbf1ac8ab9b6d477f2c64ada658eb196bfa4
+
+--- last 80 lines of logs/farm-run.log ---
+run.js: unknown build: a925dbf1ac8ab9b6d477f2c64ada658eb196bfa4
