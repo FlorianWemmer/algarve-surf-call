@@ -1,0 +1,26 @@
+{
+ "note": "Strip: numbers of the front end read back at Arrifana",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "hide": "sky,land,heap,spray,riders,people",
+  "dpr": 1,
+  "size": "390x844"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "name": "ends",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "route": "arrifana?h=11&life=1&eye=side&ends=1",
+   "clock": "2026-12-31T11:00",
+   "at": -0.75,
+   "out": "ends.png"
+  }
+ ]
+}
