@@ -1,0 +1,59 @@
+{
+ "note": "Strip: a shut tube stays shut, at Amado -1 and 0, Arrifana 2.4 s, Tonel's tube",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t6",
+   "build": "origin/gpu/0102-one-strip-joint6-meas",
+   "keep": true
+  },
+  {
+   "name": "amado-1-new",
+   "build": "origin/gpu/0102-one-strip-joint6-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "hide": "riders,people",
+   "out": "amado-1-new.png"
+  },
+  {
+   "name": "amado0-new",
+   "build": "origin/gpu/0102-one-strip-joint6-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "hide": "riders,people",
+   "out": "amado0-new.png"
+  },
+  {
+   "name": "arrifana-side",
+   "build": "origin/gpu/0102-one-strip-joint6-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 2.4,
+   "hide": "riders,people",
+   "out": "arrifana-side.png"
+  },
+  {
+   "name": "tonel-new",
+   "build": "origin/gpu/0102-one-strip-joint6-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=tube",
+   "clock": "2026-12-31T16:00",
+   "at": 1.36,
+   "hide": "riders,people",
+   "out": "tonel-new.png"
+  }
+ ]
+}
