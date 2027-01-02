@@ -2210,10 +2210,10 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},down:{value:1},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut,light;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward;uniform float share,grade,vivid,keep,seed,facing,flare,down;varying vec2 at;float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut,light;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward;uniform float share,grade,vivid,keep,seed,facing,flare;varying vec2 at;float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}'+fragmentShader});
   // Glare: what exceeds .94 of white. Alpha holds the log of the brightness, for the meter.
   const bright=pass(`
     vec4 tap(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return vec4(max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b))),log(max(luma(c),.001)));}
@@ -2272,8 +2272,7 @@ function finish(T,renderer,fine) {
       float whole=all/256., water=weight>0. ? wet/weight : whole;
       gl_FragColor=vec4(mix(mix(whole,water,smoothstep(.03,.12,weight/256.)),texture2D(past,vec2(.5)).r,keep),weight/256.,0.,1.);
     }`), meters=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type,depthBuffer:false}));
-  let metered=0;
-  let shown=null, graded=null;
+  let metered=0, filmed={};
   // Grading: upscale, occlusion, glare, white balance, exposure, tone curve, motion blur, dither.
   const develop=pass(`
     float hash(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
@@ -2293,8 +2292,8 @@ function finish(T,renderer,fine) {
       c+=.55*textureLod(glare,at,1.5).rgb+.5*textureLod(glare,at,3.2).rgb+.4*textureLod(glare,at,4.8).rgb;
       c*=balance;
       // The sea should reach .40, by a gain of 1.8 at most. Highlights are spared.
-      float opened=mix(1.,clamp(.40/exp(texture2D(light,vec2(.5)).r),down,1.8),grade);
-      c*=pow(opened,opened<1. ? 1. : 1.-smoothstep(-1.4,.4,log(max(luma(c),1e-4))));
+      float opened=mix(1.,clamp(.40/exp(texture2D(light,vec2(.5)).r),1.,1.8),grade);
+      c*=pow(opened,1.-smoothstep(-1.4,.4,log(max(luma(c),1e-4))));
       float peak=max(c.r,max(c.g,c.b));
       if(peak>.70){
         float rolled=.70+.30*(1.-exp((.70-peak)/.45)), excess=peak-rolled;
@@ -2426,12 +2425,10 @@ function finish(T,renderer,fine) {
         facing=toward*smoothstep(altitude,6,12)*(1-smoothstep(altitude,25,40))*(1-tint[8].x);
         flare=toward*smoothstep(altitude,0,3)*(1-smoothstep(altitude,25,40))*(1-tint[8].x);
       }
-      const ride=take?.ride ?? null, cut=!!take && take.shot!==shown;
-      shown=take?.shot ?? null;
-      if (!ride) graded=null;
-      else if (graded?.ride!==ride) graded={ride,first:take.shot,facing};
-      if (ride) { if (take.shot===graded.first) graded.facing=facing; else facing=graded.facing; }
-      develop.uniforms.down.value=ride && !take.close ? .6 : 1;
+      // A shot keeps the exposure of its first picture, and a ride its colour through all its shots.
+      const shot=take?.shot, held=!!shot && shot===filmed.shot;
+      if (held || shot?.ride && shot.ride===filmed.shot?.ride) facing=filmed.facing;
+      filmed={shot,facing};
       develop.uniforms.facing.value=facing*grade;
       develop.uniforms.flare.value=.006*flare*grade;
       develop.uniforms.seed.value=(develop.uniforms.seed.value+1)%64;
@@ -2459,7 +2456,7 @@ function finish(T,renderer,fine) {
         meter.uniforms.unproject.value.copy(view.projectionMatrixInverse);
         meter.uniforms.upward.value.set(m[1],m[5],m[9],m[13]);
       }
-      meter.uniforms.keep.value=ride ? (cut ? 0 : 1) : metered && adapt && !cut ? Math.exp(-Math.min(.1,(now-metered)/1000)/adapt) : 0;
+      meter.uniforms.keep.value=shot ? +held : metered && adapt ? Math.exp(-Math.min(.1,(now-metered)/1000)/adapt) : 0;
       metered=now;
       draw(meter,meters[1]);
       develop.uniforms.light.value=meters[1].texture;

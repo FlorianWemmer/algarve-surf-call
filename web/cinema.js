@@ -207,7 +207,7 @@ function direct(stage) {
     y=Math.max(y,stage.ground(x,z)+.9);
     const shake=hand*.0035*lens/40+air*.0022+mount*.006, rate=mount ? 2.2 : 1;
     const [pan,tilt,lean]=seeds.map(s=>still ? 0 : shake*reelDrift(rate*age,s+next));
-    return {eye:[x,y,z],look,lens,roll:roll+lean,pan,tilt,close,blind:blind ? shot.ride.who : null,shot,ride:shot.ride ?? null};
+    return {eye:[x,y,z],look,lens,roll:roll+lean,pan,tilt,close,blind:blind ? shot.ride.who : null,shot:dark<0 ? null : shot};
   }
   return {
     get on() { return on; },
