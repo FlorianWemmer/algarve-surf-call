@@ -2034,9 +2034,14 @@ void main() {
   vec3 base;
   follows=vec3(-1.,0.,0.);
   if(own){
-    // Columns without a throw are not drawn: their corners lie in one point each and throw away what hangs on them.
+    // Columns without a throw are not drawn: their corners lie in one point each, at the foot of the drawn column beside them if there
+    // is one, and are so steep in follows.x that nothing shows of what hangs between the two.
     vec3 lane=laneAt(position.x);
-    if(!breaksAt(lane.x)) { follows.x=1.; gl_Position=projectionMatrix*viewMatrix*vec4(lane.x,0.,-sweptColumn(lane.x).off,1.); return; }
+    if(!breaksAt(lane.x)) {
+      float beside=laneAt(position.x-spacing.x).x;
+      if(!breaksAt(beside)) beside=laneAt(position.x+spacing.x).x;
+      follows.x=1.e5; gl_Position=projectionMatrix*viewMatrix*vec4(beside,0.,-sweptColumn(beside).off,1.); return;
+    }
     crestHere=crestAcross(0,weightAcross); crestSlope=crestAcross(0,slopeAcross);
     placeHere=placeAcross(row,weightAcross); placeSlope=placeAcross(row,slopeAcross);
     restHere=placeAcross(row+here,weightAcross); restSlope=placeAcross(row+here,slopeAcross);
