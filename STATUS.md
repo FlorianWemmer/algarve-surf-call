@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 00:24 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:25 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:24 | 139 GB | 82 %, 70 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:25 | 137 GB | 30 %, 68 % | working |
 
 ## Running (6)
 
 - **000-2236-cinema-barrels-m2235** 12 of 12, pictures, since 00:08, mac-metal-ae13
 - **000-0-1-0018-early-g** 78 of 78 LARGE, shaders, since 00:17, mac-metal-ae13
 - **000-0-1-0020-lip-hang-early** 14 of 14, shaders, since 00:20, mac-metal-ae13
-- **000-0-1-0022-foamlook-t37diag** 7 of 9, pictures, since 00:22, mac-metal-ae13
-- **000-0-1-0003-tube-slabdbg2** 0 of 2, pictures, since 00:24, mac-metal-ae13
+- **000-0-1-0022-foamlook-t37diag** 9 of 9, pictures, since 00:22, mac-metal-ae13
+- **000-0-1-0003-tube-slabdbg2** 2 of 2, pictures, since 00:24, mac-metal-ae13
 - **000-0-1-0025-field-rhythm** 0 of 78 LARGE, pictures, since 00:24, mac-metal-ae13
 
 ## Waiting (11), in order
@@ -32,13 +32,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-2227-foamlook-8: 0 of 5 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-2227-foamlook-8 | 01-02 00:24 | 16 min | 135/135 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s | not yet |
+| 000-2227-foamlook-8 | 01-02 00:24 | 16 min | 135/135 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s | yes |
 | 000-0-2300-shoulder-cuts2 | 01-02 00:23 | 20 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 000-0-0-001533-xl-peel-c-ship | 01-02 00:22 | 5 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-1-0002-tube-slabdbg | 01-02 00:20 | 3 min | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 46.6 s | yes |

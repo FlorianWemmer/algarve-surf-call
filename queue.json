@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:24:52Z",
- "disk_free_gb": 139,
+ "updated": "2027-01-02T00:25:31Z",
+ "disk_free_gb": 137,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:24:52Z",
-   "free_gb": 139,
-   "gpu_now": 82,
-   "gpu_10min": 70,
+   "beat": "2027-01-02T00:25:31Z",
+   "free_gb": 137,
+   "gpu_now": 30,
+   "gpu_10min": 68,
    "hold": null
   }
  ],
@@ -48,7 +48,7 @@
    "id": "000-0-1-0022-foamlook-t37diag",
    "since": "2027-01-02T00:22:36Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 9,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-1-0003-tube-slabdbg2",
    "since": "2027-01-02T00:24:03Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 2,
    "large": false,
    "exclusive": false,
@@ -198,14 +198,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-2227-foamlook-8",
-   "up": 0,
-   "parts": 5,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T00:24:40Z",
@@ -216,7 +209,8 @@
    "result": "135/135 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s",
    "failed": null,
    "parts": 5,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "745eec56f0e18f43ff8103835f7fda8f28c6455f",
    "id": "000-2227-foamlook-8"
   },
   {
