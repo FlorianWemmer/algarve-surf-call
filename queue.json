@@ -1,41 +1,31 @@
 {
- "updated": "2027-01-02T18:47:59Z",
+ "updated": "2027-01-02T18:48:33Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:35:58Z",
-   "beat": "2027-01-02T18:47:59Z",
+   "beat": "2027-01-02T18:48:33Z",
    "free_gb": 168,
-   "gpu_now": 43,
-   "gpu_10min": 33,
+   "gpu_now": 0,
+   "gpu_10min": 30,
    "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
- "running": [
-  {
-   "id": "0102-strip-99",
-   "since": "2027-01-02T18:45:56Z",
-   "stage": "pictures",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-white-rim2",
-   "since": "2027-01-02T18:46:27Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [
+  {
+   "id": "000-sealight-shade3",
+   "kind": "pictures",
+   "total": 22,
+   "pictures": 20,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-crater-dark1",
    "kind": "pictures",
@@ -116,6 +106,34 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T18:48:02Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 125,
+   "ok": 1,
+   "total": 7,
+   "result": "1/7 ok, JOBS 5, adapter apple/metal-3, render mean 5.1 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "c0fb05b1e762aa1329914acebb83ee89746864bd",
+   "id": "0102-strip-99"
+  },
+  {
+   "at": "2027-01-02T18:48:02Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 95,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.2 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "7b7e2bd12a816cc5f0ecf61847f960f4f079114c",
+   "id": "0102-white-rim2"
+  },
   {
    "at": "2027-01-02T18:47:55Z",
    "worker": "mac-metal-ae13",
@@ -627,32 +645,6 @@
    "uploaded": true,
    "commit": "cbd258e3158c454c7314e742919c53f473c18d42",
    "id": "000-0102-strip-91"
-  },
-  {
-   "at": "2027-01-02T18:10:17Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 143,
-   "ok": 22,
-   "total": 22,
-   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s",
-   "failed": null,
-   "parts": 14,
-   "uploaded": true,
-   "commit": "3c1aa61665d928bc4066d3ec158abe9e2bf837e7",
-   "id": "0102-smooth-cells3"
-  },
-  {
-   "at": "2027-01-02T18:09:48Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 163,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 16.4 s",
-   "failed": null,
-   "parts": 17,
-   "uploaded": true,
-   "commit": "67e2e9f17f97acbbf416dbe3b28e281226511ce4",
-   "id": "0102-veil-last12"
   }
  ]
 }

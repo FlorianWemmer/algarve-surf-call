@@ -2,31 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:35:58Z",
- "beat": "2027-01-02T18:47:59Z",
+ "beat": "2027-01-02T18:48:33Z",
  "free_gb": 168,
- "gpu_now": 43,
- "gpu_10min": 33,
+ "gpu_now": 0,
+ "gpu_10min": 30,
  "hold": "PAUSE: update of farm.py, about two minutes",
- "running": [
-  {
-   "id": "0102-strip-99",
-   "since": "2027-01-02T18:45:56Z",
-   "stage": "pictures",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-rim2",
-   "since": "2027-01-02T18:46:27Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [],
  "upload_trouble": null
 }
