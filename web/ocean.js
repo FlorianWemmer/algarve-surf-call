@@ -6589,11 +6589,14 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           float pixel=max(length(dx.xz),length(dy.xz))*6.8;
           float stones=nearby*smoothstep(.37,.67,yard)*smoothstep(.87,.99,up);
           if(stones>.002){
-            paving.x+=.47*mod(floor(paving.y),2.);
+            // Worn courses wander together. Vary block lengths by row and chip the arrises.
+            paving+=.23*(gritColour.rg-.5)+.085*sin(paving.yx*.53);
+            float course=fract(sin(floor(paving.y)*17.4)*438.2);
+            paving.x=paving.x*(.88+.24*course)+course;
             vec2 block=floor(paving), q=fract(paving)-.5;
             float tone=fract(sin(dot(block,vec2(17.83,71.21)))*2314.19);
-            vec2 edge=abs(q)+.026*(gritColour.rg-.5);
-            float inset=.5-max(edge.x,edge.y)-.13*min(edge.x,edge.y);
+            vec2 edge=abs(q)+.078*(gritColour.rg-.5);
+            float inset=.49-max(edge.x,edge.y)-(.10+.18*tone)*min(edge.x,edge.y);
             float aa=max(.009,.52*pixel);
             float lip=smoothstep(.015-aa,.015+aa,inset);
             vec3 tile=mix(vec3(.61,.565,.49),vec3(.85,.81,.72),tone);
@@ -6607,7 +6610,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           colour*=1.-.22*smoothstep(.50,.95,yard);
           colour=mix(colour,vec3(.43,.41,.39)*(.74+.37*direct+.13*grit.g),
                      mask.r*(1.-.62*blend)*(1.-stone)*smoothstep(1.,3.,bed.y)*(1.-smoothstep(725.,790.,extent)));
-          colour*=1.-.44*mask.g;
+          float contact=texture2D(roadMask,clamp(.5+bed.xz/640.,0.,1.)).g;
+          colour*=1.-.66*contact*(1.-smoothstep(298.,320.,extent));
         #endif
         vec3 eye=normalize(cameraPosition-point);
         vec2 seedUV=.5+(bed.xz+vec2(0.,29.))/1152.;

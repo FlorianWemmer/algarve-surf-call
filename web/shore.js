@@ -1078,6 +1078,14 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         vec4 h=fract(sin(vec4(0.,1.,57.,58.)+mod(i.x,509.)+57.*mod(i.y,509.))*43758.5453);
         return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);
       }
+      // Signed distance to a hand-cut stone. Worn corners and chipped sides
+      // remain inside the cell so that adjacent blocks share a recessed joint.
+      float stoneEdge(vec2 centre,float seed,float fleck){
+        float radius=.06+.13*fract(seed*37.);
+        vec2 corner=max(abs(centre)-(.5-radius),0.);
+        float cut=.031+.032*fract(seed*13.)+.056*(fleck-.5);
+        return length(corner)-radius+min(max(abs(centre.x),abs(centre.y))-.5+radius,0.)+cut;
+      }
       void main(){
         vec3 n=normalize(axis);
         if (n.y<0.) n=-n;
@@ -1114,24 +1122,32 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         float setts=${town ? 'step(2.25,lane.z)*step(lane.z,2.51)*(1.-smoothstep(240.,390.,length(point.xz)))' : '0.'};
         vec2 laneDx=dFdx(lane.xy), laneDy=dFdy(lane.xy);
         vec3 worldDx=dFdx(point), worldDy=dFdy(point);
+        // Use the longer pixel dimension along the road, including foreshortening.
+        float footprint=max(length(laneDx),length(laneDy));
         if(setts>0.){
-          vec2 grid=vec2(lane.x+lane.y,lane.x-lane.y)*4.6+.29*(grit.rb-.5);
-          grid.x+=.5*mod(floor(grid.y),2.)+.27*fract(sin(floor(grid.y)*13.7)*419.);
+          vec2 grid=vec2(lane.x+lane.y,lane.x-lane.y)*4.6;
+          // Bow several courses together, then offset individual joints.
+          grid+=.45*(vec2(speck(point.xz*1.8),speck(point.zx*2.3))-.5)+.26*(grit.rb-.5);
+          float row=floor(grid.y), lengthScale=.86+.22*fract(sin(row*13.7)*419.);
+          grid.x=grid.x*lengthScale+.5*mod(row,2.);
           vec2 bevel=fract(grid)-.5;
-          float gap=smoothstep(.38,.5,max(abs(bevel.x),abs(bevel.y))+.19*abs(bevel.x*bevel.y));
           float tone=fract(sin(dot(floor(grid),vec2(48.3,17.9)))*4375.5);
-          float detail=1.-smoothstep(.025,.085,grain);
+          float edge=stoneEdge(bevel,tone,grit.g);
+          float aa=max(.018,2.35*footprint), detail=1.-smoothstep(.04,.14,footprint);
+          float gap=smoothstep(-aa,aa,edge);
           vec3 cobble=vec3(.63,.615,.565)*(.85+.25*worn.g+.12*grit.g);
-          cobble*=1.+detail*(.31*(tone-.5)-.54*gap+.16*(grit.g-.5));
-          // Chamfer the cut edges at the joint in the two diagonal directions of the lane.
-          vec2 slope=bevel*smoothstep(vec2(.25),vec2(.47),abs(bevel));
+          float recess=smoothstep(-.095-aa,aa,edge);
+          cobble*=mix(.87,1.+.32*(tone-.5)-.43*gap-.15*recess+.20*(grit.g-.5),detail);
+          // Tilt the worn rim into the joint, fading to a flat dirt bed at its centre.
+          vec2 slope=bevel*smoothstep(vec2(.26),vec2(.45),abs(bevel))*vec2(lengthScale,1.);
           vec2 tilt=vec2(slope.x+slope.y,slope.x-slope.y);
           // Invert the projected lane basis so grazing views keep the same bevel direction.
           float det=laneDx.x*laneDy.y-laneDx.y*laneDy.x;
           vec3 lip=sign(det)*((tilt.x*laneDy.y-tilt.y*laneDy.x)*worldDx
-                             +(tilt.y*laneDx.x-tilt.x*laneDx.y)*worldDy);
-          n=normalize(n+.46*detail*setts*(1.-smoothstep(-soft,soft,off))*lip/max(.00001,length(lip)));
-          paint=mix(paint,cobble,setts*(1.-smoothstep(-soft,soft,off)));
+                             +(tilt.y*laneDx.x-tilt.x*laneDx.y)*worldDy)/max(1e-9,abs(det));
+          float paved=setts*(1.-smoothstep(-soft,soft,off));
+          n=normalize(n+.69*detail*paved*(1.-gap)*lip);
+          paint=mix(paint,cobble,paved);
           track*=1.-setts;
         }
         vec3 dust=mix(vec3(.42,.38,.31),vec3(.52,.47,.38),worn.g)*(.85+.25*grit.g);
@@ -1139,11 +1155,11 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         // Calçada: staggered limestone setts with uneven joints and a dark basalt border.
         vec2 paver=vec2(off,lane.y)*10.+.23*(grit.rb-.5);
         paver.y+=.5*mod(floor(paver.x),2.);
-        vec2 joint=abs(fract(paver)-.5);
-        float seam=smoothstep(.405,.49,max(joint.x,joint.y));
         float stone=fract(sin(dot(floor(paver),vec2(37.9,79.3)))*4375.5);
+        float width=max(.018,5.*footprint);
+        float seam=smoothstep(-width,width,stoneEdge(fract(paver)-.5,stone,grit.g));
         vec3 lime=vec3(.66,.625,.55)*(.88+.24*worn.g);
-        lime*=1.+close*(.28*(stone-.5)-.39*seam+.14*(grit.g-.5));
+        lime*=mix(.91,1.+.28*(stone-.5)-.39*seam+.14*(grit.g-.5),1.-smoothstep(.026,.092,footprint));
         lime*=1.-.63*(1.-smoothstep(.046,.046+soft,abs(off-.35)))*min(1.,.10/soft);
         vec3 side=mix(dust,lime,kerb);
         paint=mix(paint,dust,.55*(1.-kerb)*smoothstep(-.75,.05,off+.5*(grit.r-.5)));
