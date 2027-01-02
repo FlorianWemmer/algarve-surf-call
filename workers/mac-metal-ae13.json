@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:43:08Z",
- "free_gb": 142,
- "gpu_now": 41,
- "gpu_10min": 37,
+ "beat": "2027-01-02T17:43:46Z",
+ "free_gb": 160,
+ "gpu_now": 82,
+ "gpu_10min": 40,
  "hold": null,
  "running": [
-  {
-   "id": "0102-smooth-stay4",
-   "since": "2027-01-02T17:39:47Z",
-   "stage": "commit",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-crater-next5b",
    "since": "2027-01-02T17:41:46Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 7,
    "total": 7,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-camera-under3",
    "since": "2027-01-02T17:41:49Z",
    "stage": "pictures",
-   "done": 28,
+   "done": 39,
    "total": 47,
    "large": false,
    "exclusive": false
@@ -39,17 +30,17 @@
    "id": "0102-veil-gate12",
    "since": "2027-01-02T17:41:52Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 66,
    "large": true,
    "exclusive": false
   },
   {
-   "id": "000-0102-strip-78",
-   "since": "2027-01-02T17:42:29Z",
+   "id": "0102-closeout-lobes-check",
+   "since": "2027-01-02T17:43:37Z",
    "stage": "pictures",
-   "done": 1,
-   "total": 4,
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   }
@@ -59,6 +50,11 @@
    "id": "000-0102-strip-77",
    "up": 0,
    "parts": 5
+  },
+  {
+   "id": "000-0102-strip-78",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "0102-crater-crumble3",
@@ -597,6 +593,11 @@
   },
   {
    "id": "0102-veil-check12",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-smooth-stay4",
    "up": 0,
    "parts": 1
   },
