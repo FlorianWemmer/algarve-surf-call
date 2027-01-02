@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:07:46Z",
+ "updated": "2027-01-02T13:08:18Z",
  "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:07:46Z",
+   "beat": "2027-01-02T13:08:18Z",
    "free_gb": 172,
-   "gpu_now": 17,
-   "gpu_10min": 32,
+   "gpu_now": 7,
+   "gpu_10min": 31,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 12,
    "total": 25,
    "large": false,
    "exclusive": true,
@@ -150,14 +150,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-critic-air",
-   "up": 90,
-   "parts": 110,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-critic-home",
-   "up": 0,
+   "up": 2,
    "parts": 74,
    "worker": "mac-metal-ae13"
   },
@@ -634,7 +628,8 @@
    "result": "18/18 ok, JOBS 5, adapter apple/metal-3, render mean 13.7 s",
    "failed": null,
    "parts": 110,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "2f9c3ac3a574c3e79216ab1c2062e3e123182f2f",
    "id": "0102-critic-air"
   },
   {
