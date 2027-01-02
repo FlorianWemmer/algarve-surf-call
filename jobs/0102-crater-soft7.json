@@ -1,0 +1,107 @@
+{
+ "note": "Crater: foam's bursts and veil's crest of soft waves together on next7",
+ "jobs": [
+  {
+   "build": "656d0b56f97e20b59357d65cccff5ef469979f25",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2027-01-01T10:00",
+   "name": "meia",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": 1.2,
+   "out": "soft/meia.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "656d0b56f97e20b59357d65cccff5ef469979f25",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2027-01-01T12:00",
+   "name": "rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=front",
+   "at": 1.2,
+   "out": "soft/rocha.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "656d0b56f97e20b59357d65cccff5ef469979f25",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2027-01-01T12:00",
+   "name": "luz",
+   "route": "luz-beach?h=12&life=1&eye=front",
+   "at": 1.2,
+   "out": "soft/luz.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "656d0b56f97e20b59357d65cccff5ef469979f25",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "name": "cor",
+   "route": "cordoama?h=11&life=1&eye=front",
+   "at": 0.8,
+   "out": "soft/cor.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "656d0b56f97e20b59357d65cccff5ef469979f25",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T12:00",
+   "name": "bel",
+   "route": "beliche?h=12&life=1&eye=front",
+   "at": 0.8,
+   "out": "soft/bel.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "656d0b56f97e20b59357d65cccff5ef469979f25",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T16:00",
+   "name": "ton",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 1.2,
+   "out": "soft/ton.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  }
+ ]
+}
