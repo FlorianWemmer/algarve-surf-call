@@ -1,0 +1,71 @@
+{
+ "note": "Carrapateira's open end: the lip's inner side with strip's new thickness",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-one-strip-way8",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-way8-after",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-way8",
+   "size": "1280x720",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "car0.5-before",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "out": "car8/0.5-before.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-way8-after",
+   "size": "1280x720",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "car0.5-after",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side",
+   "clock": "2027-01-01T09:00",
+   "at": 0.5,
+   "out": "car8/0.5-after.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-way8",
+   "size": "1280x720",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "car0.9-before",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side",
+   "clock": "2027-01-01T09:00",
+   "at": 0.9,
+   "out": "car8/0.9-before.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-way8-after",
+   "size": "1280x720",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "car0.9-after",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side",
+   "clock": "2027-01-01T09:00",
+   "at": 0.9,
+   "out": "car8/0.9-after.png"
+  }
+ ]
+}
