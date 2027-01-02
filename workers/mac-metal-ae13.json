@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:49:23Z",
+ "beat": "2027-01-02T16:50:05Z",
  "free_gb": 160,
- "gpu_now": 0,
- "gpu_10min": 32,
+ "gpu_now": 14,
+ "gpu_10min": 31,
  "hold": null,
  "running": [
-  {
-   "id": "0102-strip-60",
-   "since": "2027-01-02T16:47:05Z",
-   "stage": "commit",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-veil-gate10",
    "since": "2027-01-02T16:48:46Z",
@@ -30,7 +21,7 @@
    "id": "0102-camera-dive3",
    "since": "2027-01-02T16:48:46Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 28,
    "total": 31,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-power-strips1",
    "since": "2027-01-02T16:48:53Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 3,
    "total": 13,
    "large": false,
    "exclusive": false
@@ -52,22 +43,21 @@
    "total": 8,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "0102-closeout-early2",
+   "since": "2027-01-02T16:49:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-61",
-   "up": 0,
-   "parts": 4
-  },
-  {
-   "id": "0102-crater-eyes3",
-   "up": 2,
-   "parts": 5
-  },
-  {
    "id": "0102-veil-real",
-   "up": 0,
+   "up": 7,
    "parts": 57
   },
   {
@@ -619,6 +609,11 @@
    "id": "0102-camera-dive2",
    "up": 0,
    "parts": 4
+  },
+  {
+   "id": "0102-strip-60",
+   "up": 0,
+   "parts": 23
   },
   {
    "id": "0102-closeout-early",
