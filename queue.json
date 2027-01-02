@@ -1,31 +1,31 @@
 {
- "updated": "2027-01-02T16:58:06Z",
+ "updated": "2027-01-02T16:58:11Z",
  "disk_free_gb": 158,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
-   "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:58:06Z",
+   "since": "2027-01-02T16:58:09Z",
+   "beat": "2027-01-02T16:58:11Z",
    "free_gb": 158,
-   "gpu_now": 0,
-   "gpu_10min": 29,
-   "hold": "stopped"
+   "gpu_now": null,
+   "gpu_10min": null,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "000-0102-strip-63",
-   "kind": "pictures",
+   "since": "2027-01-02T16:58:11Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 4,
-   "pictures": 2,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
   {
    "id": "000-0102-veil-time",
    "kind": "pictures",
