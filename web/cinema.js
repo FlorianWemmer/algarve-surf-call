@@ -191,6 +191,7 @@ const reelFrames=[['arrive','waiting'],['along','shore'],['cliff','waiting'],['a
 // The order of the shots at one beach: the place, a wave, its people or the place again, and on to the next beach after
 // half a minute. Every round along the coast has other shots, other light and another wave.
 const reelRound=turn=>turn+Math.floor(turn/reelPlaces.length);
+const reelWord=name=>new URLSearchParams(globalThis.location?.hash.split('?')[1]).get(name);
 function reelAt(set,turn) {
   turn=reelRound(turn);
   const side=turn%2 ? 1 : -1, [before,after]=reelFrames[turn%5].map(name=>({name,length:name==='shore' ? 4.5 : 8,fade:1100,at:reelViews[name](set,side)})).map(shot=>shot.at ? [shot] : []);
@@ -201,6 +202,7 @@ function reelAt(set,turn) {
   const ridden=ride ? reelRide(ride,turn) : [], other=set.rides.find(r=>r!==ride);
   // A short ride is followed by the other one, if that lasts. The camera on the arm comes once.
   if (ride && ridden.reduce((sum,s)=>sum+s.length,0)<8 && (other?.worth ?? 0)>3.5) ridden.push(...reelRide(other,turn+1,!ridden.some(s=>s.name==='nose')));
+  if (reelWord('ride') && (ride || empty.length)) return [...empty,...ride ? reelRide(ride,turn) : []];
   return [...before,...empty,...ridden,...after];
 }
 // From a second and a half before the lip first falls until it has run for three.
@@ -208,7 +210,7 @@ function reelBarrel(set,peel,name) {
   const from=peel.from-1.5, to=Math.min(peel.to,peel.from+3.2)+.6, crest=(x,time)=>set.crest(x,time,peel.wave).z;
   const place=time=>{ const x=reelFalls(peel,time); return {x,z:crest(x,time),ahead:crest(x+peel.way*(name==='channel' ? 20 : 9),time),tall:peel.height}; };
   const shot=reelBarrels[name]({way:peel.way,end:place(to)});
-  return [{name,clock:from,length:to-from,fade:700,at:(u,time)=>shot(u,place(time))}];
+  return [{name,wave:peel.wave,clock:from,length:to-from,fade:700,at:(u,time)=>shot(u,place(time))}];
 }
 // Seconds from the cut to the pop: the last strokes.
 const reelStart=-1.8;
@@ -245,23 +247,28 @@ function reelRide(ride,turn,nose=true) {
 // a surfer and the water are. step() says for every picture where the camera is.
 function direct(stage) {
   const {uniforms}=stage, clock=uniforms.clock, seeds=[1.3,4.1,7.7];
-  let on=false, turn=0, set=null, shots=[], next=0, shot=null, age=0, dark=0, still=false, calmed=null, level=null, rise=null;
+  let took=0; const now_=()=>new Event('x').timeStamp, timed=stage=>{ const rides=stage.rides(), t=now_(); stage.rides2(); const a=now_(), w=reelWaves({...stage,rides:()=>rides}); took=[a-t,now_()-a]; return w; };
+  let on=false, turn=0, set=null, last=null, surveyed=false, shots=[], next=0, shot=null, age=0, dark=0, still=false, calmed=null, level=null, rise=null;
   // Behind the curtain: the next beach is set up there, and it stays closed until its first pictures are complete.
   const curtain=.75;
   // A round without a single shot goes on to the next beach, once round the coast at most. If none has a shot the
   // curtain stays closed: leaving the film opens it.
   function open() {
+    // Measurement only: survey=N sets up the first N rounds and tells their rides.
+    for (let k=0, n=+(reelWord('survey') ?? 0);k<n && !surveyed;k++) { const [id,height,period]=reelPlaces[k%reelPlaces.length]; stage.go(id,height,period,reelLights[reelRound(k)%reelLights.length]); Object.assign(set ??= {},timed(stage)); stage.note({rides:set.rides.map(r=>[r.turn.wave,r.lip,+r.score.toFixed(1),+r.time.toFixed(2),+r.worth.toFixed(2)]),barrels:set.barrels.map(b=>[b.wave,b.way,+b.height.toFixed(2),+(b.to-b.from).toFixed(2),b.points[0].x,b.points.at(-1).x]),ms:took}); }
+    surveyed=true;
     for (let tried=1;;tried++) {
       const [id,height,period]=reelPlaces[turn%reelPlaces.length];
       set=stage.go(id,height,period,reelLights[reelRound(turn)%reelLights.length]);
-      Object.assign(set,{crest:stage.crest},still ? {rides:[],barrels:[]} : reelWaves(stage));
+      Object.assign(set,{crest:stage.crest},still ? {rides:[],barrels:[]} : timed(stage));
+      if (!still) stage.note({rides:set.rides.map(r=>[r.turn.wave,r.lip,+r.score.toFixed(1),+r.time.toFixed(2),+r.worth.toFixed(2)]),barrels:set.barrels.map(b=>[b.wave,b.way,+b.height.toFixed(2),+(b.to-b.from).toFixed(2),b.points[0].x,b.points.at(-1).x]),ms:took});
       shots=reelAt(set,turn);
       if (shots.length || tried>=reelPlaces.length) break;
       turn++;
     }
     for (const shot of shots) {
       if (shot.at?.ahead) shot.clock=before(...shot.at.ahead,shot.length+1.5);
-      shot.aside=still ? [0,0] : aside(shot);
+      { const t=new Event('x').timeStamp; shot.aside=still ? [0,0] : aside(shot); stage.step?.([shot.name,shot.aside.map(v=>+v.toFixed(2)),+(new Event('x').timeStamp-t).toFixed(1)]); }
     }
     next=0; shot=null;
     if (!shots.length) { dark=Infinity; return; }
@@ -339,15 +346,17 @@ function direct(stage) {
     y=Math.max(y,stage.ground(x,z)+.9);
     const shake=hand*.0035*lens/40+air*.0022+mount*.006, rate=mount ? 2.2 : 1;
     const [pan,tilt,lean]=seeds.map(s=>still ? 0 : shake*reelDrift(rate*age,s+next));
+    last={name:shot.name,t:shot.ride ? now-shot.ride.pops : age,u,look,water,hidden:water==null ? null : rise,surfer:shot.ride ? stage.surfer(shot.ride,now-shot.ride.pops) : null,who:shot.ride?.who,wave:shot.ride?.turn?.wave ?? shot.wave};
     return {eye:[x,y,z],look,lens,roll:roll+lean,pan,tilt,close,blind:blind ? shot.ride.who : null,shot:dark<0 ? null : shot};
   }
   return {
     get on() { return on; },
+    get last() { return last; },
     // Behind the closed curtain the water waits for the first shot.
     get pace() { return dark<0 ? 0 : 1; },
     start(id,quiet) {
       const known=reelPlaces.findIndex(p=>p[0]===id);
-      on=true; still=quiet; turn=Math.max(0,known); dark=curtain; shot=null;
+      on=true; still=quiet; turn=+(reelWord('turn') ?? Math.max(0,known)); dark=curtain; shot=null;
       stage.curtain(true);
     },
     stop() { on=false; shot=null; set=null; stage.curtain(false); stage.announce(''); },
