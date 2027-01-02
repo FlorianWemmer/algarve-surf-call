@@ -5,25 +5,20 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:36 | 174 GB | 63 %, 48 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:36 | 173 GB | 0 %, 48 % | working |
 
-## Running (4)
+## Running (2)
 
-- **0102-smooth-proof1** 7 of 7, commit, since 15:32, mac-metal-ae13
-- **0102-veil-gate5** 60 of 61, pictures, since 15:32, mac-metal-ae13
-- **0102-crater-eyes4** 25 of 25, pictures, since 15:32, mac-metal-ae13
-- **0102-crater-crumble2** 14 of 14, pictures, since 15:32, mac-metal-ae13
+- **000-0102-strip-36** 0 of 4, prepare, since 15:36, mac-metal-ae13
+- **0102-veil-real5** 0 of 4, prepare, since 15:36, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (0), in order
 
-1. 000-0102-strip-36: 3 pictures
-2. 0102-veil-real5: 4 pictures
+Nothing.
 
 ## Pictures going up
 
-- 0102-crater-pink1: 29 of 31 parts
-- 0102-shade-check2: 0 of 1 parts
-- 0102-smooth-move3: 0 of 82 parts
+- 0102-smooth-move3: 49 of 82 parts
 - 0102-striplip-solid: 0 of 2 parts
 - 0102-one-ledge1: 0 of 1 parts
 - 0102-shade-f1: 0 of 18 parts
@@ -95,19 +90,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-white-endlook: 0 of 1 parts
 - 0102-crater-meet1: 0 of 8 parts
 - 0102-strip-holes7: 0 of 19 parts
+- 0102-smooth-proof1: 0 of 45 parts
+- 0102-crater-crumble2: 0 of 57 parts
+- 0102-crater-eyes4: 0 of 54 parts
+- 0102-veil-gate5: 0 of 7 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-crater-eyes4 | 01-02 15:36 | 4 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 28.5 s | not yet |
+| 0102-crater-crumble2 | 01-02 15:36 | 3 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s | not yet |
+| 0102-veil-gate5 | 01-02 15:36 | 4 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 2.8 s | not yet |
+| 0102-smooth-proof1 | 01-02 15:36 | 4 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 19.4 s | not yet |
 | 000-0102-white-end2 | 01-02 15:33 | 3 min | 52/52 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s | yes |
 | 0102-strip-holes7 | 01-02 15:33 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | not yet |
 | 0102-crater-meet1 | 01-02 15:32 | 113 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 10.5 s | not yet |
 | 000-sealight-blink | 01-02 15:32 | 105 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s | yes |
 | 000-0102-strip-34 | 01-02 15:31 | 44 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | yes |
 | 0102-white-endlook | 01-02 15:31 | 7 s | run.js rc=2, no results.json: run.js: unknown build: 134d22136ba13d53761a8b1ee661a2a89ff4624a | not yet |
-| 000-gate-e25751f68e | 01-02 15:30 | 76 s | gate: e25751f68ecc ok | yes |
-| 0102-smooth-rows1 | 01-02 15:29 | 2 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 18.4 s | not yet |
-| 000-0102-white-end1 | 01-02 15:29 | 2 min | 52/52 ok, JOBS 5, adapter apple/metal-3, render mean 4.1 s | yes |
-| 0102-strip-holes6 | 01-02 15:28 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 11.8 s | not yet |
