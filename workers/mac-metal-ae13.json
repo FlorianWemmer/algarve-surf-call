@@ -2,36 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T22:18:29Z",
- "free_gb": 153,
- "gpu_now": 99,
+ "beat": "2027-01-02T22:19:07Z",
+ "free_gb": 154,
+ "gpu_now": 43,
  "gpu_10min": 56,
  "hold": null,
  "running": [
-  {
-   "id": "0102-body-cut3",
-   "since": "2027-01-02T22:11:34Z",
-   "stage": "shaders",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-clash2",
    "since": "2027-01-02T22:11:37Z",
    "stage": "shaders",
    "done": 57,
    "total": 57,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-body-falls2",
-   "since": "2027-01-02T22:11:59Z",
-   "stage": "shaders",
-   "done": 45,
-   "total": 45,
    "large": false,
    "exclusive": false
   },
@@ -48,7 +30,7 @@
    "id": "0102-veil-limit4",
    "since": "2027-01-02T22:16:51Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 19,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -57,8 +39,17 @@
    "id": "0102-camera-trial6",
    "since": "2027-01-02T22:17:00Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 11,
    "total": 11,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-148",
+   "since": "2027-01-02T22:18:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 2,
    "large": false,
    "exclusive": false
   }
