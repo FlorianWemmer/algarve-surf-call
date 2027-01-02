@@ -1,0 +1,293 @@
+{
+ "note": "Closeout: do the heap stills hold in a film, 16 ms steps",
+ "jobs": [
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "build": "349f0d9f92253c59c6178ec3a463abb7ef00e077",
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "at": 4.7,
+   "name": "arrifana-4.7-with",
+   "out": "with/arrifana-4.7.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "build": "9ecdc974251cc6daba05309f38ec2b2fe4ec9482",
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "at": 4.7,
+   "name": "arrifana-4.7-without",
+   "out": "without/arrifana-4.7.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "build": "349f0d9f92253c59c6178ec3a463abb7ef00e077",
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "at": 6.0,
+   "name": "arrifana-6.0-with",
+   "out": "with/arrifana-6.0.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "build": "9ecdc974251cc6daba05309f38ec2b2fe4ec9482",
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "at": 6.0,
+   "name": "arrifana-6.0-without",
+   "out": "without/arrifana-6.0.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "build": "349f0d9f92253c59c6178ec3a463abb7ef00e077",
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "clock": "2026-12-31T12:00",
+   "route": "amado?h=12&life=1&eye=front",
+   "at": 3.0,
+   "name": "amado12-3.0-with",
+   "out": "with/amado12-3.0.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "build": "9ecdc974251cc6daba05309f38ec2b2fe4ec9482",
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "clock": "2026-12-31T12:00",
+   "route": "amado?h=12&life=1&eye=front",
+   "at": 3.0,
+   "name": "amado12-3.0-without",
+   "out": "without/amado12-3.0.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "build": "349f0d9f92253c59c6178ec3a463abb7ef00e077",
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "clock": "2026-12-31T12:00",
+   "route": "amado?h=12&life=1&eye=front",
+   "at": 3.4,
+   "name": "amado12-3.4-with",
+   "out": "with/amado12-3.4.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "build": "9ecdc974251cc6daba05309f38ec2b2fe4ec9482",
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "clock": "2026-12-31T12:00",
+   "route": "amado?h=12&life=1&eye=front",
+   "at": 3.4,
+   "name": "amado12-3.4-without",
+   "out": "without/amado12-3.4.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "41f7e4c2c3f8c11150d79ee09f0ac82dbd6e7a18",
+   "clock": "2027-01-01T10:00",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": 4.0,
+   "name": "meia-4.0-with",
+   "out": "with/meia-4.0.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "b584c6ad2127bb68f877c42fcd3e573dcc163952",
+   "clock": "2027-01-01T10:00",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": 4.0,
+   "name": "meia-4.0-without",
+   "out": "without/meia-4.0.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "41f7e4c2c3f8c11150d79ee09f0ac82dbd6e7a18",
+   "clock": "2027-01-01T10:00",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "at": 4.0,
+   "name": "luz-4.0-with",
+   "out": "with/luz-4.0.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "b584c6ad2127bb68f877c42fcd3e573dcc163952",
+   "clock": "2027-01-01T10:00",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "at": 4.0,
+   "name": "luz-4.0-without",
+   "out": "without/luz-4.0.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "41f7e4c2c3f8c11150d79ee09f0ac82dbd6e7a18",
+   "clock": "2027-01-01T10:00",
+   "route": "salema?h=10&life=1&eye=front",
+   "at": 0.5,
+   "name": "salema-0.5-with",
+   "out": "with/salema-0.5.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "b584c6ad2127bb68f877c42fcd3e573dcc163952",
+   "clock": "2027-01-01T10:00",
+   "route": "salema?h=10&life=1&eye=front",
+   "at": 0.5,
+   "name": "salema-0.5-without",
+   "out": "without/salema-0.5.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "41f7e4c2c3f8c11150d79ee09f0ac82dbd6e7a18",
+   "clock": "2027-01-01T10:00",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "at": 2.0,
+   "name": "porto-2.0-with",
+   "out": "with/porto-2.0.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "b584c6ad2127bb68f877c42fcd3e573dcc163952",
+   "clock": "2027-01-01T10:00",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "at": 2.0,
+   "name": "porto-2.0-without",
+   "out": "without/porto-2.0.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  }
+ ]
+}
