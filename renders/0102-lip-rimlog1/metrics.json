@@ -1,0 +1,4 @@
+{"about":{"what":"numbers per picture, defined at the top of research/lab/render/metrics.js","version":1,"edge":5,"seen":2.3,"against":null,"pictures":1,"seconds":0.08},
+"pictures":{
+"afront-L.png":{"from":"raw","build":"e069588e0a0475fa9eb03432296b69df54c3fbc8","route":"arrifana?h=11&life=1&eye=front","size":"390x844","clock":"2026-12-31T11:00","at":0.65,"hide":null,"w":679,"h":1471,"pixels":"d9d4c5d4774f4807","L50":49.77,"L95":69.47,"L5":33.98,"lab":[52.63,-8.04,-7.79],"C":14.31,"Y":0.22864,"white80":0.00324,"white70":0.01029,"step":0.6618,"edge":8.893,"edge_share":0.01166,"stripe":0.6257,"stripe_v":1.1624,"aniso":0.538,"sd5":1.0622,"hp3":0.7246}
+}}

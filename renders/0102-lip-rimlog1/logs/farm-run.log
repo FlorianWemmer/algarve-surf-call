@@ -1,0 +1,16 @@
+[19:52:00] 2 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-rimlog1
+[19:52:00] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:52:00] start auto-translate-e069588e0a04 (translate e069588e0a04)
+[19:52:02] build e069588e0a04 (e069588e0a0475fa9eb03432296b69df54c3fbc8): page
+[19:52:07] auto-translate-e069588e0a04: pictures go on with a guess of 38 programs, each is checked against the translation
+[19:52:20] start afront-L (render e069588e0a04)
+[19:52:33] not yet: afront-L lacks a shader of the guess, taken again
+[19:52:43] auto-translate-e069588e0a04: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:52:43] start afront-L (render e069588e0a04)
+[19:52:48] taken afront-L 4.9s, counts when the translation has its 45 programs
+[19:52:51] done auto-translate-e069588e0a04 48.1s (1/2) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:52:51] done afront-L 4.9s (2/2)
+[19:52:51] e069588e0a04: 1 pictures of the guess count
+[19:52:51] metrics.js: 1 pictures in 0.08 s: /Users/flo/surf-gpu-work/out/0102-lip-rimlog1/metrics.json
+[19:52:52] sheet.js: sheets in 0.6 s
+[19:52:52] 2 of 2 ok in 52 s: /Users/flo/surf-gpu-work/out/0102-lip-rimlog1/results.json
