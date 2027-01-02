@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-02 21:11 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 21:12 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:11 | 160 GB | 14 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:12 | 160 GB | 14 %, 35 % | working |
 
 ## Running (6)
 
 - **0102-veil-check19** 1 of 1, checks, since 21:09, mac-metal-ae13
-- **0102-camera-trial1** 16 of 31, pictures, since 21:09, mac-metal-ae13
+- **0102-camera-trial1** 23 of 31, pictures, since 21:09, mac-metal-ae13
 - **0102-crater-check-5c259146** 1 of 1, checks, since 21:10, mac-metal-ae13
-- **0102-crater-bed7** 2 of 18, pictures, since 21:10, mac-metal-ae13
-- **0102-white-pass** 1 of 6, pictures, since 21:10, mac-metal-ae13
-- **000-0102-strip-132** 0 of 6, pictures, since 21:11, mac-metal-ae13
+- **0102-crater-bed7** 5 of 18, pictures, since 21:10, mac-metal-ae13
+- **0102-white-pass** 2 of 6, pictures, since 21:10, mac-metal-ae13
+- **000-0102-strip-132** 5 of 6, pictures, since 21:11, mac-metal-ae13
 
 ## Waiting (5), in order
 
