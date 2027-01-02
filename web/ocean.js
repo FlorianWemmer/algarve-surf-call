@@ -1674,37 +1674,56 @@ function waveMaps(T,renderer,uniforms,fine) {
       q.xy+=from*dot(far,swing);
       gl_FragColor=upper>.5 ? vec4(b.y*q1.y,b.y*q1.x*e.z,rests) : vec4(a.x+b.y*q.y,a.y+b.y*e.z*q.x,b.y*q.zw);
     }`);
-  // Where the landed lip goes into the water ahead of it: height and place of the contact, the angle between lip and floor there, and over
-  // how many metres to each side the light runs from one into the other. Second row: s of the contact on the lip and on the floor, and from
-  // 0 to 1 whether there is one. Lip and floor both lead ahead, so each is walked once.
-  const met=inRows(2,`
+  // Where the landed lip goes into the water, in the plane of each column. Rows:
+  // 0 height and place of the contact ahead, angle between lip and floor there, over how many metres to each side the light runs across it
+  // 1 s of that contact on the lip and on the floor, from 0 to 1 whether there is one
+  // 2 rows between which the curve lies inside the water: under the lip from its edge to x, on the floor from y to w, on the lip from z
+  // 3 height and place where the tube ends inside, how high it stands open there in metres
+  const met=inRows(4,`
     uniform highp sampler2D tracedPlaces;
     ${sweptShader}
-    void main(){
-      const int rows=${sweptRows(fine)}, edge=${Math.floor(sweptTip*sweptRows(fine))};
-      int c=int(gl_FragCoord.x), wall=edge+1, lip=0;
-      bool first=gl_FragCoord.y<1.;
-      gl_FragColor=first ? vec4(0.,0.,0.,1.) : vec4(outlineTip(),.8,0.,0.);
-      if(texelFetch(crestColumns,ivec2(c,2),0).w<=0.) return;
-      vec4 form=texelFetch(crestColumns,ivec2(c,1),0);
-      float back=1.e4;
-      for(int r=edge+1;r<rows-1;r++){ float z=texelFetch(tracedPlaces,ivec2(c,r),0).y; if(z<back){ back=z; wall=r; } }
-      vec2 a=texelFetch(tracedPlaces,ivec2(c,wall),0).xy, b=texelFetch(tracedPlaces,ivec2(c,wall+1),0).xy, last=vec2(0.);
+    const int rows=${sweptRows(fine)}, edge=${Math.floor(sweptTip*sweptRows(fine))};
+    vec2 placeAt(int c,int row){ return texelFetch(tracedPlaces,ivec2(c,row),0).xy; }
+    // Both lead ahead, a piece of the curve from row r on by step and the floor from row f on, so each is walked once. Where the piece
+    // first goes under the floor: height, place, its row, the floor's row. gap: how far it stood above before.
+    bool meets(int c,int r,int step_,int last_,int f,float least,out vec4 at,out float gap){
+      vec2 a=placeAt(c,f), b=placeAt(c,f+1), last=vec2(0.);
       float above=-1.;
-      for(int i=0;i<rows;i++){
-        vec2 p=texelFetch(tracedPlaces,ivec2(c,lip),0).xy;
-        if(p.y>b.y && wall<rows-2){ wall++; a=b; b=texelFetch(tracedPlaces,ivec2(c,wall+1),0).xy; continue; }
-        float over=p.y<a.y ? 1. : p.x-mix(a.x,b.x,clamp((p.y-a.y)/max(1.e-4,b.y-a.y),0.,1.));
-        if(over<0. && above>=0.){
+      gap=0.;
+      for(int i=0;i<2*rows;i++){
+        vec2 p=placeAt(c,r);
+        if(p.y>b.y && f<rows-2){ f++; a=b; b=placeAt(c,f+1); continue; }
+        float over=p.y<a.y ? 1.e-3 : p.x-mix(a.x,b.x,clamp((p.y-a.y)/max(1.e-4,b.y-a.y),0.,1.));
+        if(over<0. && above>=0. && gap>least){
           float t=above/(above-over);
-          vec2 at=mix(last,p,t), onLip=mix(texelFetch(tracedPlaces,ivec2(c,lip-1+rows),0).xy,texelFetch(tracedPlaces,ivec2(c,lip+rows),0).xy,t), onFloor=texelFetch(tracedPlaces,ivec2(c,wall+rows),0).xy;
-          float deep=distance(at,texelFetch(tracedPlaces,ivec2(c,edge),0).xy);
-          gl_FragColor=!first ? vec4(sweptS(float(lip-1)+t,float(rows),outlineTip()),sweptS(float(wall)+clamp((at.y-a.y)/max(1.e-4,b.y-a.y),0.,1.),float(rows),outlineTip()),smoothstep(0.,.06*form.y,deep),0.)
-            : vec4(at,(atan(onFloor.x,onFloor.y)-atan(onLip.x,onLip.y))*smoothstep(0.,.06*form.y,deep),form.y*mix(.06,.18,smoothstep(1.,1.5,form.x)));
-          return;
+          last=mix(last,p,t);
+          at=vec4(last,float(r)-float(step_)*(1.-t),float(f)+clamp((last.y-a.y)/max(1.e-4,b.y-a.y),0.,1.));
+          return true;
         }
-        above=over; last=p; lip++;
-        if(lip>edge) return;
+        above=over; gap=max(gap,over); last=p; 
+        if(r==last_) break;
+        r+=step_;
+      }
+      return false;
+    }
+    void main(){
+      int c=int(gl_FragCoord.x), row=int(gl_FragCoord.y), wall=edge+1;
+      float R=float(rows), E=float(edge);
+      gl_FragColor=row==0 ? vec4(0.,0.,0.,1.) : row==1 ? vec4(outlineTip(),.8,0.,0.) : row==2 ? vec4(E,R,E+1.,R) : vec4(0.);
+      if(texelFetch(crestColumns,ivec2(c,2),0).w<=0.) return;
+      vec4 form=texelFetch(crestColumns,ivec2(c,1),0), at, inside;
+      float back=1.e4, gap;
+      for(int r=edge+1;r<rows-1;r++){ float z=placeAt(c,r).y; if(z<back){ back=z; wall=r; } }
+      if(!meets(c,0,1,edge,wall,-1.,at,gap)) return;
+      float touch=smoothstep(0.,.06*form.y,distance(at.xy,placeAt(c,edge)));
+      if(row==0){
+        vec2 onLip=texelFetch(tracedPlaces,ivec2(c,int(at.z)+rows),0).xy, onFloor=texelFetch(tracedPlaces,ivec2(c,int(at.w)+rows),0).xy;
+        gl_FragColor=vec4(at.xy,(atan(onFloor.x,onFloor.y)-atan(onLip.x,onLip.y))*touch,form.y*mix(.06,.18,smoothstep(1.,1.5,form.x)));
+      } else if(row==1) gl_FragColor=vec4(sweptS(at.z,R,outlineTip()),sweptS(at.w,R,outlineTip()),touch,0.);
+      else {
+        bool open=wall>edge+1 && meets(c,wall,-1,edge+1,wall,.01*form.y,inside,gap);
+        if(!open) inside=vec4(placeAt(c,wall),float(wall),float(wall));
+        gl_FragColor=row==2 ? vec4(inside.z,inside.w,at.z,at.w) : vec4(inside.xy,gap,touch);
       }
     }`);
   // The same surface, its slopes turned so that lip and water share one at the contact.
@@ -1725,7 +1744,7 @@ function waveMaps(T,renderer,uniforms,fine) {
   // What lip and wall do to the light of each place, in the plane of its column: share of the sky they hide, the angle over the
   // horizon ahead where they begin, metres of water under it to the other side of the sheet (9: none).
   const shaded=inRows(sweptRows(fine),`
-    uniform highp sampler2D crestColumns, sweptPlaces;
+    uniform highp sampler2D crestColumns, sweptPlaces, metPlaces;
     float across(vec2 a,vec2 b){ return a.x*b.y-a.y*b.x; }
     float seenOf(float lo,float hi,float f){ return max(0.,sin(hi-f)-sin(lo-f)); }
     void main(){
@@ -1735,14 +1754,20 @@ function waveMaps(T,renderer,uniforms,fine) {
       if(texelFetch(crestColumns,ivec2(at.x,2),0).w<=0.) return;
       float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, top=3.1415927, thick=9.;
       vec2 P=texelFetch(sweptPlaces,at,0).yx, T=normalize(texelFetch(sweptPlaces,at+ivec2(0,rows),0).yx+vec2(1.e-5,0.)), N=vec2(-T.y,T.x), last=vec2(0.);
+      vec4 sunk=texelFetch(metPlaces,ivec2(at.x,2),0), end=texelFetch(metPlaces,ivec2(at.x,3),0);
       for(int i=0;i<parts;i++){
         int row=i*(rows-1)/(parts-1);
         vec2 q=texelFetch(sweptPlaces,ivec2(at.x,row),0).yx, a=last-P, b=q-P, e=q-last;
         last=q;
+        float n=float(row);
+        bool within=row<=edge ? n>sunk.z : n<sunk.x || (n>sunk.y && n<sunk.w);
         if(row<at.y && dot(b,N)>.004*D) top=min(top,max(0.,atan(b.y,b.x)));
         float den=across(-N,e), t=across(a,e)/(abs(den)<1.e-5 ? 1.e-5 : den), k=across(a,-N)/(abs(den)<1.e-5 ? 1.e-5 : den);
-        if(i>0 && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D) thick=min(thick,t);
+        if(i>0 && !within && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D) thick=min(thick,t);
       }
+      // Towards the end of a tube that the lip has shut, and where the tube is hardly open, the water is as good as solid.
+      float solid=end.w*max(1.-smoothstep(0.,.35*D,distance(P-thick*N,end.yx)),1.-smoothstep(.03*D,.15*D,end.z));
+      thick=min(9.,thick+4.*D*solid);
       float f=atan(N.y,N.x), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
       // Last: how far the water over this place stands out of its plane. 0 on a face that hides nothing, so that nothing starts at once.
       gl_FragColor=vec4(1.-seenOf(lo,min(hi,top),f)/max(.05,seenOf(lo,hi,f)),min(hi,top),thick,max(0.,hi-top));
@@ -2082,7 +2107,7 @@ void main() {
     int edge=int(floor(${sweptTip}*float(here)));
     bool behind=row<=edge;
     vec2 toEdge=placeAcross(edge+(behind ? 0 : 1),weightAcross).zw-placeHere.zw;
-    tube=vec4(on*shadow.x,on*smoothstep(-.25,.25,seen-shadow.y)*smoothstep(0.,.6,shadow.w),shadow.z,behind ? toEdge.x : toEdge.y);
+    tube=vec4(on*shadow.x,on*smoothstep(-.25,.25,seen-shadow.y)*smoothstep(0.,.6,shadow.w),shadow.z,(behind ? toEdge.x : toEdge.y)*(1.+30.*smoothstep(1.,1.3,wave.age)));
   }
   world.y+=open.z;
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
