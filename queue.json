@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:16:08Z",
- "disk_free_gb": 195,
+ "updated": "2027-01-02T12:16:43Z",
+ "disk_free_gb": 194,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:16:08Z",
-   "free_gb": 195,
-   "gpu_now": 61,
-   "gpu_10min": 39,
+   "beat": "2027-01-02T12:16:43Z",
+   "free_gb": 194,
+   "gpu_now": 57,
+   "gpu_10min": 40,
    "hold": null
   }
  ],
@@ -18,14 +18,89 @@
    "id": "0102-sealight-t10",
    "since": "2027-01-02T12:15:50Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 13,
    "total": 23,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-edge-gate2",
+   "since": "2027-01-02T12:16:11Z",
+   "stage": "pictures",
+   "done": 36,
+   "total": 78,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-edge-check2",
+   "since": "2027-01-02T12:16:12Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-edge-check3",
+   "since": "2027-01-02T12:16:37Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-camera-wave0",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-foam-edge-draws",
+   "kind": "pictures",
+   "total": 13,
+   "pictures": 12,
+   "large": false,
+   "exclusive": true,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-foam-edge-film2",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-foam-edge-gate3",
+   "kind": "pictures",
+   "total": 78,
+   "pictures": 76,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
   {
