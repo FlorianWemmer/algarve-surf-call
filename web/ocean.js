@@ -2463,10 +2463,7 @@ float heapShift(float x,float order){
   return .5*mix(h.x,h.y,f*f*(3.-2.*f));
 }
 float heapRun(){ return .55*omega/k*heapCycle; }
-float swollen(vec4 flows,float w,float x,float order,float lod){
-  float bulk=.62+.80*smoothstep(.25,.80,texture2D(foamTile,vec2(x*.037+order+.4,.06*clock)).b);
-  return bulk*(.02+.46*smoothstep(.22,.78,twoPhase(heapFrothAt(flows.xy,lod),heapFrothAt(flows.zw,lod),w,heapMean).r));
-}`;
+`;
 const foamTone='.64', foamWrap='.45', foamSky='vec3(.95,.99,1.04)', foamHue='.55';
 const frothDay=`
 // Foam is one layer of bubbles. Its thickness alone says how much water shows through, 1 hides 95 %.
@@ -2544,23 +2541,8 @@ void main(){
   gl_FragColor=vec4(air(c,place,1.),min(1.,opacity*streak));
 }`;
 // The white that the lip throws up where it lands, the drops over rolling fronts, and the spray off the boards.
-function whitewater(T,uniforms,{columns,rows,clumps}) {
+function whitewater(T,uniforms,{rows,clumps}) {
   const group=new T.Group();
-  // apart: metres between columns. Tiles are read blurred to twice that, or single columns show as streaks.
-  const liftLod=`
-attribute float apart;
-float liftLod(){
-  return log2(max(.5,2.*apart)*float(textureSize(heapTile,0).x)/${heapRepeat.toFixed(1)});
-}
-vec4 alongCrest(vec2 at,float rate){
-  return textureLod(foamTile,at,log2(max(1.,2.*apart*rate*float(textureSize(foamTile,0).x))));
-}`;
-  const apartAt=x=>{
-    const a=Math.min(Math.abs(x),112);
-    let u=a/112;
-    for (let k=0;k<6;k++) u-=(u*(46+66*u*u)-a)/(46+198*u*u);
-    return (46+198*u*u)*2/columns;
-  };
   const white=vertexShader=>new T.ShaderMaterial({
     // Blended, its colour times what it hides. The rows run from the sea to the beach, so those behind are drawn first.
     // It writes no depth: finish() would draw the shade of a solid along its foot, a dark seam across the white.
@@ -2810,10 +2792,9 @@ vec4 alongCrest(vec2 at,float rate){
   }
   const loose=new T.BufferGeometry();
   loose.setAttribute('position',new T.BufferAttribute(seeds,3));
-  loose.setAttribute('apart',new T.BufferAttribute(Float32Array.from({length:drops},(_,i)=>apartAt(seeds[3*i])),1));
   group.add(new T.Points(loose,new T.ShaderMaterial({
     uniforms,transparent:true,depthWrite:false,...seeThrough(T),
-    vertexShader:waves+rollerShader+liftLod+`
+    vertexShader:waves+rollerShader+`
       uniform float pixelHeight;
       varying vec2 patchUV;
       varying vec3 place;
@@ -2834,10 +2815,7 @@ vec4 alongCrest(vec2 at,float rate){
         if(strength<.1) return;
         float size=min(.09,min(1.5,H)*(.022+.085*h.z*h.z*h.z))*strength*smoothstep(0.,.1,u);
         float rise=ahead ? .16 : .10+.66*h.x*h.x*h.x*h.x;
-        float was;
-        vec4 left=heapFlows(heapAt(x,line.x,from*reach),clock-u*span,heapShift(x,line.x),heapRun(),was);
-        float lift=ahead ? .10 : swollen(left,was,x,line.x,liftLod())*smoothstep(0.,.42,(from+.55)/1.63);
-        p.y+=min(1.6,H)*strength*(rise*(4.*u*(1.-u))+lift);
+        p.y+=min(1.6,H)*strength*(rise*(4.*u*(1.-u))+.10);
         p.x+=.5*(h.x-.5)*u;
         vec4 eye=viewMatrix*vec4(p,1.);
         float across=pixelHeight*projectionMatrix[1][1]*size/max(.2,-eye.z);
@@ -10083,7 +10061,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   lipMesh.renderOrder=.45;
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
-  const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
+  const puffs=whitewater(T,uniforms,{rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
   lipMesh.name='lip';
   puffs.name='whitewater';
   sea.name='sea';
