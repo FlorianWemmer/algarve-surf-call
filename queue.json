@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-02T14:27:11Z",
- "disk_free_gb": 193,
+ "updated": "2027-01-02T14:27:46Z",
+ "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:52:42Z",
-   "beat": "2027-01-02T14:27:11Z",
-   "free_gb": 193,
-   "gpu_now": 78,
+   "beat": "2027-01-02T14:27:46Z",
+   "free_gb": 192,
+   "gpu_now": 0,
    "gpu_10min": 35,
-   "hold": null
+   "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
  "running": [
@@ -18,18 +18,8 @@
    "id": "0102-shade-still2",
    "since": "2027-01-02T14:23:45Z",
    "stage": "pictures",
-   "done": 52,
+   "done": 56,
    "total": 56,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-smooth-lip2",
-   "since": "2027-01-02T14:24:30Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -37,7 +27,7 @@
   {
    "id": "0102-crater-body5",
    "since": "2027-01-02T14:25:41Z",
-   "stage": "checks",
+   "stage": "commit",
    "done": 8,
    "total": 8,
    "large": false,
@@ -47,8 +37,8 @@
   {
    "id": "0102-closeout-peel4",
    "since": "2027-01-02T14:26:15Z",
-   "stage": "pictures",
-   "done": 9,
+   "stage": "commit",
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -56,6 +46,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "0102-smooth-body2",
+   "kind": "pictures",
+   "total": 38,
+   "pictures": 36,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-power-body2",
    "kind": "pictures",
@@ -94,17 +95,6 @@
    "kind": "pictures",
    "total": 15,
    "pictures": 15,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-smooth-body2",
-   "kind": "pictures",
-   "total": 38,
-   "pictures": 36,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -396,6 +386,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-smooth-lip2",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -403,6 +399,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T14:27:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 180,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 6.6 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-smooth-lip2"
+  },
   {
    "at": "2027-01-02T14:26:19Z",
    "worker": "mac-metal-ae13",
@@ -873,18 +881,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-veil-check2"
-  },
-  {
-   "at": "2027-01-02T13:56:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 171,
-   "ok": 12,
-   "total": 12,
-   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s",
-   "failed": null,
-   "parts": 12,
-   "uploaded": false,
-   "id": "0102-striplip-6"
   }
  ]
 }
