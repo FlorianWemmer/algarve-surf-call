@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:18:56Z",
- "free_gb": 176,
- "gpu_now": 68,
- "gpu_10min": 41,
+ "beat": "2027-01-02T13:19:31Z",
+ "free_gb": 175,
+ "gpu_now": 56,
+ "gpu_10min": 43,
  "hold": null,
  "running": [
   {
@@ -39,7 +39,7 @@
    "id": "0102-wedge-one-today-fp",
    "since": "2027-01-02T13:17:20Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 15,
    "total": 17,
    "large": false,
    "exclusive": false
@@ -56,8 +56,8 @@
   {
    "id": "0102-foam-through-gate2",
    "since": "2027-01-02T13:17:56Z",
-   "stage": "pictures",
-   "done": 60,
+   "stage": "commit",
+   "done": 73,
    "total": 73,
    "large": true,
    "exclusive": false
