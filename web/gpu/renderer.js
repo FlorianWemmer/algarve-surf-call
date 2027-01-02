@@ -35,6 +35,16 @@ export function wgsl(parts,stage) {
   }).join('\n');
 }
 
+// Measurement only, never for main. #/<beach>?parts=1 draws each part of the water in one flat colour, straight to the
+// screen: sea blue, lip red, heap green, drops of spray cyan. The spray's veil halves what lies behind it, the rest is grey.
+const PARTS=/[?&]parts=1\b/.test(globalThis.location?.hash ?? '');
+function flat(code,{fragmentShader:f,defines}) {
+  const part=f.includes('#ifdef JET') ? defines?.JET ? '1.,0.,0.,step(.05' : '0.,0.,1.,step(.02' : f.includes('frothThrough(place') ? '0.,1.,0.,step(.3' : f.includes('opacity*streak') ? '0.,1.,1.,step(.3' : '';
+  return !part && !f.includes('sceneTint') ? code : code.replace(/=(\w+)\((\w+)\);\s*return (\w+);\s*}\s*$/,(_,out,c,name)=>
+    `=${out}(vec4<f32>(${part ? `${part},${c}.w)` : `vec3<f32>(min(.3,dot(${c}.xyz,vec3<f32>(.1)))),${c}.w`}));\nreturn ${name};\n}`);
+}
+const flatSpray=code=>code.replace('return vec4f(c*a,a);','return vec4f(0.,1.,1.,1.)*step(.3,a);').replace('return vec4f(c*a,0.);','return vec4f(0.,0.,0.,.5*step(.03,a));');
+
 // Everything that has to be awaited, before the scene is built. Null where WebGPU is missing.
 export async function prepare(folder,version) {
   if (!navigator.gpu) return null;
@@ -130,7 +140,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     h:{storageTexture:{format:'rgba16float'}},f:{storageTexture:{format:'rgba32float'}},g:{storageTexture:{format:'rgba16float',viewDimension:'2d-array'}}};
   const layout=(kinds,visibility=STAGE.COMPUTE)=>device.createBindGroupLayout({entries:[...kinds].map((k,binding)=>({binding,visibility,...KINDS[k]}))});
   const group=(layout,...resources)=>device.createBindGroup({layout,entries:resources.map((r,binding)=>({binding,resource:r instanceof GPUBuffer ? {buffer:r} : r}))});
-  const only=layout=>device.createPipelineLayout({bindGroupLayouts:[layout]}), shader=code=>device.createShaderModule({code});
+  const only=layout=>device.createPipelineLayout({bindGroupLayouts:[layout]}), shader=code=>device.createShaderModule({code:PARTS ? flatSpray(code) : code});
   // The first picture waits for these.
   function compute(module,entryPoint,layout) {
     const found=made('Compute',{layout:only(layout),compute:{module,entryPoint}});
@@ -388,7 +398,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
       const stages=[source.vertex,source.fragment].map((stage,i)=>stage && {...stage,
         // wgsl.py gives bools, as ints, a name of their own.
         uniforms:stage.uniforms.map(([name,offset,kind,count])=>({name:name.replace(/_b$/,''),given:given[name],offset:offset>>2,kind,count})),
-        module:shader('diagnostic(off,derivative_uniformity);\n'+(stage.code ?? wgsl(parts,stage))),
+        module:shader('diagnostic(off,derivative_uniformity);\n'+(i && PARTS ? flat(wgsl(parts,stage),material) : stage.code ?? wgsl(parts,stage))),
         layout:device.createBindGroupLayout({entries:[
           ...stage.at<0 ? [] : [{binding:stage.at,visibility:VISIBLE[i],buffer:{type:'uniform',hasDynamicOffset:true,minBindingSize:stage.size}}],
           ...stage.textures.flatMap(([,binding,sampler,kind])=>[
@@ -551,6 +561,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     else pass.draw(Math.min(corners-start,most),count,start);
   }
   function render(root,camera) {
+    if (PARTS && !target) return;
     const s=surface(target), {continues,keepsDepth,region}=api;
     if (!target) {
       if (finished) {
@@ -635,7 +646,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     render,compile,pour,picture,initTexture:picture,setSize:resize,
     recording,flush,send,made,layout,group,only,shader,compute,
     // Show the picture of a render target that is as large as the canvas.
-    show(t) { finished=picture(t); show(); },
+    show(t) { finished=picture(PARTS ? api.main.texture : t); show(); },
     // A picture that a compute pass fills, as a texture for the shaders of the scene.
     adopt(gpu,settings,dimension) {
       const t=Object.assign(new T.Texture(),{isSimulated:true},settings);
@@ -647,6 +658,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     setClearColor(colour,alpha) { const {r,g,b}=new T.Color(colour); Object.assign(clearColour,{r,g,b,a:alpha}); },
     clearDepth() { clearsDepth=true; },
     copyFramebufferToTexture(t) {
+      if (PARTS) return;
       const size=[canvas.width,canvas.height], entry=store(t,...size,'rgba8unorm',1);
       recording().copyTextureToTexture({texture:finished?.gpu ?? surface(null).colour},{texture:entry.gpu},size);
     },
