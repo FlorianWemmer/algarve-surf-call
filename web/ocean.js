@@ -3310,7 +3310,7 @@ void main(){
   float skyLeg=mix(1.204,inversesqrt(.4375+.5625*sunDir.y*sunDir.y),directSun);
   float viewLeg=inversesqrt(.4375+.5625*v.y*v.y);
   float path=.5*column*(viewLeg+skyLeg);
-  vec3 bottomLight=vec3(.55,.53,.44);
+  vec3 bottomLight=vec3(.60,.52,.39);      // wet sand under the daylight
 #ifndef JET
   if(column>.05 && column<4. && v.y>.08 && n.y>.45 && r<150. && edge<.43){
     vec3 into=refract(-v,n,.75);
@@ -3339,11 +3339,12 @@ void main(){
     }
   }
 #endif
-  vec3 transmission=exp(-vec3(.55,.44,.40)*path);
+  // Water takes red first: sand shows in the shallows, then pale green, then the deep colour. Nothing else tints it.
+  vec3 transmission=exp(-vec3(.82,.37,.46)*path);
 #ifndef JET
   transmission*=1.-smoothstep(-.1,.5,swellNormal.z)*smoothstep(.12,.55,face*crest.w);
 #endif
-  body=mix(body,bottomLight,transmission*.76);
+  body=mix(body,bottomLight,transmission);
   float leaning=mix(1.5,1.3,wallSlope)*tiltAway;
   float below=smoothstep(.22,.62,v.y);
   leaning*=1.+1.3*below;
@@ -3656,13 +3657,6 @@ void main(){
   }
 #endif
   float coarse=fwidth(older)+2.*fwidth(left_.r)+fwidth(left_.g);
-#ifndef JET
-  float sand=smoothstep(8.,40.,face*face*6.2831853/max(omega,.05))*(1.-smoothstep(1.,2.4,depth/max(.3,face)))
-    *(1.-smoothstep(-3.09,-2.8,cap))
-    *clamp(max(max(1.3*impactFoam,1.6*crest.y*wall),max(left_.r*smoothstep(.3,.9,crest.z),
-    .5*max(wall*lipHood,smoothstep(.02,.25,left_.r+left_.g)*(1.-smoothstep(4.,12.,left_.b))))),0.,1.);
-  c=mix(c,luma(c)*vec3(1.133,.997,.646)*mix(1.08,.82,wall),sand);
-#endif
   if(!bare){
     curls=noiseAt(mat2(.88,.47,-.47,.88)*pulled*.59);
     vec2 threads_=(pulled+vec2(3.4*(noiseAt(driftFoam*.071)-.5)+1.5*(curls-.5),0.))*vec2(1.,threadsLong);
@@ -3859,7 +3853,6 @@ void main(){
     }
   }
 #ifndef JET
-  c=mix(c,luma(c)*vec3(1.133,.997,.646),.2*sand*cover);
   vec2 restX=dFdx(rest.xy), restY=dFdy(rest.xy);
   if (r<150.) for(int i=0;i<2;i++) {
     vec4 w=wakes[i];
