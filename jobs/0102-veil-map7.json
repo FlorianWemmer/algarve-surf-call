@@ -1,0 +1,76 @@
+{
+ "note": "Veil: the cut at Cordoama, next6 with the heap and the field painted in",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "frames": 1
+ },
+ "jobs": [
+  {
+   "name": "pair-cor-3.5",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 3.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "pair/cor-3.5.png"
+  },
+  {
+   "name": "pair-cor-4.0",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "pair/cor-4.0.png"
+  },
+  {
+   "name": "pair-cor-4.5",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "pair/cor-4.5.png"
+  },
+  {
+   "name": "map-cor-3.5",
+   "build": "origin/gpu/0102-veil-mp-map7",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 3.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "map/cor-3.5.png"
+  },
+  {
+   "name": "map-cor-4.0",
+   "build": "origin/gpu/0102-veil-mp-map7",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "map/cor-4.0.png"
+  },
+  {
+   "name": "map-cor-4.5",
+   "build": "origin/gpu/0102-veil-mp-map7",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "map/cor-4.5.png"
+  }
+ ]
+}
