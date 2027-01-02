@@ -1,0 +1,91 @@
+{
+ "note": "The line along the landing: layer on the water closed along the line, bursts without points",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "ec18e00842a0c71f053e9f0de2fda488aa1661d7",
+   "keep": true,
+   "name": "translate-plain"
+  },
+  {
+   "type": "translate",
+   "build": "d22431008f3d6a33c59ac6e607f1b684fb32abba",
+   "keep": true,
+   "name": "translate-near"
+  },
+  {
+   "type": "translate",
+   "build": "5f997a20177800b52c7e2aab219e4a0410cb729d",
+   "keep": true,
+   "name": "translate-both"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "ec18e00842a0c71f053e9f0de2fda488aa1661d7",
+   "name": "plain-front",
+   "out": "plain/front.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "d22431008f3d6a33c59ac6e607f1b684fb32abba",
+   "name": "near-front",
+   "out": "near/front.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "5f997a20177800b52c7e2aab219e4a0410cb729d",
+   "name": "both-front",
+   "out": "both/front.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "5f997a20177800b52c7e2aab219e4a0410cb729d",
+   "name": "both-side",
+   "out": "both/side.png"
+  }
+ ]
+}
