@@ -1,0 +1,24 @@
+{
+ "note": "Tube builder, debug 3: count the sheet's layers at the white slab (gpu/lip-cf-cav, frame 290): each layer red at .2 alpha. Raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 295,
+    "step": 100
+   },
+   "name": "slabdbg3-film",
+   "build": [
+    "84527f5e8e56b8ba2155d65c11f714192105158a"
+   ],
+   "out": "slab3/phone/arrifana.png"
+  }
+ ]
+}
