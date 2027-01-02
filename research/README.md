@@ -150,4 +150,4 @@ Florian's, unless another name stands there.
 - 3D: photoreal, clear, in the light of the hour; all water of a wave looks like one water.
 - 3D (Lorenz): no turquoise sea. Waves, break and crowd as forecast, but always one surfer. No spray or foam before water has landed, no smoke-like sprites. Smooth on an iPhone 14.
 - Full screen (Lorenz): tap or pull the panel for the forecast, no pause button. A swipe never changes the beach.
-- Keep the branch `claude/mac-renders` as it is.
+- `claude/mac-renders` holds numbers and logs, few pictures: on 2 January 2027 Florian had the 96 GB of old pictures deleted (GitHub's size quota).
