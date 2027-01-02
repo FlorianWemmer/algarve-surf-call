@@ -1,0 +1,1 @@
+{"note": "Check of the follow-up commit: translation, ocean check", "jobs": [{"name": "check", "type": "check", "build": "origin/gpu/0102-camera-face"}]}
