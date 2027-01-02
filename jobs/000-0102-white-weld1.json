@@ -1,0 +1,128 @@
+{
+ "note": "Landing white welded to the contact (bare strip at Zavial); Bordeira's hook with and without the heap",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "0d2747252616af64588183475b3e12f827fe63a6",
+   "keep": true,
+   "name": "translate-weld"
+  },
+  {
+   "type": "translate",
+   "build": "834ab2430c9c44052d90563a5c961f3f2e632c18",
+   "keep": true,
+   "name": "translate-hidden"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "0d2747252616af64588183475b3e12f827fe63a6",
+   "name": "weld-zside",
+   "out": "weld/zside.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "film": {
+    "frames": 24,
+    "step": 40,
+    "keep": true
+   },
+   "build": "0d2747252616af64588183475b3e12f827fe63a6",
+   "name": "weld-lobe",
+   "out": "weld/lobe.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "0d2747252616af64588183475b3e12f827fe63a6",
+   "name": "weld-afront",
+   "out": "weld/afront.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "build": "0d2747252616af64588183475b3e12f827fe63a6",
+   "name": "weld-tside",
+   "out": "weld/tside.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "film": {
+    "frames": 24,
+    "step": 40,
+    "keep": true
+   },
+   "build": "fcbb7a6c83a3a9453893a7cef08148c6419a243f",
+   "name": "now-lobe",
+   "out": "now/lobe.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "build": "fcbb7a6c83a3a9453893a7cef08148c6419a243f",
+   "name": "now-tside",
+   "out": "now/tside.png"
+  },
+  {
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "clock": "2026-12-31T11:00",
+   "at": 1.1,
+   "film": {
+    "frames": 8,
+    "step": 80,
+    "keep": true
+   },
+   "build": "fcbb7a6c83a3a9453893a7cef08148c6419a243f",
+   "name": "now-bord",
+   "out": "now/bord.png"
+  },
+  {
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "clock": "2026-12-31T11:00",
+   "at": 1.1,
+   "film": {
+    "frames": 8,
+    "step": 80,
+    "keep": true
+   },
+   "build": "834ab2430c9c44052d90563a5c961f3f2e632c18",
+   "name": "hidden-bord",
+   "out": "hidden/bord.png"
+  }
+ ]
+}
