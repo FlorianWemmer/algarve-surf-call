@@ -4754,8 +4754,7 @@ void main(){
   float alpha=mix(smoothstep(.03,.34,column),1.,shoal);
 #ifndef JET
   alpha=1.-(1.-clamp(fresnel,0.,1.))*(1.-alpha);
-  alpha*=1.-clear;
-  if(clear>.95) discard;
+
 #endif
 #ifdef JET
   vec2 rim=jetWater.xy*vec2(1.,2.5);
