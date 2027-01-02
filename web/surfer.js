@@ -287,9 +287,10 @@ const moveAt=({moves},t)=>moves.find(m=>t>=m.from && t<m.to);
 function lineAt({points},t) {
   const f=Math.max(0,t/rideStep), n=points.length-1, i=Math.min(n-1,Math.floor(f)), u=Math.min(1,f-i);
   const a=points[Math.max(0,i-1)], b=points[i], c=points[Math.min(n,i+1)], d=points[Math.min(n,i+2)];
-  const at=k=>b[k]+.5*u*(c[k]-a[k]+u*(2*a[k]-5*b[k]+4*c[k]-d[k]+u*(3*(b[k]-c[k])+d[k]-a[k])));
-  const rate=k=>.5*(c[k]-a[k]+u*(2*(2*a[k]-5*b[k]+4*c[k]-d[k])+3*u*(3*(b[k]-c[k])+d[k]-a[k])))/rideStep;
-  return {x:at('x'),lift:at('lift'),lead:at('lead'),yaw:at('yaw'),pace:at('pace'),dx:rate('x'),dlift:rate('lift')};
+  const at=(a,b,c,d)=>b+.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a)));
+  const rate=(a,b,c,d)=>.5*(c-a+u*(2*(2*a-5*b+4*c-d)+3*u*(3*(b-c)+d-a)))/rideStep;
+  return {x:at(a.x,b.x,c.x,d.x),lift:at(a.lift,b.lift,c.lift,d.lift),lead:at(a.lead,b.lead,c.lead,d.lead),yaw:at(a.yaw,b.yaw,c.yaw,d.yaw),pace:at(a.pace,b.pace,c.pace,d.pace),
+    dx:rate(a.x,b.x,c.x,d.x),dlift:rate(a.lift,b.lift,c.lift,d.lift)};
 }
 
 // ---------- the skeleton ----------
@@ -358,12 +359,12 @@ const strokePath=[
   [.42,.175,-.380,-.280, .70,.20,-.70],[.51,.175,-.225,-.420, .78,.26,-.58],[.60,.265,-.175,-.335, .95,.10,-.25],[.72,.325,-.160,-.060, .98,.10,-.15],
   [.84,.290,-.135,.215, .96,.22,.02],[.93,.205,-.170,.385, .85,.42,.05]];
 function strokeAt(phase) {
-  const n=strokePath.length, f=phase-Math.floor(phase), i=strokePath.findLastIndex(k=>k[0]<=f), at=j=>strokePath[(j+n)%n][0]+Math.floor(j/n);
-  const [a,b,c,d]=[i-1,i,i+1,i+2], span=at(c)-at(b), u=(f-at(b))/span;
-  return Array.from({length:6},(_,k)=>{
-    const v=j=>strokePath[(j+n)%n][k+1], from=(v(c)-v(a))/(at(c)-at(a))*span, to=(v(d)-v(b))/(at(d)-at(b))*span;
-    return v(b)*(1+2*u)*(1-u)**2+v(c)*u*u*(3-2*u)+from*u*(1-u)**2-to*u*u*(1-u);
-  });
+  const n=strokePath.length, f=phase-Math.floor(phase), i=strokePath.findLastIndex(k=>k[0]<=f);
+  const a=strokePath[(i+n-1)%n], b=strokePath[i], c=strokePath[(i+1)%n], d=strokePath[(i+2)%n];
+  const start=b[0], end=c[0]+(i+1>=n), span=end-start, before=a[0]-(i<1), after=d[0]+(i+2>=n), u=(f-start)/span;
+  const ofB=(1+2*u)*(1-u)**2, ofC=u*u*(3-2*u), leave=u*(1-u)**2*span/(end-before), reach=u*u*(1-u)*span/(after-start), out=[];
+  for (let k=1;k<7;k++) out.push(b[k]*ofB+c[k]*ofC+(c[k]-a[k])*leave-(d[k]-b[k])*reach);
+  return out;
 }
 const strokePull=phase=>{ const f=phase-Math.floor(phase); return softly(f,.05,.16)*(1-softly(f,.42,.52)); };
 // On the belly the trunk rolls with the strokes. limb(side, index, shoulder, phase of the arm, hip) gives hand, elbow, palm,
@@ -739,7 +740,7 @@ function flipped(p) {
     palms:[p.palms[1],p.palms[0]],feet:swapped(p.feet),knees:swapped(p.knees),toes:[1,0].map(i=>[-p.toes[i][0],p.toes[i][1]])};
 }
 export {
-  apartAt, apartOf, between2, boardKinds, body, bodyOf, closeout, cordOf, diving, fetchPose, flipped, foamFront, hangPose, kickPose, kneeDive,
+  apartAt, apartOf, between2, boardKinds, body, bodyOf, closeout, cordOf, diving, fetchPose, flipped, foamFront, hangPose, inner3, kickPose, kneeDive,
   leapPose, leashOf, leastWave, lessonOf, lessonTime, lieDown, lineAt, lineSpeed, losesBoard, losing, mix3, mixed, mountTime, moveAt, offsetPose,
   paddlePose, pair, plus, popUp, pose, pronePose, rideLine, ridePose, scaled, seatPose, sitPose, size3, slidePose, slideUp, softly, spillOf, spills,
   surferOf, swimPose, tailOf, takeoffs, tethered, trailOf, tumblePose, unit3, vec, wadePace, wadePose, weightAt};

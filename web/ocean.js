@@ -1,6 +1,6 @@
 import {carKinds, carStands, gradeRoads, hashed, metresAfter, pavedRoads, planTrips, roadRows, stays, streetLife, strideTime, trackWay, tripAt, turnTo} from './shore.js';
 import {
-  apartAt, apartOf, between2, boardKinds, body, bodyOf, closeout, cordOf, diving, fetchPose, flipped, foamFront, hangPose, kickPose, kneeDive,
+  apartAt, apartOf, between2, boardKinds, body, bodyOf, closeout, cordOf, diving, fetchPose, flipped, foamFront, hangPose, inner3, kickPose, kneeDive,
   leapPose, leashOf, leastWave, lessonOf, lessonTime, lieDown, lineAt, lineSpeed, losesBoard, losing, mix3, mixed, mountTime, moveAt, offsetPose,
   paddlePose, pair, plus, popUp, pose, pronePose, rideLine, ridePose, scaled, seatPose, sitPose, size3, slidePose, slideUp, softly, spillOf, spills,
   surferOf, swimPose, tailOf, takeoffs, tethered, trailOf, tumblePose, unit3, vec, wadePace, wadePose, weightAt} from './surfer.js';
@@ -6723,21 +6723,23 @@ function makeRider(T,scene,sea,camera,volume) {
   const woven=new Set([...shirts,...trousers,leather]);
   const point = (x,y,z) => new T.Vector3(x,y,z), at3=p=>point(p.x,p.y,p.z);
   const loose = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(1.03,1.04,1.05);
-  const mirrorPose=new T.Matrix4().makeScale(-1,1,1);
   const panels=colours([[.045,.065,.085],[.10,.16,.30],[.045,.065,.085],[.30,.31,.33],[.09,.27,.27],[.045,.065,.085],[.34,.09,.13],[.20,.17,.32]]);
   const rented=colours([[.10,.42,.66],[.86,.50,.10],[.70,.86,.16],[.78,.12,.20]]);
   const foamies=colours([[.12,.50,.74],[.20,.62,.60],[.93,.78,.24],[.88,.36,.20],[.55,.74,.84],[.16,.34,.62],[.90,.55,.62],[.50,.72,.36]]), slick=new T.Color(.90,.91,.91);
   const bodies=[[[.16,.17,.19],[.92,.72,.16]],[[.13,.30,.52],[.90,.91,.91]],[[.80,.24,.18],[.20,.21,.23]],[[.90,.90,.87],[.16,.46,.66]],[[.16,.17,.19],[.42,.70,.30]],[[.18,.52,.52],[.90,.88,.80]],[[.93,.76,.22],[.16,.17,.19]],[[.17,.20,.33],[.86,.36,.20]]].map(colours);
   let person=null, goofy=false, adrift=false, grounded=0, calm=0, people=[], size=1;
-  // Adds one instance: p in metres on the board (x left, y up, z to the nose), then the scale along x, y, z.
-  function part(p,r,h,w,color=suit,mesh=rounded,shine) {
+  // Adds one instance: p in metres on the board (x left, y up, z to the nose), then the scale along x, y, z. It is turned
+  // like bone, or like the axes of the matrix `frame`.
+  function part(p,r,h,w,color=suit,mesh=rounded,shine,frame=null) {
     const hull=mesh===board || mesh===roundBoard || mesh===bodyBoard, fit=boardParts.has(mesh) ? 1 : size;
     if (close && mesh.near) mesh=mesh.near; else if (distant && mesh.far) mesh=mesh.far;
     bone.position.copy(p).multiplyScalar(fit);
     bone.scale.set(r*fit,h*fit,w*fit);
-    bone.updateMatrix();
+    if (frame) bone.matrix.copy(frame).scale(bone.scale).setPosition(bone.position);
+    else bone.updateMatrix();
     if (adrift) bone.matrix.premultiply(loose);
-    if (goofy) bone.matrix.premultiply(mirrorPose).multiply(mirrorPose);
+    // Mirrored left to right, both the place and the part itself.
+    if (goofy) for (const i of [1,2,4,8,12]) bone.matrix.elements[i]*=-1;
     const {foot,duck}=mesh.geometry.attributes;
     foot.setXY(mesh.count,footingOf(anchor.x,anchor.z,angles.x)+.45*calm,angles.y);
     duck.setXYZW(mesh.count,dive.x,dive.y,shine ?? (hull ? 1 : bare(color) ? (person?.female ? .08 : .14)+.02*color.hair : woven.has(color) ? .3 : .62),grounded);
@@ -6753,14 +6755,13 @@ function makeRider(T,scene,sea,camera,volume) {
     part(p,wide,1,long,paint,hulls[hull]);
     if (top) { set(); part(p,wide,1,long,top,decks[hull],.3); }
   }
-  const forwards=new T.Vector3(), sideways=new T.Vector3();
+  const axis=new T.Vector3(), forwards=new T.Vector3(), sideways=new T.Vector3();
   function limb(a,b,r,mesh,front,color=suit) {
-    const axis = a.clone().sub(b), length = axis.length();
+    const length=axis.subVectors(a,b).length();
     axis.normalize();
-    forwards.copy(front).addScaledVector(axis,-front.dot(axis)).normalize();
+    forwards.copy(front).addScaledVector(axis,-axis.dot(front)).normalize();
     sideways.crossVectors(axis,forwards);
-    bone.quaternion.setFromRotationMatrix(pivot.makeBasis(sideways,axis,forwards));
-    part(a.clone().lerp(b,.5),r,length*.5,r,color,mesh);
+    part(mix3(a,b,.5),r,length*.5,r,color,mesh,undefined,pivot.makeBasis(sideways,axis,forwards));
   }
   const fingers=new T.Vector3(), palmward=new T.Vector3(), thumbward=new T.Vector3();
   function palm(hand,elbow,[flat,pull],side,color) {
@@ -6773,10 +6774,8 @@ function makeRider(T,scene,sea,camera,volume) {
     if (pull>0) palmward.lerp(thumbward.set(-.2*side,-.25,-1),pull);
     palmward.addScaledVector(fingers,-palmward.dot(fingers)).normalize();
     thumbward.crossVectors(fingers,palmward);
-    bone.quaternion.setFromRotationMatrix(pivot.makeBasis(thumbward,fingers,palmward));
-    hand=hand.clone().addScaledVector(fingers,.042*(1-flat));
     const small=person.female ? .92 : 1;
-    part(hand,(goofy ? side : -side)*small,small,small,color,hands);
+    part(plus(hand,fingers,.042*(1-flat)),(goofy ? side : -side)*small,small,small,color,hands,undefined,pivot.makeBasis(thumbward,fingers,palmward));
   }
   const cordColour=new T.Color(.06,.07,.08);
   function drawCord(points,thick=1) {
@@ -6819,25 +6818,25 @@ function makeRider(T,scene,sea,camera,volume) {
   function drawBody(p,{wear=inSuit,swing=0,bareFeet=skin}={}) {
     const finned=person.kind==='body' ? 1-smooth(grounded,0,.5) : 0;
     const {female,build}=person, joints=bodyOf(female ? {...p,shoulder:.149,socket:.092} : p), slim=(female ? .90 : 1)*(1+.05*build);
-    const {hip,collar,spine,across,front,arch,twist,head}=joints, neck=at3(collar);
-    bone.quaternion.setFromRotationMatrix(pivot.makeBasis(at3(across),at3(spine),at3(front)));
+    const {hip,collar,spine,across,front,arch,twist,head}=joints;
     const trunk=distant ? torsos.far : torsos;
     trunk.geometry.attributes.flex.setXYZW(trunk.count,arch,twist,female ? 1 : 0,0);
-    part(hip,(female ? .915 : 1)*(1+.06*build),body.spine,(female ? .94 : 1)*(1+.05*build),wear('chest'),torsos);
-    bone.quaternion.setFromUnitVectors(vertical,at3(head).sub(neck).normalize());
+    part(hip,(female ? .915 : 1)*(1+.06*build),body.spine,(female ? .94 : 1)*(1+.05*build),wear('chest'),torsos,undefined,pivot.makeBasis(across,spine,front));
+    bone.quaternion.setFromUnitVectors(vertical,axis.subVectors(head,collar).normalize());
     if (person!==eyes) {
-      part(neck.clone().lerp(at3(head),.02),.066*(female ? .87 : 1),.046,.066*(female ? .87 : 1),wear('neck'),collars);
+      part(mix3(collar,head,.02),.066*(female ? .87 : 1),.046,.066*(female ? .87 : 1),wear('neck'),collars);
       const [turned,tilt,roll=0]=joints.gaze, small=female ? .955 : 1;
       bone.rotation.set(tilt,turned,roll,'YXZ');
       part(head,...skin.build.map(v=>v*small),skin,heads);
       if (person.hair && !distant) drawHair(joints,swing,person.hair);
     }
     for (const i of [0,1]) {
-      const side=2*i-1, socket=at3(joints.sockets[i]), knee=at3(joints.knees[i]), foot=at3(joints.feet[i]), shin=knee.clone().sub(socket.clone().lerp(foot,.5));
+      const side=2*i-1, socket=joints.sockets[i], knee=joints.knees[i], foot=joints.feet[i];
+      let shin=plus(knee,mix3(socket,foot,.5),-1);
       const calf=wear('calf',side), thigh=wear('thigh',side), sleeve=wear('sleeve',side);
-      if (shin.lengthSq()<1e-5) shin.copy(at3(p.knees[i]));
+      if (inner3(shin,shin)<1e-5) shin=p.knees[i];
       limb(socket,knee,slim*(female ? 1.03 : 1),bones.thigh,shin,thigh);
-      limb(knee,foot.clone().lerp(knee,.12),slim,bones.calf,shin,calf);
+      limb(knee,mix3(foot,knee,.12),slim,bones.calf,shin,calf);
       part(knee,.0565*slim,.0565*slim,.0565*slim,calf);
       bone.rotation.set(joints.toes[i][1],joints.toes[i][0],0,'YXZ');
       const tread=female ? .92 : 1;
@@ -6846,8 +6845,9 @@ function makeRider(T,scene,sea,camera,volume) {
         bone.rotation.set(joints.toes[i][1],joints.toes[i][0],0,'YXZ');
         part(foot,tread,tread,tread*finned,suit,fins);
       }
-      const shoulder=at3(joints.shoulders[i]), elbow=at3(joints.elbows[i]), hand=at3(joints.hands[i]), inner=shoulder.clone().lerp(hand,.5).sub(elbow);
-      if (inner.lengthSq()<1e-5) inner.copy(at3(p.elbows[i])).multiplyScalar(-1);
+      const shoulder=joints.shoulders[i], elbow=joints.elbows[i], hand=joints.hands[i];
+      let inner=plus(mix3(shoulder,hand,.5),elbow,-1);
+      if (inner3(inner,inner)<1e-5) inner=scaled(p.elbows[i],-1);
       limb(shoulder,elbow,slim*(female ? .92 : 1),bones.upper,inner,sleeve);
       limb(elbow,hand,slim*(female ? .92 : 1),bones.fore,inner,sleeve);
       part(elbow,.0405*slim,.0405*slim,.0405*slim,sleeve);
@@ -7458,7 +7458,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const i=Math.floor(x), j=Math.floor(y), k=i+571*j, p=x-i, q=y-j, u=p*p*(3-2*p), v=q*q*(3-2*q), a=lot(k), b=lot(k+571);
     return (a+(lot(k+1)-a)*u)*(1-v)+(b+(lot(k+572)-b)*u)*v;
   };
-  const each=[50,57.5,5.5], lasts=[.45,1.15,1.7], trackFor=2.6;
+  const each=[50,57.5,5.5], lasts=[.45,1.15,1.7], looses=[.05,.20,.42], trackFor=2.6, tween=(a,b,t)=>a+(b-a)*t;
   function spray(turn,t) {
     const {line}=turn;
     if (pixel>.14 || t<.3*line.pop || t>line.time+.5+trackFor || lies() && pixel>.05) return;
@@ -7472,15 +7472,15 @@ function makeRider(T,scene,sea,camera,volume) {
       if (there<=0) return;
       const life=lasts[kind]*(.35+.65*Math.sqrt(much))*(.6+.4*((n*.8191725+.1)%1));
       if (age>life) return;
-      const from=(n*.61803399+.5*lot(3*n+1)+seed)%1, j1=(n*.5698403+.3)%1-.5, j2=(n*.6710436+.7)%1-.5, j3=(n*.5497005+.4)%1, loose=[.05,.20,.42][kind];
+      const from=(n*.61803399+.5*lot(3*n+1)+seed)%1, j1=(n*.5698403+.3)%1-.5, j2=(n*.6710436+.7)%1-.5, j3=(n*.5497005+.4)%1, loose=looses[kind];
       const broad=uneven(8*left+seed,1.7*from), fine=uneven(13*left,11*from+9+seed), u=age/life;
-      const at=k=>a[k]+(b[k]-a[k])*w, yaw=at('yaw'), s=Math.sin(yaw), c=Math.cos(yaw), rail=at('rail'), blend=i=>a.v[i]+(b.v[i]-a.v[i])*w, aft=i=>a.aft[i]+(b.aft[i]-a.aft[i])*w;
-      const way=at('side')*(1-2*rail), back=reach*mixed(.25+.72*from,-.1+1.05*from,rail), off=.22*(1-.45*from)*way;
+      const yaw=tween(a.yaw,b.yaw,w), s=Math.sin(yaw), c=Math.cos(yaw), rail=tween(a.rail,b.rail,w);
+      const way=tween(a.side,b.side,w)*(1-2*rail), back=reach*mixed(.25+.72*from,-.1+1.05*from,rail), off=.22*(1-.45*from)*way;
       const fast=(1.1+5.7*much)*(.45+.55*from)*(.50+.55*broad+.42*fine)*(1+loose*j1)*(kind===2 ? .85 : 1);
-      const up=fast*at('up')*(1+loose*j2), out=fast*at('out')*way*(1.15-.3*from-loose*j2), keep=.45;
-      const vx=keep*blend(0)+out*c+loose*j2*fast*s, vy=Math.max(-.3,keep*blend(1))+up, vz=keep*blend(2)-out*s+loose*j2*fast*c;
-      const slow=[1.4,.45+1.1*j3*j3,.28][kind], gone=Math.exp(-age/slow), run=slow*(1-gone), fall=kind===2 ? 2.2 : 9.81;
-      const x=at('x')+aft(0)*back+off*c+wx*age+(vx-wx)*run-here.x, z=at('z')+aft(2)*back-off*s+wz*age+(vz-wz)*run-here.z, y=at('y')+aft(1)*back+.02+(vy+fall*slow)*run-fall*slow*age-here.y;
+      const up=fast*tween(a.up,b.up,w)*(1+loose*j2), out=fast*tween(a.out,b.out,w)*way*(1.15-.3*from-loose*j2), keep=.45;
+      const vx=keep*tween(a.v[0],b.v[0],w)+out*c+loose*j2*fast*s, vy=Math.max(-.3,keep*tween(a.v[1],b.v[1],w))+up, vz=keep*tween(a.v[2],b.v[2],w)-out*s+loose*j2*fast*c;
+      const slow=kind===0 ? 1.4 : kind===1 ? .45+1.1*j3*j3 : .28, gone=Math.exp(-age/slow), run=slow*(1-gone), fall=kind===2 ? 2.2 : 9.81;
+      const x=tween(a.x,b.x,w)+tween(a.aft[0],b.aft[0],w)*back+off*c+wx*age+(vx-wx)*run-here.x, z=tween(a.z,b.z,w)+tween(a.aft[2],b.aft[2],w)*back-off*s+wz*age+(vz-wz)*run-here.z, y=tween(a.y,b.y,w)+tween(a.aft[1],b.aft[1],w)*back+.02+(vy+fall*slow)*run-fall*slow*age-here.y;
       const fx=wx+(vx-wx)*gone, fy=(vy+fall*slow)*gone-fall*slow, fz=wz+(vz-wz)*gone, fade=there*(1-u)*Math.min(1,2*(1-u));
       if (kind===0) fleck(x,y,z,fx,fy,fz,(.022+.11*age+.02*j3)*bigger,(.5+.6*fine)*fade*smooth(fine+.38-1.1*u,0,.3),mist,.6);
       else if (kind===1) fleck(x,y,z,fx,fy,fz,(.06+.26*age)*(.6+.8*j3)*bigger,1.3*fade*smooth(age,0,.05)*mixed(1,fine,.5),drops,.20,6.3*luck);
