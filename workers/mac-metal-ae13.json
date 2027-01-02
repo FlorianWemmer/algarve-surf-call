@@ -2,25 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:27:50Z",
+ "beat": "2027-01-02T13:28:25Z",
  "free_gb": 215,
- "gpu_now": 39,
+ "gpu_now": 68,
  "gpu_10min": 36,
  "hold": null,
  "running": [
   {
    "id": "0102-foam-slow1",
    "since": "2027-01-02T13:27:14Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-q10",
-   "since": "2027-01-02T13:27:14Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 4,
    "total": 4,
    "large": false,
@@ -30,7 +21,7 @@
    "id": "0102-veil-t4",
    "since": "2027-01-02T13:27:14Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 19,
    "total": 25,
    "large": false,
    "exclusive": false
@@ -38,8 +29,8 @@
   {
    "id": "0102-sealight-q9",
    "since": "2027-01-02T13:27:14Z",
-   "stage": "pictures",
-   "done": 3,
+   "stage": "commit",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -57,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-foam-through-film",
-   "up": 30,
+   "up": 43,
    "parts": 67
   },
   {
@@ -234,6 +225,11 @@
    "id": "0102-shade-c1",
    "up": 0,
    "parts": 28
+  },
+  {
+   "id": "0102-sealight-q10",
+   "up": 0,
+   "parts": 6
   }
  ],
  "upload_trouble": null

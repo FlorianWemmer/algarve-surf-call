@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T13:27:50Z",
+ "updated": "2027-01-02T13:28:25Z",
  "disk_free_gb": 215,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:27:50Z",
+   "beat": "2027-01-02T13:28:25Z",
    "free_gb": 215,
-   "gpu_now": 39,
+   "gpu_now": 68,
    "gpu_10min": 36,
    "hold": null
   }
@@ -17,17 +17,7 @@
   {
    "id": "0102-foam-slow1",
    "since": "2027-01-02T13:27:14Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 4,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-q10",
-   "since": "2027-01-02T13:27:14Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 4,
    "total": 4,
    "large": false,
@@ -38,7 +28,7 @@
    "id": "0102-veil-t4",
    "since": "2027-01-02T13:27:14Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 19,
    "total": 25,
    "large": false,
    "exclusive": false,
@@ -47,8 +37,8 @@
   {
    "id": "0102-sealight-q9",
    "since": "2027-01-02T13:27:14Z",
-   "stage": "pictures",
-   "done": 3,
+   "stage": "commit",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -69,7 +59,7 @@
  "uploading": [
   {
    "id": "0102-foam-through-film",
-   "up": 30,
+   "up": 43,
    "parts": 67,
    "worker": "mac-metal-ae13"
   },
@@ -282,9 +272,27 @@
    "up": 0,
    "parts": 28,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-q10",
+   "up": 0,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:28:08Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 54,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "0102-sealight-q10"
+  },
   {
    "at": "2027-01-02T13:27:14Z",
    "worker": "mac-metal-ae13",
@@ -757,18 +765,6 @@
    "parts": 3,
    "uploaded": false,
    "id": "0102-sealight-q3"
-  },
-  {
-   "at": "2027-01-02T13:12:13Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 444,
-   "ok": 25,
-   "total": 25,
-   "result": "25/25 ok, JOBS 5, adapter apple/metal-3, render mean 18.1 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": false,
-   "id": "0102-foam-through-trace"
   }
  ]
 }
