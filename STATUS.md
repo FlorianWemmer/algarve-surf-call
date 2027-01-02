@@ -1,40 +1,36 @@
 # Render farm
 
-Written 2027-01-02 15:08 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:09 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:08 | 189 GB | 37 %, 18 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:09 | 189 GB | 16 %, 20 % | working |
 
-## Running (5)
+## Running (6)
 
 - **000-0102-white-film5** 5 of 5, commit, since 15:07, mac-metal-ae13
-- **0102-crater-body8** 1 of 16, pictures, since 15:07, mac-metal-ae13
-- **0102-strip-holes4** 10 of 10, pictures, since 15:07, mac-metal-ae13
-- **0102-sealight-lichen-gate** 1 of 61, pictures, since 15:08, mac-metal-ae13
+- **0102-crater-body8** 2 of 16, pictures, since 15:07, mac-metal-ae13
+- **0102-strip-holes4** 10 of 10, commit, since 15:07, mac-metal-ae13
+- **0102-sealight-lichen-gate** 17 of 61, pictures, since 15:08, mac-metal-ae13
 - **0102-smooth-step2** 0 of 9, pictures, since 15:08, mac-metal-ae13
+- **000-0102-strip-26** 0 of 5, pictures, since 15:08, mac-metal-ae13
 
-## Waiting (8), in order
+## Waiting (9), in order
 
 1. 0102-veil-big2: 8 pictures
 2. 0102-power-fin3: 18 pictures
 3. 0102-white-gate4: 36 pictures
 4. 0102-closeout-meet: 10 pictures
 5. 0102-wedge-one-main2: 19 pictures
-6. 0102-crater-crumble1: 8 pictures
-7. 0102-wedge-one-white2: 16 pictures
-8. 0102-crater-check9: check
+6. 0102-one-white17: 6 pictures
+7. 0102-crater-crumble1: 8 pictures
+8. 0102-wedge-one-white2: 16 pictures
+9. 0102-crater-check9: check
 
 ## Pictures going up
 
-- 0102-crater-gap1: 1 of 3 parts
-- 0102-crater-tally4: 0 of 1 parts
-- 0102-sealight-net2: 0 of 1 parts
-- 0102-crater-tally5: 0 of 1 parts
-- 0102-smooth-body2: 0 of 4 parts
-- 0102-strip-15b: 0 of 1 parts
-- 0102-wedge-one-base-b: 0 of 25 parts
+- 0102-wedge-one-base-b: 2 of 25 parts
 - 0102-one-white10: 0 of 1 parts
 - 0102-shade-still3: 0 of 53 parts
 - 0102-smooth-move1: 0 of 40 parts
