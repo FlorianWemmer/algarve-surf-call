@@ -1668,6 +1668,7 @@ function waveMaps(T,renderer,uniforms,fine) {
   // throw gave them: age, height, weight, slope | the landing: s where the tip meets the water, seconds since, m/s of the lip, metres it fell.
   const evened=inRows(5,`
     uniform highp sampler2D thrownColumns;
+    uniform float face;
     ${sweptShader}
     ${lipForm}
     void main(){
@@ -1690,9 +1691,12 @@ function waveMaps(T,renderer,uniforms,fine) {
       // A straight line through the neighbours: the crest stays where it is at the end of its wave too.
       float det=S0*S2-S1*S1, flat_=step(det,1.e-4*S0*S0);
       vec2 w=mix(vec2(S2,-S1)/max(det,1.e-6),vec2(1./S0,0.),flat_);
-      float slope=(S0*A.y-S1*a.y)/max(det,1.e-6)*(1.-flat_);
+      float slope=(S0*A.y-S1*a.y)/max(det,1.e-6)*(1.-flat_), ages=abs(S0*B.x-S1*b.x)/max(det,1.e-6)*(1.-flat_);
       a=w.x*a+w.y*A; b=w.x*b+w.y*B; c=w.x*c+w.y*E;
-      float H=max(.1,b.y), t=b.x+.05*uneven1(x,.95*H,31.*form.w,columnX(float(at.x)+1.,${lipColumns.toFixed(1)})-x), weight=clamp(a.w,0.,1.), lean=sqrt(1.+min(slope*slope,2.));
+      // A crest never breaks along a clean line: a little early here, a little late there. Held back where the throw runs along the crest
+      // at more than .8 of what a lip can follow: ages is that pace, in flights per metre, and a crest covers 1.13 H in sqrt(H/g).
+      float H=max(.1,b.y), every=max(1.8,.95*face), calm=clamp((${(.8*bars.steep*peelSlope/1.13).toFixed(3)}/(lipTimeOf(b.z)*H)-ages)*every/.225,0.,1.);
+      float t=b.x+.12*calm*uneven1(x,every,31.*form.w,columnX(float(at.x)+1.,${lipColumns.toFixed(1)})-x), weight=clamp(a.w,0.,1.), lean=sqrt(1.+min(slope*slope,2.));
       float age=min(t,2.5);
       // All of it ends before the wave's own last column does.
       float on=texelFetch(outlineNet,ivec2(63,0),0).g*smoothstep(.6,.97,S0/all)*smoothstep(0.,.12,weight)*ease5(-2.2,-.9,t)*(1.-ease5(2.4,3.2,t));
@@ -1764,7 +1768,8 @@ function waveMaps(T,renderer,uniforms,fine) {
       // No two places throw alike: the lip reaches .06 heights farther or less, and its edge hangs in lobes.
       float x=columnX(float(c),${lipColumns.toFixed(1)}), dx=columnX(float(c)+1.,${lipColumns.toFixed(1)})-x;
       // Spaced by the face of the hour: the height here changes while the lip falls, and the lobes would slide along the edge.
-      vec2 far=lipLobes(x,b.w,b.x,face,dx);
+      // A phone has too few columns for lobes under 1.8 m, and would show none.
+      vec2 far=lipLobes(x,b.w,b.x,${fine ? 'face' : 'max(face,3.3)'},dx);
       vec2 width=vec2(.19,.09), apart=clamp((s-more.z)/width,-1.,1.), swing=.5+.5*cos(3.1415927*apart), turn=-1.5707963*sin(3.1415927*apart)/width, from=q.xy-vec2(.1,-.01);
       q1.xy=q1.xy*(1.+dot(far,swing))+from*dot(far,turn);
       q.xy+=from*dot(far,swing);
