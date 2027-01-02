@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:03:59Z",
- "disk_free_gb": 147,
+ "updated": "2027-01-02T00:04:35Z",
+ "disk_free_gb": 148,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:03:59Z",
-   "free_gb": 147,
-   "gpu_now": 70,
-   "gpu_10min": 52,
+   "beat": "2027-01-02T00:04:35Z",
+   "free_gb": 148,
+   "gpu_now": 38,
+   "gpu_10min": 53,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "000-0-1-2350-shoulder-rise",
    "since": "2027-01-01T23:53:30Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 42,
    "total": 42,
    "large": false,
@@ -27,20 +27,10 @@
   {
    "id": "000-0-1-2355-early-approach",
    "since": "2027-01-01T23:58:43Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 90,
    "total": 90,
    "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-2357-cinema-eyes5",
-   "since": "2027-01-02T00:01:55Z",
-   "stage": "commit",
-   "done": 10,
-   "total": 10,
-   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
@@ -58,7 +48,7 @@
    "id": "000-0-1-0005-lip-arc2",
    "since": "2027-01-02T00:03:15Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 41,
    "total": 41,
    "large": false,
    "exclusive": false,
@@ -68,25 +58,24 @@
    "id": "000-0-2300-shoulder-cuts2",
    "since": "2027-01-02T00:03:28Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 7,
    "total": 31,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0005-barrel-ref-main00",
+   "since": "2027-01-02T00:04:11Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 20,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0005-barrel-ref-main00",
-   "kind": "pictures",
-   "total": 20,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-2221-lcol-g",
    "kind": "pictures",
@@ -255,14 +244,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-2346-reform-zavial",
-   "up": 22,
-   "parts": 38,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2331-foamlook-grazing",
-   "up": 5,
+   "up": 11,
    "parts": 18,
    "worker": "mac-metal-ae13"
   },
@@ -277,9 +260,27 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2357-cinema-eyes5",
+   "up": 0,
+   "parts": 10,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T00:04:07Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 132,
+   "ok": 10,
+   "total": 10,
+   "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 23.5 s",
+   "failed": null,
+   "parts": 10,
+   "uploaded": false,
+   "id": "000-0-1-2357-cinema-eyes5"
+  },
   {
    "at": "2027-01-02T00:03:25Z",
    "worker": "mac-metal-ae13",
@@ -301,7 +302,8 @@
    "result": "37/37 ok, JOBS 6, adapter apple/metal-3, render mean 6.9 s",
    "failed": null,
    "parts": 38,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "48ed2408a17239b3c5eb5489982415039da1c422",
    "id": "000-0-1-2346-reform-zavial"
   },
   {
@@ -782,19 +784,6 @@
    "uploaded": true,
    "commit": "8bb5f9fa81932e6b00aec68942efef2c0fa2c2f1",
    "id": "000-0-1-2308-reform-track"
-  },
-  {
-   "at": "2027-01-01T23:11:06Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 390,
-   "ok": 61,
-   "total": 61,
-   "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 6.7 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "0e77f80210da780ccb0019d243e2c086a9b9082c",
-   "id": "000-0-2252-shoulder-gate"
   }
  ]
 }
