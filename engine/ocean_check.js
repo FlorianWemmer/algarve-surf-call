@@ -907,6 +907,16 @@ const bendTable=()=>({value:{image:{data:new Uint16Array(4*barTexels)},metres:ne
       const plan=breakPlan(sea,{id,lateral:lineup.home},face);
       for (let n=0;n<barWaves;n+=4) { const row=plan.row(n); for (let i=n%3;i<barTexels;i+=3) near(barOrigin(barsAt(sea,i-511.5,0,n)),.375-Math.max(-2,Math.min(2.875,sea.peelGain.value*row[i])),.0101); }
     }
+    // No lip falls where the wave has yet to break: the throw map lets a column wait peelSlope m per metre longer than its neighbours, and
+    // the break nowhere asks for .3 s more, on crests square to the bank and oblique ones
+    for (const lean of [0,.2,-.2,1]) {
+      const plan=breakPlan({...sea,incidence:{value:{x:lean,y:1}}},{id,lateral:lineup.home},face), speed=sea.omega.value/sea.k.value;
+      for (let n=0;n<barWaves;n++) {
+        const row=plan.row(n);
+        for (let i=401;i<=622;i++) for (let q=-24;q<=24;q++) assert(row[i]-row[i+q]-peelSlope*Math.abs(q)<=.3*speed,
+          `${id} at ${face} m, wave ${n}: the lip falls ${((row[i]-row[i+q]-peelSlope*Math.abs(q))/speed).toFixed(1)} s before the break at ${i-511.5}`);
+      }
+    }
     if (!made) continue;
     mapped.add(id);
     sea.closing.value=0;                                          // an open day from here on

@@ -173,12 +173,12 @@ function throwFirst(sea,x,phase) {
 const barTexels=1024, barWaves=21;
 const barOrigin=r=>5.1*r-2.56, barByte=origin=>Math.round(50*(Math.max(-2.56,Math.min(2.54,origin))+2.56));
 const bars={
-  // pace in sqrt(g H), sway and round in face heights, angle in degrees, steep its tangent, shut in m/s, the others in metres or shares.
+  // pace in sqrt(g H), sway and round in face heights, angle in degrees, steep in peelSlope, shut in m/s, the others in metres or shares.
   pace:1.1,
   sway:[3.5,7],
   round:.65,
   angle:[30,60],
-  steep:2.4,
+  steep:.95,
   shut:30,
   lead:6,
   late:12,
@@ -205,9 +205,11 @@ function breakPlan(sea,spot,face,wet=()=>200) {
   const every=12, wide=Array.from({length:89},(_,i)=>wet(every*(i-44))), third=wide.map((w,i)=>.34*Math.max(0,Math.min(w,wide[i-1] ?? w,wide[i+1] ?? w)-6));
   const local=x=>{ const u=Math.max(0,Math.min(87.999,x/every+44)), i=Math.floor(u); return third[i]+(third[i+1]-third[i])*(u-i); };
   const most=Math.min(2.6/Math.max(sea.peelGain.value,1e-3),.34*wide.slice(41,48).sort((a,b)=>a-b)[3]), far=Math.max(2,way ? most : Math.min(bars.far,most));
-  const slope=Math.min(Math.tan(bars.angle[1]*rad),2*(far-bars.between)/bars.apart,Math.max(Math.tan(bars.angle[0]*rad),crest/pace));
+  // The closed side of a wall rises nearly twice as fast as the open one, or it would be an A-frame.
+  const slope=Math.min(way ? bars.steep*peelSlope/1.8 : Infinity,Math.tan(bars.angle[1]*rad),2*(far-bars.between)/bars.apart,Math.max(Math.tan(bars.angle[0]*rad),crest/pace));
   // The peel angle counts from the crest, which meets the bank at an angle of its own: metres past the bank per metre.
-  const oblique=sea.incidence?.value ?? {x:0,y:1}, lean=side=>s=>Math.max(.05,(Math.min(bars.steep,slope*s)+side*oblique.x)/Math.max(.3,oblique.y)), up=lean(1), down=lean(-1);
+  // A little under what the throw can follow (peelSlope), or the lip falls where the wave has yet to break.
+  const oblique=sea.incidence?.value ?? {x:0,y:1}, lean=side=>s=>Math.max(.05,Math.min(bars.steep*peelSlope,(slope*s+side*oblique.x)/Math.max(.3,oblique.y))), up=lean(1), down=lean(-1);
   const toUp=up(way<0 ? bars.back : 1), toDown=down(way>0 ? bars.back : 1), pitch=(far-bars.between)*(1/toUp+1/toDown);
   // The forecast face stands at the home peak, x=0. Peaks within 48 m are merged into it.
   const home={x:0,sure:.3,focus:1,plus:!banks,minus:!banks,short:2.5,first:true}, peaks=[home], gaps=[];
@@ -228,10 +230,11 @@ function breakPlan(sea,spot,face,wet=()=>200) {
   const reach=x=>Math.min(most,local(x),far+bars.gap*Math.min(1,gaps.reduce((sum,g)=>sum+g.sure*Math.exp(-(((x-g.x)/g.half)**2)),0)));
   // Which waves of a round of the table shut, spread evenly over it. flat: their peel against the others'.
   const flat=Math.min(1,crest/(bars.shut*slope)), first=Math.floor(barWaves*barHash(crestSeedOf(spot.id)[0])), shuts=n=>((13*n+first)%barWaves+barWaves)%barWaves+.5<barWaves*sea.closing.value;
+  // Every wave has an angle of its own, a quarter flatter to a tenth steeper, dealt out evenly over the round.
+  const turn=n=>barHash(17*n+503+991*crestSeedOf(spot.id)[0]), turns=Array.from({length:barWaves},(_,n)=>n).sort((a,b)=>turn(a)-turn(b)), own=n=>.77*1.42**(turns.indexOf(n)/(barWaves-1));
   // r: metres past the bank at which a start breaks, later where the crest is lower. up, down: how fast that grows towards +x and -x.
   function starts(n) {
-    // Every wave has an angle of its own, a fifth flatter to a quarter steeper.
-    const luck=i=>barHash(17*n+i+991*crestSeedOf(spot.id)[0]), own=.8*1.5625**luck(503), fast=shuts(n) ? () => flat : s=>s*own, all=peaks.map(p=>({x:p.x,
+    const luck=i=>barHash(17*n+i+991*crestSeedOf(spot.id)[0]), fast=shuts(n) ? () => flat : s=>s*own(n), all=peaks.map(p=>({x:p.x,
       r:(p.first ? 0 : (1-p.sure)*bars.late)-bars.lead,up:up(fast(p.plus ? 1 : p.short)),down:down(fast(p.minus ? 1 : p.short))}));
     if (!banks) for (let x=-508;x<=508;x+=4) {
       const h=crestHigh(x,n);
