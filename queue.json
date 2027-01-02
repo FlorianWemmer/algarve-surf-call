@@ -1,19 +1,40 @@
 {
- "updated": "2027-01-02T20:11:57Z",
- "disk_free_gb": 167,
+ "updated": "2027-01-02T20:12:31Z",
+ "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:11:57Z",
-   "free_gb": 167,
-   "gpu_now": 0,
+   "beat": "2027-01-02T20:12:31Z",
+   "free_gb": 166,
+   "gpu_now": 56,
    "gpu_10min": 27,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "0102-veil-crest9",
+   "since": "2027-01-02T20:12:01Z",
+   "stage": "pictures",
+   "done": 13,
+   "total": 14,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-sealight-side8",
+   "since": "2027-01-02T20:12:23Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [],
  "done": [
