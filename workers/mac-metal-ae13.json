@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:28:34Z",
- "free_gb": 190,
- "gpu_now": 98,
+ "beat": "2027-01-02T12:29:09Z",
+ "free_gb": 188,
+ "gpu_now": 69,
  "gpu_10min": 61,
  "hold": null,
  "running": [
   {
-   "id": "0102-critic-side",
-   "since": "2027-01-02T12:25:14Z",
-   "stage": "commit",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-camera-wave2",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 10,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-foam-edge-gate3",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 5,
    "total": 78,
    "large": true,
    "exclusive": false
@@ -39,8 +30,17 @@
    "id": "0102-lip-day-film",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 68,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-day-gate",
+   "since": "2027-01-02T12:28:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 85,
    "large": true,
    "exclusive": false
   }
@@ -65,6 +65,11 @@
    "id": "0102-foam-edge-mask",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-critic-side",
+   "up": 0,
+   "parts": 58
   }
  ],
  "upload_trouble": null
