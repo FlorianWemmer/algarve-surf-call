@@ -1,0 +1,89 @@
+{
+ "note": "Strip: what switches at the lens on Tonel's crest",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "ts",
+   "build": "origin/gpu/0102-one-strip-show",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=1",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s1",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s1.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=2",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s2",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=3",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s3",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s3.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=4",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s4",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s4.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=5",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s5",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s5.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=6",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s6",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s6.png"
+  }
+ ]
+}
