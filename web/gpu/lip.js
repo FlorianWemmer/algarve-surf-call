@@ -34,16 +34,16 @@ fn leaves(row:i32)->f32{
   let q=1.-f32(row)/f32(ROWS-1);
   return LAST*q*(.375+.625*q);
 }
-// A wedge: .056 of the height at the tip, thicker on small waves, .10 at the root, as thick as the cap of the sea's face.
+// A wedge: .05 of the height at the tip, thicker on small waves, .12 at the root, as thick as the cap of the sea's face.
 fn depthOf(row:i32,H:f32)->f32{
   let small=1.-smoothstep(1.,1.6,H);
-  return H*mix(mix(.056,.09,small),.10,smoothstep(0.,.8,leaves(row)/.75));
+  return H*mix(mix(.05,.09,small),.12,smoothstep(0.,.8,leaves(row)/.75));
 }
 // LEAD is where the tip leaves, in H ahead of and below the crest: the nose of the face the sea draws overturned.
 // What a wave that plunges with P throws, as shares of its height: as lipSpan(), lipDrop() and lipTime().
 fn spanOf(P:f32)->f32{return SPAN.x+SPAN.y*P;}
 fn dropOf(P:f32)->f32{return DROP.x+DROP.y*P;}
-fn timeOf(P:f32)->f32{return (UP+sqrt(UP*UP+2.*FALL*dropOf(P)))/FALL;}
+fn timeOf(P:f32)->f32{return sqrt(2.*(dropOf(P)-LEAD.y)/FALL)/.74;}
 // The receiving face at the throw's age t, as cavity() in web/ocean.js.
 fn cavity(s:f32,P:f32,t:f32)->f32{
   let u=clamp(s/.85,0.,1.); let m=1.6+(.4+1.2*P)*smoothstep(.2,.6,t)*smoothstep(.3,.6,P);
@@ -101,13 +101,11 @@ fn whiten(place:vec2f,carried:f32){
   }
   // A weaker throw is a smaller one. The tip leaves at .26 and lands near 1.
   let H=form.x*throws; let V=sqrt(G*H);
-  // The tip leaves the nose, the rows after it further back along the top, from the crest at last, where the top is level.
-  // Each flies along the top there and under the jet's own pull to the landing point of this plunge. Along a fixed
-  // direction that sets both the speed and the time, 1.25 to 1.28 sqrt(H/g) for the tip.
+  // The tip leaves the nose, the rows after it further back along the top, from the crest at last. All leave level and fly
+  // under the jet's own pull to the landing point of this plunge, so the crest's top runs on into a roof.
   let late=min(1.,leaves(row)/.75); let start=LEAD*(1.-late);
-  let lean=LEAD.y/LEAD.x*(1.-late); let reach=spanOf(P)-start.x;
-  let flight=sqrt(max(.25,(dropOf(P)-start.y-lean*reach)/(.5*FALL-.5*lean*PUSH)));
-  let forth=(reach-.5*PUSH*flight*flight)/flight; let launch=vec2f(forth,-lean*forth);
+  let flight=sqrt(2.*(dropOf(P)-start.y)/FALL);
+  let forth=(spanOf(P)-start.x-.5*PUSH*flight*flight)/flight;
   let jet=vec3f(0.,-FALL*G,PUSH*G);
   if(n.state<.5){
     let leaving=1.-.74*sw+sw*leaves(row);
@@ -119,12 +117,12 @@ fn whiten(place:vec2f,carried:f32){
     let ago=(t-leaving)*T;
     // So much that a plunger's landing wanders by .023 to .036 H, as real crest lines do.
     let wave=form.y*17.3; let x=root.x; let dx=lipDX(f32(column));
-    let rough=mix(.075,.092,smoothstep(2.,11.,length(sea.wind.xy)));
+    let rough=mix(.036,.043,smoothstep(2.,11.,length(sea.wind.xy)));
     let ribs=wander(x,wave+1.6*late,H,dx);
     // Its leading rim leaves in fingers some .45 m apart, as waves on a stretched rim grow (Longuet-Higgins 1995).
     let finger=(lattice(vec2f(x/.45+13.,wave*1.3))-.5)*fine(.45,dx);
-    let ahead=launch.x*(1.+rough*ribs*(1.-.55*late))*(1.+.16*finger*(1.-smoothstep(0.,.12,late)));
-    let up=-lean*ahead+.08*rough*wander(x,wave-2.1*late+7.7,H,dx);
+    let ahead=forth*(1.+rough*ribs*(1.-.55*late))*(1.+.16*finger*(1.-smoothstep(0.,.12,late)));
+    let up=.08*rough*wander(x,wave-2.1*late+7.7,H,dx);
     let aside=.12*rough*wander(x,wave+2.*late+13.,H,dx);
     n.speed=pace+V*vec3f(aside,up,ahead);
     // As thick as the crest's own water, whatever the taper leaves of the throw. Fixed here, so that a section growing
@@ -304,14 +302,14 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
 
 export function createLip(T,renderer,{common,sea,maps,landed,soft}) {
   const {device,layout,group,shader,compute}=renderer, {columns,rows}=maps, U=GPUBufferUsage;
-  const {span,drop,up,fall,shut,lead}=maps.lipThrow, f=x=>x.toFixed(4);
+  const {span,drop,fall,shut,lead}=maps.lipThrow, f=x=>x.toFixed(4);
   const head=common+`\nconst COLUMNS=${columns}; const ROWS=${rows}; const DX=${(2*maps.lipHalf/(columns-1)).toFixed(6)};
 const HALF=${maps.lipHalf.toFixed(1)}; const WARP=${maps.lipWarp.toFixed(3)};
 // Where a column lies along the crest, and the metres to the next: twice as close in the middle as on average, half as
 // close at the ends (the crest pass in web/ocean.js).
 fn lipX(column:f32)->f32{let v=2.*column/f32(COLUMNS-1)-1.; return HALF*v*(WARP+(1.-WARP)*v*v);}
 fn lipDX(column:f32)->f32{let v=2.*column/f32(COLUMNS-1)-1.; return DX*(WARP+3.*(1.-WARP)*v*v);}
-const SPAN=vec2f(${f(span[0])},${f(span[1])}); const DROP=vec2f(${f(drop[0])},${f(drop[1])}); const LEAD=vec2f(${f(lead[0])},${f(lead[1])}); const UP=${f(up)}; const FALL=${f(fall)}; const SHUT=${f(shut)};`;
+const SPAN=vec2f(${f(span[0])},${f(span[1])}); const DROP=vec2f(${f(drop[0])},${f(drop[1])}); const LEAD=vec2f(${f(lead[0])},${f(lead[1])}); const FALL=${f(fall)}; const SHUT=${f(shut)};`;
   const nodes=[0,1].map(i=>device.createBuffer({label:'lip'+i,size:64*columns*rows,usage:U.STORAGE|U.COPY_DST})), buffer=(size,usage)=>device.createBuffer({size,usage});
   const tapered=buffer(4*columns,U.STORAGE), aboves=buffer(4*columns*rows,U.STORAGE);
   const most=48, slices=buffer(256*most,U.UNIFORM|U.COPY_DST), cuts=new Float32Array(64*most);

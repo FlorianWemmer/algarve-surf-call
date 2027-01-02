@@ -437,10 +437,11 @@ function plungeTable(data,face,period,interval,plan,heights,between,onshore,slop
 const plungeCell=(sea,n,channel)=>sea.plunges.value.image.data[4*(((Math.round(n)%plungeWaves)+plungeWaves)%plungeWaves)+channel];
 const plungeAt=(sea,n)=>plungeCell(sea,n,0)/255, throwsAt=(sea,n)=>plungeCell(sea,n,3)>127;
 // The thrown lip in wave heights H and sqrt(H/g): reach and drop of its tip, falling at .8 g.
-// shut: how long the tube stays open after landing. lead: where the tip leaves. gpu/lip.js reads it too.
-const lipThrow={span:[.52,.26],drop:[.78,.13],up:.1,fall:.8,shut:.45,grow:[.40,.03],lead:[.21,.08]};
+// shut: how long the tube stays open after landing. lead: where the tip leaves, level. gpu/lip.js reads it too.
+const lipThrow={span:[.80,.35],drop:[.80,.13],fall:.8,shut:.45,grow:[.40,.03],lead:[.18,.03]};
 const lipSpan=P=>lipThrow.span[0]+lipThrow.span[1]*P, lipDrop=P=>lipThrow.drop[0]+lipThrow.drop[1]*P;
-const lipTime=P=>(lipThrow.up+Math.sqrt(lipThrow.up**2+2*lipThrow.fall*lipDrop(P)))/lipThrow.fall;
+// The tip flies from age .26 to 1.
+const lipTime=P=>Math.sqrt(2*(lipDrop(P)-lipThrow.lead[1])/lipThrow.fall)/.74;
 const lipGrow=P=>lipThrow.grow[0]+lipThrow.grow[1]*P;
 // The overturned face in H: an upright wall that runs into the trough on a quarter circle of radius r.
 const overturnFoot={r:.55,soft:.12,vary:.06,taper:[.25,.75],run:.82,flat:.5,rise:.9,tight:.1};
@@ -1012,7 +1013,7 @@ vec2 rollerOn(float depth,vec3 white,float I){
 // Twins of lipSpan(), lipDrop(), lipTime() and lipAge() in JS, in H and sqrt(H/g). P: hardness, 0 to 1.
 float lipSpanOf(float P){ return ${lipThrow.span[0].toFixed(3)}+${lipThrow.span[1].toFixed(3)}*P; }
 float lipDropOf(float P){ return ${lipThrow.drop[0].toFixed(3)}+${lipThrow.drop[1].toFixed(3)}*P; }
-float lipTimeOf(float P){ return (${lipThrow.up.toFixed(3)}+sqrt(${(lipThrow.up**2).toFixed(4)}+${(2*lipThrow.fall).toFixed(2)}*lipDropOf(P)))/${lipThrow.fall.toFixed(2)}; }
+float lipTimeOf(float P){ return sqrt(${(2/lipThrow.fall).toFixed(2)}*(lipDropOf(P)-${lipThrow.lead[1].toFixed(3)}))/.74; }
 // Age of a throw: 0 face vertical, .26 a full lip leaves, 1 it lands. sec: since it reached its throw point.
 float lipAgeOf(float P,float sec,float H){
   float T=lipTimeOf(P), grow=${lipThrow.grow[0].toFixed(3)}+${lipThrow.grow[1].toFixed(3)}*P, s=sec/sqrt(max(.1,H)/9.81)+.5*T;
@@ -1429,9 +1430,9 @@ vec3 overturned(vec3 p,vec3 C,vec4 j,float u){
   u/=H;
   if(u>4.5) return p;
   float leave=1.-.74*sqrt(w), e=smoothstep(0.,leave,t), late=clamp((t-leave)/(.75*sqrt(w)),0.,1.);
-  vec2 along=normalize(vec2(${lipThrow.lead[0].toFixed(2)},-${lipThrow.lead[1].toFixed(2)})), rise=vec2(-along.y,along.x);
-  vec2 N=w*mix(vec2(${faceNose[0].toFixed(2)},-${faceNose[1].toFixed(2)}),${(Math.hypot(...lipThrow.lead)).toFixed(4)}*along*(1.-late),e);
-  vec2 under=N-mix(vec2(0.,.06),.10*w*rise,e)*(1.-late), down=vec2(0.,-1.);
+  vec2 along=vec2(1.,0.), rise=vec2(0.,1.);
+  vec2 N=w*mix(vec2(${faceNose[0].toFixed(2)},-${faceNose[1].toFixed(2)}),vec2(${lipThrow.lead[0].toFixed(2)},-${lipThrow.lead[1].toFixed(2)})*(1.-late),e);
+  vec2 under=N-mix(vec2(0.,.06),.12*w*rise,e)*(1.-late), down=vec2(0.,-1.);
   // The wall stays under the nose until the lip leaves and goes back as it flies: no hollow before there is a lip.
   float top=mix(${faceNose[0].toFixed(2)}*w+.01,.01,late);
   vec2 W=vec2(top,-.25);
@@ -1770,7 +1771,7 @@ void main() {
     float under=(world.z-C.z)/max(.01,j.x*j.w);
     lipHood=smoothstep(0.,.25,j.w)*smoothstep(.12,.40,j.z)*(1.-smoothstep(1.,1.35,j.z))
       *smoothstep(-.10,.15,under)*(1.-smoothstep(j.z-.10,j.z+.20,under))*smoothstep(.04,.30,(C.y-world.y)/max(.3,j.x));
-    float P=plungeFrom(j), flight=.74*lipTimeOf(P), rise=(.5*flight*flight-lipDropOf(P))/lipSpanOf(P);
+    float rise=-.05;
     float w=min(j.w,1.), L=max(.3,j.x*w), bend=(j.y*w+rise*L)/(L*L), reach=L*clamp((j.z-1.)/(.74*sqrt(w))+1.,0.,1.);
     vec2 q=vec2(world.z-C.z,world.y-C.y);
     float fade=smoothstep(0.,.25,j.w)*(1.-smoothstep(${(1+.75*lipThrow.shut).toFixed(3)},${(1+1.1*lipThrow.shut).toFixed(3)},j.z))*smoothstep(.02,.08,reach/L);
