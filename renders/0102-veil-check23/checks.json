@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-veil-crestfix",
+   "commit": "7ebb6436cd628ae7292db532b827a7dd6008309d",
+   "translated": true,
+   "shaders_commit": "db18538c86b54638198025fbf68a8c4fe5845158",
+   "programs": 65,
+   "compile_check": {
+    "ok": true,
+    "seconds": 184.0,
+    "log": "logs/compile_check-0102-veil-crestfix.log",
+    "said": "All 7 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 264.2,
+    "log": "logs/ocean_check-0102-veil-crestfix.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}

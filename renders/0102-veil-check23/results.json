@@ -1,0 +1,88 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T22:00:09.459Z",
+ "finished": "2027-01-02T22:00:41.063Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98"
+ },
+ "builds": {
+  "7ebb6436cd628ae7292db532b827a7dd6008309d": {
+   "sha": "7ebb6436cd628ae7292db532b827a7dd6008309d",
+   "names": [
+    "origin/gpu/0102-veil-crestfix"
+   ],
+   "dir": "research/lab/render/cache/wt/7ebb6436cd62",
+   "base": null,
+   "build_s": null,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "auto-translate-0102-veil-crestfix",
+   "type": "translate",
+   "build": "origin/gpu/0102-veil-crestfix",
+   "sha": "7ebb6436cd628ae7292db532b827a7dd6008309d",
+   "out": "auto-translate-0102-veil-crestfix.json",
+   "ok": true,
+   "seconds": 30.7,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "auto-translate-0102-veil-crestfix.json"
+   ],
+   "sha256": "e8e9708cbd1cb4fc1aeb995114c0840e8109d5a9fe985cea2d6d2f52848f1df3",
+   "committed_sha256": "3b2c1bb76d5eda86b572a01b1d41a8d859a029d7b91ee4283f52b83cd9b093a9",
+   "same_as_commit": false,
+   "source": "573a0c961f3b71b5",
+   "committed_source": "c40471e2b33eec73",
+   "programs": 65,
+   "added": 47,
+   "removed": 42,
+   "kept": false,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to"
+   ],
+   "tail": [
+    "65 programs, 1216 parts, 1116 KB"
+   ],
+   "wall_s": 31.6,
+   "waited_s": 0
+  }
+ ]
+}
