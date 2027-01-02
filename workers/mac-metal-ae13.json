@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:14:28Z",
+ "beat": "2027-01-02T12:15:01Z",
  "free_gb": 195,
- "gpu_now": 7,
- "gpu_10min": 47,
+ "gpu_now": 10,
+ "gpu_10min": 43,
  "hold": null,
  "running": [
   {
    "id": "0102-crater-ridge",
    "since": "2027-01-02T12:14:18Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 13,
    "total": 13,
    "large": false,
    "exclusive": false
