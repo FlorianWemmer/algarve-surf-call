@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T21:17:44Z",
+ "updated": "2027-01-02T21:18:20Z",
  "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:17:44Z",
+   "beat": "2027-01-02T21:18:20Z",
    "free_gb": 160,
-   "gpu_now": 25,
-   "gpu_10min": 34,
+   "gpu_now": 11,
+   "gpu_10min": 35,
    "hold": null
   }
  ],
@@ -20,16 +20,6 @@
    "stage": "shaders",
    "done": 31,
    "total": 31,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-veil-check20",
-   "since": "2027-01-02T21:14:57Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -55,28 +45,27 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0102-strip-134",
-   "since": "2027-01-02T21:17:29Z",
-   "stage": "pictures",
+   "id": "0102-smooth-fold3",
+   "since": "2027-01-02T21:18:17Z",
+   "stage": "prepare",
    "done": 0,
-   "total": 7,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-trial2",
+   "since": "2027-01-02T21:18:17Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 30,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-camera-trial2",
-   "kind": "pictures",
-   "total": 30,
-   "pictures": 30,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-crater-rim7",
    "kind": "pictures",
@@ -89,8 +78,41 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0102-strip-134",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T21:18:17Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 48,
+   "ok": 5,
+   "total": 7,
+   "result": "5/7 ok, JOBS 5, adapter apple/metal-3, render mean 5.0 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 1,
+   "uploaded": false,
+   "here": true,
+   "id": "000-0102-strip-134"
+  },
+  {
+   "at": "2027-01-02T21:18:16Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 199,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crest ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "626e4e4ce2489774b91b064ded2a0d83b7117c7d",
+   "id": "0102-veil-check20"
+  },
   {
    "at": "2027-01-02T21:17:31Z",
    "worker": "mac-metal-ae13",
@@ -612,34 +634,6 @@
    "here": true,
    "commit": "70f23598b66af78d8df80b464c7ad4c2be4dbdd4",
    "id": "0102-lip-edge23"
-  },
-  {
-   "at": "2027-01-02T20:56:15Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 147,
-   "ok": 20,
-   "total": 20,
-   "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "39bac5bd24fdaa6ffa4fed566db0a33137228438",
-   "id": "0102-closeout-heapfilm"
-  },
-  {
-   "at": "2027-01-02T20:56:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 168,
-   "ok": 23,
-   "total": 23,
-   "result": "23/23 ok, JOBS 5, adapter apple/metal-3, render mean 5.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "dc195c001bcd7a7599cfc02c2d8e46c0080284cf",
-   "id": "0102-veil-layer1"
   }
  ]
 }

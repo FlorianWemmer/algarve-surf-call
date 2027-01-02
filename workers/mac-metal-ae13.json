@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:17:44Z",
+ "beat": "2027-01-02T21:18:20Z",
  "free_gb": 160,
- "gpu_now": 25,
- "gpu_10min": 34,
+ "gpu_now": 11,
+ "gpu_10min": 35,
  "hold": null,
  "running": [
   {
@@ -14,15 +14,6 @@
    "stage": "shaders",
    "done": 31,
    "total": 31,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-check20",
-   "since": "2027-01-02T21:14:57Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
    "large": false,
    "exclusive": false
   },
@@ -45,15 +36,30 @@
    "exclusive": false
   },
   {
-   "id": "000-0102-strip-134",
-   "since": "2027-01-02T21:17:29Z",
-   "stage": "pictures",
+   "id": "0102-smooth-fold3",
+   "since": "2027-01-02T21:18:17Z",
+   "stage": "prepare",
    "done": 0,
-   "total": 7,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-trial2",
+   "since": "2027-01-02T21:18:17Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 30,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0102-strip-134",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
