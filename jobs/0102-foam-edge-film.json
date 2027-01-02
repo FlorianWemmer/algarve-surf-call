@@ -1,0 +1,69 @@
+{
+ "note": "Foam edge: does the outline shimmer",
+ "jobs": [
+  {
+   "build": "82def1dc5900d0d3df41fa2c6ffa4b173c86ba50",
+   "name": "base-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "390x844",
+   "dpr": 3,
+   "at": -0.8,
+   "raw": "only",
+   "film": {
+    "frames": 30,
+    "step": 33,
+    "keep": true
+   },
+   "out": "base/tonel.png"
+  },
+  {
+   "build": "82def1dc5900d0d3df41fa2c6ffa4b173c86ba50",
+   "name": "base-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "390x844",
+   "dpr": 3,
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 30,
+    "step": 33,
+    "keep": true
+   },
+   "out": "base/amado.png"
+  },
+  {
+   "build": "a6ff8ebc9dd31cf6a5a47f8c10b5c1a81c403a64",
+   "name": "cand-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "390x844",
+   "dpr": 3,
+   "at": -0.8,
+   "raw": "only",
+   "film": {
+    "frames": 30,
+    "step": 33,
+    "keep": true
+   },
+   "out": "cand/tonel.png"
+  },
+  {
+   "build": "a6ff8ebc9dd31cf6a5a47f8c10b5c1a81c403a64",
+   "name": "cand-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "390x844",
+   "dpr": 3,
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 30,
+    "step": 33,
+    "keep": true
+   },
+   "out": "cand/amado.png"
+  }
+ ]
+}
