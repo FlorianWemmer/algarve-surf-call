@@ -1,0 +1,26 @@
+[20:52:33] 4 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-wedge-sure-pass
+[20:52:33] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:52:33] start tr (translate dec3c0ae3aba)
+[20:52:35] tr: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:52:40] start n6-arrifana-phone-3 (render dec3c0ae3aba)
+[20:52:41] start n6-carrapateira-desk-0 (render dec3c0ae3aba)
+[20:52:41] start n6-carrapateira-desk-2 (render dec3c0ae3aba)
+[20:52:45] not yet: n6-arrifana-phone-3 lacks a shader of the guess, taken again
+[20:52:45] not yet: n6-carrapateira-desk-0 lacks a shader of the guess, taken again
+[20:52:46] not yet: n6-carrapateira-desk-2 lacks a shader of the guess, taken again
+[20:52:51] tr: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:52:51] start n6-carrapateira-desk-2 (render dec3c0ae3aba)
+[20:52:51] start n6-carrapateira-desk-0 (render dec3c0ae3aba)
+[20:52:51] start n6-arrifana-phone-3 (render dec3c0ae3aba)
+[20:52:59] taken n6-arrifana-phone-3 7.6s, counts when the translation has its 45 programs
+[20:53:00] taken n6-carrapateira-desk-2 8.4s, counts when the translation has its 45 programs
+[20:53:00] taken n6-carrapateira-desk-0 8.4s, counts when the translation has its 45 programs
+[20:53:01] done tr 27.8s (1/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:53:01] done n6-arrifana-phone-3 7.6s (2/4)
+[20:53:01] done n6-carrapateira-desk-2 8.4s (3/4)
+[20:53:01] done n6-carrapateira-desk-0 8.4s (4/4)
+[20:53:01] dec3c0ae3aba: 3 pictures of the guess count
+[20:53:01] metrics.js: 3 pictures in 0.57 s: /Users/flo/surf-gpu-work/out/0102-wedge-sure-pass/metrics.json
+[20:53:02] sheet.js: sheets in 0.8 s
+[20:53:03] lossless.js: 6 pictures (0 as differences) 10.5 -> 4.4 MB (42.1 %), pixels checked, in 0.5 s
+[20:53:03] 4 of 4 ok in 31 s: /Users/flo/surf-gpu-work/out/0102-wedge-sure-pass/results.json

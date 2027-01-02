@@ -1,0 +1,2 @@
+34 pictures (28 MB) are on the machine that made them, in out/0102-wedge-sure-pass, and not on this branch: GitHub's size quota.
+`farm.py send 0102-wedge-sure-pass` there sends them up, as does "upload": true in a job file.

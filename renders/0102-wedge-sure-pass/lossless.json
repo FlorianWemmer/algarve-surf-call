@@ -1,0 +1,47 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "sure/n6-arrifana-phone-3.film/no-surf.png": {
+   "file": "sure/n6-arrifana-phone-3.film/no-surf.webp",
+   "base": null,
+   "pixels": "353cc9d90849a895",
+   "bytes": 877050,
+   "png": 2082983
+  },
+  "sure/n6-arrifana-phone-3.film/no-water.png": {
+   "file": "sure/n6-arrifana-phone-3.film/no-water.webp",
+   "base": null,
+   "pixels": "460be402335d7e3e",
+   "bytes": 845814,
+   "png": 1819403
+  },
+  "sure/n6-carrapateira-desk-0.film/no-surf.png": {
+   "file": "sure/n6-carrapateira-desk-0.film/no-surf.webp",
+   "base": null,
+   "pixels": "e0c48d9c8001a34e",
+   "bytes": 703272,
+   "png": 1763744
+  },
+  "sure/n6-carrapateira-desk-0.film/no-water.png": {
+   "file": "sure/n6-carrapateira-desk-0.film/no-water.webp",
+   "base": null,
+   "pixels": "d88052bff764b289",
+   "bytes": 643582,
+   "png": 1533766
+  },
+  "sure/n6-carrapateira-desk-2.film/no-surf.png": {
+   "file": "sure/n6-carrapateira-desk-2.film/no-surf.webp",
+   "base": null,
+   "pixels": "66bb33df90dd729e",
+   "bytes": 709852,
+   "png": 1769203
+  },
+  "sure/n6-carrapateira-desk-2.film/no-water.png": {
+   "file": "sure/n6-carrapateira-desk-2.film/no-water.webp",
+   "base": null,
+   "pixels": "eaf4b49c2e9ea220",
+   "bytes": 644038,
+   "png": 1534699
+  }
+ }
+}
