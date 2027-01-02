@@ -1,0 +1,54 @@
+[20:32:15] 10 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-129
+[20:32:15] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:32:15] start ta (translate 1024ffa8cd6c)
+[20:32:15] start tb (translate 9c12ca88f442)
+[20:32:15] start tc (translate 80f9941e7a37)
+[20:32:21] build 9c12ca88f442 (origin/gpu/0102-one-strip-show8): page
+[20:32:21] build 80f9941e7a37 (origin/gpu/0102-one-strip-cols8): page
+[20:32:28] tc: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:32:31] start cols (render 80f9941e7a37)
+[20:32:36] tb: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:32:39] start thin (render 9c12ca88f442)
+[20:32:40] start side (render 9c12ca88f442)
+[20:32:44] start age (render 9c12ca88f442)
+[20:32:45] start slope (render 9c12ca88f442)
+[20:32:45] not yet: cols lacks a shader of the guess, taken again
+[20:32:45] start columns (render 9c12ca88f442)
+[20:32:53] tc: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:32:53] not yet: side lacks a shader of the guess, taken again
+[20:32:54] not yet: columns lacks a shader of the guess, taken again
+[20:32:55] not yet: thin lacks a shader of the guess, taken again
+[20:32:56] not yet: age lacks a shader of the guess, taken again
+[20:32:56] start cols (render 80f9941e7a37)
+[20:32:57] not yet: slope lacks a shader of the guess, taken again
+[20:33:09] done tc 46.8s (1/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:33:10] taken cols 13.4s, counts when the translation has its 45 programs
+[20:33:10] done cols 13.4s (2/10)
+[20:33:10] 80f9941e7a37: 1 pictures of the guess count
+[20:33:42] tb: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:33:43] start slope (render 9c12ca88f442)
+[20:33:47] done tb 77.5s (3/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:33:55] start age (render 9c12ca88f442)
+[20:33:55] taken slope 12.5s, counts when the translation has its 45 programs
+[20:33:55] done slope 12.5s (4/10)
+[20:33:55] 9c12ca88f442: 1 pictures of the guess count
+[20:34:10] start thin (render 9c12ca88f442)
+[20:34:13] done age 18s (5/10)
+[20:34:21] start columns (render 9c12ca88f442)
+[20:34:24] done thin 13.8s (6/10)
+[20:34:31] done columns 9.9s (7/10)
+[20:34:33] start side (render 9c12ca88f442)
+[20:34:37] ta: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:34:37] start bare (render 1024ffa8cd6c)
+[20:34:45] done side 11.6s (8/10)
+[20:34:50] not yet: bare lacks a shader of the guess, taken again
+[20:34:50] ta: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:34:50] start bare (render 1024ffa8cd6c)
+[20:34:59] done ta 27s (9/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:34:59] taken bare 8.9s, counts when the translation has its 45 programs
+[20:34:59] done bare 8.9s (10/10)
+[20:34:59] 1024ffa8cd6c: 1 pictures of the guess count
+[20:35:05] metrics.js: 7 pictures in 2.5 s: /Users/flo/surf-gpu-work/out/0102-strip-129/metrics.json
+[20:35:10] sheet.js: sheets in 3.3 s
+[20:35:11] lossless.js: 4 pictures (0 as differences) 6.7 -> 3.0 MB (44.4 %), pixels checked, in 0.9 s
+[20:35:12] 10 of 10 ok in 177 s: /Users/flo/surf-gpu-work/out/0102-strip-129/results.json
