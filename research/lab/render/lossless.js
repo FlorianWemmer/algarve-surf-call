@@ -19,11 +19,11 @@
 // The PNG has the same pixels, not the same bytes in the file. Reading needs dwebp, or python3 with Pillow.
 //
 // Measured on 30 raw pictures (1 Jan 2027, M3 Pro, one core; share of Chrome's PNG, seconds per picture):
-//   cwebp -z 0: 49 %, 0.05 s    -z 1: 43 %, 0.18 s    -z 2: 42 %, 0.27 s (used)    -z 6: 41 %, 0.48 s    -z 9: 41 %, 7 to 10 s
+//   cwebp -z 0: 49 %, 0.05 s    -z 1: 43 %, 0.18 s (used)    -z 2: 42 %, 0.27 s    -z 6: 41 %, 0.48 s    -z 9: 41 %, 7 to 10 s
 //   PNG again with better row filters: 62 %, 0.37 s (zlib 6); 59 %, 2.5 s (zlib 9)    Chrome's canvas as WebP: 49 %, 0.12 s
 const fs=require('fs'), path=require('path'), {spawnSync}=require('child_process');
 const {isMainThread}=require('worker_threads'), M=require('./metrics.js'), PNG=require('./png.js');
-const EFFORT='2';
+const EFFORT='1';
 const rgba=({w,h,ch,data})=>{ if (ch===4) return Buffer.from(data.buffer,data.byteOffset,data.length); const o=Buffer.alloc(w*h*4,255); for (let i=0,q=0;q<o.length;i+=3,q+=4) { o[q]=data[i]; o[q+1]=data[i+1]; o[q+2]=data[i+2]; } return o; };
 const pam=(w,h,data)=>Buffer.concat([Buffer.from(`P7\nWIDTH ${w}\nHEIGHT ${h}\nDEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\nENDHDR\n`),data]);
 // Three colours minus or plus the base, in the bytes of a copy; alpha stays as it is.

@@ -143,10 +143,12 @@ class Worker:
         self.bed, self.name, d = bed, name, bed.dir / name; self.tools, self.clone, self.kit, self.work = d / "tools", d / "clone", d / "kit", d / "work"
         for x in (self.tools, self.work): x.mkdir(parents=True)
         subprocess.run(["git", "clone", "-q", str(bed.remote), str(self.clone)], check=True, env={**os.environ, **ME})
+        # As on the real machine, the name is in the clone's own settings and nowhere else: on 2 Jan 2027 the repository for the pictures had none.
+        for k, v in (("user.name", "test"), ("user.email", "t@example.com"), ("http.postbuffer", "524288000")): subprocess.run(["git", "-C", str(self.clone), "config", k, v], check=True)
         git(self.clone, "worktree", "add", "-q", "--detach", str(self.kit), f"origin/{farm.KITS}")
         import hashlib; (self.tools / ".kit-npm").write_text(hashlib.sha1(b"{}\n").hexdigest()[:12])
         (self.tools / "sources.json").write_text(json.dumps(bed.sources))
-        self.env = {**os.environ, **ME, "FARM_TOOLS": str(self.tools), "FARM_CLONE": str(self.clone), "FARM_KIT": str(self.kit), "FARM_WORK": str(self.work), "WORKER": name, "KIND": "metal",
+        self.env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "FARM_TOOLS": str(self.tools), "FARM_CLONE": str(self.clone), "FARM_KIT": str(self.kit), "FARM_WORK": str(self.work), "WORKER": name, "KIND": "metal",
                     "EVENTS": str(bed.events), "POLL": ".3", "STATUS_EVERY": ".7", "BEAT": "2", "BACKOFF": ".3", "MIN_GB": "0", "STOP_GB": "0", "MAINT": "0", "SPARE": "0", "WATCH_EVERY": ".5", **{k: str(v) for k, v in env.items()}}
     def cmd(self, *a): return subprocess.run([sys.executable, str(HERE / "farm.py"), *a], env=self.env, capture_output=True, text=True, timeout=40)
     def start(self, what="run"):
@@ -455,6 +457,7 @@ def case_switch():
     b.put(farm.RENDERS, {"renders/other/y.png": "y"}); b.put(farm.KITS, {"research/lab/render/run.js": RUN_JS.replace("GPU_SLOTS", "slots")})
     o = w.work / "out/mine"; o.mkdir(parents=True); (o / "x").write_text("not the farm's"); w.start(); until("all up", lambda: b.up("007a", "007b") and "renders/late/2.png" in b.files()); b.complete("007a", "007b")
     assert sorted(b.starts()) == ["007a", "007b"] and [m for m in b.log() if "late" in m] == ["Renders: late, part 1", "Renders: late, part 2"] and "renders/other/y.png" in b.files()
+    assert [git(w.tools / "farm/up.git", "config", k).strip() for k in ("user.name", "http.postbuffer")] == ["test", "524288000"], "the repository for the pictures has the clone's settings"
     (s1, e1), (s2, e2) = sorted((s, e) for _, s, e in b.spans()); assert s2 >= e1, "a kit without slots: one at a time"; assert len(b.done()) == 32 and not b.state("done/000-old.json").get("at")
     until("idle", lambda: not b.state().get("running")); w.term(); a = w.work / "out/007a"; u = w.tools / "farm/uploaded.json"; d = json.loads(u.read_text()); d["007a"]["at"] = "2026-01-01T00:00:00Z"; u.write_text(json.dumps(d)); os.utime(a, (1, 1))
     wt = w.work / "wt/gone"; git(w.clone, "worktree", "add", "-q", "--detach", str(wt), "origin/main"); fresh = w.work / "wt/fresh"; git(w.clone, "worktree", "add", "-q", "--detach", str(fresh), "origin/main")
