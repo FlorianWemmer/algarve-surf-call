@@ -3770,9 +3770,9 @@ void main(){
     // It hangs in streaks, thicker and thinner.
     float lipPixel=max(length(dFdx(world)),length(dFdy(world)));
     float streaks=.55*grainAt(vec2(2.6*rest.x,.5*tube.w),2.6*lipPixel)+.45*grainAt(vec2(7.5*rest.x,1.1*tube.w+9.),7.5*lipPixel)-.5;
-    float lipWay=lipDepth*clamp(1.+2.4*streaks,.35,1.9)/max(.22,abs(dot(swellNormal,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
+    float lipWay=lipDepth*clamp(1.+1.7*streaks,.5,1.7)/max(.22,abs(dot(swellNormal,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
     vec3 lipPassed=exp(-vec3(.82,.37,.46)*(1.1+2.4*lipWay+1.2*min(toTip,1.5))), skyThrough=horizonLight(-v);
-    vec3 lit=lipPassed*(.16*fillLight*fillLight+.8*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight);
+    vec3 lit=lipPassed*(.24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight);
     vec3 behind=mix(.35*inner*inner,lipPassed*skyThrough*skyThrough,roof);
     inner=sqrt(mix(inner*inner,mix(.6*inner*inner+lit,behind,lipClear),lipThin));
   }
@@ -4078,9 +4078,11 @@ void main(){
   if(rimAt<.12 && follows.y>.5){
     vec2 rim=vec2(rest.x,tube.w);
     float uneven=.65*grainAt(vec2(1.1*rim.x,7.5),1.1*rimPixel)+.35*grainAt(vec2(4.3*rim.x,19.5),4.3*rimPixel);
-    float threads=.6*grainAt(rim*vec2(15.,2.6),15.*rimPixel)+.4*grainAt(rim*vec2(38.,6.),38.*rimPixel);
-    float band=.10*smoothstep(.42,.75,uneven)*smoothstep(.3,.8,-follows.x-4.), near=1.-rimAt/max(band,1.e-3);
-    c=mix(c,rimRGB,foamHides(1.6*smoothstep(0.,.5,near)*smoothstep(.6,.85,threads+.32*near)));
+    // Each size of thread hides for itself and little, so the water shows between them and through them.
+    float band=.10*smoothstep(.42,.75,uneven)*smoothstep(.3,.8,-follows.x-4.), near=smoothstep(0.,.9,1.-rimAt/max(band,1.e-3))*smoothstep(.008,.03,band);
+    vec3 threads=vec3(grainAt(rim*vec2(11.,1.6),11.*rimPixel),grainAt(rim*vec2(27.,3.4)+5.,27.*rimPixel),grainAt(rim*vec2(61.,8.)+11.,61.*rimPixel));
+    threads=smoothstep(vec3(.66,.6,.55)-.30*near,vec3(1.0,.9,.85)-.30*near,threads)*vec3(.35,.45,.4);
+    c=mix(c,rimRGB,foamHides(near*(threads.x+threads.y+threads.z)));
   }
 #endif
   c*=1.-.03*diffuseShade;
