@@ -1,0 +1,153 @@
+{
+ "note": "What makes the upright side of a burst: without lean, without thinning, without uneven height",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "keep": true,
+   "name": "translate-now10"
+  },
+  {
+   "type": "translate",
+   "build": "82e40f61304b893bd9555851c3a668c0384faab1",
+   "keep": true,
+   "name": "translate-blean"
+  },
+  {
+   "type": "translate",
+   "build": "76dd3c058655ed3e6d4c8db1d76dd05be7594799",
+   "keep": true,
+   "name": "translate-bpulled"
+  },
+  {
+   "type": "translate",
+   "build": "012bdd8a238b285354548b01a04ab485b564c036",
+   "keep": true,
+   "name": "translate-bflat"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.4,
+   "film": {
+    "frames": 6,
+    "step": 80,
+    "keep": true
+   },
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "name": "now10-ton",
+   "out": "now10/ton.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.32,
+   "film": {
+    "frames": 5,
+    "step": 80,
+    "keep": true
+   },
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "name": "now10-zav",
+   "out": "now10/zav.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.4,
+   "film": {
+    "frames": 6,
+    "step": 80,
+    "keep": true
+   },
+   "build": "82e40f61304b893bd9555851c3a668c0384faab1",
+   "name": "blean-ton",
+   "out": "blean/ton.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.32,
+   "film": {
+    "frames": 5,
+    "step": 80,
+    "keep": true
+   },
+   "build": "82e40f61304b893bd9555851c3a668c0384faab1",
+   "name": "blean-zav",
+   "out": "blean/zav.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.4,
+   "film": {
+    "frames": 6,
+    "step": 80,
+    "keep": true
+   },
+   "build": "76dd3c058655ed3e6d4c8db1d76dd05be7594799",
+   "name": "bpulled-ton",
+   "out": "bpulled/ton.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.32,
+   "film": {
+    "frames": 5,
+    "step": 80,
+    "keep": true
+   },
+   "build": "76dd3c058655ed3e6d4c8db1d76dd05be7594799",
+   "name": "bpulled-zav",
+   "out": "bpulled/zav.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.4,
+   "film": {
+    "frames": 6,
+    "step": 80,
+    "keep": true
+   },
+   "build": "012bdd8a238b285354548b01a04ab485b564c036",
+   "name": "bflat-ton",
+   "out": "bflat/ton.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.32,
+   "film": {
+    "frames": 5,
+    "step": 80,
+    "keep": true
+   },
+   "build": "012bdd8a238b285354548b01a04ab485b564c036",
+   "name": "bflat-zav",
+   "out": "bflat/zav.png"
+  }
+ ]
+}

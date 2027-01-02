@@ -1,0 +1,71 @@
+[21:07:49] 12 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-burst
+[21:07:49] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:07:49] start translate-now10 (translate c13f51b40d8e)
+[21:07:49] start translate-blean (translate 82e40f61304b)
+[21:07:49] start translate-bpulled (translate 76dd3c058655)
+[21:07:49] start translate-bflat (translate 012bdd8a238b)
+[21:07:56] build 82e40f61304b (82e40f61304b893bd9555851c3a668c0384faab1): page
+[21:07:56] build 76dd3c058655 (76dd3c058655ed3e6d4c8db1d76dd05be7594799): page
+[21:07:56] build 012bdd8a238b (012bdd8a238b285354548b01a04ab485b564c036): page
+[21:08:01] translate-blean: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:08:02] translate-bflat: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:08:02] translate-bpulled: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:08:04] start blean-ton (render 82e40f61304b)
+[21:08:04] start bflat-ton (render 012bdd8a238b)
+[21:08:04] start bflat-zav (render 012bdd8a238b)
+[21:08:13] not yet: blean-ton lacks a shader of the guess, taken again
+[21:08:15] not yet: bflat-zav lacks a shader of the guess, taken again
+[21:08:16] start blean-zav (render 82e40f61304b)
+[21:08:16] not yet: bflat-ton lacks a shader of the guess, taken again
+[21:08:29] not yet: blean-zav lacks a shader of the guess, taken again
+[21:08:31] start bpulled-ton (render 76dd3c058655)
+[21:08:34] translate-now10: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:08:43] not yet: bpulled-ton lacks a shader of the guess, taken again
+[21:08:43] start bpulled-zav (render 76dd3c058655)
+[21:08:48] start now10-ton (render c13f51b40d8e)
+[21:08:53] translate-blean: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:08:55] not yet: bpulled-zav lacks a shader of the guess, taken again
+[21:08:55] start now10-zav (render c13f51b40d8e)
+[21:08:57] not yet: now10-ton lacks a shader of the guess, taken again
+[21:08:57] start blean-zav (render 82e40f61304b)
+[21:08:57] start blean-ton (render 82e40f61304b)
+[21:09:00] done translate-blean 63.5s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:09:01] not yet: now10-zav lacks a shader of the guess, taken again
+[21:09:08] taken blean-ton 10.6s, counts when the translation has its 45 programs
+[21:09:08] done blean-ton 10.6s (2/12)
+[21:09:08] 82e40f61304b: 1 pictures of the guess count
+[21:09:08] taken blean-zav 10.7s, counts when the translation has its 45 programs
+[21:09:08] done blean-zav 10.7s (3/12)
+[21:09:08] 82e40f61304b: 1 pictures of the guess count
+[21:09:13] translate-bpulled: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:09:18] start bpulled-zav (render 76dd3c058655)
+[21:09:19] start bpulled-ton (render 76dd3c058655)
+[21:09:21] done translate-bpulled 83.7s (4/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:09:32] taken bpulled-zav 13.6s, counts when the translation has its 45 programs
+[21:09:32] done bpulled-zav 13.6s (5/12)
+[21:09:32] 76dd3c058655: 1 pictures of the guess count
+[21:09:35] translate-now10: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:09:35] start now10-zav (render c13f51b40d8e)
+[21:09:35] taken bpulled-ton 16.1s, counts when the translation has its 45 programs
+[21:09:35] done bpulled-ton 16.1s (6/12)
+[21:09:35] 76dd3c058655: 1 pictures of the guess count
+[21:09:36] start now10-ton (render c13f51b40d8e)
+[21:09:47] taken now10-zav 12s, counts when the translation has its 45 programs
+[21:09:47] taken now10-ton 11s, counts when the translation has its 45 programs
+[21:09:48] done translate-now10 79.1s (7/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:09:48] done now10-zav 12s (8/12)
+[21:09:48] done now10-ton 11s (9/12)
+[21:09:48] c13f51b40d8e: 2 pictures of the guess count
+[21:09:53] translate-bflat: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:09:53] start bflat-ton (render 012bdd8a238b)
+[21:09:53] start bflat-zav (render 012bdd8a238b)
+[21:10:02] taken bflat-zav 8.4s, counts when the translation has its 45 programs
+[21:10:02] taken bflat-ton 8.7s, counts when the translation has its 45 programs
+[21:10:03] done translate-bflat 125.8s (10/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:10:03] done bflat-zav 8.4s (11/12)
+[21:10:03] done bflat-ton 8.7s (12/12)
+[21:10:03] 012bdd8a238b: 2 pictures of the guess count
+[21:10:09] metrics.js: 8 pictures in 5.87 s: /Users/flo/surf-gpu-work/out/0102-white-burst/metrics.json
+[21:10:10] sheet.js: sheets in 1.1 s
+[21:10:12] lossless.js: 16 pictures (0 as differences) 25.0 -> 10.0 MB (40.1 %), pixels checked, in 1.2 s
+[21:10:12] 12 of 12 ok in 144 s: /Users/flo/surf-gpu-work/out/0102-white-burst/results.json
