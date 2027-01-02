@@ -2,23 +2,73 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:21:03Z",
- "free_gb": 159,
- "gpu_now": 1,
- "gpu_10min": 26,
+ "beat": "2027-01-02T16:21:37Z",
+ "free_gb": 158,
+ "gpu_now": 17,
+ "gpu_10min": 24,
  "hold": null,
  "running": [
   {
-   "id": "000-gate-d5a801db59-2",
-   "since": "2027-01-02T16:20:13Z",
-   "stage": "gate",
+   "id": "000-0102-strip-54",
+   "since": "2027-01-02T16:21:27Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 0,
+   "total": 3,
    "large": false,
-   "exclusive": true
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-n3-law",
+   "since": "2027-01-02T16:21:27Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 10,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-pairs-next3",
+   "since": "2027-01-02T16:21:27Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 37,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-one-white19",
+   "since": "2027-01-02T16:21:27Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-sky1",
+   "since": "2027-01-02T16:21:27Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-mp2",
+   "since": "2027-01-02T16:21:27Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
+  {
+   "id": "000-gate-d5a801db59-2",
+   "up": 0,
+   "parts": 1
+  },
   {
    "id": "0102-crater-body8",
    "up": 46,
