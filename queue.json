@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T15:45:44Z",
- "disk_free_gb": 172,
+ "updated": "2027-01-02T15:46:22Z",
+ "disk_free_gb": 173,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:45:44Z",
-   "free_gb": 172,
-   "gpu_now": 72,
+   "beat": "2027-01-02T15:46:22Z",
+   "free_gb": 173,
+   "gpu_now": 53,
    "gpu_10min": 40,
    "hold": null
   }
@@ -28,7 +28,7 @@
    "id": "000-0102-white-gate7",
    "since": "2027-01-02T15:44:45Z",
    "stage": "pictures",
-   "done": 34,
+   "done": 73,
    "total": 73,
    "large": true,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-strip-holes9",
    "since": "2027-01-02T15:44:49Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 16,
    "large": false,
    "exclusive": false,
@@ -48,8 +48,18 @@
    "id": "0102-sealight-cut3",
    "since": "2027-01-02T15:45:06Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 6,
    "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-42",
+   "since": "2027-01-02T15:45:55Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -113,12 +123,6 @@
   }
  ],
  "uploading": [
-  {
-   "id": "0102-white-mass1",
-   "up": 14,
-   "parts": 24,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-strip-holes1",
    "up": 0,
