@@ -1,0 +1,48 @@
+{
+ "note": "Veil: 6 s for Florian, 120 kept pictures each with the lead's yes",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "size": "390x844",
+  "dpr": 2,
+  "film": {
+   "frames": 120,
+   "step": 50,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "main-arrifana-close",
+   "build": "8225f48a071e0d943d8c7a72e3e1ee9e5748189c",
+   "route": "arrifana?h=11&pose=.42,.42",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "out": "main/arrifana-close.png"
+  },
+  {
+   "name": "mine-arrifana-close",
+   "build": "origin/gpu/0102-veil-torn",
+   "route": "arrifana?h=11&pose=.42,.42",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "out": "mine/arrifana-close.png"
+  },
+  {
+   "name": "main-amado-above",
+   "build": "8225f48a071e0d943d8c7a72e3e1ee9e5748189c",
+   "route": "amado?h=16&pose=1.45,1.2",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "main/amado-above.png"
+  },
+  {
+   "name": "mine-amado-above",
+   "build": "origin/gpu/0102-veil-torn",
+   "route": "amado?h=16&pose=1.45,1.2",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "mine/amado-above.png"
+  }
+ ]
+}
