@@ -5,33 +5,33 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:35 | 122 GB | 83 %, 65 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:35 | 118 GB | 79 %, 67 % | working |
 
 ## Running (6)
 
 - **000-0-1-0025-field-rhythm** 78 of 78 LARGE, pictures, since 00:24, mac-metal-ae13
-- **000-0026-aerial-ship** 87 of 87 LARGE, commit, since 00:28, mac-metal-ae13
 - **000-2237-cinema-film-m2235** 21 of 21, pictures, since 00:30, mac-metal-ae13
 - **000-0-1-0040-lip-flight** 4 of 4, shaders, since 00:32, mac-metal-ae13
-- **000-0-1-0040-critic-mid** 2 of 3, pictures, since 00:33, mac-metal-ae13
-- **000-2325-aerial-v2-film** 0 of 12, pictures, since 00:34, mac-metal-ae13
+- **000-0-1-0040-critic-mid** 3 of 3, pictures, since 00:33, mac-metal-ae13
+- **000-2325-aerial-v2-film** 11 of 12, pictures, since 00:34, mac-metal-ae13
+- **000-2331-aerial-refs** 2 of 16, pictures, since 00:35, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (4), in order
 
-1. 000-2331-aerial-refs: 16 pictures
-2. 000-2335-peel-sections-gate: 64 pictures LARGE
-3. 000-2338-aerial-v2-gate: 90 pictures LARGE
-4. 000-2345-rise-f2: 18 pictures
-5. 007dn-holes-proof: 42 pictures
+1. 000-2335-peel-sections-gate: 64 pictures LARGE
+2. 000-2338-aerial-v2-gate: 90 pictures LARGE
+3. 000-2345-rise-f2: 18 pictures
+4. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
-All up.
+- 000-0026-aerial-ship: 5 of 10 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0026-aerial-ship | 01-02 00:35 | 6 min | 87/87 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s | not yet |
 | 000-0-1-0037-early-pre | 01-02 00:34 | 2 min | 46/46 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s | yes |
 | 000-0-1-0005-tube-slabdbg4 | 01-02 00:33 | 2 min | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 33.9 s | yes |
 | 000-2310-barrel-ref-fine | 01-02 00:32 | 91 s | 11/11 ok, JOBS 6, adapter apple/metal-3 | yes |
@@ -41,4 +41,3 @@ All up.
 | 000-0-1-0025-lip-state | 01-02 00:30 | 4 min | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 9.0 s | yes |
 | 000-0-1-0022-foamlook-t37diag | 01-02 00:30 | 7 min | 9/9 ok, JOBS 6, adapter apple/metal-3, render mean 45.7 s | yes |
 | 000-2236-cinema-barrels-m2235 | 01-02 00:28 | 20 min | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 77.4 s | yes |
-| 000-0-1-0018-early-g | 01-02 00:26 | 9 min | 78/78 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | yes |

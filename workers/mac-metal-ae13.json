@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:35:02Z",
- "free_gb": 122,
- "gpu_now": 83,
- "gpu_10min": 65,
+ "beat": "2027-01-02T00:35:38Z",
+ "free_gb": 118,
+ "gpu_now": 79,
+ "gpu_10min": 67,
  "hold": null,
  "running": [
   {
@@ -14,15 +14,6 @@
    "stage": "pictures",
    "done": 78,
    "total": 78,
-   "large": true,
-   "exclusive": false
-  },
-  {
-   "id": "000-0026-aerial-ship",
-   "since": "2027-01-02T00:28:33Z",
-   "stage": "commit",
-   "done": 87,
-   "total": 87,
    "large": true,
    "exclusive": false
   },
@@ -48,7 +39,7 @@
    "id": "000-0-1-0040-critic-mid",
    "since": "2027-01-02T00:33:25Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false
@@ -57,12 +48,27 @@
    "id": "000-2325-aerial-v2-film",
    "since": "2027-01-02T00:34:32Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 11,
    "total": 12,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-2331-aerial-refs",
+   "since": "2027-01-02T00:35:18Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 16,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0026-aerial-ship",
+   "up": 5,
+   "parts": 10
+  }
+ ],
  "upload_trouble": null
 }

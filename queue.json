@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:35:02Z",
- "disk_free_gb": 122,
+ "updated": "2027-01-02T00:35:38Z",
+ "disk_free_gb": 118,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:35:02Z",
-   "free_gb": 122,
-   "gpu_now": 83,
-   "gpu_10min": 65,
+   "beat": "2027-01-02T00:35:38Z",
+   "free_gb": 118,
+   "gpu_now": 79,
+   "gpu_10min": 67,
    "hold": null
   }
  ],
@@ -20,16 +20,6 @@
    "stage": "pictures",
    "done": 78,
    "total": 78,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0026-aerial-ship",
-   "since": "2027-01-02T00:28:33Z",
-   "stage": "commit",
-   "done": 87,
-   "total": 87,
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -58,7 +48,7 @@
    "id": "000-0-1-0040-critic-mid",
    "since": "2027-01-02T00:33:25Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false,
@@ -68,25 +58,24 @@
    "id": "000-2325-aerial-v2-film",
    "since": "2027-01-02T00:34:32Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 11,
    "total": 12,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2331-aerial-refs",
+   "since": "2027-01-02T00:35:18Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 16,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-2331-aerial-refs",
-   "kind": "pictures",
-   "total": 16,
-   "pictures": 16,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-2335-peel-sections-gate",
    "kind": "pictures",
@@ -132,8 +121,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0026-aerial-ship",
+   "up": 5,
+   "parts": 10,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T00:35:12Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 399,
+   "ok": 87,
+   "total": 87,
+   "result": "87/87 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s",
+   "failed": null,
+   "parts": 10,
+   "uploaded": false,
+   "id": "000-0026-aerial-ship"
+  },
   {
    "at": "2027-01-02T00:34:30Z",
    "worker": "mac-metal-ae13",
@@ -640,19 +648,6 @@
    "uploaded": true,
    "commit": "4a01cfc95624cd34807a69a67d1eebe063bef647",
    "id": "000-0-1-2342-lip-arc-cav"
-  },
-  {
-   "at": "2027-01-01T23:51:47Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 172,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "5ce91fa1a572fc8acef131fb75a21645c341d412",
-   "id": "000-0-0-234753-xl-lip-cav2"
   }
  ]
 }
