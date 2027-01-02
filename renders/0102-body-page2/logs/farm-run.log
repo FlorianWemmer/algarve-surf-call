@@ -1,0 +1,81 @@
+[22:19:44] 24 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-body-page2
+[22:19:44] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:19:44] start auto-translate-0102-body-sweep-a (translate db8411b1df2a)
+[22:19:44] start auto-translate-0102-body-sweep-f (translate a18eb381f7bb)
+[22:19:49] build db8411b1df2a (origin/gpu/0102-body-sweep-a): page
+[22:19:49] build a18eb381f7bb (origin/gpu/0102-body-sweep-f): page
+[22:19:54] auto-translate-0102-body-sweep-f: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:19:54] start even-arrifana-1090 (render a18eb381f7bb)
+[22:19:54] start even-arrifana-944 (render a18eb381f7bb)
+[22:19:54] start even-zavial-point-1262 (render a18eb381f7bb)
+[22:19:54] start even-castelejo-1580 (render a18eb381f7bb)
+[22:19:55] auto-translate-0102-body-sweep-a: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:20:11] not yet: even-arrifana-1090 lacks a shader of the guess, taken again
+[22:20:11] start even-bordeira-919 (render a18eb381f7bb)
+[22:20:11] not yet: even-castelejo-1580 lacks a shader of the guess, taken again
+[22:20:12] not yet: even-arrifana-944 lacks a shader of the guess, taken again
+[22:20:12] start few-zavial-point-1262 (render db8411b1df2a)
+[22:20:12] auto-translate-0102-body-sweep-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:20:12] not yet: even-zavial-point-1262 lacks a shader of the guess, taken again
+[22:20:12] start few-castelejo-1580 (render db8411b1df2a)
+[22:20:21] taken few-castelejo-1580 8.8s, counts when the translation has its 49 programs
+[22:20:21] start few-bordeira-919 (render db8411b1df2a)
+[22:20:21] taken few-zavial-point-1262 9.3s, counts when the translation has its 49 programs
+[22:20:22] start few-arrifana-944 (render db8411b1df2a)
+[22:20:22] start few-arrifana-1090 (render db8411b1df2a)
+[22:20:23] not yet: even-bordeira-919 lacks a shader of the guess, taken again
+[22:20:23] taken few-bordeira-919 2.3s, counts when the translation has its 48 programs
+[22:20:25] done auto-translate-0102-body-sweep-a 34.6s (1/24) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:20:25] done few-castelejo-1580 8.8s (2/24)
+[22:20:25] done few-zavial-point-1262 9.3s (3/24)
+[22:20:25] done few-bordeira-919 2.3s (4/24)
+[22:20:25] db8411b1df2a: 3 pictures of the guess count
+[22:20:34] taken few-arrifana-944 11.9s, counts when the translation has its 49 programs
+[22:20:34] done few-arrifana-944 11.9s (5/24)
+[22:20:34] db8411b1df2a: 1 pictures of the guess count
+[22:20:36] taken few-arrifana-1090 13.5s, counts when the translation has its 49 programs
+[22:20:36] done few-arrifana-1090 13.5s (6/24)
+[22:20:36] db8411b1df2a: 1 pictures of the guess count
+[22:20:41] auto-translate-0102-body-sweep-f: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:20:44] start even-bordeira-919 (render a18eb381f7bb)
+[22:20:52] start even-zavial-point-1262 (render a18eb381f7bb)
+[22:20:53] done auto-translate-0102-body-sweep-f 61.6s (7/24) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:20:54] taken even-bordeira-919 10.1s, counts when the translation has its 48 programs
+[22:20:54] done even-bordeira-919 10.1s (8/24)
+[22:20:54] a18eb381f7bb: 1 pictures of the guess count
+[22:20:54] start ride-00 (render a18eb381f7bb)
+[22:21:00] start even-arrifana-944 (render a18eb381f7bb)
+[22:21:03] taken even-zavial-point-1262 11.3s, counts when the translation has its 49 programs
+[22:21:03] done even-zavial-point-1262 11.3s (9/24)
+[22:21:03] a18eb381f7bb: 1 pictures of the guess count
+[22:21:03] start ride-01 (render a18eb381f7bb)
+[22:21:05] done ride-00 11.1s (10/24)
+[22:21:05] start ride-02 (render a18eb381f7bb)
+[22:21:08] done ride-02 3.5s (11/24)
+[22:21:08] start ride-03 (render a18eb381f7bb)
+[22:21:12] done ride-03 3.8s (12/24)
+[22:21:12] start ride-04 (render a18eb381f7bb)
+[22:21:16] done ride-04 3.7s (13/24)
+[22:21:16] start ride-05 (render a18eb381f7bb)
+[22:21:19] done ride-01 15.4s (14/24)
+[22:21:19] start ride-06 (render a18eb381f7bb)
+[22:21:19] done even-arrifana-944 18.7s (15/24)
+[22:21:19] start ride-07 (render a18eb381f7bb)
+[22:21:20] done ride-05 4.2s (16/24)
+[22:21:20] start ride-08 (render a18eb381f7bb)
+[22:21:22] done ride-06 3.1s (17/24)
+[22:21:22] start ride-09 (render a18eb381f7bb)
+[22:21:23] done ride-08 3.3s (18/24)
+[22:21:23] start ride-10 (render a18eb381f7bb)
+[22:21:26] done ride-09 3.9s (19/24)
+[22:21:26] start ride-11 (render a18eb381f7bb)
+[22:21:26] done ride-10 3s (20/24)
+[22:21:27] start even-arrifana-1090 (render a18eb381f7bb)
+[22:21:28] done ride-11 2.8s (21/24)
+[22:21:28] done ride-07 9.8s (22/24)
+[22:21:29] start even-castelejo-1580 (render a18eb381f7bb)
+[22:21:36] done even-arrifana-1090 8.9s (23/24)
+[22:21:39] done even-castelejo-1580 10.2s (24/24)
+[22:21:47] metrics.js: 22 pictures in 5.19 s: /Users/flo/surf-gpu-work/out/0102-body-page2/metrics.json
+[22:21:56] sheet.js: sheets in 7.1 s
+[22:21:56] 24 of 24 ok in 134 s: /Users/flo/surf-gpu-work/out/0102-body-page2/results.json
