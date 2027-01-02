@@ -1730,13 +1730,17 @@ function waveMaps(T,renderer,uniforms,fine) {
     }`);
   // The same surface, its slopes turned so that lip and water share one at the contact.
   const joined=inRows(2*sweptRows(fine),`
-    uniform highp sampler2D tracedPlaces, metPlaces;
+    uniform highp sampler2D crestColumns, tracedPlaces, metPlaces;
     void main(){
       const int rows=${sweptRows(fine)}, edge=${Math.floor(sweptTip*sweptRows(fine))};
       ivec2 at=ivec2(gl_FragCoord.xy);
       vec4 q=texelFetch(tracedPlaces,at,0);
       gl_FragColor=q;
       if(at.y<rows) return;
+      // Where the curve hardly moves on it has no direction of its own: there its neighbours' counts.
+      float pace=length(q.xy), D=texelFetch(crestColumns,ivec2(at.x,1),0).y;
+      if(pace<.1*D) q.xy+=(1.-smoothstep(.05*D,.1*D,pace))*.5*(texelFetch(tracedPlaces,ivec2(at.x,max(rows,at.y-2)),0).xy+texelFetch(tracedPlaces,ivec2(at.x,min(2*rows-1,at.y+2)),0).xy);
+      gl_FragColor=q;
       vec4 m=texelFetch(metPlaces,ivec2(at.x,0),0);
       float far=distance(texelFetch(tracedPlaces,at-ivec2(0,rows),0).xy,m.xy)/m.w;
       if(m.z==0. || far>=1.) return;
