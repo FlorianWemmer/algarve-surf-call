@@ -1,0 +1,74 @@
+{
+ "note": "Strip: what switches at the lens on Tonel's crest, and a cure",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "ts",
+   "build": "origin/gpu/0102-one-strip-show",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tl",
+   "build": "origin/gpu/0102-one-strip-lens",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=1",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s1",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s1.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=5",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s5",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s5.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=6",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s6",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s6.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "name": "lens",
+   "build": "origin/gpu/0102-one-strip-lens",
+   "hide": "riders,people,heap,spray",
+   "out": "film/lens.png"
+  }
+ ]
+}
