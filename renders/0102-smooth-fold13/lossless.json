@@ -1,0 +1,369 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "carra-again.film/no-surf.png": {
+   "file": "carra-again.film/no-surf.webp",
+   "base": null,
+   "pixels": "a3d5db2737909511",
+   "bytes": 758068,
+   "png": 1853436
+  },
+  "carra-again.film/no-water.png": {
+   "file": "carra-again.film/no-water.webp",
+   "base": null,
+   "pixels": "7c5c5fa135cb0683",
+   "bytes": 210494,
+   "png": 797043
+  },
+  "carra2-again.film/no-surf.png": {
+   "file": "carra2-again.film/no-surf.webp",
+   "base": null,
+   "pixels": "4c9320f58825bf8e",
+   "bytes": 745876,
+   "png": 1812026
+  },
+  "carra2-again.film/no-water.png": {
+   "file": "carra2-again.film/no-water.webp",
+   "base": null,
+   "pixels": "4ca15060413f7854",
+   "bytes": 210410,
+   "png": 797116
+  },
+  "rocha-back-again.film/no-surf.png": {
+   "file": "rocha-back-again.film/no-surf.webp",
+   "base": null,
+   "pixels": "783b16782ef68391",
+   "bytes": 797930,
+   "png": 1802127
+  },
+  "rocha-back-again.film/no-water.png": {
+   "file": "rocha-back-again.film/no-water.webp",
+   "base": null,
+   "pixels": "6a1f2a94d79a3851",
+   "bytes": 831034,
+   "png": 1789946
+  },
+  "rocha-side-again.film/no-surf.png": {
+   "file": "rocha-side-again.film/no-surf.webp",
+   "base": null,
+   "pixels": "d5c090dba91ea555",
+   "bytes": 826572,
+   "png": 1837959
+  },
+  "rocha-side-again.film/no-water.png": {
+   "file": "rocha-side-again.film/no-water.webp",
+   "base": null,
+   "pixels": "b1b938d331a33743",
+   "bytes": 814116,
+   "png": 1814281
+  },
+  "rocha-own-again.film/no-surf.png": {
+   "file": "rocha-own-again.film/no-surf.webp",
+   "base": null,
+   "pixels": "228427325c8e277b",
+   "bytes": 674564,
+   "png": 1686554
+  },
+  "rocha-own-again.film/no-water.png": {
+   "file": "rocha-own-again.film/no-water.webp",
+   "base": null,
+   "pixels": "557cc59539fc0e44",
+   "bytes": 585626,
+   "png": 1501956
+  },
+  "zav21-back-again.film/no-surf.png": {
+   "file": "zav21-back-again.film/no-surf.webp",
+   "base": null,
+   "pixels": "1d7fc0dbd677b37f",
+   "bytes": 781326,
+   "png": 1752320
+  },
+  "zav21-back-again.film/no-water.png": {
+   "file": "zav21-back-again.film/no-water.webp",
+   "base": null,
+   "pixels": "d70d27f7872264fe",
+   "bytes": 805168,
+   "png": 1760778
+  },
+  "zav21-side-again.film/no-surf.png": {
+   "file": "zav21-side-again.film/no-surf.webp",
+   "base": null,
+   "pixels": "306e0f3770e2c059",
+   "bytes": 659594,
+   "png": 1522875
+  },
+  "zav21-side-again.film/no-water.png": {
+   "file": "zav21-side-again.film/no-water.webp",
+   "base": null,
+   "pixels": "601806a3acd940cb",
+   "bytes": 337634,
+   "png": 1110208
+  },
+  "zav21-own-again.film/no-surf.png": {
+   "file": "zav21-own-again.film/no-surf.webp",
+   "base": null,
+   "pixels": "6a51c1396c3a611f",
+   "bytes": 755620,
+   "png": 1758627
+  },
+  "zav21-own-again.film/no-water.png": {
+   "file": "zav21-own-again.film/no-water.webp",
+   "base": null,
+   "pixels": "608e1b13f2adffb3",
+   "bytes": 417868,
+   "png": 1140608
+  },
+  "s0-0-2.3.film/no-surf.png": {
+   "file": "s0-0-2.3.film/no-surf.webp",
+   "base": null,
+   "pixels": "eca4532c6eb03d0e",
+   "bytes": 757094,
+   "png": 1852861
+  },
+  "s0-0-2.3.film/no-water.png": {
+   "file": "s0-0-2.3.film/no-water.webp",
+   "base": null,
+   "pixels": "7c5c5fa135cb0683",
+   "bytes": 210494,
+   "png": 797043
+  },
+  "s0-0-2.0.film/no-surf.png": {
+   "file": "s0-0-2.0.film/no-surf.webp",
+   "base": null,
+   "pixels": "52f23da512b9954f",
+   "bytes": 744948,
+   "png": 1810600
+  },
+  "s0-0-2.0.film/no-water.png": {
+   "file": "s0-0-2.0.film/no-water.webp",
+   "base": null,
+   "pixels": "4ca15060413f7854",
+   "bytes": 210410,
+   "png": 797116
+  },
+  "s0-11-2.3.film/no-surf.png": {
+   "file": "s0-11-2.3.film/no-surf.webp",
+   "base": null,
+   "pixels": "9a85b058586fffc7",
+   "bytes": 442108,
+   "png": 1204535
+  },
+  "s0-11-2.3.film/no-water.png": {
+   "file": "s0-11-2.3.film/no-water.webp",
+   "base": null,
+   "pixels": "94b3724ed940a133",
+   "bytes": 204308,
+   "png": 790688
+  },
+  "s0-11-2.0.film/no-surf.png": {
+   "file": "s0-11-2.0.film/no-surf.webp",
+   "base": null,
+   "pixels": "0f946af24a29e074",
+   "bytes": 471794,
+   "png": 1259722
+  },
+  "s0-11-2.0.film/no-water.png": {
+   "file": "s0-11-2.0.film/no-water.webp",
+   "base": null,
+   "pixels": "3b15d2b8ac486fb5",
+   "bytes": 206510,
+   "png": 792531
+  },
+  "s0-6-2.3.film/no-surf.png": {
+   "file": "s0-6-2.3.film/no-surf.webp",
+   "base": null,
+   "pixels": "b94b6169eedb6f7e",
+   "bytes": 438418,
+   "png": 1281655
+  },
+  "s0-6-2.3.film/no-water.png": {
+   "file": "s0-6-2.3.film/no-water.webp",
+   "base": null,
+   "pixels": "7c5c5fa135cb0683",
+   "bytes": 210494,
+   "png": 797043
+  },
+  "s0-6-2.0.film/no-surf.png": {
+   "file": "s0-6-2.0.film/no-surf.webp",
+   "base": null,
+   "pixels": "dab4c351effe5ec4",
+   "bytes": 573266,
+   "png": 1342218
+  },
+  "s0-6-2.0.film/no-water.png": {
+   "file": "s0-6-2.0.film/no-water.webp",
+   "base": null,
+   "pixels": "4ca15060413f7854",
+   "bytes": 210410,
+   "png": 797116
+  },
+  "s1-0-2.3.film/no-surf.png": {
+   "file": "s1-0-2.3.film/no-surf.webp",
+   "base": null,
+   "pixels": "eca4532c6eb03d0e",
+   "bytes": 757094,
+   "png": 1852861
+  },
+  "s1-0-2.3.film/no-water.png": {
+   "file": "s1-0-2.3.film/no-water.webp",
+   "base": null,
+   "pixels": "7c5c5fa135cb0683",
+   "bytes": 210494,
+   "png": 797043
+  },
+  "s1-0-2.0.film/no-surf.png": {
+   "file": "s1-0-2.0.film/no-surf.webp",
+   "base": null,
+   "pixels": "e16b73aad49ce8a9",
+   "bytes": 744950,
+   "png": 1810512
+  },
+  "s1-0-2.0.film/no-water.png": {
+   "file": "s1-0-2.0.film/no-water.webp",
+   "base": null,
+   "pixels": "4ca15060413f7854",
+   "bytes": 210410,
+   "png": 797116
+  },
+  "s1-11-2.3.film/no-surf.png": {
+   "file": "s1-11-2.3.film/no-surf.webp",
+   "base": null,
+   "pixels": "9cf09ed4068a77cc",
+   "bytes": 441088,
+   "png": 1204522
+  },
+  "s1-11-2.3.film/no-water.png": {
+   "file": "s1-11-2.3.film/no-water.webp",
+   "base": null,
+   "pixels": "69dc8525ea41423e",
+   "bytes": 204316,
+   "png": 791190
+  },
+  "s1-11-2.0.film/no-surf.png": {
+   "file": "s1-11-2.0.film/no-surf.webp",
+   "base": null,
+   "pixels": "d093d09fed9d4eb1",
+   "bytes": 471796,
+   "png": 1259789
+  },
+  "s1-11-2.0.film/no-water.png": {
+   "file": "s1-11-2.0.film/no-water.webp",
+   "base": null,
+   "pixels": "266f63ed7d8abf53",
+   "bytes": 206612,
+   "png": 793690
+  },
+  "s2-0-2.3.film/no-surf.png": {
+   "file": "s2-0-2.3.film/no-surf.webp",
+   "base": null,
+   "pixels": "786bf41500d15a7d",
+   "bytes": 757094,
+   "png": 1852861
+  },
+  "s2-0-2.3.film/no-water.png": {
+   "file": "s2-0-2.3.film/no-water.webp",
+   "base": null,
+   "pixels": "7c5c5fa135cb0683",
+   "bytes": 210494,
+   "png": 797043
+  },
+  "s2-0-2.0.film/no-surf.png": {
+   "file": "s2-0-2.0.film/no-surf.webp",
+   "base": null,
+   "pixels": "52f23da512b9954f",
+   "bytes": 744948,
+   "png": 1810600
+  },
+  "s2-0-2.0.film/no-water.png": {
+   "file": "s2-0-2.0.film/no-water.webp",
+   "base": null,
+   "pixels": "4ca15060413f7854",
+   "bytes": 210410,
+   "png": 797116
+  },
+  "s2-11-2.3.film/no-surf.png": {
+   "file": "s2-11-2.3.film/no-surf.webp",
+   "base": null,
+   "pixels": "e81b2b5cf78aa520",
+   "bytes": 441828,
+   "png": 1203894
+  },
+  "s2-11-2.3.film/no-water.png": {
+   "file": "s2-11-2.3.film/no-water.webp",
+   "base": null,
+   "pixels": "f13436be36c45efc",
+   "bytes": 204564,
+   "png": 790103
+  },
+  "s2-11-2.0.film/no-surf.png": {
+   "file": "s2-11-2.0.film/no-surf.webp",
+   "base": null,
+   "pixels": "d093d09fed9d4eb1",
+   "bytes": 471796,
+   "png": 1259789
+  },
+  "s2-11-2.0.film/no-water.png": {
+   "file": "s2-11-2.0.film/no-water.webp",
+   "base": null,
+   "pixels": "518a8972cf9841aa",
+   "bytes": 206374,
+   "png": 794074
+  },
+  "s3-0-2.3.film/no-surf.png": {
+   "file": "s3-0-2.3.film/no-surf.webp",
+   "base": null,
+   "pixels": "eca4532c6eb03d0e",
+   "bytes": 757094,
+   "png": 1852861
+  },
+  "s3-0-2.3.film/no-water.png": {
+   "file": "s3-0-2.3.film/no-water.webp",
+   "base": null,
+   "pixels": "7c5c5fa135cb0683",
+   "bytes": 210494,
+   "png": 797043
+  },
+  "s3-0-2.0.film/no-surf.png": {
+   "file": "s3-0-2.0.film/no-surf.webp",
+   "base": null,
+   "pixels": "e16b73aad49ce8a9",
+   "bytes": 744950,
+   "png": 1810512
+  },
+  "s3-0-2.0.film/no-water.png": {
+   "file": "s3-0-2.0.film/no-water.webp",
+   "base": null,
+   "pixels": "4ca15060413f7854",
+   "bytes": 210410,
+   "png": 797116
+  },
+  "s3-11-2.3.film/no-surf.png": {
+   "file": "s3-11-2.3.film/no-surf.webp",
+   "base": null,
+   "pixels": "04af6d143f91aeec",
+   "bytes": 441240,
+   "png": 1204413
+  },
+  "s3-11-2.3.film/no-water.png": {
+   "file": "s3-11-2.3.film/no-water.webp",
+   "base": null,
+   "pixels": "756769b1897a5dc2",
+   "bytes": 204206,
+   "png": 791628
+  },
+  "s3-11-2.0.film/no-surf.png": {
+   "file": "s3-11-2.0.film/no-surf.webp",
+   "base": null,
+   "pixels": "d093d09fed9d4eb1",
+   "bytes": 471796,
+   "png": 1259789
+  },
+  "s3-11-2.0.film/no-water.png": {
+   "file": "s3-11-2.0.film/no-water.webp",
+   "base": null,
+   "pixels": "7f02e4d132b62112",
+   "bytes": 206620,
+   "png": 793191
+  }
+ }
+}

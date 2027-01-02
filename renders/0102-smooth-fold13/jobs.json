@@ -1,0 +1,413 @@
+{
+ "note": "Smooth: noise of the same build, and three slopes for the seam",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-smooth-fold11-meas",
+   "keep": true,
+   "name": "auto-translate-0102-smooth-fold11-meas"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "keep": true,
+   "name": "auto-translate-0102-smooth-fold13-meas"
+  },
+  {
+   "name": "carra-again",
+   "build": "origin/gpu/0102-smooth-fold11-meas",
+   "route": "carrapateira-left?h=9&look=0",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "carra-again.png"
+  },
+  {
+   "name": "carra2-again",
+   "build": "origin/gpu/0102-smooth-fold11-meas",
+   "route": "carrapateira-left?h=9&look=0",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "carra2-again.png"
+  },
+  {
+   "name": "rocha-back-again",
+   "build": "origin/gpu/0102-smooth-fold11-meas",
+   "route": "praia-da-rocha?h=12&life=2&fix=12,103,1,110.81,.3&eye=back&look=0",
+   "clock": "2027-01-05T12:00",
+   "at": 0.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "rocha-back-again.png"
+  },
+  {
+   "name": "rocha-side-again",
+   "build": "origin/gpu/0102-smooth-fold11-meas",
+   "route": "praia-da-rocha?h=12&life=2&fix=12,103,1,110.81,.3&eye=side&look=0",
+   "clock": "2027-01-05T12:00",
+   "at": 0.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "rocha-side-again.png"
+  },
+  {
+   "name": "rocha-own-again",
+   "build": "origin/gpu/0102-smooth-fold11-meas",
+   "route": "praia-da-rocha?h=12&life=2&fix=12,103,1,110.81,.3&look=0",
+   "clock": "2027-01-05T12:00",
+   "at": 0.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "rocha-own-again.png"
+  },
+  {
+   "name": "zav21-back-again",
+   "build": "origin/gpu/0102-smooth-fold11-meas",
+   "route": "zavial-point?h=12&life=2&fix=21,5.5,1,268.48,.6&eye=back&look=0",
+   "clock": "2026-12-30T12:00",
+   "at": 0.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "zav21-back-again.png"
+  },
+  {
+   "name": "zav21-side-again",
+   "build": "origin/gpu/0102-smooth-fold11-meas",
+   "route": "zavial-point?h=12&life=2&fix=21,5.5,1,268.48,.6&eye=side&look=0",
+   "clock": "2026-12-30T12:00",
+   "at": 0.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "zav21-side-again.png"
+  },
+  {
+   "name": "zav21-own-again",
+   "build": "origin/gpu/0102-smooth-fold11-meas",
+   "route": "zavial-point?h=12&life=2&fix=21,5.5,1,268.48,.6&look=0",
+   "clock": "2026-12-30T12:00",
+   "at": 0.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "zav21-own-again.png"
+  },
+  {
+   "name": "s0-0-2.3",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=0&seam=0",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s0-0-2.3.png"
+  },
+  {
+   "name": "s0-0-2.0",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=0&seam=0",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s0-0-2.0.png"
+  },
+  {
+   "name": "s0-11-2.3",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=11&seam=0",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s0-11-2.3.png"
+  },
+  {
+   "name": "s0-11-2.0",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=11&seam=0",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s0-11-2.0.png"
+  },
+  {
+   "name": "s0-6-2.3",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=6&seam=0",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s0-6-2.3.png"
+  },
+  {
+   "name": "s0-6-2.0",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=6&seam=0",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s0-6-2.0.png"
+  },
+  {
+   "name": "s1-0-2.3",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=0&seam=1",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s1-0-2.3.png"
+  },
+  {
+   "name": "s1-0-2.0",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=0&seam=1",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s1-0-2.0.png"
+  },
+  {
+   "name": "s1-11-2.3",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=11&seam=1",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s1-11-2.3.png"
+  },
+  {
+   "name": "s1-11-2.0",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=11&seam=1",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s1-11-2.0.png"
+  },
+  {
+   "name": "s2-0-2.3",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=0&seam=2",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s2-0-2.3.png"
+  },
+  {
+   "name": "s2-0-2.0",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=0&seam=2",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s2-0-2.0.png"
+  },
+  {
+   "name": "s2-11-2.3",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=11&seam=2",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s2-11-2.3.png"
+  },
+  {
+   "name": "s2-11-2.0",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=11&seam=2",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s2-11-2.0.png"
+  },
+  {
+   "name": "s3-0-2.3",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=0&seam=3",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s3-0-2.3.png"
+  },
+  {
+   "name": "s3-0-2.0",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=0&seam=3",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s3-0-2.0.png"
+  },
+  {
+   "name": "s3-11-2.3",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=11&seam=3",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s3-11-2.3.png"
+  },
+  {
+   "name": "s3-11-2.0",
+   "build": "origin/gpu/0102-smooth-fold13-meas",
+   "route": "carrapateira-left?h=9&look=11&seam=3",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "s3-11-2.0.png"
+  }
+ ]
+}

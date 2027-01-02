@@ -1,0 +1,88 @@
+[22:57:43] 28 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-fold13
+[22:57:43] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:57:43] start auto-translate-0102-smooth-fold11-meas (translate 679e7ef9bf10)
+[22:57:43] start auto-translate-0102-smooth-fold13-meas (translate c7e32ca002fe)
+[22:57:45] build c7e32ca002fe (origin/gpu/0102-smooth-fold13-meas): page
+[22:57:52] auto-translate-0102-smooth-fold11-meas: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:57:52] start carra-again (render 679e7ef9bf10)
+[22:57:53] auto-translate-0102-smooth-fold13-meas: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:57:53] start carra2-again (render 679e7ef9bf10)
+[22:57:53] start rocha-back-again (render 679e7ef9bf10)
+[22:57:54] start rocha-side-again (render 679e7ef9bf10)
+[22:57:54] start rocha-own-again (render 679e7ef9bf10)
+[22:58:07] not yet: carra-again lacks a shader of the guess, taken again
+[22:58:08] not yet: carra2-again lacks a shader of the guess, taken again
+[22:58:08] start s0-0-2.3 (render c7e32ca002fe)
+[22:58:09] auto-translate-0102-smooth-fold11-meas: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:58:13] not yet: rocha-back-again lacks a shader of the guess, taken again
+[22:58:13] start s0-0-2.0 (render c7e32ca002fe)
+[22:58:15] taken rocha-side-again 21.7s, counts when the translation has its 50 programs
+[22:58:16] start rocha-back-again (render 679e7ef9bf10)
+[22:58:17] taken rocha-own-again 23.3s, counts when the translation has its 50 programs
+[22:58:18] start carra2-again (render 679e7ef9bf10)
+[22:58:22] start carra-again (render 679e7ef9bf10)
+[22:58:23] auto-translate-0102-smooth-fold13-meas: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:58:26] not yet: s0-0-2.3 lacks a shader of the guess, taken again
+[22:58:27] done auto-translate-0102-smooth-fold11-meas 41.4s (1/28) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:58:27] done rocha-side-again 21.7s (2/28)
+[22:58:27] done rocha-own-again 23.3s (3/28)
+[22:58:27] 679e7ef9bf10: 2 pictures of the guess count
+[22:58:28] taken s0-0-2.0 14.7s, counts when the translation has its 49 programs
+[22:58:28] start zav21-back-again (render 679e7ef9bf10)
+[22:58:29] taken rocha-back-again 12.2s, counts when the translation has its 50 programs
+[22:58:29] done rocha-back-again 12.2s (4/28)
+[22:58:29] 679e7ef9bf10: 1 pictures of the guess count
+[22:58:29] start zav21-side-again (render 679e7ef9bf10)
+[22:58:30] start s0-0-2.3 (render c7e32ca002fe)
+[22:58:32] taken carra2-again 13.5s, counts when the translation has its 49 programs
+[22:58:32] done carra2-again 13.5s (5/28)
+[22:58:32] 679e7ef9bf10: 1 pictures of the guess count
+[22:58:32] start zav21-own-again (render 679e7ef9bf10)
+[22:58:33] done auto-translate-0102-smooth-fold13-meas 47.8s (6/28) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:58:33] done s0-0-2.0 14.7s (7/28)
+[22:58:33] c7e32ca002fe: 1 pictures of the guess count
+[22:58:34] done zav21-back-again 6.3s (8/28)
+[22:58:34] start s0-11-2.3 (render c7e32ca002fe)
+[22:58:36] done zav21-side-again 7.3s (9/28)
+[22:58:36] start s0-11-2.0 (render c7e32ca002fe)
+[22:58:37] taken carra-again 15.5s, counts when the translation has its 49 programs
+[22:58:37] done carra-again 15.5s (10/28)
+[22:58:37] 679e7ef9bf10: 1 pictures of the guess count
+[22:58:37] start s0-6-2.3 (render c7e32ca002fe)
+[22:58:38] done zav21-own-again 5.5s (11/28)
+[22:58:38] start s0-6-2.0 (render c7e32ca002fe)
+[22:58:43] done s0-11-2.3 9.4s (12/28)
+[22:58:43] start s1-0-2.3 (render c7e32ca002fe)
+[22:58:47] done s0-11-2.0 11s (13/28)
+[22:58:47] start s1-0-2.0 (render c7e32ca002fe)
+[22:58:48] done s0-6-2.0 10.9s (14/28)
+[22:58:48] start s1-11-2.3 (render c7e32ca002fe)
+[22:58:49] done s0-6-2.3 11.4s (15/28)
+[22:58:49] start s1-11-2.0 (render c7e32ca002fe)
+[22:58:53] done s1-0-2.3 9.7s (16/28)
+[22:58:55] done s1-0-2.0 7.8s (17/28)
+[22:58:55] done s1-11-2.3 6.9s (18/28)
+[22:58:55] done s1-11-2.0 6.7s (19/28)
+[22:58:57] start s2-0-2.0 (render c7e32ca002fe)
+[22:59:01] taken s0-0-2.3 31.1s, counts when the translation has its 49 programs
+[22:59:01] done s0-0-2.3 31.1s (20/28)
+[22:59:01] c7e32ca002fe: 1 pictures of the guess count
+[22:59:01] start s3-0-2.3 (render c7e32ca002fe)
+[22:59:01] start s2-11-2.3 (render c7e32ca002fe)
+[22:59:01] start s2-11-2.0 (render c7e32ca002fe)
+[22:59:03] start s2-0-2.3 (render c7e32ca002fe)
+[22:59:04] done s3-0-2.3 3.2s (21/28)
+[22:59:09] done s2-0-2.0 11.8s (22/28)
+[22:59:10] done s2-11-2.0 9.5s (23/28)
+[22:59:10] done s2-11-2.3 9.6s (24/28)
+[22:59:11] start s3-0-2.0 (render c7e32ca002fe)
+[22:59:12] done s2-0-2.3 9.3s (25/28)
+[22:59:13] start s3-11-2.0 (render c7e32ca002fe)
+[22:59:18] start s3-11-2.3 (render c7e32ca002fe)
+[22:59:24] done s3-0-2.0 13s (26/28)
+[22:59:29] done s3-11-2.0 16.1s (27/28)
+[22:59:32] done s3-11-2.3 13.8s (28/28)
+[23:00:20] metrics.js: 26 pictures in 46.77 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold13/metrics.json
+[23:00:36] sheet.js: sheets in 15.2 s
+[23:00:52] lossless.js: 52 pictures (0 as differences) 66.2 -> 24.6 MB (37.2 %), pixels checked, in 15.6 s
+[23:00:53] 28 of 28 ok in 191 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold13/results.json
