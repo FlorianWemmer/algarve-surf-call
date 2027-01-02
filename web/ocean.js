@@ -10106,6 +10106,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const puffs=whitewater(T,uniforms,{rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
   lipMesh.name='lip';
   puffs.name='whitewater';
+  Object.defineProperty(puffs,'visible',{get:()=>false,set(){}});
   sea.name='sea';
   deepSea.name='deep sea';
   waterGroup.add(sea,deepSea,puffs);
