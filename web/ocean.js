@@ -2560,7 +2560,8 @@ vec4 alongCrest(vec2 at,float rate){
   };
   // In the columns of the sea's near grid, as breaker().
   const landed=rows>30 ? splash(seaGrids.fine[0][0],18) : splash(seaGrids.phone[0][0],12);
-  group.add(new T.Mesh(landed,white(waves+rollerShader+laneShader+acrossShader+`
+  group.add(new T.Mesh(landed,white(waves+rollerShader+laneShader+`
+      uniform highp sampler2D sweptLight;`+acrossShader+`
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, fore, heapRunning, foot, pixelAt;
       uniform float pixelHeight;
@@ -2601,11 +2602,10 @@ vec4 alongCrest(vec2 at,float rate){
             at=onSwept(s,0); on=onSwept(s,1);
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
             vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
-            // Thickest just ahead of the line: at the line itself the sheets add theirs, and full thickness there would show as a ledge.
-            // Up the lip it thins out to threads and wet sheen.
-            thick=(.04+.12*smoothstep(0.,.8,t))*(lip || inside ? .4*edge*edge : edge*(.4+.6*smoothstep(0.,.3,1.-edge)));
+            // Up the lip it thins out to threads and wet sheen. It lies close to the water at the line, or its lift would show as a ledge.
+            thick=(.04+.12*smoothstep(0.,.8,t))*(lip || inside ? .8*edge*edge : edge*(.8+.2*smoothstep(0.,.3,1.-edge)));
             edge*=.75;
-            to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D)*vec3(0.,up);
+            to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D*smoothstep(0.,.35,1.-edge/.75))*vec3(0.,up);
             nearer=lip || inside ? .05 : mix(.05,.35,smoothstep(.3,.5,q));
           } else {
             at=onSwept(s,0);
@@ -2615,8 +2615,8 @@ vec4 alongCrest(vec2 at,float rate){
             float reaches=high/max(.45,sin(turn));
             far=q*reaches;
             // Torn all over, and more so towards the top. At its root it is part of the layer on the water.
-            edge=mix(.62,.45,smoothstep(.6,1.6,t))*(1.-q)*(1.-.4*q);
-            thick=(.03+.02*smoothstep(0.,.8,t))*(.25+1.2*mix(burst,finger,.5))*(1.-.5*q)*smoothstep(0.,.3,1.-q)*smoothstep(0.,.25,q)*mix(1.,.6,smoothstep(.8,1.8,t));
+            edge=mix(.62,.45,smoothstep(.6,1.6,t))*(1.-q)*(1.-.4*q)*mix(.45,1.,smoothstep(0.,.35,(1.-q)*reaches));
+            thick=(.03+.02*smoothstep(0.,.8,t))*(.25+1.2*mix(burst,finger,.5))*(1.-.5*q)*smoothstep(0.,.3,1.-q)*smoothstep(0.,.12,q)*mix(1.,.6,smoothstep(.8,1.8,t));
             // What left first is slowed most by its weight: the sheet bends over, each burst to its own side, from its own place at the line.
             float bent=1.2*smoothstep(.15,1.1,t), climbs=high*((1.+bent)*q-bent*q*q);
             to=vec3(x,at.x+e.y,at.y)+D*vec3(.45*lean*far,climbs,far*cos(turn)+.20*q*far+.07*lean*min(1.,4.*t));
@@ -2626,6 +2626,14 @@ vec4 alongCrest(vec2 at,float rate){
             heapPlace=vec3(heapAt(x,wave,far*D+5.*sheet),heapShift(x,wave+sheet));
             // Light comes from above: deep in the splash it is in the shade of its own white.
             foot=sheet<.5 || sheet>3.5 ? 1.2*edge*smoothstep(.1,.8,t) : 2.4*(1.-q)*smoothstep(.1,.8,t);
+            // Later the splash is a heap of lumps that shade each other: the same noise as the heap's, at two sizes.
+            float phase, rough=log2(max(.5,2.*wide)*float(textureSize(heapTile,0).x)/${heapRepeat.toFixed(1)});
+            vec4 flows=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRun(),phase);
+            float lump=clamp((twoPhase(heapFrothAt(flows.xy*.5,rough-1.),heapFrothAt(flows.zw*.5,rough-1.),phase,heapMean).r-heapMean.r)/.055,-2.,2.)
+              +.5*clamp((twoPhase(heapFrothAt(flows.xy,rough),heapFrothAt(flows.zw,rough),phase,heapMean).r-heapMean.r)/.055,-2.,2.);
+            float heaped=smoothstep(.5,1.5,t);
+            way*=exp(.45*heaped*lump);
+            foot+=1.3*heaped*max(0.,.3-lump);
           } else if(i==1) dx-=to; else if(i==2) dx+=to; else dq=to-place;
         }
         vec3 n=cross(dq,dx);
@@ -2735,7 +2743,7 @@ vec4 alongCrest(vec2 at,float rate){
   // Drops of the landing. Each leaves the line at its own moment and then flies by itself, by speeds fitted to a computed landing.
   const burst=[];
   for (let i=0;i<clumps;i++) burst.push((i+random())/clumps,random(),random());
-  airborne(burst,acrossShader+`
+  airborne(burst,'uniform highp sampler2D sweptLight;'+acrossShader+`
     ${onSwept}
     void main(){
       gl_Position=vec4(2.,2.,2.,1.);
