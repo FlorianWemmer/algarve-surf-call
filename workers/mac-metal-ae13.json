@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:13:17Z",
- "free_gb": 186,
- "gpu_now": 62,
- "gpu_10min": 28,
+ "beat": "2027-01-02T15:13:57Z",
+ "free_gb": 185,
+ "gpu_now": 79,
+ "gpu_10min": 32,
  "hold": null,
  "running": [
   {
@@ -18,28 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-veil-big2",
-   "since": "2027-01-02T15:10:30Z",
-   "stage": "commit",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-gate4",
-   "since": "2027-01-02T15:11:46Z",
-   "stage": "commit",
-   "done": 37,
-   "total": 37,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-closeout-meet",
    "since": "2027-01-02T15:11:46Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 11,
    "large": false,
    "exclusive": false
@@ -48,7 +30,7 @@
    "id": "0102-wedge-one-main2",
    "since": "2027-01-02T15:11:52Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 16,
    "total": 21,
    "large": false,
    "exclusive": false
@@ -61,22 +43,21 @@
    "total": 7,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "0102-sealight-dark5",
+   "since": "2027-01-02T15:13:24Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-28",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-shade-still3",
-   "up": 36,
-   "parts": 53
-  },
-  {
    "id": "0102-smooth-move1",
-   "up": 0,
+   "up": 2,
    "parts": 40
   },
   {
@@ -410,9 +391,19 @@
    "parts": 7
   },
   {
+   "id": "0102-veil-big2",
+   "up": 0,
+   "parts": 42
+  },
+  {
    "id": "0102-power-fin3",
    "up": 0,
    "parts": 3
+  },
+  {
+   "id": "0102-white-gate4",
+   "up": 0,
+   "parts": 4
   },
   {
    "id": "c2-check",
