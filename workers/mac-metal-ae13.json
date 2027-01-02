@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:00:26Z",
+ "beat": "2027-01-02T12:00:59Z",
  "free_gb": 196,
- "gpu_now": 71,
- "gpu_10min": 52,
+ "gpu_now": 9,
+ "gpu_10min": 51,
  "hold": null,
  "running": [
   {
    "id": "0102-ship-c-gate",
    "since": "2027-01-02T12:00:02Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -29,33 +29,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-wedge-judge-face",
-   "up": 13,
-   "parts": 31
-  },
-  {
-   "id": "0102-farm-time3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-closeout-check3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-foam-torn1",
-   "up": 0,
-   "parts": 2
-  },
-  {
-   "id": "0102-sealight-try7",
-   "up": 0,
-   "parts": 3
-  },
-  {
    "id": "0102-crater-facelight",
-   "up": 0,
+   "up": 1,
    "parts": 6
   },
   {

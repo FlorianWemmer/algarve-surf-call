@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:00:26Z",
+ "updated": "2027-01-02T12:00:59Z",
  "disk_free_gb": 196,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:00:26Z",
+   "beat": "2027-01-02T12:00:59Z",
    "free_gb": 196,
-   "gpu_now": 71,
-   "gpu_10min": 52,
+   "gpu_now": 9,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-ship-c-gate",
    "since": "2027-01-02T12:00:02Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -38,38 +38,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "0102-wedge-judge-face",
-   "up": 13,
-   "parts": 31,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-farm-time3",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-check3",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-torn1",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-try7",
-   "up": 0,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-facelight",
-   "up": 0,
+   "up": 1,
    "parts": 6,
    "worker": "mac-metal-ae13"
   },
@@ -132,7 +102,8 @@
    "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s",
    "failed": null,
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "bf6323d82c160f52720188d1c7fa47e2aa750a8f",
    "id": "0102-sealight-try7"
   },
   {
@@ -144,7 +115,8 @@
    "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "3644ed03be9c545837b36cfc7cb0aabb600f3572",
    "id": "0102-foam-torn1"
   },
   {
@@ -156,7 +128,8 @@
    "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout ok",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "16f55a6728168f17cee6d96ef81df513cbc053e2",
    "id": "0102-closeout-check3"
   },
   {
@@ -168,7 +141,8 @@
    "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "9a0d4cbf02f31bd7618dcc02a0dd9eff87e4648c",
    "id": "0102-farm-time3"
   },
   {
@@ -180,7 +154,8 @@
    "result": "102/102 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s",
    "failed": null,
    "parts": 31,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "25ba0b66903d031e254e630895d531c6453b527b",
    "id": "0102-wedge-judge-face"
   },
   {
