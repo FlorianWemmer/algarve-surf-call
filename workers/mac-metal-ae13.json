@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:06:39Z",
- "free_gb": 161,
- "gpu_now": 75,
- "gpu_10min": 43,
+ "beat": "2027-01-02T21:07:14Z",
+ "free_gb": 162,
+ "gpu_now": 33,
+ "gpu_10min": 41,
  "hold": null,
  "running": [
-  {
-   "id": "0102-camera-sweep6",
-   "since": "2027-01-02T21:01:33Z",
-   "stage": "shaders",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "000-0102-strip-131",
    "since": "2027-01-02T21:02:46Z",
@@ -27,38 +18,20 @@
    "exclusive": false
   },
   {
-   "id": "0102-white-closes2",
-   "since": "2027-01-02T21:03:00Z",
-   "stage": "pictures",
-   "done": 14,
-   "total": 14,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-closes3",
-   "since": "2027-01-02T21:03:18Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-layer3",
-   "since": "2027-01-02T21:05:25Z",
-   "stage": "pictures",
-   "done": 13,
-   "total": 28,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-crater-check-975cab85",
    "since": "2027-01-02T21:06:23Z",
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-edgefinal27",
+   "since": "2027-01-02T21:06:50Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 16,
    "large": false,
    "exclusive": false
   }
