@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:40:36Z",
- "disk_free_gb": 109,
+ "updated": "2027-01-02T10:41:09Z",
+ "disk_free_gb": 114,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:40:36Z",
-   "free_gb": 109,
-   "gpu_now": 90,
-   "gpu_10min": 38,
+   "beat": "2027-01-02T10:41:09Z",
+   "free_gb": 114,
+   "gpu_now": 65,
+   "gpu_10min": 37,
    "hold": null
   }
  ],
@@ -112,20 +112,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "0102-closeout-base-film",
-   "up": 4,
-   "parts": 23,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-diag1",
-   "up": 0,
-   "parts": 10,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T10:40:10Z",
@@ -136,7 +123,8 @@
    "result": "103/103 ok, JOBS 6, adapter apple/metal-3, render mean 10.0 s",
    "failed": null,
    "parts": 10,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "14bcd6a545a66a9429cac426b7e42e0e005a5372",
    "id": "0102-sealight-diag1"
   },
   {
@@ -148,7 +136,8 @@
    "result": "3/3 ok, JOBS 6, adapter apple/metal-3, render mean 25.1 s",
    "failed": null,
    "parts": 23,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "6b3b5c9b928e05ac46b8ddbf1f4179a2b57afdcf",
    "id": "0102-closeout-base-film"
   },
   {
