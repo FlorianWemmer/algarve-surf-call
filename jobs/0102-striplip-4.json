@@ -1,0 +1,93 @@
+{
+ "note": "The lip on strip's surface, step 4",
+ "jobs": [
+  {
+   "name": "strip-side0.6",
+   "build": "4d085506d416dada3c38e3d556b991781adfdebb",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "strip-side0.6.png"
+  },
+  {
+   "name": "lip-side0.6",
+   "build": "1aa4b6b34ee828e53188e50ebf93f2364b7300cb",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "lip-side0.6.png"
+  },
+  {
+   "name": "strip-front0.6",
+   "build": "4d085506d416dada3c38e3d556b991781adfdebb",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "strip-front0.6.png"
+  },
+  {
+   "name": "lip-front0.6",
+   "build": "1aa4b6b34ee828e53188e50ebf93f2364b7300cb",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "lip-front0.6.png"
+  },
+  {
+   "name": "film-side",
+   "build": "1aa4b6b34ee828e53188e50ebf93f2364b7300cb",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "heap,spray,riders,people",
+   "at": -0.4,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": true
+   },
+   "out": "film-side.png"
+  },
+  {
+   "name": "film-front",
+   "build": "1aa4b6b34ee828e53188e50ebf93f2364b7300cb",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "heap,spray,riders,people",
+   "at": -0.4,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": true
+   },
+   "out": "film-front.png"
+  }
+ ]
+}
