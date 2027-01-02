@@ -7,5 +7,6 @@
  "result": "check: gpu/0102-release1 ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "fcc2208937558bf6675bd0b5a9b2bbb61d453f1d"
 }
