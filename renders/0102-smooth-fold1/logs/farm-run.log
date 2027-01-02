@@ -1,0 +1,34 @@
+[21:13:14] 10 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-fold1
+[21:13:14] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:13:14] start auto-translate-0102-smooth-fold1-meas (translate d7f873f752d6)
+[21:13:15] build d7f873f752d6 (origin/gpu/0102-smooth-fold1-meas): page
+[21:13:16] auto-translate-0102-smooth-fold1-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:13:32] start 4 (render d7f873f752d6)
+[21:13:32] start 0 (render d7f873f752d6)
+[21:13:33] start 1 (render d7f873f752d6)
+[21:13:39] auto-translate-0102-smooth-fold1-meas: pictures go on with a guess of 65 programs, each is checked against the translation
+[21:13:43] not yet: 4 lacks a shader of the guess, taken again
+[21:13:44] not yet: 0 lacks a shader of the guess, taken again
+[21:13:44] start 2 (render d7f873f752d6)
+[21:13:44] FAILED auto-translate-0102-smooth-fold1-meas 29.4s (1/10) [wgsl.py failed, see the log]
+[21:13:45] not yet: 1 lacks a shader of the guess, taken again
+[21:13:46] start 4 (render d7f873f752d6)
+[21:14:00] start 0 (render d7f873f752d6)
+[21:14:01] not yet: 2 lacks a shader of the guess, taken again
+[21:14:01] start 3 (render d7f873f752d6)
+[21:14:03] FAILED 4 17.4s (2/10): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 64c2ea49e32b3; translate this build (type "translate")
+[21:14:03] start 1 (render d7f873f752d6)
+[21:14:13] FAILED 1 9.8s (3/10): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 64c2ea49e32b3; translate this build (type "translate")
+[21:14:13] start 2 (render d7f873f752d6)
+[21:14:13] FAILED 3 12.5s (4/10): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 64c2ea49e32b3; translate this build (type "translate")
+[21:14:13] FAILED 0 13s (5/10): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 64c2ea49e32b3; translate this build (type "translate")
+[21:14:13] start 9 (render d7f873f752d6)
+[21:14:25] start 0-2.0 (render d7f873f752d6)
+[21:14:28] start 5 (render d7f873f752d6)
+[21:14:30] FAILED 2 16.6s (6/10): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 64c2ea49e32b3; translate this build (type "translate")
+[21:14:31] FAILED 9 17.6s (7/10): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 64c2ea49e32b3; translate this build (type "translate")
+[21:14:36] FAILED 0-2.0 10.7s (8/10): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 64c2ea49e32b3; translate this build (type "translate")
+[21:14:36] start 1-2.0 (render d7f873f752d6)
+[21:14:37] FAILED 5 8.9s (9/10): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 64c2ea49e32b3; translate this build (type "translate")
+[21:14:45] FAILED 1-2.0 8.6s (10/10): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 64c2ea49e32b3; translate this build (type "translate")
+[21:14:50] 0 of 10 ok in 97 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold1/results.json

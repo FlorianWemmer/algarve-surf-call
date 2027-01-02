@@ -1,0 +1,26 @@
+34 programs, 514 parts, 337 KB
+ROUGH 34
+translate: a guess of 34 programs after 1.2 s, page and walk go on; 1 did not translate, the first: SystemExit: 18585a36afcb05 fragment: error[E30015]: undefined identifier
+error[E38000]: no function found matching entry point name 'main'
+ --> /var/folders/j9/8stcmrc11qg_
+65 programs, 1012 parts, 882 KB
+ROUGH 65
+translate: a guess of 65 programs after 24.2 s, page and walk go on; 2 did not translate, the first: SystemExit: 18585a36afcb05 fragment: error[E30015]: undefined identifier
+error[E38000]: no function found matching entry point name 'main'
+ --> /var/folders/j9/8stcmrc11qg_
+collect: compositions not kept: it also runs gpu/outline.js
+translate: 1 of the programs were in no guess
+translate: 61 programs collected in 25.8 s
+translate: wgsl.py of this branch failed on the collected shaders: SystemExit: 64c2ea49e32b3 fragment: error[E30015]: undefined identifier
+    --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmpcblxwqss/64c2ea49e32b3.fragment.glsl:1387:10
+     |
+1387 | if(abs(look-5.)<.5) colour_=vec4(.5+.5*swellNormal,1.);
+     |        ^^^^ undefined identifier 'look'.
+-----'
+error[E30015]: undefined identifier
+    --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmpcblxwqss/64c2ea49e32b3.fragment.glsl:1388:10
+     |
+1388 | if(abs(look-9.)<.5) colour_=vec4(fract(.1*rest.x),fract(rest.x),fract(.01*rest.x+.5),1.);
+     |        ^^^^ undefined identifier 'look'.
+-----'
+
