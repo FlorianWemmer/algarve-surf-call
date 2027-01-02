@@ -1,0 +1,43 @@
+{
+ "note": "Strip: factors of the wall at the patch",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tj",
+   "build": "origin/gpu/0102-one-strip-inj",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-inj",
+   "name": "inj",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.1,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "inj.png"
+  },
+  {
+   "type": "translate",
+   "name": "tk",
+   "build": "origin/gpu/0102-one-strip-ink",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-ink",
+   "name": "ink",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.1,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "ink.png"
+  }
+ ]
+}
