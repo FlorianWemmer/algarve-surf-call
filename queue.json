@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:54:02Z",
+ "updated": "2027-01-02T00:54:40Z",
  "disk_free_gb": 128,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:54:02Z",
+   "beat": "2027-01-02T00:54:40Z",
    "free_gb": 128,
-   "gpu_now": 25,
-   "gpu_10min": 56,
+   "gpu_now": 58,
+   "gpu_10min": 57,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-0-1-0043-tube-slab",
    "since": "2027-01-02T00:48:36Z",
    "stage": "pictures",
-   "done": 66,
+   "done": 98,
    "total": 100,
    "large": true,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-1-0052-foamlook-c4",
    "since": "2027-01-02T00:50:06Z",
    "stage": "pictures",
-   "done": 62,
+   "done": 63,
    "total": 64,
    "large": true,
    "exclusive": false,
@@ -99,14 +99,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-2335-peel-sections-gate",
-   "up": 50,
-   "parts": 60,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T00:51:43Z",
@@ -130,7 +123,8 @@
    "result": "66/66 ok, JOBS 6, adapter apple/metal-3, render mean 7.3 s",
    "failed": null,
    "parts": 60,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "20c16c179d3ba12ac8db1a5c9d7f6c33fd8667b8",
    "id": "000-2335-peel-sections-gate"
   },
   {
