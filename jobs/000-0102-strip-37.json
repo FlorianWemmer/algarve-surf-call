@@ -1,0 +1,46 @@
+{
+ "note": "Strip: which side of the lip shows its back near the edge",
+ "defaults": {
+  "raw": "only",
+  "timeout": 900,
+  "hide": "sky,land,heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trr",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "keep": true
+  },
+  {
+   "name": "tonel",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "route": "tonel?h=16&life=1&eye=side&near=0.02",
+   "clock": "2026-12-31T16:00",
+   "at": 2.25,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "tonel.png"
+  },
+  {
+   "name": "zavial",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.5,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "zavial.png"
+  },
+  {
+   "name": "zavial2",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.9,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "zavial2.png"
+  }
+ ]
+}
