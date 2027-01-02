@@ -1,0 +1,10 @@
+{
+ "note": "Landing line b861d923 on strip a7784f8d: check with vertex budget",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "b861d923279a25b2acdd0a8b28f2e8cf9371bd99",
+   "name": "check-one-white4"
+  }
+ ]
+}
