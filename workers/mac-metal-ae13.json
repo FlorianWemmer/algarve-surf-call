@@ -2,44 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T22:11:34Z",
+ "beat": "2027-01-02T22:12:13Z",
  "free_gb": 154,
- "gpu_now": 74,
- "gpu_10min": 55,
+ "gpu_now": 22,
+ "gpu_10min": 52,
  "hold": null,
  "running": [
   {
-   "id": "0102-veil-limit3",
-   "since": "2027-01-02T22:00:04Z",
-   "stage": "pictures",
-   "done": 40,
-   "total": 40,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-camera-film2",
-   "since": "2027-01-02T22:07:45Z",
-   "stage": "shaders",
-   "done": 25,
-   "total": 25,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-strip-144",
-   "since": "2027-01-02T22:09:42Z",
-   "stage": "pictures",
-   "done": 10,
-   "total": 10,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-smooth-fold10",
    "since": "2027-01-02T22:10:24Z",
-   "stage": "pictures",
-   "done": 5,
+   "stage": "checks",
+   "done": 6,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -47,9 +20,27 @@
   {
    "id": "0102-body-cut3",
    "since": "2027-01-02T22:11:34Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 18,
+   "total": 21,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-clash2",
+   "since": "2027-01-02T22:11:37Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 57,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-body-falls2",
+   "since": "2027-01-02T22:11:59Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 45,
    "large": false,
    "exclusive": false
   }
