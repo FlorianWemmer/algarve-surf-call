@@ -5,24 +5,24 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:58 | 167 GB | 19 %, 36 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:58 | 167 GB | 72 %, 35 % | working |
 
-## Running (4)
+## Running (5)
 
 - **0102-smooth-next1** 25 of 25, checks, since 15:54, mac-metal-ae13
 - **000-0102-strip-45** 3 of 6, pictures, since 15:57, mac-metal-ae13
-- **0102-veil-check7** 1 of 1, checks, since 15:57, mac-metal-ae13
-- **0102-veil-gate8** 0 of 60, prepare, since 15:58, mac-metal-ae13
+- **0102-veil-gate8** 49 of 61, pictures, since 15:58, mac-metal-ae13
+- **000-0102-white-film8** 0 of 5, pictures, since 15:58, mac-metal-ae13
+- **000-sealight-blink3** 0 of 6, prepare, since 15:58, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (2), in order
 
-Nothing.
+1. 000-0102-white-gate9: 72 pictures LARGE
+2. 0102-sealight-face-final: 10 pictures
 
 ## Pictures going up
 
-- 0102-strip-holes3: 7 of 9 parts
-- 0102-striplip-14: 0 of 14 parts
-- 0102-veil-calm4: 0 of 4 parts
+- 0102-veil-calm4: 1 of 4 parts
 - 0102-veil-big1: 0 of 8 parts
 - 0102-white-film3: 0 of 23 parts
 - 0102-white-check3: 0 of 1 parts
@@ -113,12 +113,14 @@ Nothing.
 - 0102-sealight-face-gate2: 0 of 7 parts
 - 0102-sealight-blink2: 0 of 7 parts
 - 0102-sealight-cut-gate: 0 of 7 parts
+- 0102-veil-check7: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-check7 | 01-02 15:58 | 48 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-main ok | not yet |
 | 0102-sealight-cut-gate | 01-02 15:58 | 3 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s; check: gpu/0102-sealight-cut ok | not yet |
 | 000-0102-white-gate8 | 01-02 15:57 | 71 s | 37/37 ok, JOBS 5, adapter apple/metal-3, render mean 3.4 s | yes |
 | 000-0102-white-film7 | 01-02 15:57 | 96 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | yes |
@@ -128,4 +130,3 @@ Nothing.
 | 000-0102-strip-43 | 01-02 15:53 | 51 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | yes |
 | 0102-one-white-check3 | 01-02 15:53 | 105 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-one-white ok | not yet |
 | 0102-crater-joint1 | 01-02 15:53 | 5 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 12.9 s; check: gpu/0102-one-body-next2 ok | not yet |
-| 0102-smooth-where1 | 01-02 15:53 | 113 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 18.5 s | not yet |
