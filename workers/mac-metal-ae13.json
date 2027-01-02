@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:30:08Z",
- "free_gb": 155,
- "gpu_now": 88,
- "gpu_10min": 58,
+ "beat": "2027-01-02T18:30:44Z",
+ "free_gb": 153,
+ "gpu_now": 90,
+ "gpu_10min": 57,
  "hold": null,
  "running": [
   {
    "id": "000-0102-strip-96",
    "since": "2027-01-02T18:27:29Z",
-   "stage": "pictures",
-   "done": 4,
+   "stage": "shaders",
+   "done": 6,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-camera-under11",
    "since": "2027-01-02T18:27:29Z",
    "stage": "pictures",
-   "done": 19,
+   "done": 31,
    "total": 47,
    "large": false,
    "exclusive": false
@@ -38,8 +38,8 @@
   {
    "id": "0102-veil-top1",
    "since": "2027-01-02T18:27:39Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "shaders",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -48,8 +48,26 @@
    "id": "0102-closeout-pair",
    "since": "2027-01-02T18:27:41Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 6,
    "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-smooth-cells5",
+   "since": "2027-01-02T18:30:37Z",
+   "stage": "checks",
+   "done": 0,
+   "total": 0,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-preview",
+   "since": "2027-01-02T18:30:44Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 10,
    "large": false,
    "exclusive": false
   }
