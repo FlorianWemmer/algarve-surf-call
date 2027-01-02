@@ -1,0 +1,115 @@
+{
+ "note": "Veil: the calm ideal, four times the pixels, no limit",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 4,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "name": "all-late",
+   "build": "origin/gpu/0102-veil-big-all",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "all/late.png"
+  },
+  {
+   "name": "all-early",
+   "build": "origin/gpu/0102-veil-big-all",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "all/early.png"
+  },
+  {
+   "name": "b-late",
+   "build": "origin/gpu/0102-veil-big-b",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "b/late.png"
+  },
+  {
+   "name": "b-early",
+   "build": "origin/gpu/0102-veil-big-b",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "b/early.png"
+  },
+  {
+   "name": "d-late",
+   "build": "origin/gpu/0102-veil-big-d",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "d/late.png"
+  },
+  {
+   "name": "d-early",
+   "build": "origin/gpu/0102-veil-big-d",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "d/early.png"
+  },
+  {
+   "name": "e-late",
+   "build": "origin/gpu/0102-veil-big-e",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "e/late.png"
+  },
+  {
+   "name": "e-early",
+   "build": "origin/gpu/0102-veil-big-e",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "e/early.png"
+  }
+ ]
+}
