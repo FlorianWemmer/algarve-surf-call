@@ -1,0 +1,26 @@
+34 programs, 514 parts, 337 KB
+ROUGH 34
+translate: a guess of 34 programs after 0.8 s, page and walk go on; 1 did not translate, the first: SystemExit: 18585a36afcb05 fragment: error[E30015]: undefined identifier
+error[E38000]: no function found matching entry point name 'main'
+ --> /var/folders/j9/8stcmrc11qg_
+64 programs, 1005 parts, 876 KB
+ROUGH 64
+translate: a guess of 64 programs after 16.8 s, page and walk go on; 2 did not translate, the first: SystemExit: 18585a36afcb05 fragment: error[E30015]: undefined identifier
+error[E38000]: no function found matching entry point name 'main'
+ --> /var/folders/j9/8stcmrc11qg_
+collect: compositions not kept: it also runs gpu/outline.js
+translate: 1 of the programs were in no guess
+translate: 60 programs collected in 24.8 s
+translate: wgsl.py of this branch failed on the collected shaders: SystemExit: 110c1f714026ee fragment: error[E30016]: no call operation found for type
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp0_e9_xsy/110c1f714026ee.fragment.glsl:918:16
+    |
+918 | if(within(uvR,mirroredIn)){
+    |          ^ no call operation found for type 'float'
+----'
+error[E30016]: no call operation found for type
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp0_e9_xsy/110c1f714026ee.fragment.glsl:996:22
+    |
+996 | if (r<60. && within(at.xy/at.w,sunkIn)) {
+    |                    ^ no call operation found for type 'float'
+----'
+

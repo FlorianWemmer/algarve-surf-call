@@ -1,0 +1,83 @@
+0102-lip-edge18: run.js rc=1 (results.json written; see logs/)
+
+--- last 80 lines of logs/farm-run.log ---
+[20:25:59] build 0d98c8f1dae4 (0d98c8f1dae4b2e9e242ed18635f00aae71d0003): page
+[20:26:00] auto-translate-8a1adfbc0855: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:26:00] start s025-b (render 8a1adfbc0855)
+[20:26:00] start s040-b (render 8a1adfbc0855)
+[20:26:00] start s055-b (render 8a1adfbc0855)
+[20:26:00] start s080-b (render 8a1adfbc0855)
+[20:26:00] start s095-b (render 8a1adfbc0855)
+[20:26:00] auto-translate-0d98c8f1dae4: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:26:11] not yet: s080-b lacks a shader of the guess, taken again
+[20:26:11] start afront-h (render 0d98c8f1dae4)
+[20:26:12] not yet: s040-b lacks a shader of the guess, taken again
+[20:26:12] start aside-h (render 0d98c8f1dae4)
+[20:26:12] not yet: s095-b lacks a shader of the guess, taken again
+[20:26:12] start zside-h (render 0d98c8f1dae4)
+[20:26:12] not yet: s055-b lacks a shader of the guess, taken again
+[20:26:12] start tfront-h (render 0d98c8f1dae4)
+[20:26:12] auto-translate-8a1adfbc0855: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:26:13] not yet: s025-b lacks a shader of the guess, taken again
+[20:26:13] start s025-b (render 8a1adfbc0855)
+[20:26:16] auto-translate-0d98c8f1dae4: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:26:21] not yet: afront-h lacks a shader of the guess, taken again
+[20:26:21] start afront-h (render 0d98c8f1dae4)
+[20:26:21] not yet: aside-h lacks a shader of the guess, taken again
+[20:26:21] start aside-h (render 0d98c8f1dae4)
+[20:26:22] not yet: tfront-h lacks a shader of the guess, taken again
+[20:26:22] start tfront-h (render 0d98c8f1dae4)
+[20:26:22] not yet: zside-h lacks a shader of the guess, taken again
+[20:26:22] start zside-h (render 0d98c8f1dae4)
+[20:26:22] taken s025-b 9.5s, counts when the translation has its 44 programs
+[20:26:22] start s055-b (render 8a1adfbc0855)
+[20:26:24] done auto-translate-8a1adfbc0855 24.9s (1/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:26:24] done s025-b 9.5s (2/22)
+[20:26:24] 8a1adfbc0855: 1 pictures of the guess count
+[20:26:24] taken s055-b 1.9s, counts when the translation has its 44 programs
+[20:26:24] done s055-b 1.9s (3/22)
+[20:26:24] 8a1adfbc0855: 1 pictures of the guess count
+[20:26:24] start s095-b (render 8a1adfbc0855)
+[20:26:26] done s095-b 2s (4/22)
+[20:26:26] start s040-b (render 8a1adfbc0855)
+[20:26:26] not yet: afront-h lacks a shader of the guess, taken again
+[20:26:26] start s080-b (render 8a1adfbc0855)
+[20:26:26] FAILED auto-translate-0d98c8f1dae4 27.3s (5/22) [wgsl.py failed, see the log]
+[20:26:27] not yet: tfront-h lacks a shader of the guess, taken again
+[20:26:27] start tfront-h (render 0d98c8f1dae4)
+[20:26:28] done s040-b 2.3s (6/22)
+[20:26:28] start afront-h (render 0d98c8f1dae4)
+[20:26:29] not yet: zside-h lacks a shader of the guess, taken again
+[20:26:29] start zside-h (render 0d98c8f1dae4)
+[20:26:29] not yet: aside-h lacks a shader of the guess, taken again
+[20:26:29] start aside-h (render 0d98c8f1dae4)
+[20:26:31] FAILED afront-h 2.6s (7/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:31] start s025-h (render 0d98c8f1dae4)
+[20:26:35] done s080-b 8.3s (8/22)
+[20:26:35] start s040-h (render 0d98c8f1dae4)
+[20:26:36] FAILED tfront-h 9.1s (9/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:36] start s055-h (render 0d98c8f1dae4)
+[20:26:37] FAILED zside-h 8.5s (10/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:37] start s080-h (render 0d98c8f1dae4)
+[20:26:38] FAILED s040-h 3s (11/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:38] start s095-h (render 0d98c8f1dae4)
+[20:26:38] FAILED aside-h 9.3s (12/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:38] start tabove-o (render 0d98c8f1dae4)
+[20:26:38] FAILED s025-h 7.3s (13/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:38] start tback-o (render 0d98c8f1dae4)
+[20:26:41] FAILED s055-h 4.6s (14/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:41] start ttube-o (render 0d98c8f1dae4)
+[20:26:42] FAILED s080-h 4.6s (15/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:42] start zabove-o (render 0d98c8f1dae4)
+[20:26:42] FAILED s095-h 4.4s (16/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:42] start zback-o (render 0d98c8f1dae4)
+[20:26:43] FAILED tback-o 4.4s (17/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:43] start ztube-o (render 0d98c8f1dae4)
+[20:26:43] FAILED tabove-o 5.4s (18/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:45] FAILED ttube-o 4.2s (19/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:45] FAILED zabove-o 3.6s (20/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:46] FAILED zback-o 4s (21/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:47] FAILED ztube-o 4.3s (22/22): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 110c1f714026ee; translate this build (type "translate")
+[20:26:48] metrics.js: 20 pictures in 0.51 s: /Users/flo/surf-gpu-work/out/0102-lip-edge18/metrics.json
+[20:26:53] sheet.js: sheets in 4.4 s
+[20:26:57] 6 of 22 ok in 59 s: /Users/flo/surf-gpu-work/out/0102-lip-edge18/results.json
