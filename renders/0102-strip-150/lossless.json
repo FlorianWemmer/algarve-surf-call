@@ -1,0 +1,89 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "film/arr-page-g.film/no-surf.png": {
+   "file": "film/arr-page-g.film/no-surf.webp",
+   "base": null,
+   "pixels": "91993c5a31f48108",
+   "bytes": 846356,
+   "png": 1955971
+  },
+  "film/arr-page-g.film/no-water.png": {
+   "file": "film/arr-page-g.film/no-water.webp",
+   "base": null,
+   "pixels": "df460d9857291929",
+   "bytes": 740660,
+   "png": 1701404
+  },
+  "film/arr-gap-g.film/no-surf.png": {
+   "file": "film/arr-gap-g.film/no-surf.webp",
+   "base": null,
+   "pixels": "cf68f059163948b6",
+   "bytes": 215566,
+   "png": 914763
+  },
+  "film/arr-gap-g.film/no-water.png": {
+   "file": "film/arr-gap-g.film/no-water.webp",
+   "base": null,
+   "pixels": "031351d763d0279d",
+   "bytes": 73680,
+   "png": 773150
+  },
+  "film/carra-gap-g.film/no-surf.png": {
+   "file": "film/carra-gap-g.film/no-surf.webp",
+   "base": null,
+   "pixels": "2232ce89bdc222c5",
+   "bytes": 221544,
+   "png": 995715
+  },
+  "film/carra-gap-g.film/no-water.png": {
+   "file": "film/carra-gap-g.film/no-water.webp",
+   "base": null,
+   "pixels": "8f0e6a070b632aa1",
+   "bytes": 137948,
+   "png": 1018231
+  },
+  "film/arr-page-h.film/no-surf.png": {
+   "file": "film/arr-page-h.film/no-surf.webp",
+   "base": null,
+   "pixels": "68a7a6a177ca76d3",
+   "bytes": 846354,
+   "png": 1955954
+  },
+  "film/arr-page-h.film/no-water.png": {
+   "file": "film/arr-page-h.film/no-water.webp",
+   "base": null,
+   "pixels": "aaf1b1fea5517059",
+   "bytes": 740660,
+   "png": 1701495
+  },
+  "film/arr-gap-h.film/no-surf.png": {
+   "file": "film/arr-gap-h.film/no-surf.webp",
+   "base": null,
+   "pixels": "5ad782dee46be061",
+   "bytes": 215444,
+   "png": 913609
+  },
+  "film/arr-gap-h.film/no-water.png": {
+   "file": "film/arr-gap-h.film/no-water.webp",
+   "base": null,
+   "pixels": "1396b6825eb574b1",
+   "bytes": 73180,
+   "png": 774236
+  },
+  "film/carra-gap-h.film/no-surf.png": {
+   "file": "film/carra-gap-h.film/no-surf.webp",
+   "base": null,
+   "pixels": "2232ce89bdc222c5",
+   "bytes": 221544,
+   "png": 995715
+  },
+  "film/carra-gap-h.film/no-water.png": {
+   "file": "film/carra-gap-h.film/no-water.webp",
+   "base": null,
+   "pixels": "8f0e6a070b632aa1",
+   "bytes": 137948,
+   "png": 1018231
+  }
+ }
+}
