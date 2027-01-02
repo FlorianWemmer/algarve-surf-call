@@ -1,28 +1,21 @@
 {
- "updated": "2027-01-02T10:15:31Z",
+ "updated": "2027-01-02T10:16:04Z",
  "disk_free_gb": 125,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:15:31Z",
+   "beat": "2027-01-02T10:16:04Z",
    "free_gb": 125,
-   "gpu_now": 53,
-   "gpu_10min": 40,
+   "gpu_now": 3,
+   "gpu_10min": 34,
    "hold": null
   }
  ],
  "running": [],
  "waiting": [],
- "uploading": [
-  {
-   "id": "000-0-2-1017-pipeline-newform-wc",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T10:15:31Z",
@@ -33,7 +26,8 @@
    "result": "wavecheck, 7 cases",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "7d899259714645d871be424420f1df53b53b7928",
    "id": "000-0-2-1017-pipeline-newform-wc"
   },
   {

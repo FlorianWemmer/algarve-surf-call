@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-02 10:15 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 10:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:15 | 125 GB | 53 %, 40 % | idle |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:16 | 125 GB | 3 %, 34 % | idle |
 
 ## Running (0)
 
@@ -17,13 +17,13 @@ Nothing.
 
 ## Pictures going up
 
-- 000-0-2-1017-pipeline-newform-wc: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0-2-1017-pipeline-newform-wc | 01-02 10:15 | 116 s | wavecheck, 7 cases | not yet |
+| 000-0-2-1017-pipeline-newform-wc | 01-02 10:15 | 116 s | wavecheck, 7 cases | yes |
 | 000-0-2-1016-pipeline-newform-check | 01-02 10:14 | 53 s | check: gpu/pipeline-newform ok | yes |
 | 000-0-2-1015-pipeline-newform | 01-02 10:14 | 40 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 8.0 s | yes |
 | 000-0-0-014550-xl-aerial-foot | 01-02 01:46 | 60 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
