@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T12:30:26Z",
- "disk_free_gb": 190,
+ "updated": "2027-01-02T12:31:01Z",
+ "disk_free_gb": 188,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:30:26Z",
-   "free_gb": 190,
-   "gpu_now": 52,
-   "gpu_10min": 60,
+   "beat": "2027-01-02T12:31:01Z",
+   "free_gb": 188,
+   "gpu_now": 39,
+   "gpu_10min": 61,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-camera-wave2",
-   "since": "2027-01-02T12:28:20Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-foam-edge-gate3",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 71,
+   "done": 78,
    "total": 78,
    "large": true,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-lip-day-film",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 17,
    "total": 68,
    "large": true,
    "exclusive": false,
@@ -48,25 +38,24 @@
    "id": "0102-lip-day-gate",
    "since": "2027-01-02T12:28:56Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 85,
    "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-above5",
+   "since": "2027-01-02T12:30:46Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 11,
+   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-closeout-above5",
-   "kind": "pictures",
-   "total": 10,
-   "pictures": 10,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-closeout-check5",
    "kind": "check",
@@ -170,7 +159,7 @@
  "uploading": [
   {
    "id": "0102-critic-front",
-   "up": 8,
+   "up": 15,
    "parts": 53,
    "worker": "mac-metal-ae13"
   },
@@ -191,9 +180,27 @@
    "up": 0,
    "parts": 58,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-wave2",
+   "up": 0,
+   "parts": 14,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T12:30:44Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 144,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 16.9 s",
+   "failed": null,
+   "parts": 14,
+   "uploaded": false,
+   "id": "0102-camera-wave2"
+  },
   {
    "at": "2027-01-02T12:28:52Z",
    "worker": "mac-metal-ae13",
@@ -696,19 +703,6 @@
    "uploaded": true,
    "commit": "9691c000796488e5a8a2c4d89f7a7708a60eb6c1",
    "id": "0102-camera-try8"
-  },
-  {
-   "at": "2027-01-02T12:03:50Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 111,
-   "ok": 30,
-   "total": 30,
-   "result": "30/30 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "b501a190f62943d26f91239de2e0646a76d84d54",
-   "id": "0102-camera-gate3"
   }
  ]
 }

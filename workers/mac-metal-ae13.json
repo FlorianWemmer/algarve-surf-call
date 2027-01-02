@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:30:26Z",
- "free_gb": 190,
- "gpu_now": 52,
- "gpu_10min": 60,
+ "beat": "2027-01-02T12:31:01Z",
+ "free_gb": 188,
+ "gpu_now": 39,
+ "gpu_10min": 61,
  "hold": null,
  "running": [
-  {
-   "id": "0102-camera-wave2",
-   "since": "2027-01-02T12:28:20Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-foam-edge-gate3",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 71,
+   "done": 78,
    "total": 78,
    "large": true,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-lip-day-film",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 17,
    "total": 68,
    "large": true,
    "exclusive": false
@@ -39,16 +30,25 @@
    "id": "0102-lip-day-gate",
    "since": "2027-01-02T12:28:56Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 85,
    "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "0102-closeout-above5",
+   "since": "2027-01-02T12:30:46Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 11,
+   "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
    "id": "0102-critic-front",
-   "up": 8,
+   "up": 15,
    "parts": 53
   },
   {
@@ -65,6 +65,11 @@
    "id": "0102-critic-side",
    "up": 0,
    "parts": 58
+  },
+  {
+   "id": "0102-camera-wave2",
+   "up": 0,
+   "parts": 14
   }
  ],
  "upload_trouble": null
