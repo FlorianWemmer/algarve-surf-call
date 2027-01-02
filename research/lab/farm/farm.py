@@ -3,7 +3,8 @@
 
 No packages, Python 3.9 or newer, no LLM. It took the place of farm.sh + pusher.sh (31 Dec 2026) and keeps what others use:
   claude/gpu-jobs     jobs/<id>.json, run once each, in name order (so 0003-ship... before 007aa-...)
-  claude/mac-renders  renders/<id>/: pictures, logs/, results.json, and FAILED.txt with the reason when something went wrong
+  claude/mac-renders  renders/<id>/: results.json, logs/, and FAILED.txt with the reason when something went wrong. Pictures only of
+                      files that came from elsewhere or say "upload": true; the others stay in out/<id> on the machine (PICTURES.txt)
   gpu/<branch>        gets the shaders.json that a job translated, after engine/ocean_check.js passes there
 New: claude/farm-state (written only by the farm):
   STATUS.md, queue.json   what runs, what waits, what is done, free disk. Read these instead of asking or polling
@@ -23,6 +24,7 @@ New: claude/farm-state (written only by the farm):
   farm.py withdraw ID take a file that still waits out of the queue (yours; requeue brings it back)
   farm.py requeue ID  run this file again
   farm.py post ID     commit the translations and publish an out folder that already ran (no browser)
+  farm.py send ID     the pictures of this file go up after all
   farm.py stop        PAUSE, let the running files finish and their pictures go up, then end the loop
 
 A job file is a list for run.js (research/lab/render/README.md), or {"defaults": {}, "jobs": []}. On top of that:
@@ -33,6 +35,8 @@ A job file is a list for run.js (research/lab/render/README.md), or {"defaults":
                       the machine, as GitHub does before it publishes; checks.json, and FAILED.txt with the failing lines
   "exclusive": true   nothing else runs meanwhile, for timings. Also: any job with trace or draws, and ids with
                       perf, cost, boot, grid or depth in them ("exclusive": false for the file overrules that)
+  "upload": true      its pictures go onto claude/mac-renders, for somebody without this machine. They stay there for good: on
+                      2 Jan 2027 GitHub warned that the repository nears its size quota, 82 GB had gone up that day
   "needs": "vulkan"   which machine: metal, vulkan, gpu (any card), cpu. Pictures without it run on Metal only, as all
                       until now, because pictures of different cards differ. One file always stays on one machine.
 
@@ -59,6 +63,9 @@ Settings: a file of that name in ~/surf-gpu-tools (read again every time), else 
   ROOM_GB 100  free, they go sooner, the longest unused first, but nothing used or sent up in the last 6 hours
   MAINT 1      merge git's packs when idle, once a day at most (0: never)
   MAX_UP 2000  MB one job may send; above that only every tenth frame of its films goes up, and LEFT_OUT.txt says so
+  PICS 0       1: the pictures of every file go up, as until 2 Jan 2027
+  LOCAL_H 0    with CLEAN: hours after which pictures that are on this machine only may go when room is short (0: never).
+               The ids in the file KEEP there, one per line, # for remarks, stay all the same
   WEBP 1       raw pictures go up as lossless WebP, 42 % of the PNG (0: PNG). A job file decides for itself with "webp": false,
                true or "delta" (differences to the base) in its defaults
 Environment only: FARM_TOOLS, FARM_CLONE, FARM_KIT, FARM_WORK (folders), KIND (metal, vulkan, cpu), WORKER (name), and the
@@ -79,7 +86,7 @@ W = Path(ENV.get("FARM_WORK", Path.home() / "surf-gpu-work"))
 R, OUTS, WT, S = K / "research/lab/render", W / "out", W / "wt", T / "farm"   # S: the farm's own notes
 DONE, LOG, INBOX = T / "done.txt", T / "farm.log", S / "inbox"
 QUEUE, STATE, RENDERS, KITS = "claude/gpu-jobs", "claude/farm-state", "claude/mac-renders", "claude/loving-allen-ogemzt"
-DEFAULTS = {"FILES": 4, "SPARE": 2, "JOBS": 6, "GPU_SLOTS": 0, "CPU_SLOTS": 0, "MIN_GB": 20, "STOP_GB": 8, "CLEAN": 0, "MAINT": 1, "WEBP": 1, "ROOM_GB": 100, "BUDGET_GB": 40, "MAX_UP": 2000}
+DEFAULTS = {"FILES": 4, "SPARE": 2, "JOBS": 6, "GPU_SLOTS": 0, "CPU_SLOTS": 0, "MIN_GB": 20, "STOP_GB": 8, "CLEAN": 0, "MAINT": 1, "WEBP": 1, "ROOM_GB": 100, "BUDGET_GB": 40, "MAX_UP": 2000, "PICS": 0, "LOCAL_H": 0}
 POLL = float(ENV.get("POLL", 5))                       # s between two looks at the queue
 STATUS_EVERY = float(ENV.get("STATUS_EVERY", 30))      # s between two STATUS.md, at least
 BEAT = float(ENV.get("BEAT", 120))                     # s between two signs of life while files run (idle: 2.5 times that)
@@ -644,7 +651,7 @@ class State:
         clock = lambda s: (s or "")[11:16]
         size = lambda q: f"{q['pictures']} pictures" + (" LARGE" if q.get("large") else "") if q.get("pictures") else q.get("kind", "")
         L = ["# Render farm", "", f"Written {stamp(now)[:16].replace('T', ' ')} UTC. The farm writes this at least every {max(1, round(BEAT * 2.5 / 60))} min while it is alive; an older page means it is not running.",
-             "The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).", "",
+             "The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).", "",
              "| Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |", "|---|---|---|---|---|---|---|"]
         L += [f"| {n} | {w.get('kind')} | {(w.get('since') or '')[:16].replace('T', ' ')} | {clock(w.get('beat'))}{'' if now - when(w.get('beat')) < CLAIM_TTL else ' **silent**'} | {w.get('free_gb')} GB | "
               f"{w.get('gpu_now')} %, {w.get('gpu_10min')} % | {w.get('hold') or ('working' if w.get('running') else 'idle')} |" for n, w in workers.items()]
@@ -654,7 +661,7 @@ class State:
         L += [f"{i}. {q['id']}: {size(q)}{', exclusive' if q['exclusive'] else ''}{', ' + q['note'] if q.get('note') else ''}" for i, q in enumerate(waiting, 1)] or ["Nothing."]
         L += ["", "## Pictures going up", ""] + ([f"- {u['id']}: {u['up']} of {u['parts']} parts" for u in up] or ["All up."]) + [f"- {n} cannot send: {w['upload_trouble']}" for n, w in workers.items() if w.get("upload_trouble")]
         L += ["", "## Last 10 finished", "", "| File | At | Took | Result | Pictures up |", "|---|---|---|---|---|"]
-        L += [f"| {id} | {d['at'][5:16].replace('T', ' ')} | {secs(d.get('seconds') or 0)} | {str(d.get('failed') or d.get('result') or '').replace('|', '/')[:160]} | {'yes' if d.get('uploaded') else 'not yet'} |" for id, d in last[:10]]
+        L += [f"| {id} | {d['at'][5:16].replace('T', ' ')} | {secs(d.get('seconds') or 0)} | {str(d.get('failed') or d.get('result') or '').replace('|', '/')[:160]} | {('numbers, pictures here' if d.get('here') else 'yes') if d.get('uploaded') else 'not yet'} |" for id, d in last[:10]]
         text = "\n".join(L) + "\n"; v.put("STATUS.md", text); f.page = text
         return json.dumps([[w.get("hold") for w in workers.values()], [[r["id"], r["done"], r["stage"]] for r in running], waiting, up, last[:10]])
 
@@ -662,9 +669,10 @@ def caps(kind): return {"metal": {"gpu", "metal", "cpu"}, "vulkan": {"gpu", "vul
 
 
 # ---------- results onto claude/mac-renders ----------
-def our_files(out):
-    """Our own renders only: pictures, JSON, logs. Nothing over 95 MB (GitHub stops at 100). The numbers and contact sheets first."""
-    found = []
+def our_files(out, pictures=True):
+    """Our own renders only: pictures, JSON, logs. Nothing over 95 MB (GitHub stops at 100). The numbers and contact sheets first.
+    Without pictures: the numbers and logs, and PICTURES.txt says what stayed here."""
+    found = []; (out / "PICTURES.txt").unlink(missing_ok=True)
     for folder, dirs, names in os.walk(out):
         dirs[:] = [d for d in dirs if d not in ("warm", "profiles")]
         for n in names:
@@ -674,6 +682,12 @@ def our_files(out):
             if size > 95_000_000: log(f"{out.name}: {rel} is {size // 10**6} MB, left out"); continue
             rank = 0 if rel in ("results.json", "metrics.json", "checks.json", "FAILED.txt") or re.fullmatch(r"sheet[\w-]*\.webp", rel) else 1 if p.suffix not in (".png", ".webp") else 2
             found.append((rank, rel, size))
+    here = [x for x in found if x[1].endswith((".png", ".webp"))]
+    if here and not pictures:
+        found = [x for x in found if x not in here and (x[0] == 0 or x[2] <= 1_000_000)]
+        (out / "PICTURES.txt").write_text(f"{len(here)} pictures ({sum(s for *_, s in here) / 1e6:.0f} MB) are on the machine that made them, in out/{out.name}, and not on this branch: GitHub's size quota.\n"
+                                          f"`farm.py send {out.name}` there sends them up, as does \"upload\": true in a job file.\n")
+        return sorted({*found, (0, "PICTURES.txt", (out / "PICTURES.txt").stat().st_size)})
     # What goes up stays on the branch for good, and everybody who fetches it gets it. 12 GB of film frames nearly did on 1 Jan 2027.
     total = sum(s for *_, s in found); frame = lambda rel: re.search(r"\.film/(\d+)\.(?:png|webp|delta\.webp)$", rel)
     if total > setting("MAX_UP") * 1e6:
@@ -756,10 +770,35 @@ class Uploads:
         found, first = [(read_json(p), p) for p in (S / "spool").glob("*.json")], self.order()
         return sorted(((m, p) for m, p in found if isinstance(m, dict) and m.get("parts")), key=lambda x: (first.get(x[0]["id"], len(first)), x[0]["id"][:3], x[0]["at"], x[0]["id"]))
 
-    def add(self, id, out, run=None):
+    def wanted(self, id):
+        """Do its pictures go up? What is on the branch stays there for good, and who queues here sees them in out/<id>. So only when the
+        file says so, when it was not submitted on this machine, or after farm.py send."""
+        if setting("PICS") or id in (read(T / "UPLOAD") or "").split(): return True
+        with inside(C):
+            text = show(f"origin/{QUEUE}:jobs/{id}.json")
+            if text is None: text = (self.farm.known().get(id) or {}).get("text") or ""        # submitted here, not on the branch yet
+            try: said = json.loads(text)
+            except ValueError: said = None
+            if isinstance(said, dict) and isinstance(said.get("upload"), bool): return said["upload"]
+            by = (git("log", "-1", "--diff-filter=A", "--format=%s", f"origin/{QUEUE}", "--", f"jobs/{id}.json", check=False) or b"").decode().strip()
+        return bool(by) and f"(submitted on {self.farm.worker})" not in by
+
+    def spare(self):
+        """Once, before the first push: what waits from before that rule goes up without its pictures too."""
+        for m, _ in self.waiting():
+            out = OUTS / m["id"]
+            if "files" in m or not out.is_dir() or (out / "PICTURES.txt").exists() or self.wanted(m["id"]): continue
+            self.add(m["id"], out, m.get("run"), pictures=False)
+            with inside(UP):
+                old = [r for r in git("for-each-ref", "--format=%(refname)", self.refs(m["id"])).decode().split() if rev(r) in m["parts"]]
+                if old: git("update-ref", "--stdin", input="".join(f"delete {r}\n" for r in old).encode())
+            log(f"{m['id']}: its pictures stay here, the numbers go up")
+
+    def add(self, id, out, run=None, pictures=None):
+        if pictures is None: pictures = self.wanted(id)
         what, where = summary(out), "the Mac's GPU" if self.farm.kind == "metal" else f"{self.farm.worker} ({self.farm.kind})"
         parts, weights, size = [[]], [0], 0
-        for _, rel, n in our_files(out):
+        for _, rel, n in our_files(out, pictures):
             if size >= CHUNK: parts.append([]); weights.append(0); size = 0
             parts[-1].append(rel); size += n; weights[-1] += n
         if not parts[0]: raise JobFault("nothing to publish")
@@ -887,6 +926,7 @@ class Uploads:
         (S / "pushing.json").unlink(missing_ok=True)
 
     def loop(self):
+        spared = False
         while not self.farm.stop.is_set():
             try:
                 self.sending = True                        # first said, then looked: the farm does it the other way round
@@ -894,6 +934,7 @@ class Uploads:
                     self.sending = False
                     if self.farm.alone_next: self.farm.wake.set()
                     self.farm.stop.wait(1); continue
+                if not spared: self.spare(); spared = True
                 more = self.one(); self.fails = 0; self.sending = False
                 if self.down: log("pusher: the remote takes our pictures again"); self.down = None
                 if not more: self.farm.stop.wait(min(POLL, 2))
@@ -1324,7 +1365,7 @@ class Farm:
         if not done: return
         js = read_json(out / "results.json", {}).get("jobs", [])
         end = {"at": stamp(), "worker": self.worker, "seconds": round(time.monotonic() - r.t0), "ok": sum(bool(j.get("ok")) for j in js), "total": len(js) or r.total, "result": what,
-               "failed": brief("; ".join(r.why), 400) or None, "parts": parts, "uploaded": False}
+               "failed": brief("; ".join(r.why), 400) or None, "parts": parts, "uploaded": False, **({"here": True} if (out / "PICTURES.txt").exists() else {})}
         with self.mu:
             e = read_json(S / "ended.json", {}); e[r.id] = end; write(S / "ended.json", json.dumps(dict(list(e.items())[-400:]), indent=0))
             self.add_done([r.id]); point("done"); self.finished.add(r.id); self.state.op("done", r.id, **end); self.unmark(r); log(f"done {r.id}")
@@ -1472,18 +1513,20 @@ class Farm:
                     if now - d.stat().st_mtime > young: shutil.rmtree(d, ignore_errors=True)
                     continue
                 at = self.last_used(d, notes.get(str(d))); items.append((at, "checkout", d, self.weight(d, at)))
-        busy = {r.id for r in self.runs()}
+        busy = {r.id for r in self.runs()}; keep = {l.split("#")[0].strip() for l in (read(T / "KEEP") or "").splitlines()}
         for d in (OUTS.iterdir() if OUTS.is_dir() else ()):
             if not d.is_dir() or d.is_symlink(): continue
             id, prev, _ = d.name.partition(".prev-"); up = ups.get(id)
             if not up or id in busy or (S / "spool" / f"{id}.json").exists(): items.append((now, "waits", d, self.weight(d, d.stat().st_mtime))); continue
-            at = max(when(up["at"]), d.stat().st_mtime); items.append((at, "earlier try" if prev else "pictures", d, self.weight(d, at)))
+            at = max(when(up["at"]), d.stat().st_mtime); here = (OUTS / id / "PICTURES.txt").exists() or (d / "PICTURES.txt").exists()
+            items.append((at, "only here" if here else "earlier try" if prev else "pictures", d, self.weight(d, at)))
         fixed = {"shader caches": disk(R / "cache/warm"), "git": disk(C / ".git") + disk(UP)}
         kept = sum(w for *_, w in items) + sum(fixed.values()) + (90 * 2**20 if items else 0)      # clones count with what is theirs alone; what they share, once
         start, gone = kept, 0
         for at, kind, d, size in sorted(items, key=lambda x: x[0]):
             if now - at < young or self.stop.is_set() or self.hush(): break
             tight = free_gb() < setting("ROOM_GB") or kept > setting("BUDGET_GB") * 2**30
+            if kind == "only here" and (d.name.partition(".prev-")[0] in keep or not (tight and 0 < setting("LOCAL_H") * 3600 <= now - at)): continue      # nowhere else: never without somebody's word
             if kind == "waits" or not tight and now - at < (2 * 86400 if kind == "checkout" else 86400): continue
             if self.drop(d, at, notes) if kind == "checkout" else self.drop_pictures(d, kind, ups): kept -= size; gone += 1
         with lock("used"):                             # notes of folders that are gone
@@ -1525,6 +1568,7 @@ class Farm:
                 if d not in self.spared: self.spared.add(d); log(f"{d}: not removed, {len(lost) or 'all'} files of it are not on {RENDERS} as they are here: {', '.join(p.name for p in lost[:3])}")
                 return False
         if (S / "spool" / f"{d.name}.json").exists() or d.name in self.running: return False
+        if kind == "only here": shutil.rmtree(d, ignore_errors=True); log(f"cleaned {d}: pictures that were here only, older than LOCAL_H ({setting('LOCAL_H')} h)"); return True
         shutil.rmtree(d, ignore_errors=True); log(f"cleaned {d}: {'an earlier try, a later one is' if kind != 'pictures' else 'every file is'} on {RENDERS} since {ups[d.name.partition('.prev-')[0]]['at']}"); return True
 
     def sample(self):
@@ -1742,7 +1786,7 @@ def main(a):
     if what == "watch": return watch()
     if what in ("submit", "wait"): return submit(a)
     if what == "gate": return gate(a)
-    if what in ("requeue", "post", "withdraw") and not NAME.fullmatch(id): print(f"farm.py {what} <id>"); return 2
+    if what in ("requeue", "post", "send", "withdraw") and not NAME.fullmatch(id): print(f"farm.py {what} <id>"); return 2
     if what == "requeue":
         if id not in (read(DONE) or "").split(): print(f"{id} is not in done.txt: it waits or runs already"); return 1
         drop_done({id}); print(f"{id} runs again"); return 0
@@ -1759,6 +1803,10 @@ def main(a):
         answer = S / "requests" / f"answer-{id}"; answer.unlink(missing_ok=True); write(S / "requests" / f"withdraw-{id}", ""); end = time.monotonic() + 60
         while not answer.exists() and time.monotonic() < end: time.sleep(.1)
         said = read(answer) or "no answer from the farm within a minute, it will still do it"; answer.unlink(missing_ok=True); print(f"{id}: {said}"); return 0 if said == "withdrawn" else 1
+    if what == "send":
+        if not (OUTS / id).is_dir(): print(f"no folder {OUTS / id}"); return 1
+        with open(T / "UPLOAD", "a") as f: f.write(id + "\n")
+        what = "post"
     me = single("farm.lock")
     if what == "post":
         if not me: write(S / "requests" / f"post-{id}", ""); print("the running farm does it"); return 0

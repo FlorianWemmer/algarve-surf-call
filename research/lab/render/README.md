@@ -147,6 +147,8 @@ Examples in `jobs/`:
 
 1. Resolves the build (fetches `main` and `gpu/*` once when a job names a branch, or a commit that is not here; `FETCH=0`
    never). Never a plain `git fetch origin`: `claude/mac-renders` holds gigabytes of pictures.
+   Since 2 Jan 2027, 19:00 UTC, pictures of jobs submitted on the Mac stay there, in `out/<id>`; only numbers and logs go up. `"upload": true`
+   in the job file or `farm.py send <id>` sends them, for somebody without that machine.
 2. Checks it out in a cached worktree, `cache/wt/<sha>`, detached. Several runs may share it: one at a time builds or
    translates there, and a kept translation is given out from memory by the run that made it, never left in the checkout.
 3. Builds the page with `build_page.py`: `python3 surf.py rebuild` with three things held still, so that every machine

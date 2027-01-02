@@ -149,7 +149,7 @@ class Worker:
         import hashlib; (self.tools / ".kit-npm").write_text(hashlib.sha1(b"{}\n").hexdigest()[:12])
         (self.tools / "sources.json").write_text(json.dumps(bed.sources))
         self.env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "FARM_TOOLS": str(self.tools), "FARM_CLONE": str(self.clone), "FARM_KIT": str(self.kit), "FARM_WORK": str(self.work), "WORKER": name, "KIND": "metal",
-                    "EVENTS": str(bed.events), "POLL": ".3", "STATUS_EVERY": ".7", "BEAT": "2", "BACKOFF": ".3", "MIN_GB": "0", "STOP_GB": "0", "MAINT": "0", "SPARE": "0", "WATCH_EVERY": ".5", **{k: str(v) for k, v in env.items()}}
+                    "EVENTS": str(bed.events), "POLL": ".3", "STATUS_EVERY": ".7", "BEAT": "2", "BACKOFF": ".3", "MIN_GB": "0", "STOP_GB": "0", "MAINT": "0", "SPARE": "0", "PICS": "1", "WATCH_EVERY": ".5", **{k: str(v) for k, v in env.items()}}
     def cmd(self, *a): return subprocess.run([sys.executable, str(HERE / "farm.py"), *a], env=self.env, capture_output=True, text=True, timeout=40)
     def start(self, what="run"):
         o = open(self.tools / "farm.out", "a"); p = subprocess.Popen([sys.executable, str(HERE / "farm.py"), what], env=self.env, stdout=o, stderr=o, start_new_session=True); self.bed.procs.append(p); self.p = p; return p
@@ -411,6 +411,27 @@ def case_room():
     d = w.work / "wt/late"; hours["late"] = 9; git(w.clone, "worktree", "add", "-q", "--detach", str(d), "origin/main"); t = aged(d, 9)
     (w.tools / "MIN_GB").write_text("1000000"); until("on hold", lambda: "on hold, disk" in w.log()); f = w.tools / "farm/worktrees.json"; f.write_text(json.dumps({**json.loads(f.read_text()), str(d): t})); until("late goes", lambda: here() == {"new"})
     assert here() == {"new"} and [re.search(r"wt/(\w+): ", l)[1] for l in w.log().splitlines() if "cleaned " in l] == ["day", "seven", "abc", "late"], w.log()[-600:]
+
+def case_here():
+    """Pictures of files submitted here stay here, the numbers go up. Those from elsewhere, and those asked for, go up whole. What is here only is never cleaned away unasked."""
+    b = Bed("here", CLEAN=1, CLEAN_EVERY=0, ROOM_GB=1000000); w = b.worker(); hook = b.remote / "hooks/pre-receive"; stop = b.dir / "stop"; stop.write_text("")
+    hook.write_text(f'#!/bin/bash\nread a b ref; [ "$ref" = refs/heads/{farm.RENDERS} ] && [ -e "{stop}" ] && exit 1; exit 0\n'); hook.chmod(0o755)
+    d = b.dir / "mine"; d.mkdir(); f = lambda n, doc: ((d / f"{n}.json").write_text(json.dumps(doc)), str(d / f"{n}.json"))[1]; of = lambda i: sorted(x.split("/", 2)[2] for x in b.files() if x.startswith(f"renders/{i}/") and "/logs/" not in x and not x.endswith("/jobs.json"))
+    # two files of the time before: made, and waiting for the line with their pictures
+    w.start(); assert w.cmd("submit", f("0102-old", [{"name": "p"}]), "--wait").returncode == 0; b.jobs(**{"007old": 1}); until("both wait for the line", lambda: len(list((w.tools / "farm/spool").glob("*.json"))) == 2 and "0102-old" in str(b.files(farm.QUEUE))); w.term()
+    (w.tools / "PICS").write_text("0"); w.start(); until("spared", lambda: "0102-old: its pictures stay here" in w.log()); stop.unlink(); until("up", lambda: b.up("0102-old", "007old"))
+    assert of("0102-old") == ["PICTURES.txt", "results.json"] and of("007old") == ["p0.png", "results.json", "sheet.webp"], (of("0102-old"), of("007old"))
+    b.jobs(**{"007a": 1}); o = w.cmd("submit", f("0102-a", [{"name": "p"}]), f("0102-b", {"upload": True, "jobs": [{"name": "p"}]}), f("0102-c", [{"name": "q"}]), "--wait"); assert o.returncode == 0, o.stdout
+    until("all up", lambda: b.up("007a", "0102-a", "0102-b", "0102-c")); b.complete("007a", "0102-a", "0102-b", "0102-c")
+    assert of("0102-a") == of("0102-c") == ["PICTURES.txt", "results.json"] and of("0102-b") == ["p.png", "results.json", "sheet.webp"] and of("007a") == ["p0.png", "results.json", "sheet.webp"], [of(i) for i in ("0102-a", "0102-b", "0102-c", "007a")]
+    assert "2 pictures" in b.text("renders/0102-a/PICTURES.txt") and str(w.work) not in b.text("renders/0102-a/PICTURES.txt") and "pictures here" in b.text("STATUS.md", farm.STATE)
+    assert w.cmd("send", "0102-c").returncode == 0; until("sent after all", lambda: "p.png" not in of("0102-c") and "q.png" in of("0102-c"))
+    # 30 hours later, with no room: what is up goes, what is here only stays until somebody allows it
+    out = w.work / "out"; until("the last one is noted", lambda: "0102-c" in (w.tools / "farm/uploaded.json").read_text() and not list((w.tools / "farm/spool").glob("*.json"))); w.term(); u = w.tools / "farm/uploaded.json"; old = time.time() - 30 * 3600
+    u.write_text(json.dumps({k: {**v, "at": farm.stamp(old)} for k, v in json.loads(u.read_text()).items()})); [os.utime(x, (old, old)) for x in out.iterdir()]; w.start(); left = lambda: {x.name for x in out.iterdir() if x.is_dir()}
+    until("what is up goes", lambda: not left() & {"007old", "007a", "0102-b", "0102-c"}); time.sleep(1.5); assert left() == {"0102-old", "0102-a"} and (out / "0102-a/p.png").exists(), left()
+    (w.tools / "LOCAL_H").write_text("40"); time.sleep(1.5); assert left() == {"0102-old", "0102-a"}, left(); (w.tools / "KEEP").write_text("# films\n0102-a  # the good one\n")
+    (w.tools / "LOCAL_H").write_text("24"); until("allowed now", lambda: left() == {"0102-a"}); time.sleep(1.5); assert left() == {"0102-a"}; (w.tools / "KEEP").unlink(); until("nobody wants it", lambda: not left())
 
 def case_uporder():
     """ORDER on the jobs branch says whose pictures go up first, also between two parts of another file."""
