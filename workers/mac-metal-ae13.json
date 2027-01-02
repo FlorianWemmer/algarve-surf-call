@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:18:02Z",
+ "beat": "2027-01-02T17:18:39Z",
  "free_gb": 156,
- "gpu_now": 32,
+ "gpu_now": 41,
  "gpu_10min": 42,
  "hold": null,
  "running": [
   {
-   "id": "0102-closeout-white2",
-   "since": "2027-01-02T17:13:55Z",
-   "stage": "commit",
-   "done": 16,
-   "total": 16,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-crater-next5",
    "since": "2027-01-02T17:17:28Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-power-strips2",
    "since": "2027-01-02T17:17:39Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 19,
    "total": 20,
    "large": false,
    "exclusive": false
@@ -48,8 +39,26 @@
    "id": "000-sealight-edge2",
    "since": "2027-01-02T17:17:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 8,
    "total": 19,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-closeout-white4",
+   "since": "2027-01-02T17:18:21Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 2,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-67",
+   "since": "2027-01-02T17:18:22Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false
   }
@@ -599,6 +608,11 @@
    "id": "0102-closeout-white3",
    "up": 0,
    "parts": 9
+  },
+  {
+   "id": "0102-closeout-white2",
+   "up": 0,
+   "parts": 34
   },
   {
    "id": "0102-sealight-seam2",
