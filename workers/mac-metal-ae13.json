@@ -2,35 +2,26 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:18:39Z",
- "free_gb": 156,
- "gpu_now": 41,
+ "beat": "2027-01-02T17:19:21Z",
+ "free_gb": 157,
+ "gpu_now": 32,
  "gpu_10min": 42,
  "hold": null,
  "running": [
   {
    "id": "0102-crater-next5",
    "since": "2027-01-02T17:17:28Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "checks",
+   "done": 4,
    "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-power-strips2",
-   "since": "2027-01-02T17:17:39Z",
-   "stage": "pictures",
-   "done": 19,
-   "total": 20,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-smooth-foot3",
    "since": "2027-01-02T17:17:39Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "000-sealight-edge2",
    "since": "2027-01-02T17:17:43Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 19,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -57,7 +48,7 @@
    "id": "000-0102-strip-67",
    "since": "2027-01-02T17:18:22Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -65,38 +56,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-66",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-cut2",
-   "up": 0,
-   "parts": 2
-  },
-  {
-   "id": "0102-veil-t9",
-   "up": 0,
-   "parts": 3
-  },
-  {
-   "id": "0102-crater-meet4",
-   "up": 0,
-   "parts": 9
-  },
-  {
-   "id": "0102-strip-41",
-   "up": 0,
-   "parts": 4
-  },
-  {
-   "id": "0102-sealight-facing",
-   "up": 0,
-   "parts": 2
-  },
-  {
    "id": "0102-veil-last",
-   "up": 0,
+   "up": 7,
    "parts": 11
   },
   {
@@ -623,6 +584,11 @@
    "id": "0102-veil-front1",
    "up": 0,
    "parts": 2
+  },
+  {
+   "id": "0102-power-strips2",
+   "up": 0,
+   "parts": 3
   },
   {
    "id": "c2-check",
