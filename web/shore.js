@@ -1062,9 +1062,9 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
       attribute float verge;
       varying vec3 point,axis;
       varying vec4 lane;
-      varying float rim;
+      varying float rim,altitude;
       void main(){
-        axis=normal;lane=road;rim=verge;
+        axis=normal;lane=road;rim=verge;altitude=position.y;
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
@@ -1072,7 +1072,7 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
       uniform sampler2D foamTile;
       varying vec3 axis;
       varying vec4 lane;
-      varying float rim;
+      varying float rim,altitude;
       float speck(vec2 p){
         vec2 i=floor(p), f=fract(p); f*=f*(3.-2.*f);
         vec4 h=fract(sin(vec4(0.,1.,57.,58.)+mod(i.x,509.)+57.*mod(i.y,509.))*43758.5453);
@@ -1171,6 +1171,27 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         paint*=1.-.35*kerb*mid*(1.-smoothstep(.015,.095,abs(off+.012)));
         vec3 ripple=vec3(grit.g-.5,0.,grit.b-.5);
         n=normalize(n+.27*close*ripple);
+        // The outside skirt can drop metres in a few centimetres. Project
+        // the retaining stones along the verge and elevation, never across it.
+        vec2 wall=vec2(lane.y,altitude);
+        float pixel=max(length(dFdx(wall)),length(dFdy(wall)));
+        float bank=step(lane.z+.29,abs(lane.x))*(1.-smoothstep(.38,.72,abs(face.y)));
+        if(bank>.001){
+          float stain=speck(wall*vec2(.65,.37)), chip=speck(wall*14.);
+          vec2 course=wall*vec2(1.95,3.95)+.18*(chip-.5);
+          float row=fract(sin(floor(course.y)*39.53)*4375.);
+          course.x=course.x*(.76+.45*row)+row;
+          float blockTone=fract(sin(dot(floor(course),vec2(27.2,19.6)))*4175.);
+          vec2 q=fract(course)-.5;
+          float crack=stoneEdge(q,blockTone,chip);
+          float aa=max(.02,1.7*pixel);
+          float mortar=smoothstep(-aa,aa,crack);
+          float detail=1.-smoothstep(.06,.28,pixel);
+          vec3 stone=mix(vec3(.43,.37,.30),vec3(.72,.665,.57),stain);
+          stone*=.92+detail*(.08+.29*(blockTone-.5)+.23*(chip-.5)-.43*mortar);
+          paint=mix(paint,stone,bank);
+          n=normalize(mix(n,face,bank));
+        }
         float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n);
         paint*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6],vec3(.76,.65,.52),sun,n.y,.20,dot(n,sunDir));
         vec3 eye=normalize(cameraPosition-point);
