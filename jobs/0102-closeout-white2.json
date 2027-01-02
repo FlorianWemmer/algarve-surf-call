@@ -1,0 +1,149 @@
+{
+ "note": "Closeout: which change took the white of the broken wave, Arrifana",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-closeout3-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-good",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "out": "arrifana/good.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-crumble",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-crumble",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "out": "arrifana/crumble.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-landing",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-landing",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "out": "arrifana/landing.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-heap",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-heap",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "out": "arrifana/heap.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-shade",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-shade",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "out": "arrifana/shade.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-veil",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-veil",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "out": "arrifana/veil.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-dark",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-dark",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "out": "arrifana/dark.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-all",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "out": "arrifana/all.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  }
+ ]
+}

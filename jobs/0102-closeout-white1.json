@@ -1,0 +1,149 @@
+{
+ "note": "Closeout: which change took the white of the broken wave, Cordoama",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-closeout3-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-good",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "out": "cordoama/good.png",
+   "film": {
+    "frames": 40,
+    "step": 105,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-crumble",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-crumble",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "out": "cordoama/crumble.png",
+   "film": {
+    "frames": 40,
+    "step": 105,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-landing",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-landing",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "out": "cordoama/landing.png",
+   "film": {
+    "frames": 40,
+    "step": 105,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-heap",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-heap",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "out": "cordoama/heap.png",
+   "film": {
+    "frames": 40,
+    "step": 105,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-shade",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-shade",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "out": "cordoama/shade.png",
+   "film": {
+    "frames": 40,
+    "step": 105,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-veil",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-veil",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "out": "cordoama/veil.png",
+   "film": {
+    "frames": 40,
+    "step": 105,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-dark",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-dark",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "out": "cordoama/dark.png",
+   "film": {
+    "frames": 40,
+    "step": 105,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-all",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "out": "cordoama/all.png",
+   "film": {
+    "frames": 40,
+    "step": 105,
+    "keep": true
+   }
+  }
+ ]
+}
