@@ -1418,7 +1418,13 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float settled=fill*smoothstep(0.,16.,min(run,(seam-.375)/peelGain));
   // Where no lip lands the white starts at the crest and runs down the front, by how long this wave has been breaking here. How far
   // in it breaks does not count, or its whole front would turn white at once and end along one column.
-  float crumbles=max(outer,1.-jetted), along=max(0.,seam-.3)/(.3*max(.4,H)), covers=spillReach(along);
+  // It takes its seconds too, also where a neighbouring section broke long ago, and comes down in lobes. On a small wave only the crest
+  // rolls and the foot stays open.
+  float crumbles=max(outer,1.-jetted), peeled=max(0.,seam-.3)/(.3*max(.4,H));
+  float turning=max(0.,(toBank-ownLine(x,group))*k*incidence.y/omega+.2), lobes=sin(1.9*x+2.3*sin(.43*x+phase-slope))+.7*sin(3.7*x+1.7*sin(.9*x)+1.);
+  float along=min(min(peeled,1.1*turning),mix(1.,4.,smoothstep(.6,1.4,H)));
+  // Single tongues run further down, none as wide as the next.
+  float tongues=1.+.12*lobes+.5*smoothstep(.5,1.6,lobes), covers=min(.95,spillReach(along)*tongues);
   float bore=mix(inside,activeRoller,crumbles)*mix(lip,1.,settled);
   bore*=mix(1.,max(smoothstep(2.2,3.5,along),smoothstep(-.3,0.,place)*(1.-smoothstep(covers-.04,covers+.06,1.-crestHeight))),crumbles);
   spill=vec2(max(inside,breaking),settled);
@@ -1441,13 +1447,19 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       float since=(age+ahead+.35)*sqrt(face/max(.1,H)), lands=spillLands(.8*plunge);
       onset=mix(1.,max(developed,smoothstep(-.1,.3,since-lands)),gated);
       frontAge=developed*min(3.14159265,min(.5*run,2.91*H)*rate/orbital)/omega*smoothstep(.2,.3,H);
-      // Then the bore takes over. A weak roller is smaller, not fainter.
-      float spilling=crumbles*smoothstep(.02,.25,activeRoller)*smoothstep(.3,.45,seam)*(1.-smoothstep(3.5,6.,along));
-      if(max(spilling,fresh)>0. && abs(place-1.1)<1.1){
+      // Then the bore takes over its shape. Its white stays as long as the wave rolls. A weak roller is smaller, not fainter.
+      // Before a section breaks, its crest turns white in places.
+      float rolling=crumbles*smoothstep(.02,.12,activeRoller)*mix(.55*smoothstep(-.4,.8,lobes),1.,smoothstep(.3,.45,seam));
+      float spilling=crumbles*smoothstep(.02,.25,activeRoller)*smoothstep(.3,.45,seam)*(1.-smoothstep(3.5,6.,peeled));
+      if(max(rolling,fresh)>0. && abs(place-1.1)<1.1){
         float depth=1.-crestHeight, I=.8*plunge;
         float inner=smoothstep(.3,.7,fresh/(fresh+spilling+1.e-4));
         float late=mix(min(since-lands,6.*activeRoller),3.*fresh,inner); along=mix(along,9.,inner); I=mix(I,again,inner);
-        vec2 roll=max(spilling,fresh)*rollerOn(depth,spillWhite(I,late,along),I);
+        vec2 roll=max(spilling,fresh)*rollerOn(depth,spillWhite(I,late,mix(peeled,9.,inner)),I);
+        // White from its top down, and less and less of it towards its lower edge, where it tears. A trace below says that the face is open.
+        vec3 white=spillWhite(I,late,along);
+        white.y=min(.95,white.y*tongues);
+        roll.x=max(rolling,fresh)*smoothstep(white.x-.04,white.x,depth)*max(.1*(1.-smoothstep(.9,1.05,depth)),clamp((1.2*white.y-depth)/(.8*white.y),0.,1.))*step(1.e-3,white.y);
         roll.y*=1.-developed*(1.-inner);
         y+=pass.z*H*roll.y;
         rollerFoam=roll.x*gated;
@@ -4331,11 +4343,17 @@ void main(){
 #endif
   // Foam field of gpu/surf.js: r fresh white, g lace, b age in seconds, a bubbles under the surface.
   vec4 left_=simulated>0. ? textureLod(foamField,place,0.) : vec4(0.);
+  vec3 brim=vec3(0.);
 #ifndef JET
   if(simulated>0.){
     vec2 r=.5/foamFrame.zw;
-    left_.r=(2.*left_.r+textureLod(foamField,place+vec2(r.x,0.),0.).r+textureLod(foamField,place-vec2(r.x,0.),0.).r
-      +textureLod(foamField,place+vec2(0.,r.y),0.).r+textureLod(foamField,place-vec2(0.,r.y),0.).r)/6.;
+    vec4 about=vec4(textureLod(foamField,place+vec2(r.x,0.),0.).r,textureLod(foamField,place-vec2(r.x,0.),0.).r,
+      textureLod(foamField,place+vec2(0.,r.y),0.).r,textureLod(foamField,place-vec2(0.,r.y),0.).r);
+    left_.r=(2.*left_.r+dot(about,vec4(1.)))/6.;
+    // White that rolls down a front stands out from it: how it rises there, and how much of it lies just above this place.
+    brim=vec3(about.x-about.y,about.z-about.w,about.w)*smoothstep(.03,.16,swellNormal.z)*(1.-follows.y);
+    // The thin face under a tumbling crest is full of its bubbles, which makes it lighter.
+    left_.a=max(left_.a,max(.4*brim.z,.65*smoothstep(0.,.08,-crest.y)));
   }
   // After the smoothing, which reads the neighbours as they are.
   left_.rga*=1.+min(0.,impactFoam);
@@ -4538,7 +4556,8 @@ void main(){
     float steepOff=0.;
 #ifndef JET
     steepOff=smoothstep(.15,.45,length(swellNormal.xz))*smoothstep(.12,.55,H);
-    newest=mix(newest,left_.r,simulated); lace=mix(lace,left_.g,simulated); age=mix(age,left_.b,simulated);
+    // The crest of a wave without a lip is white as soon as it tumbles, the field only keeps what it leaves.
+    newest=max(mix(newest,left_.r,simulated),.9*smoothstep(.3,.85,-crest.y)); lace=mix(lace,left_.g,simulated); age=mix(age,left_.b,simulated);
     float strands=smoothstep(2.5,14.,age)*(1.-smoothstep(.035,.13,pixel));
     if(strands>0.) lace*=mix(1.,.55+.9*smoothstep(.45,.98,1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.)),strands);
 #endif
@@ -4548,10 +4567,14 @@ void main(){
     float lies=.95*pow(drained,1.25)+(.32+.8*exp(-.25*age)*(1.-exp(-age)))*(1.-steepOff)*lace*patches;
     // Fresh white on the front of a wave means that it still rolls there: decimetres of bubbles, closed. The bubbles below tell how
     // long it has been turning, so it is torn at the foot and closed above. Behind the crest it drains to the net.
-    float rolls=0.;
+    float rolls=0., tumbles=0.;
 #ifndef JET
     rolls=smoothstep(.12,.9,newest+.55*(curls-.5)+.3*(eddy-.7))*smoothstep(.3,.6,newest)*smoothstep(.03,.16,swellNormal.z);
     rolls*=smoothstep(-.02,.075,cloud+.13*(curls-.5)+.05*(eddy-.7));
+    // The crest of a wave without a lip tumbles down its front: thick from the start, on top as well.
+    tumbles=smoothstep(.15,.7,-crest.y);
+    rolls=max(rolls,tumbles*smoothstep(.05,.35,newest+.2*(curls-.5)));
+    tumbles*=rolls;
 #endif
     lies=mix(lies,max(lies,1.6*newest),rolls);
     float swashed=.93*smoothstep(.17,.80,runup)*gate;
@@ -4571,7 +4594,7 @@ void main(){
     float drawn=wall*(1.-smoothstep(.1,.8,max(froth,impactFoam)));
     float proud=0.;
 #ifndef JET
-    proud=landing;
+    proud=max(landing,.55*tumbles); drawn*=1.-tumbles;
     // Thinner than this it has burst.
     lies=max(0.,(1.-.7*drawn)*lies*whiteShown-.006);
     film.y+=.55*drawn*(1.-follows.y)*world.y; filmX.y+=.55*drawn*(1.-follows.y)*pixelX.y; filmY.y+=.55*drawn*(1.-follows.y)*pixelY.y;
@@ -4602,11 +4625,17 @@ void main(){
     cover=mix(foamMean(lies,amount),each,resolves*(1.-smoothstep(.25,1.,feather)));
     // Where it rolls it bulges: light on the domes, a soft shade with the sky in it between them.
     float domes=smoothstep(.72,.9,f.lump);
+    // The lower edge of a tumbling crest is torn by the same threads.
+    float whole=clamp(-crest.y,0.,1.);
+#ifndef JET
+    tumbles*=smoothstep(.34,.52,whole+(1.05-whole)*(1.5*(f.over+.5-amount)+1.1*(curls-.5)+.5*(eddy-.7)));
+    rolls=mix(rolls,tumbles,smoothstep(0.,.07,-crest.y));
+#endif
 #ifndef JET
     // Fresh foam stands some centimetres high: the flatter one looks across it, the less one sees down its holes.
-    cover=1.-(1.-cover)*exp(-.08*young*max(0.,1./slant-2.5)-rolls*rolls*(1.+2.4*domes));
+    cover=1.-(1.-cover)*exp(-.08*young*max(0.,1./slant-2.5)-rolls*rolls*(1.+2.4*domes)-2.5*tumbles);
 #endif
-    float near_=(1.-smoothstep(.10,.42,pixel))*(1.-wall), rise=0., shaded=0.;
+    float near_=(1.-smoothstep(.10,.42,pixel))*(1.-wall)*(1.-tumbles), rise=0., shaded=0.;
     vec2 sunward=sunDir.xz*inversesqrt(max(dot(sunDir.xz,sunDir.xz),1.e-4));
     if(near_>0. && f.over>-.6){
       // One look a hand's breadth toward the sun: how the foam slopes there, and whether it stands in the light of the water here.
@@ -4618,7 +4647,7 @@ void main(){
       shaded=near_*foamTop(lies)*foamHides(slack*aside*aside);
     }
     // Foam lies on the wave, not on the ripples of the water, which run on under it.
-    vec3 foamN=normalize(rippleBase-rise*vec3(sunward.x,0.,sunward.y));
+    vec3 foamN=normalize(rippleBase-rise*vec3(sunward.x,0.,sunward.y)-.9*vec3(brim.x,0.,brim.y)+vec3(0.,tumbles*mix(.1,1.1,smoothstep(.25,.95,whole)),0.));
     vec3 toLight=foamN+.65*proud*shade*(normalize(sunDir+vec3(0.,1.3,0.))-rippleBase);
     foamN=dot(toLight,toLight)>1.e-8 ? normalize(toLight) : foamN;
 #ifdef JET
@@ -4633,7 +4662,16 @@ void main(){
       float hx=.65*noiseAt(q+vec2(.2,0.))+.35*noiseAt(2.1*(q+vec2(.2,0.))+vec2(37.,11.));
       float hy=.65*noiseAt(q+vec2(0.,.2))+.35*noiseAt(2.1*(q+vec2(0.,.2))+vec2(37.,11.));
       vec2 tilt=billowed*vec2(hx-h0,hy-h0)/.28;
-      tilt/=1.+4.*length(tilt);
+      // A tumbling crest has lumps of a few decimetres instead, smaller ones on a small wave.
+      if(tumbles>0.){
+        // Two sizes, turned against each other, or the cells of the noise show as squares.
+        const mat2 one=mat2(1.90,1.43,-1.43,1.90), two=mat2(3.06,-5.02,5.02,3.06);
+        float big=.35+.5*smoothstep(.8,2.2,H), cells=2.38*pixel, finer=5.88*pixel;
+        vec2 a=one*film, b=two*film+7., ax=.12*one[0], ay=.12*one[1], bx=.12*two[0], by=.12*two[1];
+        vec3 lumps=big*vec3(grainAt(a,cells),grainAt(a+ax,cells),grainAt(a+ay,cells))+(1.-big)*vec3(grainAt(b,finer),grainAt(b+bx,finer),grainAt(b+by,finer));
+        tilt=mix(tilt,1.15*billowed*(lumps.yz-lumps.x)/.3,tumbles); h0=mix(h0,.5+1.8*(lumps.x-.5),tumbles);
+      }
+      tilt/=1.+mix(4.,1.5,tumbles)*length(tilt);
       vec3 billow=foamN-tilt.x*vec3(1.,0.,0.)-tilt.y*vec3(0.,-rippleBase.z,rippleBase.y);
       foamN=dot(billow,billow)>1.e-8 ? normalize(billow) : foamN;
       open*=1.-.4*(1.-smoothstep(.30,.70,h0))*smoothstep(0.,.2,billowed);
@@ -4645,7 +4683,7 @@ void main(){
 #else
     float litFoam=foamSun(directSun,shade,proud);
 #endif
-    bubblesRGB=foamLight(foamN,sunDir,directSun,litFoam,open)*(.90+.10*f.grain)*(1.-rolls*(1.-domes)*vec3(.19,.17,.14));
+    bubblesRGB=foamLight(foamN,sunDir,directSun,litFoam,open)*(.90+.10*f.grain)*(1.-rolls*(1.-tumbles)*(1.-domes)*vec3(.19,.17,.14));
 #ifdef JET
     bubblesRGB*=.7+.4*smoothstep(.2,.8,jetClumps);
     float frothThrough=1./(1.+jetWater.z*(.3+1.4*f.lump)*(.6+.8*jetClumps)/.02);
@@ -4656,6 +4694,8 @@ void main(){
     // turned away from the sun.
     c*=1.-.20*shaded*directSun*(1.-shade)*(1.-cover)*smoothstep(0.,.2,dot(rippleBase,sunDir));
     }
+    // Its soft shade on the water under its lower edge.
+    c*=1.-.3*smoothstep(.15,.8,brim.z)*smoothstep(0.,.5,-brim.y)*smoothstep(.03,.3,left_.r)*(1.-.5*shade);
     c=mix(c,bubblesRGB,cover);
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
