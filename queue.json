@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T21:37:41Z",
- "disk_free_gb": 158,
+ "updated": "2027-01-02T21:38:16Z",
+ "disk_free_gb": 157,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:37:41Z",
-   "free_gb": 158,
-   "gpu_now": 34,
-   "gpu_10min": 53,
+   "beat": "2027-01-02T21:38:16Z",
+   "free_gb": 157,
+   "gpu_now": 11,
+   "gpu_10min": 48,
    "hold": null
   }
  ],
@@ -27,7 +27,7 @@
   {
    "id": "0102-body-census2",
    "since": "2027-01-02T21:35:50Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 21,
    "total": 21,
    "large": false,
@@ -47,9 +47,19 @@
   {
    "id": "0102-veil-check22",
    "since": "2027-01-02T21:36:47Z",
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-longest2",
+   "since": "2027-01-02T21:37:47Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 13,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -57,10 +67,10 @@
  ],
  "waiting": [
   {
-   "id": "0102-camera-longest2",
+   "id": "0102-strip-140",
    "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
+   "total": 22,
+   "pictures": 20,
    "large": false,
    "exclusive": false,
    "needs": [
