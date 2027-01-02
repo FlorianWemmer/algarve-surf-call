@@ -321,15 +321,26 @@ const carShells=[
   [[2.275,.34,.60,.63,.80,.95],[2.21,.26,.74,.78,.90,.95],[1.95,.22,.87,.92,.97,.93],[1.36,.21,.95,1.01,1,.90],[.92,.21,.99,1.06,1,.88],[.22,.21,1.01,1.54,1,.78],[-.15,.21,1.02,1.64,1,.76],
    [-1.55,.21,1.05,1.61,1,.76],[-1.98,.23,1.06,1.42,.985,.76],[-2.20,.27,1.02,1.08,.96,.88],[-2.26,.34,.82,.90,.93,.92],[-2.275,.42,.66,.70,.89,.93]]];
 // More rows between the given ones, on a curve that never swings past them.
-function smoothRows(rows,parts) {
+function smoothRows(rows,axle) {
   const slope=(a,b,j)=>(b[j]-a[j])/(b[0]-a[0]), out=[], end=rows.length-1;
   const lean=(i,j)=>{
     if (!i || i===end) return slope(rows[i ? end-1 : 0],rows[i || 1],j);
     const a=slope(rows[i-1],rows[i],j), b=slope(rows[i],rows[i+1],j);
     return a*b>0 ? 2*a*b/(a+b) : 0;
   };
-  for (let i=0;i<end;i++) for (let k=0;k<parts;k++) {
-    const a=rows[i], b=rows[i+1], h=b[0]-a[0], u=k/parts, v=1-u;
+  // Spend the extra sections at the wheel arches. The ends of the arc turn
+  // down into the sill, so keep a pair of close sections at each end.
+  const cuts=[];
+  for (const z of [-axle,axle]) for (const d of [-.38,-.36,-.31,-.18,0,.18,.31,.36,.38]) cuts.push(z+d);
+  for (let i=0;i<end;i++) {
+    const z=rows[i][0], span=z-rows[i+1][0];
+    if (!cuts.some(at=>Math.abs(z-at)<.005)) cuts.push(z);
+    if (span>.65 && !cuts.some(at=>Math.abs(z-span/2-at)<.32)) cuts.push(z-span/2);
+  }
+  let i=0;
+  for (const z of cuts.sort((a,b)=>b-a)) {
+    while(z<rows[i+1][0]) i++;
+    const a=rows[i], b=rows[i+1], h=b[0]-a[0], u=(z-a[0])/h, v=1-u;
     out.push(a.map((p,j)=>j ? v*v*(1+2*u)*p+u*u*(3-2*u)*b[j]+h*u*v*(v*lean(i,j)-u*lean(i+1,j)) : p+h*u));
   }
   return [...out,rows.at(-1)];
@@ -341,12 +352,16 @@ function geometryOf(T,attributes,faces) {
   return g;
 }
 function carShape(T,kind) {
-  const {width,axle,rack}=carKinds[kind], xyz=[], zone=[], tall=[], faces=[], half=width/2;
+  const {width,axle,rack,screen}=carKinds[kind], xyz=[], zone=[], tall=[], faces=[], half=width/2;
   const put=(x,y,z,v,h)=>{ xyz.push(x,y,z); zone.push(v); tall.push(h); return zone.length-1; };
-  const rings=smoothRows(carShells[kind],3).map(([z,sill,belt,top,wide,lean])=>{
-    const w=half*wide, t=w*lean, pane=.5*(belt+top-.09);
-    const side=[[0,sill,-1],[.84*w,sill,-1],[.95*w,sill+.025,-.9],[w-.01,sill+.10,-.8],[w,.5*(sill+belt),-.4],[1.004*w,belt-.10,-.12],[.985*w,belt,0],
-      [.5*(.985*w+t+.03)+.012,pane,.43],[t+.03,top-.09,.86],[t-.015,top-.04,.93],[t-.09,top-.01,.97],[.5*t,top+.012,1],[0,top+.02,1]];
+  const rings=smoothRows(carShells[kind],axle).map(([z,sill,belt,top,wide,lean])=>{
+    const w=half*wide, t=w*lean, crown=Math.min(.09,.65*(top-belt)), pane=.5*(belt+top-crown);
+    // Recess the underbody behind the inner sidewall. Leave the hubs and
+    // tread visible through the arch even when viewed from below the axle.
+    const d=Math.abs(Math.abs(z)-axle), lip=d<.37 ? .31+Math.sqrt(Math.max(0,.36**2-d*d)) : sill;
+    const side=[[0,sill,-1],[w-.23,sill,-1],[w-.22,lip+.006,-1],[w-.01,lip+.012,-.9],[w+.012,lip+.045,-.8],
+      [w,.5*(lip+belt),-.4],[1.004*w,belt-.10,-.12],[.985*w,belt,0],
+      [.5*(.985*w+t+.03)+.012,pane,.43],[t+.03,top-crown,.86],[t-.015,top-.44*crown,.93],[t-.09,top-.11*crown,.97],[.5*t,top+.012,1],[0,top+.02,1]];
     return [...side,...side.slice(1,-1).reverse().map(([x,y,v])=>[-x,y,v])].map(([x,y,v])=>put(x,y,z,v,top-belt));
   });
   const n=rings[0].length, tail=rings.at(-1);
@@ -366,16 +381,23 @@ function carShape(T,kind) {
       for (let r=0;r<3;r++) { const a=1+r*m; tri(a+j,a+m+j,a+k); tri(a+k,a+m+j,a+m+k); }
     }
   }
-  const [front,,belt,,,lean]=carShells[kind].find(r=>r[3]-r[2]>.3), roof=.86*half*lean;
+  const [front,,belt,,,lean]=carShells[kind].find(r=>r[3]-r[2]>.3);
   const add=(shape,x,y,z,v)=>{
     const from=zone.length, p=shape.attributes.position;
     for (let i=0;i<p.count;i++) put(p.getX(i)+x,p.getY(i)+y,p.getZ(i)+z,v,0);
     for (const i of shape.index.array) faces.push(from+i);
   };
   for (const side of [-1,1]) {
-    add(new T.SphereGeometry(1,10,7).scale(.115,.08,.065),side*(half+.09),belt+.09,front+.33,2);
+    add(new T.SphereGeometry(1,8,5).scale(.115,.08,.065),side*(half+.09),belt+.09,front+.33,2);
     add(new T.BoxGeometry(.10,.03,.04),side*(half-.02),belt+.05,front+.33,3);
+    for (const z of [screen-.96,screen-1.92]) {
+      add(new T.BoxGeometry(.048,.034,.17),side*half,kind===1 ? 1.04 : .84,z,2);
+    }
+    add(new T.BoxGeometry(.065,.075,2*axle-.78),side*(half-.01),.24,0,3);
+    if (kind===2) add(new T.BoxGeometry(.048,.065,1.4).rotateX(-.02),side*.54,1.64,-.84,3);
   }
+  // Pressed ribs on the van roof between the rain gutters.
+  if (kind===1) for (let i=-3;i<=3;i++) add(new T.BoxGeometry(.055,.045,2.64),i*.17,1.959,-.7,2);
   for (const z of kind===1 ? [.35,-1.45] : [-.35,-1.15]) {
     add(new T.BoxGeometry(1.86*half*lean,.028,.055),0,rack-.055,z,3);
     for (const side of [-1,1]) add(new T.BoxGeometry(.05,.09,.09),side*.86*half*lean,rack-.10,z,3);

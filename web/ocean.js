@@ -5086,10 +5086,77 @@ function* refineCliffs(vertices,indices,step,n,samples,fine,schist) {
   }
 }
 
+// Insert broken beds into steep dry faces. Each group shares a dip, but adjacent
+// layers retreat by different amounts. Keep the original surface behind the joints.
+function* fracturedRock(v,ix,streets,fine,slate,amado,s,c) {
+  const random=seeded(1987), end=ix.length, reserved=new Set();
+  const cell=(x,z)=>Math.floor(x/8)*1024+Math.floor(z/8);
+  for (const {rows,half} of streets?.roads ?? []) for (const row of rows) {
+    if (!row.ok) continue;
+    const r=Math.ceil((half+row.edge+4)/8);
+    for(let a=-r;a<=r;a++) for(let b=-r;b<=r;b++) reserved.add(cell(row.x,row.z)+1024*a+b);
+  }
+  for(let i=0;i<end;i+=3) {
+    if(i%6000===0) yield;
+    const a=ix[i]*3,b=ix[i+1]*3,d=ix[i+2]*3;
+    const y=(v[a+1]+v[b+1]+v[d+1])/3;
+    if(y<4.8) continue;
+    const x=(v[a]+v[b]+v[d])/3,z=(v[a+2]+v[b+2]+v[d+2])/3;
+    const range=x*x+(z+29)**2;
+    if(range>(fine ? 560**2 : 360**2) || reserved.has(cell(x,z))) continue;
+    const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2];
+    const wx=v[d]-v[a],wy=v[d+1]-v[a+1],wz=v[d+2]-v[a+2];
+    const nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;
+    const wall=Math.sqrt(nx*nx+nz*nz);
+    // Sample by projected wall area, independent of the survey's triangle density.
+    if(wall<=1.12*ny || ny<0 || random()*(fine ? 48 : 145)*(1+range/80000)>wall) continue;
+    const length=Math.sqrt(wall*wall+ny*ny), tx=nz/wall,tz=-nx/wall;
+    const schist=amado ? Math.min(1,Math.max(0,(s*x+c*(z+29)-160)/140)) : slate;
+    // Follow the same bedding direction as rockLayers in the material.
+    const dip=-(.09+.75*schist)*tx-(.035-.52*schist)*tz;
+    const width=(1.15+2.1*random())/(1+Math.abs(dip)), depth=.28+.67*random();
+    const beds=fine ? 2+Math.floor(3*random()) : 2, rise=(1.2+1.3*random())/beds;
+    // The centre of the group cuts the original triangle. Overlap neighbours at
+    // their roots, stepping back into the face at both ends of the fracture.
+    const lean=random()-.5;
+    for(let k=0;k<beds;k++) {
+      const half=width*(.66+.34*random()), centre=(k+.5-beds*.5)*rise;
+      const ledge=depth*(.4+.6*random()), split=.6*random()-.3;
+      const rim=[], root=[];
+      for(const [u,h] of [[-1,-.55],[split,-1],[.87,-.8],[1,.25],[split+.18,1],[-.85,.83]]) {
+        const across=half*u+centre*lean;
+        // Local axes along the contour, up the wall and out of the face.
+        const point=(riseOffset,t)=>{
+          const up=centre+riseOffset+dip*across;
+          return [x+tx*across+(tz*ny*up+t*nx)/length,
+                  y+(wall*up+t*ny)/length,
+                  z+tz*across+(-tx*ny*up+t*nz)/length];
+        };
+        rim.push(point(h*rise*.49,ledge*(1.08-1.25*Math.abs(u)+.33*(random()-.5))));
+        root.push(point(h*rise*.72,-depth));
+      }
+      // Separate vertices for the joint faces so the normal breaks at each lip.
+      const start=v.length/3;
+      for(const p of rim) v.push(...p);
+      // Split along the projecting crest, leaving two chipped wings.
+      ix.push(start,start+1,start+4,start,start+4,start+5,start+1,start+2,start+3,start+1,start+3,start+4);
+      for(let j=0;j<6;j++) {
+        const next=(j+1)%6, p=v.length/3;
+        v.push(...root[j],...root[next],...rim[next],...rim[j]);
+        ix.push(p,p+1,p+2,p,p+2,p+3);
+      }
+    }
+  }
+}
+
 // Returns height(x,z), the top of the mesh there or -Infinity. step is the cell size of its index: the triangles of all
 // cells lie one after another in `lists`, those of cell k from starts[k] to starts[k+1].
 function* indexHeights(geometry,step) {
-  const p=Float64Array.from(geometry.attributes.position.array), t=Uint32Array.from(geometry.index.array), cell=v=>Math.floor(v/step);
+  // Built meshes already have stable typed buffers. Only the construction arrays
+  // passed before road grading need a snapshot.
+  const positions=geometry.attributes.position.array, indices=geometry.index.array;
+  const p=ArrayBuffer.isView(positions) ? positions : Float64Array.from(positions);
+  const t=ArrayBuffer.isView(indices) ? indices : Uint32Array.from(indices), cell=v=>Math.floor(v/step);
   if (!t.length) return ()=>-Infinity;
   let west=Infinity, east=-Infinity, north=Infinity, south=-Infinity;
   for (const i of t) {
@@ -5205,16 +5272,33 @@ function* vertexNormals(T,geometry) {
 function twig(T) {
   const n=256, data=new Uint8Array(4*n*n), random=seeded(7);
   for (let j=0;j<4*n*n;j+=4) { data[j]=150; data[j+1]=110; }
-  for (let k=0;k<420;k++) {
-    const out=.44*Math.sqrt((k+1)/420), turn=2.39996*k+.5*random(), lean=turn+1.5*(random()-.5), x=.5+out*Math.cos(turn), y=.5+out*Math.sin(turn);
-    const long=(.020+.022*random())*n, wide=long*(.34+.2*random()), light=255*(.45+.55*random()), c=Math.cos(lean), s=Math.sin(lean), r=Math.ceil(long+1);
-    for (let b=-r;b<=r;b++) for (let a=-r;a<=r;a++) {
-      const e=(1-Math.hypot((a*c+b*s)/long,(b*c-a*s)/wide))*wide+.5, px=Math.round(x*n)+a, py=Math.round(y*n)+b;
-      if (e<=0 || px<0 || py<0 || px>=n || py>=n) continue;
-      const at=4*(py*n+px), over=Math.min(1,e), rib=Math.abs(b*c-a*s)<.6 ? 22 : 0;
+  // The two sides of each leaf catch different light along a bright central rib.
+  function leaf(x,y,turn,long,wide,light,tip) {
+    const c=Math.cos(turn), s=Math.sin(turn), rx=Math.abs(c)*long+Math.abs(s)*wide+1, ry=Math.abs(s)*long+Math.abs(c)*wide+1;
+    const first=Math.max(0,Math.floor(x-rx)), last=Math.min(n-1,x+rx);
+    for (let py=Math.max(0,Math.floor(y-ry));py<=y+ry && py<n;py++) for (let px=first;px<=last;px++) {
+      const a=px-x, b=py-y, along=(a*c+b*s)/long, across=b*c-a*s;
+      const e=wide*(1-along*along)-Math.abs(across)+.5;
+      if (e<=0) continue;
+      const at=4*(py*n+px), over=Math.min(1,e), rib=Math.abs(across)<.5 ? 32 : across>0 ? 13 : -14;
       data[at]+=(Math.min(255,light+rib)-data[at])*over;
-      data[at+1]+=(255*Math.min(1,out/.44)-data[at+1])*over;
+      data[at+1]+=(255*tip-data[at+1])*over;
       data[at+3]=Math.max(data[at+3],255*over);
+    }
+  }
+  // Opposite leaves along wandering shoots. Vary their lengths to break the outline.
+  for (let k=0;k<54;k++) {
+    let turn=2.39996*k+.12*random(), x=n/2, y=n/2;
+    const stride=8.4+1.5*random();
+    for (let j=1;j<=11;j++) {
+      turn+=.24*(random()-.5);
+      x+=stride*Math.cos(turn); y+=stride*Math.sin(turn);
+      leaf(x,y,turn,stride,.95,96,j/15);
+      for (const side of [-1,1]) {
+        const angle=turn+side*(.48+.65*random()), length=6+4*random();
+        leaf(x+length*.84*Math.cos(angle),y+length*.84*Math.sin(angle),angle,length,
+             length*(.29+.16*random()),120+90*random()+2*j,j/11);
+      }
     }
   }
   return patterned(T,data,n,2,T.ClampToEdgeWrapping);
@@ -5222,25 +5306,38 @@ function twig(T) {
 
 // Bushes as instanced cards. The vertex shader reads the aerial photo and drops those where nothing grows.
 function* scrub(T,coast,fine,pixelHeight) {
-  const height=coast.geometry.userData.height, most=fine ? 64000 : 13000, reach=fine ? 560 : 380, at=new Float32Array(4*most);
-  const random=seeded(41);
+  // Trade overlapping cards for more roots at the same triangle budget.
+  const cards=fine ? 10 : 6, most=Math.floor((fine ? 896000 : 104000)/cards);
+  const {soil:height,rooftop,paved}=coast.geometry.userData, reach=fine ? 560 : 380, at=new Float32Array(4*most);
+  const random=seeded(41), spread=seeded(53);
   let n=0;
-  for (let tries=0;n<most && tries<4*most;tries++) {
-    if (tries%900===0) yield;
-    const r=reach*random()**.62, turn=2*Math.PI*random(), x=r*Math.cos(turn), z=r*Math.sin(turn)-29, own=random(), y=height(x,z);
-    if (!(y>3.4)) continue;
-    const dx=height(x+1.6,z)-y, dz=height(x,z+1.6)-y;
-    if (!(dx*dx+dz*dz<1.9)) continue;
+  function plant(x,z,own) {
+    const y=height(x,z);
+    if (!(y>3.4)) return false;
+    const dx=height(x+1.6,z)-y;
+    if(dx*dx>=1.9) return false;
+    const dz=height(x,z+1.6)-y;
+    if (!(dx*dx+dz*dz<1.9) || rooftop?.(x,z)>-Infinity || paved?.(x,z)) return false;
     at.set([x,y,z,own],4*n++);
+    return true;
   }
-  const cards=fine ? 14 : 8, corners=[], marks=[], faces=[], c=new T.Vector3(), u=new T.Vector3(), w=new T.Vector3();
+  for (let tries=0;n<most && tries<(fine ? 256000 : 52000);tries++) {
+    if (tries%640===0) yield;
+    const r=reach*random()**.62, turn=2*Math.PI*random(), x=r*Math.cos(turn), z=r*Math.sin(turn)-29, own=random();
+    // Smaller plants gather around mature shrubs, each tested on its own patch of ground.
+    if (plant(x,z,own) && own>.58 && n<most) {
+      const gap=1.15+1.7*spread(), a=2*Math.PI*spread();
+      plant(x+gap*Math.cos(a),z+gap*Math.sin(a),.72*spread());
+    }
+  }
+  const corners=[], marks=[], faces=[], c=new T.Vector3(), u=new T.Vector3(), w=new T.Vector3();
   for (let k=0;k<cards;k++) {
     const y=1-1.25*(k+.5)/cards, a=2.39996*k, r=Math.sqrt(Math.max(0,1-y*y));
     c.set(r*Math.cos(a),y,r*Math.sin(a));
     u.set(random()-.5,random()-.5,random()-.5).cross(c).normalize();
     w.crossVectors(c,u).addScaledVector(c,.9*(random()-.5)).normalize();
     for (const [p,q] of [[-1,-1],[1,-1],[1,1],[-1,1]]) {
-      corners.push(...[0,1,2].map(d=>.56*c.getComponent(d)+.60*(p*u.getComponent(d)+q*w.getComponent(d))));
+      corners.push(...[0,1,2].map(d=>.56*c.getComponent(d)+.65*(p*u.getComponent(d)+q*w.getComponent(d))));
       marks.push(.5+.5*p,.5+.5*q);
     }
     faces.push(4*k,4*k+1,4*k+2,4*k,4*k+2,4*k+3);
@@ -5371,10 +5468,31 @@ function* village(T,spot,coast,light,load,redraw) {
     ctx.stroke();
   }
 
-  // tint on walls: 0 foot to 1 eave, wall height above ground, its change per window. g=-9: a chimney.
+  // tint on walls: 0 foot to 1 eave, wall height above ground, its change per window. g=-9: plain masonry.
   const vertex=(x,y,z,tint,u=0,v=0,clearance=2)=>{uv.push(u,v);col.push(...tint,clearance);houses.push(house);return pos.push(x,y,z)/3-1};
   const local=(e,n)=>new T.Vector2(c*e-s*n,-29-s*e-c*n);
-  const walls=new Map(), yards=[];
+  const walls=new Map(), yards=[], balconies=[];
+  // Sweep a masonry profile up a closed outline. Shared corners keep the additions in the house batch.
+  // Vertical faces use wall shade, horizontal caps use the roof colour channels.
+  function masonry(outline,profile,kind) {
+    const n=outline.length, start=pos.length/3;
+    // Clockwise in x,z gives upward caps and outward walls.
+    if(outline.reduce((sum,[x,z],j)=>sum+outline.at(j-1)[0]*z-outline.at(j-1)[1]*x,0)>0) outline.reverse();
+    // A balcony meets the existing facade on the fourth side.
+    const sides=kind==='balcony' ? n-1 : n;
+    let last;
+    for(const [offset,y,shade] of profile) {
+      const base=pos.length/3;
+      for(const [x,z,dx,dz] of outline) vertex(x+offset*dx,y,z+offset*dz,[shade,-9,.94],.90,.82);
+      if(last!==undefined) for(let j=0;j<sides;j++) {
+        const k=(j+1)%n;
+        ix.push(last+j,last+k,base+k,last+j,base+k,base+j);
+      }
+      last=base;
+    }
+    if(kind!=='parapet') ix.push(last,last+1,last+2,last,last+2,last+3);
+    if(kind==='balcony') ix.push(start,start+2,start+1,start,start+3,start+2);
+  }
   let count=0, house=0;
   for (const [size,...v] of area.ways) {
     if (count++%40===0) yield;
@@ -5411,18 +5529,26 @@ function* village(T,spot,coast,light,load,redraw) {
         for(const [e,n,rise] of ridges) roofVertex(simple ? new T.Vector2(e,n) : local(e-.1*ox,n-.1*oy),rise);
         for(const j of triangles) ix.push(base+j);
         if (size<7 && house<.7) {
-          const [e,n,rise]=ridges[0], from=simple ? new T.Vector2(e,n) : local(e-.1*ox,n-.1*oy);
-          const at=from.lerp(mid,.35).addScaledVector(axis,.6*(house-.3)), top=roof+rise+.75, foot=roof+.4*rise;
-          const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[at.x+.26*(a*axis.x-b*axis.y),at.y+.26*(a*axis.y+b*axis.x)]);
-          for (let j=0;j<4;j++) {
-            const [a,b]=[corners[j],corners[(j+1)%4]], k=vertex(a[0],foot,a[1],[1,-9,0],0,5,6);
-            vertex(b[0],foot,b[1],[1,-9,0],0,5,6);
-            vertex(b[0],top,b[1],[1,-9,0],0,5,6);
-            vertex(a[0],top,a[1],[1,-9,0],0,5,6);
-            ix.push(k,k+1,k+2,k,k+2,k+3);
-          }
+          // The mean of a concave footprint can be outside the house. Anchor the flue on a ridge.
+          const [e,n,rise]=ridges.reduce((a,b)=>a[2]>b[2] ? a : b);
+          const at=simple ? new T.Vector2(e,n).lerp(mid,.25) : local(e-.1*ox,n-.1*oy);
+          const rim=roof+rise+.48+.34*house;
+          const shaft=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[at.x,at.y,a*axis.x-b*axis.y,a*axis.y+b*axis.x]);
+          masonry(shaft,[[.26,roof,1],[.26,rim,1],[.19,rim,-.5],[.19,rim+.18,-.5],
+            [.32,rim+.18,1],[.32,rim+.27,1],[.18,rim+.27,1],[.18,rim+.37+.18*house,1]],'chimney');
         }
       } else for(const face of faces)ix.push(...face.map(j=>j+base));
+      const side=T.ShapeUtils.isClockWise(ring) ? -1 : 1;
+      // Low parapets around flat roof terraces. Limit mitres at sharp corners and skip tiny setbacks.
+      if(!hip && mid.length()<460 && ring.every((p,j)=>p.distanceTo(ring.at(j-1))>1)) {
+        const rim=ring.map((p,j)=>{
+          const a=p.clone().sub(ring.at(j-1)).normalize(), b=ring[(j+1)%ring.length].clone().sub(p).normalize();
+          const scale=side/Math.max(.6,1+a.dot(b));
+          return [p.x,p.y,(a.y+b.y)*scale,-(a.x+b.x)*scale];
+        });
+        const lip=roof+.28+.36*house;
+        masonry(rim,[[-.04,roof,1],[-.04,lip,1],[-.22,lip,1],[-.22,roof,.4]],'parapet');
+      }
       let prev=ring.at(-1),last=heights.at(-1);
       for(const [j,p] of ring.entries()){
         const span=p.distanceTo(prev)<1.9 ? 0 : Math.round(p.distanceTo(prev)/3.4),levels=(roof-foot+1)/3;
@@ -5439,6 +5565,8 @@ function* village(T,spot,coast,light,load,redraw) {
           const first=walls.get(key);
           if(first===undefined) walls.set(key,i);
           else for(const wall of [first,i]) uv[2*wall+2]=uv[2*wall+4]=0;
+          if(span>=2 && roof-Math.max(last,heights[j])>=5.8 && mid.length()<490 && side*(p.x-prev.x)>.65*p.distanceTo(prev))
+            balconies.push({i,prev,p,side,roof,house,foot});
         }
         prev=p;last=heights[j];
       }
@@ -5446,6 +5574,24 @@ function* village(T,spot,coast,light,load,redraw) {
       yards.push(ring);
     }else{
       draw(ring,'#ff0000',-size,false);
+    }
+  }
+  // Wait for both sides of party walls to be known before projecting sea-facing balconies.
+  for(const [j,b] of balconies.entries()) {
+    if(j%32===0) yield;
+    const {i,prev,p,side,roof}=b;
+    if(!uv[2*i+2]) continue;
+    house=b.house;
+    const along=p.clone().sub(prev).normalize(), out=new T.Vector2(side*along.y,-side*along.x);
+    const a=prev.clone().addScaledVector(along,.55), z=p.clone().addScaledVector(along,-.55);
+    const depth=.95+.45*house;
+    const outline=[[a,1,0],[a,1,depth],[z,-1,depth],[z,-1,0]].map(([q,d,t])=>
+      [q.x+t*out.x,q.y+t*out.y,d*along.x-(t ? out.x : 0),d*along.y-(t ? out.y : 0)]);
+    const ground=Math.max(b.foot,...outline.map(([x,z])=>h(x,z)),h((a.x+z.x)/2+depth*out.x,(a.y+z.y)/2+depth*out.y));
+    if(!Number.isFinite(ground)) continue;
+    for(let floor=3;roof-floor>ground+2.2;floor+=3) {
+      const y=roof-floor;
+      masonry(outline,[[0,y-.18,.48],[0,y+.84,1],[.14,y+.84,1],[.14,y,.55]],'balcony');
     }
   }
   ctx.globalCompositeOperation='lighter';
@@ -5584,7 +5730,8 @@ function* village(T,spot,coast,light,load,redraw) {
         gl_FragColor=vec4(air(lit,point,1.),1.);
       }`
   });
-  const rooftop=yield* indexHeights(g,survey.cell_m);
+  const rooftop=yield* indexHeights(g,survey.cell_m/4);
+  coast.geometry.userData.rooftop=rooftop;
   // From here on height() includes the roofs. ground() below has the roads but no roofs.
   coast.geometry.userData.height=(x,z)=>Math.max(h(x,z),rooftop(x,z));
   const buildings=new T.Mesh(g,material);
@@ -6011,7 +6158,10 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
     streets={roads:yield* roadRows(mapped.ways,bare,mapped.town),town:mapped.town,open:mapped.open,size:fine ? 1.7 : 2.6};
     yield* gradeRoads(vertices,indices,streets.roads,streets.size);
   }
-  const stackStart=vertices.length/3, firstRockIndex=indices.length;
+  const slate={arrifana:1,'arrifana-point':1,'vale-figueira':1,cordoama:1,castelejo:1,'ponta-ruiva':.7}[spot.id] ?? 0;
+  const stackStart=vertices.length/3;
+  yield* fracturedRock(vertices,indices,streets,fine,slate,spot.id==='amado',s,c);
+  const firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle,grid} of stacks) {
     if (grid) {
       surveyedStack(vertices,indices,grid,(x,h,y)=>vertices.push(c*x-s*y,h,-29-s*x-c*y));
@@ -6118,7 +6268,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   yield* meshInCells(T,geometry,10,10);
   yield;
   geometry.userData.streets=streets;
-  geometry.userData.ground=geometry.userData.height=yield* indexHeights(geometry,step/3);
+  // Keep the bare soil for planting. Later height queries also include roofs and paving.
+  const soil=yield* indexHeights(geometry,step/(fine ? 6 : 3));
+  Object.assign(geometry.userData,{soil,ground:soil,height:soil});
   const scrubSteps=fine ? 12 : 7;
   const [flownAzimuth,flownAltitude,flownSky]=photoSun[spot.id] ?? [0,90,0], turn=flownAzimuth*Math.PI/180-bearing, rise=flownAltitude*Math.PI/180;
   const flown=new T.Vector4(Math.sin(turn)*Math.cos(rise),Math.sin(rise),-Math.cos(turn)*Math.cos(rise),flownSky);
@@ -6126,7 +6278,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
     side:T.DoubleSide, uniforms:{grain:{value:grain},rockTile,rockSlope,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},photoSun:{value:flown},
       figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
-      slate:{value:{arrifana:1,'arrifana-point':1,'vale-figueira':1,cordoama:1,castelejo:1,'ponta-ruiva':.7}[spot.id] ?? 0},
+      slate:{value:slate},
       amado:{value:spot.id==='amado' ? 1 : 0},
       beliche:{value:spot.id==='beliche' ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
@@ -6300,7 +6452,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec3 around=texture2D(ortho,.5+en/1600.,4.6).rgb/flown;
         pictured*=mix(smoothstep(.20,.46,dot(around,vec3(.30,.59,.11))),1.,smoothstep(.74,.92,up));
         cover=mix(cover,max(cover,.72*photoTone(around)),(1.-smoothstep(.74,.92,up))*landPhoto);
-        float steepFace=landPhoto*(1.-smoothstep(.50,.64,up));
+        // Use the aerial image for ground cover. On walls its shadows stretch across the strata.
+        float steepFace=landPhoto*(1.-smoothstep(.73,.90,up));
         cover=mix(cover,photoTone(around),steepFace);
         pictured*=1.-steepFace;
         float canopy=.44*macro.r+.35*ledge.b+.21*chips.b;
@@ -6457,7 +6610,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         shown*=1.+smoothstep(.55,.85,up)*(.34*litter+(.20+.30*leafy)*tufts);
         shown*=1.+close*(.20*(grit.g-.5)+.30*(chips.b-.5)+1.1*leafy*(texture2D(foamTile,bed.xz*.31).g-.5)+(1.-leafy)*(1.-smoothstep(.66,.95,up))*(.85*(bed3.y-.45)+.22*(bed3.x-1.6)));
         colour=mix(colour,shown,.96*pictured)*mix(1.,speckle,earth);
-        float growth=landPhoto*smoothstep(1.7,2.9,bed.y)*smoothstep(.62,.80,up)*(1.-smoothstep(.52,.74,dot(cover,vec3(.3,.59,.11))))
+        float growth=landPhoto*smoothstep(1.7,2.9,bed.y)*smoothstep(.74,.87,up)*(1.-smoothstep(.52,.74,dot(cover,vec3(.3,.59,.11))))
           *(1.-smoothstep(500.,780.,eyeRange))*step(0.,cameraPosition.y);
         #ifdef LOCAL_ROADS
           growth*=1.-lot.a;
