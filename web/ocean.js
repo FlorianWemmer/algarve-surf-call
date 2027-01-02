@@ -12787,9 +12787,10 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       renderer.scope('camera');
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       animate(dt);
-      const take=cinema.on ? cinema.step(dt) : null;
+      const fixed=S.cam && (([x,y,z,u,v,w,lens,from,pace,pan],late)=>({eye:[x,y,z+pace*late],look:[u,v,w+pan*late],lens,roll:0,pan:0,tilt:0,close:true,blind:null}))(S.cam,uniforms.clock.value-S.cam[7]);
+      const take=fixed || (cinema.on ? cinema.step(dt) : null);
       if (take) view=seenBy(take);
-      tuneResolution(ms-previous,take?.shot);
+      if (!S.cam) tuneResolution(ms-previous,take?.shot);
       previous = ms;
       dirty = false;
       const w = canvas.clientWidth, h = canvas.clientHeight;
