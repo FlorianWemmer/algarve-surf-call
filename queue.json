@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T19:24:05Z",
+ "updated": "2027-01-02T19:24:38Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:24:05Z",
+   "beat": "2027-01-02T19:24:38Z",
    "free_gb": 168,
-   "gpu_now": 0,
-   "gpu_10min": 38,
+   "gpu_now": 21,
+   "gpu_10min": 37,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "0102-strip-119",
    "since": "2027-01-02T19:24:05Z",
-   "stage": "claim",
+   "stage": "pictures",
    "done": 0,
    "total": 11,
    "large": false,
@@ -27,9 +27,9 @@
   {
    "id": "0102-camera-face1",
    "since": "2027-01-02T19:24:05Z",
-   "stage": "claim",
-   "done": 0,
-   "total": 27,
+   "stage": "pictures",
+   "done": 3,
+   "total": 28,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -37,7 +37,7 @@
   {
    "id": "0102-white-weld13",
    "since": "2027-01-02T19:24:05Z",
-   "stage": "claim",
+   "stage": "pictures",
    "done": 0,
    "total": 8,
    "large": false,
@@ -47,9 +47,9 @@
   {
    "id": "0102-smooth-rim5",
    "since": "2027-01-02T19:24:05Z",
-   "stage": "claim",
-   "done": 0,
-   "total": 5,
+   "stage": "pictures",
+   "done": 1,
+   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -72,6 +72,17 @@
    "kind": "pictures",
    "total": 16,
    "pictures": 16,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-closeout-heap",
+   "kind": "pictures",
+   "total": 20,
+   "pictures": 20,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -105,6 +116,17 @@
    "kind": "pictures",
    "total": 6,
    "pictures": 6,
+   "large": false,
+   "exclusive": true,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-closeout-heaptime",
+   "kind": "pictures",
+   "total": 2,
+   "pictures": 2,
    "large": false,
    "exclusive": true,
    "needs": [
