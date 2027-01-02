@@ -568,7 +568,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
   function pipeline({module,layout,pipelines},{format,samples,depthFormat},early=false) {
     const key=format+samples+depthFormat, over={srcFactor:'one',dstFactor:'one-minus-src-alpha'};
     if (!pipelines.has(key)) pipelines.set(key,renderer.made('Render',{layout:renderer.only(layout),
-      vertex:{module,entryPoint:'vertex'},fragment:{module,entryPoint:'fragment',targets:[{format,blend:{color:over,alpha:over}}]},primitive:{topology:'triangle-strip'},multisample:{count:samples},
+      vertex:{module,entryPoint:'vertex'},fragment:{module,entryPoint:'fragment',targets:[{format,blend:{color:over,alpha:{srcFactor:'zero',dstFactor:'one'}}}]},primitive:{topology:'triangle-strip'},multisample:{count:samples},
       depthStencil:depthFormat ? {format:depthFormat,depthWriteEnabled:false,depthCompare:'less-equal'} : undefined},early));
     return pipelines.get(key);
   }
