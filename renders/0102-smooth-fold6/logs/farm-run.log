@@ -1,0 +1,17 @@
+[21:31:19] 4 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-fold6
+[21:31:19] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:31:19] start auto-translate-0102-smooth-fold6-meas (translate 094eee65e0d2)
+[21:31:23] build 094eee65e0d2 (origin/gpu/0102-smooth-fold6-meas): page
+[21:31:37] auto-translate-0102-smooth-fold6-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:32:33] auto-translate-0102-smooth-fold6-meas: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:32:47] done auto-translate-0102-smooth-fold6-meas 82.1s (1/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:33:51] start 0 (render 094eee65e0d2)
+[21:33:59] done 0 8s (2/4)
+[21:34:00] start 11 (render 094eee65e0d2)
+[21:34:05] done 11 5.9s (3/4)
+[21:34:06] start 0-2.0 (render 094eee65e0d2)
+[21:34:11] done 0-2.0 5.2s (4/4)
+[21:34:14] metrics.js: 3 pictures in 2.05 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold6/metrics.json
+[21:34:18] sheet.js: sheets in 3.7 s
+[21:34:20] lossless.js: 6 pictures (0 as differences) 9.9 -> 4.0 MB (40.9 %), pixels checked, in 1.2 s
+[21:34:20] 4 of 4 ok in 182 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold6/results.json
