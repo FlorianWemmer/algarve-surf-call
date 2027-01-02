@@ -1,0 +1,28 @@
+{
+ "note": "Crater: are the diagonal bands at Arrifana point the sea's mesh? The same shot with three times the columns, nothing else changed",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-columns",
+   "build": "origin/gpu/0102-crater-columns",
+   "keep": true
+  },
+  {
+   "name": "columns-arrp",
+   "build": "origin/gpu/0102-crater-columns",
+   "route": "arrifana-point?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "cam/arrifana-point.png"
+  }
+ ]
+}
