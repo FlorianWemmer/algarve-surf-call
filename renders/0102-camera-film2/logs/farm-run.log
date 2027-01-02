@@ -1,0 +1,69 @@
+[22:08:01] 25 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-film2
+[22:08:01] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:08:01] start auto-translate-0102-camera-bench-a (translate 1083e9e84d04)
+[22:08:09] build 1083e9e84d04 (origin/gpu/0102-camera-bench-a): page
+[22:08:18] auto-translate-0102-camera-bench-a: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:08:30] start off-amado (render 1083e9e84d04)
+[22:08:31] start off-arrifana (render 1083e9e84d04)
+[22:08:31] start off-zavial-beach (render 1083e9e84d04)
+[22:08:33] start off-ponta-ruiva (render 1083e9e84d04)
+[22:08:35] start off-praia-da-rocha (render 1083e9e84d04)
+[22:08:40] auto-translate-0102-camera-bench-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:08:56] done auto-translate-0102-camera-bench-a 46.5s (1/25) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:08:57] taken off-amado 26.8s, counts when the translation has its 50 programs
+[22:08:57] done off-amado 26.8s (2/25)
+[22:08:57] 1083e9e84d04: 1 pictures of the guess count
+[22:08:57] start off-cordoama (render 1083e9e84d04)
+[22:08:59] taken off-zavial-beach 27.5s, counts when the translation has its 49 programs
+[22:08:59] done off-zavial-beach 27.5s (3/25)
+[22:08:59] 1083e9e84d04: 1 pictures of the guess count
+[22:08:59] start off-arrifana-point (render 1083e9e84d04)
+[22:08:59] taken off-arrifana 27.5s, counts when the translation has its 50 programs
+[22:08:59] done off-arrifana 27.5s (4/25)
+[22:08:59] 1083e9e84d04: 1 pictures of the guess count
+[22:08:59] start off-bordeira (render 1083e9e84d04)
+[22:09:01] taken off-ponta-ruiva 27.6s, counts when the translation has its 50 programs
+[22:09:01] done off-ponta-ruiva 27.6s (5/25)
+[22:09:01] 1083e9e84d04: 1 pictures of the guess count
+[22:09:01] start off-beliche (render 1083e9e84d04)
+[22:09:03] taken off-praia-da-rocha 27.8s, counts when the translation has its 50 programs
+[22:09:03] done off-praia-da-rocha 27.8s (6/25)
+[22:09:03] 1083e9e84d04: 1 pictures of the guess count
+[22:09:03] start off-vale-figueira (render 1083e9e84d04)
+[22:09:12] done off-cordoama 15.7s (7/25)
+[22:09:12] start off-tonel (render 1083e9e84d04)
+[22:09:15] done off-bordeira 16.2s (8/25)
+[22:09:15] start off-castelejo (render 1083e9e84d04)
+[22:09:15] done off-arrifana-point 16.4s (9/25)
+[22:09:15] start on-arrifana (render 1083e9e84d04)
+[22:09:17] done off-beliche 16.5s (10/25)
+[22:09:17] start on-zavial-beach (render 1083e9e84d04)
+[22:09:19] done off-vale-figueira 15.7s (11/25)
+[22:09:19] start on-ponta-ruiva (render 1083e9e84d04)
+[22:09:28] done off-tonel 15.3s (12/25)
+[22:09:28] start on-praia-da-rocha (render 1083e9e84d04)
+[22:09:31] done off-castelejo 15.8s (13/25)
+[22:09:31] start on-amado (render 1083e9e84d04)
+[22:09:31] done on-arrifana 16.2s (14/25)
+[22:09:31] start on-cordoama (render 1083e9e84d04)
+[22:09:33] done on-zavial-beach 15.8s (15/25)
+[22:09:33] start on-arrifana-point (render 1083e9e84d04)
+[22:09:35] done on-ponta-ruiva 15.8s (16/25)
+[22:09:35] start on-bordeira (render 1083e9e84d04)
+[22:09:42] done on-praia-da-rocha 14.5s (17/25)
+[22:09:42] start on-beliche (render 1083e9e84d04)
+[22:09:46] done on-amado 15.3s (18/25)
+[22:09:46] start on-vale-figueira (render 1083e9e84d04)
+[22:09:47] done on-cordoama 15.4s (19/25)
+[22:09:47] start on-tonel (render 1083e9e84d04)
+[22:09:49] done on-arrifana-point 16s (20/25)
+[22:09:49] start on-castelejo (render 1083e9e84d04)
+[22:09:50] done on-bordeira 15.3s (21/25)
+[22:09:57] done on-beliche 15.2s (22/25)
+[22:10:02] done on-vale-figueira 16.5s (23/25)
+[22:10:04] done on-tonel 17.2s (24/25)
+[22:10:05] done on-castelejo 16.1s (25/25)
+[22:10:22] metrics.js: 24 pictures in 13.96 s: /Users/flo/surf-gpu-work/out/0102-camera-film2/metrics.json
+[22:11:34] sheet.js: sheets in 70.6 s
+[22:11:34] films: every tenth frame kept, 72 removed
+[22:11:34] 25 of 25 ok in 215 s: /Users/flo/surf-gpu-work/out/0102-camera-film2/results.json
