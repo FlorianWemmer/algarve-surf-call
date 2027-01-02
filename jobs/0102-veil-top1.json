@@ -1,0 +1,46 @@
+{
+ "note": "Veil: first look from above, where the wave runs at Arrifana 13:00",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "frames": 1
+ },
+ "jobs": [
+  {
+   "name": "main-arr-2",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "route": "arrifana?h=13&life=1&cam=0,70,20,0,0,19.9,60",
+   "clock": "2026-12-31T13:00",
+   "at": 2,
+   "size": "1000x1000",
+   "out": "main/arr-2.png"
+  },
+  {
+   "name": "main-arr-8",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "route": "arrifana?h=13&life=1&cam=0,70,20,0,0,19.9,60",
+   "clock": "2026-12-31T13:00",
+   "at": 8,
+   "size": "1000x1000",
+   "out": "main/arr-8.png"
+  },
+  {
+   "name": "next6-arr-2",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "arrifana?h=13&life=1&cam=0,70,20,0,0,19.9,60",
+   "clock": "2026-12-31T13:00",
+   "at": 2,
+   "size": "1000x1000",
+   "out": "next6/arr-2.png"
+  },
+  {
+   "name": "next6-arr-8",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "arrifana?h=13&life=1&cam=0,70,20,0,0,19.9,60",
+   "clock": "2026-12-31T13:00",
+   "at": 8,
+   "size": "1000x1000",
+   "out": "next6/arr-8.png"
+  }
+ ]
+}
