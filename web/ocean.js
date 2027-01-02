@@ -1847,9 +1847,11 @@ const frothDay=`
 // Foam is one layer of bubbles. Its thickness alone says how much water shows through, 1 hides 95 %.
 float foamHides(float thick){ return 1.-exp(-3.*thick); }
 // White under sun and sky, nothing else. It shows about half their hue, as to an eye used to the light of the hour.
+float foamAlbedo=0.;
 vec3 foamLight(vec3 n,vec3 sun,float direct,float lit,float open){
   float facing=dot(n,sun), up=dot(n,normalize(sun+vec3(0.,1.2,0.)));
-  vec3 sky=mix(1.16,.98,direct)*mix(.43,.71,smoothstep(-.3,1.,up))*mix(.52,1.,open)*${foamSky}*sceneTint[6];
+  float seen=mix(.606,1.,smoothstep(-.3,1.,up))*mix(.52,1.,open); seen*=seen;
+  vec3 sky=mix(1.16,.98,direct)*.71*sqrt(seen/(1.-foamAlbedo*(1.-seen)))*${foamSky}*sceneTint[6];
   vec3 c=daylit(sceneTint[11],sky,vec3(${foamTone})*mix(.35,1.,open),lit*max(0.,(facing+${foamWrap})/(1.+${foamWrap})),n.y,.06,facing);
   return mix(vec3(luma(c)),c,${foamHue});
 }
@@ -1946,6 +1948,7 @@ vec4 alongCrest(vec2 at,float rate){
   group.add(new T.Mesh(shell,new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,alphaToCoverage:true,
     vertexShader:waves+rollerShader+liftLod+`
+      uniform vec4 foamTry[3];
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, fore, heapRunning, foot;
       void main(){
@@ -2026,11 +2029,12 @@ vec4 alongCrest(vec2 at,float rate){
         normalAt=normalize(cross(along,row));
         float turnOf;
         vec4 laid=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,turnOf);
-        float lobe=(twoPhase(heapFrothAt(laid.xy,liftLod()),heapFrothAt(laid.zw,liftLod()),turnOf,heapMean).r-heapMean.r)/.055;
+        float sized=max(1.,foamTry[2].x), blurred=log2(max(foamTry[2].y>0. ? foamTry[2].y : .5,2.*apart)*sized*float(textureSize(heapTile,0).x)/22.);
+        float lobe=(twoPhase(heapFrothAt(laid.xy*sized,blurred),heapFrothAt(laid.zw*sized,blurred),turnOf,heapMean).r-heapMean.r)/.055;
         float finer=(twoPhase(heapFrothAt(laid.xy*1.7+vec2(5.3,2.9),liftLod()+.77),heapFrothAt(laid.zw*1.7+vec2(5.3,2.9),liftLod()+.77),turnOf,heapMean).r-heapMean.r)/.055;
         lobe=clamp(lobe,-2.,2.);
         lobe=lobe*(1.-.15*abs(lobe))+.45*clamp(finer,-2.,2.);
-        p+=normalAt*lobe*${lobeLift.toFixed(2)}*tall*smoothstep(.10,.60,bulk/max(.1,H))*smoothstep(.05,.30,body);
+        p+=normalAt*lobe*(1.+foamTry[1].w)*${lobeLift.toFixed(2)}*tall*smoothstep(.10,.60,bulk/max(.1,H))*smoothstep(.05,.30,body);
         vec3 toward=cameraPosition-p;
         p+=toward*min(.02,.30/max(1.,length(toward)));
         place=p;
@@ -2039,11 +2043,13 @@ vec4 alongCrest(vec2 at,float rate){
     fragmentShader:atmosphere+staticShadow+swellLight+frothLight+`
       uniform sampler2D foamTile;
       uniform float clock;
+      uniform vec4 foamTry[3];
       ${lumpShader}
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, fore, heapRunning, foot;
       void main(){
         if(body<.06) discard;
+        foamAlbedo=foamTry[0].x;
         float r=length(cameraPosition-place);
         float phase;
         vec4 flows=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,phase);
@@ -2066,12 +2072,18 @@ vec4 alongCrest(vec2 at,float rate){
         vec4 here=twoPhase(heapFroth(flows.xy),heapFroth(flows.zw),phase,heapMean);
         float ahead=twoPhase(heapFroth(flows.xy+.40*u),heapFroth(flows.zw+.40*u),phase,heapMean).r;
         vec2 grad=${heapSteep.toFixed(1)}*(2.*here.ba-1.), slope=height*grad;
+        float sized=max(1.,foamTry[2].x), blurred=log2((foamTry[2].y>0. ? foamTry[2].y : .5)*sized*float(textureSize(heapTile,0).x)/22.), standing=foamTry[1].y*tall*smoothstep(.05,.30,body);
+        vec4 lump=twoPhase(heapFrothAt(flows.xy*sized,blurred),heapFrothAt(flows.zw*sized,blurred),phase,heapMean);
+        float lumpAhead=twoPhase(heapFrothAt((flows.xy+.30*u)*sized,blurred),heapFrothAt((flows.zw+.30*u)*sized,blurred),phase,heapMean).r;
+        slope+=standing*sized*${heapSteep.toFixed(1)}*(2.*lump.ba-1.);
         slope*=mix(.35,1.15,max(detail,lobes))/(1.+.60*length(slope));
         slope*=mix(1.,.65,smoothstep(.25,.75,1.-abs(drawnUp.y)));
         vec3 n=normalize(across-slope.x*sideways-slope.y*along);
         float block=height*max(.5*dot(grad,u),(ahead-here.r)/.40)-rise;
+        block=max(block,standing*(lumpAhead-lump.r)/.30-rise);
         float relit=1.-smoothstep(0.,.80,block)*mix(.15,.55,max(detail,lobes));
         float open=.90+.10*mix(.5,smoothstep(.25,.60,here.r),detail);
+        open*=1.-foamTry[1].z*(1.-smoothstep(-.065,.02,lump.r-heapMean.r));
         open*=1.-.10*smoothstep(.45,.85,fore);
         open*=1.-.16*foot;
         vec3 lightN=normalize(n+.65*(normalize(sunDir+vec3(0.,1.3,0.))-across)+vec3(0.,1.e-4,0.));
@@ -2088,6 +2100,7 @@ vec4 alongCrest(vec2 at,float rate){
         // Metres of foam over the water and to its own outline, in clumps.
         float thick=min(place.y-heapBase.y,inside)/max(.10,.20*tall)*(1.+1.2*clumps)*(1.-.5*gap);
         alpha*=foamHides(max(0.,thick));
+        if(foamTry[1].x>.5){ float held=alpha+(foamTry[1].x>1.5 ? .8*clumps : 0.)-.5; alpha=clamp(held/max(fwidth(held),1.e-3)+.5,0.,1.); }
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
   })));
@@ -2975,7 +2988,7 @@ Froth frothAt(vec2 p,float sheet,vec2 px,vec2 py,float c,float fresh,vec3 seen,f
   return f;
 }`;
 
-const water = atmosphere + light + staticShadow + swellLight + foamShader + `
+const water = atmosphere + light + staticShadow + swellLight + 'uniform vec4 foamTry[3];' + foamShader + `
 uniform sampler2D slopeTile, foamField, foamMemory;
 uniform sampler2DArray seaSlope;
 varying float rough;
@@ -3599,6 +3612,7 @@ void main(){
       +textureLod(foamField,place+vec2(0.,r.y),0.).r+textureLod(foamField,place-vec2(0.,r.y),0.).r)/6.;
   }
 #endif
+  foamAlbedo=foamTry[0].x;
   float eddy=.7, curls=.5, cover=0.;
   vec3 bubblesRGB=.95*foamLight(n,sunDir,directSun,foamSun(directSun,shade,0.),1.-hidden);
   float drawnUp=0.;
@@ -8548,7 +8562,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const localTint=hourLight(T,40,true,1);
   const mapTint=hourLight(T,40,true,1);
   const edgeProfile=profileTexture(1);
-  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},heapTile:{value:tiles.heap},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rockMap()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const tried=(/[?&]ft=([-0-9.,]+)/.exec(globalThis.location?.hash ?? '')?.[1] ?? '').split(',').map(Number);
+  const uniforms = {...waveUniforms(T),foamTry:{value:[0,1,2].map(i=>new T.Vector4(...[0,1,2,3].map(j=>tried[4*i+j] || 0)))},slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},heapTile:{value:tiles.heap},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rockMap()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
                     excursion:{value:0},alongshore:{value:0}};
   uniforms.lateral={value:0};
