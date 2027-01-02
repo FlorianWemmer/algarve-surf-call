@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:38:53Z",
- "disk_free_gb": 107,
+ "updated": "2027-01-02T10:39:28Z",
+ "disk_free_gb": 108,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:38:53Z",
-   "free_gb": 107,
-   "gpu_now": 65,
-   "gpu_10min": 38,
+   "beat": "2027-01-02T10:39:28Z",
+   "free_gb": 108,
+   "gpu_now": 38,
+   "gpu_10min": 37,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "0102-sealight-diag1",
    "since": "2027-01-02T10:28:50Z",
    "stage": "pictures",
-   "done": 87,
+   "done": 103,
    "total": 103,
    "large": true,
    "exclusive": false,
@@ -133,14 +133,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "0102-foam-try1",
-   "up": 7,
-   "parts": 10,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T10:38:10Z",
@@ -151,7 +144,8 @@
    "result": "100/100 ok, JOBS 6, adapter apple/metal-3, render mean 5.2 s",
    "failed": null,
    "parts": 10,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "99590ec37f59ea3319dae4b88d9193d7068e665e",
    "id": "0102-foam-try1"
   },
   {
