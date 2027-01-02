@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T12:34:34Z",
- "disk_free_gb": 186,
+ "updated": "2027-01-02T12:35:14Z",
+ "disk_free_gb": 188,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:34:34Z",
-   "free_gb": 186,
-   "gpu_now": 31,
+   "beat": "2027-01-02T12:35:14Z",
+   "free_gb": 188,
+   "gpu_now": 57,
    "gpu_10min": 53,
    "hold": null
   }
@@ -28,7 +28,7 @@
    "id": "0102-lip-day-gate",
    "since": "2027-01-02T12:28:56Z",
    "stage": "pictures",
-   "done": 82,
+   "done": 85,
    "total": 85,
    "large": true,
    "exclusive": false,
@@ -47,7 +47,7 @@
   {
    "id": "0102-closeout-check5",
    "since": "2027-01-02T12:32:16Z",
-   "stage": "checks",
+   "stage": "commit",
    "done": 1,
    "total": 1,
    "large": false,
@@ -148,7 +148,7 @@
  "uploading": [
   {
    "id": "0102-critic-front",
-   "up": 23,
+   "up": 27,
    "parts": 53,
    "worker": "mac-metal-ae13"
   },

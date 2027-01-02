@@ -1,18 +1,18 @@
 # Render farm
 
-Written 2027-01-02 12:34 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 12:35 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:34 | 186 GB | 31 %, 53 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:35 | 188 GB | 57 %, 53 % | working |
 
 ## Running (4)
 
 - **0102-lip-day-film** 68 of 68 LARGE, pictures, since 12:28, mac-metal-ae13
-- **0102-lip-day-gate** 82 of 85 LARGE, pictures, since 12:28, mac-metal-ae13
+- **0102-lip-day-gate** 85 of 85 LARGE, pictures, since 12:28, mac-metal-ae13
 - **0102-closeout-above5** 11 of 11, commit, since 12:30, mac-metal-ae13
-- **0102-closeout-check5** 1 of 1, checks, since 12:32, mac-metal-ae13
+- **0102-closeout-check5** 1 of 1, commit, since 12:32, mac-metal-ae13
 
 ## Waiting (8), in order
 
@@ -27,7 +27,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-critic-front: 23 of 53 parts
+- 0102-critic-front: 27 of 53 parts
 - 0102-crater-own: 0 of 2 parts
 - 0102-foam-edge-mask: 0 of 1 parts
 - 0102-critic-side: 0 of 58 parts
