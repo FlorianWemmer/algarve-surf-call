@@ -2,12 +2,22 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:59:56Z",
- "free_gb": 109,
- "gpu_now": 61,
- "gpu_10min": 69,
+ "beat": "2027-01-02T11:01:46Z",
+ "free_gb": 108,
+ "gpu_now": 8,
+ "gpu_10min": 63,
  "hold": null,
- "running": [],
+ "running": [
+  {
+   "id": "0102-foam-air1",
+   "since": "2027-01-02T11:01:46Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 25,
+   "large": false,
+   "exclusive": false
+  }
+ ],
  "uploading": [],
  "upload_trouble": null
 }
