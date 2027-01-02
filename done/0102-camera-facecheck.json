@@ -7,5 +7,6 @@
  "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-camera-face ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "71e1d13880b63d79a559b9ce2e0af9ca8c11e593"
 }
