@@ -257,6 +257,9 @@ var<workgroup> flying:array<atomic<u32>,2>;
 // that in the threads (Callaghan, Deane and Stokes 2013), up to 2.5 times more where it lies thick. GATHERS is the mean
 // share of the fresh foam that eddies gather into lace, LACE_MAX as thick as it grows, or it lies as one white sheet.
 const LACE=16, RIPE=2.5, CLEARS=.62, THREADS=2.9, GATHERS=.88, LACE_MAX=.5;
+// Seconds the fine bubbles under the surface stay: they rise by millimetres a second and the stir spreads them meanwhile.
+// Clear water wells up through them where it opens the lace too.
+const SUNK=5;
 // Seconds of foam the field lives through when a view opens. All before comes from the memory.
 const WARM=12, HISTORY=300;
 // How much fresh foam a crest leaves in the memory where it breaks, for as much as the field makes.
@@ -274,7 +277,7 @@ fn opening(p:vec2f)->f32{
 // The field fades out at its edge.
 fn rimOf(uv:vec2f)->f32{return smoothstep(0.,.02,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));}`;
 
-// The foam on the water: r fresh and thick, g the lace it turns into, b how long it has lain there.
+// The foam on the water: r fresh and thick, g the lace it turns into, b how long it has lain there, a bubbles under it.
 const FOAM=COMMON+OPENING+`
 @group(0) @binding(1) var before:texture_2d<f32>;
 @group(0) @binding(2) var<storage,read_write> landed:array<atomic<u32>>;
@@ -298,12 +301,12 @@ fn stream(p:vec2f)->f32{
   // run ahead, longer on a higher wave.
   let lean=vec2f(9.*(lattice(vec2f(p.x*.11,p.y*.13+.35*sea.time.x))-.5+.45*(lattice(p*.41+31.)-.5)),-4.*min(1.5,sea.wind.z)*(clump-.3));
   let born=max(w.y*smoothstep(.2,.9,w.y),textureSampleLevel(waves,soft,uv+lean/sea.frame.zw,0.).y);
-  // Much of the field is bare water, with no foam near enough to drift in.
+  // Much of the field is bare water, with no foam or bubbles near enough to drift in.
   let next=.9/sea.size.xy;
   let near=textureSampleLevel(before,soft,uv+next,0.)+textureSampleLevel(before,soft,uv-next,0.)
     +textureSampleLevel(before,soft,uv+next*vec2f(1.,-1.),0.)+textureSampleLevel(before,soft,uv-next*vec2f(1.,-1.),0.);
-  if(dt<.1 && born+drops<=0. && near.x+near.y<.001){
-    textureStore(after,vec2i(id.xy),vec4f(0.,0.,min(60.,.25*near.z+dt),1.));
+  if(dt<.1 && born+drops<=0. && near.x+near.y+.25*near.w<.001){
+    textureStore(after,vec2i(id.xy),vec4f(0.,0.,min(60.,.25*near.z+dt),0.));
     return;
   }
   let e=.35;
@@ -316,17 +319,23 @@ fn stream(p:vec2f)->f32{
   let gathers=.62+.62*lattice(p*.31+vec2f(.03*sea.time.x,-.22*sea.time.x));
   var lace=was.y+was.x*ripe*min(1.,gathers);
   // It thins out faster where there is little of it, and boils clear it sooner than threads. See LACE above.
-  let life=sea.lip.w*mix(1.,2.5,smoothstep(.05,.5,lace))*mix(RULE.x,RULE.y,opening(p));
+  let held=opening(p);
+  let life=sea.lip.w*mix(1.,2.5,smoothstep(.05,.5,lace))*mix(RULE.x,RULE.y,held);
   lace*=exp(-dt/life);
   // White builds within about .15 s, as long as a few centimetres of dense bubbles take to turn white, never at once.
-  let birth=born*smoothstep(-.15,.55,clump+born-.45);
+  // It is born where the roller turns, on the side that still rises. Behind the crest it only drains.
+  let birth=born*smoothstep(-.15,.55,clump+born-.45)*smoothstep(-.7,-.05,w.w);
   fresh+=max(0.,birth-fresh)*(1.-exp(-dt/.15));
   fresh=min(1.,fresh+.5*drops);
   lace=min(${LACE_MAX.toFixed(3)},lace+.6*drops);
+  // The stir spreads them over about a metre in two seconds, as far as the neighbours tell.
+  // Mixed, not added, so that a long step makes none out of nothing.
+  var sunk=mix(was.w,.25*near.w,1.-exp(-.25*min(dt,.05)/(cell.x*cell.y)))*exp(-dt/(${SUNK.toFixed(1)}*mix(.5,1.3,held)));
+  sunk+=max(0.,fresh-sunk)*(1.-exp(-dt/1.5));
   // Its clock restarts wherever white is born: where the wave or a leaning section makes it, and where the lip lands.
-  let age=select((was.z+dt),0.,max(max(w.y,birth),.5*drops)>.35);
+  let age=select((was.z+dt),0.,max(birth,.5*drops)>.35);
   let rim=rimOf(uv);
-  textureStore(after,vec2i(id.xy),vec4f(fresh,lace,min(60.,age),1.)*vec4f(vec2f(rim),1.,1.));
+  textureStore(after,vec2i(id.xy),vec4f(fresh,lace,min(60.,age),sunk)*vec4f(vec2f(rim),1.,rim));
 }`;
 
 // The field when a view opens: what the earlier waves of the hour left, from the coarse memory of the whole bay that
@@ -353,7 +362,7 @@ fn bowAt(x:f32)->f32{
   let w=(1./RULE.x-1./mix(RULE.x,RULE.y,opening(p)))/(1./RULE.x-1./RULE.y);
   let lace=min(1.,pow(max(m.g,1e-5),1.-w)*pow(max(m.b,1e-5),w));
   let rim=rimOf(uv);
-  textureStore(after,vec2i(id.xy),vec4f(m.r*rim,min(${LACE_MAX.toFixed(3)},select(lace,0.,lace<2e-4))*rim,m.a,1.));
+  textureStore(after,vec2i(id.xy),vec4f(m.r*rim,min(${LACE_MAX.toFixed(3)},select(lace,0.,lace<2e-4))*rim,m.a,max(m.r,.6*lace)*rim));
 }`;
 
 // The light of drops seen along look, with this much of the sun: half of it scattered evenly, half in one
