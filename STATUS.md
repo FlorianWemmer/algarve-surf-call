@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-02 10:57 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 10:58 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:57 | 107 GB | 78 %, 66 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:58 | 109 GB | 72 %, 67 % | working |
 
 ## Running (4)
 
 - **0102-camera-main** 4 of 4, pictures, since 10:54, mac-metal-ae13
-- **0102-sealight-try1** 31 of 69 LARGE, pictures, since 10:54, mac-metal-ae13
-- **0102-crater-curb** 31 of 31, pictures, since 10:54, mac-metal-ae13
+- **0102-sealight-try1** 69 of 69 LARGE, pictures, since 10:54, mac-metal-ae13
+- **0102-crater-curb** 31 of 31, checks, since 10:54, mac-metal-ae13
 - **0102-crater-probe** 0 of 1, pictures, since 10:57, mac-metal-ae13
 
 ## Waiting (2), in order
@@ -21,15 +21,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-wedge-throw: 66 of 71 parts
-- 0102-wedge-beliche: 0 of 8 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-wedge-beliche | 01-02 10:57 | 2 min | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-wedge-throw | 01-02 10:54 | 5 min | 15/15 ok, JOBS 6, adapter apple/metal-3, render mean 23.5 s | not yet |
+| 0102-wedge-beliche | 01-02 10:57 | 2 min | run.js rc=1 (results.json written; see logs/) | yes |
+| 0102-wedge-throw | 01-02 10:54 | 5 min | 15/15 ok, JOBS 6, adapter apple/metal-3, render mean 23.5 s | yes |
 | 0102-wedge-labs3 | 01-02 10:53 | 7 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 0102-foam-try2b | 01-02 10:51 | 5 min | 28/28 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s | yes |
 | 0102-lip-end1 | 01-02 10:51 | 4 min | 78/78 ok, JOBS 6, adapter apple/metal-3, render mean 7.0 s | yes |
