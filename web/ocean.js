@@ -4755,7 +4755,7 @@ void main(){
 #ifndef JET
   alpha=1.-(1.-clamp(fresnel,0.,1.))*(1.-alpha);
   alpha*=1.-clear;
-  if(clear>.95) discard;
+  if(follows.y>.01 && rimAt<.8){ c=vec3(onePixel/.15,clear,0.); alpha=1.; }
 #endif
 #ifdef JET
   vec2 rim=jetWater.xy*vec2(1.,2.5);
