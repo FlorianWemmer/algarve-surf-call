@@ -3921,6 +3921,9 @@ vec3 waterGlint(vec3 c,float glitter){
 void main(){
 #ifndef JET
   if(follows.x>0.) discard;
+  // At the rim of a thin triangle a pixel's middle lies beside it, and what the corners give runs out of its range there: specks on the lip's edge.
+  vec3 follows=vec3(follows.x,clamp(follows.y,0.,1.),follows.z);
+  vec4 tube=vec4(clamp(tube.xy,0.,1.),max(0.,tube.z),tube.w);
 #endif
   vec3 v = normalize(cameraPosition-world);
   float r = length(cameraPosition-world);
