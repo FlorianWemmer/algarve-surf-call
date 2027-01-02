@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T23:22:49Z",
+ "beat": "2027-01-02T23:23:23Z",
  "free_gb": 158,
- "gpu_now": 66,
- "gpu_10min": 76,
+ "gpu_now": 63,
+ "gpu_10min": 73,
  "hold": null,
  "running": [
   {
@@ -54,11 +54,11 @@
    "exclusive": false
   },
   {
-   "id": "0102-white-fan2",
-   "since": "2027-01-02T23:22:26Z",
+   "id": "0102-strip-162",
+   "since": "2027-01-02T23:22:59Z",
    "stage": "pictures",
-   "done": 6,
-   "total": 8,
+   "done": 9,
+   "total": 9,
    "large": false,
    "exclusive": false
   }
