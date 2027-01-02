@@ -1,0 +1,63 @@
+[22:59:58] 14 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-sink
+[23:00:03] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[23:00:03] start translate-now11 (translate edfa019b1847)
+[23:00:03] start translate-sink (translate 499731769506)
+[23:00:05] build 499731769506 (49973176950631bece19301b26fd3aa3352c9330): page
+[23:00:08] translate-now11: pictures go on with a guess of 29 programs, each is checked against the translation
+[23:00:08] start now11-tpage (render edfa019b1847)
+[23:00:08] start now11-alate (render edfa019b1847)
+[23:00:09] translate-sink: pictures go on with a guess of 29 programs, each is checked against the translation
+[23:00:12] start now11-ton (render edfa019b1847)
+[23:00:14] start now11-tside (render edfa019b1847)
+[23:00:19] start now11-zav (render edfa019b1847)
+[23:00:21] translate-now11: pictures go on with a guess of 70 programs, each is checked against the translation
+[23:00:21] not yet: now11-alate lacks a shader of the guess, taken again
+[23:00:21] start now11-alate (render edfa019b1847)
+[23:00:23] not yet: now11-tpage lacks a shader of the guess, taken again
+[23:00:23] start now11-tpage (render edfa019b1847)
+[23:00:30] taken now11-ton 17.6s, counts when the translation has its 50 programs
+[23:00:30] start sink-tpage (render 499731769506)
+[23:00:32] taken now11-tside 18.2s, counts when the translation has its 50 programs
+[23:00:32] start sink-alate (render 499731769506)
+[23:00:33] not yet: sink-tpage lacks a shader of the guess, taken again
+[23:00:33] start now11-carr (render edfa019b1847)
+[23:00:34] not yet: sink-alate lacks a shader of the guess, taken again
+[23:00:35] taken now11-alate 13.5s, counts when the translation has its 50 programs
+[23:00:35] taken now11-tpage 12.7s, counts when the translation has its 50 programs
+[23:00:36] taken now11-zav 16.6s, counts when the translation has its 50 programs
+[23:00:36] done translate-now11 31s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:00:36] done now11-ton 17.6s (2/14)
+[23:00:36] done now11-tside 18.2s (3/14)
+[23:00:36] done now11-alate 13.5s (4/14)
+[23:00:36] done now11-tpage 12.7s (5/14)
+[23:00:36] done now11-zav 16.6s (6/14)
+[23:00:36] edfa019b1847: 5 pictures of the guess count
+[23:00:43] taken now11-carr 10.3s, counts when the translation has its 50 programs
+[23:00:43] done now11-carr 10.3s (7/14)
+[23:00:43] edfa019b1847: 1 pictures of the guess count
+[23:00:47] translate-sink: pictures go on with a guess of 70 programs, each is checked against the translation
+[23:00:47] start sink-alate (render 499731769506)
+[23:00:47] start sink-tpage (render 499731769506)
+[23:00:47] start sink-ton (render 499731769506)
+[23:00:47] start sink-zav (render 499731769506)
+[23:00:47] start sink-tside (render 499731769506)
+[23:00:58] taken sink-ton 10.9s, counts when the translation has its 50 programs
+[23:00:58] start sink-carr (render 499731769506)
+[23:00:58] taken sink-zav 11s, counts when the translation has its 50 programs
+[23:00:58] taken sink-tside 11.1s, counts when the translation has its 50 programs
+[23:00:58] taken sink-alate 11.1s, counts when the translation has its 50 programs
+[23:00:58] taken sink-tpage 11.3s, counts when the translation has its 50 programs
+[23:00:58] done translate-sink 52.8s (8/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:00:58] done sink-ton 10.9s (9/14)
+[23:00:58] done sink-zav 11s (10/14)
+[23:00:58] done sink-tside 11.1s (11/14)
+[23:00:58] done sink-alate 11.1s (12/14)
+[23:00:58] done sink-tpage 11.3s (13/14)
+[23:00:58] 499731769506: 5 pictures of the guess count
+[23:01:04] taken sink-carr 6s, counts when the translation has its 50 programs
+[23:01:04] done sink-carr 6s (14/14)
+[23:01:04] 499731769506: 1 pictures of the guess count
+[23:01:12] metrics.js: 12 pictures in 7.03 s: /Users/flo/surf-gpu-work/out/0102-white-sink/metrics.json
+[23:01:15] sheet.js: sheets in 2.4 s
+[23:01:17] lossless.js: 24 pictures (0 as differences) 28.2 -> 9.5 MB (33.6 %), pixels checked, in 2.1 s
+[23:01:17] 14 of 14 ok in 80 s: /Users/flo/surf-gpu-work/out/0102-white-sink/results.json
