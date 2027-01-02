@@ -1,0 +1,28 @@
+{
+ "note": "Crater: do the camera hooks work on the new base",
+ "jobs": [
+  {
+   "build": "b278c841f8784a285308e662b0cf38639bd74118",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T16:00",
+   "name": "ton-at",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 0.4,
+   "out": "hook/ton-at.png"
+  },
+  {
+   "build": "b278c841f8784a285308e662b0cf38639bd74118",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T16:00",
+   "name": "ton-plain",
+   "route": "tonel?h=16&life=1&eye=side",
+   "out": "hook/ton-plain.png"
+  }
+ ]
+}
