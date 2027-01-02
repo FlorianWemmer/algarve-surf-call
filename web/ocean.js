@@ -7116,13 +7116,13 @@ function makeRider(T,scene,sea,camera,volume) {
     if (route.plans?.state!==seaState) route.plans={state:seaState,blocks:new Map()};
     const {blocks}=route.plans;
     if (!blocks.has(block)) {
-      if (blocks.size>4) blocks.clear();
-      blocks.set(block,{next:block*blockWaves,turns:new Map(),all:[]});
+      if (blocks.size>4) blocks.delete(blocks.keys().next().value);
+      blocks.set(block,{next:block*blockWaves,turns:new Map(),all:[],job:null});
     }
     return blocks.get(block);
   }
   const free=(route,own,x,d,gap)=>route.all.every(b=>b===own || (b.pupil ? Math.abs(b.x-x)>3.5 || d>4-b.z : Math.hypot(b.x-x,-b.z-d)>gap));
-  function planWave(route,plan,wave,begin,end) {
+  function* planWave(route,plan,wave,begin,end) {
     const zero=crestTime(wave), {way:ways,centre}=route, speed=sea.omega.value/sea.k.value, middle=crestAt(centre,zero,wave), luck=j=>hashed(13.7*wave+.61*centre+j);
     if (middle.height<.70 || !route.bases.length) return;
     if (middle.height<.75*sea.face.value && luck(.1)<.3) return;
@@ -7130,6 +7130,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const spots=takeoffs(front,{reach:Math.min(45,16+route.spread),ways:sides,fast:lineSpeed(middle.height,.6)}), given=[];
     if (!spots.length && middle.height<1.7 && luck(.7)<.4) spots.push(...[closeout(front,{ways:sides})].filter(Boolean));
     for (const spot of spots.slice(0,14)) {
+      yield;
       if (given.length>1 || given.some(g=>g.way===spot.way || g.peak!==spot.peak ? Math.abs(g.x-spot.x)<40 : (spot.x-g.x)*spot.way<3.5)) continue;
       const x0=centre+spot.x, hopeful=route.bases.filter(b=>!b.pupil && !!b.away===(centre!==0)).map((base,i)=>{
         const before=plan.turns.get(base)?.at(-1), d=crestAt(x0,zero+spot.time,wave).d, way=Math.hypot(base.x-x0,-base.z-d-9);
@@ -7138,6 +7139,7 @@ function makeRider(T,scene,sea,camera,volume) {
         return {base,before,way,cost:taste+way+11*hashed(5.3*wave+2.9*i)+9*Math.max(0,.55-skill)+(nerve>0 ? 40*nerve : 0)+(before?.line ? 30*softly(120-zero+before.to,0,120) : 0)};
       }).filter(c=>c.way<40 && c.cost<66).sort((a,b)=>a.cost-b.cost).slice(0,5);
       for (const {base,before} of hopeful) {
+        yield;
         const turn=turnOn(route,wave,zero,front,spot,base,speed);
         if (!turn || before && before.to>turn.from || turn.from<begin || turn.to>end || !stays(base,turn.from,turn.to) || plan.all.some(other=>meet(turn,other))) continue;
         if (!plan.turns.has(base)) plan.turns.set(base,[]);
@@ -7251,10 +7253,20 @@ function makeRider(T,scene,sea,camera,volume) {
     const near=[-.9,-.45,0,.45,.9].map(s=>whereIs(t+s)), mean=k=>near.reduce((sum,q)=>sum+q[k],0)/5, x=mean('x');
     return {way:line.way,x:p.x,z:p.z,yaw,calm:{x,z:riderZ(sea,x,mean('z'))},stands:smooth(t,.25*pop,1.1*pop)*(1-smooth(e,0,.8)),bank:leanAt(rate,lineAt(line,inside).pace)*softly(t,.5*pop,pop+.3)*(1-smooth(e,0,.8))};
   }
-  function turnAt(route,base,clock) {
+  // The plan of the block around this moment, made for all waves that matter by then. With a limit in milliseconds the
+  // work stops there and goes on with the next call.
+  function planAt(route,clock,limit=Infinity) {
     const period=tau/sea.omega.value, block=Math.floor(((clock+blockLead)/period)/blockWaves), plan=plansOf(route,block), end=(block+1)*blockWaves*period-blockLead;
-    const last=Math.min((block+1)*blockWaves-1,Math.floor((clock+34)/period));
-    while (plan.next<=last) planWave(route,plan,plan.next++,end-blockWaves*period,end);
+    const last=Math.min((block+1)*blockWaves-1,Math.floor((clock+34)/period)), stop=performance.now()+limit;
+    while (plan.job || plan.next<=last) {
+      plan.job??=planWave(route,plan,plan.next++,end-blockWaves*period,end);
+      if (plan.job.next().done) plan.job=null;
+      if (performance.now()>stop) break;
+    }
+    return plan;
+  }
+  function turnAt(route,base,clock) {
+    const plan=planAt(route,clock);
     const turn=plan.turns.get(base)?.find(t=>clock>=t.from && clock<t.to);
     return S.mode==='still' && turn?.line?.height<.75 ? null : turn;
   }
@@ -7769,6 +7781,8 @@ function makeRider(T,scene,sea,camera,volume) {
     for (const place of probes) footingOf(...place);
     for (const mesh of model.children) mesh.count=0;
     for (const [i,base] of route.bases.entries()) surfer(route,base,i);
+    // The next wave, a little in every picture, so that no picture has to wait for it.
+    if (route.limit>0) for (const peak of [route,...route.others]) planAt(peak,sea.clock.value+tau/sea.omega.value,.3);
     const far=([x,z])=>Math.hypot(camera.position.x-x,camera.position.z-riderZ(sea,x,z));
     wakesOf.sort((a,b)=>far(a)-far(b));
     sea.wakes.value.forEach((w,i)=>wakesOf[i] ? w.set(...wakesOf[i]) : w.set(0,0,0,0));
