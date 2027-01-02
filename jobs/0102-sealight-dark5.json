@@ -1,0 +1,68 @@
+{
+ "note": "What the grading's cut towards the sun costs the water",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t36"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t36",
+   "keep": true
+  },
+  {
+   "name": "arr-t149",
+   "route": "arrifana?h=11&life=1&eye=side&trial=149",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t149.png"
+  },
+  {
+   "name": "arr-t175",
+   "route": "arrifana?h=11&life=1&eye=side&trial=175",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t175.png"
+  },
+  {
+   "name": "ton-t149",
+   "route": "tonel?h=16&life=1&eye=front&trial=149",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/t149.png"
+  },
+  {
+   "name": "ton-t175",
+   "route": "tonel?h=16&life=1&eye=front&trial=175",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/t175.png"
+  },
+  {
+   "name": "bel-t0",
+   "route": "beliche?h=16&trial=0",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "bel/t0.png"
+  },
+  {
+   "name": "bel-t149",
+   "route": "beliche?h=16&trial=149",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "bel/t149.png"
+  },
+  {
+   "name": "bel-t175",
+   "route": "beliche?h=16&trial=175",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "bel/t175.png"
+  }
+ ]
+}
