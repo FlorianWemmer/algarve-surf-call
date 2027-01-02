@@ -1,0 +1,211 @@
+{
+ "note": "Lip's foot and landing white at one height: crest's chop up to the landing, white closer to the corner, strip clears the lip",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "keep": true,
+   "name": "translate-now8"
+  },
+  {
+   "type": "translate",
+   "build": "3d3bdb49b03ad9acd476c5a5afd60f06cf81eef8",
+   "keep": true,
+   "name": "translate-foot"
+  },
+  {
+   "type": "translate",
+   "build": "13b2d0c14f60b19cf0b2051b81f89d7996da5ca5",
+   "keep": true,
+   "name": "translate-foot2"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "at": 1.7,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "name": "now8-w22",
+   "out": "now8/w22.png"
+  },
+  {
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "name": "now8-amado",
+   "out": "now8/amado.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=front",
+   "at": 1.0,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "name": "now8-zfront",
+   "out": "now8/zfront.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "name": "now8-afront",
+   "out": "now8/afront.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 15,
+    "step": 100,
+    "keep": true
+   },
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "name": "now8-tside",
+   "out": "now8/tside.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "at": 1.0,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "name": "now8-z187",
+   "out": "now8/z187.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "at": 1.7,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "build": "3d3bdb49b03ad9acd476c5a5afd60f06cf81eef8",
+   "name": "foot-w22",
+   "out": "foot/w22.png"
+  },
+  {
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "3d3bdb49b03ad9acd476c5a5afd60f06cf81eef8",
+   "name": "foot-amado",
+   "out": "foot/amado.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "at": 1.7,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "build": "13b2d0c14f60b19cf0b2051b81f89d7996da5ca5",
+   "name": "foot2-w22",
+   "out": "foot2/w22.png"
+  },
+  {
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "13b2d0c14f60b19cf0b2051b81f89d7996da5ca5",
+   "name": "foot2-amado",
+   "out": "foot2/amado.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=front",
+   "at": 1.0,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "13b2d0c14f60b19cf0b2051b81f89d7996da5ca5",
+   "name": "foot2-zfront",
+   "out": "foot2/zfront.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "13b2d0c14f60b19cf0b2051b81f89d7996da5ca5",
+   "name": "foot2-afront",
+   "out": "foot2/afront.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 15,
+    "step": 100,
+    "keep": true
+   },
+   "build": "13b2d0c14f60b19cf0b2051b81f89d7996da5ca5",
+   "name": "foot2-tside",
+   "out": "foot2/tside.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "at": 1.0,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "13b2d0c14f60b19cf0b2051b81f89d7996da5ca5",
+   "name": "foot2-z187",
+   "out": "foot2/z187.png"
+  }
+ ]
+}
