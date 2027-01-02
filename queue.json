@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T20:17:53Z",
+ "updated": "2027-01-02T20:18:28Z",
  "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:17:53Z",
+   "beat": "2027-01-02T20:18:28Z",
    "free_gb": 165,
-   "gpu_now": 69,
+   "gpu_now": 17,
    "gpu_10min": 27,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-sealight-side9",
-   "since": "2027-01-02T20:17:26Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 11,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-power-wait4",
    "since": "2027-01-02T20:17:26Z",
@@ -38,7 +28,7 @@
    "id": "0102-veil-crest12",
    "since": "2027-01-02T20:17:34Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -48,7 +38,7 @@
    "id": "0102-lip-edge16",
    "since": "2027-01-02T20:17:41Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -68,6 +58,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:18:20Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 54,
+   "ok": 11,
+   "total": 11,
+   "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "e03c1aba740ee35210f4d8c4df95c6d0950cc033",
+   "id": "000-sealight-side9"
+  },
   {
    "at": "2027-01-02T20:17:04Z",
    "worker": "mac-metal-ae13",
@@ -610,20 +614,6 @@
    "here": true,
    "commit": "6503c8f796f82f00e6f8a9d79d135368e5ee07e6",
    "id": "0102-strip-127"
-  },
-  {
-   "at": "2027-01-02T19:55:39Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 67,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.9 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "62ddee06f9c9a737b28eeba4e17ae81d83242fc4",
-   "id": "0102-white-mouth19"
   }
  ]
 }
