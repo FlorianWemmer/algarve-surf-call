@@ -2717,6 +2717,8 @@ void main(){
   gl_FragColor=vec4(air(c,place,1.),min(1.,opacity*streak));
 }`;
 function whitewater(T,uniforms,{columns,rows,clumps}) {
+  // How far the heap follows the sections along the crest (0: not at all, 1: down to .35 of it where thinnest).
+  const heapSections='1.';
   const group=new T.Group();
   // The heap is a strip of columns, 15 cm apart before the eye and 80 cm at the ends. What each column
   // reads of a tile on its own, down to its finest grain, it keeps all the way down the front: noise finer
@@ -2784,6 +2786,13 @@ vec4 alongCrest(vec2 at,float rate){
           else { ends*=smoothstep(.0,.6,here); if(i==2) left=found; else right=found; }
         }
         strength*=ends;
+        // Sections along the crest: the white of a breaking wave is thicker in some stretches and thinner in others, ten
+        // to forty metres long, moving slowly along it. Even all along, the broken wave seen from above stood as one
+        // straight white strip (cinema critic, 1 Jan 2027). One rhythm s(x,t) for the heap, the lip's landing and the
+        // field's birth, in plain sines so that GLSL and WGSL agree (the same s() as the lip's landing in web/gpu/lip.js):
+        // thinner sections have a lower, thinner heap, down to .35 of it.
+        float sections=.5+.26*sin(6.2832*x/22.+.37*clock)+.16*sin(6.2832*x/9.3-.61*clock+1.7)+.08*sin(6.2832*x/37.+.23*clock+4.1);
+        strength*=mix(1.,.35+.65*smoothstep(.30,.70,sections),${heapSections});
         vec3 along=normalize(vec3(0.,q.y-p.y,max(.02,q.z-p.z)));
         normalAt=vec3(0.,along.z,-along.y);
         // Where on the froth, with its own moment in the cycle. The fragments lay it anew themselves:
