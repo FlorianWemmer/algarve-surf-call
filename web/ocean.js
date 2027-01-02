@@ -981,12 +981,13 @@ float uneven1(float x,float period,float seed,float dx){
   float i=floor(x/period), f=x/period-i, a=fract(sin(mod(i+seed,911.)*12.9898)*43758.5453), b=fract(sin(mod(i+1.+seed,911.)*12.9898)*43758.5453);
   return (2.*mix(a,b,f*f*f*(f*(6.*f-15.)+10.))-1.)*smoothstep(3.,5.,period/dx);
 }
-// How much farther the lip reaches there, and how far its edge hangs past the curve's, in H. The edge hangs in lobes, round
-// // below and pointed between them, and they grow as it falls. Gone when it lands: from then on lip and sea meet in one point of the curve.
+// How much farther the lip reaches there, and how far its edge hangs past the curve's, in H. The edge hangs in lobes of three
+// sizes, round below and pointed between them, which grow as it falls and are gone when it lands. From then on the edge lies
+// evenly deeper, or its round rim would stand out of the water like a hose.
 vec2 lipLobes(float x,float wave,float age,float H,float dx){
   float falls=smoothstep(.3,.8,age)*(1.-smoothstep(.8,1.,age));
-  return falls*vec2(.06*uneven1(x,H,17.*wave,dx)+.02*uneven1(x,.6*H,23.*wave,dx),
-    .10*(2.*abs(uneven1(x,.55*H,29.*wave,dx))-.7)+.045*(2.*abs(uneven1(x,.27*H,37.*wave,dx))-.7));
+  return vec2(0.,.08*smoothstep(.85,1.05,age))+falls*vec2(.06*uneven1(x,H,17.*wave,dx)+.02*uneven1(x,.6*H,23.*wave,dx),
+    .10*(2.*abs(uneven1(x,.55*H,29.*wave,dx))-.7)+.045*(2.*abs(uneven1(x,.27*H,37.*wave,dx))-.7)+.025*(2.*abs(uneven1(x,.16*H,41.*wave,dx))-.7));
 }
 float ease5(float a,float b,float x){ float t=clamp((x-a)/(b-a),0.,1.); return t*t*t*(t*(6.*t-15.)+10.); }
 // How much of the swept surface shows u heights ahead of the crest at rest. At its ends it is the sea itself.
@@ -1760,7 +1761,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       ivec2 at=ivec2(gl_FragCoord.xy);
       gl_FragColor=vec4(0.,3.1415927,9.,0.);
       if(texelFetch(crestColumns,ivec2(at.x,2),0).w<=0.) return;
-      float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, top=3.1415927, thick=9.;
+      float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, top=3.1415927, thick=9., into=0.;
       vec2 P=texelFetch(sweptPlaces,at,0).yx, T=normalize(texelFetch(sweptPlaces,at+ivec2(0,rows),0).yx+vec2(1.e-5,0.)), N=vec2(-T.y,T.x), last=vec2(0.);
       vec4 sunk=texelFetch(metPlaces,ivec2(at.x,2),0), end=texelFetch(metPlaces,ivec2(at.x,3),0);
       for(int i=0;i<parts;i++){
@@ -1771,11 +1772,13 @@ function waveMaps(T,renderer,uniforms,fine) {
         bool within=row<=edge ? n>sunk.z : n<sunk.x || (n>sunk.y && n<sunk.w);
         if(row<at.y && dot(b,N)>.004*D) top=min(top,max(0.,atan(b.y,b.x)));
         float den=across(-N,e), t=across(a,e)/(abs(den)<1.e-5 ? 1.e-5 : den), k=across(a,-N)/(abs(den)<1.e-5 ? 1.e-5 : den);
-        if(i>0 && !within && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D) thick=min(thick,t);
+        if(i>0 && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D && t<thick){ thick=t; into=within ? 1. : 0.; }
       }
-      // Towards the end of a tube that the lip has shut, and where the tube is hardly open, the water is as good as solid.
-      float solid=end.w*max(1.-smoothstep(0.,.7*D,distance(P-thick*N,end.yx)),1.-smoothstep(.05*D,.45*D,end.z));
-      thick=min(9.,thick+4.*D*solid);
+      // Light passes the landed curtain as long as there is air behind it. Towards the end of the tube, and where it is hardly open,
+      // the water gets solid by degrees.
+      float deep=distance(texelFetch(metPlaces,ivec2(at.x,0),0).xy,texelFetch(sweptPlaces,ivec2(at.x,edge),0).xy);
+      float solid=end.w*smoothstep(0.,.5*D,deep)*max(max(into,1.-smoothstep(0.,.5*D,distance(P-thick*N,end.yx))),1.-smoothstep(.03*D,.15*D,end.z));
+      thick=min(9.,thick+3.*D*solid*solid);
       float f=atan(N.y,N.x), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
       // Last: how far the water over this place stands out of its plane. 0 on a face that hides nothing, so that nothing starts at once.
       gl_FragColor=vec4(1.-seenOf(lo,min(hi,top),f)/max(.05,seenOf(lo,hi,f)),min(hi,top),thick,max(0.,hi-top));
@@ -1893,9 +1896,10 @@ function waveMaps(T,renderer,uniforms,fine) {
   }};
 }
 
-// Grid of the breaking wave, drawn with the sea's material and in the columns of its near grid: see the attributes of its vertex stage.
-function breaker(T,material,outline,fine) {
-  const wide=(fine ? seaGrids.fine : seaGrids.phone)[0][0], columns=wide+1, rows=sweptRows(fine), edge=Math.floor(sweptTip*rows), corners=new Float32Array(3*columns*rows), spacing=new Float32Array(2*columns*rows), index=[];
+// Grid of the breaking wave, in the columns of the sea's grid it belongs to: see the attributes of the sea's vertex stage. With other
+// columns than the sea's there would be slits between the two wherever a break ends.
+function breaker(T,wide,outline,fine) {
+  const columns=wide+1, rows=sweptRows(fine), edge=Math.floor(sweptTip*rows), corners=new Float32Array(3*columns*rows), spacing=new Float32Array(2*columns*rows), index=[];
   for (let r=0;r<rows;r++) {
     const tip=outline?.tip ?? .4, s=r<=edge ? tip*sweptAt(r/edge,sweptClose[0]) : 1-(1-tip)*sweptAt((rows-1-r)/(rows-2-edge),sweptClose[1]), at=outline?.rest ?? (x=>5*x-2), u=at(s), rate=.002/(at(Math.min(1,s+.001))-at(Math.max(0,s-.001)))*(s<.001 || s>.999 ? .5 : 1);
     for (let c=0;c<columns;c++) {
@@ -1908,10 +1912,7 @@ function breaker(T,material,outline,fine) {
   shape.setAttribute('position',new T.BufferAttribute(corners,3));
   shape.setAttribute('spacing',new T.BufferAttribute(spacing,2));
   shape.setIndex(new T.BufferAttribute(new Uint32Array(index),1));
-  const mesh=new T.Mesh(shape,material);
-  mesh.frustumCulled=false;
-  mesh.renderOrder=.45;
-  return mesh;
+  return shape;
 }
 
 // Columns: knots of the table of their places, and the share at each end that runs out to the horizon, in metres.
@@ -2000,7 +2001,7 @@ uniform highp sampler2D sweptLight;` + acrossShader + breaksShader + `
 attribute vec2 spacing;
 // Metres from the steep part of a wave at which its rows lie 1.4 times as far apart as in its middle.
 uniform float gather, rowPitch;
-// x: above 0 the sea steps aside for the breaking wave, in the breaking wave -4 less its age. y: how far this place follows it. z: label along its curve in metres.
+// x: above 0 the sea steps aside for the breaking wave, in the breaking wave -4 less its age, -2.5 or later. y: how far this place follows it. z: label along its curve in metres.
 varying vec3 follows;
 varying vec3 rest;
 varying vec3 world;
@@ -2059,11 +2060,16 @@ void main() {
   vec4 crestHere=vec4(0.), crestSlope=vec4(0.), placeHere=vec4(0.), placeSlope=vec4(0.), restHere=vec4(0.), restSlope=vec4(0.);
   Swept wave;
   vec3 base;
-  follows=vec3(-1.,0.,0.);
+  follows=vec3(-8.,0.,0.);
   if(own){
-    // Columns without a throw are not drawn: their corners lie in one point each and throw away what hangs on them.
+    // Columns without a throw are not drawn: their corners lie in one point each, at the foot of the drawn column beside them if there
+    // is one, and are so steep in follows.x that nothing shows of what hangs between the two.
     vec3 lane=laneAt(position.x);
-    if(!breaksAt(lane.x)) { follows.x=1.; gl_Position=projectionMatrix*viewMatrix*vec4(lane.x,0.,-sweptColumn(lane.x).off,1.); return; }
+    if(!breaksAt(lane.x)) {
+      float beside=laneAt(position.x-spacing.x).x;
+      if(!breaksAt(beside)) beside=laneAt(position.x+spacing.x).x;
+      follows.x=1.e5; gl_Position=projectionMatrix*viewMatrix*vec4(beside,0.,-sweptColumn(beside).off,1.); return;
+    }
     crestHere=crestAcross(0,weightAcross); crestSlope=crestAcross(0,slopeAcross);
     placeHere=placeAcross(row,weightAcross); placeSlope=placeAcross(row,slopeAcross);
     restHere=placeAcross(row+here,weightAcross); restSlope=placeAcross(row+here,slopeAcross);
@@ -2116,14 +2122,14 @@ void main() {
   }
   // The sea steps aside from the third row of the breaking wave to its third last, by where their water lies at rest: there both draw the
   // same. The breaking wave is drawn first and lies nearer, so of the two layers, both a little see-through, only one shows.
-  // Only where it is drawn in the columns to both sides too, or the sea would open beside it. Kept within 1: pixels at the rim of a
-  // triangle are worked out a little beyond it, and a steep value would throw single ones away.
+  // Only where it is drawn in the columns to both sides too, or the sea would open beside it. From row to row
+  // it stays straight down to -8, or where the sea's rows lie far apart it would end farther ahead than the wave. All the rest of the sea
+  // has -8 too: pixels at the rim of a triangle are worked out a little beyond it, and a step there would throw single ones away.
   if(!own){
     float u=incidence.x>0. ? -position.x : position.x;
-    follows.x=-1.;
     if(breaksAt(laneAt(u-spacing.x).x) && breaksAt(laneAt(u+spacing.x).x) && breaksAt(base.x)){
       float lies=base.z+crestAcross(0,weightAcross).z;
-      follows.x=clamp(min(10.*(wave.on-.05),min(lies-placeAcross(here+3,weightAcross).z,placeAcross(2*here-4,weightAcross).z-lies)/max(.1,wave.D)),-1.,1.);
+      follows.x=clamp(min(10.*(wave.on-.05),min(lies-placeAcross(here+3,weightAcross).z,placeAcross(2*here-4,weightAcross).z-lies)/max(.1,wave.D)),-8.,1.);
     }
   }
   else {
@@ -2131,7 +2137,7 @@ void main() {
     bool behind=float(row)<=floor(${sweptTip}*float(here));
     int end=behind ? 0 : here-1;
     vec2 label=placeHere.zw-placeAcross(end,weightAcross).zw;
-    follows=vec3(-4.-wave.age,on,rest.z-base.z-crestHere.z+placeAcross(end+here,weightAcross).z+wave.lean*(behind ? label.x : label.y));
+    follows=vec3(-4.-max(-2.5,wave.age),on,rest.z-base.z-crestHere.z+placeAcross(end+here,weightAcross).z+wave.lean*(behind ? label.x : label.y));
     float green=on*(1.-smoothstep(1.2,2.2,wave.age));
     crest.yz*=1.-green; frontAge*=1.-green; rolled*=1.-green;
     // Over the lip and its tube the chop is that of the crest: both sides of the sheet move together.
@@ -3621,6 +3627,8 @@ void main(){
   vec2 perturb=tilt_;
   float drawnFace=0.;
 #ifndef JET
+  // lipThin: 1 in the thin water of the lip, as thick as it is from side to side there. Its edge is round.
+  float lipH=max(.5,face*crest.w), toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/lipH));
   float drawn=smoothstep(.20,.55,abs(swellNormal.z))*(1.-smoothstep(12.,45.,r))
     *smoothstep(.3,1.2,face*crest.w);
   vec2 u=unfoldedRest, ux=unfoldedX, uy=unfoldedY;
@@ -3631,8 +3639,16 @@ void main(){
     vec2(ux.y*.11,ux.x*.31+.04*ux.y),vec2(uy.y*.11,uy.x*.31+.04*uy.y));
   vec2 fineRibs=windLayer(vec2(.55*u.x-.05*u.y-sway,.27*u.y),
     vec2(.55*ux.x-.05*ux.y,.27*ux.y),vec2(.55*uy.x-.05*uy.y,.27*uy.y));
+  // In flight the water keeps only what draws it out: threads from the crest to the tip instead of ripples.
+  perturb*=1.-.8*lipThin; drawn*=1.-lipThin;
   perturb+=.7*drawn*patchy*vec2(.06*ribs.y+.05*fineRibs.x,.045*ribs.x+.06*fineRibs.y);
   drawnFace=clamp(.6*ribs.y+.5*fineRibs.x+.3*fineRibs.y,-1.,1.)*drawn*patchy;
+  if(lipThin>0.){
+    float waver=.5*(grainAt(vec2(.4*rest.x,.5*tube.w),.5*length(pixelX))-.5);
+    vec2 lines=windLayer(vec2(.10*tube.w,.85*rest.x+waver),vec2(.10*ux.y,.85*ux.x),vec2(.10*uy.y,.85*uy.x));
+    vec2 fineLines=windLayer(vec2(.24*tube.w,2.1*rest.x-waver)+11.,vec2(.24*ux.y,2.1*ux.x),vec2(.24*uy.y,2.1*uy.x));
+    perturb+=lipThin*vec2(.045*lines.y+.035*fineLines.y,.005*lines.x+.004*fineLines.x);
+  }
 #endif
   float contactShade=0.;
 #ifdef BOARD_CONTACT
@@ -3920,8 +3936,6 @@ void main(){
   // Light that crosses the crest to the eye, in and out again, by the loss on the way to the bed: most under the crest, none at the foot.
   // The sky's is scattered on its way and has the water's own colour, the sun's comes straight and greener.
   vec3 crossed=exp(-vec3(.82,.37,.46)*2.*(2.3*max(0.,.586*H-world.y)+.18*H));
-  // Water of the lip: as thick as it is from side to side there, not as deep as it lies under the crest. Its edge is round.
-  float toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/max(.5,H)));
   float passes=wall*frontSide*across*(1.-lipThin), own=luma(inner*inner);
   inner*=sqrt(1.+.10*passes*luma(crossed*fillLight*fillLight)/max(own,1.e-5));
   inner=sqrt(inner*inner+.8*passes*lipSun*smoothstep(.05,.4,fromBehind)*(sunDir.y+.3*fromBehind)*waterPhase(toSun)*crossed*sunLight*sunLight);
@@ -3929,8 +3943,8 @@ void main(){
     // Little water scatters little light and lets through what lies behind it: the dark tube, or the sky over its roof.
     // It hangs in streaks, thicker and thinner.
     float lipPixel=max(length(dFdx(world)),length(dFdy(world)));
-    float streaks=.55*grainAt(vec2(2.6*rest.x,.5*tube.w),2.6*lipPixel)+.45*grainAt(vec2(7.5*rest.x,1.1*tube.w+9.),7.5*lipPixel)-.5;
-    float lipWay=lipDepth*clamp(1.+1.7*streaks,.5,1.7)/max(.22,abs(dot(swellNormal,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
+    float streaks=.55*grainAt(vec2(2.6*rest.x,.14*tube.w),2.6*lipPixel)+.45*grainAt(vec2(7.5*rest.x,.4*tube.w+9.),7.5*lipPixel)-.5;
+    float lipWay=lipDepth*clamp(1.+.8*streaks,.7,1.4)/max(.22,abs(dot(swellNormal,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
     vec3 lipPassed=exp(-vec3(.82,.37,.46)*(1.1+2.4*lipWay+1.2*min(toTip,1.5))), skyThrough=horizonLight(-v);
     vec3 lit=lipPassed*(.24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight);
     vec3 behind=mix(.35*inner*inner,lipPassed*skyThrough*skyThrough,roof);
@@ -4232,16 +4246,20 @@ void main(){
       c=mix(c,bubblesRGB*(.80+.2*torn.z),torn.x);
     }
   }
-  // The falling lip turns milky toward its edge, over an uneven width and in faint streaks along its fall, which wander and end.
-  // In the landed one the white of the splash takes over. Texture sizes are set by hand, so it may branch.
+  // The falling lip turns milky toward its edge, over an uneven width and in faint streaks along its fall, which wander
+  // and end. In the landed one the white of the splash takes over. Texture sizes are set by hand, so it may branch.
   float since=-follows.x-4., falls=smoothstep(.3,.95,since)*(1.-smoothstep(1.05,1.5,since)), rimAt=toTip/max(.5,H);
   if(rimAt<.8 && follows.y*falls>.01){
     float rimPixel=max(length(dFdx(world)),length(dFdy(world)));
     vec2 rim=vec2(rest.x+.16*(grainAt(vec2(2.1*rest.x,3.7*tube.w),3.7*rimPixel)-.5),tube.w);
     float lobes=.6*grainAt(vec2(1.1*rest.x,7.5+.8*tube.w),1.1*rimPixel)+.4*grainAt(vec2(4.3*rim.x,19.5+2.*tube.w),4.3*rimPixel);
     float threads=.25*grainAt(rim*vec2(9.,2.4),9.*rimPixel)+.35*grainAt(rim*vec2(23.,6.)+5.,23.*rimPixel)+.4*grainAt(rim*vec2(47.,17.)+11.,47.*rimPixel);
-    float milk=.45*exp(-rimAt/mix(.06,.20,smoothstep(.35,.7,lobes)))+.9*exp(-rimAt/mix(.006,.03,smoothstep(.4,.7,lobes)));
-    vec3 rimRGB=.95*foamLight(normalize(swellNormal+vec3(0.,1.,0.)),sunDir,directSun,foamSun(directSun,shade,1.),1.);
+    // Torn in places, whole and clear between them: stretches of a few metres, and gaps of half a metre in them.
+    float torn=smoothstep(.34,.62,.55*grainAt(vec2(.55*rest.x,71.5),.55*rimPixel)+.45*grainAt(vec2(2.1*rim.x,57.5+1.5*tube.w),2.1*rimPixel));
+    float milk=mix(.10,1.,torn)*(.5*exp(-rimAt/mix(.05,.22,smoothstep(.35,.7,lobes)))+.9*exp(-rimAt/mix(.004,.035,smoothstep(.35,.7,threads))));
+    // Single threads run down the whole lip.
+    milk+=.12*smoothstep(.55,.85,grainAt(vec2(10.*rest.x,.22*tube.w+83.),10.*rimPixel))*(1.-smoothstep(.2,.8,rimAt));
+    vec3 rimRGB=.95*foamLight(normalize(swellNormal+vec3(0.,2.5,0.)),sunDir,directSun,foamSun(directSun,shade,1.),1.);
     c=mix(c,rimRGB,foamHides(falls*milk*mix(.95,.25+1.5*smoothstep(.3,.75,threads),smoothstep(0.,.06,rimAt))));
   }
 #endif
@@ -9306,7 +9324,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
   complete(meshInCells(T,grid,40,26));
   grid.nearFirst=true;
-  Object.assign(grid,{columns,pitch:lines.pitch});
+  Object.assign(grid,{columns,pitch:lines.pitch,breaker:breaker(T,columns,outline,volume)});
   // Culling boxes have to hold all that the shader moves: columns, rows, bay, orbit, height and the mirror in onCrest().
   grid.shifted=box=>{
     const {bay,halfWidth,excursion,face,incidence}=uniforms, {min,max}=box, high=1.6*face.value+2, wide=excursion.value+4+.45*rowReach+rowMiddle*face.value;
@@ -9326,12 +9344,13 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }));
   sea.frustumCulled = false;
   const seaGrid={dense:true,
-    suit(r) { deepSea.geometry=sea.geometry=grids[seaGrid.dense && r<(sea.geometry===grids[0] ? 46 : 38) ? 0 : 1]; },
+    take(grid) { deepSea.geometry=sea.geometry=grid; lipCaster.geometry=lipMesh.geometry=grid.breaker; },
+    suit(r) { seaGrid.take(grids[seaGrid.dense && r<(sea.geometry===grids[0] ? 46 : 38) ? 0 : 1]); },
     lighten() {
       seaGrid.dense=false;
-      for (const g of grids) g.dispose();
+      for (const g of grids) { g.breaker.dispose(); g.dispose(); }
       grids[0]=null;
-      grids[1]=deepSea.geometry=sea.geometry=seaMesh(...seaGrids.slow);
+      seaGrid.take(grids[1]=seaMesh(...seaGrids.slow));
     }};
   sea.material.blending=T.CustomBlending;
   sea.material.blendSrc=T.SrcAlphaFactor;
@@ -9419,7 +9438,9 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
   Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},sweptLight:{value:null},thrownColumns:{value:null},drawnPlaces:{value:null},tracedPlaces:{value:null},metPlaces:{value:null},outlineNet:{value:outline?.net}});
   uniforms.throws={value:null};
-  const lipMesh=breaker(T,sea.material,outline,volume);
+  const lipMesh=new T.Mesh(sea.geometry.breaker,sea.material);
+  lipMesh.frustumCulled=false;
+  lipMesh.renderOrder=.45;
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
   const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});

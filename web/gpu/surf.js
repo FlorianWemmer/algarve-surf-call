@@ -108,7 +108,7 @@ fn launch(id:u32)->Drop{
         // As it falls the tip tears into fingers (those of lip.js), which come apart as it hits the water.
         let landing=1.-smoothstep(.05*H,.9*H,n.at.y-textureSampleLevel(waves,soft,uvOf(n.at.xz),0.).x);
         let finger=lattice(vec2f(lipX(f32(i%COLUMNS))/max(.45,2.2*dx)+13.,n.wave*17.3*1.3));
-        let fingers=260.*landing*(.15+.85*smoothstep(.45,.75,finger));
+        let fingers=700.*landing*(.15+.85*smoothstep(.45,.75,finger));
         let rest=tears*(7.+30.*torn*smoothstep(0.,.06,n.whole)+5.*torn);
         if(rnd()>share*dt*(fingers+rest)){return d;}
         let mix_=vec3f(rnd()-.5,rnd()-.5,rnd()-.5);
@@ -117,7 +117,7 @@ fn launch(id:u32)->Drop{
           let shred=rnd()<.35;
           d.at=edge+mix_*vec3f(dx,.06,.10);
           d.speed=n.speed*(.97+.06*rnd())+mix_*select(.5,2.2,shred);
-          d.size=select(.010+.025*rnd()*rnd(),.002+.006*rnd(),shred);
+          d.size=select(.004+.018*rnd()*rnd(),.002+.005*rnd(),shred);
           d.left=DROP_LIFE;
           return d;
         }
