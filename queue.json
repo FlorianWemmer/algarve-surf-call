@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:51:05Z",
+ "updated": "2027-01-02T12:51:43Z",
  "disk_free_gb": 175,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T12:51:05Z",
+   "beat": "2027-01-02T12:51:43Z",
    "free_gb": 175,
-   "gpu_now": 24,
-   "gpu_10min": 38,
+   "gpu_now": 48,
+   "gpu_10min": 41,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "0102-closeout-check6",
    "since": "2027-01-02T12:50:00Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-farm-crater5",
    "since": "2027-01-02T12:50:00Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 17,
    "total": 20,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-foam-through2",
    "since": "2027-01-02T12:50:00Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 10,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -103,14 +103,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-foam-edge-gate3",
-   "up": 0,
-   "parts": 8,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-closeout-above5",
-   "up": 0,
+   "up": 1,
    "parts": 39,
    "worker": "mac-metal-ae13"
   },
@@ -479,7 +473,8 @@
    "result": "78/78 ok, JOBS 5, adapter apple/metal-3, render mean 3.8 s",
    "failed": null,
    "parts": 8,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "e35030c3d4c1d2a3e51afbdf9b6740ce40f628e9",
    "id": "0102-foam-edge-gate3"
   },
   {
