@@ -10867,6 +10867,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);
       // The first wave breaks when the picture has faded in.
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
+      renderer.scope('camera');
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       animate(dt);
       const take=cinema.on ? cinema.step(dt) : null;
@@ -10874,7 +10875,6 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       tuneResolution(ms-previous,take?.shot);
       previous = ms;
       dirty = false;
-      renderer.scope('camera');
       const w = canvas.clientWidth, h = canvas.clientHeight;
       camera.aspect = w/h;
       updateImagery();
