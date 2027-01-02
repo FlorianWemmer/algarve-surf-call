@@ -3054,6 +3054,7 @@ vec4 alongCrest(vec2 at,float rate){
   for (const part of group.children) {
     // Heap and landing come after sea and lip (.45), whose depth hides what lies behind them, and before the drops. None writes depth.
     part.renderOrder=part.geometry===shell || part.geometry===landed ? 3.4 : 4;
+    if (part.geometry===shell) part.visible=false;
     part.frustumCulled=false;
   }
   return group;
