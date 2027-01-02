@@ -388,6 +388,15 @@ async function numbers() {
   await step('metrics.js',OUT,'--quiet'); await step('sheet.js',OUT);
 }
 
+// The answer of the last probe on this machine, if it found a card within the last half hour with the same Chrome and flags: it costs a
+// browser, 1 to 5 s before every run. A run that then loses a job asks again at its end, and the next one does too.
+const PROBED=path.join(CACHE,'probe.json'), now=()=>JSON.stringify([C.launchOptions(),C.args(),fs.statSync(KIT+'/chrome.js').mtimeMs]); let trusted=false;
+async function card() {
+  try { const k=JSON.parse(fs.readFileSync(PROBED,'utf8')); if (k.for===now() && Date.now()-k.at<18e5 && k.pr.software===false) { trusted=true; return k.pr; } } catch(_) {}
+  const pr=await C.probe(); try { if (pr.software===false) { fs.writeFileSync(PROBED+'.'+process.pid,JSON.stringify({for:now(),at:Date.now(),pr})); fs.renameSync(PROBED+'.'+process.pid,PROBED); } } catch(_) {} return pr;
+}
+const NO_CARD='GPU=1, but WebGPU has no hardware adapter here (see --probe; GPU_ARGS, CHROME). ALLOW_SOFTWARE=1 runs anyway.';
+
 // ---------- results ----------
 const results={kit:'research/lab/render',started:new Date(t0).toISOString(),finished:null,
   machine:{platform:process.platform,arch:process.arch,os:os.release(),cpus:os.cpus().length,cpu:os.cpus()[0]?.model,memory_gb:Math.round(os.totalmem()/2**30),node:process.version,gpus:C.gpuCount()},
@@ -429,9 +438,9 @@ async function main() {
   say(`${jobs.length} job(s), ${builds.size} build(s), ${JOBS} at once, ${C.MODE}${DRY ? ', DRY: builds and servers only' : ''}; results in ${OUT}`);
   // With GPU=1, make sure Chrome finds the card before a picture that would take minutes on the software fallback.
   if (C.GPU && !DRY && jobs.some(j=>j.type==='render' || j.type==='lab')) {
-    const pr=await C.probe(); results.settings.probe={chrome:pr.chrome,adapter:pr.adapter||null,software:pr.software};
+    const pr=await card(); results.settings.probe={chrome:pr.chrome,adapter:pr.adapter||null,software:pr.software};
     say('adapter:',JSON.stringify(pr.adapter||null));
-    if (pr.software!==false && !env.ALLOW_SOFTWARE) { save(); say('GPU=1, but WebGPU has no hardware adapter here (see --probe; GPU_ARGS, CHROME). ALLOW_SOFTWARE=1 runs anyway.'); process.exit(2); }
+    if (pr.software!==false && !env.ALLOW_SOFTWARE) { save(); say(NO_CARD); process.exit(2); }
   }
   save();
   // Translations go beside the pictures and take no slot of theirs. Pictures run in JOBS lanes; a lane keeps its browser
@@ -508,6 +517,7 @@ async function main() {
   for (const s of builds.values()) s.server?.close();
   const swept=DRY ? [] : C.sweep(CACHE); if (swept.length) say(`cleaned: ${swept.length} old profiles and warm caches`);
   const bad=results.jobs.filter(r=>!r.ok);
+  if (trusted && (bad.length || results.jobs.some(r=>r.scene?.software===true))) { fs.rmSync(PROBED,{force:true}); const pr=await C.probe(); if (pr.software!==false && !env.ALLOW_SOFTWARE) { say(NO_CARD); process.exit(2); } }
   say(`${results.jobs.length-bad.length} of ${results.jobs.length} ok in ${((Date.now()-t0)/1000).toFixed(0)} s: ${path.join(OUT,'results.json')}`);
   process.exit(bad.length ? 1 : 0);
 }
