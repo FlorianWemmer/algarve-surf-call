@@ -112,6 +112,7 @@ H = height crest to trough, h = depth, c = crest speed [realism_targets, sea_pre
 ## 5. Licences and data sources
 
 **Credit due, and missing or incomplete in the top-level `README.md` and `data/geo/LICENSE.md`**
+- `web/land/gravel-diff.jpg` and `gravel-nor_gl.jpg` use the 1K diffuse and OpenGL normal maps of [Sandy Gravel](https://polyhaven.com/a/sandy_gravel) from Poly Haven (CC0). [Luz street photographs](https://marealgarve.com/en/blog/praia-da-luz-guide/) informed paving scale, wall finishes and trim. Individual paving types and building details are inferred.
 - `web/land/cliff-side.jpg` and `cliff-normal.jpg` use the 1K diffuse and OpenGL normal maps of [Cliff Side](https://polyhaven.com/a/cliff_side) by Dario Barresi, James Ray Cock and Jenelle van Heerden, Poly Haven (CC0). The scan provides surface detail, with geological colours and orientation selected per beach.
 - `web/land/*.webp`: [Ortofotos 2025](https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d). Fonte: Direção-Geral do Território (DGT), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped, resampled, masked, compressed and shaded.
 - `web/terrain.png`: [Mapzen terrain tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), produced using Copernicus data and information funded by the European Union (EU-DEM layers); land also from the 2011 LiDAR credited in `LICENSE.md`.

@@ -5797,7 +5797,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
 // Sun in each aerial photo: azimuth, elevation in degrees, share of sky light. Used to remove its shading.
 const photoSun={"arrifana":[220,35,1.3],"arrifana-point":[210,35,2.0],"vale-figueira":[230,35,1.3],"carrapateira-left":[150,35,2.0],"amado":[120,50,1.3],"cordoama":[100,70,1.3],"ponta-ruiva":[100,55,2.0],"telheiro":[170,60,0.6],"beliche":[230,40,0.6],"tonel":[220,55,0.15],"mareta":[220,55,0.15],"martinhal":[190,40,0.15],"barranco":[200,35,2.0],"ingrina":[200,35,0.9],"zavial-point":[190,35,0.9],"zavial-beach":[190,35,0.9],"salema":[210,45,0.25],"cabanas-velhas":[210,35,0.25],"burgau":[210,35,0.9],"luz-beach":[200,40,0.15],"porto-de-mos":[200,35,0.25],"vau":[230,35,0.25],"praia-da-rocha":[240,50,0.15]};
 // The land of a beach. Seen from the sand x runs right and -z out to sea. The map pin lies at z=-29.
-function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,clock,omega,k,face,incidence,rockTile,rockSlope,cliffScan,cliffNormal,scanReady,foamTile,
+function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,clock,omega,k,face,incidence,rockTile,rockSlope,cliffScan,cliffNormal,scanReady,soilScan,soilNormal,soilReady,foamTile,
                                           slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror},fine=false) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
@@ -5964,7 +5964,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   const [flownAzimuth,flownAltitude,flownSky]=photoSun[spot.id] ?? [0,90,0], turn=flownAzimuth*Math.PI/180-bearing, rise=flownAltitude*Math.PI/180;
   const flown=new T.Vector4(Math.sin(turn)*Math.cos(rise),Math.sin(rise),-Math.cos(turn)*Math.cos(rise),flownSky);
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    uniforms:{grain:{value:grain},rockTile,rockSlope,cliffScan,cliffNormal,scanReady,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
+    uniforms:{grain:{value:grain},rockTile,rockSlope,cliffScan,cliffNormal,scanReady,soilScan,soilNormal,soilReady,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},photoSun:{value:flown},
       figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
       slate:{value:slate},
@@ -5989,8 +5989,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
       uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
       uniform sampler2D ortho, rockTile, rockSlope, slopeTile, shoreMirror;
-      uniform sampler2D cliffScan, cliffNormal, roots;
-      uniform float scanReady;
+      uniform sampler2D cliffScan, cliffNormal, roots, soilScan, soilNormal;
+      uniform float scanReady, soilReady;
       uniform mat4 shoreMatrix;
       uniform float omega,k,face,shoreWeight;
       vec3 beds(vec2 wall,float dip,float fineness){
@@ -6285,6 +6285,23 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           vec3 bump=mix(vec3(nb,0.),vec3(0.,na.y,na.x),wx);
           n=normalize(n+exposure*1.35*(bump-dot(n,bump)*n));
         }
+        // Preserve survey colours at distance. Two rotated footprints break
+        // up the repeated stones, with matching normals in world space.
+        float nearby=1.-smoothstep(48.,146.,eyeRange);
+        float loose=soilReady*nearby*(1.-stone)*smoothstep(.62,.88,up)*smoothstep(1.45,3.5,bed.y);
+        vec3 gritColour=vec3(.67,.60,.51);
+        if(loose>.001){
+          mat2 rotate=mat2(.8,.6,-.6,.8);
+          vec2 u=bed.xz/3.7, v=rotate*bed.xz/6.1+.31;
+          float grainMix=smoothstep(.30,.68,.71*ledge.g+.29*chips.b);
+          vec3 coarse=textureGrad(soilScan,v,rotate*dx.xz/6.1,rotate*dy.xz/6.1).rgb;
+          vec3 fineDust=textureGrad(soilScan,u,dx.xz/3.7,dy.xz/3.7).rgb;
+          gritColour=clamp(vec3(.68,.605,.495)+2.65*(mix(fineDust,coarse,grainMix)-vec3(.715,.66,.60)),.16,.94);
+          vec2 a=textureGrad(soilNormal,u,dx.xz/3.7,dy.xz/3.7).xy;
+          vec2 b=textureGrad(soilNormal,v,rotate*dx.xz/6.1,rotate*dy.xz/6.1).xy;
+          vec2 bump=mix(2.*a-1.,(2.*b-1.)*rotate,grainMix);
+          n=normalize(n+loose*(1.-.72*sand)*vec3(bump.x,0.,bump.y));
+        }
         float square=dot(n,sunDir), open=visibilityAt(point,flatN);
         float direct=directSun*open*mix(max(0.,square),.5*(square+sqrt(square*square+.0256)),earth);
         vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
@@ -6382,16 +6399,16 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           colour=mix(vec3(.42,.40,.38),cover,.78*photo)*(.74+.27*chips.g+.23*grit.r)*(1.-.46*wet);
         }
         colour*=mix(1.,mix(mix(.62,.50,schist),1.14,crag.y)*mix(mix(.84,.74,schist),mix(1.13,1.24,schist),smoothstep(.30,.66,crag.z))*mix(mix(.88,.52,schist),1.05,smoothstep(.10,.60,crag.w)),walled*(1.-.35*plants));
-        // At walking distance replace projected shadows and gravel-sized
-        // aerial pixels with dry soil. Retain the mapped paving and vegetation.
-        float drySoil=landPhoto*close*(1.-sand)*smoothstep(2.7,5.,bed.y)*smoothstep(.68,.87,up);
-        #ifdef LOCAL_ROADS
-          drySoil*=1.-lot.a;
-        #endif
+        // Use the image to classify soil and ground cover even inside a
+        // town crop. Actual pavement and wall footprints are drawn below.
+        float drySoil=landPhoto*close*(1.-sand)*smoothstep(2.,3.7,bed.y)*smoothstep(.68,.87,up);
         float gravel=.56*chips.g+.28*grit.r+.16*twig.b;
         vec3 path=mix(vec3(.34,.29,.21),vec3(.74,.665,.54),smoothstep(.22,.72,gravel));
         vec3 moss=mix(vec3(.185,.205,.118),vec3(.40,.38,.235),smoothstep(.22,.76,gravel));
-        colour=mix(colour,mix(path,moss,leafy),drySoil*(.47+.24*leafy));
+        float herbs=leafy*smoothstep(.23,.72,.54*canopy+.46*chips.b);
+        vec3 dust=mix(path,gritColour*(.63+.64*gravel),loose);
+        colour=mix(colour,mix(dust,moss*(.58+.79*gritColour),herbs),drySoil*mix(.48,.94,loose));
+        colour*=1.+sand*loose*.48*(gritColour-vec3(.68,.605,.495));
         colour=mix(colour,mineral,.89*exposure);
         float levelness=smoothstep(.45,.9,up);
         colour*=1.-.16*schist*(1.-sand)*levelness;
@@ -6479,9 +6496,28 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           float yard=mask.b*(1.-stone)*(1.-sand)*smoothstep(2.,4.,bed.y);
           vec3 cleared=mix(vec3(.55,.50,.43),vec3(.66,.64,.60),smoothstep(.45,.75,chips.g))*(.86+.28*grit.r);
           cleared=mix(cleared,vec3(.24,.27,.16)*(.8+.4*grit.g),smoothstep(.62,.80,chips.r)*(1.-smoothstep(.55,.8,mask.b)));
+          // Small limestone blocks near the walls. Vary course offsets,
+          // weathering and joint width. Fade individual joints below a pixel.
+          vec2 paving=mat2(.96,.28,-.28,.96)*bed.xz*vec2(5.2,6.8);
+          float pixel=max(length(dx.xz),length(dy.xz))*6.8;
+          float stones=nearby*smoothstep(.37,.67,yard)*smoothstep(.87,.99,up);
+          if(stones>.002){
+            paving.x+=.47*mod(floor(paving.y),2.);
+            vec2 block=floor(paving), q=fract(paving)-.5;
+            float tone=fract(sin(dot(block,vec2(17.83,71.21)))*2314.19);
+            vec2 edge=abs(q)+.026*(gritColour.rg-.5);
+            float inset=.5-max(edge.x,edge.y)-.13*min(edge.x,edge.y);
+            float aa=max(.009,.52*pixel);
+            float lip=smoothstep(.015-aa,.015+aa,inset);
+            vec3 tile=mix(vec3(.61,.565,.49),vec3(.85,.81,.72),tone);
+            tile*=.62+.58*gritColour;
+            vec3 pavingColour=mix(vec3(.265,.24,.19),tile,lip);
+            cleared=mix(cleared,mix(pavingColour,vec3(.65,.61,.53),smoothstep(.28,1.,pixel)),stones);
+          }
+          cleared*=mix(vec3(1.),.43+.93*gritColour,loose*(1.-stones));
           cleared*=daylight((vec3(.52,.56,.62)+.20*up)*sceneTint[6],vec3(.76,.65,.52),direct,n.y,.22,dot(n,sunDir));
           colour=mix(colour,cleared,.80*smoothstep(.08,.40,yard));
-          colour*=1.-.30*smoothstep(.50,.95,yard);
+          colour*=1.-.22*smoothstep(.50,.95,yard);
           colour=mix(colour,vec3(.43,.41,.39)*(.74+.37*direct+.13*grit.g),
                      mask.r*(1.-.62*blend)*(1.-stone)*smoothstep(1.,3.,bed.y)*(1.-smoothstep(725.,790.,extent)));
           colour*=1.-.44*mask.g;
@@ -9558,7 +9594,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const localTint=hourLight(T,40,true,1);
   const mapTint=hourLight(T,40,true,1);
   const edgeProfile=profileTexture(1);
-  const uniforms = {...waveUniforms(T),cliffScan:{value:null},cliffNormal:{value:null},scanReady:{value:0},slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},heapTile:{value:tiles.heap},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rockMap()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {...waveUniforms(T),cliffScan:{value:null},cliffNormal:{value:null},scanReady:{value:0},soilScan:{value:null},soilNormal:{value:null},soilReady:{value:0},slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},heapTile:{value:tiles.heap},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rockMap()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
                     excursion:{value:0},alongshore:{value:0}};
   uniforms.lateral={value:0};
@@ -10429,14 +10465,15 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }
   const born=performance.now();
   let open=false, compiled=null, opens=0;
-  // Keep the procedural material until both maps are available. One pair serves the whole coast.
-  for(const [name,file] of [['cliffScan','cliff-side'],['cliffNormal','cliff-normal']]) {
+  // Switch each surface independently when both its maps arrive.
+  for(const [name,file] of [['cliffScan','cliff-side'],['cliffNormal','cliff-normal'],['soilScan','gravel-diff'],['soilNormal','gravel-nor_gl']]) {
     load('land/'+file+'.jpg',map=>{
       map.wrapS=map.wrapT=T.RepeatWrapping;
       map.anisotropy=volume ? 8 : 2;
       arrive(()=>{
         uniforms[name].value=map;
         if(uniforms.cliffScan.value && uniforms.cliffNormal.value) uniforms.scanReady.value=1;
+        if(uniforms.soilScan.value && uniforms.soilNormal.value) uniforms.soilReady.value=1;
       },map);
     });
   }

@@ -1001,11 +1001,17 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
     let last=-1;
     for (const {x,z,s,c,t,y,free,edge,steep,ok} of rows) {
       if (!ok) { last=-1; continue; }
+      // Turn the inner shoulder into a raised kerb only where there is room
+      // for a pavement. Drop it at junctions, driveways and the beach access.
+      const lift=town && half>=2.25 ? Math.max(0,Math.min(1,(edge-.75)/.35,(free-4.5)/3)) : 0;
       const from=xyz.length/3, foot=side=>{
         const u=side*(half+edge+steep*(.55*size+.3)), drop=Math.min(3,Math.max(0,y-height(x+u*c,z-u*t))), out=u+side*(.05+(1-steep)*(.2+.8*drop));
-        return [[out,Math.max(y-4,Math.min(y,height(x+out*c,z-out*t)))-.25],[u,y+.05-.04*steep]];
+        const rise=lift && !open.some(p=>(p.x-x-u*c)**2+(p.z-z+u*t)**2<(p.room+1.25)**2) ? .11*lift : 0;
+        const inner=town ? .035 : edge;
+        return [[out,Math.max(y-4,Math.min(y,height(x+out*c,z-out*t)))-.25],[u,y+.05-.04*steep+rise],
+          [side*(half+inner),y+.05+rise],[side*half,y+.05]];
       };
-      for (const [u,h] of [...foot(-1),[-half-edge,y+.05],[-half,y+.05],[0,y+.07],[half,y+.05],[half+edge,y+.05],...foot(1).reverse()]) { xyz.push(x+u*c,h,z-u*t); road.push(u,s,half,free); verge.push(edge); }
+      for (const [u,h] of [...foot(-1),[0,y+.07],...foot(1).reverse()]) { xyz.push(x+u*c,h,z-u*t); road.push(u,s,half,free); verge.push(edge); }
       if (last>=0) for (let j=0;j<8;j++) {
         const two=[last+j,from+j,last+j+1,last+j+1,from+j,from+j+1];
         faces.push(...two);
@@ -1046,12 +1052,17 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         vec3 n=normalize(axis);
         if (n.y<0.) n=-n;
         // grain: metres in a pixel for the noise. On the steep foot of the road lane.x hardly changes.
-        float soft=max(.02,fwidth(lane.x)), grain=max(soft,min(length(dFdx(point)),length(dFdy(point)))), close=1.-smoothstep(.012,.05,grain), mid=1.-smoothstep(.05,.22,grain);
-        float ragged=(speck(point.xz*1.7)-.5)*.34*(1.-smoothstep(.15,.5,grain))+(speck(point.xz*6.3)-.5)*.14*mid, kerb=${town ? 'smoothstep(.75,1.1,rim)*step(4.5,lane.w)' : '0.'};
+        float soft=max(.002,fwidth(lane.x)), grain=max(soft,min(length(dFdx(point)),length(dFdy(point)))), close=1.-smoothstep(.012,.05,grain), mid=1.-smoothstep(.05,.22,grain);
+        float ragged=(speck(point.xz*1.7)-.5)*.34*(1.-smoothstep(.15,.5,grain))+(speck(point.xz*6.3)-.5)*.14*mid, kerb=${town ? 'smoothstep(.75,1.1,rim)*smoothstep(4.5,7.5,lane.w)*step(2.25,lane.z)' : '0.'};
         float off=abs(lane.x)-lane.z+ragged*(1.-kerb)*step(.01,rim);
+        vec3 face=normalize(cross(dFdx(point),dFdy(point)));
+        n=mix(n,face.y<0. ? -face : face,kerb*(1.-smoothstep(.04,.16,abs(off))));
         vec3 worn=texture2D(foamTile,point.xz*.017).rgb;
         vec3 grit=mix(vec3(.5),vec3(speck(point.xz*9.),speck(point.xz*47.),speck(point.zx*21.)),vec3(mid,close,mid));
         vec3 paint=mix(vec3(.25,.247,.245),vec3(.36,.35,.335),worn.b)*(.80+.24*grit.g+.14*grit.r);
+        // Pale broken aggregate in the binder. Fade before individual chips become subpixel.
+        float chip=smoothstep(.61,.85,grit.g)*close;
+        paint+=vec3(.13,.12,.10)*chip;
         vec2 cell=vec2(floor(lane.y/11.),step(0.,lane.x)), inside=vec2(fract(lane.y/11.)*11.-5.5,abs(lane.x)-.5*lane.z);
         float chance=fract(sin(cell.x*91.7+cell.y*37.3+floor(lane.z*9.))*4375.5);
         vec2 border=abs(inside)-vec2(1.+3.4*fract(chance*7.),.35+.7*fract(chance*13.)*.5*lane.z);
@@ -1061,20 +1072,64 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         float crack=abs(speck(point.xz*.38+.35*vec2(speck(point.xz*2.3),speck(point.zx*2.3+7.)))-.5);
         paint*=1.-.30*mid*(1.-smoothstep(.003,.008+.35*soft,crack))*smoothstep(.45,.7,worn.g);
         // Wheels polish two tracks on each side.
-        paint*=1.-.10*(1.-smoothstep(.15,.45,abs(abs(abs(lane.x)-.5*lane.z)-.72)));
+        float track=(1.-smoothstep(.13,.46,abs(abs(abs(lane.x)-.5*lane.z)-.72+.12*(worn.r-.5))))*smoothstep(4.,9.,lane.w);
+        paint*=1.-(.06+.10*worn.g)*track;
         float plain=smoothstep(5.,8.,lane.w), fade=1.-smoothstep(.10,.45,soft);
         float dash=smoothstep(0.,.1,fract(lane.y/7.5))*(1.-smoothstep(.42,.46,fract(lane.y/7.5)));
         float lines=(1.-smoothstep(.055,.055+soft,abs(lane.x)))*dash*step(2.7,lane.z)+(1.-smoothstep(.05,.05+soft,abs(abs(lane.x)-lane.z+.22)))*step(2.95,lane.z);
-        paint=mix(paint,vec3(.80,.79,.75),clamp(lines,0.,1.)*plain*fade*(.55+.45*grit.b));
+        float flake=1.-smoothstep(.56,.77,.5*grit.b+.25*grit.g+.25*worn.r);
+        paint=mix(paint,vec3(.80,.79,.75),clamp(lines,0.,1.)*plain*fade*(.55+.45*grit.b)*flake);
+        // Surface tags are absent. Approximate the diagonal granite paving of
+        // the old beachfront lanes by road width and distance from the beach.
+        float setts=${town ? 'step(2.25,lane.z)*step(lane.z,2.51)*(1.-smoothstep(240.,390.,length(point.xz)))' : '0.'};
+        vec2 laneDx=dFdx(lane.xy), laneDy=dFdy(lane.xy);
+        vec3 worldDx=dFdx(point), worldDy=dFdy(point);
+        if(setts>0.){
+          vec2 grid=vec2(lane.x+lane.y,lane.x-lane.y)*4.6+.29*(grit.rb-.5);
+          grid.x+=.5*mod(floor(grid.y),2.)+.27*fract(sin(floor(grid.y)*13.7)*419.);
+          vec2 bevel=fract(grid)-.5;
+          float gap=smoothstep(.38,.5,max(abs(bevel.x),abs(bevel.y))+.19*abs(bevel.x*bevel.y));
+          float tone=fract(sin(dot(floor(grid),vec2(48.3,17.9)))*4375.5);
+          float detail=1.-smoothstep(.025,.085,grain);
+          vec3 cobble=vec3(.63,.615,.565)*(.85+.25*worn.g+.12*grit.g);
+          cobble*=1.+detail*(.31*(tone-.5)-.54*gap+.16*(grit.g-.5));
+          // Chamfer the cut edges at the joint in the two diagonal directions of the lane.
+          vec2 slope=bevel*smoothstep(vec2(.25),vec2(.47),abs(bevel));
+          vec2 tilt=vec2(slope.x+slope.y,slope.x-slope.y);
+          // Invert the projected lane basis so grazing views keep the same bevel direction.
+          float det=laneDx.x*laneDy.y-laneDx.y*laneDy.x;
+          vec3 lip=sign(det)*((tilt.x*laneDy.y-tilt.y*laneDy.x)*worldDx
+                             +(tilt.y*laneDx.x-tilt.x*laneDx.y)*worldDy);
+          n=normalize(n+.46*detail*setts*(1.-smoothstep(-soft,soft,off))*lip/max(.00001,length(lip)));
+          paint=mix(paint,cobble,setts*(1.-smoothstep(-soft,soft,off)));
+          track*=1.-setts;
+        }
         vec3 dust=mix(vec3(.42,.38,.31),vec3(.52,.47,.38),worn.g)*(.85+.25*grit.g);
         dust=mix(dust,vec3(.27,.29,.15)*(.7+.6*grit.r),mix(.13,smoothstep(.56,.74,speck(point.xz*.9)*.7+.3*grit.b),1.-smoothstep(.12,.45,grain))*smoothstep(.12,.5,off));
-        vec3 side=mix(dust,vec3(.56,.54,.50)*(.93+.14*worn.g)*(1.-.10*step(.94,fract(lane.y*.8))*(1.-smoothstep(.1,.5,fwidth(lane.y)))),kerb);
+        // Calçada: staggered limestone setts with uneven joints and a dark basalt border.
+        vec2 paver=vec2(off,lane.y)*10.+.23*(grit.rb-.5);
+        paver.y+=.5*mod(floor(paver.x),2.);
+        vec2 joint=abs(fract(paver)-.5);
+        float seam=smoothstep(.405,.49,max(joint.x,joint.y));
+        float stone=fract(sin(dot(floor(paver),vec2(37.9,79.3)))*4375.5);
+        vec3 lime=vec3(.66,.625,.55)*(.88+.24*worn.g);
+        lime*=1.+close*(.28*(stone-.5)-.39*seam+.14*(grit.g-.5));
+        lime*=1.-.63*(1.-smoothstep(.046,.046+soft,abs(off-.35)))*min(1.,.10/soft);
+        vec3 side=mix(dust,lime,kerb);
         paint=mix(paint,dust,.55*(1.-kerb)*smoothstep(-.75,.05,off+.5*(grit.r-.5)));
         paint=mix(paint,side,smoothstep(-soft,soft,off)*step(${town ? '4.5' : '0.'},lane.w));
         paint=mix(paint,dust*.9,smoothstep(-soft,soft,off-rim));
-        paint=mix(paint,vec3(.68,.665,.63),(1.-smoothstep(.07,.07+soft,abs(off-.07)))*min(1.,.14/soft)*kerb);
+        float block=1.-smoothstep(.005,.005+max(.003,fwidth(lane.y)),abs(fract(lane.y)-.5));
+        vec3 granite=vec3(.68,.665,.63)*(.89+.22*grit.b-.36*block*mid);
+        paint=mix(paint,granite,(1.-smoothstep(.083,.083+soft,abs(off-.083)))*min(1.,.166/soft)*kerb);
+        paint*=1.-.35*kerb*mid*(1.-smoothstep(.015,.095,abs(off+.012)));
+        vec3 ripple=vec3(grit.g-.5,0.,grit.b-.5);
+        n=normalize(n+.27*close*ripple);
         float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n);
         paint*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6],vec3(.76,.65,.52),sun,n.y,.20,dot(n,sunDir));
+        vec3 eye=normalize(cameraPosition-point);
+        float polish=track*pow(max(0.,dot(reflect(-eye,n),sunDir)),24.);
+        paint+=sceneTint[5]*.095*sun*polish;
         if (cameraPosition.y<0.) discard;
         gl_FragColor=vec4(air(paint,point,1.),1.);
       }`)}));
