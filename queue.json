@@ -1,99 +1,65 @@
 {
- "updated": "2027-01-02T12:07:28Z",
+ "updated": "2027-01-02T12:08:07Z",
  "disk_free_gb": 195,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:07:28Z",
+   "beat": "2027-01-02T12:08:07Z",
    "free_gb": 195,
-   "gpu_now": 48,
-   "gpu_10min": 50,
+   "gpu_now": 77,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-back",
-   "since": "2027-01-02T12:03:36Z",
-   "stage": "checks",
-   "done": 20,
-   "total": 20,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-columns",
-   "since": "2027-01-02T12:06:42Z",
-   "stage": "pictures",
-   "done": 1,
-   "total": 2,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-torn2",
-   "since": "2027-01-02T12:06:45Z",
-   "stage": "pictures",
-   "done": 23,
-   "total": 23,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-lip-slab-check",
    "since": "2027-01-02T12:06:45Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "commit",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "0102-lip-slab-gate",
-   "kind": "pictures",
-   "total": 84,
-   "pictures": 84,
+   "since": "2027-01-02T12:07:41Z",
+   "stage": "pictures",
+   "done": 25,
+   "total": 85,
    "large": true,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-sealight-t9",
-   "kind": "pictures",
+   "since": "2027-01-02T12:07:41Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 28,
-   "pictures": 24,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-sealight-through-gate2",
-   "kind": "pictures",
+   "since": "2027-01-02T12:07:59Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 61,
-   "pictures": 60,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [
   {
    "id": "0102-camera-try8",
-   "up": 0,
+   "up": 20,
    "parts": 73,
    "worker": "mac-metal-ae13"
   },
@@ -108,9 +74,63 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-torn2",
+   "up": 0,
+   "parts": 2,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-columns",
+   "up": 0,
+   "parts": 2,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-back",
+   "up": 0,
+   "parts": 21,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T12:07:52Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 255,
+   "ok": 20,
+   "total": 20,
+   "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s; check: gpu/0102-crater-back ok, gpu/0102-crater-closeface ok",
+   "failed": null,
+   "parts": 21,
+   "uploaded": false,
+   "id": "0102-crater-back"
+  },
+  {
+   "at": "2027-01-02T12:07:39Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 56,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 14.4 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "0102-crater-columns"
+  },
+  {
+   "at": "2027-01-02T12:07:37Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 52,
+   "ok": 23,
+   "total": 23,
+   "result": "23/23 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "0102-foam-torn2"
+  },
   {
    "at": "2027-01-02T12:06:44Z",
    "worker": "mac-metal-ae13",
@@ -588,45 +608,6 @@
    "uploaded": true,
    "commit": "f0d6319c4d4c8bd5724e1564fae0d03a0d8c6974",
    "id": "0102-lip-slab4"
-  },
-  {
-   "at": "2027-01-02T11:36:38Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 151,
-   "ok": 73,
-   "total": 73,
-   "result": "73/73 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "a9b113b9e9f0f17f94533dc8ea4322f4c56f1940",
-   "id": "0102-foam-edge-gate"
-  },
-  {
-   "at": "2027-01-02T11:36:17Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 128,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s",
-   "failed": null,
-   "parts": 35,
-   "uploaded": true,
-   "commit": "ef3f62e68c16fc5a827214e40dd33344c3c5a367",
-   "id": "0102-closeout-above"
-  },
-  {
-   "at": "2027-01-02T11:36:17Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 130,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-foam-edge ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "bcad0851af1be7b9e410a95a6953eecb29129567",
-   "id": "0102-foam-edge-check"
   }
  ]
 }
