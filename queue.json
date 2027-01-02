@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:00:44Z",
- "disk_free_gb": 173,
+ "updated": "2027-01-02T13:01:20Z",
+ "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:00:44Z",
-   "free_gb": 173,
-   "gpu_now": 32,
-   "gpu_10min": 43,
+   "beat": "2027-01-02T13:01:20Z",
+   "free_gb": 172,
+   "gpu_now": 9,
+   "gpu_10min": 42,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-strip-first",
    "since": "2027-01-02T13:00:07Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-one-sheet-cut2",
    "since": "2027-01-02T13:00:08Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 5,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-veil-t1",
    "since": "2027-01-02T13:00:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -47,15 +47,26 @@
   {
    "id": "0102-foam-through-check",
    "since": "2027-01-02T13:00:38Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
+  {
+   "id": "0102-foam-lumps1",
+   "kind": "pictures",
+   "total": 21,
+   "pictures": 20,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-foam-through-film",
    "kind": "pictures",
