@@ -1,50 +1,19 @@
 {
- "updated": "2027-01-02T19:34:25Z",
- "disk_free_gb": 168,
+ "updated": "2027-01-02T19:34:46Z",
+ "disk_free_gb": 170,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:34:25Z",
-   "free_gb": 168,
+   "beat": "2027-01-02T19:34:46Z",
+   "free_gb": 170,
    "gpu_now": 0,
-   "gpu_10min": 33,
-   "hold": "PAUSE: farm.py stop at 2027-01-02T19:31:51Z"
+   "gpu_10min": 32,
+   "hold": "stopped"
   }
  ],
- "running": [
-  {
-   "id": "0102-smooth-rim6",
-   "since": "2027-01-02T19:31:19Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 10,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-sweep1",
-   "since": "2027-01-02T19:31:19Z",
-   "stage": "pictures",
-   "done": 39,
-   "total": 41,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-camera-pass1",
-   "since": "2027-01-02T19:31:19Z",
-   "stage": "pictures",
-   "done": 77,
-   "total": 77,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [
   {
    "id": "000-0102-strip-124",
@@ -55,6 +24,17 @@
    "exclusive": false,
    "needs": [
     "metal"
+   ]
+  },
+  {
+   "id": "0102-camera-facecheck",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
    ]
   },
   {
@@ -80,17 +60,6 @@
    ]
   },
   {
-   "id": "0102-camera-facecheck",
-   "kind": "check",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
-  {
    "id": "0102-camera-time4",
    "kind": "pictures",
    "total": 3,
@@ -104,6 +73,48 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:34:43Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 204,
+   "ok": 77,
+   "total": 77,
+   "result": "77/77 ok, JOBS 5, adapter apple/metal-3, render mean 6.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "fee49f3e83be3ae2a752a9d264eb4aa79307c701",
+   "id": "0102-camera-pass1"
+  },
+  {
+   "at": "2027-01-02T19:34:36Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 196,
+   "ok": 41,
+   "total": 41,
+   "result": "41/41 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "1b680ceec1cc558937d583154c4fde8e8f7ff978",
+   "id": "0102-crater-sweep1"
+  },
+  {
+   "at": "2027-01-02T19:34:34Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 195,
+   "ok": 10,
+   "total": 10,
+   "result": "10/10 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "b7350737450b6918023a1ec9742d52d0769349f1",
+   "id": "0102-smooth-rim6"
+  },
   {
    "at": "2027-01-02T19:32:37Z",
    "worker": "mac-metal-ae13",
@@ -610,48 +621,6 @@
    "here": true,
    "commit": "46072abf1e546029576ef379f22fe3e1c4e3708b",
    "id": "0102-strip-116"
-  },
-  {
-   "at": "2027-01-02T19:14:29Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 65,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "43ac27418a1979b817aad339a8261e88b37ac296",
-   "id": "0102-lip-risk7"
-  },
-  {
-   "at": "2027-01-02T19:13:59Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 84,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 17.9 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "7b9da7f230985f941081eb18c58989358fac2d23",
-   "id": "0102-wedge-pass1"
-  },
-  {
-   "at": "2027-01-02T19:13:36Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 133,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "de75c6b318e754a41ef92d618baee3b77c8588a4",
-   "id": "0102-white-weld11"
   }
  ]
 }
