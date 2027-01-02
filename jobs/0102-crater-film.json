@@ -1,0 +1,8 @@
+{"note":"Crater proof: the critic's Arrifana film and the Zavial chase on today's main (meas) and on the same main with 38bdc454 (the ridge commit) taken back",
+ "defaults":{"raw":"only","clock":"2026-12-31T11:00","size":"390x844","dpr":2,"timeout":420},
+ "jobs":[
+  {"type":"translate","name":"tr-noridge","build":"origin/gpu/0102-crater-noridge","keep":true},
+  {"name":"film-main","build":"origin/gpu/0102-meas","route":"arrifana?film=1","film":{"frames":600,"step":100},"out":"main/arrifana.png"},
+  {"name":"film-noridge","build":"origin/gpu/0102-crater-noridge","route":"arrifana?film=1","film":{"frames":600,"step":100},"out":"noridge/arrifana.png"},
+  {"name":"chase-main","build":"origin/gpu/0102-meas","route":"zavial-beach?film=1&ride=1&turn=1","film":{"frames":600,"step":35},"out":"main/zavial-t1.png"},
+  {"name":"chase-noridge","build":"origin/gpu/0102-crater-noridge","route":"zavial-beach?film=1&ride=1&turn=1","film":{"frames":600,"step":35},"out":"noridge/zavial-t1.png"}]}
