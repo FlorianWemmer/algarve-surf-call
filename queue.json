@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T18:02:33Z",
- "disk_free_gb": 158,
+ "updated": "2027-01-02T18:03:15Z",
+ "disk_free_gb": 157,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T18:02:33Z",
-   "free_gb": 158,
-   "gpu_now": 16,
-   "gpu_10min": 48,
+   "beat": "2027-01-02T18:03:15Z",
+   "free_gb": 157,
+   "gpu_now": 23,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-camera-under9",
-   "since": "2027-01-02T17:59:57Z",
-   "stage": "commit",
-   "done": 55,
-   "total": 55,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-lip-streaks6-check",
    "since": "2027-01-02T17:59:57Z",
@@ -37,19 +27,9 @@
   {
    "id": "0102-white-line1",
    "since": "2027-01-02T18:00:00Z",
-   "stage": "pictures",
-   "done": 10,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0102-strip-87",
-   "since": "2027-01-02T18:00:21Z",
    "stage": "commit",
-   "done": 4,
-   "total": 4,
+   "done": 12,
+   "total": 12,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -58,7 +38,7 @@
    "id": "0102-veil-joint6",
    "since": "2027-01-02T18:02:25Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 8,
    "total": 16,
    "large": false,
    "exclusive": false,
@@ -68,8 +48,18 @@
    "id": "0102-veil-near14",
    "since": "2027-01-02T18:02:25Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 15,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-88",
+   "since": "2027-01-02T18:02:53Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -101,38 +91,14 @@
  ],
  "uploading": [
   {
-   "id": "0102-white-flicker2",
-   "up": 81,
-   "parts": 96,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-page-check-gate",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-bars3",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-mirror",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-wedge-net1",
+   "id": "000-0102-strip-87",
    "up": 0,
    "parts": 3,
    "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-closeout-next4-above",
-   "up": 0,
+   "up": 5,
    "parts": 14,
    "worker": "mac-metal-ae13"
   },
@@ -713,6 +679,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-camera-under9",
+   "up": 0,
+   "parts": 23,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -720,6 +692,30 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T18:03:05Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 188,
+   "ok": 55,
+   "total": 55,
+   "result": "55/55 ok, JOBS 5, adapter apple/metal-3, render mean 6.3 s",
+   "failed": null,
+   "parts": 23,
+   "uploaded": false,
+   "id": "0102-camera-under9"
+  },
+  {
+   "at": "2027-01-02T18:02:37Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 135,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 14.2 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "000-0102-strip-87"
+  },
   {
    "at": "2027-01-02T18:02:13Z",
    "worker": "mac-metal-ae13",
@@ -1184,30 +1180,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-veil-check12"
-  },
-  {
-   "at": "2027-01-02T17:41:45Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 95,
-   "ok": 19,
-   "total": 19,
-   "result": "19/19 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": false,
-   "id": "0102-lip-streaks1"
-  },
-  {
-   "at": "2027-01-02T17:41:42Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 247,
-   "ok": 25,
-   "total": 25,
-   "result": "25/25 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s",
-   "failed": null,
-   "parts": 53,
-   "uploaded": false,
-   "id": "0102-white-heap4"
   }
  ]
 }

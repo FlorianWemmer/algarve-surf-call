@@ -7,5 +7,6 @@
  "result": "gate: 0e4d018fdd61 ok, gpu/0102-page-check ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "01a47d688237302f412fc2d4f72598dc29daa6d6"
 }
