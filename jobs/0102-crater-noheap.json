@@ -1,0 +1,125 @@
+{
+ "note": "Crater: without the heap, drops from the old height (a) and from the water (b)",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-crater-noheap-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T12:00",
+   "name": "amado-34a",
+   "route": "amado?h=12&life=1&eye=front",
+   "at": 3.4,
+   "out": "heap/amado-34a.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-drops-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T12:00",
+   "name": "amado-34b",
+   "route": "amado?h=12&life=1&eye=front",
+   "at": 3.4,
+   "out": "heap/amado-34b.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-noheap-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-46a",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": 4.6,
+   "out": "heap/arrifana-46a.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-drops-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-46b",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": 4.6,
+   "out": "heap/arrifana-46b.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-noheap-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-18a",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": 1.8,
+   "out": "heap/arrifana-18a.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-drops-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrifana-18b",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": 1.8,
+   "out": "heap/arrifana-18b.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-noheap-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "tonel-26a",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": 2.6,
+   "out": "heap/tonel-26a.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-drops-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "tonel-26b",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": 2.6,
+   "out": "heap/tonel-26b.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-noheap-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T10:00",
+   "name": "meia-21a",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": 2.1,
+   "out": "heap/meia-21a.png"
+  },
+  {
+   "build": "origin/gpu/0102-crater-drops-cam",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T10:00",
+   "name": "meia-21b",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": 2.1,
+   "out": "heap/meia-21b.png"
+  }
+ ]
+}
