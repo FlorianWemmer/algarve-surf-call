@@ -1,0 +1,53 @@
+{
+ "note": "Do the odd spots at the opening stay after the first picture?",
+ "jobs": [
+  {
+   "name": "run-ponta-ruiva",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "ponta-ruiva",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/run-ponta-ruiva.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "name": "run-cordoama",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "cordoama",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/run-cordoama.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "name": "run-bordeira",
+   "build": "origin/gpu/0102-camera-line",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/run-bordeira.png",
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   }
+  }
+ ]
+}
