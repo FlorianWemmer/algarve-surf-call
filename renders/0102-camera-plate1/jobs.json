@@ -1,0 +1,28 @@
+{
+ "note": "Whose board is the black plate under the lip at Tonel",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "keep": true,
+   "name": "auto-translate-0102-camera-bench-a"
+  },
+  {
+   "name": "tonel-who",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?h=16&who=1",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": -0.4,
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   },
+   "out": "b/tonel-who.png"
+  }
+ ]
+}
