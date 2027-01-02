@@ -2100,6 +2100,7 @@ vec4 alongCrest(vec2 at,float rate){
         float inside=px*min((torn-.22)/max(fwidth(torn),1.e-4),abs(edgeOn)/max(fwidth(edgeOn),1.e-4)-1.+40.*smoothstep(.12,.30,rim));
         // Metres of foam over the water and to its own outline, in clumps.
         float thick=min(place.y-heapBase.y,inside)/max(.10,.20*tall)*(1.+1.2*clumps)*(1.-.5*gap);
+        if(foamTry[1].x>2.5) thick+=(foamTry[1].x-3.)*(clumps+.3*(1.-smoothstep(.03,.07,px))*(frothNoise(mix(fronts,tops,topness)/.06+1.7)-.5));
         alpha*=foamHides(max(0.,thick));
         if(foamTry[1].x>.5){ float held=alpha+(foamTry[1].x>1.5 ? .8*clumps : 0.)-.5; alpha=clamp(held/max(fwidth(held),1.e-3)+.5,0.,1.); }
         gl_FragColor=vec4(air(c,place,1.),alpha);
