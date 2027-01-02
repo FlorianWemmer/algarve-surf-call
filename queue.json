@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T13:45:29Z",
+ "updated": "2027-01-02T13:46:07Z",
  "disk_free_gb": 209,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:32:27Z",
-   "beat": "2027-01-02T13:45:29Z",
+   "beat": "2027-01-02T13:46:07Z",
    "free_gb": 209,
-   "gpu_now": 28,
+   "gpu_now": 70,
    "gpu_10min": 37,
    "hold": null
   }
@@ -27,8 +27,8 @@
   {
    "id": "0102-power-check",
    "since": "2027-01-02T13:44:19Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-crater-body1",
    "since": "2027-01-02T13:44:23Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 7,
    "large": false,
    "exclusive": false,
@@ -47,9 +47,19 @@
   {
    "id": "000-0102-strip-10",
    "since": "2027-01-02T13:45:10Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 8,
    "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-one-white3",
+   "since": "2027-01-02T13:45:36Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -66,12 +76,34 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-smooth-lanes",
+   "kind": "pictures",
+   "total": 21,
+   "pictures": 20,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-power-one1",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-wedge-one-today-fp",
-   "up": 35,
+   "up": 46,
    "parts": 95,
    "worker": "mac-metal-ae13"
   },
