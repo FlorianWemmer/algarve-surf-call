@@ -1,0 +1,42 @@
+{
+ "note": "Strip: which surface ends where at Arrifana",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "dpr": 2,
+  "size": "390x844",
+  "hide": "sky,land,heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tm",
+   "build": "origin/gpu/0102-one-strip-metres2",
+   "keep": true
+  },
+  {
+   "name": "both",
+   "build": "origin/gpu/0102-one-strip-metres2",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.75,
+   "out": "both.png"
+  },
+  {
+   "name": "wave",
+   "build": "origin/gpu/0102-one-strip-metres2",
+   "route": "arrifana?h=11&life=1&eye=side&only=wave",
+   "clock": "2026-12-31T11:00",
+   "at": -0.75,
+   "out": "wave.png"
+  },
+  {
+   "name": "sea",
+   "build": "origin/gpu/0102-one-strip-metres2",
+   "route": "arrifana?h=11&life=1&eye=side&only=sea",
+   "clock": "2026-12-31T11:00",
+   "at": -0.75,
+   "out": "sea.png"
+  }
+ ]
+}
