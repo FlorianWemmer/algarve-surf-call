@@ -5497,6 +5497,27 @@ function cafeFront(kind,width,depth,seed,box,point,ix) {
   }
 }
 
+// A ridge is a shared edge where the two roof planes slope away from
+// each other. Compare their cross slopes to skip valleys and triangulation.
+function roofFolds(pos,base,triangles) {
+  const edges=new Map(), folds=[];
+  for(let i=0;i<triangles.length;i+=3) for(let j=0;j<3;j++) {
+    let a=base+triangles[i+j], b=base+triangles[i+(j+1)%3];
+    if(a>b) [a,b]=[b,a];
+    const k=3*(base+triangles[i+(j+2)%3]), key=a+','+b;
+    a*=3; b*=3;
+    const x=pos[b]-pos[a], z=pos[b+2]-pos[a+2], span=Math.hypot(x,z);
+    if(span<.28) continue;
+    const u=pos[k]-pos[a],v=pos[k+2]-pos[a+2], side=(x*v-z*u)/span;
+    if(Math.abs(side)<.015) continue;
+    const slope=(pos[k+1]-pos[a+1]-(pos[b+1]-pos[a+1])*(x*u+z*v)/(span*span))/Math.abs(side);
+    const other=edges.get(key);
+    if(other && other.side*side<0 && slope+other.slope<-.16) folds.push([a,b,z/span,-x/span,span]);
+    edges.set(key,{side,slope});
+  }
+  return folds;
+}
+
 // Houses and roads from OpenStreetMap. A positive size is a building height, a negative one a road width.
 function* village(T,spot,coast,light,load,redraw) {
   const {tide,sunDir,directSun,groundDepth,groundVP,sceneTint}=light;
@@ -5504,7 +5525,7 @@ function* village(T,spot,coast,light,load,redraw) {
   if(!key)return;
   const area=survey.villages[key];
   const [ox,oy]=area.offsets[spot.id],a=spot.facing*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
-  const pos=[],uv=[],col=[],ix=[],houses=[],h=coast.geometry.userData.height;
+  const contacts=[],pos=[],uv=[],col=[],ix=[],houses=[],h=coast.geometry.userData.height;
   const canvas=document.createElement('canvas');
   canvas.width=canvas.height=1536;
   const ctx=canvas.getContext('2d');
@@ -5578,23 +5599,48 @@ function* village(T,spot,coast,light,load,redraw) {
       const roof=top+size,base=pos.length/3;
       const mid=ring.reduce((a,p)=>a.add(p),new T.Vector2()).multiplyScalar(1/ring.length);
       const drawn=area.roofs[v.join(',')], simple=drawn ? null : plainHip(ring,size,house), hip=drawn ?? simple, tile=hip?.[2];
+      // Bounds on these two channels are disjoint from shop intervals
+      // and glass tangents. Roof coordinates can take any signed value.
       const roofVertex=(p,rise)=>{
         const x=.7*p.x+.3*mid.x,z=.7*p.y+.3*mid.y+29;
         const u=p.x-mid.x,v=p.y-mid.y;
         // tint on roofs: metres along and across the house, red of the tiles. Red 0: colour from the photo.
         const frame=[u*axis.x+v*axis.y,v*axis.x-u*axis.y,tile ? tile[0]/255 : 0];
-        if(tile) return vertex(p.x,roof+rise,p.y,frame,tile[1]/255,tile[2]/255);
-        return vertex(p.x,roof+rise,p.y,frame,.5+(c*x-s*z)/1600,.5-(s*x+c*z)/1600);
+        const id=tile ? vertex(p.x,roof+rise,p.y,frame,tile[1]/255,tile[2]/255)
+          : vertex(p.x,roof+rise,p.y,frame,.5+(c*x-s*z)/1600,.5-(s*x+c*z)/1600);
+        houses[3*id+1]=hip ? -2 : -4;
+        return id;
       };
       for(const p of ring)roofVertex(p,0);
       if(hip){
         const [ridges,triangles]=hip;
         for(const [e,n,rise] of ridges) roofVertex(simple ? new T.Vector2(e,n) : local(e-.1*ox,n-.1*oy),rise);
         for(const j of triangles) ix.push(base+j);
+        if(mid.length()<460) {
+          // Raised half-round barrel caps, in the same batch as the roof.
+          for(const [a,b,nx,nz,span] of roofFolds(pos,base,triangles)) {
+            const start=pos.length/3;
+            for(let j=0;j<=5;j++) {
+              const angle=Math.PI*j/5, w=.145*Math.cos(angle), lift=.145*Math.sin(angle)-.026;
+              for(const k of [a,b]) {
+                const id=vertex(pos[k]+nx*w,pos[k+1]+lift,pos[k+2]+nz*w,
+                  [k===a ? 0 : Math.hypot(span,pos[b+1]-pos[a+1]),j/5,tile ? tile[0]/255 : .76],
+                  tile ? tile[1]/255 : .40,tile ? tile[2]/255 : .25);
+                houses[3*id+1]=-3;
+              }
+              const u=start+2*j;
+              if(j) ix.push(u-2,u-1,u,u,u-1,u+1);
+            }
+          }
+        }
         if (size<7 && house<.7) {
           // The mean of a concave footprint can be outside the house. Anchor the flue on a ridge.
           const [e,n,rise]=ridges.reduce((a,b)=>a[2]>b[2] ? a : b);
           const at=simple ? new T.Vector2(e,n).lerp(mid,.25) : local(e-.1*ox,n-.1*oy);
+          // Roof vertices precede the caps. Interpolate the offset to the flue.
+          for(let i=base;i<base+ring.length+ridges.length;i++) {
+            contacts.push(i,pos[3*i]-at.x,pos[3*i+2]-at.y,1);
+          }
           const rim=roof+rise+.48+.34*house;
           const shaft=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[at.x,at.y,a*axis.x-b*axis.y,a*axis.y+b*axis.x]);
           masonry(shaft,[[.26,roof,1],[.26,rim,1],[.19,rim,-.5],[.19,rim+.18,-.5],
@@ -5625,14 +5671,17 @@ function* village(T,spot,coast,light,load,redraw) {
           vertex(q.x,roof-fall,q.y,[.94,-9,.94],.90,.82);
           vertex(q.x,roof-drop-thickness,q.y,[.68,-9,.94],.90,.82);
           vertex(p.x,roof-drop-thickness,p.y,[.33,-9,.94],.90,.82);
-          return {i,taper};
+          // A terrace and its overhang meet at the wall but only the
+          // terrace receives the parapet contact shade.
+          const inner=!hip && ring.length===4 && mid.length()<460 ? roofVertex(p,0) : base+j;
+          return {i,taper,inner};
         });
         for(let j=0;j<ring.length;j++) if(open[j]) {
           const k=(j+ring.length-1)%ring.length;
           const a=side<0 ? k : j, b=side<0 ? j : k, u=edge[a].i, w=edge[b].i;
           if(edge[a].taper && edge[b].taper) continue;
-          if(!edge[a].taper) ix.push(base+a,u,w,u+2,u+3,w+3);
-          if(!edge[b].taper) ix.push(base+a,w,base+b,u+2,w+3,w+2);
+          if(!edge[a].taper) ix.push(edge[a].inner,u,w,u+2,u+3,w+3);
+          if(!edge[b].taper) ix.push(edge[a].inner,w,edge[b].inner,u+2,w+3,w+2);
           ix.push(u+1,u+2,w+2,u+1,w+2,w+1);
         }
       }
@@ -5649,6 +5698,20 @@ function* village(T,spot,coast,light,load,redraw) {
         if(mid.length()<300) profile.push([.012,lip,.52],[.012,lip+.074,1],[-.25,lip+.074,1],[-.25,lip,.62]);
         profile.push([-.22,lip,.82],[-.22,roof,.4]);
         masonry(rim,profile,'parapet');
+        // Linear distances remain exact across either diagonal of a convex
+        // quadrilateral, including skew terraces. Keep the overhang clear.
+        if(ring.length===4 && ring.every((p,j)=>{
+          const a=ring.at(j-1),b=ring[(j+1)%4];
+          return side*(p.x-a.x)*(b.y-p.y)>side*(p.y-a.y)*(b.x-p.x);
+        })) ring.forEach((p,j)=>{
+          const d=ring.map((q,k)=>{
+            const a=ring.at(k-1);
+            return side*((q.x-a.x)*(p.y-a.y)-(q.y-a.y)*(p.x-a.x))/q.distanceTo(a);
+          });
+          contacts.push(base+j,d[0],d[1],d[2]);
+          houses[3*(base+j)+1]=-5;
+          houses[3*(base+j)+2]=d[3];
+        });
       }
       // Prefer one broad exposed approach, with a level doorstep, to a door on every elevation.
       let front=-1,score=-Infinity;
@@ -5847,6 +5910,11 @@ function* village(T,spot,coast,light,load,redraw) {
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('pigment',new T.Float32BufferAttribute(col,4));
   const decks=new Float32Array(pos.length/3*4);
+  // Roof and wall vertices are separate, so they can share the attribute.
+  for(let i=0;i<contacts.length;i+=4) {
+    const j=4*contacts[i];
+    decks[j]=contacts[i+1]; decks[j+1]=contacts[i+2]; decks[j+2]=contacts[i+3];
+  }
   // Interpolate distance to both slab ends in metres across each bay.
   for(const b of facades) if(b.decks) {
     const bay=b.prev.distanceTo(b.p)/b.span;
@@ -5924,7 +5992,8 @@ function* village(T,spot,coast,light,load,redraw) {
       void main(){
         vec3 n=normalize(cross(dFdx(point),dFdy(point)));
         float visible=visibilityAt(point,n);
-        bool roof=abs(n.y)>.5;
+        bool surface=shopRange.x< -1.5, cap=surface && abs(shopRange.x+3.)<.5;
+        bool roof=surface || abs(n.y)>.5;
         float entry=floor((paint.x+.5)*.5);
         vec3 base=roof ? vec3(.71,.60,.50) : mix(vec3(.54,.51,.47),vec3(.96,.93,.86),paint.x-2.*entry);
         if(!roof) {
@@ -5943,33 +6012,66 @@ function* village(T,spot,coast,light,load,redraw) {
             base*=mix(vec3(1.),vec3(.86,.81,.75),age*age);
           }
         }
-        if(roof && paint.z>=0. && (paint.z>0. || mapped>0.)) {
+        if(surface) {
+          if(n.y<0.) n=-n;
           float clay=1.;
           if(paint.z>0.) {
             base=mix(vec3(.75,.395,.245),photoTone(vec3(paint.z,wall)),.72);
-          } else {
+          } else if(mapped>0.) {
             vec3 rgb=texture2D(ortho,wall).rgb;
             clay=smoothstep(.04,.16,rgb.r-rgb.g);
             base=mix(vec3(.82,.80,.76),vec3(.75,.395,.245),clay)*clamp(rgb.r+.10,.60,1.);
             vec4 tile=street((wall-.5)*1600.);
             base=mix(base,tile.rgb,tile.a*.72);
-            base/=mix(vec3(1.),photoLight(n*sign(n.y)),.8);
+            base/=mix(vec3(1.),photoLight(n),.8);
+          } else clay=0.;
+          if(cap) {
+            float run=paint.x/.37, aa=fwidth(run);
+            float seam=1.-smoothstep(.035,.08+aa,min(fract(run),1.-fract(run)));
+            base*=1.04-.30*seam*(1.-smoothstep(.12,.45,aa))-.28*smoothstep(.29,.5,abs(paint.y-.5));
+          } else if(shopRange.x> -2.5) {
+            // The cross product in house coordinates gives downhill in
+            // plan. Match its sign to the outward normal on either winding.
+            vec3 frame=vec3(paint.xy,point.y);
+            vec3 dx=dFdx(frame),dy=dFdy(frame);
+            vec3 plane=cross(dx,dy);
+            if(n.y>.05 && n.y<.9999 && dot(plane.xy,plane.xy)>0.) {
+              vec2 fall=sign(plane.z)*normalize(plane.xy);
+              mat2 axes=mat2(vec2(fall.y,-fall.x)/.22,fall/(.34*n.y));
+              vec2 courses=paint.xy*axes;
+              vec2 footprint=abs(dx.xy*axes)+abs(dy.xy*axes);
+              vec2 detail=1.-smoothstep(vec2(.15),vec2(.48),footprint);
+              float roll=6.283185*courses.x, groove=.5-.5*cos(roll);
+              float row=fract(courses.y+.035*cos(roll)*detail.x);
+              float lap=1.-smoothstep(.01,.13+footprint.y*.43,row);
+              float fired=plaster(floor(courses+vec2(.5,0.))+.5)-.5;
+              // Curved clay and a turned-down lip. Only perturb lighting,
+              // leaving the shadow projection on the original roof plane.
+              vec3 across=normalize(vec3(n.z,0.,-n.x));
+              vec3 down=cross(across,n);
+              n=normalize(n+clay*(across*.64*sin(roll)*detail.x+
+                down*(.38*smoothstep(.83,1.,row)-.07)*detail.y));
+              float occlusion=.27*groove*groove*detail.x+.36*lap*detail.y;
+              base*=1.+clay*(.10*detail.x-occlusion+.25*fired*detail.x*detail.y);
+            }
+            if(balcony.z>.5) {
+              float dist=length(max(abs(balcony.xy)-.26,vec2(0.)));
+              base*=1.-.55*(1.-smoothstep(0.,.43,dist));
+            }
+          } else {
+            // A flat terrace has grout, not barrel tiles, even when its
+            // photographed surface is terracotta.
+            vec2 p=paint.xy/.46, aa=fwidth(p);
+            vec2 joint=strip(vec2(.012),abs(fract(p)-.5),max(aa*.5,vec2(.001)));
+            base*=1.-.22*max(joint.x,joint.y)*(1.-smoothstep(.18,.65,max(aa.x,aa.y)));
+            if(shopRange.x< -4.5) {
+              float edge=min(min(balcony.x,balcony.y),min(balcony.z,shopRange.y));
+              base*=1.-.48*(1.-smoothstep(.20,.79,edge));
+            }
           }
-          vec3 frame=vec3(paint.xy,point.y);
-          vec3 dx=dFdx(frame),dy=dFdy(frame);
-          vec2 fall=abs(n.y)>.9999 ? vec2(0.,1.) : normalize(cross(dx,dy).xy);
-          mat2 tileAxes=mat2(vec2(fall.y,-fall.x)/.22,fall/.34);
-          vec2 courses=paint.xy*tileAxes;
-          vec2 footprint=abs(dx.xy*tileAxes)+abs(dy.xy*tileAxes);
-          vec2 detail=1.-smoothstep(vec2(.15),vec2(.48),footprint);
-          vec2 tileShade=cos(6.283185*courses)*detail;
-          // Individual curved tiles have a pale ridge, a dark overlap and a fired colour.
-          float joint=1.-smoothstep(.025,.10,fract(courses.y));
-          float fired=plaster(floor(courses)+.5)-.5;
-          base*=1.+clay*(dot(tileShade,vec2(.15,.041))-.27*joint*detail.y+.23*fired*detail.x*detail.y);
-        }
+        } else if(roof && paint.g< -8.5 && paint.g> -9.5) base=vec3(.94,.90,.82);
         vec3 lit=base*daylight((vec3(.49,.53,.59)+.24*abs(n.y))*sceneTint[6],vec3(.76,.65,.52),directSun*(visible*max(0.,dot(n,sunDir))+(roof ? 0. : .17)),n.y,.20,1.);
-        if(roof && paint.g< -8.5 && paint.g> -9.5) lit*=mix(.38,1.,paint.x);
+        if(!surface && roof && paint.g< -8.5 && paint.g> -9.5) lit*=mix(.38,1.,paint.x);
         lit*=mix(.69,1.,smoothstep(-.15,1.35,paint.a));
         if(!roof && paint.g>-8.) {
           vec2 cell=fract(wall), d=abs(cell-.5), width=fwidth(wall);
