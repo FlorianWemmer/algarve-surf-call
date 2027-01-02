@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T11:55:52Z",
- "free_gb": 196,
- "gpu_now": 59,
- "gpu_10min": 55,
+ "beat": "2027-01-02T11:56:25Z",
+ "free_gb": 197,
+ "gpu_now": 37,
+ "gpu_10min": 54,
  "hold": null,
  "running": [
   {
@@ -20,7 +20,7 @@
   {
    "id": "0102-camera-try7",
    "since": "2027-01-02T11:52:03Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 24,
    "total": 24,
    "large": false,
@@ -30,7 +30,7 @@
    "id": "0102-wedge-judge-face",
    "since": "2027-01-02T11:54:26Z",
    "stage": "pictures",
-   "done": 57,
+   "done": 81,
    "total": 102,
    "large": true,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-wedge-judge-low",
    "since": "2027-01-02T11:55:42Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 7,
    "large": false,
    "exclusive": false
@@ -47,18 +47,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-closeout-before-biggest2",
-   "up": 11,
-   "parts": 23
-  },
-  {
-   "id": "0102-closeout-wavecheck2",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-lip-slab6",
-   "up": 0,
+   "up": 2,
    "parts": 12
   },
   {
