@@ -1,0 +1,13 @@
+{
+ "note": "Translate gpu/aerial-foot (main 28bce55c + the foot candidate c6 of the aerial lines; gated as gpu/aerial-lines-c6 in 000-0053-aerial-foot).",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/aerial-foot",
+   "keep": true
+  }
+ ]
+}
