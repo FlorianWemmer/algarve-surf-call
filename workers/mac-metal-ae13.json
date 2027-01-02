@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:33:54Z",
- "free_gb": 188,
- "gpu_now": 25,
+ "beat": "2027-01-02T12:34:34Z",
+ "free_gb": 186,
+ "gpu_now": 31,
  "gpu_10min": 53,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "0102-lip-day-gate",
    "since": "2027-01-02T12:28:56Z",
    "stage": "pictures",
-   "done": 38,
+   "done": 82,
    "total": 85,
    "large": true,
    "exclusive": false
