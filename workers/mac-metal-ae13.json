@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T23:19:52Z",
- "free_gb": 158,
- "gpu_now": 85,
- "gpu_10min": 83,
+ "beat": "2027-01-02T23:20:27Z",
+ "free_gb": 159,
+ "gpu_now": 98,
+ "gpu_10min": 82,
  "hold": null,
  "running": [
   {
    "id": "0102-body-one5",
    "since": "2027-01-02T23:16:58Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 14,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-smooth-fold15",
    "since": "2027-01-02T23:16:58Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 14,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -36,20 +36,20 @@
    "exclusive": false
   },
   {
-   "id": "0102-power-company2",
-   "since": "2027-01-02T23:18:15Z",
+   "id": "0102-white-fan1",
+   "since": "2027-01-02T23:18:46Z",
    "stage": "pictures",
-   "done": 9,
-   "total": 11,
+   "done": 1,
+   "total": 3,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-white-fan1",
-   "since": "2027-01-02T23:18:46Z",
+   "id": "000-0102-strip-161",
+   "since": "2027-01-02T23:20:08Z",
    "stage": "pictures",
    "done": 0,
-   "total": 3,
+   "total": 9,
    "large": false,
    "exclusive": false
   }
