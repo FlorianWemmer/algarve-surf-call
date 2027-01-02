@@ -3751,9 +3751,20 @@ void main(){
   // Light that crosses the crest to the eye, in and out again, by the loss on the way to the bed: most under the crest, none at the foot.
   // The sky's is scattered on its way and has the water's own colour, the sun's comes straight and greener.
   vec3 crossed=exp(-vec3(.82,.37,.46)*2.*(2.3*max(0.,.586*H-world.y)+.18*H));
-  float passes=wall*frontSide*across, own=luma(inner*inner);
+  // Water of the lip: as thick as it is from side to side there, not as deep as it lies under the crest.
+  float lipThin=follows.y*(1.-smoothstep(.14,.34,tube.z/max(.5,H)));
+  float passes=wall*frontSide*across*(1.-lipThin), own=luma(inner*inner);
   inner*=sqrt(1.+.10*passes*luma(crossed*fillLight*fillLight)/max(own,1.e-5));
   inner=sqrt(inner*inner+.8*passes*lipSun*smoothstep(.05,.4,fromBehind)*(sunDir.y+.3*fromBehind)*waterPhase(toSun)*crossed*sunLight*sunLight);
+  if(lipThin>0.){
+    float lipWay=tube.z/max(.22,abs(dot(swellNormal,v)));
+    vec3 lipPassed=exp(-vec3(.82,.37,.46)*2.*lipWay);
+    float lipBehind=directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir));
+    // The sun through it, the sky's light scattered in it, and the sky itself through the roof of the tube.
+    vec3 lit=lipPassed*(.16*fillLight*fillLight+.8*lipBehind*waterPhase(toSun)*sunLight*sunLight);
+    vec3 skyThrough=horizonLight(-v); lit+=.55*sqrt(lipPassed)*skyThrough*skyThrough*smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
+    inner=sqrt(inner*inner+lipThin*lit);
+  }
   float climbs=k*dot(incidence.xy,vec2(ray.x,-ray.z)), crestTurn=mod(crest.x,6.2831853);
   float toWall=(climbs>0. ? 6.2831853-crestTurn : crestTurn)/max(1.e-4,abs(climbs)), belowCrest=max(0.,.62*H-world.y);
   float walled=(1.-smoothstep(-.02-spreadY,.02+spreadY,(ray.y*toWall-belowCrest)/max(.5,toWall)))
