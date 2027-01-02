@@ -1459,6 +1459,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       }
     }
   }
+  spill=vec2(turning/4.,peeled/6.);
   y+=(.46-.33*gathered)*a*beach*(1.-smoothstep(8.,45.,db))*smoothstep(.2,.9,H);
   level=y-level;
   crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),bore*onset,mix(group*shoal*lag,localGroup,inside));
@@ -4672,6 +4673,9 @@ void main(){
     // Its soft shade on the water under its lower edge.
     c*=1.-.34*smoothstep(.15,.8,brim.z)*smoothstep(0.,.5,-brim.y)*(1.-.5*shade);
     c=mix(c,bubblesRGB,cover);
+#ifndef JET
+    c=clamp(vec3(spilled.xy,left_.r),0.,1.);
+#endif
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
 #endif
