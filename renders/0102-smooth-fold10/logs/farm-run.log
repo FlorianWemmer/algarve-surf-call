@@ -1,0 +1,32 @@
+[22:10:35] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-fold10
+[22:10:35] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:10:35] start auto-translate-0102-smooth-folds2 (translate 5463266328cb)
+[22:10:35] start auto-translate-0102-smooth-fold9-meas (translate a0e800f1e949)
+[22:10:46] auto-translate-0102-smooth-fold9-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[22:10:50] start new-zav (render a0e800f1e949)
+[22:10:55] start new-rocha (render a0e800f1e949)
+[22:10:55] start new-carra (render a0e800f1e949)
+[22:11:02] not yet: new-zav lacks a shader of the guess, taken again
+[22:11:02] start new-arri (render a0e800f1e949)
+[22:11:08] not yet: new-rocha lacks a shader of the guess, taken again
+[22:11:08] not yet: new-carra lacks a shader of the guess, taken again
+[22:11:10] auto-translate-0102-smooth-fold9-meas: pictures go on with a guess of 66 programs, each is checked against the translation
+[22:11:11] start new-rocha (render a0e800f1e949)
+[22:11:17] taken new-arri 14.9s, counts when the translation has its 45 programs
+[22:11:24] start new-zav (render a0e800f1e949)
+[22:11:25] start new-carra (render a0e800f1e949)
+[22:11:27] taken new-rocha 15.3s, counts when the translation has its 45 programs
+[22:11:28] done auto-translate-0102-smooth-fold9-meas 50.5s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:11:28] done new-arri 14.9s (2/6)
+[22:11:28] done new-rocha 15.3s (3/6)
+[22:11:28] a0e800f1e949: 2 pictures of the guess count
+[22:11:32] taken new-carra 6.9s, counts when the translation has its 44 programs
+[22:11:32] done new-carra 6.9s (4/6)
+[22:11:32] a0e800f1e949: 1 pictures of the guess count
+[22:11:33] taken new-zav 8.1s, counts when the translation has its 45 programs
+[22:11:33] done new-zav 8.1s (5/6)
+[22:11:33] a0e800f1e949: 1 pictures of the guess count
+[22:11:35] done auto-translate-0102-smooth-folds2 57.7s (6/6) [shaders.json of this commit is not what its GLSL translates to]
+[22:11:36] metrics.js: 4 pictures in 0.14 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold10/metrics.json
+[22:11:37] sheet.js: sheets in 1.0 s
+[22:11:37] 6 of 6 ok in 63 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold10/results.json
