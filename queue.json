@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:39:16Z",
- "disk_free_gb": 130,
+ "updated": "2027-01-02T00:39:52Z",
+ "disk_free_gb": 131,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:39:16Z",
-   "free_gb": 130,
-   "gpu_now": 82,
-   "gpu_10min": 69,
+   "beat": "2027-01-02T00:39:52Z",
+   "free_gb": 131,
+   "gpu_now": 80,
+   "gpu_10min": 71,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-0-1-0006-tube-slabdbg5",
    "since": "2027-01-02T00:37:51Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 2,
    "total": 2,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-2338-aerial-v2-gate",
    "since": "2027-01-02T00:38:17Z",
    "stage": "pictures",
-   "done": 39,
+   "done": 90,
    "total": 90,
    "large": true,
    "exclusive": false,
@@ -91,7 +91,7 @@
  "uploading": [
   {
    "id": "000-0-1-0040-critic-mid",
-   "up": 16,
+   "up": 28,
    "parts": 34,
    "worker": "mac-metal-ae13"
   },

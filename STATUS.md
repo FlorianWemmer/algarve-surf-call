@@ -5,15 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:39 | 130 GB | 82 %, 69 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:39 | 131 GB | 80 %, 71 % | working |
 
 ## Running (6)
 
 - **000-2237-cinema-film-m2235** 21 of 21, pictures, since 00:30, mac-metal-ae13
 - **000-2335-peel-sections-gate** 66 of 66 LARGE, pictures, since 00:35, mac-metal-ae13
-- **000-0-1-0006-tube-slabdbg5** 1 of 2, pictures, since 00:37, mac-metal-ae13
+- **000-0-1-0006-tube-slabdbg5** 2 of 2, pictures, since 00:37, mac-metal-ae13
 - **000-0-1-0048-foamlook-k** 0 of 130 LARGE, pictures, since 00:38, mac-metal-ae13
-- **000-2338-aerial-v2-gate** 39 of 90 LARGE, pictures, since 00:38, mac-metal-ae13
+- **000-2338-aerial-v2-gate** 90 of 90 LARGE, pictures, since 00:38, mac-metal-ae13
 - **000-2345-rise-f2** 0 of 21, pictures, since 00:38, mac-metal-ae13
 
 ## Waiting (1), in order
@@ -22,7 +22,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-0040-critic-mid: 16 of 34 parts
+- 000-0-1-0040-critic-mid: 28 of 34 parts
 - 000-2325-aerial-v2-film: 0 of 23 parts
 
 ## Last 10 finished
