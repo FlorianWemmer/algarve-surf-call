@@ -1,0 +1,69 @@
+{
+ "note": "Crater: a row of dark points on the crest line, with and without strip's commit",
+ "jobs": [
+  {
+   "build": "dc70a63bef6890dce59e09fe29825ca8ab304582",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T12:00",
+   "name": "ama-with",
+   "route": "amado?h=12",
+   "out": "row/ama-with.png",
+   "film": {
+    "frames": 22,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "dc70a63bef6890dce59e09fe29825ca8ab304582",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T12:00",
+   "name": "ama2-with",
+   "route": "amado?h=12",
+   "out": "row/ama2-with.png",
+   "film": {
+    "frames": 22,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T12:00",
+   "name": "ama-without",
+   "route": "amado?h=12",
+   "out": "row/ama-without.png",
+   "film": {
+    "frames": 22,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "0396cfdd9a3625f2473bf5fbb677ff2453126811",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T12:00",
+   "name": "ama2-without",
+   "route": "amado?h=12",
+   "out": "row/ama2-without.png",
+   "film": {
+    "frames": 22,
+    "step": 100,
+    "keep": true
+   }
+  }
+ ]
+}
