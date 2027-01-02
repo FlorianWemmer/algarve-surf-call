@@ -1888,7 +1888,8 @@ function waveMaps(T,renderer,uniforms,fine) {
         last=q;
         float n=float(row);
         bool within=row<=edge ? n>sunk.z : n<sunk.x || (n>sunk.y && n<sunk.w);
-        if(row<at.y && dot(b,N)>.004*D) top=min(top,max(0.,atan(b.y,b.x)));
+        // Seaward and lower it lies under the horizon behind, beyond 180 degrees, and hides nothing.
+        if(row<at.y && dot(b,N)>.004*D && (b.x>0. || b.y>0.)) top=min(top,max(0.,atan(b.y,b.x)));
         float den=across(-N,e), t=across(a,e)/(abs(den)<1.e-5 ? 1.e-5 : den), k=across(a,-N)/(abs(den)<1.e-5 ? 1.e-5 : den);
         if(i>0 && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D){
           if(t<thick){ next=thick; thick=t; into=within ? 1. : 0.; } else next=min(next,t);
