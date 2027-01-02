@@ -1,0 +1,47 @@
+[20:50:00] 14 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-slant
+[20:50:00] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:50:00] start translate-foot (translate 3d3bdb49b03a)
+[20:50:00] start translate-slant (translate 6eca7d6aa93c)
+[20:50:02] build 6eca7d6aa93c (6eca7d6aa93c9bb9f6037fa2c0708dda3ad839cb): page
+[20:50:10] translate-foot: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:50:10] translate-slant: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:50:24] start foot-zfront (render 3d3bdb49b03a)
+[20:50:28] translate-foot: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:50:33] start foot-afront (render 3d3bdb49b03a)
+[20:50:36] taken foot-zfront 12.2s, counts when the translation has its 45 programs
+[20:50:44] done translate-foot 41.4s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:50:44] done foot-zfront 12.2s (2/14)
+[20:50:44] 3d3bdb49b03a: 1 pictures of the guess count
+[20:50:46] taken foot-afront 12.8s, counts when the translation has its 45 programs
+[20:50:46] done foot-afront 12.8s (3/14)
+[20:50:46] 3d3bdb49b03a: 1 pictures of the guess count
+[20:50:57] start foot-w22 (render 3d3bdb49b03a)
+[20:50:58] start foot-tside (render 3d3bdb49b03a)
+[20:50:59] start slant-w22 (render 6eca7d6aa93c)
+[20:50:59] translate-slant: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:51:10] done foot-w22 12.3s (4/14)
+[20:51:10] start foot-amado (render 3d3bdb49b03a)
+[20:51:11] done foot-tside 13.4s (5/14)
+[20:51:11] start slant-zfront (render 6eca7d6aa93c)
+[20:51:12] done translate-slant 68.3s (6/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:51:13] taken slant-w22 13.7s, counts when the translation has its 45 programs
+[20:51:13] done slant-w22 13.7s (7/14)
+[20:51:13] 6eca7d6aa93c: 1 pictures of the guess count
+[20:51:14] start slant-afront (render 6eca7d6aa93c)
+[20:51:25] done foot-amado 14.3s (8/14)
+[20:51:26] taken slant-zfront 14.9s, counts when the translation has its 45 programs
+[20:51:26] done slant-zfront 14.9s (9/14)
+[20:51:26] 6eca7d6aa93c: 1 pictures of the guess count
+[20:51:29] done slant-afront 15.3s (10/14)
+[20:51:29] start slant-amado (render 6eca7d6aa93c)
+[20:51:30] start foot-z187 (render 3d3bdb49b03a)
+[20:51:35] start slant-tside (render 6eca7d6aa93c)
+[20:51:36] start slant-z187 (render 6eca7d6aa93c)
+[20:51:38] done slant-amado 8.2s (11/14)
+[20:51:39] done foot-z187 8.9s (12/14)
+[20:51:43] done slant-tside 7.3s (13/14)
+[20:51:43] done slant-z187 6.9s (14/14)
+[20:51:46] metrics.js: 12 pictures in 2.47 s: /Users/flo/surf-gpu-work/out/0102-white-slant/metrics.json
+[20:51:47] sheet.js: sheets in 1.0 s
+[20:51:49] lossless.js: 24 pictures (0 as differences) 38.9 -> 16.5 MB (42.5 %), pixels checked, in 1.9 s
+[20:51:49] 14 of 14 ok in 110 s: /Users/flo/surf-gpu-work/out/0102-white-slant/results.json

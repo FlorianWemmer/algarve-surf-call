@@ -1,0 +1,179 @@
+{
+ "note": "The contact line runs on to the corner, slanting as before it",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "3d3bdb49b03ad9acd476c5a5afd60f06cf81eef8",
+   "keep": true,
+   "name": "translate-foot"
+  },
+  {
+   "type": "translate",
+   "build": "6eca7d6aa93c9bb9f6037fa2c0708dda3ad839cb",
+   "keep": true,
+   "name": "translate-slant"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "at": 1.7,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "build": "3d3bdb49b03ad9acd476c5a5afd60f06cf81eef8",
+   "name": "foot-w22",
+   "out": "foot/w22.png"
+  },
+  {
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "3d3bdb49b03ad9acd476c5a5afd60f06cf81eef8",
+   "name": "foot-amado",
+   "out": "foot/amado.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=front",
+   "at": 1.0,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "3d3bdb49b03ad9acd476c5a5afd60f06cf81eef8",
+   "name": "foot-zfront",
+   "out": "foot/zfront.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "3d3bdb49b03ad9acd476c5a5afd60f06cf81eef8",
+   "name": "foot-afront",
+   "out": "foot/afront.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 15,
+    "step": 100,
+    "keep": true
+   },
+   "build": "3d3bdb49b03ad9acd476c5a5afd60f06cf81eef8",
+   "name": "foot-tside",
+   "out": "foot/tside.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "at": 1.0,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "3d3bdb49b03ad9acd476c5a5afd60f06cf81eef8",
+   "name": "foot-z187",
+   "out": "foot/z187.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "at": 1.7,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "build": "6eca7d6aa93c9bb9f6037fa2c0708dda3ad839cb",
+   "name": "slant-w22",
+   "out": "slant/w22.png"
+  },
+  {
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "6eca7d6aa93c9bb9f6037fa2c0708dda3ad839cb",
+   "name": "slant-amado",
+   "out": "slant/amado.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=front",
+   "at": 1.0,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "6eca7d6aa93c9bb9f6037fa2c0708dda3ad839cb",
+   "name": "slant-zfront",
+   "out": "slant/zfront.png"
+  },
+  {
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "film": {
+    "frames": 6,
+    "step": 120,
+    "keep": true
+   },
+   "build": "6eca7d6aa93c9bb9f6037fa2c0708dda3ad839cb",
+   "name": "slant-afront",
+   "out": "slant/afront.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 15,
+    "step": 100,
+    "keep": true
+   },
+   "build": "6eca7d6aa93c9bb9f6037fa2c0708dda3ad839cb",
+   "name": "slant-tside",
+   "out": "slant/tside.png"
+  },
+  {
+   "clock": "2027-01-01T15:00",
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "at": 1.0,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "6eca7d6aa93c9bb9f6037fa2c0708dda3ad839cb",
+   "name": "slant-z187",
+   "out": "slant/z187.png"
+  }
+ ]
+}
