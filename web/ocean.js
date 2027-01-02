@@ -2817,7 +2817,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
       uniform float pixelHeight;
       ${onSwept}
       void main(){
-        gl_Position=vec4(2.,2.,2.,1.);
+        gl_Position=vec4(2.,2.,2.,1.); if(clock>-1.e9) return;
         body=0.;
         foot=0.;
         middle=0.;
