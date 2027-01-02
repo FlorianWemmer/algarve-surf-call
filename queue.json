@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T19:18:15Z",
+ "updated": "2027-01-02T19:18:51Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:18:15Z",
+   "beat": "2027-01-02T19:18:51Z",
    "free_gb": 168,
-   "gpu_now": 39,
-   "gpu_10min": 35,
+   "gpu_now": 73,
+   "gpu_10min": 39,
    "hold": null
   }
  ],
@@ -25,20 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0102-strip-118",
-   "since": "2027-01-02T19:16:42Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 6,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-ends5",
    "since": "2027-01-02T19:16:42Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 14,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -48,7 +38,7 @@
    "id": "0102-camera-body3",
    "since": "2027-01-02T19:16:42Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 28,
    "total": 28,
    "large": false,
    "exclusive": false,
@@ -66,6 +56,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-sealight-arredge",
+   "kind": "pictures",
+   "total": 7,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-smooth-rim4",
    "kind": "pictures",
@@ -146,6 +147,20 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:18:39Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 117,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 14.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "8a3e6cbbae94d15c671b00c2f6252d615ef1bb32",
+   "id": "000-0102-strip-118"
+  },
   {
    "at": "2027-01-02T19:16:39Z",
    "worker": "mac-metal-ae13",
@@ -687,20 +702,6 @@
    "here": true,
    "commit": "e3a34a0a269f12d914c93a7e136e13952f775a6c",
    "id": "0102-lip-edge4"
-  },
-  {
-   "at": "2027-01-02T18:58:16Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 135,
-   "ok": 10,
-   "total": 10,
-   "result": "10/10 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "47c24502d8ed5a20a4bcfd873a256dff52253280",
-   "id": "0102-curve-foot2"
   }
  ]
 }
