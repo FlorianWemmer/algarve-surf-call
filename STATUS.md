@@ -5,20 +5,24 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:11 | 160 GB | 15 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:11 | 160 GB | 14 %, 38 % | working |
 
-## Running (5)
+## Running (6)
 
 - **0102-veil-check19** 1 of 1, checks, since 21:09, mac-metal-ae13
-- **0102-camera-trial1** 9 of 31, pictures, since 21:09, mac-metal-ae13
-- **0102-crater-check-5c259146** 0 of 1, pictures, since 21:10, mac-metal-ae13
-- **0102-crater-bed7** 1 of 18, pictures, since 21:10, mac-metal-ae13
-- **0102-white-pass** 0 of 6, pictures, since 21:10, mac-metal-ae13
+- **0102-camera-trial1** 16 of 31, pictures, since 21:09, mac-metal-ae13
+- **0102-crater-check-5c259146** 1 of 1, checks, since 21:10, mac-metal-ae13
+- **0102-crater-bed7** 2 of 18, pictures, since 21:10, mac-metal-ae13
+- **0102-white-pass** 1 of 6, pictures, since 21:10, mac-metal-ae13
+- **000-0102-strip-132** 0 of 6, pictures, since 21:11, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (5), in order
 
-1. 0102-veil-final1: 25 pictures
-2. 0102-veil-check20: check
+1. 0102-smooth-fold1: 9 pictures
+2. 0102-veil-final1: 25 pictures
+3. 0102-white-sway: 10 pictures
+4. 0102-veil-check20: check
+5. 0102-white-check10: check
 
 ## Pictures going up
 

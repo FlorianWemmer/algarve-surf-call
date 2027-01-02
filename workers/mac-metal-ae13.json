@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:11:18Z",
+ "beat": "2027-01-02T21:11:53Z",
  "free_gb": 160,
- "gpu_now": 15,
+ "gpu_now": 14,
  "gpu_10min": 38,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "0102-camera-trial1",
    "since": "2027-01-02T21:09:54Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 16,
    "total": 31,
    "large": false,
    "exclusive": false
@@ -29,8 +29,8 @@
   {
    "id": "0102-crater-check-5c259146",
    "since": "2027-01-02T21:10:11Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-crater-bed7",
    "since": "2027-01-02T21:10:14Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 2,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -47,6 +47,15 @@
   {
    "id": "0102-white-pass",
    "since": "2027-01-02T21:10:18Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-132",
+   "since": "2027-01-02T21:11:37Z",
    "stage": "pictures",
    "done": 0,
    "total": 6,
