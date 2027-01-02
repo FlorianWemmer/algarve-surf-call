@@ -2396,7 +2396,8 @@ void main() {
       float ds=onward/max(.01,max(restHere.w,(1.-keen)*length(restHere.xy))), ahead=u+ds/spacing.y;
       to=vec3(from.x,placeHere.xy+aside*placeSlope.xy+restHere.xy*ds);
       from.z+=aside*(restSlope.z-crestSlope.z);
-      share=(crestHere.w+aside*crestSlope.w)*sweptShare(ahead);
+      // Held to what a share can be: where the wave ends within a step, its slope would lead far past that and turn the normal over.
+      share=clamp(crestHere.w+aside*crestSlope.w,0.,1.)*sweptShare(ahead);
     }
     vec4 bent;
     float tall, age, landed;
