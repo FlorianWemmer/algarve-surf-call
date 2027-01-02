@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:52:42Z",
- "beat": "2027-01-02T14:23:39Z",
+ "beat": "2027-01-02T14:24:14Z",
  "free_gb": 199,
- "gpu_now": 0,
- "gpu_10min": 37,
+ "gpu_now": 34,
+ "gpu_10min": 36,
  "hold": null,
  "running": [
-  {
-   "id": "0102-smooth-body1",
-   "since": "2027-01-02T14:19:25Z",
-   "stage": "pictures",
-   "done": 37,
-   "total": 38,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-strip-14b",
    "since": "2027-01-02T14:21:23Z",
@@ -27,49 +18,34 @@
    "exclusive": false
   },
   {
-   "id": "0102-one-white7",
-   "since": "2027-01-02T14:22:28Z",
-   "stage": "commit",
-   "done": 6,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-w8",
-   "since": "2027-01-02T14:22:30Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-crater-band",
    "since": "2027-01-02T14:23:35Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-shade-still2",
+   "since": "2027-01-02T14:23:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 56,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-tally3",
+   "since": "2027-01-02T14:23:48Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 10,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "0102-one-white3",
-   "up": 0,
-   "parts": 13
-  },
-  {
-   "id": "0102-power-check",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-striplip-5",
-   "up": 0,
-   "parts": 2
-  },
   {
    "id": "0102-power-one1",
    "up": 0,
@@ -281,7 +257,22 @@
    "parts": 13
   },
   {
+   "id": "0102-one-white7",
+   "up": 0,
+   "parts": 21
+  },
+  {
    "id": "0102-sealight-w7",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-smooth-body1",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-sealight-w8",
    "up": 0,
    "parts": 1
   },
