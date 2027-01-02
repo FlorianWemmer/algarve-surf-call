@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T19:48:12Z",
+ "updated": "2027-01-02T19:48:48Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T19:48:12Z",
+   "beat": "2027-01-02T19:48:48Z",
    "free_gb": 168,
-   "gpu_now": 68,
+   "gpu_now": 12,
    "gpu_10min": 26,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-sealight-side1",
-   "since": "2027-01-02T19:46:23Z",
-   "stage": "pictures",
-   "done": 19,
-   "total": 20,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-white-weld17",
    "since": "2027-01-02T19:46:26Z",
@@ -38,7 +28,7 @@
    "id": "0102-lip-rimtest1",
    "since": "2027-01-02T19:46:44Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 11,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -53,23 +43,41 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "0102-smooth-bar4",
-   "kind": "pictures",
-   "total": 4,
-   "pictures": 4,
+   "since": "2027-01-02T19:48:40Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
- "uploading": [],
+ "waiting": [],
+ "uploading": [
+  {
+   "id": "000-sealight-side1",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T19:48:47Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 144,
+   "ok": 20,
+   "total": 20,
+   "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "here": true,
+   "id": "000-sealight-side1"
+  },
   {
    "at": "2027-01-02T19:47:33Z",
    "worker": "mac-metal-ae13",
@@ -610,20 +618,6 @@
    "here": true,
    "commit": "580039ee02d42864b0f8f941c4c87ac6ebaf8607",
    "id": "0102-camera-face1"
-  },
-  {
-   "at": "2027-01-02T19:26:17Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 132,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 8.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "a122311281caa5aab5b0516157d5350b4f7129fc",
-   "id": "0102-smooth-rim5"
   }
  ]
 }
