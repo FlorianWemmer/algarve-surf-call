@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:15:21Z",
- "free_gb": 160,
- "gpu_now": 21,
+ "beat": "2027-01-02T21:15:57Z",
+ "free_gb": 159,
+ "gpu_now": 74,
  "gpu_10min": 34,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "0102-white-sway",
    "since": "2027-01-02T21:13:08Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 11,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-veil-final1",
    "since": "2027-01-02T21:13:23Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 15,
    "total": 28,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "000-0102-strip-133",
    "since": "2027-01-02T21:14:52Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 10,
    "large": false,
    "exclusive": false
