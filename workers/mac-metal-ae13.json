@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T12:55:18Z",
- "free_gb": 173,
- "gpu_now": 0,
+ "beat": "2027-01-02T12:55:51Z",
+ "free_gb": 172,
+ "gpu_now": 54,
  "gpu_10min": 41,
  "hold": null,
  "running": [
@@ -38,8 +38,8 @@
   {
    "id": "0102-veil-base",
    "since": "2027-01-02T12:53:41Z",
-   "stage": "pictures",
-   "done": 12,
+   "stage": "commit",
+   "done": 18,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "0102-wedge-eye-try",
    "since": "2027-01-02T12:54:14Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 9,
    "large": false,
    "exclusive": false
