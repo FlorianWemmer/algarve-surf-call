@@ -2,59 +2,32 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:28:04Z",
- "beat": "2027-01-02T11:33:15Z",
+ "beat": "2027-01-02T11:33:53Z",
  "free_gb": 201,
- "gpu_now": 26,
- "gpu_10min": 55,
+ "gpu_now": 52,
+ "gpu_10min": 54,
  "hold": null,
- "running": [
+ "running": [],
+ "uploading": [
   {
    "id": "0102-camera-try4",
-   "since": "2027-01-02T11:30:02Z",
-   "stage": "commit",
-   "done": 26,
-   "total": 26,
-   "large": false,
-   "exclusive": false
+   "up": 14,
+   "parts": 58
   },
   {
    "id": "0102-crater-switch",
-   "since": "2027-01-02T11:30:09Z",
-   "stage": "commit",
-   "done": 11,
-   "total": 11,
-   "large": false,
-   "exclusive": false
+   "up": 0,
+   "parts": 15
   },
   {
    "id": "0102-sealight-through-gate",
-   "since": "2027-01-02T11:31:36Z",
-   "stage": "checks",
-   "done": 61,
-   "total": 61,
-   "large": false,
-   "exclusive": false
+   "up": 0,
+   "parts": 6
   },
   {
    "id": "0102-sealight-through-meas",
-   "since": "2027-01-02T11:32:56Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  }
- ],
- "uploading": [
-  {
-   "id": "0102-wedge-check-onset",
-   "up": 28,
-   "parts": 44
-  },
-  {
-   "id": "0102-foam-edge2",
    "up": 0,
-   "parts": 3
+   "parts": 2
   }
  ],
  "upload_trouble": null
