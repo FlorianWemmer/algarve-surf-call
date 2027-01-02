@@ -1,18 +1,18 @@
 # Render farm
 
-Written 2027-01-02 11:15 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 11:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:11 | 11:15 | 122 GB | 93 %, 59 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:11 | 11:16 | 122 GB | 66 %, 59 % | working |
 
 ## Running (4)
 
-- **0102-camera-try2** 0 of 9, pictures, since 11:15, mac-metal-ae13
-- **0102-ship-b-check** 0 of 1, pictures, since 11:15, mac-metal-ae13
-- **0102-crater-onset** 0 of 34, pictures, since 11:15, mac-metal-ae13
-- **0102-wedge-check-crater-z37** 0 of 2, pictures, since 11:15, mac-metal-ae13
+- **0102-camera-try2** 9 of 9, pictures, since 11:15, mac-metal-ae13
+- **0102-ship-b-check** 1 of 1, checks, since 11:15, mac-metal-ae13
+- **0102-crater-onset** 15 of 34, pictures, since 11:15, mac-metal-ae13
+- **0102-wedge-check-crater-z37** 2 of 2, commit, since 11:15, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -20,7 +20,7 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-sealight-try3: 2 of 12 parts
+- 0102-sealight-try3: 11 of 12 parts
 - 0102-lip-slab2: 0 of 5 parts
 - 0102-ship-a-gate: 0 of 14 parts
 

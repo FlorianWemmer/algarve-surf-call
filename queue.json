@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T11:15:41Z",
+ "updated": "2027-01-02T11:16:21Z",
  "disk_free_gb": 122,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:11:21Z",
-   "beat": "2027-01-02T11:15:41Z",
+   "beat": "2027-01-02T11:16:21Z",
    "free_gb": 122,
-   "gpu_now": 93,
+   "gpu_now": 66,
    "gpu_10min": 59,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-camera-try2",
    "since": "2027-01-02T11:15:07Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -27,8 +27,8 @@
   {
    "id": "0102-ship-b-check",
    "since": "2027-01-02T11:15:07Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-crater-onset",
    "since": "2027-01-02T11:15:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 15,
    "total": 34,
    "large": false,
    "exclusive": false,
@@ -47,8 +47,8 @@
   {
    "id": "0102-wedge-check-crater-z37",
    "since": "2027-01-02T11:15:10Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 2,
    "total": 2,
    "large": false,
    "exclusive": false,
@@ -59,7 +59,7 @@
  "uploading": [
   {
    "id": "0102-sealight-try3",
-   "up": 2,
+   "up": 11,
    "parts": 12,
    "worker": "mac-metal-ae13"
   },
