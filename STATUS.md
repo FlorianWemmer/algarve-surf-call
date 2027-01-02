@@ -5,33 +5,32 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:22 | 129 GB | 0 %, 73 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:22 | 128 GB | 84 %, 71 % | working |
 
 ## Running (6)
 
 - **000-0-2300-shoulder-cuts2** 31 of 31, shaders, since 00:03, mac-metal-ae13
 - **000-2227-foamlook-8** 135 of 135 LARGE, shaders, since 00:08, mac-metal-ae13
 - **000-2236-cinema-barrels-m2235** 12 of 12, pictures, since 00:08, mac-metal-ae13
-- **000-0-0-001533-xl-peel-c-ship** 1 of 1, shaders, since 00:17, mac-metal-ae13
 - **000-0-1-0018-early-g** 78 of 78 LARGE, shaders, since 00:17, mac-metal-ae13
 - **000-0-1-0020-lip-hang-early** 14 of 14, shaders, since 00:20, mac-metal-ae13
+- **000-0-1-0022-foamlook-t37diag** 0 of 9, pictures, since 00:22, mac-metal-ae13
 
-## Waiting (14), in order
+## Waiting (13), in order
 
-1. 000-0-1-0022-foamlook-t37diag: 5 pictures
-2. 000-0-1-0025-field-rhythm: 78 pictures LARGE
-3. 000-0-1-0025-lip-state: 3 pictures
-4. 000-0010-rise-main-gate: 60 pictures
-5. 000-0026-aerial-ship: 84 pictures LARGE
-6. 000-2237-cinema-film-m2235: 21 pictures
-7. 000-2310-barrel-ref-fine: other
-8. 000-2325-aerial-v2-film: 12 pictures
-9. 000-2327-lcol-shoulder: 54 pictures
-10. 000-2331-aerial-refs: 16 pictures
-11. 000-2335-peel-sections-gate: 64 pictures LARGE
-12. 000-2338-aerial-v2-gate: 90 pictures LARGE
-13. 000-2345-rise-f2: 18 pictures
-14. 007dn-holes-proof: 42 pictures
+1. 000-0-1-0025-field-rhythm: 78 pictures LARGE
+2. 000-0-1-0025-lip-state: 3 pictures
+3. 000-0010-rise-main-gate: 60 pictures
+4. 000-0026-aerial-ship: 84 pictures LARGE
+5. 000-2237-cinema-film-m2235: 21 pictures
+6. 000-2310-barrel-ref-fine: other
+7. 000-2325-aerial-v2-film: 12 pictures
+8. 000-2327-lcol-shoulder: 54 pictures
+9. 000-2331-aerial-refs: 16 pictures
+10. 000-2335-peel-sections-gate: 64 pictures LARGE
+11. 000-2338-aerial-v2-gate: 90 pictures LARGE
+12. 000-2345-rise-f2: 18 pictures
+13. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
@@ -41,6 +40,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0-0-001533-xl-peel-c-ship | 01-02 00:22 | 5 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-1-0002-tube-slabdbg | 01-02 00:20 | 3 min | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 46.6 s | yes |
 | 000-2221-lcol-g | 01-02 00:17 | 12 min | 94/94 ok, JOBS 6, adapter apple/metal-3, render mean 3.2 s | yes |
 | 000-0-1-0010-sand4 | 01-02 00:17 | 5 min | 14/14 ok, JOBS 6, adapter apple/metal-3, render mean 3.0 s | yes |
@@ -50,4 +50,3 @@ All up.
 | 000-0-1-0001-tube-underdbg | 01-02 00:10 | 2 min | 6/6 ok, JOBS 6, adapter apple/metal-3, render mean 13.7 s | yes |
 | 000-0005-barrel-ref-main00 | 01-02 00:08 | 4 min | 20/20 ok, JOBS 6, adapter apple/metal-3, render mean 14.7 s | yes |
 | 000-0-1-2355-early-approach | 01-02 00:08 | 9 min | run.js rc=1 (results.json written; see logs/) | yes |
-| 000-0-1-2358-early-gather | 01-02 00:07 | 5 min | run.js rc=1 (results.json written; see logs/) | yes |

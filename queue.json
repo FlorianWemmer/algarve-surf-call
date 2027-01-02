@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:22:18Z",
- "disk_free_gb": 129,
+ "updated": "2027-01-02T00:22:52Z",
+ "disk_free_gb": 128,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:22:18Z",
-   "free_gb": 129,
-   "gpu_now": 0,
-   "gpu_10min": 73,
+   "beat": "2027-01-02T00:22:52Z",
+   "free_gb": 128,
+   "gpu_now": 84,
+   "gpu_10min": 71,
    "hold": null
   }
  ],
@@ -45,16 +45,6 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-0-001533-xl-peel-c-ship",
-   "since": "2027-01-02T00:17:00Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-0018-early-g",
    "since": "2027-01-02T00:17:12Z",
    "stage": "shaders",
@@ -73,20 +63,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-0022-foamlook-t37diag",
+   "since": "2027-01-02T00:22:36Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 9,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-0022-foamlook-t37diag",
-   "kind": "pictures",
-   "total": 9,
-   "pictures": 5,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-1-0025-field-rhythm",
    "kind": "pictures",
@@ -233,6 +222,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T00:22:33Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 332,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "481575302453322919559acca293bb7b34e51d21",
+   "id": "000-0-0-001533-xl-peel-c-ship"
+  },
   {
    "at": "2027-01-02T00:20:19Z",
    "worker": "mac-metal-ae13",
@@ -739,19 +741,6 @@
    "uploaded": true,
    "commit": "a8c64163fcddc1c4811f7dcbfd666e9dc37b7194",
    "id": "000-0-1-2302-cinema-shore3"
-  },
-  {
-   "at": "2027-01-01T23:32:07Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 812,
-   "ok": 80,
-   "total": 80,
-   "result": "80/80 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s",
-   "failed": null,
-   "parts": 48,
-   "uploaded": true,
-   "commit": "c38b3ade637dcdcc8bf59334aa19cfabe7c39c07",
-   "id": "000-0-2259-shoulder-ease"
   }
  ]
 }
