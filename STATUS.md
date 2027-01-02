@@ -5,25 +5,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:41 | 143 GB | 19 %, 33 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:41 | 144 GB | 0 %, 34 % | working |
 
-## Running (5)
+## Running (4)
 
-- **0102-white-heap4** 25 of 25, commit, since 17:37, mac-metal-ae13
 - **0102-smooth-stay4** checks, since 17:39, mac-metal-ae13
-- **0102-veil-check12** 1 of 1, checks, since 17:39, mac-metal-ae13
-- **0102-lip-streaks1** 9 of 19, pictures, since 17:40, mac-metal-ae13
-- **000-0102-strip-77** 2 of 6, pictures, since 17:40, mac-metal-ae13
+- **000-0102-strip-77** 6 of 6, commit, since 17:40, mac-metal-ae13
+- **0102-crater-next5b** 0 of 7, pictures, since 17:41, mac-metal-ae13
+- **0102-camera-under3** 0 of 46, prepare, since 17:41, mac-metal-ae13
 
 ## Waiting (2), in order
 
-1. 0102-crater-next5b: 5 pictures
-2. 0102-veil-gate12: 66 pictures LARGE
+1. 0102-veil-gate12: 66 pictures LARGE
+2. 0102-closeout-lobes-check: check
 
 ## Pictures going up
 
-- 0102-crater-crumble4: 6 of 25 parts
-- 0102-crater-crumble3: 0 of 59 parts
+- 0102-crater-crumble3: 4 of 59 parts
 - 0102-strip-51: 0 of 17 parts
 - 0102-one-white-check4: 0 of 1 parts
 - 0102-crater-who1: 0 of 2 parts
@@ -127,13 +125,19 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-sealight-glow-check: 0 of 1 parts
 - 0102-power-strips7: 0 of 1 parts
 - 0102-camera-under2: 0 of 15 parts
+- 0102-white-heap4: 0 of 53 parts
 - 0102-closeout-lobes: 0 of 17 parts
+- 0102-lip-streaks1: 0 of 2 parts
+- 0102-veil-check12: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-check12 | 01-02 17:41 | 117 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-main ok | not yet |
+| 0102-lip-streaks1 | 01-02 17:41 | 95 s | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | not yet |
+| 0102-white-heap4 | 01-02 17:41 | 4 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | not yet |
 | 0102-closeout-lobes | 01-02 17:41 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 14.5 s | not yet |
 | 0102-camera-under2 | 01-02 17:40 | 2 min | 47/47 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | not yet |
 | 0102-power-strips7 | 01-02 17:39 | 3 min | check: gpu/0102-power-strips ok | not yet |
@@ -141,6 +145,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-smooth-stay3 | 01-02 17:37 | 27 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s | not yet |
 | 000-0102-strip-76 | 01-02 17:37 | 61 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 6.2 s | yes |
 | 0102-white-heap3 | 01-02 17:37 | 4 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 13.0 s | not yet |
-| 0102-camera-under1 | 01-02 17:37 | 103 s | 31/31 ok, JOBS 5, adapter apple/metal-3, render mean 7.4 s | not yet |
-| 0102-veil-front11 | 01-02 17:35 | 32 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | not yet |
-| 000-0102-strip-75 | 01-02 17:35 | 109 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 9.9 s | yes |
