@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:55:51Z",
+ "updated": "2027-01-02T12:56:32Z",
  "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T12:55:51Z",
+   "beat": "2027-01-02T12:56:32Z",
    "free_gb": 172,
-   "gpu_now": 54,
-   "gpu_10min": 41,
+   "gpu_now": 95,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -37,7 +37,7 @@
   {
    "id": "0102-sealight-t11",
    "since": "2027-01-02T12:53:30Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 33,
    "total": 33,
    "large": false,
