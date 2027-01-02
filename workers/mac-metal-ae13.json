@@ -2,12 +2,22 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T01:30:21Z",
+ "beat": "2027-01-02T01:33:24Z",
  "free_gb": 126,
  "gpu_now": 0,
  "gpu_10min": 1,
  "hold": null,
- "running": [],
+ "running": [
+  {
+   "id": "000-0-1-0140-critic-final",
+   "since": "2027-01-02T01:33:24Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  }
+ ],
  "uploading": [],
  "upload_trouble": null
 }
