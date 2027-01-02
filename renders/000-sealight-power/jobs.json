@@ -1,0 +1,66 @@
+{
+ "note": "Zavial from the side with power's throw times: is a dark wedge left",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "zs1.8-power",
+   "route": "zavial-point?h=15&life=1&hold=187,1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.8,
+   "out": "power/zs1.8-power.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "zs2.08-power",
+   "route": "zavial-point?h=15&life=1&hold=187,1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.08,
+   "out": "power/zs2.08-power.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "zs2.4-power",
+   "route": "zavial-point?h=15&life=1&hold=187,1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.4,
+   "out": "power/zs2.4-power.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "zs2.2-power",
+   "route": "zavial-point?h=15&life=1&hold=187,1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.2,
+   "out": "power/zs2.2-power.png"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+[20:29:26] 5 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-sealight-power
+[20:29:26] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:29:26] start shaders-origin-gpu-0102-one-body-meas6 (translate 1024ffa8cd6c)
+[20:29:54] shaders-origin-gpu-0102-one-body-meas6: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:29:54] start zs1.8-power (render 1024ffa8cd6c)
+[20:29:54] start zs2.08-power (render 1024ffa8cd6c)
+[20:29:54] start zs2.4-power (render 1024ffa8cd6c)
+[20:29:54] start zs2.2-power (render 1024ffa8cd6c)
+[20:30:07] not yet: zs2.08-power lacks a shader of the guess, taken again
+[20:30:08] not yet: zs1.8-power lacks a shader of the guess, taken again
+[20:30:09] shaders-origin-gpu-0102-one-body-meas6: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:30:10] not yet: zs2.2-power lacks a shader of the guess, taken again
+[20:30:10] start zs2.2-power (render 1024ffa8cd6c)
+[20:30:10] not yet: zs2.4-power lacks a shader of the guess, taken again
+[20:30:10] start zs2.4-power (render 1024ffa8cd6c)
+[20:30:16] taken zs2.2-power 6.1s, counts when the translation has its 45 programs
+[20:30:16] taken zs2.4-power 6s, counts when the translation has its 45 programs
+[20:30:17] start zs1.8-power (render 1024ffa8cd6c)
+[20:30:21] done shaders-origin-gpu-0102-one-body-meas6 29.2s (1/5) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:30:21] done zs2.2-power 6.1s (2/5)
+[20:30:21] done zs2.4-power 6s (3/5)
+[20:30:21] 1024ffa8cd6c: 2 pictures of the guess count
+[20:30:28] taken zs1.8-power 11.1s, counts when the translation has its 45 programs
+[20:30:28] done zs1.8-power 11.1s (4/5)
+[20:30:28] 1024ffa8cd6c: 1 pictures of the guess count
+[20:30:59] start zs2.08-power (render 1024ffa8cd6c)
+[20:31:07] done zs2.08-power 8s (5/5)
+[20:31:11] metrics.js: 4 pictures in 1.96 s: /Users/flo/surf-gpu-work/out/000-sealight-power/metrics.json
+[20:31:20] sheet.js: sheets in 6.9 s
+[20:31:20] 5 of 5 ok in 114 s: /Users/flo/surf-gpu-work/out/000-sealight-power/results.json
