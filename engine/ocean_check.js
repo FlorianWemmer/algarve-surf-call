@@ -1496,7 +1496,9 @@ assert.ok(rowMiddle>.1 && rowMiddle<.6 && surfRows.wide>=40);
 {
   const steep=(age,P,from=0,to=1)=>{ let most=0; for (let s=outlineAtS.crest;s<.8;s+=.002) { const a=waveOutline(s,age,P), b=waveOutline(s+.002,age,P);
     if (-a[1]>=from && -a[1]<=to) most=Math.max(most,Math.atan2(a[1]-b[1],b[0]-a[0])*180/Math.PI); } return most; };
-  for (const P of [.3,.6,1]) {
+  // A wave without a lip starts the same way, and the weaker it is the farther it stays from upright.
+  for (const P of [0,.2,.3,.4]) assert.ok(Math.abs(steep(-.74,P)-45)<14 && steep(0,P)>50 && steep(0,P)<82 && steep(0,P)>=steep(0,Math.max(0,P-.1))-1,`a wave without a lip stands at ${steep(0,P).toFixed(0)} degrees, P ${P}`);
+  for (const P of [.45,.6,.8,1]) {
     for (const [age,angle] of [[-.74,45],[-.35,60],[-.145,75],[0,90]]) assert.ok(Math.abs(steep(age,P)-angle)<14,`${steep(age,P).toFixed(0)} degrees at ${age}, in photos ${angle}`);
 // Farther down it lies back as in the computed wave that throws farthest: 76 degrees .4 H below the top, 55 at .6, 33 at .8
     if (P===1) for (const [down,angle] of [[.4,76],[.6,55],[.8,33]]) assert.ok(Math.abs(steep(0,P,down,down+.03)-angle)<8,`${steep(0,P,down,down+.03).toFixed(0)} degrees ${down} H below the top of a face about to throw, computed ${angle}`);
