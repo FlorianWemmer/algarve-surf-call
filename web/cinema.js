@@ -96,7 +96,7 @@ const reelRides={
   // High above: the board draws its line on the face.
   over:(s,u)=>({eye:[s.calm.x+s.way*reelMix(5,1,u),s.calm.y+reelMix(19,14,u),s.calm.z+reelMix(13,10,u)],look:[s.calm.x+s.way*1.5,0,s.calm.z-.5],lens:40,roll:s.way*.10,air:.4}),
   // A camera on the nose of the board looks back at the surfer, the wave behind him.
-  nose:s=>({eye:s.on(0,.30,1.12),look:s.on(0,reelMix(.42,.84,s.stands),-.25),lens:80,mount:1,roll:.2*s.bank,close:true}),
+  nose:s=>({eye:s.on(0,.45,1.25),look:s.on(0,reelMix(.42,.84,s.stands),-.25),lens:80,mount:1,roll:.2*s.bank,close:true}),
   // What he sees himself. The eye is just above and before his head, which is not drawn for him: to the side of his toes,
   // lower when he lies, further forward on a long board. His body leans, his head stays nearly level: a fifth of the
   // lean, and minus, as the camera turns the other way round than the board in ocean.js.
@@ -146,7 +146,7 @@ function reelRide(ride,turn) {
 // a surfer and the water are. step() says for every picture where the camera is.
 function direct(stage) {
   const {uniforms}=stage, clock=uniforms.clock, seeds=[1.3,4.1,7.7];
-  let on=false, turn=0, set=null, shots=[], next=0, shot=null, age=0, dark=0, still=false, calmed=null, level=null;
+  let on=false, turn=0, set=null, shots=[], next=0, shot=null, age=0, dark=0, still=false, calmed=null, level=null, rise=null;
   // Behind the curtain: the next beach is set up there, and it stays closed until its first pictures are complete.
   const curtain=.75;
   // A round without a single shot goes on to the next beach, once round the coast at most. If none has a shot the
@@ -178,7 +178,7 @@ function direct(stage) {
     if (shot.fade && last) stage.hold(shot.fade);
     if (!shot.ride) wave();
     else if (shot.ride!==last?.ride) { clock.value=shot.ride.pops+shot.start; calmed=null; }
-    level=null;
+    level=rise=null;
     if (next===2) stage.prepare(reelPlaces[(turn+1)%reelPlaces.length][0]);
   }
   // Water and boards answer a picture later than they are asked. Follow them softly, and at once after a cut.
@@ -194,10 +194,16 @@ function direct(stage) {
     const {eye:[x,height,z],look,lens,roll=0,hand=0,air=0,mount=0,afloat,close=false,blind}=view, water=stage.water(x,z);
     let y=height;
     if (afloat) {
-      // Head and arms of a swimmer give way a little later than the water, and never go under.
+      // Head and arms of a swimmer give way a little later than the water.
       if (water!=null) level=follow(level,water,dt,.22);
-      y=Math.max(y+afloat*(level ?? 0),(water ?? 0)+.28);
-    } else if (!mount && water!=null) y=Math.max(y,water+.9);
+      y+=afloat*(level ?? 0);
+    }
+    // Never under water, and softly up until the subject shows over every wave before it.
+    if (water!=null) {
+      const hidden=(blind ? [] : [.2,.4,.6]).map(f=>((stage.water(reelMix(x,look[0],f),reelMix(z,look[2],f)) ?? -9)+.3-f*look[1])/(1-f)-y);
+      rise=follow(rise,Math.max(0,...hidden),dt,.7);
+      y=Math.max(y+rise,water+(afloat || mount ? .35 : .9));
+    }
     y=Math.max(y,stage.ground(x,z)+.9);
     const shake=hand*.0035*lens/40+air*.0022+mount*.006, rate=mount ? 2.2 : 1;
     const [pan,tilt,lean]=seeds.map(s=>still ? 0 : shake*reelDrift(rate*age,s+next));

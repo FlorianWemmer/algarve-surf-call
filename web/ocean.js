@@ -9968,7 +9968,16 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }
   function answer([x,z,yaw]) {
     asks.push([x,z,yaw]);
-    return felt().find(f=>(f.asked[2]===0)===(yaw===0) && Math.hypot(f.asked[0]-x,f.asked[1]-z)<4);
+    const off=f=>(f.asked[2]===0)===(yaw===0) ? Math.hypot(f.asked[0]-x,f.asked[1]-z) : Infinity;
+    return felt().reduce((best,f)=>off(f)<(best ? off(best) : 4) ? f : best,null);
+  }
+  // The drawn water stands up to 3 m beside the place asked about: take a row of answers and read the height between them.
+  function waterOver(x,z) {
+    const from=z+bendAt(uniforms.bay.value,uniforms.halfWidth.value,x), row=[-1.25,1,3.25].map(d=>answer([x,from+d,0]));
+    if (!row.every(Boolean)) return null;
+    const line=row.flatMap(f=>[f.tail,f.middle,f.bow]), heights=[];
+    line.slice(1).forEach((b,i)=>{ const a=line[i], t=(z-a[2])/(b[2]-a[2]); if (t>=0 && t<=1) heights.push(lerp(a[1],b[1],t)); });
+    return heights.length ? Math.min(...heights) : row[1].middle[1];
   }
   const landAt=(x,z)=>{ const y=coast.geometry.userData.height(x-coast.position.x,z-coast.position.z)-uniforms.tide.value; return Number.isFinite(y) ? y : -9; };
   function places() {
@@ -10000,7 +10009,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     curtain:shut=>$('cinema').classList.toggle('shut',shut),
     announce(name) { const title=$('filmed'); title.textContent=name; title.getAnimations().forEach(a=>{ a.cancel(); a.play(); }); },
     nextWave:()=>nextSet()+setApproach,
-    water:(x,z)=>answer([x,z+bendAt(uniforms.bay.value,uniforms.halfWidth.value,x),0])?.middle[1] ?? null,
+    water:waterOver,
     rides() {
       const [first,...rest]=ridesOf(lineup,20,900), second=rest.find(r=>r.who!==first.who && Math.abs(r.pops-first.pops)>20);
       return [first,second].filter(Boolean);
