@@ -5,7 +5,7 @@ import {
   paddlePose, pair, plus, popUp, pose, pronePose, rideLine, ridePose, scaled, seatPose, sitPose, size3, slidePose, slideUp, softly, spillOf, spills,
   surferOf, swimPose, tailOf, takeoffs, tethered, trailOf, tumblePose, unit3, vec, wadePace, wadePose, weightAt} from './surfer.js';
 import {direct, reelHour} from './cinema.js';
-import {heightTable} from './gpu/outline.js';
+import {bakeHeight} from './gpu/outline.js';
 // The surf scene. Metres and seconds: x along the beach, y up, +z toward the shore.
 // Random numbers from 0 to 1, the same after every start.
 function seeded(seed) {
@@ -633,7 +633,7 @@ function patterned(T,data,size,anisotropy,wrap=T.RepeatWrapping) {
   return map;
 }
 function waveUniforms(T) {
-  const heights=heightTable(), heightMap=smoothMap(T,heights.data,heights.width,heights.height);
+  const heights=bakeHeight(), heightMap=smoothMap(T,heights.data,heights.width,heights.height);
   heightMap.type=T.HalfFloatType;
   return {heightMap:{value:heightMap},face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
           closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},crestSeed:{value:new T.Vector4()},peelGain:{value:.065},sectionBands:{value:1},
@@ -943,7 +943,7 @@ const peelSlope=1.15;
 const lipCarry=lipRun+12*peelSlope;
 // Coarse foam memory of the bay: cells, then x from, to and metres offshore of the bank from, to.
 const memoryCells=[256,128], memoryRange=[-464,464,-291,65];
-const throwHalf=128, throwCells=512;
+const throwHalf=128, throwCells=512, throwEven=.5;
 const sectionShader=`
 uniform float face, closing, pitching, halfWidth;
 ${bankShader}
@@ -1077,15 +1077,15 @@ float alongWave(float x, float d) {
 float phaseAt(float x, float d, float time) {
   return k*alongWave(x,d+(${planRange.toFixed(4)}-170.*texture2D(bankLine,vec2(x*.0009765625+.5,.5)).z)*(1.-smoothstep(29.,${29+planFade}.,d))) + omega*(time-2.);
 }
-// Metres past the bank where each column throws, one row for even and one for odd waves (waveMaps()).
+// Where each column throws, one row for even and one for odd waves (waveMaps()): metres past the bank, how much of a lip, height in faces.
 uniform sampler2D throws;
 float throwAlone(float x,float m){
   float group=crestGroup(x,m), bank=bankAt(x)+outerShift(x,group);
   return (.375-peelDrive(x,clock-(phaseAt(x,bank,clock)-m)/omega,m))/peelGain+ownLine(x,group);
 }
 // Asked only where lips are, which lies within the picture.
-vec2 throwRun(float x,float m){
-  return textureLod(throws,vec2(.5+x*${(.5*(throwCells-1)/throwCells/throwHalf).toFixed(8)},.25+.5*mod(floor(m/6.2831853+.5),2.)),0.).rg;
+vec3 throwRun(float x,float m){
+  return textureLod(throws,vec2(.5+x*${(.5*(throwCells-1)/throwCells/throwHalf).toFixed(8)},.25+.5*mod(floor(m/6.2831853+.5),2.)),0.).rgb;
 }
 // Crest phase of the wave to follow here. It changes 2 radians before the next crest arrives.
 float carrier(float phase){ return 6.2831853*floor((phase+2.)/6.2831853); }
@@ -1095,9 +1095,12 @@ float jetWave=0.;
 // Height of a wave over its trough, 1 at the crest (gpu/outline.js). ahead: place before the crest in wave heights, age: as lipAgeOf().
 uniform sampler2D heightMap;
 float outlineHeight(float ahead,float age,float P){
-  float p=2.*clamp(P,0.,1.), low=min(1.,floor(p)), behind=1./cosh(.46*min(ahead,0.));
-  vec2 uv=vec2((clamp((ahead+2.)/5.,0.,1.)*127.+.5)/128.,(clamp((age+3.)/5.5,0.,1.)*63.+.5)/192.);
-  float h=mix(textureLod(heightMap,uv+vec2(0.,low/3.),0.).r,textureLod(heightMap,uv+vec2(0.,(low+1.)/3.),0.).r,p-low);
+  P=clamp(P,0.,1.);
+  // Layers at P 0, .2, .25, .5, .75 and 1, rows even in age after -.5 and squeezed before, as gpu/outline.js bakes them.
+  float p=P<.2 ? 5.*P : P<.25 ? 1.+20.*(P-.2) : 2.+4.*(P-.25), low=min(4.,floor(p)), behind=1./cosh(.46*min(ahead,0.));
+  float row=clamp(((age>=-.5 ? age : -.5-.5*log(1.+(-.5-age)*2.))+1.5)/4.,0.,1.);
+  vec2 uv=vec2((clamp((ahead+2.)/5.,0.,1.)*127.+.5)/128.,(low*64.+row*63.+.5)/384.);
+  float h=mix(textureLod(heightMap,uv,0.).r,textureLod(heightMap,uv+vec2(0.,1./6.),0.).r,p-low);
   return ahead<-2. ? h*behind*behind/.4731 : h;
 }
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
@@ -1232,12 +1235,13 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float p2 = peak*peak;
   vec3 pass = 1.-smoothstep(vec3(1.2),vec3(3.14),stepAngle*vec3(1.,2.,3.));
   float form = (pass.x*peak + pass.y*.18*(2.*p2-1.) + pass.z*.05*peak*(4.*p2-3.))/1.05;
-  float gathered=smoothstep(-40.,-15.,d-bank)*(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle));
+  float gathered=(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle));
   // Place before the nearest crest and the age of its throw there: one outline from swell to white water.
   float rate=k*incidence.y, near=6.2831853*floor(phase/6.2831853+.5), off=phase-near, tall=max(.1,2.*a);
   float place=(pass.x*travel*slope*incidence.y-off/rate)/tall;
-  float throwing=throwsOf(near), hard=throwing*plungeOf(near);
-  float born=lipAgeOf(hard,(off+(bank-clamp(throwRun(x,near).x,-7.,${lipCarry.toFixed(1)})-d)*rate)/omega,tall);
+  vec3 throwing=throwRun(x,near);
+  float hard=throwsOf(near)*plungeOf(near)*throwing.y;
+  float born=lipAgeOf(hard,(off+(bank-clamp(throwing.x,-7.,${lipCarry.toFixed(1)})-d)*rate)/omega,tall);
   // Out in deeper water the same wave is longer for its height (solitary wave).
   place/=pow(1.+.0195*max(0.,d-bank)/max(.1,face),1.5);
   float crestHeight=outlineHeight(place,born,hard)*(1.-smoothstep(2.2,3.14,abs(off)))/mix(1.,.72,smoothstep(1.,2.5,born));
@@ -1325,14 +1329,11 @@ vec4 jetSection(float x,float m,float time,out float d){
   float shift=outerShift(x,group), bank=bankAt(x)+shift;
   float over=(phaseAt(x,bank,time)-m)/omega;
   if(over<-3. || over>14.) return vec4(0.);
-  vec2 line=throwRun(x,m);
-  float run=line.x, own=min(line.y,line.x), past=clamp(run,-7.,${lipCarry.toFixed(1)});
+  vec3 line=throwRun(x,m);
+  float past=clamp(line.x,-7.,${lipCarry.toFixed(1)}), H=face*line.z;
   float a=(phaseAt(x,bank-past,time)-m)/omega;
   if(a>5.) return vec4(0.);
-  vec4 formed=sampleProfile(x,max(2.,clamp(own,-7.,${lipRun.toFixed(1)})),group,shift);
-  float H=face*group*max(formed.x,1.)*crestRise(x,m,0.);
-  float strength=smoothstep(0.,.35,formed.y)*(1.-smoothstep(6.,${lipRun.toFixed(1)},own));
-  float w=smoothstep(.8,1.5,H*min(formed.x,1.))*strength*(1.-smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x)));
+  float w=line.y*(1.-smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x)));
   float edge=phaseAt(x,lipBank(x),time)-m;
   w*=smoothstep(-2.,-1.5,edge)*(1.-smoothstep(3.7,4.28,edge))*smoothstep(-3.,-2.4,over);
   d=29.+(m-omega*(time-2.)-k*incidence.x*x)/(k*incidence.y);
@@ -1367,7 +1368,7 @@ float jetSplash(float s,float age,float crash){
   float dx=s-1.-.8*max(0.,age-1.);
   return crash*(1.-smoothstep(.12,.81,abs(dx)));
 }
-// Water under the lip: hollows the face, then adds white and a splash where the sheet lands.
+// Water under the lip: white and a splash where the sheet lands.
 vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
   impact=0.;
   vec4 seeds=6.2831853*waveRow(jetWave,2);
@@ -1384,15 +1385,7 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
   }
   if(j.w>0.){
     float w=smoothstep(.0,.25,j.w)*smoothstep(-1.05,.55,j.z)*(1.-smoothstep(1.05,2.6,j.z));
-    float carved=smoothstep(${overturnFoot.taper[0].toFixed(2)},${overturnFoot.taper[1].toFixed(2)},j.w)*smoothstep(.2,1.,j.z)*(1.-smoothstep(1.05,2.6,j.z));
     float s=(p.z-C.z)/max(.01,j.x*j.w);
-    float settle=smoothstep(1.3,2.2,j.z);
-    float edge=max(0.,.425-abs(s));
-    float arc=max(s,0.)+settle*edge*edge/1.7;
-    float top=s>0. ? mix(C.y,p.y,settle*(1.-smoothstep(0.,.85,s))) : p.y;
-    float wall=top-j.y*j.w*cavity(arc,plungeFrom(j),j.z);
-    wall-=max(0.,C.y-p.y-j.y*j.w)*smoothstep(.45,1.9,s);
-    p.y=mix(p.y,wall,carved*(1.-smoothstep(1.2,3.4,s)));
     float crash=w*smoothstep(.95,1.5,j.z+.05*sin(1.1*p.x+seeds.w))*(1.-smoothstep(1.45,1.95,j.z));
     float splash=jetSplash(s,j.z,crash);
     p.y+=j.y*j.w*(.08+.10*plungeFrom(j))*(1.+tongue)*splash*smoothstep(1.,1.13,j.z);
@@ -1537,7 +1530,7 @@ function waveMaps(T,renderer,uniforms,fine) {
     }`}));
   quad.frustumCulled=false;
   const flat=new T.Camera();
-  const line=new T.WebGLRenderTarget(throwCells,2,{type:T.HalfFloatType,depthBuffer:false});
+  const [raw,line]=[0,1].map(()=>new T.WebGLRenderTarget(throwCells,2,{type:T.HalfFloatType,depthBuffer:false}));
   const spread=new T.Mesh(quad.geometry,new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,vertexShader:quad.material.vertexShader,
     fragmentShader:waves+`
     void main(){
@@ -1552,9 +1545,30 @@ function waveMaps(T,renderer,uniforms,fine) {
         float from=max(first,throwAlone(there,m)), r=from+${peelSlope.toFixed(2)}*abs(there-x);
         if(r<run){ run=r; own=from; }
       }
-      gl_FragColor=vec4(run,own,0.,1.);
+      float group=crestGroup(x,m);
+      own=min(own,run);
+      vec4 formed=sampleProfile(x,max(2.,clamp(own,-7.,${lipRun.toFixed(1)})),group,outerShift(x,group));
+      float tall=group*max(formed.x,1.)*crestRise(x,m,0.);
+      float lip=smoothstep(.8,1.5,face*tall*min(formed.x,1.))*smoothstep(0.,.35,formed.y)*(1.-smoothstep(6.,${lipRun.toFixed(1)},own));
+      gl_FragColor=vec4(clamp(run,-7.,${lipCarry.toFixed(1)}),lip,tall,mod(floor(m/6.2831853+.5),64.));
     }`}));
   spread.frustumCulled=false;
+  // Water hangs together over about half a wave height of crest: no gate above may make a step. Only within one wave. Twin: throwOf().
+  uniforms.throwsRaw={value:raw.texture};
+  const even=new T.Mesh(quad.geometry,new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,vertexShader:quad.material.vertexShader,
+    fragmentShader:`uniform sampler2D throwsRaw;
+    uniform float face;
+    void main(){
+      ivec2 cell=ivec2(gl_FragCoord.xy);
+      vec4 here=texelFetch(throwsRaw,cell,0), sum=vec4(0.);
+      float width=clamp(${throwEven.toFixed(2)}*face*here.z,.4,2.)*${((throwCells-1)/(2*throwHalf)).toFixed(6)};
+      for(int i=-12;i<=12;i++){
+        vec4 there=texelFetch(throwsRaw,ivec2(clamp(cell.x+i,0,${throwCells-1}),cell.y),0);
+        sum+=vec4(there.xyz,1.)*exp(-.5*float(i*i)/(width*width))*step(abs(there.w-here.w),.5);
+      }
+      gl_FragColor=vec4(sum.xyz/sum.w,1.);
+    }`}));
+  even.frustumCulled=false;
   // Foam memory. r: fresh, g and b: lace with a short and a long life, a: seconds since the water broke.
   const remembered=[0,1].map(()=>new T.WebGLRenderTarget(memoryCells[0],memoryCells[1],{type:T.HalfFloatType,depthBuffer:false}));
   remembered.forEach(t=>t.texture.magFilter=t.texture.minFilter=T.LinearFilter);
@@ -1611,9 +1625,11 @@ function waveMaps(T,renderer,uniforms,fine) {
       uniforms.clock.value=now;
     },
     since:()=>kept===null ? null : uniforms.clock.value-kept};
-  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,parts:[[spread,line],[surface,waves_],[quad,lip],[recall,remembered[0]]],draw(throwing) {
-    renderer.setRenderTarget(line);
+  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,parts:[[spread,raw],[even,line],[surface,waves_],[quad,lip],[recall,remembered[0]]],draw(throwing) {
+    renderer.setRenderTarget(raw);
     renderer.render(spread,flat);
+    renderer.setRenderTarget(line);
+    renderer.render(even,flat);
     renderer.setRenderTarget(waves_);
     renderer.setClearColor(0,0);
     renderer.render(surface,top);
@@ -6954,24 +6970,48 @@ function makeRider(T,scene,sea,camera,volume) {
     const crossed=2+(m-sea.k.value*(direction.x*x+direction.y*(bank-29))-offset(x,bank))/omega;
     return (.375-peelDrive(sea,x,crossed,m))/sea.peelGain.value+ownLine(sea,x,group);
   }
+  // CPU twin of the throw map: where cell c of wave n throws, how much of a lip, how high. Kept, as it stays the same while the wave lives.
+  let thrown=new Map(), thrownFor='';
+  function throwCell(n,c) {
+    const key=n*throwCells+c;
+    if (thrown.has(key)) return thrown.get(key);
+    const x=throwHalf*(2*c/(throwCells-1)-1), m=tau*n, [group]=standing(x,m);
+    let run=1e4, own=1e4;
+    for (let i=-30;i<=30;i++) {
+      const there=x+.4*i, from=Math.max(throwFirst(sea,there,m),throwAlone(there,m)), r=from+peelSlope*Math.abs(there-x);
+      if (r<run) { run=r; own=from; }
+    }
+    own=Math.min(own,run);
+    const formed=Math.max(2,clamp(own,-7,lipRun)), gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,formed,group);
+    const tall=group*Math.max(1,gain)*crestDrawn(x,m,sea.crestSeed.value.w,sea);
+    const lip=smooth(sea.face.value*tall*Math.min(1,gain),.8,1.5)*smooth(rollerAt(sea,x,formed,group),0,.35)*(1-smooth(own,6,lipRun));
+    const cell=[clamp(run,-7,lipCarry),lip,tall];
+    thrown.set(key,cell);
+    return cell;
+  }
+  function throwOf(x,n) {
+    const now=[sea.face,sea.k,sea.omega,sea.peelGain].map(u=>u.value).join()+[sea.bankLine,sea.plunges,sea.profileRoller].map(u=>u.value.version);
+    if (now!==thrownFor || thrown.size>2e4) { thrown=new Map(); thrownFor=now; }
+    const at=clamp((x/throwHalf+1)/2*(throwCells-1),0,throwCells-1), c=Math.min(throwCells-2,Math.floor(at)), f=at-c;
+    const evened=c=>{
+      const width=clamp(throwEven*sea.face.value*throwCell(n,c)[2],.4,2)*(throwCells-1)/(2*throwHalf), sum=[0,0,0];
+      let all=0;
+      for (let i=-12;i<=12;i++) { const g=Math.exp(-.5*i*i/(width*width)); all+=g; throwCell(n,clamp(c+i,0,throwCells-1)).forEach((v,j)=>sum[j]+=g*v); }
+      return sum.map(v=>v/all);
+    };
+    const a=evened(c), b=evened(c+1);
+    return a.map((v,j)=>lerp(v,b[j],f));
+  }
   // CPU twin of jetAnchor() for wave n: strength P, height H, weight w, age t (.26 tip leaves, 1 it lands).
   function throwAt(x,n,clock) {
     const P=plungeAt(sea,n);
     if (!throwsAt(sea,n) || sea.face.value<=1 || direction.y<.3 || Math.abs(x)>=lipHalf) return null;
     const m=tau*n, omega=sea.omega.value, [group,bank]=standing(x,m);
     const phase=d=>sea.k.value*(direction.x*x+direction.y*(d-29))+omega*(clock-2)+offset(x,d)-m;
-    let run=1e4, own=1e4;
-    for (let i=-30;i<=30;i++) {
-      const there=x+.4*i, first=throwFirst(sea,there,m);
-      const from=Math.max(first,throwAlone(there,m)), r=from+peelSlope*Math.abs(there-x);
-      if (r<run) { run=r; own=from; }
-    }
-    const a=phase(bank-clamp(run,-7,lipCarry))/omega, formed=Math.max(2,clamp(own,-7,lipRun));
-    const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,formed,group), H=sea.face.value*group*Math.max(1,gain)*crestDrawn(x,m,sea.crestSeed.value.w,sea);
-    const strength=smooth(rollerAt(sea,x,formed,group),0,.35)*(1-smooth(own,6,lipRun));
+    const [run,lip,tall]=throwOf(x,n), a=phase(bank-run)/omega, H=sea.face.value*tall;
     const ordinary=bankOf(x,0)+Math.max(...[1,2,3,4].map(j=>offshoreShift(sea.profileRoller.value.image.data,x,1+j/16)));
     const edge=phase(ordinary), over=phase(bank)/omega;
-    const w=smooth(H*Math.min(1,gain),.8,1.5)*strength*(1-smooth(Math.abs(x),lipHalf-5,lipHalf))*smooth(edge,-2,-1.5)*(1-smooth(edge,3.7,4.28))*smooth(over,-3,-2.4);
+    const w=lip*(1-smooth(Math.abs(x),lipHalf-5,lipHalf))*smooth(edge,-2,-1.5)*(1-smooth(edge,3.7,4.28))*smooth(over,-3,-2.4);
     return {P,H,w,run,t:lipAge(P,a,H)};
   }
   // The plan is kept in steps of .67 m. Evened out over 8 m, so that nobody who follows the crest is jolted.

@@ -6,7 +6,7 @@ const vm = require('node:vm');
 // A scene script without its import and export lines
 const script = name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8').replace(/^(?:import|export) \{[^}]*\}.*/gm,'');
 // In a function, not at the top of a context: there every name is looked up on the global object, four times slower.
-const inside=vm.runInNewContext('(Math=>{'+['shore','surfer','gpu/outline','ocean'].map(script).join('\n')+'\n;return name=>eval(name)})(Math)');
+const inside=vm.runInNewContext('((Math,atob)=>{'+['shore','surfer','gpu/outline','ocean'].map(script).join('\n')+'\n;return name=>eval(name)})(Math,atob)',{atob});
 // Everything the three scripts declare, by name.
 const page=new Proxy({},{get:(_,name)=>inside(name)});
 const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,
