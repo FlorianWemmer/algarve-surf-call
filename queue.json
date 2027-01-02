@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:23:08Z",
- "disk_free_gb": 192,
+ "updated": "2027-01-02T12:23:44Z",
+ "disk_free_gb": 193,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:23:08Z",
-   "free_gb": 192,
-   "gpu_now": 75,
-   "gpu_10min": 47,
+   "beat": "2027-01-02T12:23:44Z",
+   "free_gb": 193,
+   "gpu_now": 82,
+   "gpu_10min": 50,
    "hold": null
   }
  ],
@@ -17,19 +17,9 @@
   {
    "id": "0102-camera-wave1",
    "since": "2027-01-02T12:20:59Z",
-   "stage": "pictures",
-   "done": 22,
+   "stage": "commit",
+   "done": 24,
    "total": 24,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-wavecheck4",
-   "since": "2027-01-02T12:20:59Z",
-   "stage": "wavecheck",
-   "done": 0,
-   "total": 0,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,7 +38,7 @@
    "id": "0102-critic-probe2",
    "since": "2027-01-02T12:22:23Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -147,19 +137,31 @@
  ],
  "uploading": [
   {
-   "id": "0102-closeout-gate4",
-   "up": 8,
-   "parts": 14,
+   "id": "0102-closeout-reel",
+   "up": 10,
+   "parts": 29,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-closeout-reel",
+   "id": "0102-closeout-wavecheck4",
    "up": 0,
-   "parts": 29,
+   "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T12:23:39Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 160,
+   "ok": 0,
+   "total": 0,
+   "result": "wavecheck, 7 cases",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-closeout-wavecheck4"
+  },
   {
    "at": "2027-01-02T12:22:20Z",
    "worker": "mac-metal-ae13",
@@ -181,7 +183,8 @@
    "result": "61/61 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s",
    "failed": null,
    "parts": 14,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "2f89aa3bb26b61d9e96fe0879e79993401da4871",
    "id": "0102-closeout-gate4"
   },
   {
@@ -664,19 +667,6 @@
    "uploaded": true,
    "commit": "9a0d4cbf02f31bd7618dcc02a0dd9eff87e4648c",
    "id": "0102-farm-time3"
-  },
-  {
-   "at": "2027-01-02T11:57:36Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 189,
-   "ok": 102,
-   "total": 102,
-   "result": "102/102 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s",
-   "failed": null,
-   "parts": 31,
-   "uploaded": true,
-   "commit": "25ba0b66903d031e254e630895d531c6453b527b",
-   "id": "0102-wedge-judge-face"
   }
  ]
 }

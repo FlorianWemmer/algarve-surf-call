@@ -5,14 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:23 | 192 GB | 75 %, 47 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:23 | 193 GB | 82 %, 50 % | working |
 
-## Running (4)
+## Running (3)
 
-- **0102-camera-wave1** 22 of 24, pictures, since 12:20, mac-metal-ae13
-- **0102-closeout-wavecheck4** wavecheck, since 12:20, mac-metal-ae13
+- **0102-camera-wave1** 24 of 24, commit, since 12:20, mac-metal-ae13
 - **0102-closeout-wavecheck4base** wavecheck, since 12:21, mac-metal-ae13
-- **0102-critic-probe2** 0 of 4, pictures, since 12:22, mac-metal-ae13
+- **0102-critic-probe2** 1 of 4, pictures, since 12:22, mac-metal-ae13
 
 ## Waiting (8), in order
 
@@ -27,15 +26,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-closeout-gate4: 8 of 14 parts
-- 0102-closeout-reel: 0 of 29 parts
+- 0102-closeout-reel: 10 of 29 parts
+- 0102-closeout-wavecheck4: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-closeout-wavecheck4 | 01-02 12:23 | 2 min | wavecheck, 7 cases | not yet |
 | 0102-closeout-reel | 01-02 12:22 | 95 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 29.4 s | not yet |
-| 0102-closeout-gate4 | 01-02 12:21 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | not yet |
+| 0102-closeout-gate4 | 01-02 12:21 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | yes |
 | 0102-crater-ridge2 | 01-02 12:20 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | yes |
 | 0102-critic-probe | 01-02 12:20 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | yes |
 | 0102-closeout-above4 | 01-02 12:20 | 2 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | yes |
@@ -43,4 +43,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-camera-wave0 | 01-02 12:19 | 86 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | yes |
 | 0102-foam-edge-check3 | 01-02 12:18 | 114 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-foam-edge ok | yes |
 | 0102-sealight-t10 | 01-02 12:18 | 2 min | 23/23 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | yes |
-| 0102-foam-edge-gate2 | 01-02 12:18 | 2 min | 78/78 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | yes |
