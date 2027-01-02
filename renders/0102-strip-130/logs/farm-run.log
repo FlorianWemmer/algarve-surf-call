@@ -1,0 +1,63 @@
+[21:02:14] 14 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-130
+[21:02:14] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:02:14] start tnow (translate b53e6a1e8e8a)
+[21:02:14] start tway (translate efaa69800eaa)
+[21:02:14] start tnew (translate 34a466e3a605)
+[21:02:15] build 34a466e3a605 (origin/gpu/0102-one-body-meas6): page
+[21:02:16] tnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:02:16] start now-tonel (render b53e6a1e8e8a)
+[21:02:16] tway: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:02:16] tnew: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:02:17] start now-tube (render b53e6a1e8e8a)
+[21:02:25] not yet: now-tonel lacks a shader of the guess, taken again
+[21:02:25] start way-tonel (render efaa69800eaa)
+[21:02:27] tnow: pictures go on with a guess of 65 programs, each is checked against the translation
+[21:02:28] not yet: now-tube lacks a shader of the guess, taken again
+[21:02:28] start now-tube (render b53e6a1e8e8a)
+[21:02:29] start now-carra (render b53e6a1e8e8a)
+[21:02:30] start now-aside (render b53e6a1e8e8a)
+[21:02:30] start now-side (render b53e6a1e8e8a)
+[21:02:32] not yet: way-tonel lacks a shader of the guess, taken again
+[21:02:32] start now-tonel (render b53e6a1e8e8a)
+[21:02:35] taken now-tube 6.4s, counts when the translation has its 44 programs
+[21:02:35] start new-tonel (render 34a466e3a605)
+[21:02:38] not yet: new-tonel lacks a shader of the guess, taken again
+[21:02:38] taken now-carra 8.9s, counts when the translation has its 44 programs
+[21:02:38] taken now-tonel 6.6s, counts when the translation has its 44 programs
+[21:02:38] taken now-aside 8.8s, counts when the translation has its 44 programs
+[21:02:38] taken now-side 8.6s, counts when the translation has its 45 programs
+[21:02:39] done tnow 24s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:02:39] done now-tube 6.4s (2/14)
+[21:02:39] done now-carra 8.9s (3/14)
+[21:02:39] done now-tonel 6.6s (4/14)
+[21:02:39] done now-aside 8.8s (5/14)
+[21:02:39] done now-side 8.6s (6/14)
+[21:02:39] b53e6a1e8e8a: 5 pictures of the guess count
+[21:02:49] tway: pictures go on with a guess of 65 programs, each is checked against the translation
+[21:02:49] start way-tonel (render efaa69800eaa)
+[21:02:49] start way-tube (render efaa69800eaa)
+[21:02:49] start way-side (render efaa69800eaa)
+[21:02:49] start way-carra (render efaa69800eaa)
+[21:02:49] start way-aside (render efaa69800eaa)
+[21:02:52] tnew: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:03:00] taken way-tonel 11s, counts when the translation has its 44 programs
+[21:03:00] start new-tonel (render 34a466e3a605)
+[21:03:00] taken way-carra 11.1s, counts when the translation has its 44 programs
+[21:03:00] taken way-side 11.1s, counts when the translation has its 45 programs
+[21:03:00] taken way-tube 11.6s, counts when the translation has its 44 programs
+[21:03:00] taken way-aside 11.9s, counts when the translation has its 44 programs
+[21:03:02] done tway 46.6s (7/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:03:02] done way-tonel 11s (8/14)
+[21:03:02] done way-carra 11.1s (9/14)
+[21:03:02] done way-side 11.1s (10/14)
+[21:03:02] done way-tube 11.6s (11/14)
+[21:03:02] done way-aside 11.9s (12/14)
+[21:03:02] efaa69800eaa: 5 pictures of the guess count
+[21:03:02] done tnew 46.6s (13/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:03:03] taken new-tonel 3.5s, counts when the translation has its 45 programs
+[21:03:03] done new-tonel 3.5s (14/14)
+[21:03:03] 34a466e3a605: 1 pictures of the guess count
+[21:03:25] metrics.js: 11 pictures in 19.37 s: /Users/flo/surf-gpu-work/out/0102-strip-130/metrics.json
+[21:03:32] sheet.js: sheets in 6.7 s
+[21:03:47] lossless.js: 22 pictures (0 as differences) 35.5 -> 15.2 MB (42.9 %), pixels checked, in 12.8 s
+[21:03:47] 14 of 14 ok in 93 s: /Users/flo/surf-gpu-work/out/0102-strip-130/results.json
