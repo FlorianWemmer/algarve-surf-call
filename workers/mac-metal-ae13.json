@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T19:55:56Z",
- "free_gb": 167,
- "gpu_now": 26,
- "gpu_10min": 25,
+ "beat": "2027-01-02T19:56:31Z",
+ "free_gb": 168,
+ "gpu_now": 55,
+ "gpu_10min": 26,
  "hold": null,
  "running": [
   {
    "id": "000-sealight-side4",
    "since": "2027-01-02T19:55:34Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-lip-rimtest2",
    "since": "2027-01-02T19:55:34Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 8,
    "large": false,
    "exclusive": false
