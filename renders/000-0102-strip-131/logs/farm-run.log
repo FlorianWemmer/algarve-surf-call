@@ -1,0 +1,64 @@
+[21:02:51] 13 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-131
+[21:02:51] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:02:51] start ta (translate 372e8db2f33e)
+[21:02:51] start tb (translate b1586a5b6309)
+[21:02:51] start tg (translate 105ae8718ca9)
+[21:02:55] build b1586a5b6309 (origin/gpu/0102-one-strip-show9): page
+[21:02:55] build 105ae8718ca9 (origin/gpu/0102-one-strip-gapn): page
+[21:03:00] ta: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:03:00] start bare (render 372e8db2f33e)
+[21:03:01] tg: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:03:01] start gap (render 105ae8718ca9)
+[21:03:02] tb: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:03:02] start side (render b1586a5b6309)
+[21:03:02] start age (render b1586a5b6309)
+[21:03:04] start slope (render b1586a5b6309)
+[21:03:15] not yet: gap lacks a shader of the guess, taken again
+[21:03:15] start columns (render b1586a5b6309)
+[21:03:15] not yet: bare lacks a shader of the guess, taken again
+[21:03:15] start share (render b1586a5b6309)
+[21:03:16] not yet: age lacks a shader of the guess, taken again
+[21:03:16] ta: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:03:16] start bare (render 372e8db2f33e)
+[21:03:17] not yet: side lacks a shader of the guess, taken again
+[21:03:20] not yet: slope lacks a shader of the guess, taken again
+[21:03:24] not yet: columns lacks a shader of the guess, taken again
+[21:03:24] tg: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:03:24] not yet: share lacks a shader of the guess, taken again
+[21:03:24] start gap (render 105ae8718ca9)
+[21:03:27] done ta 32s (1/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:03:28] taken bare 12.7s, counts when the translation has its 44 programs
+[21:03:28] done bare 12.7s (2/13)
+[21:03:28] 372e8db2f33e: 1 pictures of the guess count
+[21:03:30] done tg 33.8s (3/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:03:38] taken gap 14s, counts when the translation has its 44 programs
+[21:03:38] done gap 14s (4/13)
+[21:03:38] 105ae8718ca9: 1 pictures of the guess count
+[21:05:07] tb: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:05:07] start share (render b1586a5b6309)
+[21:05:07] start columns (render b1586a5b6309)
+[21:05:08] start slope (render b1586a5b6309)
+[21:05:13] done tb 137.1s (5/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:05:15] start age (render b1586a5b6309)
+[21:05:23] taken share 16.4s, counts when the translation has its 44 programs
+[21:05:23] done share 16.4s (6/13)
+[21:05:23] b1586a5b6309: 1 pictures of the guess count
+[21:05:23] start dark (render b1586a5b6309)
+[21:05:23] taken columns 16.7s, counts when the translation has its 44 programs
+[21:05:23] done columns 16.7s (7/13)
+[21:05:23] b1586a5b6309: 1 pictures of the guess count
+[21:05:23] start thick (render b1586a5b6309)
+[21:05:24] taken slope 15.6s, counts when the translation has its 44 programs
+[21:05:24] done slope 15.6s (8/13)
+[21:05:24] b1586a5b6309: 1 pictures of the guess count
+[21:05:24] start sea (render b1586a5b6309)
+[21:05:28] done dark 5.1s (9/13)
+[21:05:28] done thick 4.9s (10/13)
+[21:05:29] done sea 5.1s (11/13)
+[21:05:29] start side (render b1586a5b6309)
+[21:05:33] done age 18.2s (12/13)
+[21:05:42] done side 12.7s (13/13)
+[21:05:54] metrics.js: 10 pictures in 11.46 s: /Users/flo/surf-gpu-work/out/000-0102-strip-131/metrics.json
+[21:06:01] sheet.js: sheets in 6.9 s
+[21:06:14] lossless.js: 20 pictures (0 as differences) 29.3 -> 11.0 MB (37.4 %), pixels checked, in 11.8 s
+[21:06:17] 13 of 13 ok in 207 s: /Users/flo/surf-gpu-work/out/000-0102-strip-131/results.json

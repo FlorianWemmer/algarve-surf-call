@@ -1,0 +1,203 @@
+{
+ "note": "Strip: brown line and dark folds on the wave's back, page view, Carrapateira phone",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "ta",
+   "build": "origin/gpu/0102-one-body-next6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tb",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tg",
+   "build": "origin/gpu/0102-one-strip-gapn",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "name": "bare",
+   "build": "origin/gpu/0102-one-body-next6",
+   "route": "carrapateira-left?h=9",
+   "at": 1.5,
+   "hide": "riders,people,heap,spray",
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/bare.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "name": "gap",
+   "build": "origin/gpu/0102-one-strip-gapn",
+   "route": "carrapateira-left?h=9",
+   "at": 1.5,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/gap.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "name": "side",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&show=2",
+   "at": 2.0,
+   "hide": "riders,people,heap,spray",
+   "film": {
+    "frames": 9,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/side.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "name": "age",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&show=3",
+   "at": 2.0,
+   "hide": "riders,people,heap,spray",
+   "film": {
+    "frames": 9,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/age.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "name": "slope",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&show=4",
+   "at": 2.0,
+   "hide": "riders,people,heap,spray",
+   "film": {
+    "frames": 9,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/slope.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "name": "columns",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&show=5",
+   "at": 2.0,
+   "hide": "riders,people,heap,spray",
+   "film": {
+    "frames": 9,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/columns.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "name": "share",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&show=6",
+   "at": 2.0,
+   "hide": "riders,people,heap,spray",
+   "film": {
+    "frames": 9,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/share.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "name": "dark",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&show=7",
+   "at": 2.0,
+   "hide": "riders,people,heap,spray",
+   "film": {
+    "frames": 9,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/dark.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "name": "thick",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&show=8",
+   "at": 2.0,
+   "hide": "riders,people,heap,spray",
+   "film": {
+    "frames": 9,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/thick.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "name": "sea",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&strip=0",
+   "at": 2.0,
+   "hide": "riders,people,heap,spray",
+   "film": {
+    "frames": 9,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/sea.png"
+  }
+ ]
+}
