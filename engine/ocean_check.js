@@ -1153,7 +1153,7 @@ const bendTable=()=>({value:{image:{data:new Uint16Array(4*barTexels)},metres:ne
     return found;
   };
   const spreadOf=values=>{ const mean=values.reduce((a,b)=>a+b,0)/values.length; return Math.sqrt(values.reduce((a,b)=>a+(b-mean)**2,0)/values.length); };
-  const rad=Math.PI/180, mapped=new Set(), jumps=new Set();
+  const rad=Math.PI/180, mapped=new Set(), steady=new Set(), begun=[];
   for (const [id,lineup] of Object.entries(lineups)) for (const face of [.8,1.6,2.6]) {
     sea.face.value=face;
     sea.k.value=waveNumber(12,face);
@@ -1210,7 +1210,17 @@ const bendTable=()=>({value:{image:{data:new Uint16Array(4*barTexels)},metres:ne
     // The table the shader reads holds what the plan worked out, to its 8 bits, at every texel of every wave
     {
       const plan=breakPlan(sea,{id,lateral:lineup.home},face);
-      for (let n=0;n<barWaves;n+=4) for (let i=n%3;i<barTexels;i+=3) near(barOrigin(barsAt(sea,i-511.5,0,n)),.375-Math.max(-2,Math.min(2.875,sea.peelGain.value*plan.run(i-511.5,n))),.0101);
+      for (let n=0;n<barWaves;n+=4) { const row=plan.row(n); for (let i=n%3;i<barTexels;i+=3) near(barOrigin(barsAt(sea,i-511.5,0,n)),.375-Math.max(-2,Math.min(2.875,sea.peelGain.value*row[i])),.0101); }
+    }
+    // No lip falls where the wave has yet to break: the throw map lets a column wait peelSlope m per metre longer than its neighbours, and
+    // the break nowhere asks for .3 s more, on crests square to the bank and oblique ones
+    for (const lean of [0,.2,-.2,1]) {
+      const plan=breakPlan({...sea,incidence:{value:{x:lean,y:1}}},{id,lateral:lineup.home},face), speed=sea.omega.value/sea.k.value;
+      for (let n=0;n<barWaves;n++) {
+        const row=plan.row(n);
+        for (let i=401;i<=622;i++) for (let q=-24;q<=24;q++) assert(row[i]-row[i+q]-peelSlope*Math.abs(q)<=.3*speed,
+          `${id} at ${face} m, wave ${n}: the lip falls ${((row[i]-row[i+q]-peelSlope*Math.abs(q))/speed).toFixed(1)} s before the break at ${i-511.5}`);
+      }
     }
     if (!made) continue;
     mapped.add(id);
@@ -1223,13 +1233,13 @@ const bendTable=()=>({value:{image:{data:new Uint16Array(4*barTexels)},metres:ne
     // A crest bent in plan (crestPlan()) by as much as the beds bend it, 10 m in 60
     {
       const data=sea.bankLine.value.image.data, plan=x=>-10*Math.sin(x/37)**2+6*Math.sin(x/23);
-      const gain=sea.peelGain.value, onset=x=>(.375-peelDrive(sea,x,0,0))/gain;
+      const gain=sea.peelGain.value, onset=x=>(.375-peelDrive(sea,x,0))/gain;
       const first=f=>{ let best=Infinity, at=0; for (let x=-60;x<=60;x+=.5) if (f(x)<best) { best=f(x); at=x; } return at; };
       const straight=Array.from({length:241},(_,i)=>onset(i/2-60)), was=first(x=>straight[2*x+120]);
       for (let i=0;i<barTexels;i++) sea.crestBend.value.metres[i]=plan(i-511.5);
       barField(sea,{id,lateral:lineup.home},face,1);
       // The table holds the break without the wait (the bore's white inshore follows the crest), peelWait() adds it
-      const table=x=>.375-Math.max(-2,Math.min(2.875,gain*made.run(x,0)));
+      const row=made.row(0), held=i=>.375-Math.max(-2,Math.min(2.875,gain*row[i])), table=x=>{ const i=Math.floor(x+511.5), t=x+511.5-i; return t ? held(i)*(1-t)+held(i+1)*t : held(i); };
       const exact=x=>table(x)+gain*Math.min(0,crestPlanAt(sea,x));
       for (let i=0;i<barTexels;i+=3) if (table(i-511.5)>-2.5 && table(i-511.5)<2.5) near(barOrigin(barsAt(sea,i-511.5,0)),table(i-511.5),.0101);
       for (let i=0;i<barTexels;i+=3) if (exact(i-511.5)>-2.5 && table(i-511.5)<2.5) {
@@ -1252,10 +1262,15 @@ const bendTable=()=>({value:{image:{data:new Uint16Array(4*barTexels)},metres:ne
     // The home peak goes white where the scene's face is highest, 6 m outside the bank, and a wave breaks from few starts
     for (let n=0;n<barWaves;n++) near(made.run(0,n),-bars.lead,1e-9);
     for (let wave=0;wave<12;wave++) {
-      const starts=startsOf(x=>(.375-peelDrive(sea,x,wave,2*Math.PI*wave))/sea.peelGain.value,sea.omega.value/sea.k.value);
+      const starts=startsOf(x=>(.375-peelDrive(sea,x,2*Math.PI*wave))/sea.peelGain.value,sea.omega.value/sea.k.value);
       // A wall starts again only where the section before has peeled as far as the bed allows
-      if (lineup.wall) for (let i=1;i<starts.length;i++) assert(starts[i]-starts[i-1]>=.8*made.pitch,`${id}: starts at ${starts.map(x=>x.toFixed(0))}, a section peels ${made.pitch.toFixed(0)} m`);
-      else assert(starts.length<=2,`${id}: ${starts.length} starts in 120 m at ${starts.map(x=>x.toFixed(0))}`);
+      if (lineup.wall) for (let i=1;i<starts.length;i++) assert(starts[i]-starts[i-1]>=.8*(made.far+bars.lead)/(1.25*made.slope),`${id}: starts at ${starts.map(x=>x.toFixed(0))}, the steepest section peels ${((made.far+bars.lead)/(1.25*made.slope)).toFixed(0)} m`);
+      else {
+        // Only at peaks of the plan, not from the sway of the pace or the rounding. Three, not two: at this peel angle a break does not
+        // reach the next peak, 48 m away, before the wave breaks there by itself
+        assert(starts.length<=3 && starts.every(x=>made.starts(wave).some(p=>Math.abs(p.x-x)<=6)),`${id}: ${starts.length} starts in 120 m at ${starts.map(x=>x.toFixed(0))}`);
+        begun.push(starts.length);
+      }
     }
     if (lineup.wall) {
       // One way only: towards the way it peels the run grows, and drops only where a new section starts. The far side of an A-frame would
@@ -1266,34 +1281,32 @@ const bendTable=()=>({value:{image:{data:new Uint16Array(4*barTexels)},metres:ne
       assert(rise>0 && steps.every((d,i)=>!(gentle(d) && gentle(steps[i+1] ?? 0))),`${id}: an A-frame`);
       continue;
     }
-    // The break runs from the home peak along its crest at the peel angle, the run past the bank growing tan(a) per metre, so that with
-    // its sections it goes at 1.45 times 1.1 sqrt(g H) along the crest
-    const slope=made.slope, crest=sea.omega.value/sea.k.value, root=Math.sqrt(9.81*face);
-    const thrown=bars.cell/(bars.cell-(bars.section[0]+bars.section[1])/2), free=a=>Math.abs(slope-Math.tan(a*rad))>1e-3;
+    // The break runs from the home peak along its crest at the peel angle, the run past the bank growing tan(a) per metre: 1.1 sqrt(g H)
+    // along the crest
+    const slope=made.slope, crest=sea.omega.value/sea.k.value, root=Math.sqrt(9.81*face), free=a=>Math.abs(slope-Math.tan(a*rad))>1e-3;
     assert(slope>=Math.tan(bars.angle[0]*rad)-1e-3 && slope<=Math.tan(bars.angle[1]*rad)+1e-3,`${id}: peel angle ${Math.atan(slope)/rad}`);
-    if (free(bars.angle[0]) && free(bars.angle[1])) near(crest/slope,thrown*bars.pace*root,.01);
-    // In jumps: the peak itself starts as one point, and along a long side about 2 in 6.5 of it throws at once, in sections 1 to 3 faces
-    // long, and the rest peels at the steady pace. Measured on a straight side of 2 km
-    const side=x=>made.slope*made.along(x+200,7), flats=[];
-    let flat=0, rise=0, length=0, here=0, last=side(0);
-    for (let x=.25;x<=2000;x+=.25) {
-      const run=side(x);
-      if (Math.abs(run-last)<1e-6) { here+=.25; flat+=.25; }
-      else if (here) { flats.push(here); here=0; }
-      rise+=Math.abs(run-last); length+=.25; last=run;
+    if (free(bars.angle[0]) && free(bars.angle[1]) && slope<2*(made.far-bars.between)/bars.apart-1e-3) near(crest/slope,bars.pace*root,.01);
+    // It never jumps and never stands still, but no part runs quite like the next: a half slower to a half faster, over 3 to 8 faces
+    const paces=Array.from({length:4000},(_,i)=>(made.side(slope,.25*i+.25,7)-made.side(slope,.25*i,7))/.25/slope), turns=paces.filter((v,i)=>i>1 && (v-1)*(paces[i-1]-1)<0).length;
+    assert(Math.min(...paces)>.5 && Math.max(...paces)<1.5 && spreadOf(paces)>.15,`${id}: a side peels ${Math.min(...paces).toFixed(2)} to ${Math.max(...paces).toFixed(2)} times its pace`);
+    assert(2*1000/turns>3*Math.max(.5,face) && 2*1000/turns<8*Math.max(.5,face),`${id}: the pace sways every ${(2000/turns).toFixed(0)} m`);
+    near(made.side(slope,1000,7)/1000/slope,1,.02);
+    // Waves differ: the flattest peels at most three quarters as steep as the steepest
+    const own=Array.from({length:barWaves},(_,n)=>made.starts(n).find(p=>p.x===0)).map(p=>Math.min(p.up,p.down)).sort((a,b)=>a-b);
+    assert(own[0]<.75*own[barWaves-1],`${id}: all waves peel alike`);
+    // No crease at a peak: rounded, the break bends there by a third less over one face. Under 1.2 m the table's texels are too wide for it
+    if (face>1.2) for (let n=0;n<barWaves;n+=5) {
+      const row=made.row(n), q=Math.round(.5*face), bend=f=>f(511-q)-2*f(511)+f(511+q);
+      assert(bend(i=>row[i])<.67*bend(i=>made.run(i-511.5,n)),`${id}: a crease at the peak of wave ${n}`);
     }
-    jumps.add(id);
-    assert(flat/length>.2 && flat/length<.42,`${id}: ${(100*flat/length).toFixed(0)}% thrown at once`);
-    const middle=flats.sort((a,b)=>a-b)[flats.length>>1]/face, steady=crest*(length-flat)/rise/root;
-    assert(middle>=1 && middle<=3,`${id}: sections ${middle.toFixed(1)} faces long`);
-    if (free(bars.angle[0]) && free(bars.angle[1])) assert(Math.abs(steady/bars.pace-1)<.12,`${id}: a steady peel at ${steady.toFixed(2)} sqrt(g H)`);
+    steady.add(id);
   }
   // Beaches without bars: a few peaks, not a start every 30 m
   {
     const bare={...sea,closing:{value:0},peelGain:{value:.065}};
     let total=0;
     barField(bare,{id:'meia-praia',lateral:lineups['meia-praia'].home},1.6,1);
-    for (let wave=0;wave<40;wave++) for (const at of [-60,60]) total+=startsOf(x=>(.375-peelDrive(bare,x+at,wave,2*Math.PI*wave))/.065,4.4).length;
+    for (let wave=0;wave<40;wave++) for (const at of [-60,60]) total+=startsOf(x=>(.375-peelDrive(bare,x+at,2*Math.PI*wave))/.065,4.4).length;
     assert(total/80<=3,`${(total/80).toFixed(1)} starts in 120 m without bars`);
   }
   // Each wave keeps its own row of the table round its crest and passes over to the next one's in the trough
@@ -1337,7 +1350,8 @@ const bendTable=()=>({value:{image:{data:new Uint16Array(4*barTexels)},metres:ne
     Object.assign(sea.closing,{value:keep.closing}); sea.face.value=keep.face; sea.k.value=keep.k; sea.omega.value=keep.omega; sea.crestSeed=keep.seed;
   }
   assert.equal(mapped.size,11);
-  assert(jumps.size>=8,`sections tested at ${jumps.size} beaches`);
+  assert(steady.size>=8,`a steady peel tested at ${steady.size} beaches`);
+  assert(begun.reduce((a,b)=>a+b,0)<=2*begun.length,'more than two starts in 120 m on average');
   survey.lineups=kept;
 }
 // The crest's plan (crestPlan())

@@ -178,15 +178,16 @@ function throwFirst(sea,x,phase) {
 const barTexels=1024, barWaves=21;
 const barOrigin=r=>5.1*r-2.56, barByte=origin=>Math.round(50*(Math.max(-2.56,Math.min(2.54,origin))+2.56));
 const bars={
-  // pace in sqrt(g H), cell and section in face heights, angle in degrees, shut in m/s, the others in metres or shares.
+  // pace in sqrt(g H), sway and round in face heights, angle in degrees, steep in peelSlope, shut in m/s, the others in metres or shares.
   pace:1.1,
-  cell:6.4,
-  section:[1,3],
+  sway:[3.5,7],
+  round:.65,
   angle:[30,60],
+  steep:.95,
   shut:30,
   lead:6,
   late:12,
-  far:20,
+  far:26,
   between:-3,
   apart:36,
   back:4,
@@ -202,17 +203,18 @@ const barHash=p=>{ p*=.1031; p-=Math.floor(p); p*=p+33.33; p*=p+p; return p-Math
 // As many waves as the hour has close-outs shut: they run off every peak faster than anybody can ride.
 function breakPlan(sea,spot,face,wet=()=>200) {
   const lineup=survey.lineups?.[spot.id], banks=!!lineup?.banks, lateral=spot.lateral??0, ease=(a,b)=>softly(face,a,b), rad=Math.PI/180;
-  const thrown=(bars.section[0]+bars.section[1])/2, pace=bars.pace*bars.cell/(bars.cell-thrown)*Math.sqrt(9.81*Math.max(.3,face));
-  const crest=sea.omega.value/Math.max(sea.k.value,1e-3), cell=bars.cell*Math.max(.5,face);
+  const crest=sea.omega.value/Math.max(sea.k.value,1e-3), pace=bars.pace*Math.sqrt(9.81*Math.max(.3,face)), high=Math.max(.5,face);
   const way=!banks ? 0 : lineup.wall==="L" ? 1 : lineup.wall==="R" ? -1 : 0;      // a wall peels one way, and closes steeply on the other
   // A wave runs in unbroken until it is too high for the depth: about a third of the surf zone there, less the last 6 m,
   // where a bore would not show, and further over a rip. In a narrow zone it peels flatter, so that peaks stay apart.
   const every=12, wide=Array.from({length:89},(_,i)=>wet(every*(i-44))), third=wide.map((w,i)=>.34*Math.max(0,Math.min(w,wide[i-1] ?? w,wide[i+1] ?? w)-6));
   const local=x=>{ const u=Math.max(0,Math.min(87.999,x/every+44)), i=Math.floor(u); return third[i]+(third[i+1]-third[i])*(u-i); };
   const most=Math.min(2.6/Math.max(sea.peelGain.value,1e-3),.34*wide.slice(41,48).sort((a,b)=>a-b)[3]), far=Math.max(2,way ? most : Math.min(bars.far,most));
-  const slope=Math.min(Math.tan(bars.angle[1]*rad),2*(far-bars.between)/bars.apart,Math.max(Math.tan(bars.angle[0]*rad),crest/pace));
+  // The closed side of a wall rises nearly twice as fast as the open one, or it would be an A-frame.
+  const slope=Math.min(way ? bars.steep*peelSlope/1.8 : Infinity,Math.tan(bars.angle[1]*rad),2*(far-bars.between)/bars.apart,Math.max(Math.tan(bars.angle[0]*rad),crest/pace));
   // The peel angle counts from the crest, which meets the bank at an angle of its own: metres past the bank per metre.
-  const oblique=sea.incidence?.value ?? {x:0,y:1}, lean=side=>s=>Math.max(.05,(slope*s+side*oblique.x)/Math.max(.3,oblique.y)), up=lean(1), down=lean(-1);
+  // A little under what the throw can follow (peelSlope), or the lip falls where the wave has yet to break.
+  const oblique=sea.incidence?.value ?? {x:0,y:1}, lean=side=>s=>Math.max(.05,Math.min(bars.steep*peelSlope,(slope*s+side*oblique.x)/Math.max(.3,oblique.y))), up=lean(1), down=lean(-1);
   const toUp=up(way<0 ? bars.back : 1), toDown=down(way>0 ? bars.back : 1), pitch=(far-bars.between)*(1/toUp+1/toDown);
   // The forecast face stands at the home peak, x=0. Peaks within 48 m are merged into it.
   const home={x:0,sure:.3,focus:1,plus:!banks,minus:!banks,short:2.5,first:true}, peaks=[home], gaps=[];
@@ -233,9 +235,11 @@ function breakPlan(sea,spot,face,wet=()=>200) {
   const reach=x=>Math.min(most,local(x),far+bars.gap*Math.min(1,gaps.reduce((sum,g)=>sum+g.sure*Math.exp(-(((x-g.x)/g.half)**2)),0)));
   // Which waves of a round of the table shut, spread evenly over it. flat: their peel against the others'.
   const flat=Math.min(1,crest/(bars.shut*slope)), first=Math.floor(barWaves*barHash(crestSeedOf(spot.id)[0])), shuts=n=>((13*n+first)%barWaves+barWaves)%barWaves+.5<barWaves*sea.closing.value;
+  // Every wave has an angle of its own, a quarter flatter to a tenth steeper, dealt out evenly over the round.
+  const turn=n=>barHash(17*n+503+991*crestSeedOf(spot.id)[0]), turns=Array.from({length:barWaves},(_,n)=>n).sort((a,b)=>turn(a)-turn(b)), own=n=>.77*1.42**(turns.indexOf(n)/(barWaves-1));
   // r: metres past the bank at which a start breaks, later where the crest is lower. up, down: how fast that grows towards +x and -x.
   function starts(n) {
-    const fast=shuts(n) ? () => flat : s=>s, luck=i=>barHash(17*n+i+991*crestSeedOf(spot.id)[0]), all=peaks.map(p=>({x:p.x,
+    const luck=i=>barHash(17*n+i+991*crestSeedOf(spot.id)[0]), fast=shuts(n) ? () => flat : s=>s*own(n), all=peaks.map(p=>({x:p.x,
       r:(p.first ? 0 : (1-p.sure)*bars.late)-bars.lead,up:up(fast(p.plus ? 1 : p.short)),down:down(fast(p.minus ? 1 : p.short))}));
     if (!banks) for (let x=-508;x<=508;x+=4) {
       const h=crestHigh(x,n);
@@ -254,10 +258,11 @@ function breakPlan(sea,spot,face,wet=()=>200) {
     for (let i=found.length-2;i>=0;i--) found[i].r=Math.min(found[i].r,found[i+1].r+found[i+1].down*(found[i+1].x-found[i].x));
     return found;
   }
-  // Away from a peak the break goes in sections: the start of each cell throws at once, the rest peels.
-  function along(s,key) {
-    const v=s/cell, i=Math.floor(v), L=.15625+.3125*barHash(i+key);
-    return s+(1-Math.exp(-((s/bars.width)**2)))*(cell*(i+Math.max(0,(v-i-L)/(1-L)))-s);
+  // A side s metres from its peak. Parts of it peel faster and slower, softly: each side reads the same pattern from a place of its own, key.
+  const sway=Array.from({length:3*barTexels},(_,i)=>bars.sway.reduce((sum,wide)=>{ const l=wide*high/(2*Math.PI); return sum+.22*l*Math.sin(i/l); },0));
+  function side(steep,s,key) {
+    const from=Math.floor(barTexels*barHash(key)), i=Math.min(3*barTexels-2,from+Math.floor(s)), t=s-Math.floor(s);
+    return steep*s+Math.min(steep,slope)*(sway[i]+(sway[i+1]-sway[i])*t-sway[from]);
   }
   const plans=[];
   function run(x,n,deep=reach(x)) {
@@ -265,24 +270,29 @@ function breakPlan(sea,spot,face,wet=()=>200) {
     let i=0;
     while (i<s.length && s[i].x<=x) i++;
     const a=s[i-1], b=s[i];
-    return Math.min(deep,a ? a.r+a.up*along(x-a.x,a.x) : 1e3,b ? b.r+b.down*along(b.x-x,b.x) : 1e3);
+    return Math.min(deep,a ? a.r+side(a.up,x-a.x,a.x+31*n) : 1e3,b ? b.r+side(b.down,b.x-x,b.x+31*n+7) : 1e3);
   }
-  return {banks,peaks,wall:banks ? lineup.wall : null,slope,cell,far,pitch,top,reach,shuts,starts,along,run,excess:way ? bars.wall : bars.excess};
+  // run() at every texel, rounded over the peaks and where two breaks meet, for lip, sea, foam and riders alike.
+  const limits=Array.from({length:barTexels},(_,i)=>reach(i-511.5)), half=Math.ceil(2.5*bars.round*high);
+  const bell=Array.from({length:2*half+1},(_,i)=>Math.exp(-.5*((i-half)/(bars.round*high))**2)), whole=bell.reduce((a,b)=>a+b,0);
+  function row(n) {
+    const sharp=limits.map((deep,i)=>run(i-511.5,n,deep));
+    return sharp.map((_,i)=>{ let sum=0; for (let j=-half;j<=half;j++) sum+=bell[j+half]*sharp[Math.max(0,Math.min(barTexels-1,i+j))]; return sum/whole; });
+  }
+  return {banks,peaks,wall:banks ? lineup.wall : null,slope,far,pitch,top,reach,shuts,starts,side,run,row,excess:way ? bars.wall : bars.excess};
 }
 // Fills bankLine from the plan. counts: how much mapped bars shape the crest, 0 on a day of close-outs.
 function barField(sea,spot,face,counts,wet) {
-  const map=sea.bankLine.value, data=map.image.data, plan=breakPlan(sea,spot,face,wet), {banks,top,reach,run,excess}=plan;
+  const map=sea.bankLine.value, data=map.image.data, plan=breakPlan(sea,spot,face,wet), {banks,top,row,excess}=plan;
   map.needsUpdate=true;
   const straight=banks ? 1 : sea.sectionBands?.value ?? 1, on=banks ? counts : 0;
-  for (let i=0;i<barTexels;i++) {
-    const x=i-511.5, deep=reach(x), high=Math.round(255*(1-on*excess*(1-top(x))));
-    for (let n=0;n<data.length/(4*barTexels);n++) {
-      const at=4*(n*barTexels+i);
-      data[at]=barByte(.375-Math.max(-2,Math.min(2.875,sea.peelGain.value*straight*run(x,n,deep))));
-      data[at+1]=high;
-      data[at+3]=Math.round(255*on);
-    }
-  }
+  const high=Array.from({length:barTexels},(_,i)=>Math.round(255*(1-on*excess*(1-top(i-511.5)))));
+  for (let n=0;n<data.length/(4*barTexels);n++) row(n).forEach((run,i)=>{
+    const at=4*(n*barTexels+i);
+    data[at]=barByte(.375-Math.max(-2,Math.min(2.875,sea.peelGain.value*straight*run)));
+    data[at+1]=high[i];
+    data[at+3]=Math.round(255*on);
+  });
   return banks && {...plan,on};
 }
 const seenAlong=Array.from({length:2*bars.seen/5+1},(_,i)=>5*i-bars.seen);
@@ -377,8 +387,8 @@ function barFocus(sea,x) {
   return barsAt(sea,x,1);
 }
 // How soon the crest at x breaks: half white at .375, peelGain per metre past the bank. Twin in GLSL.
-function peelDrive(sea,x,crossed,crestPhase) {
-  return .046875*Math.sin(.65*x+crossed*.45)+peelWait(sea,x,crestPhase)[0];
+function peelDrive(sea,x,crestPhase) {
+  return peelWait(sea,x,crestPhase)[0];
 }
 const pointBreaks=new Set(['arrifana-point','carrapateira-left','ponta-ruiva','ingrina','zavial-point']);
 // At a point the crest meets the bank at an angle and peels by itself: the bands fade out there.
@@ -1104,19 +1114,19 @@ float bankAt(float x) { return halfWidth>0. ? 29. : 29. + (1. - closing) * (6.*s
 uniform float peelGain;
 // GLSL globals like this one carry side results of the function below them.
 float waited=0.;
-float peelDrive(float x,float crossed,float crestPhase){
+float peelDrive(float x,float crestPhase){
   float waves=crestPhase*.15915494, n=floor(waves);
   vec4 bar=texture2D(bankLine,vec2(x*.0009765625+.5,(n+smoothstep(.25,.75,waves-n)+.5)*${(1/barWaves).toFixed(8)}));
   float origin=5.1*bar.x-2.56, late=max(origin+bar.w*peelGain*min(0.,bendOf(x)),-2.56);
   waited=late-origin;
-  return .046875*sin(.65*x+crossed*.45)+late;
+  return late;
 }
 float seam=0.;
 float crestSeam=0.;
 vec2 spill=vec2(0.);
-float peeling(float x,float crossed,float crestPhase,float run){
+float peeling(float x,float crestPhase,float run){
   float spread=.375+.25*max(0.,face-1.5)*pitching;
-  seam=peelDrive(x,crossed,crestPhase)+peelGain*run;
+  seam=peelDrive(x,crestPhase)+peelGain*run;
   crestSeam=seam-waited;
   return smoothstep(.375-spread,.375+spread,seam);
 }
@@ -1226,8 +1236,7 @@ float phaseAt(float x, float d, float time) {
 // strength P, 0 to 1 (strengthOf() in JS). Waves without a lip have one too: how steep they crumble.
 uniform sampler2D throws;
 float throwAlone(float x,float m){
-  float group=crestGroup(x,m), bank=bankAt(x)+outerShift(x,group);
-  return (.375-peelDrive(x,clock-(phaseAt(x,bank,clock)-m)/omega,m))/peelGain+ownLine(x,group);
+  return (.375-peelDrive(x,m))/peelGain+ownLine(x,crestGroup(x,m));
 }
 // Asked only where lips are, which lies within the picture.
 vec4 throwRun(float x,float m){
@@ -1384,9 +1393,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float peak = cos(phase), slope = sin(phase);
   float toBank=bank-d+slope/(k*max(.38,incidence.y)), run=max(0.,toBank);
-  float lip=peeling(x,time-(bank-d)*k*incidence.y/omega,phase-slope,run-ownLine(x,group));
-  // The open shoulder ahead of the peel leans and steepens less until the peel is within 14 m.
-  float nearPeel=1.-smoothstep(0.,14.,run-.5*(toBank+sqrt(toBank*toBank+1.))-(seam+.125*(face-1.5+abs(face-1.5))*pitching)/peelGain);
+  float lip=peeling(x,phase-slope,run-ownLine(x,group));
   float loss=group*mix(1.,mix(max(attenuation,1.),attenuation,lip),beach*(1.-smoothstep(0.,6.,db)));
   // Half the wave height. crestRise() also sets lag, which the next lines need.
   float a = .5*face*loss*shoal*crestRise(x,phase,d-bank);
@@ -9875,10 +9882,9 @@ function makeRider(T,scene,sea,camera,volume) {
     const active=rollerAt(sea,x,bank-d,group);
     const breaking=active*smooth(db,-12,0)*(1-smooth(db,0,7));
     const k=sea.k.value,slope=Math.sin(peak);
-    const crossed=time-(bank-d)*k*direction.y/sea.omega.value;
     const run=Math.max(0,bank-d+slope/(k*Math.max(.38,direction.y)));
     const spread=.375+.25*Math.max(0,sea.face.value-1.5)*sea.pitching.value;
-    const seam=peelDrive(sea,x,crossed,peak-slope)+sea.peelGain.value*(run-ownLine(sea,x,group)), peel=smooth(seam,.375-spread,.375+spread), lip=breaking*peel;
+    const seam=peelDrive(sea,x,peak-slope)+sea.peelGain.value*(run-ownLine(sea,x,group)), peel=smooth(seam,.375-spread,.375+spread), lip=breaking*peel;
     const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,bank-d,group);
     const shaped=crestDrawn(x,peak,sea.crestSeed.value.w,sea,rise)*grown, toward=smooth(db,0,6);
     const height=incoming*lerp(lerp(Math.max(gain,1),gain,peel),1,toward)*shaped;
@@ -11370,8 +11376,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
               float slope=sin(waveCoord.x);
               float bank=bankAt(section.x), inside=bank-29.-section.y;
               float run=max(0.,inside+slope/max(.38*k,train.y));
-              float crossed=trainStart.w+2.-inside*train.y/train.z;
-              float lip=peeling(section.x,crossed,waveCoord.x-slope,run);
+              float lip=peeling(section.x,waveCoord.x-slope,run);
               foam*=mix(lip,1.,smoothstep(0.,16.,min(run,(seam-.375)/peelGain)));
               sea=mix(sea,vec3(.76,.88,.88),weight*foam*.56);
             }
