@@ -4072,16 +4072,17 @@ void main(){
       c=mix(c,bubblesRGB*(.80+.2*torn.z),torn.x);
     }
   }
-  // The falling lip turns milky toward its edge, over an uneven width and in faint streaks along its fall. In the landed one the
-  // white of the splash takes over. Texture sizes are set by hand, so it may branch.
+  // The falling lip turns milky toward its edge, over an uneven width and in faint streaks along its fall, which wander and end.
+  // In the landed one the white of the splash takes over. Texture sizes are set by hand, so it may branch.
   float since=-follows.x-4., falls=smoothstep(.3,.95,since)*(1.-smoothstep(1.05,1.5,since)), rimAt=toTip/max(.5,H);
   if(rimAt<.8 && follows.y*falls>.01){
-    float rimPixel=max(length(dFdx(world)),length(dFdy(world))), along=rest.x;
-    float lobes=.6*grainAt(vec2(1.1*along,7.5),1.1*rimPixel)+.4*grainAt(vec2(4.3*along,19.5),4.3*rimPixel);
-    float threads=.34*grainAt(vec2(9.*along,1.8*tube.w),9.*rimPixel)+.33*grainAt(vec2(23.*along,4.6*tube.w+5.),23.*rimPixel)+.33*grainAt(vec2(47.*along,16.*tube.w+11.),47.*rimPixel);
+    float rimPixel=max(length(dFdx(world)),length(dFdy(world)));
+    vec2 rim=vec2(rest.x+.16*(grainAt(vec2(2.1*rest.x,3.7*tube.w),3.7*rimPixel)-.5),tube.w);
+    float lobes=.6*grainAt(vec2(1.1*rest.x,7.5+.8*tube.w),1.1*rimPixel)+.4*grainAt(vec2(4.3*rim.x,19.5+2.*tube.w),4.3*rimPixel);
+    float threads=.25*grainAt(rim*vec2(9.,2.4),9.*rimPixel)+.35*grainAt(rim*vec2(23.,6.)+5.,23.*rimPixel)+.4*grainAt(rim*vec2(47.,17.)+11.,47.*rimPixel);
     float milk=.45*exp(-rimAt/mix(.06,.20,smoothstep(.35,.7,lobes)))+.9*exp(-rimAt/mix(.006,.03,smoothstep(.4,.7,lobes)));
-    vec3 rimRGB=.95*foamLight(vec3(0.,1.,0.),sunDir,directSun,foamSun(directSun,shade,1.),1.);
-    c=mix(c,rimRGB,foamHides(falls*milk*(.25+1.5*smoothstep(.3,.75,threads))));
+    vec3 rimRGB=.95*foamLight(normalize(swellNormal+vec3(0.,1.,0.)),sunDir,directSun,foamSun(directSun,shade,1.),1.);
+    c=mix(c,rimRGB,foamHides(falls*milk*mix(.95,.25+1.5*smoothstep(.3,.75,threads),smoothstep(0.,.06,rimAt))));
   }
 #endif
   c*=1.-.03*diffuseShade;

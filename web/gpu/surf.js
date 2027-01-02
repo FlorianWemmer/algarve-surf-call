@@ -105,10 +105,10 @@ fn launch(id:u32)->Drop{
         // From its edge as it is drawn, lobes and all.
         let edge=vec3f(lipX(f32(i%COLUMNS)),textureLoad(swept,vec2i(i%COLUMNS,EDGE),0).xy);
         let torn=1.-n.whole; let tears=smoothstep(1.5,9.,-sea.wind.y);
-        // In the last .6 H of its fall the tip tears into fingers (those of lip.js), which come apart as it hits the water.
-        let landing=1.-smoothstep(.05*H,.6*H,n.at.y-textureSampleLevel(waves,soft,uvOf(n.at.xz),0.).x);
+        // As it falls the tip tears into fingers (those of lip.js), which come apart as it hits the water.
+        let landing=1.-smoothstep(.05*H,.9*H,n.at.y-textureSampleLevel(waves,soft,uvOf(n.at.xz),0.).x);
         let finger=lattice(vec2f(lipX(f32(i%COLUMNS))/max(.45,2.2*dx)+13.,n.wave*17.3*1.3));
-        let fingers=90.*landing*(.15+.85*smoothstep(.45,.75,finger));
+        let fingers=260.*landing*(.15+.85*smoothstep(.45,.75,finger));
         let rest=tears*(7.+30.*torn*smoothstep(0.,.06,n.whole)+5.*torn);
         if(rnd()>share*dt*(fingers+rest)){return d;}
         let mix_=vec3f(rnd()-.5,rnd()-.5,rnd()-.5);
