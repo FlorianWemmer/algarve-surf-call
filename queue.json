@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:39:03Z",
+ "updated": "2027-01-02T22:39:40Z",
  "disk_free_gb": 151,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:39:03Z",
+   "beat": "2027-01-02T22:39:40Z",
    "free_gb": 151,
-   "gpu_now": 0,
-   "gpu_10min": 27,
+   "gpu_now": 52,
+   "gpu_10min": 26,
    "hold": null
   }
  ],
@@ -25,19 +25,55 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-crater-dots1",
-   "since": "2027-01-02T22:38:14Z",
+   "id": "0102-veil-edge1",
+   "since": "2027-01-02T22:39:09Z",
    "stage": "pictures",
-   "done": 13,
-   "total": 20,
+   "done": 3,
+   "total": 45,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-155",
+   "since": "2027-01-02T22:39:12Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 9,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-crater-dots2",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T22:39:13Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 59,
+   "ok": 20,
+   "total": 20,
+   "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "a0de6102ca30cdf44f05a5e6857b815448dfc430",
+   "id": "0102-crater-dots1"
+  },
   {
    "at": "2027-01-02T22:38:49Z",
    "worker": "mac-metal-ae13",
@@ -579,20 +615,6 @@
    "here": true,
    "commit": "9bea62130f16c5439ceef03cfd63529a7da14a29",
    "id": "0102-veil-limit3"
-  },
-  {
-   "at": "2027-01-02T22:11:43Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 122,
-   "ok": 10,
-   "total": 10,
-   "result": "10/10 ok, JOBS 5, adapter apple/metal-3, render mean 15.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "2cc8e4c3ab4596b7e23d4c3aa50f3a3d04d6c6ef",
-   "id": "0102-strip-144"
   }
  ]
 }
