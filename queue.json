@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T15:19:08Z",
- "disk_free_gb": 183,
+ "updated": "2027-01-02T15:19:41Z",
+ "disk_free_gb": 182,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:19:08Z",
-   "free_gb": 183,
-   "gpu_now": 0,
-   "gpu_10min": 35,
+   "beat": "2027-01-02T15:19:41Z",
+   "free_gb": 182,
+   "gpu_now": 73,
+   "gpu_10min": 34,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "000-0102-strip-30",
    "since": "2027-01-02T15:19:06Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "shaders",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -27,7 +27,7 @@
   {
    "id": "000-0102-white-gate6",
    "since": "2027-01-02T15:19:06Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 37,
    "large": false,
@@ -37,8 +37,8 @@
   {
    "id": "000-0102-white-order2",
    "since": "2027-01-02T15:19:06Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 2,
    "total": 35,
    "large": false,
    "exclusive": false,
@@ -47,7 +47,7 @@
   {
    "id": "0102-wedge-one-white2",
    "since": "2027-01-02T15:19:06Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 18,
    "large": false,
@@ -57,8 +57,8 @@
   {
    "id": "0102-smooth-band2",
    "since": "2027-01-02T15:19:06Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 2,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -146,14 +146,8 @@
  ],
  "uploading": [
   {
-   "id": "000-gate-c04e922ccc",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-shade-wide1",
-   "up": 6,
+   "up": 21,
    "parts": 37,
    "worker": "mac-metal-ae13"
   },
@@ -582,7 +576,8 @@
    "result": "gate: c04e922ccc37 ok",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "cfba08e463555d462d127bed79706f51b8b00673",
    "id": "000-gate-c04e922ccc"
   },
   {
