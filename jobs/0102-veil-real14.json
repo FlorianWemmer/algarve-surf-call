@@ -1,0 +1,50 @@
+{
+ "note": "Veil: two films for Florian, 120 kept pictures each with the lead's yes: Amado and Meia Praia",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "size": "390x844",
+  "dpr": 2,
+  "film": {
+   "frames": 120,
+   "step": 50,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "main-amado-phone",
+   "build": "7cb93ff462941a5526c89e3de272a0d6303a2f68",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "main/amado-phone.png"
+  },
+  {
+   "name": "mine-amado-phone",
+   "build": "origin/gpu/0102-veil-main",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1,
+   "out": "mine/amado-phone.png"
+  },
+  {
+   "name": "main-meia-front",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -1,
+   "hide": "riders,people",
+   "out": "main/meia-front.png"
+  },
+  {
+   "name": "mine-meia-front",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -1,
+   "hide": "riders,people",
+   "out": "mine/meia-front.png"
+  }
+ ]
+}
