@@ -3956,8 +3956,9 @@ void main(){
   vec2 perturb=tilt_;
   float drawnFace=0.;
 #ifndef JET
-  // lipThin: 1 in the thin water of the lip, as thick as it is from side to side there. Its edge is round.
-  float lipH=max(.5,face*crest.w), toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/lipH));
+  // lipThin: 1 in the thin water of the lip, as thick as it is from side to side there. Its edge is round, once there is one: before
+  // the throw the same line lies on the thick crest of a standing wave.
+  float lipH=max(.5,face*crest.w), toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05+9.*(1.-smoothstep(0.,.35,-follows.x-4.))), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/lipH));
   float drawn=smoothstep(.20,.55,abs(swellNormal.z))*(1.-smoothstep(12.,45.,r))
     *smoothstep(.3,1.2,face*crest.w);
   vec2 u=unfoldedRest, ux=unfoldedX, uy=unfoldedY;
