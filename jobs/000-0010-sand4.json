@@ -1,0 +1,157 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "refs": [
+  "wave-pictures/5-sand-in-the-wave"
+ ],
+ "refs_crop": {
+  "brown-sand-laden-shorebreak-barrel.jpg": [
+   0,
+   370,
+   1280,
+   680
+  ],
+  "sand-dark-plunging-lip-clear-water-behind.jpg": [
+   0,
+   290,
+   1280,
+   445
+  ],
+  "sand-filled-lip-exploding-on-the-beach.jpg": [
+   0,
+   190,
+   1280,
+   425
+  ],
+  "sandy-shorebreak-spray-brown-backwash.jpg": [
+   0,
+   120,
+   1280,
+   360
+  ],
+  "teal-to-sandy-brown-shallows-from-above-porto-covo.jpg": [
+   0,
+   0,
+   1280,
+   754
+  ]
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sand3",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-close-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "out": "def/close/amado.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-close-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "out": "def/close/arrifana.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-close-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "out": "def/close/zavial.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-phone3-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "def/phone3/zavial.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-desk-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "def/desk/zavial.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-phone3-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "def/phone3/amado.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-desk-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "def/desk/amado.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-phone3-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "def/phone3/arrifana.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-desk-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "def/desk/arrifana.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-phone3-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "def/phone3/tonel.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-desk-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "def/desk/tonel.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-phone3-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "def/phone3/beliche.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "def-desk-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "def/desk/beliche.png"
+  }
+ ]
+}
