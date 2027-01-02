@@ -1,0 +1,79 @@
+{
+ "note": "The heap's top line: fade by the distance to the outline",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "31e09770039d47344f54be73b0f628d025b7cbee",
+   "keep": true,
+   "name": "translate-line"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "line-amado-front",
+   "build": "31e09770039d47344f54be73b0f628d025b7cbee",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "line/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "line-arrifana-beach",
+   "build": "31e09770039d47344f54be73b0f628d025b7cbee",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "line/arrifana-beach.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "name": "line-arr191",
+   "build": "31e09770039d47344f54be73b0f628d025b7cbee",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "hide": "riders,people",
+   "film": {
+    "frames": 16,
+    "step": 80,
+    "keep": true
+   },
+   "out": "line/arr191.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "line-zavial-side",
+   "build": "31e09770039d47344f54be73b0f628d025b7cbee",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 60,
+    "keep": true
+   },
+   "out": "line/zavial-side.png"
+  }
+ ]
+}
