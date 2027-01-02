@@ -1604,7 +1604,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       float on=smoothstep(.6,.97,S0/all)*smoothstep(0.,.3,weight)*ease5(-2.2,-.9,t)*(1.-ease5(2.4,3.2,t));
       // What the wave still has to grow before it throws, and what it loses after the lip has left, is in the outline.
       float tall=a.x-c.x, D=max(.1,mix(tall/mix(.865,.998,smoothstep(-2.,.3,age)),max(tall,H),smoothstep(.2,1.,t)));
-      gl_FragColor=at.y==0 ? vec4(c.x+D,a.y,a.z,on) : at.y==1 ? vec4(age,D,max(.45,min(b.z,1.)),form.w) : at.y==2 ? vec4(c.x,c.y,lean,step(1.e-5,on)) : at.y==3 ? vec4(t,H,weight,slope)
+      gl_FragColor=at.y==0 ? vec4(c.x+D,a.y,a.z,on) : at.y==1 ? vec4(age,D,max(.45,min(b.z,1.)),form.w) : at.y==2 ? vec4(c.x,c.y,lean,1.) : at.y==3 ? vec4(t,H,weight,slope)
         : vec4(.8,(age-1.)*lipTimeOf(b.z)*sqrt(H/9.81),sqrt(9.81*D)*1.5,lipDropOf(b.z)*D);
     }`);
   // Where the sea draws the water that rests so many heights from the crest: heights ahead of the crest.
@@ -1927,6 +1927,9 @@ float acrossAt(float x){
 ${[['crestAcross','crestColumns'],['placeAcross','sweptPlaces'],['lightAcross','sweptLight']].map(([name,map])=>`vec4 ${name}(int row,vec4 by){
   return by.x*texelFetch(${map},ivec2(firstAcross,row),0)+by.y*texelFetch(${map},ivec2(firstAcross+1,row),0)+by.z*texelFetch(${map},ivec2(firstAcross+2,row),0)+by.w*texelFetch(${map},ivec2(firstAcross+3,row),0);
 }`).join('\n')}`;
+// Whether the breaking wave is drawn in the column at x.
+const breaksShader=`
+bool breaksAt(float x){ return face>1. && lipAny>0. && acrossAt(x)>=0. && crestAcross(0,weightAcross).w>1.e-4; }`;
 const roughShader=`
 uniform sampler2DArray seaSlope;
 varying float rough;
@@ -1961,7 +1964,7 @@ float overBed(vec3 p){
   return mix(p.y,p.y<0. ? -eased(-p.y,.70*still) : eased(p.y,1.1*still+.3),surveyed);
 }`;
 const surface = waves + ragShader + roughShader + bedShader + laneShader + `
-uniform highp sampler2D sweptLight;` + acrossShader + `
+uniform highp sampler2D sweptLight;` + acrossShader + breaksShader + `
 // position.x: column, from -1 to 1. position.z: in the sea the row at rest, in metres, in the breaking wave its place at rest in heights
 // ahead of the crest. position.y: 0 in the sea, in the breaking wave 1 and its row. spacing: step of a column in the measure of
 // position.x, and in the sea the step of a row in metres, in the breaking wave how fast s runs over position.z.
@@ -2029,9 +2032,9 @@ void main() {
   vec3 base;
   follows=vec3(-1.,0.,0.);
   if(own){
-    // Columns without a throw are not drawn: a corner at 0,0,0,0 leaves its triangles without an area.
+    // Columns without a throw are not drawn: their corners lie in one point each and throw away what hangs on them.
     vec3 lane=laneAt(position.x);
-    if(face<=1. || lipAny<=0. || acrossAt(lane.x)<0.) { gl_Position=vec4(0.); return; }
+    if(!breaksAt(lane.x)) { follows.x=1.e6; gl_Position=projectionMatrix*viewMatrix*vec4(lane.x,0.,-sweptColumn(lane.x).off,1.); return; }
     crestHere=crestAcross(0,weightAcross); crestSlope=crestAcross(0,slopeAcross);
     placeHere=placeAcross(row,weightAcross); placeSlope=placeAcross(row,slopeAcross);
     restHere=placeAcross(row+here,weightAcross); restSlope=placeAcross(row+here,slopeAcross);
@@ -2084,7 +2087,8 @@ void main() {
   }
   // The sea steps aside by where its water is drawn. The breaking wave reaches a little farther, is drawn first and lies nearer: of two
   // layers there only one may show, they are a little see-through.
-  if(!own){ float at=(world.z-wave.C.z)/max(.1,wave.D*wave.lean); follows.x=min(10.*(wave.on-.05),min(at+1.8,2.85-at)); }
+  // Between a column that it draws and one that it doesn't, the sea stays whole.
+  if(!own){ float at=(world.z-wave.C.z)/max(.1,wave.D*wave.lean); follows.x=breaksAt(base.x) ? min(10.*(wave.on-.05),min(at+1.8,2.85-at)) : -1.e4; }
   else {
     // Metres along the curve, counted from the end on this side of the lip's edge, where they are the sea's own.
     bool behind=float(row)<=floor(${sweptTip}*float(here));
@@ -9513,10 +9517,12 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       uniform highp sampler2D sweptLight;`+acrossShader+`
       void main(){
         float x=laneAt(position.x).x;
-        gl_Position=vec4(0.);
-        if(acrossAt(x)<0. || crestAcross(0,weightAcross).w*sweptShare(position.z)<.99) return;
+        gl_Position=vec4(0.,0.,2.,1.);
+        if(acrossAt(x)<0.) return;
         vec4 place=placeAcross(int(position.y)-1,weightAcross);
         gl_Position=projectionMatrix*viewMatrix*vec4(x,place.x+crestAcross(2,weightAcross).y,place.y,1.);
+        // The rest casts none: it lies beyond what the shadow map holds.
+        if(crestAcross(0,weightAcross).w*sweptShare(position.z)<.99) gl_Position.z=2.*gl_Position.w;
       }`,
     fragmentShader:'void main(){gl_FragColor=vec4(1.);}'}));
   lipCaster.frustumCulled=false;

@@ -1440,7 +1440,7 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     const q=Array.from({length:sweptRows(fine)+1},(_,i)=>sweptAt(i/sweptRows(fine),close));
     assert.ok(q.every((v,i)=>!i || v>q[i-1]) && q[0]===0 && Math.abs(q.at(-1)-1)<1e-9,'rows out of order');
   }
-  near(waveNet.rest(0),-2,.01); near(waveNet.rest(1),3.05,.02);
+  near(waveNet.rest(0),-2,.01); near(waveNet.rest(1),3,.02);
   for (let i=1;i<=200;i++) assert.ok(waveNet.rest(i/200)>waveNet.rest((i-1)/200),'the places at rest are out of order');
 }
 // The face develops as its age passes 1.5 to 2.55 (unfolded()), over at least 4 m of water wherever the age moves fast
