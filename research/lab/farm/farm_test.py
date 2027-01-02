@@ -414,6 +414,30 @@ def case_backlog():
     assert sum(f.stat().st_size for f in (w.tools / "farm/up.git").rglob("*") if f.is_file()) > 4e6; time.sleep(3); assert fresh() == 1, w.log()[-800:]
     stop.unlink(); until("all up", lambda: b.up("007a", "007b", "007c")); b.complete("007a", "007b", "007c"); b.jobs(**{"007d": big}); until("d up", lambda: b.up("007d")); until("made again", lambda: fresh() > 1); b.complete("007d")
 
+def case_beside():
+    """A large job that is being committed holds no other one up; the repository is not swapped under it, and both are in the new one."""
+    b = Bed("beside"); w = b.worker(); w.start(); until("the repository", lambda: (w.tools / "farm/up.git/HEAD").exists()); w.kill(); code = f"""
+import os, sys, threading, time
+sys.path.insert(0, {str(Path(farm.__file__).parent)!r}); import farm
+from pathlib import Path
+go, real, came = threading.Event(), farm.commits, threading.Event()
+def slow(todo):
+    if "/big/" in todo[0][0]: came.set(); assert go.wait(20)
+    return real(todo)
+farm.commits = slow; F = type("F", (), {{"kind": "metal", "worker": "t", "stopping": lambda self: None}})(); u = farm.Uploads(F); note = lambda i: (farm.S / "spool" / (i + ".json")).exists()
+for i in ("big", "small", "late"): (farm.OUTS / i).mkdir(parents=True); (farm.OUTS / i / "a.png").write_bytes(os.urandom(9000)); (farm.OUTS / i / "results.json").write_text('{{"jobs": []}}')
+add = lambda i: threading.Thread(target=u.add, args=(i, farm.OUTS / i), daemon=True)
+big = add("big"); big.start(); assert came.wait(20); u.add("small", farm.OUTS / "small"); assert note("small") and not note("big"), "the small one waited"
+farm.UP_GB = 0; assert not u.grown(), "compared while one is under way"
+new = threading.Thread(target=u.renew, daemon=True); new.start(); time.sleep(2); assert new.is_alive(), "swapped under a commit"
+late = add("late"); late.start(); time.sleep(.5); assert not note("late"), "came in while the swap waited"
+go.set(); [x.join(20) for x in (big, new, late)]; assert not new.is_alive() and note("big") and note("late")
+for i in ("big", "small", "late"):
+    for c in farm.read_json(farm.S / "spool" / (i + ".json"))["parts"]: farm.git("cat-file", "-e", c + "^{{tree}}", cwd=farm.UP)
+print("fine")
+"""
+    r = subprocess.run([sys.executable, "-c", code], env=w.env, capture_output=True, text=True, timeout=90); assert r.stdout.strip().endswith("fine"), r.stdout[-500:] + r.stderr[-1500:]
+
 def case_weak():
     """A line too weak for a whole part: it goes up in pieces, complete, and "last part" is said only at the end."""
     b = Bed("weak", CHUNK=10**7); w = b.worker(); hook = b.remote / "hooks/pre-receive"

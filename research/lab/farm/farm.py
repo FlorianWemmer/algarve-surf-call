@@ -61,7 +61,7 @@ Environment only: FARM_TOOLS, FARM_CLONE, FARM_KIT, FARM_WORK (folders), KIND (m
 times below. A second machine: clone with --filter=blob:none, so that it does not get the other machines' pictures.
 Never main, never a force push, never a branch deleted. Tests: farm_test.py.
 """
-import ast, ctypes, faulthandler, fcntl, hashlib, json, os, random, re, shutil, signal, socket, struct, subprocess, sys, threading, time, traceback, uuid
+import ast, contextlib, ctypes, faulthandler, fcntl, hashlib, json, os, random, re, shutil, signal, socket, struct, subprocess, sys, threading, time, traceback, uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -212,6 +212,22 @@ def lock(name):
     """One lock per name, inside this process: only one farm runs per machine, so no lock files."""
     with locks_mu: return locks.setdefault(name, threading.RLock())
 
+class Several:
+    """with several: many at once. with several.alone(): nobody else, and who comes meanwhile waits."""
+    def __init__(self): self.change, self.n, self.shut = threading.Condition(), 0, False
+    def __enter__(self):
+        with self.change:
+            self.change.wait_for(lambda: not self.shut); self.n += 1
+    def __exit__(self, *_):
+        with self.change: self.n -= 1; self.change.notify_all()
+    @contextlib.contextmanager
+    def alone(self):
+        with self.change:
+            self.change.wait_for(lambda: not self.shut); self.shut = True; self.change.wait_for(lambda: not self.n)
+        try: yield
+        finally:
+            with self.change: self.shut = False; self.change.notify_all()
+
 UP = S / "up.git"                                      # only for what goes up, see Uploads.renew()
 here = threading.local()
 def repo(): return getattr(here, "repo", C)
@@ -280,8 +296,8 @@ def quoted(path):
 def commits(todo):
     """Write commits without any checkout: [(ref, parent or None, message, {path: bytes, Path, blob id or None})]. None
     removes the file or folder. Returns their ids."""
-    who = git("var", "GIT_COMMITTER_IDENT").strip()
-    p = subprocess.Popen([*GIT, "-C", str(repo()), "fast-import", "--quiet", "--force", "--done", "--depth=0"], env=genv(), stdin=subprocess.PIPE,
+    who = git("var", "GIT_COMMITTER_IDENT").strip()    # level 1: pictures are packed already, more only takes time (252 MB: 6.6 s, not 13.5, the same size)
+    p = subprocess.Popen([*GIT, "-C", str(repo()), "-c", "pack.compression=1", "fast-import", "--quiet", "--force", "--done", "--depth=0"], env=genv(), stdin=subprocess.PIPE,
                          stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
     guard = threading.Timer(900, p.kill); guard.start()
     try:
@@ -657,7 +673,7 @@ class Uploads:
     thread puts them on top of claude/mac-renders, one commit per part. Nothing is ever rebased. On a weak line a push of 8 MB
     takes so long that GitHub ends it (HTTP 408, 1 Jan 2027, 18:04 to 18:36), on a good one each push takes 2 s however small
     it is. So a push is as large as the line carried in AIM seconds last time: single files, or many parts at once."""
-    def __init__(self, farm): self.farm, self.mu, self.fails, self.down, self.room, self.size, self.address, self.seen = farm, threading.RLock(), 0, None, CHUNK, 0, None, (None, "")
+    def __init__(self, farm): self.farm, self.mu, self.fails, self.down, self.room, self.size, self.address, self.seen, self.adding = farm, threading.RLock(), 0, None, CHUNK, 0, None, (None, ""), Several()
 
     def refs(self, id): return f"refs/farm/out/{id.replace('.', '_')}/"       # a dot at some places is no valid ref
 
@@ -678,7 +694,7 @@ class Uploads:
             keys = [l.split("\n", 1) for l in (git("config", "-z", "--get-regexp", r"^(user|http|credential|url)\.|^core\.sshcommand$", cwd=C, check=False) or b"").decode().split("\0") if "\n" in l]
             for k, v in [*keys, ("remote.origin.url", git("config", "remote.origin.url", cwd=old).decode().strip()), ("remote.origin.fetch", f"+refs/heads/{RENDERS}:refs/remotes/origin/{RENDERS}"), ("remote.origin.promisor", "true"), ("remote.origin.partialclonefilter", "blob:none"), ("pack.window", "0")]: git("config", "--add", k, v, cwd=new)
             bring_waiting()                                # gigabytes, a minute or two: results are committed meanwhile, until 2 Jan 2027 they waited, each in its place
-            with lock("up"):
+            with self.adding.alone():
                 wait = bring_waiting()                     # only what came since
                 if old == UP: shutil.rmtree(UP)
                 new.rename(UP)
@@ -692,7 +708,8 @@ class Uploads:
 
     def grown(self):
         """Time for renew(): over UP_GB of it was sent and can go. What still waits does not count, or a long queue would be copied again and again."""
-        with lock("up"):                                # a commit and its note belong together
+        if self.adding.n: return False                  # a commit and its note belong together: size and notes are compared when none is under way
+        with self.adding.alone():
             left = sum(sum(m["bytes"][m["up"]:]) if "bytes" in m else CHUNK * (len(m["parts"]) - m["up"]) for m, _ in self.waiting())
             return not (UP / "HEAD").exists() or disk(UP) - left > UP_GB * 2**30 and not any("files" in m for m, _ in self.waiting()) and not (S / "pushing.json").exists()
 
@@ -720,7 +737,7 @@ class Uploads:
         text = [f"Renders: {id} on {where}{name(i) if len(parts) > 1 else f' ({what})'}\n\n{CO}\n" for i in range(1, len(parts) + 1)]
         at = stamp()
         if not (UP / "HEAD").exists(): self.renew()
-        with lock("up"), inside(UP):
+        with self.adding, inside(UP):                   # side by side: until 2 Jan 2027 a job of 780 MB held all the others up for minutes
             made = commits([(f"{self.refs(id)}{at.replace(':', '')}-{i}", None, t, {f"renders/{id}/{rel}": out / rel for rel in p}) for i, (p, t) in enumerate(zip(parts, text), 1)])
             point("committed")
             with self.mu:
