@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T21:27:47Z",
+ "updated": "2027-01-02T21:28:28Z",
  "disk_free_gb": 158,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:27:47Z",
+   "beat": "2027-01-02T21:28:28Z",
    "free_gb": 158,
-   "gpu_now": 95,
-   "gpu_10min": 55,
+   "gpu_now": 100,
+   "gpu_10min": 60,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-check-4e595886",
-   "since": "2027-01-02T21:25:09Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-camera-trial3",
    "since": "2027-01-02T21:25:56Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 16,
    "total": 25,
    "large": false,
    "exclusive": false,
@@ -48,8 +38,18 @@
    "id": "0102-veil-noise1",
    "since": "2027-01-02T21:27:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-body-census1",
+   "since": "2027-01-02T21:28:17Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 30,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -77,10 +77,34 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-body-cut1",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T21:28:14Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 185,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-4e595886 ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "c81289e8dc3d81de170d524f54cfff0514f4ac99",
+   "id": "0102-crater-check-4e595886"
+  },
   {
    "at": "2027-01-02T21:27:27Z",
    "worker": "mac-metal-ae13",
@@ -616,20 +640,6 @@
    "here": true,
    "commit": "83e6a50781f5ae620fdebab03d7d3de162f21800",
    "id": "0102-white-closes2"
-  },
-  {
-   "at": "2027-01-02T21:06:48Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 210,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 17.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "c2dd9c9823ec23fb4310bad6118aa43912bfe5b1",
-   "id": "0102-white-closes3"
   }
  ]
 }

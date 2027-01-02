@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:27:47Z",
+ "beat": "2027-01-02T21:28:28Z",
  "free_gb": 158,
- "gpu_now": 95,
- "gpu_10min": 55,
+ "gpu_now": 100,
+ "gpu_10min": 60,
  "hold": null,
  "running": [
-  {
-   "id": "0102-crater-check-4e595886",
-   "since": "2027-01-02T21:25:09Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-trial3",
    "since": "2027-01-02T21:25:56Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 16,
    "total": 25,
    "large": false,
    "exclusive": false
@@ -39,8 +30,17 @@
    "id": "0102-veil-noise1",
    "since": "2027-01-02T21:27:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 7,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-body-census1",
+   "since": "2027-01-02T21:28:17Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 30,
    "large": false,
    "exclusive": false
   }
