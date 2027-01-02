@@ -7,5 +7,6 @@
  "result": "gate: 9d0c155057cf ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "98b0e8c31ff22c0dee07652befc979c7e28357a4"
 }
