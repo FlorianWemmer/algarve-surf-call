@@ -4392,6 +4392,33 @@ function reefBlocks(v,ix,first,peak,slate,fine,random) {
   }
 }
 
+const cliffRing=Array.from({length:8},(_,i)=>[17*Math.cos(i*Math.PI/4),17*Math.sin(i*Math.PI/4)]);
+function cliffStrength(spot,east,north,y,scale=1) {
+  let rise=0;
+  for(const [de,dn] of cliffRing) {
+    rise=Math.max(rise,groundAt(spot,east+scale*de,north+scale*dn)-y);
+    if(rise>=20) return 1;
+  }
+  return rise>9 ? .2+.8*(rise-9)/11 : 0;
+}
+
+// Green holds the shingle fraction even beyond the individual mesh budget.
+// Use the same north-first grid as the beach mask, independent of photo load.
+function shingleMap(spot,reserved,data) {
+  const bearing=spot.facing*Math.PI/180,c=Math.cos(bearing),s=Math.sin(bearing);
+  for(let row=1;row<319;row++) for(let col=1;col<319;col++) {
+    const east=(col-159.5)*5,north=(159.5-row)*5;
+    const y=groundAt(spot,east,north);
+    if(y<1.25 || y>7 || reserved(c*east-s*north,-s*east-c*north-29)) continue;
+    // Smaller fragments spread about eight metres farther out than
+    // boulders. Keep this outer skirt lighter than the source at the foot.
+    const toe=cliffStrength(spot,east,north,y);
+    const skirt=cliffStrength(spot,east,north,y,1.5);
+    const strength=.25*toe+.75*skirt;
+    data[2*(row*320+col)+1]=Math.round(255*strength);
+  }
+}
+
 // Water-worn cobbles have broad shoulders and a low crown. Follow the
 // host slope so the downhill side stays buried even on a steep apron.
 function roundedStone(v,ix,random,X,Y,Z,r,gx,gz) {
@@ -4413,8 +4440,10 @@ function roundedStone(v,ix,random,X,Y,Z,r,gx,gz) {
 
 // Resistant courses jut out of steep faces. On lower slopes the same
 // stone breaks into a fan of rubble. Anchor each piece in a host triangle.
-function* scree(v,ix,fine,slate,reserved,cliffStrength) {
-  const ledgeRandom=seeded(1567),toeRandom=seeded(3751),chips=seeded(9451),cobbles=seeded(1167), end=ix.length;
+function* scree(v,ix,fine,slate,reserved,strength,shingle=false) {
+  const ledgeRandom=seeded(1567),toeRandom=seeded(3751), end=ix.length;
+  // Extending the strip along the coast must not reshuffle nearby stones.
+  const chips=seeded(9451),nearCobbles=seeded(1167),farStones=seeded(3749);
   const reach=fine ? 350 : 270;
   for(let i=0;i<end;i+=3) {
     if(i%18000===0) yield;
@@ -4422,7 +4451,9 @@ function* scree(v,ix,fine,slate,reserved,cliffStrength) {
     const y=(v[a+1]+v[b+1]+v[d+1])/3;
     if(y<1.8 || y>48) continue;
     const x=(v[a]+v[b]+v[d])/3,z=(v[a+2]+v[b+2]+v[d+2])/3;
-    if(x*x+(z+29)**2>reach*reach || reserved(x,z)) continue;
+    const radial=x*x+(z+29)**2, distant=radial>reach*reach;
+    if(distant && (!shingle || y>=5.5 || radial>620*620)) continue;
+    if(reserved(x,z)) continue;
     const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2];
     const wx=v[d]-v[a],wy=v[d+1]-v[a+1],wz=v[d+2]-v[a+2];
     const horizontal=uz*wx-ux*wz;
@@ -4431,33 +4462,39 @@ function* scree(v,ix,fine,slate,reserved,cliffStrength) {
     const wall=Math.hypot(nx,nz), slope=wall/horizontal;
     const shelf=slope>1.85;
     // Lower, flatter triangles only catch rockfall near a surveyed cliff.
-    const toe=y<5.5 && slope<.5 && cliffStrength ? cliffStrength(x,y,z) : 0;
-    if(!toe && (slope<.5 || (!shelf && y>13) || y<3.6 || Math.min(v[a+1],v[b+1],v[d+1])<2.6)) continue;
+    const toe=y<5.5 && slope<.5 && strength ? strength(x,y,z) : 0;
+    if(!toe && (distant || slope<.5 || (!shelf && y>13) || y<3.6 || Math.min(v[a+1],v[b+1],v[d+1])<2.6)) continue;
     // Sample ledges by exposed area, not by their nearly zero footprint.
-    const random=toe ? toeRandom : ledgeRandom;
+    const random=distant ? farStones : toe ? toeRandom : ledgeRandom;
     const area=shelf ? wall : horizontal, spacing=shelf ? 188 : toe ? 19 : 27;
     const distance=1+(x*x+(z+29)**2)/36500;
     // The higher the cliff rises within 17 m, the thicker the apron.
     // Break the band into fans with bare sand between them.
     if(toe) {
+      const cobbles=distant ? farStones : nearCobbles;
       const fan=.5+.25*Math.sin(.43*x+.24*z)+.25*Math.sin(.18*x-.56*z);
       const load=toe*(.38+1.42*fan)*(.75+1.6*slope)*(.8+.85*slate);
-      const stones=Math.min(fine ? 32 : 11,Math.floor(area*load*(fine ? 1.45 : .44)/Math.sqrt(distance)+cobbles()));
+      // At the outer ends the material carries the fine gravel. Keep
+      // only enough larger cobbles to break the silhouette of the shore.
+      const density3D=distant ? (fine ? .55 : .12) : (fine ? 1.45 : .44);
+      const stones=Math.min(fine ? 32 : 11,Math.floor(area*load*density3D/Math.sqrt(distance)+cobbles()));
       for(let j=0;j<stones;j++) {
         const t=Math.sqrt(cobbles()), u=t*cobbles(), w=t-u;
         const X=v[a]+ux*u+wx*w,Y=v[a+1]+uy*u+wy*w,Z=v[a+2]+uz*u+wz*w;
         if(Y<1.8 || Y>5.5 || reserved(X,Z)) continue;
-        const rise=cliffStrength(X,Y,Z);
+        const rise=strength(X,Y,Z);
         if(!rise) continue;
         const r=(fine ? .21 : .27)+(.33+.38*rise)*cobbles()**1.45;
         roundedStone(v,ix,cobbles,X,Y,Z,r,-nx/horizontal,-nz/horizontal);
       }
-      const density=(fine ? 1.1 : .37)*(.55+1.8*slope);
+    }
+    if(toe && !distant) {
+      const density=(fine ? 1.1 : .37)*(.55+1.8*slope)*(shingle ? 1.6 : 1.);
       const count=Math.min(fine ? 8 : 4,Math.floor(.5*area*density/distance+chips()));
       for(let j=0;j<count;j++) {
         const t=Math.sqrt(chips()), u=t*chips(), w=t-u;
         const X=v[a]+ux*u+wx*w,Y=v[a+1]+uy*u+wy*w,Z=v[a+2]+uz*u+wz*w;
-        if(Y<1.8 || Y>5.5 || reserved(X,Z) || !cliffStrength(X,Y,Z)) continue;
+        if(Y<1.8 || Y>5.5 || reserved(X,Z) || !strength(X,Y,Z)) continue;
         const r=(fine ? .065 : .14)+(.16+.22*slope)*chips()**2;
         // Partly bury loose fragments in the sand.
         fallenStone(v,ix,chips,slate,X,Y-.18*r,Z,r,chips()*Math.PI,false,true);
@@ -4471,7 +4508,7 @@ function* scree(v,ix,fine,slate,reserved,cliffStrength) {
       const u=k ? random()*.83 : 1/3, w=k ? random()*(1-u) : 1/3;
       const X=v[a]+ux*u+wx*w,Y=v[a+1]+uy*u+wy*w,Z=v[a+2]+uz*u+wz*w;
       if(Y<(toe ? 1.8 : 3) || reserved(X,Z)) continue;
-      if(toe && k && (Y>5.5 || !cliffStrength(X,Y,Z))) continue;
+      if(toe && k && (Y>5.5 || !strength(X,Y,Z))) continue;
       const r=k ? radius*(.1+.38*random()) : radius;
       fallenStone(v,ix,random,slate,X,Y,Z,r,angle,shelf,k);
     }
@@ -6616,7 +6653,7 @@ function woodland(T,land,fine,exposed) {
 // An isolated dark cell surrounded by sand is often a parasol or towel.
 // Neither those holes nor a sharpening pass should change the material.
 function beachMask({soil,paved,rooftop},pixels,{x:c,y:s},mask) {
-  const n=320, warm=new Uint8Array(n*n), queue=new Uint32Array(n*n);
+  const n=320, stride=mask.length/(n*n), warm=new Uint8Array(n*n), queue=new Uint32Array(n*n);
   let end=0;
   for(let i=0;i<warm.length;i++) {
     const j=i*4;
@@ -6635,14 +6672,14 @@ function beachMask({soil,paved,rooftop},pixels,{x:c,y:s},mask) {
     if(!(y>-.6 && y<6.8) || paved?.(x,z) || rooftop?.(x,z)>-Infinity) continue;
     if(y<=2.35) {
       queue[end++]=i;
-      mask[i]=255;
+      mask[i*stride]=255;
     } else open[i]=1;
   }
   for(let j=0;j<end;j++) {
     const i=queue[j];
     for(const k of [i-1,i+1,i-n,i+n]) if(open[k]) {
       open[k]=0;
-      mask[k]=255;
+      mask[k*stride]=255;
       queue[end++]=k;
     }
   }
@@ -6902,17 +6939,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   const slate={arrifana:1,'arrifana-point':1,'vale-figueira':1,cordoama:1,castelejo:1,'ponta-ruiva':.7}[spot.id] ?? 0;
   const cliffStart=vertices.length/3;
   const reserved=yield* fracturedRock(vertices,indices,streets,fine,slate,spot.id==='amado',s,c);
-  const ring=Array.from({length:8},(_,i)=>[17*Math.cos(i*Math.PI/4),17*Math.sin(i*Math.PI/4)]);
-  function cliffStrength(x,y,z) {
-    const e=c*x-s*(z+29), north=-s*x-c*(z+29);
-    let rise=0;
-    for(const [de,dn] of ring) {
-      rise=Math.max(rise,groundAt(spot,e+de,north+dn)-y);
-      if(rise>=20) return 1;
-    }
-    return rise>9 ? .2+.8*(rise-9)/11 : 0;
-  }
-  yield* scree(vertices,indices,fine,slate,reserved,cliffStrength);
+  const arrifana=spot.id.startsWith('arrifana');
+  const strength=(x,y,z)=>cliffStrength(spot,c*x-s*(z+29),-s*x-c*(z+29),y);
+  yield* scree(vertices,indices,fine,slate,reserved,strength,arrifana);
   const reefRandom=seeded(8713);
   const stackStart=vertices.length/3, firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle,grid} of stacks) {
@@ -7027,7 +7056,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   // Keep the bare soil for planting. Later height queries also include roofs and paving.
   const soil=yield* indexHeights(geometry,step/(fine ? 6 : 3));
   Object.assign(geometry.userData,{soil,ground:soil,height:soil});
-  const sandMap=smoothMap(T,new Uint8Array(320*320),320,320,T.RedFormat);
+  const mask=new Uint8Array(320*320*(arrifana ? 2 : 1));
+  if(arrifana) shingleMap(spot,reserved,mask);
+  const sandMap=smoothMap(T,mask,320,320,arrifana ? T.RGFormat : T.RedFormat);
   geometry.addEventListener('dispose',()=>sandMap.dispose());
   const scrubSteps=fine ? 12 : 7;
   const [flownAzimuth,flownAltitude,flownSky]=photoSun[spot.id] ?? [0,90,0], turn=flownAzimuth*Math.PI/180-bearing, rise=flownAltitude*Math.PI/180;
@@ -7036,7 +7067,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
     uniforms:{sandMap:{value:sandMap},grain:{value:grain},rockTile,rockSlope,cliffScan,cliffNormal,scanReady,soilScan,soilNormal,soilReady,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},photoSun:{value:flown},
       figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
-      slate:{value:slate},arrifana:{value:spot.id.startsWith('arrifana') ? 1 : 0},
+      slate:{value:slate},arrifana:{value:arrifana ? 1 : 0},
       amado:{value:spot.id==='amado' ? 1 : 0},
       beliche:{value:spot.id==='beliche' ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
@@ -7138,6 +7169,34 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec2 a=textureLod(grain,cell,0.).rg, b=textureLod(grain,cell+vec2(1.,0.)/256.,0.).rg;
         vec2 c=textureLod(grain,cell+vec2(0.,1.)/256.,0.).rg, d=textureLod(grain,cell+1./256.,0.).rg;
         return mix(mix(a,b,f.x),mix(c,d,f.x),f.y)-.5;
+      }
+      // One layer of rounded stones. The shaded rim merges into the
+      // average bed tone when the cobbles occupy less than a few pixels.
+      vec3 pebbleLayer(vec3 under,vec2 q,vec2 lightDir,float pixel){
+        // Each of the four surrounding sites can spill across a cell edge.
+        // Keep jitter + radius below one cell so none pop at the boundary.
+        float nearest=2., tone=0.;
+        vec2 local=vec2(0.);
+        for(int i=0;i<4;i++){
+          vec2 corner=vec2(float(i%2),float(i/2));
+          vec3 seed=textureLod(grain,(floor(q)+corner+.5)/256.,0.).rgb;
+          vec2 f=fract(q)-corner-.96*(seed.xy-.5);
+          float radius=.15+.34*seed.z;
+          vec2 axis=vec2(cos(6.28*seed.x),sin(6.28*seed.x));
+          float across=dot(f,axis);
+          float d=sqrt(dot(f,f)+across*across*(.18+1.85*seed.y))/radius;
+          if(d<nearest){
+            nearest=d;
+            tone=fract(13.7*seed.y+seed.z);
+            local=f/radius;
+          }
+        }
+        float rim=1.-smoothstep(.68,1.04,nearest);
+        float relief=sqrt(max(0.,1.-nearest*nearest));
+        float value=.62+.47*relief+.4*dot(local,lightDir)*directSun;
+        vec3 stone=mix(vec3(.235,.226,.223),vec3(.61,.56,.51),tone)*value;
+        vec3 surface=mix(under*(1.-.42*rim),stone,1.-smoothstep(.73,.98,nearest));
+        return mix(under,surface,1.-smoothstep(.12,.48,pixel));
       }
       float hollow(vec2 q){
         vec2 i=floor(q), h=fract(sin(vec2(dot(i,vec2(127.1,311.7)),dot(i,vec2(269.5,183.3))))*43758.5453);
@@ -7248,8 +7307,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         cover=photoTone(cover/flown);
         float extentEN=max(abs(en.x),abs(en.y));
         float landPhoto=mapped*(1.-stone)*(1.-smoothstep(710.,785.,extentEN));
-        float strandMask=texture2D(sandMap,.5+en*vec2(1.,-1.)/1600.).r;
-        float pale=landPhoto*smoothstep(.14,.64,strandMask+.16*(macro.r-.5)+.07*(chips.g-.5));
+        vec2 strandMask=texture2D(sandMap,.5+en*vec2(1.,-1.)/1600.).rg;
+        float pale=landPhoto*smoothstep(.14,.64,strandMask.r+.16*(macro.r-.5)+.07*(chips.g-.5));
         float flatLand=landPhoto*smoothstep(.91,.98,up)*smoothstep(.6,1.1,bed.y)*(1.-smoothstep(6.,9.,bed.y));
         float sand=(1.-stone)*smoothstep(.946,.989,up+.082*pale+.017*(chips.g-.5))*
                    (1.-smoothstep(2.4,3.35,bed.y+.65*macro.r+.42*(chips.r-.5)-.26*pale));
@@ -7597,6 +7656,25 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         colour=mix(colour,mix(dust,moss*(.58+.79*gritColour),herbs),drySoil*mix(.48,.94,loose));
         colour*=1.+sand*loose*.13*(gritColour-vec3(.68,.605,.495));
         colour=mix(colour,mineral,.89*exposure);
+        // Arrifana's band of shingle remains darker than the sand at
+        // offshore distances. Only its individual stones need to fade.
+        if(arrifana>.5 && strandMask.g>.001 && stone<.5){
+          float extent=strandMask.g+.29*(ledge.g-.5)+.16*(chips.b-.5)+.14*(macro.r-.5);
+          float coverStones=smoothstep(.07,.57,extent)*smoothstep(1.35,2.15,bed.y)
+                           *(1.-smoothstep(4.8,6.4,bed.y))*smoothstep(.82,.965,up)*(1.-stone);
+          #ifdef LOCAL_ROADS
+            coverStones*=1.-lot.a;
+          #endif
+          vec3 gravelBed=mix(vec3(.29,.269,.246),vec3(.555,.505,.445),smoothstep(.22,.77,.52*chips.r+.48*ledge.b));
+          gravelBed*=.74+.52*grit.g;
+          if(covers<.16){
+            mat2 turn=mat2(.8,.6,-.6,.8);
+            vec2 q=bed.xz+.32*(chips.rg-.5)+.048*(grit.rg-.5);
+            if(covers<.064) gravelBed=pebbleLayer(gravelBed,q*7.5,sunDir.xz,covers*7.5);
+            gravelBed=pebbleLayer(gravelBed,turn*q*3.65,turn*sunDir.xz,covers*3.65);
+          }
+          colour=mix(colour,gravelBed,coverStones);
+        }
         float levelness=smoothstep(.45,.9,up);
         colour*=1.-.16*schist*(1.-sand)*levelness*(1.-arrifana*stone);
         colour*=mix(mix(mix(.86,1.,slate),.80,levelness),.92,sand);

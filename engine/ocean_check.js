@@ -112,6 +112,13 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   assert.equal(mask[at(0,2)],255);
   assert.equal(mask[at(0,5)],255);
   for(const [u,v] of [[1,3],[-2,2],[0,6],[0,8]]) assert.equal(mask[at(u,v)],0);
+  const packed=new Uint8Array(mask.length*2);
+  for(let i=0;i<mask.length;i++) packed[2*i+1]=i%256;
+  page.beachMask(ground,pixels,{x:1,y:0},packed);
+  for(let i=0;i<mask.length;i++) {
+    assert.equal(packed[2*i],mask[i]);
+    assert.equal(packed[2*i+1],i%256);
+  }
 }
 
 // The film of the coast (web/cinema.js)
@@ -534,6 +541,22 @@ near(profileAt(tex,500,400,1),1);
 survey.n=81;
 survey.cell_m=20;
 survey.beaches={test:Array.from({length:81*81},(_,i)=>-20*(Math.floor(i/81)-39))};
+// A low beach ends at a 30 m rise between 20 and 40 m north.
+// Looking east, the reservation at z < -29 excludes the eastern half.
+{
+  survey.beaches.arrifana=Array.from({length:81*81},(_,i)=>Math.floor(i/81)>=42 ? 330 : 30);
+  const data=new Uint8Array(320*320*2);
+  for(let i=0;i<data.length;i+=2) data[i]=i%256;
+  page.shingleMap({id:'arrifana',facing:90},(x,z)=>z< -29,data);
+  const shingle=(u,v)=>data[2*(v*320+u)+1];
+  assert.ok(shingle(155,156)>shingle(155,157) && shingle(155,157)>0);
+  assert.ok(shingle(63,156)>0); // 482.5 m west, beyond the individual stones
+  assert.equal(shingle(164,156),0); // reserved
+  assert.equal(shingle(155,160),0); // open sand
+  assert.equal(shingle(155,150),0); // cliff top
+  for(let i=0;i<data.length;i+=2) assert.equal(data[i],i%256);
+  delete survey.beaches.arrifana;
+}
 // Recentring the riding section preserves the regional marker
 const pin={id:'beliche',facing:210};
 survey.lineups={beliche:{home:-120}};
@@ -783,9 +806,9 @@ for(const fine of [false,true]) {
   assert.ok(blocks(4,false)>0);
   assert.equal(blocks(4,true),0);
   assert.equal(blocks(1,false),0);
-  const toe=(cliff,road,y)=>{
-    const xyz=[0,y,0, 0,y,6, 6,y,0], tri=[0,1,2];
-    complete(page.scree(xyz,tri,fine,1,()=>road,()=>cliff));
+  const toe=(cliff,road,y,x=0,shingle=false)=>{
+    const xyz=[x,y,0, x,y,6, x+6,y,0], tri=[0,1,2];
+    complete(page.scree(xyz,tri,fine,1,()=>road,()=>cliff,shingle));
     return (tri.length-3)/3;
   };
   // A broad, flat toe catches small stones beyond the single parent
@@ -793,6 +816,13 @@ for(const fine of [false,true]) {
   assert.ok(toe(1,false,2.5)>32+(fine ? 3 : 1)*12);
   assert.ok(toe(1,false,2.5)>toe(.2,false,2.5));
   assert.ok(!toe(0,false,2.5) && !toe(1,true,2.5) && !toe(1,false,1));
+
+  // Only the extended cliff-foot strip gets distant meshes.
+  assert.ok(toe(1,false,2.5,410,true)>0);
+  assert.equal(toe(1,false,2.5,410),0);
+  assert.equal(toe(0,false,2.5,410,true),0);
+  assert.equal(toe(1,true,2.5,410,true),0);
+  assert.equal(toe(1,false,2.5,650,true),0);
 
   // A measured reef may gain texture, never a new footprint or summit.
   const reef=(peak,y)=>{
