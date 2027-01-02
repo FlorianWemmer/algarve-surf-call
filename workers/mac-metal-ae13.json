@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:10:38Z",
+ "beat": "2027-01-02T17:11:12Z",
  "free_gb": 158,
- "gpu_now": 20,
- "gpu_10min": 42,
+ "gpu_now": 26,
+ "gpu_10min": 41,
  "hold": null,
  "running": [
-  {
-   "id": "0102-strip-holes13",
-   "since": "2027-01-02T17:06:10Z",
-   "stage": "commit",
-   "done": 28,
-   "total": 28,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-closeout-white1",
    "since": "2027-01-02T17:06:10Z",
@@ -30,7 +21,7 @@
    "id": "000-0102-white-thin1",
    "since": "2027-01-02T17:10:19Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -59,6 +50,15 @@
    "stage": "pictures",
    "done": 0,
    "total": 30,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-power-strips3",
+   "since": "2027-01-02T17:10:48Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false
   }
@@ -638,6 +638,11 @@
    "id": "0102-crater-end1",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-strip-holes13",
+   "up": 0,
+   "parts": 33
   },
   {
    "id": "c2-check",

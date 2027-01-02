@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T17:10:38Z",
+ "updated": "2027-01-02T17:11:12Z",
  "disk_free_gb": 158,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T17:10:38Z",
+   "beat": "2027-01-02T17:11:12Z",
    "free_gb": 158,
-   "gpu_now": 20,
-   "gpu_10min": 42,
+   "gpu_now": 26,
+   "gpu_10min": 41,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-strip-holes13",
-   "since": "2027-01-02T17:06:10Z",
-   "stage": "commit",
-   "done": 28,
-   "total": 28,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-closeout-white1",
    "since": "2027-01-02T17:06:10Z",
@@ -38,7 +28,7 @@
    "id": "000-0102-white-thin1",
    "since": "2027-01-02T17:10:19Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -70,6 +60,16 @@
    "stage": "pictures",
    "done": 0,
    "total": 30,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-power-strips3",
+   "since": "2027-01-02T17:10:48Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -110,6 +110,17 @@
    ]
   },
   {
+   "id": "0102-smooth-foot3",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
+  {
    "id": "0102-closeout-white2",
    "kind": "pictures",
    "total": 8,
@@ -136,6 +147,17 @@
    "kind": "pictures",
    "total": 12,
    "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-power-strips2",
+   "kind": "pictures",
+   "total": 20,
+   "pictures": 20,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -835,6 +857,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-strip-holes13",
+   "up": 0,
+   "parts": 33,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -842,6 +870,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T17:10:54Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 284,
+   "ok": 28,
+   "total": 28,
+   "result": "28/28 ok, JOBS 5, adapter apple/metal-3, render mean 13.3 s",
+   "failed": null,
+   "parts": 33,
+   "uploaded": false,
+   "id": "0102-strip-holes13"
+  },
   {
    "at": "2027-01-02T17:10:28Z",
    "worker": "mac-metal-ae13",
@@ -1315,18 +1355,6 @@
    "parts": 2,
    "uploaded": false,
    "id": "0102-camera-dive1"
-  },
-  {
-   "at": "2027-01-02T16:41:03Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 234,
-   "ok": 12,
-   "total": 12,
-   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": false,
-   "id": "0102-sealight-t41"
   }
  ]
 }
