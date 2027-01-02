@@ -5,29 +5,30 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:33 | 215 GB | 24 %, 31 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:33 | 215 GB | 16 %, 31 % | working |
 
 ## Running (6)
 
-- **000-0102-strip-6** 1 of 6, pictures, since 13:32, mac-metal-ae13
+- **000-0102-strip-6** 4 of 6, pictures, since 13:32, mac-metal-ae13
 - **0102-crater-close** 7 of 16, pictures, since 13:32, mac-metal-ae13
-- **0102-sealight-water-beach** 0 of 6, pictures, since 13:32, mac-metal-ae13
-- **0102-shade-e1** 0 of 31, pictures, since 13:32, mac-metal-ae13
-- **0102-striplip-2** 1 of 6, pictures, since 13:32, mac-metal-ae13
-- **0102-crater-ground** 0 of 6, pictures, since 13:32, mac-metal-ae13
+- **0102-sealight-water-beach** 6 of 6, shaders, since 13:32, mac-metal-ae13
+- **0102-shade-e1** 2 of 31, pictures, since 13:32, mac-metal-ae13
+- **0102-striplip-2** 2 of 6, pictures, since 13:32, mac-metal-ae13
+- **0102-crater-ground** 2 of 6, pictures, since 13:32, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (7), in order
 
 1. 0102-veil-film2: 4 pictures
-2. 0102-sealight-water-judge: 2 pictures
-3. 0102-veil-t6: 36 pictures
-4. 0102-sealight-water-side: 4 pictures
-5. 0102-sealight-water-sun: 4 pictures
-6. c2-check: check
+2. 0102-smooth-probe: 4 pictures
+3. 0102-sealight-water-judge: 2 pictures
+4. 0102-veil-t6: 36 pictures
+5. 0102-sealight-water-side: 4 pictures
+6. 0102-sealight-water-sun: 4 pictures
+7. c2-check: check
 
 ## Pictures going up
 
-- 0102-foam-through-film2: 29 of 67 parts
+- 0102-foam-through-film2: 37 of 67 parts
 - 0102-wedge-one-main-fp: 0 of 96 parts
 - 0102-foam-through-check2: 0 of 1 parts
 - 0102-foam-through-gate2: 0 of 8 parts
