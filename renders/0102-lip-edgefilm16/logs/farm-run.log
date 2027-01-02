@@ -1,0 +1,30 @@
+[20:17:53] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-edgefilm16
+[20:17:53] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:17:53] start auto-translate-22d93d4d4df4 (translate 22d93d4d4df4)
+[20:17:53] start auto-translate-8a1adfbc0855 (translate 8a1adfbc0855)
+[20:18:36] auto-translate-8a1adfbc0855: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:18:49] start tonel-b (render 8a1adfbc0855)
+[20:18:49] start side-b (render 8a1adfbc0855)
+[20:18:54] auto-translate-8a1adfbc0855: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:19:05] taken side-b 15.9s, counts when the translation has its 44 programs
+[20:19:05] taken tonel-b 16.6s, counts when the translation has its 44 programs
+[20:19:10] done auto-translate-8a1adfbc0855 42.6s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:19:10] done side-b 15.9s (2/6)
+[20:19:10] done tonel-b 16.6s (3/6)
+[20:19:10] 8a1adfbc0855: 2 pictures of the guess count
+[20:19:22] auto-translate-22d93d4d4df4: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:19:25] start side-h (render 22d93d4d4df4)
+[20:19:33] start tonel-h (render 22d93d4d4df4)
+[20:19:36] auto-translate-22d93d4d4df4: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:19:43] taken side-h 17.9s, counts when the translation has its 44 programs
+[20:19:45] done auto-translate-22d93d4d4df4 25.5s (4/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:19:45] done side-h 17.9s (5/6)
+[20:19:45] 22d93d4d4df4: 1 pictures of the guess count
+[20:19:46] taken tonel-h 13.8s, counts when the translation has its 44 programs
+[20:19:46] done tonel-h 13.8s (6/6)
+[20:19:46] 22d93d4d4df4: 1 pictures of the guess count
+[20:19:48] metrics.js: 4 pictures in 0.99 s: /Users/flo/surf-gpu-work/out/0102-lip-edgefilm16/metrics.json
+[20:19:49] sheet.js: sheets in 1.0 s
+[20:19:49] films: every tenth frame kept, 6 removed
+[20:19:49] lossless.js: 4 pictures (0 as differences) 6.4 -> 2.6 MB (40.9 %), pixels checked, in 0.3 s
+[20:19:50] 6 of 6 ok in 118 s: /Users/flo/surf-gpu-work/out/0102-lip-edgefilm16/results.json
