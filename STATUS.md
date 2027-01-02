@@ -5,16 +5,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:39 | 185 GB | 62 %, 51 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:39 | 185 GB | 64 %, 52 % | working |
 
 ## Running (4)
 
 - **0102-closeout-wavecheck5** commit, since 12:36, mac-metal-ae13
 - **0102-closeout-wavecheck5base** commit, since 12:36, mac-metal-ae13
-- **0102-camera-wave3** 0 of 24, pictures, since 12:38, mac-metal-ae13
+- **0102-camera-wave3** 10 of 24, pictures, since 12:38, mac-metal-ae13
 - **0102-camera-wave4** 0 of 20, pictures, since 12:39, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (7), in order
 
 1. 0102-critic-air: 18 pictures
 2. 0102-critic-home: 17 pictures
@@ -22,6 +22,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 4. 0102-foam-now-films: 9 pictures
 5. 0102-foam-now-stills: 12 pictures
 6. 0102-sealight-t11: 31 pictures
+7. 0102-wedge-eye-try: 9 pictures
 
 ## Pictures going up
 

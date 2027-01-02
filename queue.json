@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:39:10Z",
+ "updated": "2027-01-02T12:39:47Z",
  "disk_free_gb": 185,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:39:10Z",
+   "beat": "2027-01-02T12:39:47Z",
    "free_gb": 185,
-   "gpu_now": 62,
-   "gpu_10min": 51,
+   "gpu_now": 64,
+   "gpu_10min": 52,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "0102-camera-wave3",
    "since": "2027-01-02T12:38:59Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 10,
    "total": 24,
    "large": false,
    "exclusive": false,
@@ -116,6 +116,17 @@
    "kind": "pictures",
    "total": 33,
    "pictures": 31,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-wedge-eye-try",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 9,
    "large": false,
    "exclusive": false,
    "needs": [
