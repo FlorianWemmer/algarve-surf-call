@@ -9575,11 +9575,12 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     if (dirty || ms-previous >= (idle ? 64 : flight ? 10.5 : tempo.beat)) {
       if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);
       // The first wave breaks when the picture has faded in.
+      if (!open && S.life && !life_) opens=lifeWave(opens);
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       animate(dt);
       const fixed=S.cam && (([x,y,z,u,v,w,lens,from,pace,pan],late)=>({eye:[x,y,z+pace*late],look:[u,v,w+pan*late],lens,roll:0,pan:0,tilt:0,close:true,blind:null}))(S.cam,uniforms.clock.value-S.cam[7]);
-      const take=fixed || (cinema.on ? cinema.step(dt) : null);
+      const take=fixed || (cinema.on ? cinema.step(dt) : S.life?.eye ? lifeTake() : null);
       if (take) view=seenBy(take);
       if (!S.cam && !S.held) tuneResolution(ms-previous,take?.shot);
       previous = ms;
@@ -10193,6 +10194,40 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     return lineup.riders.some(r=>!r.wipe && r.t>0 && r.ride-r.t>3 && shoulderOf(r).ahead>.5);
   }
   const riding=({wave,right})=>lineup.riders.find(o=>o.wave===wave && o.right===right);
+  // Measurement only: life=1 puts AT 0 at the moment the lip of the set's biggest wave first leaves the crest (or the crest first
+  // turns white), eye=side|front|above|tube|back films it from there. S.life.x0: where, .way: to the open shoulder.
+  let life_=null;
+  function lifeWave(given) {
+    if (!S.life) return given;
+    const u=uniforms, P=2*Math.PI/u.omega.value, plan=u.setPlan.value, H=u.setHeights.value, all=[];
+    if (plan[20]) for (let i=0;i<10;i++) for (let j=0;j<=plan[2*i+1]-plan[2*i] && j<4;j++) all.push([H[4*i+j],plan[2*i]+j]); else all.push([1,0]);
+    all.sort((a,b)=>b[0]-a[0]);
+    let best=null;
+    for (const [top,n] of all.slice(0,6)) {
+      const throwing=throwsAt(u,n), first={};
+      for (let x=-36;x<=36;x+=2) for (let t=n*P+2-14;t<n*P+2+8;t+=.1) {
+        const l=throwing ? throwAt(x,n,t) : null, c=throwing ? null : crestAt(x,t,n);
+        if (throwing ? l && l.w>.5 && l.t>=.26 && l.t<.6 : c.white>.5 && c.steep>.2) { first[x]={t,H:throwing ? l.H : c.steep,P:l?.P}; break; }
+      }
+      const xs=Object.keys(first).map(Number).sort((a,b)=>a-b); if (!xs.length) continue;
+      // the earliest place not too far from the middle; the shoulder is the side where the break comes later
+      const x0=xs.reduce((a,b)=>first[b].t+.02*Math.abs(b)<first[a].t+.02*Math.abs(a) ? b : a), late=w=>[4,8,12,16].reduce((q,d)=>q+Math.min(4,(first[x0+w*d]?.t ?? first[x0].t+4)-first[x0].t),0);
+      const way=late(1)>=late(-1) ? 1 : -1, score=(throwing ? 3 : 0)+first[x0].H;
+      if (!best || score>best.score) best={score,n,top,x0,way,throwing,t0:first[x0].t,H:first[x0].H,P:first[x0].P,at:first[x0].t-n*P-2,late:[late(1),late(-1)],first:xs.map(x=>[x,+(first[x].t-first[x0].t).toFixed(1)])};
+    }
+    if (!best) { console.warn('LIPAT '+JSON.stringify({life:'none',face:u.face.value})); return given; }
+    life_=best; best.z0=riderZ(u,best.x0,-crestAt(best.x0,best.t0,best.n).d);
+    const sun=u.sunDir?.value;
+    console.warn('LIPAT '+JSON.stringify({...best,face:u.face.value,period:P,sun:sun?.toArray?.(),wind:u.wind.value}));
+    return best.t0+(window.__lipAt ?? 0);
+  }
+  function lifeTake() {
+    const b=life_; if (!b) return null;
+    const t=uniforms.clock.value, z=riderZ(uniforms,b.x0,-crestAt(b.x0,t,b.n).d), H=b.H, w=b.way, x=b.x0;
+    const [eye,look,lens]={side:[[x+w*(5+2.2*H),1.25,z+2+1.4*H],[x-w*1,.5*H,z+.4],46],front:[[x+w*3,1.6,z+9+4*H],[x+w*1,.45*H,z],34],above:[[x+w*3,15+4*H,z+9+3*H],[x+w*3,0,z+2],46],
+      tube:[[x+w*(3.5+1.2*H),.9,z+1.2+.8*H],[x-w*3,.6*H,z+.9],58],back:[[x+w*4,2.5+H,z-9-3*H],[x,.4*H,z],46],beach:[[x+w*6,2.2,b.z0+45],[x,.5*H,z],18]}[S.life.eye];
+    return {eye,look,lens,roll:0,pan:0,tilt:0,close:false,blind:null,shot:null};
+  }
   // The clock time to open on: the best ride, or a throwing lip, in the free part of the picture.
   function bestWave() {
     const {clock,omega,interval,setPlan,setHeights,face}=uniforms, period=2*Math.PI/omega.value, plan=setPlan.value, kept=clock.value;
@@ -10498,11 +10533,11 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         if (length===220 && !fresh && !changed && !flight) afterwards=setTimeout(()=>{
           if (S.overview || flight || beach?.spot!==spot || still && ridden()) return;
           hold(400);
-          opens=uniforms.clock.value=bestWave();
+          opens=uniforms.clock.value=lifeWave(bestWave());
           invalidate();
         },450);
         else {
-          const start=wide || fresh || changed || flight || !ridden() ? bestWave() : uniforms.clock.value;
+          const start=wide || fresh || changed || flight || !ridden() ? lifeWave(bestWave()) : uniforms.clock.value;
           uniforms.clock.value=start;
           if (flight) flight.landing=start;
         }
