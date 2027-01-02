@@ -1,0 +1,203 @@
+{
+ "note": "Rope in the landing white at Tonel on the page: standing sheets thin out as they sink",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "edfa019b1847005a9d265322980c7bf3acd93f4f",
+   "keep": true,
+   "name": "translate-now11"
+  },
+  {
+   "type": "translate",
+   "build": "49973176950631bece19301b26fd3aa3352c9330",
+   "keep": true,
+   "name": "translate-sink"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:00",
+   "at": 1.6,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "edfa019b1847005a9d265322980c7bf3acd93f4f",
+   "name": "now11-tpage",
+   "out": "now11/tpage.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.5,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "edfa019b1847005a9d265322980c7bf3acd93f4f",
+   "name": "now11-alate",
+   "out": "now11/alate.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.4,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "build": "edfa019b1847005a9d265322980c7bf3acd93f4f",
+   "name": "now11-ton",
+   "out": "now11/ton.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.2,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "build": "edfa019b1847005a9d265322980c7bf3acd93f4f",
+   "name": "now11-zav",
+   "out": "now11/zav.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.4,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "build": "edfa019b1847005a9d265322980c7bf3acd93f4f",
+   "name": "now11-tside",
+   "out": "now11/tside.png"
+  },
+  {
+   "route": "carrapateira-left?h=9&life=1&fix=92,38,1,1355.9,5.03&eye=front",
+   "clock": "2027-01-01T09:00",
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "at": 0.6,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "edfa019b1847005a9d265322980c7bf3acd93f4f",
+   "name": "now11-carr",
+   "out": "now11/carr.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:00",
+   "at": 1.6,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "49973176950631bece19301b26fd3aa3352c9330",
+   "name": "sink-tpage",
+   "out": "sink/tpage.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.5,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "49973176950631bece19301b26fd3aa3352c9330",
+   "name": "sink-alate",
+   "out": "sink/alate.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.4,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "build": "49973176950631bece19301b26fd3aa3352c9330",
+   "name": "sink-ton",
+   "out": "sink/ton.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.2,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "build": "49973176950631bece19301b26fd3aa3352c9330",
+   "name": "sink-zav",
+   "out": "sink/zav.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.4,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "build": "49973176950631bece19301b26fd3aa3352c9330",
+   "name": "sink-tside",
+   "out": "sink/tside.png"
+  },
+  {
+   "route": "carrapateira-left?h=9&life=1&fix=92,38,1,1355.9,5.03&eye=front",
+   "clock": "2027-01-01T09:00",
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "at": 0.6,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "build": "49973176950631bece19301b26fd3aa3352c9330",
+   "name": "sink-carr",
+   "out": "sink/carr.png"
+  }
+ ]
+}
