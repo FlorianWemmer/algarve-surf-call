@@ -1,0 +1,34 @@
+[21:54:11] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-141
+[21:54:54] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:54:54] start tb (translate 688dfc8a3ef4)
+[21:54:54] start ta (translate 27ccbe0b3123)
+[21:55:05] ta: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:55:05] start arr-a (render 27ccbe0b3123)
+[21:55:05] tb: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:56:19] start carra-a (render 27ccbe0b3123)
+[21:56:48] start arr-b (render 688dfc8a3ef4)
+[21:56:54] ta: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:57:13] start carra-b (render 688dfc8a3ef4)
+[21:57:50] done ta 173.8s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:57:51] taken arr-a 165.9s, counts when the translation has its 45 programs
+[21:57:51] done arr-a 165.9s (2/6)
+[21:57:51] 27ccbe0b3123: 1 pictures of the guess count
+[21:57:53] not yet: arr-b lacks a shader of the guess, taken again
+[21:57:54] taken carra-a 95s, counts when the translation has its 44 programs
+[21:57:54] done carra-a 95s (3/6)
+[21:57:54] 27ccbe0b3123: 1 pictures of the guess count
+[21:57:57] tb: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:57:57] start arr-b (render 688dfc8a3ef4)
+[21:57:59] not yet: carra-b lacks a shader of the guess, taken again
+[21:57:59] start carra-b (render 688dfc8a3ef4)
+[21:58:05] taken arr-b 8.1s, counts when the translation has its 45 programs
+[21:58:06] done tb 190.1s (4/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:58:06] done arr-b 8.1s (5/6)
+[21:58:06] 688dfc8a3ef4: 1 pictures of the guess count
+[21:58:07] taken carra-b 7.8s, counts when the translation has its 44 programs
+[21:58:07] done carra-b 7.8s (6/6)
+[21:58:07] 688dfc8a3ef4: 1 pictures of the guess count
+[21:58:08] metrics.js: 4 pictures in 0.89 s: /Users/flo/surf-gpu-work/out/0102-strip-141/metrics.json
+[21:58:09] sheet.js: sheets in 0.9 s
+[21:58:10] lossless.js: 8 pictures (0 as differences) 14.3 -> 6.1 MB (42.5 %), pixels checked, in 0.5 s
+[21:58:10] 6 of 6 ok in 246 s: /Users/flo/surf-gpu-work/out/0102-strip-141/results.json
