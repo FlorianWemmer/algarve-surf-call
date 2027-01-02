@@ -1,33 +1,34 @@
 # Render farm
 
-Written 2027-01-02 11:41 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 11:42 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 11:41 | 200 GB | 67 %, 39 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 11:42 | 200 GB | 91 %, 43 % | working |
 
 ## Running (3)
 
 - **0102-closeout-wavecheck1** wavecheck, since 11:39, mac-metal-ae13
-- **0102-crater-shots** 2 of 11, pictures, since 11:39, mac-metal-ae13
-- **0102-camera-try5** 1 of 26, pictures, since 11:39, mac-metal-ae13
+- **0102-crater-shots** 3 of 11, pictures, since 11:39, mac-metal-ae13
+- **0102-camera-try5** 3 of 26, pictures, since 11:39, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (4), in order
 
 1. 0102-foam-edge3: 16 pictures
 2. 0102-lip-slab5: 22 pictures
 3. 0102-sealight-try5: 36 pictures
+4. 0102-wedge-judge-main: 5 pictures
 
 ## Pictures going up
 
-- 0102-camera-gate1: 0 of 7 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-camera-gate1 | 01-02 11:41 | 2 min | 28/28 ok, JOBS 5, adapter apple/metal-3, render mean 7.7 s | not yet |
+| 0102-camera-gate1 | 01-02 11:41 | 2 min | 28/28 ok, JOBS 5, adapter apple/metal-3, render mean 7.7 s | yes |
 | 0102-lip-slab4 | 01-02 11:36 | 2 min | 40/40 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | yes |
 | 0102-foam-edge-gate | 01-02 11:36 | 2 min | 73/73 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s | yes |
 | 0102-closeout-above | 01-02 11:36 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | yes |

@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:41:57Z",
+ "updated": "2027-01-02T11:42:30Z",
  "disk_free_gb": 200,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T11:41:57Z",
+   "beat": "2027-01-02T11:42:30Z",
    "free_gb": 200,
-   "gpu_now": 67,
-   "gpu_10min": 39,
+   "gpu_now": 91,
+   "gpu_10min": 43,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-crater-shots",
    "since": "2027-01-02T11:39:11Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 3,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-camera-try5",
    "since": "2027-01-02T11:39:18Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 26,
    "large": false,
    "exclusive": false,
@@ -78,16 +78,20 @@
    "needs": [
     "metal"
    ]
-  }
- ],
- "uploading": [
+  },
   {
-   "id": "0102-camera-gate1",
-   "up": 0,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
+   "id": "0102-wedge-judge-main",
+   "kind": "pictures",
+   "total": 53,
+   "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T11:41:51Z",
@@ -98,7 +102,8 @@
    "result": "28/28 ok, JOBS 5, adapter apple/metal-3, render mean 7.7 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "5f586832030c25bd644fc36a66656c0d962f0f5a",
    "id": "0102-camera-gate1"
   },
   {
