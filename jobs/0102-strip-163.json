@@ -1,0 +1,173 @@
+{
+ "note": "Strip: why the white is missing at the wave's end",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t",
+   "build": "origin/gpu/0102-one-strip-white",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people,spray,heap",
+   "build": "origin/gpu/0102-one-strip-white",
+   "name": "carra0",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": -0.4,
+   "film": {
+    "frames": 7,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/carra0.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people,spray,heap",
+   "build": "origin/gpu/0102-one-strip-white",
+   "name": "caste0",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 18,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste0.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people,spray,heap",
+   "build": "origin/gpu/0102-one-strip-white",
+   "name": "bord0",
+   "route": "bordeira?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/bord0.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people,spray,heap",
+   "build": "origin/gpu/0102-one-strip-white",
+   "name": "carra13",
+   "route": "carrapateira-left?h=9&show=13",
+   "clock": "2027-01-01T09:00",
+   "at": -0.4,
+   "film": {
+    "frames": 7,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/carra13.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people,spray,heap",
+   "build": "origin/gpu/0102-one-strip-white",
+   "name": "caste13",
+   "route": "castelejo?h=12&life=1&show=13",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 18,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste13.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people,spray,heap",
+   "build": "origin/gpu/0102-one-strip-white",
+   "name": "bord13",
+   "route": "bordeira?h=11&show=13",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/bord13.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people,spray,heap",
+   "build": "origin/gpu/0102-one-strip-white",
+   "name": "carra14",
+   "route": "carrapateira-left?h=9&show=14",
+   "clock": "2027-01-01T09:00",
+   "at": -0.4,
+   "film": {
+    "frames": 7,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/carra14.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people,spray,heap",
+   "build": "origin/gpu/0102-one-strip-white",
+   "name": "caste14",
+   "route": "castelejo?h=12&life=1&show=14",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 18,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste14.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people,spray,heap",
+   "build": "origin/gpu/0102-one-strip-white",
+   "name": "bord14",
+   "route": "bordeira?h=11&show=14",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/bord14.png"
+  }
+ ]
+}
