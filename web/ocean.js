@@ -2033,7 +2033,7 @@ void main() {
   vec4 crestHere=vec4(0.), crestSlope=vec4(0.), placeHere=vec4(0.), placeSlope=vec4(0.), restHere=vec4(0.), restSlope=vec4(0.);
   Swept wave;
   vec3 base;
-  follows=vec3(-1.,0.,0.);
+  follows=vec3(-8.,0.,0.);
   if(own){
     // Columns without a throw are not drawn: their corners lie in one point each, at the foot of the drawn column beside them if there
     // is one, and are so steep in follows.x that nothing shows of what hangs between the two.
@@ -2095,12 +2095,11 @@ void main() {
   }
   // The sea steps aside from the third row of the breaking wave to its third last, by where their water lies at rest: there both draw the
   // same. The breaking wave is drawn first and lies nearer, so of the two layers, both a little see-through, only one shows.
-  // Only where it is drawn in the columns to both sides too, or the sea would open beside it. Kept between -8 and 1: pixels at the
-  // rim of a triangle are worked out a little beyond it, and a steep value would throw single ones away. But from row to row it has to
-  // stay straight, or where the sea's rows lie far apart it would end farther ahead than the wave.
+  // Only where it is drawn in the columns to both sides too, or the sea would open beside it. From row to row
+  // it stays straight down to -8, or where the sea's rows lie far apart it would end farther ahead than the wave. All the rest of the sea
+  // has -8 too: pixels at the rim of a triangle are worked out a little beyond it, and a step there would throw single ones away.
   if(!own){
     float u=incidence.x>0. ? -position.x : position.x;
-    follows.x=-1.;
     if(breaksAt(laneAt(u-spacing.x).x) && breaksAt(laneAt(u+spacing.x).x) && breaksAt(base.x)){
       float lies=base.z+crestAcross(0,weightAcross).z;
       follows.x=clamp(min(10.*(wave.on-.05),min(lies-placeAcross(here+3,weightAcross).z,placeAcross(2*here-4,weightAcross).z-lies)/max(.1,wave.D)),-8.,1.);
