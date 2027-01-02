@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T20:52:14Z",
+ "updated": "2027-01-02T20:52:47Z",
  "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:52:14Z",
+   "beat": "2027-01-02T20:52:47Z",
    "free_gb": 163,
-   "gpu_now": 25,
+   "gpu_now": 88,
    "gpu_10min": 33,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-veil-band2",
-   "since": "2027-01-02T20:51:50Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-check17",
    "since": "2027-01-02T20:51:50Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -37,17 +27,47 @@
   {
    "id": "0102-camera-sweep3",
    "since": "2027-01-02T20:52:00Z",
+   "stage": "shaders",
+   "done": 2,
+   "total": 2,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-sure-pass",
+   "since": "2027-01-02T20:52:27Z",
    "stage": "pictures",
    "done": 0,
-   "total": 2,
+   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-veil-band2",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T20:52:47Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 57,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "here": true,
+   "id": "0102-veil-band2"
+  },
   {
    "at": "2027-01-02T20:51:50Z",
    "worker": "mac-metal-ae13",
@@ -590,19 +610,6 @@
    "here": true,
    "commit": "e3c86ecafc32ffc3e84454922db39033ef71af02",
    "id": "0102-power-wait8"
-  },
-  {
-   "at": "2027-01-02T20:27:15Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 94,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-eccca2c0 ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "a51a3fddce0ae8b87b5e3e181721dec434741cc2",
-   "id": "0102-crater-check-eccca2c0"
   }
  ]
 }

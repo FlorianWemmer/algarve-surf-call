@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:52 | 163 GB | 25 %, 33 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:52 | 163 GB | 88 %, 33 % | working |
 
 ## Running (3)
 
-- **0102-veil-band2** 0 of 14, pictures, since 20:51, mac-metal-ae13
-- **0102-veil-check17** 0 of 1, pictures, since 20:51, mac-metal-ae13
-- **0102-camera-sweep3** 0 of 2, pictures, since 20:52, mac-metal-ae13
+- **0102-veil-check17** 1 of 1, checks, since 20:51, mac-metal-ae13
+- **0102-camera-sweep3** 2 of 2, shaders, since 20:52, mac-metal-ae13
+- **0102-wedge-sure-pass** 0 of 4, pictures, since 20:52, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -19,12 +19,13 @@ Nothing.
 
 ## Pictures going up
 
-All up.
+- 0102-veil-band2: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-band2 | 01-02 20:52 | 57 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | not yet |
 | 0102-white-slant | 01-02 20:51 | 113 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s | numbers, pictures here |
 | 0102-lip-edgefilm22 | 01-02 20:51 | 98 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.4 s | numbers, pictures here |
 | 0102-camera-sweep2 | 01-02 20:51 | 2 min | run.js rc=1 (results.json written; see logs/) | numbers, pictures here |
@@ -34,4 +35,3 @@ All up.
 | 0102-lip-edge22 | 01-02 20:49 | 2 min | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s | numbers, pictures here |
 | 0102-white-check9 | 01-02 20:49 | 3 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-landing ok | yes |
 | 0102-veil-check16 | 01-02 20:48 | 4 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-crest ok | yes |
-| 0102-camera-sweep1 | 01-02 20:48 | 5 min | run.js rc=1 (results.json written; see logs/) | numbers, pictures here |
