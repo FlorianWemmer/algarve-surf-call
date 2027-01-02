@@ -1,32 +1,30 @@
 # Render farm
 
-Written 2027-01-02 16:19 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:20 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:19 | 159 GB | 37 %, 28 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:20 | 159 GB | 0 %, 28 % | working |
 
-## Running (3)
+## Running (1)
 
-- **0102-crater-who1** 13 of 13, shaders, since 16:17, mac-metal-ae13
-- **0102-strip-holes10** 17 of 21, pictures, since 16:17, mac-metal-ae13
-- **0102-veil-mp1** 6 of 21, pictures, since 16:18, mac-metal-ae13
+- **000-gate-d5a801db59-2** gate, since 16:20, mac-metal-ae13, exclusive
 
 ## Waiting (8), in order
 
-1. 000-gate-d5a801db59-2: gate, exclusive
-2. 0102-sealight-n3-law: 9 pictures
-3. 0102-wedge-pairs-next3: 36 pictures
-4. 0102-one-white19: 6 pictures
-5. 0102-sealight-n3-old: 9 pictures
-6. 0102-wedge-one-next3: 13 pictures
-7. 0102-crater-sky1: 2 pictures
+1. 0102-sealight-n3-law: 9 pictures
+2. 0102-wedge-pairs-next3: 36 pictures
+3. 0102-one-white19: 6 pictures
+4. 0102-crater-sky1: 2 pictures
+5. 0102-white-flicker1: 18 pictures
+6. 0102-sealight-n3-old: 9 pictures
+7. 0102-wedge-one-next3: 13 pictures
 8. 0102-one-white-check5: check
 
 ## Pictures going up
 
-- 0102-crater-body8: 29 of 70 parts
+- 0102-crater-body8: 46 of 70 parts
 - 0102-power-fin3: 0 of 3 parts
 - 0102-white-gate4: 0 of 4 parts
 - 0102-sealight-dark5: 0 of 1 parts
@@ -121,12 +119,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-crater-crumble3: 0 of 59 parts
 - 0102-strip-51: 0 of 17 parts
 - 0102-one-white-check4: 0 of 1 parts
+- 0102-crater-who1: 0 of 2 parts
+- 0102-strip-holes10: 0 of 22 parts
+- 0102-veil-mp1: 0 of 3 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-strip-holes10 | 01-02 16:20 | 2 min | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | not yet |
+| 0102-veil-mp1 | 01-02 16:20 | 116 s | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 6.0 s | not yet |
+| 0102-crater-who1 | 01-02 16:19 | 112 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
 | 000-0102-strip-52 | 01-02 16:19 | 83 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.3 s | yes |
 | 0102-one-white-check4 | 01-02 16:18 | 6 s | check: build must be a gpu/* branch, not 'b861d923279a25b2acdd0a8b28f2e8cf9371bd99' | not yet |
 | 000-gate-d5a801db59 | 01-02 16:17 | 71 s | gate of d5a801db59, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL expert at 12:45: the start pa | yes |
@@ -134,6 +138,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-strip-51 | 01-02 16:16 | 48 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 11.5 s | not yet |
 | 0102-crater-crumble4 | 01-02 16:16 | 69 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
 | 0102-wedge-rims-next3 | 01-02 16:15 | 83 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s | not yet |
-| 0102-veil-real8 | 01-02 16:15 | 117 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 16.4 s | not yet |
-| 0102-crater-holes3 | 01-02 16:14 | 77 s | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s | not yet |
-| 0102-strip-50 | 01-02 16:14 | 86 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
