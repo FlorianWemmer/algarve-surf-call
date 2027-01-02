@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-bodyboarders",
+   "commit": "e0e4f9c5a25168f4f633cb6e13162c8017928089",
+   "translated": false,
+   "shaders_commit": null,
+   "programs": 66,
+   "compile_check": {
+    "ok": true,
+    "seconds": 73.8,
+    "log": "logs/compile_check-0102-bodyboarders.log",
+    "said": "All 7 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 115.1,
+    "log": "logs/ocean_check-0102-bodyboarders.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}
