@@ -1,0 +1,44 @@
+[22:17:05] 11 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-trial6
+[22:17:05] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:17:05] start auto-translate-0102-camera-bench-b (translate bdb4ed018393)
+[22:17:13] auto-translate-0102-camera-bench-b: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:17:13] start off-arrifana-point (render bdb4ed018393)
+[22:17:13] start off-castelejo (render bdb4ed018393)
+[22:17:14] start off-tonel (render bdb4ed018393)
+[22:17:15] start off-zavial-point (render bdb4ed018393)
+[22:17:16] start off-amado (render bdb4ed018393)
+[22:17:25] not yet: off-castelejo lacks a shader of the guess, taken again
+[22:17:26] not yet: off-arrifana-point lacks a shader of the guess, taken again
+[22:17:27] auto-translate-0102-camera-bench-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:17:28] not yet: off-tonel lacks a shader of the guess, taken again
+[22:17:29] not yet: off-zavial-point lacks a shader of the guess, taken again
+[22:17:29] start off-zavial-point (render bdb4ed018393)
+[22:17:46] taken off-amado 29.5s, counts when the translation has its 49 programs
+[22:17:46] start on-arrifana-point (render bdb4ed018393)
+[22:17:51] done auto-translate-0102-camera-bench-b 45.3s (1/11) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:17:51] done off-amado 29.5s (2/11)
+[22:17:51] bdb4ed018393: 1 pictures of the guess count
+[22:17:55] taken off-zavial-point 26.6s, counts when the translation has its 49 programs
+[22:17:55] done off-zavial-point 26.6s (3/11)
+[22:17:55] bdb4ed018393: 1 pictures of the guess count
+[22:17:55] start on-castelejo (render bdb4ed018393)
+[22:18:00] taken on-arrifana-point 14.2s, counts when the translation has its 49 programs
+[22:18:00] done on-arrifana-point 14.2s (4/11)
+[22:18:00] bdb4ed018393: 1 pictures of the guess count
+[22:18:00] start on-tonel (render bdb4ed018393)
+[22:18:01] start off-tonel (render bdb4ed018393)
+[22:18:07] done on-castelejo 11.9s (5/11)
+[22:18:07] start on-zavial-point (render bdb4ed018393)
+[22:18:27] done on-zavial-point 20s (6/11)
+[22:18:27] start on-amado (render bdb4ed018393)
+[22:18:33] done on-tonel 32.6s (7/11)
+[22:18:33] start off-arrifana-point (render bdb4ed018393)
+[22:18:39] done off-tonel 37.8s (8/11)
+[22:18:44] done on-amado 17.3s (9/11)
+[22:18:45] start off-castelejo (render bdb4ed018393)
+[22:18:49] done off-arrifana-point 16.3s (10/11)
+[22:19:02] done off-castelejo 16.9s (11/11)
+[22:19:06] metrics.js: 10 pictures in 2.19 s: /Users/flo/surf-gpu-work/out/0102-camera-trial6/metrics.json
+[22:19:13] sheet.js: sheets in 6.2 s
+[22:19:13] films: every tenth frame kept, 30 removed
+[22:19:13] 11 of 11 ok in 129 s: /Users/flo/surf-gpu-work/out/0102-camera-trial6/results.json

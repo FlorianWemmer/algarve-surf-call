@@ -1,0 +1,171 @@
+{
+ "note": "The finished commit: cuts, and people who leap from one place to another",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "keep": true,
+   "name": "auto-translate-0102-camera-bench-b"
+  },
+  {
+   "name": "off-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "arrifana-point?h=11&sweep=3600&lipage=0",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/off-arrifana-point.png"
+  },
+  {
+   "name": "off-castelejo",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "castelejo?h=11&sweep=3600&lipage=0",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/off-castelejo.png"
+  },
+  {
+   "name": "off-tonel",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=11&sweep=3600&lipage=0",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/off-tonel.png"
+  },
+  {
+   "name": "off-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&sweep=3600&lipage=0",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/off-zavial-point.png"
+  },
+  {
+   "name": "off-amado",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "amado?h=16&sweep=3600&lipage=0",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/off-amado.png"
+  },
+  {
+   "name": "on-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "arrifana-point?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/on-arrifana-point.png"
+  },
+  {
+   "name": "on-castelejo",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "castelejo?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/on-castelejo.png"
+  },
+  {
+   "name": "on-tonel",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=11&sweep=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/on-tonel.png"
+  },
+  {
+   "name": "on-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&sweep=3600",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/on-zavial-point.png"
+  },
+  {
+   "name": "on-amado",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "amado?h=16&sweep=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/on-amado.png"
+  }
+ ]
+}
