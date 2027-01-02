@@ -1,0 +1,77 @@
+{
+ "note": "Closeout: gentler closed side, wave 191 at Arrifana and the wall at Zavial beach",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-closeout3-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-meet",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "out": "side/arrifana-meet.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout3-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cross-side",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=30,2.6,6,16,0.8,0,46",
+   "at": 3.0,
+   "out": "side/cross-side.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout3-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-above",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=0,75,50,0,0,-45,56",
+   "at": 2,
+   "out": "side/arrifana-above.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout3-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "zavial-beach-above",
+   "route": "zavial-beach?h=11&life=1&cam=0,75,50,0,0,-45,56",
+   "at": 0,
+   "out": "side/zavial-beach-above.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  }
+ ]
+}
