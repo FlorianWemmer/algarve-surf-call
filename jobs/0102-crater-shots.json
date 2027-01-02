@@ -1,0 +1,114 @@
+{
+ "note": "Crater: camera's shots that look into the bowl (Beliche 110, Vale Figueira 040, Arrifana point 050 to 120) on main's water, with the softer onset and the curb commit, and with the onset alone",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "clock": "2026-12-31T11:00",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-onset",
+   "build": "origin/gpu/0102-crater-camonset",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-alone",
+   "build": "origin/gpu/0102-crater-camalone",
+   "keep": true
+  },
+  {
+   "name": "main-beliche",
+   "build": "fbd1edc690cf30d4fc098b09467088504f5a3250",
+   "route": "beliche?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "out": "main/beliche.png"
+  },
+  {
+   "name": "main-vale-figueira",
+   "build": "fbd1edc690cf30d4fc098b09467088504f5a3250",
+   "route": "vale-figueira?film=1&log=1&ride=1",
+   "film": {
+    "frames": 61,
+    "step": 100
+   },
+   "out": "main/vale-figueira.png"
+  },
+  {
+   "name": "main-arrifana-point",
+   "build": "fbd1edc690cf30d4fc098b09467088504f5a3250",
+   "route": "arrifana-point?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "out": "main/arrifana-point.png"
+  },
+  {
+   "name": "onset-beliche",
+   "build": "origin/gpu/0102-crater-camonset",
+   "route": "beliche?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "out": "onset/beliche.png"
+  },
+  {
+   "name": "onset-vale-figueira",
+   "build": "origin/gpu/0102-crater-camonset",
+   "route": "vale-figueira?film=1&log=1&ride=1",
+   "film": {
+    "frames": 61,
+    "step": 100
+   },
+   "out": "onset/vale-figueira.png"
+  },
+  {
+   "name": "onset-arrifana-point",
+   "build": "origin/gpu/0102-crater-camonset",
+   "route": "arrifana-point?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "out": "onset/arrifana-point.png"
+  },
+  {
+   "name": "alone-beliche",
+   "build": "origin/gpu/0102-crater-camalone",
+   "route": "beliche?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "out": "alone/beliche.png"
+  },
+  {
+   "name": "alone-vale-figueira",
+   "build": "origin/gpu/0102-crater-camalone",
+   "route": "vale-figueira?film=1&log=1&ride=1",
+   "film": {
+    "frames": 61,
+    "step": 100
+   },
+   "out": "alone/vale-figueira.png"
+  },
+  {
+   "name": "alone-arrifana-point",
+   "build": "origin/gpu/0102-crater-camalone",
+   "route": "arrifana-point?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "out": "alone/arrifana-point.png"
+  }
+ ]
+}
