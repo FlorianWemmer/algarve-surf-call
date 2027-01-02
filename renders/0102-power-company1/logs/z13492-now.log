@@ -1,0 +1,6 @@
+{"id":14,"out":"/Users/flo/surf-gpu-work/out/0102-power-company1/z13492-now.png","route":"zavial-point?h=15&shoot=1349.2,-8.2,1.694,-9.586,-2.2,0.944,-13.086,34","size":"390x390","when":"2026-12-31T15:00","mode":"gpu","built":true,"warm":"shared","build_s":1.6,"frame_ms":13.22,"total_s":1.6,"adapter":{"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false,"features":27},"software":false,"chrome":"159.0.0.0","three":"cdn 0.172.0","at":null,"zoom":null,"hide":null,"frames":0,"font":"Instrument Sans","steady":true,"nowgsl":[],"lipat":null,"errors":["warning@0s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"],"shared":8}
+1s LIPAT {"opening":296,"time":3584.6625,"score":44.36546196288576}
+1s LIPAT {"opening":296,"time":3584.6625,"score":44.36546196288576}
+1s LIPAT {"opening":296,"time":3584.6625,"score":44.36546196288576}
+1s LIPAT {"n":77,"x0":-20,"way":1,"t0":933.4,"H":2.99,"throwing":false,"fixed":true,"z0":-33.17905511755728}
+1s LIPAT {"n":76,"x0":-46,"way":1,"t0":925,"H":2.42,"throwing":false,"fixed":true,"z0":-20.126973547075774}

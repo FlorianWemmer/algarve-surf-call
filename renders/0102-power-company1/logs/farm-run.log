@@ -1,0 +1,59 @@
+[23:03:28] 24 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-company1
+[23:03:28] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[23:03:28] start tnow (translate d00488476d1a)
+[23:03:28] start tco (translate ed4b2ffe2bde)
+[23:03:33] build d00488476d1a (origin/gpu/0102-power-company-now-meas): page
+[23:03:33] build ed4b2ffe2bde (origin/gpu/0102-power-company-meas): page
+[23:04:40] tco: pictures go on with a guess of 29 programs, each is checked against the translation
+[23:04:41] tnow: pictures go on with a guess of 29 programs, each is checked against the translation
+[23:05:16] tnow: pictures go on with a guess of 70 programs, each is checked against the translation
+[23:05:18] tco: pictures go on with a guess of 70 programs, each is checked against the translation
+[23:05:30] done tco 56.5s (1/24) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:05:30] done tnow 56.7s (2/24) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:07:06] start open-co (render ed4b2ffe2bde)
+[23:07:11] done open-co 5.1s (3/24)
+[23:10:57] start p347-co (render ed4b2ffe2bde)
+[23:11:00] done p347-co 3.9s (4/24)
+[23:11:00] start p342-now (render d00488476d1a)
+[23:11:02] done p342-now 1.7s (5/24)
+[23:11:02] start p347-now (render d00488476d1a)
+[23:11:04] done p347-now 1.7s (6/24)
+[23:11:04] start b77-now (render d00488476d1a)
+[23:11:05] done b77-now 1.6s (7/24)
+[23:11:05] start b76-now (render d00488476d1a)
+[23:11:07] done b76-now 1.6s (8/24)
+[23:11:07] start z13486-now (render d00488476d1a)
+[23:11:09] done z13486-now 1.6s (9/24)
+[23:11:09] start z13486-co (render ed4b2ffe2bde)
+[23:11:10] done z13486-co 1.7s (10/24)
+[23:11:10] start z13492-now (render d00488476d1a)
+[23:11:12] done z13492-now 1.6s (11/24)
+[23:11:12] start z13492-co (render ed4b2ffe2bde)
+[23:11:14] done z13492-co 1.6s (12/24)
+[23:11:14] start z13498-now (render d00488476d1a)
+[23:11:15] done z13498-now 1.6s (13/24)
+[23:11:15] start z13498-co (render ed4b2ffe2bde)
+[23:11:17] done z13498-co 1.6s (14/24)
+[23:11:17] start arr-now (render d00488476d1a)
+[23:11:19] done arr-now 1.8s (15/24)
+[23:11:19] start arr-co (render ed4b2ffe2bde)
+[23:11:20] done arr-co 1.8s (16/24)
+[23:11:20] start zav-now (render d00488476d1a)
+[23:11:22] done zav-now 1.7s (17/24)
+[23:11:22] start zav-co (render ed4b2ffe2bde)
+[23:11:24] done zav-co 1.7s (18/24)
+[23:11:24] start ton-now (render d00488476d1a)
+[23:11:25] done ton-now 1.7s (19/24)
+[23:11:25] start ton-co (render ed4b2ffe2bde)
+[23:11:27] done ton-co 1.7s (20/24)
+[23:11:27] start p342-co (render ed4b2ffe2bde)
+[23:11:32] done p342-co 4.2s (21/24)
+[23:11:32] start b77-co (render ed4b2ffe2bde)
+[23:11:36] done b77-co 4.2s (22/24)
+[23:11:50] start b76-co (render ed4b2ffe2bde)
+[23:11:54] done b76-co 3.8s (23/24)
+[23:12:11] start open-now (render d00488476d1a)
+[23:12:15] done open-now 4.5s (24/24)
+[23:12:17] metrics.js: 22 pictures in 1.28 s: /Users/flo/surf-gpu-work/out/0102-power-company1/metrics.json
+[23:12:21] sheet.js: sheets in 3.6 s
+[23:12:21] 24 of 24 ok in 534 s: /Users/flo/surf-gpu-work/out/0102-power-company1/results.json
