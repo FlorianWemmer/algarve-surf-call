@@ -310,7 +310,11 @@ fn stream(p:vec2f)->f32{
   let lean=vec2f(lattice(vec2f(p.x*.11,p.y*.13+.35*sea.time.x))-.5+.45*(lattice(p*.41+31.)-.5),0.)*9.;
   let born=max(w.y*smoothstep(.2,.9,w.y),textureSampleLevel(waves,soft,uv+lean/sea.frame.zw,0.).y);
   // White builds within about .15 s, as long as a few centimetres of dense bubbles take to turn white, never at once.
-  let birth=born*smoothstep(-.15,.55,clump+born-.45);
+  let sections=.5+.26*sin(6.2832*p.x/22.+.37*sea.time.x)+.16*sin(6.2832*p.x/9.3-.61*sea.time.x+1.7)+.08*sin(6.2832*p.x/37.+.23*sea.time.x+4.1);
+  let birth=born*smoothstep(-.15,.55,clump+born-.45)*${(()=>{
+    const q=(n,d)=>+(new RegExp('[?&]'+n+'=([0-9.]+)').exec(globalThis.location?.hash ?? '')?.[1] ?? d), fr=q('fr',0), fn=q('fn',0);
+    return `mix(1.,.35+.65*smoothstep(.30,.70,sections),${fr.toFixed(3)})*${(1/(1-.325*fr*fn)).toFixed(3)}`;
+  })()};
   fresh+=max(0.,birth-fresh)*(1.-exp(-dt/.15));
   fresh=min(1.,fresh+.5*drops);
   lace=min(${LACE_MAX.toFixed(3)},lace+.6*drops);

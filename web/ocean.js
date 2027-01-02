@@ -3714,7 +3714,8 @@ void main(){
       amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(mix(.4,.86,gathering),lace))),simulated);
     }
     amount=max(amount,.34*drawnUp*smoothstep(.55,1.05,eddy)*gate*smoothstep(.02,.25,max(left_.r+left_.g,older)));
-    float landing=smoothstep(.25,.70,impactFoam);
+    float tatters=.6*curls+.4*noiseAt(mat2(.61,.79,-.79,.61)*pulled*1.9+21.)-.5;
+    float landing=smoothstep(.25,.70,impactFoam+foamTry[2].y*4.*tatters*impactFoam*(1.-impactFoam));
     amount=max(amount,.97*smoothstep(.10,.80,impactFoam*mix(.40+.62*eddy+.55*(curls-.35),1.15,landing)));
     if(column<1.6){
       float cell=20.*bedFrame.w;
@@ -3787,14 +3788,15 @@ void main(){
     float billowed=.9*fresher*(1.-smoothstep(.32,.63,pixel));
     if(billowed>0.){
       vec2 q=film/1.4;
-      float h0=.65*noiseAt(q)+.35*noiseAt(2.1*q+vec2(37.,11.));
-      float hx=.65*noiseAt(q+vec2(.2,0.))+.35*noiseAt(2.1*(q+vec2(.2,0.))+vec2(37.,11.));
-      float hy=.65*noiseAt(q+vec2(0.,.2))+.35*noiseAt(2.1*(q+vec2(0.,.2))+vec2(37.,11.));
+      float fine_=foamTry[2].z*(1.-smoothstep(.06,.16,pixel));
+      float h0=.65*noiseAt(q)+.35*noiseAt(2.1*q+vec2(37.,11.))+fine_*(noiseAt(5.3*q+vec2(3.,29.))-.5);
+      float hx=.65*noiseAt(q+vec2(.2,0.))+.35*noiseAt(2.1*(q+vec2(.2,0.))+vec2(37.,11.))+fine_*(noiseAt(5.3*q+vec2(3.3,29.))-.5);
+      float hy=.65*noiseAt(q+vec2(0.,.2))+.35*noiseAt(2.1*(q+vec2(0.,.2))+vec2(37.,11.))+fine_*(noiseAt(5.3*q+vec2(3.,29.3))-.5);
       vec2 tilt=(1.+foamTry[0].z)*billowed*vec2(hx-h0,hy-h0)/.28;
       tilt/=1.+.8*length(tilt);
       vec3 billow=foamN-tilt.x*vec3(1.,0.,0.)-tilt.y*vec3(0.,-n.z,n.y);
       foamN=dot(billow,billow)>1.e-8 ? normalize(billow) : foamN;
-      open*=1.-.4*(1.-smoothstep(.30,.70,h0))*smoothstep(0.,.2,billowed);
+      open*=1.-(.4+foamTry[0].w)*(1.-smoothstep(.30,.70,h0))*smoothstep(0.,.2,billowed);
     }
 #endif
     open=mix(open,.80+.20*open,smoothstep(.30,.80,impactFoam));
