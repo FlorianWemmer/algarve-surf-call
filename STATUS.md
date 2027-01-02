@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:13 | 195 GB | 17 %, 54 % | idle |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:13 | 195 GB | 10 %, 50 % | idle |
 
 ## Running (0)
 
@@ -17,15 +17,14 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-sealight-through-final: 0 of 1 parts
-- 0102-lip-slab-zav: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-lip-slab-zav | 01-02 12:13 | 33 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s; check: gpu/0102-lip-slab ok | not yet |
-| 0102-sealight-through-final | 01-02 12:13 | 58 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s; check: gpu/0102-sealight-through ok | not yet |
+| 0102-lip-slab-zav | 01-02 12:13 | 33 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s; check: gpu/0102-lip-slab ok | yes |
+| 0102-sealight-through-final | 01-02 12:13 | 58 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s; check: gpu/0102-sealight-through ok | yes |
 | 0102-foam-torn3 | 01-02 12:12 | 21 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s | yes |
 | 0102-closeout-rides | 01-02 12:12 | 42 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 17.7 s | yes |
 | 0102-lip-slab-lab | 01-02 12:12 | 53 s | 7/7 ok, JOBS 5, adapter apple/metal-3 | yes |

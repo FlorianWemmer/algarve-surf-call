@@ -7,5 +7,6 @@
  "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s; check: gpu/0102-lip-slab ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "83a9042597e0fb9eb1d58a63ea66da62ed3ead68"
 }

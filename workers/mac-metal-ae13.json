@@ -2,23 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:13:24Z",
+ "beat": "2027-01-02T12:13:56Z",
  "free_gb": 195,
- "gpu_now": 17,
- "gpu_10min": 54,
+ "gpu_now": 10,
+ "gpu_10min": 50,
  "hold": null,
  "running": [],
- "uploading": [
-  {
-   "id": "0102-sealight-through-final",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-lip-slab-zav",
-   "up": 0,
-   "parts": 1
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
