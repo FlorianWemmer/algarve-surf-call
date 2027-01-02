@@ -2,30 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:34:43Z",
+ "beat": "2027-01-02T16:35:17Z",
  "free_gb": 162,
  "gpu_now": 0,
  "gpu_10min": 28,
  "hold": null,
  "running": [
-  {
-   "id": "0102-wedge-one-next3",
-   "since": "2027-01-02T16:28:12Z",
-   "stage": "commit",
-   "done": 15,
-   "total": 15,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-flicker1",
-   "since": "2027-01-02T16:28:12Z",
-   "stage": "commit",
-   "done": 27,
-   "total": 27,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-smooth-foot1",
    "since": "2027-01-02T16:31:31Z",
@@ -56,8 +38,8 @@
   {
    "id": "0102-veil-check9",
    "since": "2027-01-02T16:34:33Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
@@ -66,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-main2",
-   "up": 35,
+   "up": 65,
    "parts": 109
   },
   {
@@ -565,6 +547,11 @@
    "parts": 18
   },
   {
+   "id": "0102-wedge-one-next3",
+   "up": 0,
+   "parts": 108
+  },
+  {
    "id": "0102-crater-after191",
    "up": 0,
    "parts": 13
@@ -578,6 +565,11 @@
    "id": "0102-sealight-meia1",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-white-flicker1",
+   "up": 0,
+   "parts": 81
   },
   {
    "id": "0102-one-white-check6",
