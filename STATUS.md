@@ -1,33 +1,34 @@
 # Render farm
 
-Written 2027-01-02 15:06 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:07 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:06 | 191 GB | 42 %, 16 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:07 | 190 GB | 11 %, 16 % | working |
 
 ## Running (4)
 
-- **000-0102-strip-25** 2 of 5, pictures, since 15:05, mac-metal-ae13
-- **0102-sealight-dark4** 0 of 9, pictures, since 15:05, mac-metal-ae13
-- **0102-striplip-15** 1 of 22, pictures, since 15:05, mac-metal-ae13
-- **0102-shade-base1** 0 of 9, pictures, since 15:05, mac-metal-ae13
+- **000-0102-strip-25** 4 of 5, pictures, since 15:05, mac-metal-ae13
+- **0102-striplip-15** 10 of 22, pictures, since 15:05, mac-metal-ae13
+- **0102-shade-base1** 9 of 9, pictures, since 15:05, mac-metal-ae13
+- **000-0102-white-check4** 0 of 1, pictures, since 15:06, mac-metal-ae13
 
-## Waiting (8), in order
+## Waiting (9), in order
 
-1. 0102-crater-body8: 13 pictures
-2. 0102-strip-holes4: 9 pictures
-3. 0102-power-fin2: 18 pictures
-4. 0102-smooth-step2: 5 pictures
-5. 0102-veil-big2: 8 pictures
-6. 0102-white-film4: 2 pictures
-7. 0102-crater-crumble1: 8 pictures
-8. 0102-sealight-lichen-gate: 60 pictures
+1. 000-0102-white-film5: 4 pictures
+2. 0102-crater-body8: 13 pictures
+3. 0102-strip-holes4: 9 pictures
+4. 0102-sealight-lichen-gate: 60 pictures
+5. 0102-smooth-step2: 5 pictures
+6. 0102-veil-big2: 8 pictures
+7. 0102-power-fin3: 18 pictures
+8. 0102-white-gate4: 36 pictures
+9. 0102-crater-crumble1: 8 pictures
 
 ## Pictures going up
 
-- 0102-shade-still2: 39 of 63 parts
+- 0102-shade-still2: 57 of 63 parts
 - 0102-sealight-dark1: 0 of 1 parts
 - 0102-one-white8: 0 of 13 parts
 - 0102-power-body2: 0 of 1 parts
@@ -102,12 +103,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-white-check3: 0 of 1 parts
 - 0102-smooth-step1: 0 of 7 parts
 - 0102-white-gate3: 0 of 5 parts
+- 0102-sealight-dark4: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-sealight-dark4 | 01-02 15:07 | 71 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | not yet |
+| 0102-white-film4 | 01-02 15:06 | 0 s | withdrawn before it started | not yet |
+| 0102-power-fin2 | 01-02 15:06 | 0 s | withdrawn before it started | not yet |
 | 0102-white-gate3 | 01-02 15:05 | 9 min | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-smooth-step1 | 01-02 15:01 | 87 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | not yet |
 | 000-0102-main-fix | 01-02 15:01 | 0 s | withdrawn before it started | not yet |
@@ -115,6 +120,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-white-film3 | 01-02 15:00 | 5 min | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-veil-big1 | 01-02 14:59 | 32 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 12.0 s | not yet |
 | 0102-veil-calm4 | 01-02 14:59 | 25 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.8 s | not yet |
-| 000-0102-strip-23 | 01-02 14:58 | 73 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | yes |
-| 0102-shade-film2 | 01-02 14:57 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 17.1 s | not yet |
-| 0102-striplip-14 | 01-02 14:57 | 54 s | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 4.4 s | not yet |
