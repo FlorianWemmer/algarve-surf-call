@@ -1,0 +1,89 @@
+{
+ "note": "Strip: facet in Zavial's tube and lens on Tonel's crest",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-one-strip-joint13-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tg",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.3,
+   "film": {
+    "frames": 14,
+    "step": 60,
+    "keep": true
+   },
+   "name": "z-bare",
+   "build": "origin/gpu/0102-one-strip-joint13-meas",
+   "hide": "riders,people,heap,spray",
+   "out": "film/z-bare.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.3,
+   "film": {
+    "frames": 14,
+    "step": 60,
+    "keep": true
+   },
+   "name": "z-gap",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "film/z-gap.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "name": "t-bare",
+   "build": "origin/gpu/0102-one-strip-joint13-meas",
+   "hide": "riders,people,heap,spray",
+   "out": "film/t-bare.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "name": "t-gap",
+   "build": "origin/gpu/0102-one-strip-gap",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "film/t-gap.png"
+  }
+ ]
+}
