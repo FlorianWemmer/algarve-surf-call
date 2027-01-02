@@ -1,0 +1,55 @@
+[20:13:48] 10 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-wait1
+[20:13:48] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:13:48] start tnow (translate 61f18ff3a2c7)
+[20:13:48] start twait (translate 992a5c3ffe85)
+[20:13:49] build 992a5c3ffe85 (origin/gpu/0102-power-hold-meas): page
+[20:13:50] tnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:13:50] start zside1-now (render 61f18ff3a2c7)
+[20:13:50] start zside2-now (render 61f18ff3a2c7)
+[20:13:50] start ztube2-now (render 61f18ff3a2c7)
+[20:13:50] start zfront2-now (render 61f18ff3a2c7)
+[20:13:50] twait: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:13:50] start zside1-wait (render 992a5c3ffe85)
+[20:13:58] not yet: zfront2-now lacks a shader of the guess, taken again
+[20:13:58] start zside2-wait (render 992a5c3ffe85)
+[20:13:59] tnow: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:13:59] not yet: zside2-now lacks a shader of the guess, taken again
+[20:13:59] start zside2-now (render 61f18ff3a2c7)
+[20:14:00] not yet: ztube2-now lacks a shader of the guess, taken again
+[20:14:00] start ztube2-now (render 61f18ff3a2c7)
+[20:14:00] not yet: zside1-now lacks a shader of the guess, taken again
+[20:14:00] start zside1-now (render 61f18ff3a2c7)
+[20:14:00] not yet: zside1-wait lacks a shader of the guess, taken again
+[20:14:00] start zfront2-now (render 61f18ff3a2c7)
+[20:14:05] not yet: zside2-wait lacks a shader of the guess, taken again
+[20:14:06] taken zside2-now 7.2s, counts when the translation has its 44 programs
+[20:14:06] taken ztube2-now 6.8s, counts when the translation has its 44 programs
+[20:14:06] taken zfront2-now 6.3s, counts when the translation has its 44 programs
+[20:14:07] taken zside1-now 7s, counts when the translation has its 44 programs
+[20:14:08] done tnow 18.6s (1/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:14:08] done zside2-now 7.2s (2/10)
+[20:14:08] done ztube2-now 6.8s (3/10)
+[20:14:08] done zfront2-now 6.3s (4/10)
+[20:14:08] done zside1-now 7s (5/10)
+[20:14:08] 61f18ff3a2c7: 4 pictures of the guess count
+[20:14:24] twait: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:14:24] start zside2-wait (render 992a5c3ffe85)
+[20:14:24] start zside1-wait (render 992a5c3ffe85)
+[20:14:24] start ztube2-wait (render 992a5c3ffe85)
+[20:14:24] start zfront2-wait (render 992a5c3ffe85)
+[20:14:33] done twait 42.7s (6/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:14:34] taken zside2-wait 9.7s, counts when the translation has its 45 programs
+[20:14:34] done zside2-wait 9.7s (7/10)
+[20:14:34] 992a5c3ffe85: 1 pictures of the guess count
+[20:14:34] taken zfront2-wait 9.8s, counts when the translation has its 45 programs
+[20:14:34] done zfront2-wait 9.8s (8/10)
+[20:14:34] 992a5c3ffe85: 1 pictures of the guess count
+[20:14:34] taken zside1-wait 9.8s, counts when the translation has its 45 programs
+[20:14:34] done zside1-wait 9.8s (9/10)
+[20:14:34] 992a5c3ffe85: 1 pictures of the guess count
+[20:14:35] taken ztube2-wait 10.3s, counts when the translation has its 45 programs
+[20:14:35] done ztube2-wait 10.3s (10/10)
+[20:14:35] 992a5c3ffe85: 1 pictures of the guess count
+[20:14:39] metrics.js: 8 pictures in 3.34 s: /Users/flo/surf-gpu-work/out/0102-power-wait1/metrics.json
+[20:14:50] sheet.js: sheets in 9.5 s
+[20:14:50] 10 of 10 ok in 62 s: /Users/flo/surf-gpu-work/out/0102-power-wait1/results.json
