@@ -1,0 +1,49 @@
+{
+ "note": "Roller map under the heap: same picture as without it?",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "74d191177c4bd7de41a49797f768710489d3e9ae",
+   "keep": true,
+   "name": "translate-map7"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "map7-amado-front",
+   "build": "74d191177c4bd7de41a49797f768710489d3e9ae",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "map7/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "map7-arrifana-beach",
+   "build": "74d191177c4bd7de41a49797f768710489d3e9ae",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "map7/arrifana-beach.png"
+  }
+ ]
+}
