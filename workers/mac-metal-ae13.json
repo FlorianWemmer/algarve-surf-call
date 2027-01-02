@@ -2,15 +2,15 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:19:39Z",
+ "beat": "2027-01-02T20:20:15Z",
  "free_gb": 166,
  "gpu_now": 0,
- "gpu_10min": 25,
+ "gpu_10min": 24,
  "hold": null,
  "running": [
   {
-   "id": "0102-power-wait4",
-   "since": "2027-01-02T20:17:26Z",
+   "id": "000-sealight-lipside4-check",
+   "since": "2027-01-02T20:19:46Z",
    "stage": "checks",
    "done": 1,
    "total": 1,
@@ -18,33 +18,21 @@
    "exclusive": false
   },
   {
-   "id": "0102-veil-crest12",
-   "since": "2027-01-02T20:17:34Z",
+   "id": "0102-veil-crest13",
+   "since": "2027-01-02T20:20:11Z",
    "stage": "pictures",
-   "done": 14,
+   "done": 0,
    "total": 14,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-lip-edge16",
-   "since": "2027-01-02T20:17:41Z",
-   "stage": "pictures",
-   "done": 26,
-   "total": 27,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-lip-edgefilm16",
-   "since": "2027-01-02T20:17:42Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 6,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-power-wait4",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
