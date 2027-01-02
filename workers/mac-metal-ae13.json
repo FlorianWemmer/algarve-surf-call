@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T11:48:44Z",
- "free_gb": 199,
+ "beat": "2027-01-02T11:49:17Z",
+ "free_gb": 198,
  "gpu_now": 50,
- "gpu_10min": 51,
+ "gpu_10min": 53,
  "hold": null,
  "running": [
   {
    "id": "0102-sealight-try5",
    "since": "2027-01-02T11:45:25Z",
    "stage": "pictures",
-   "done": 36,
+   "done": 38,
    "total": 38,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-wedge-judge-main",
    "since": "2027-01-02T11:46:22Z",
    "stage": "pictures",
-   "done": 24,
+   "done": 27,
    "total": 53,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-camera-try6",
    "since": "2027-01-02T11:47:47Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 14,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-closeout-before-biggest",
    "since": "2027-01-02T11:48:27Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "0102-foam-edge-film",
    "since": "2027-01-02T11:48:30Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 4,
    "large": false,
    "exclusive": false

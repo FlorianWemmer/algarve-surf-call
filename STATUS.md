@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 11:48 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 11:49 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 11:48 | 199 GB | 50 %, 51 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 11:49 | 198 GB | 50 %, 53 % | working |
 
 ## Running (5)
 
-- **0102-sealight-try5** 36 of 38, pictures, since 11:45, mac-metal-ae13
-- **0102-wedge-judge-main** 24 of 53, pictures, since 11:46, mac-metal-ae13
-- **0102-camera-try6** 9 of 14, pictures, since 11:47, mac-metal-ae13
-- **0102-closeout-before-biggest** 0 of 8, pictures, since 11:48, mac-metal-ae13
-- **0102-foam-edge-film** 0 of 4, pictures, since 11:48, mac-metal-ae13
+- **0102-sealight-try5** 38 of 38, pictures, since 11:45, mac-metal-ae13
+- **0102-wedge-judge-main** 27 of 53, pictures, since 11:46, mac-metal-ae13
+- **0102-camera-try6** 14 of 14, pictures, since 11:47, mac-metal-ae13
+- **0102-closeout-before-biggest** 5 of 8, pictures, since 11:48, mac-metal-ae13
+- **0102-foam-edge-film** 3 of 4, pictures, since 11:48, mac-metal-ae13
 
 ## Waiting (1), in order
 
