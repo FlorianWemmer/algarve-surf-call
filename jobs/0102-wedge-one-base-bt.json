@@ -1,0 +1,35 @@
+{
+ "note": "One-body score, base f9021609: nine films at real speed, 15 cuts, six pictures, parts barrel",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "f90216097a9b3f51d2072b6cafd79243c68b9135",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-eye",
+   "build": "c5d236be185160a72ee7d9b9268eefd043e5b285",
+   "keep": true
+  },
+  {
+   "build": "c5d236be185160a72ee7d9b9268eefd043e5b285",
+   "name": "barrel-tube",
+   "route": "zavial-point?h=15&life=1&hold=237,1&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/base/barrel-tube.png"
+  }
+ ]
+}
