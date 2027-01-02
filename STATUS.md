@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-02 13:13 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:14 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:13 | 179 GB | None %, None % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:14 | 179 GB | 37 %, 32 % | working |
 
 ## Running (6)
 
-- **000-0102-strip-cut1** 0 of 3, prepare, since 13:13, mac-metal-ae13
-- **000-0102-strip-second** 0 of 6, prepare, since 13:13, mac-metal-ae13
-- **0102-crater-one1** 0 of 4, prepare, since 13:13, mac-metal-ae13
-- **0102-foam-lumps2** 0 of 21, prepare, since 13:13, mac-metal-ae13
-- **0102-sealight-q3** 0 of 4, prepare, since 13:13, mac-metal-ae13
-- **0102-sealight-q4** 0 of 5, prepare, since 13:13, mac-metal-ae13
+- **000-0102-strip-cut1** 0 of 3, pictures, since 13:13, mac-metal-ae13
+- **000-0102-strip-second** 0 of 6, pictures, since 13:13, mac-metal-ae13
+- **0102-crater-one1** 0 of 5, pictures, since 13:13, mac-metal-ae13
+- **0102-foam-lumps2** 0 of 21, pictures, since 13:13, mac-metal-ae13
+- **0102-sealight-q3** 4 of 4, pictures, since 13:13, mac-metal-ae13
+- **0102-sealight-q4** 5 of 5, pictures, since 13:13, mac-metal-ae13
 
 ## Waiting (12), in order
 
@@ -33,7 +33,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-foam-through2: 46 of 141 parts
+- 0102-foam-through2: 56 of 141 parts
 - 0102-one-sheet-cut1: 0 of 10 parts
 - 0102-veil-base: 0 of 2 parts
 - 0102-wedge-eye-try: 0 of 14 parts
