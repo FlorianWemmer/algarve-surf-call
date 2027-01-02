@@ -5,23 +5,22 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:26 | 178 GB | 30 %, 39 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:26 | 178 GB | 16 %, 37 % | working |
 
 ## Running (4)
 
-- **0102-sealight-face-gate** 61 of 61, checks, since 15:25, mac-metal-ae13
-- **0102-sealight-face1** 0 of 5, pictures, since 15:25, mac-metal-ae13
-- **0102-veil-check4** checks, since 15:25, mac-metal-ae13
-- **0102-crater-eyes2** 12 of 25, pictures, since 15:25, mac-metal-ae13
+- **000-0102-strip-33** 0 of 5, pictures, since 15:26, mac-metal-ae13
+- **0102-veil-t8** 7 of 8, pictures, since 15:26, mac-metal-ae13
+- **0102-smooth-rows1** 0 of 11, pictures, since 15:26, mac-metal-ae13
+- **0102-strip-holes6** 0 of 16, pictures, since 15:26, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (0), in order
 
-1. 0102-smooth-rows1: 9 pictures
-2. 0102-veil-t8: 8 pictures
+Nothing.
 
 ## Pictures going up
 
-- 000-0102-white-order2: 72 of 95 parts
+- 000-0102-white-order2: 93 of 95 parts
 - 0102-crater-body7: 5 of 32 parts
 - 0102-sealight-lichen1: 0 of 1 parts
 - 0102-one-white14: 0 of 21 parts
@@ -95,19 +94,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-crater-eyes3: 0 of 5 parts
 - 0102-veil-real: 0 of 57 parts
 - 0102-striplip-18: 0 of 17 parts
+- 0102-veil-check4: 0 of 1 parts
+- 0102-crater-eyes2: 0 of 1 parts
+- 0102-sealight-face1: 0 of 1 parts
+- 0102-sealight-face-gate: 0 of 7 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-sealight-face-gate | 01-02 15:26 | 89 s | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.0 s; check: gpu/0102-sealight-face ok | not yet |
+| 0102-sealight-face1 | 01-02 15:26 | 79 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.0 s | not yet |
+| 0102-crater-eyes2 | 01-02 15:26 | 35 s | run.js rc=1 (results.json written; see logs/) | not yet |
+| 0102-veil-check4 | 01-02 15:26 | 65 s | check: gpu/0102-veil-torn ok | not yet |
 | 0102-striplip-18 | 01-02 15:25 | 51 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | not yet |
 | 0102-veil-real | 01-02 15:25 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 20.5 s | not yet |
 | 0102-crater-eyes3 | 01-02 15:24 | 54 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 23.2 s | not yet |
 | 0102-veil-gate3 | 01-02 15:24 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.5 s | not yet |
 | 0102-wedge-one-white2 | 01-02 15:24 | 5 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 12.3 s | not yet |
 | 0102-sealight-lichen-final | 01-02 15:24 | 2 min | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 5.0 s; check: gpu/0102-sealight-lichen ok | not yet |
-| 0102-strip-holes5 | 01-02 15:24 | 81 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | not yet |
-| 000-0102-white-order2 | 01-02 15:23 | 4 min | 35/35 ok, JOBS 5, adapter apple/metal-3, render mean 8.6 s | not yet |
-| 0102-striplip-17 | 01-02 15:23 | 76 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | not yet |
-| 0102-power-bed | 01-02 15:23 | 52 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s | not yet |
