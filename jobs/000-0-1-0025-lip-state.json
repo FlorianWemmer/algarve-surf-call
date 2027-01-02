@@ -1,0 +1,56 @@
+{
+ "note": "Lip builder, for the real-barrels force's question (is the square end at the breaking point drawn by rows still at the nose?): gpu/lip-state-ids d791f4d3 = the part-ID build of 000-0-1-2348's main (barrel-ref-ids) + each lip row's node state in blue (.2 per state). Translated here first. F2 Arrifana close, the lip alone, AT -1, -.5, 0. Measurement only. Raw only.",
+ "defaults": {
+  "size": "1280x720",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate-lip-state-ids",
+   "build": "origin/gpu/lip-state-ids",
+   "keep": true
+  },
+  {
+   "name": "state-lip-at-1.0",
+   "build": [
+    "origin/gpu/lip-state-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "state/lip/arrifana-at-1.0.png"
+  },
+  {
+   "name": "state-lip-at-0.5",
+   "build": [
+    "origin/gpu/lip-state-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "state/lip/arrifana-at-0.5.png"
+  },
+  {
+   "name": "state-lip-at0.0",
+   "build": [
+    "origin/gpu/lip-state-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "state/lip/arrifana-at0.0.png"
+  }
+ ]
+}
