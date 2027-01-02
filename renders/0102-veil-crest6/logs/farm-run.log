@@ -1,0 +1,58 @@
+[20:04:36] 16 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest6
+[20:04:36] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:04:36] start translate-f (translate 41d53bfc9533)
+[20:04:36] start translate-see4 (translate 74b678a52d43)
+[20:04:38] build 41d53bfc9533 (41d53bfc953301faa8201b2e7f99ac13e11fae71): page
+[20:04:38] build 74b678a52d43 (74b678a52d4344dbde1baea9f94531cac34f7226): page
+[20:04:40] translate-see4: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:04:40] start see4-arr (render 74b678a52d43)
+[20:04:40] translate-f: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:04:40] start f-meia1 (render 41d53bfc9533)
+[20:04:40] start f-meia2 (render 41d53bfc9533)
+[20:04:40] start f-meia4 (render 41d53bfc9533)
+[20:04:40] start f-luz2 (render 41d53bfc9533)
+[20:04:52] not yet: see4-arr lacks a shader of the guess, taken again
+[20:04:52] not yet: f-meia1 lacks a shader of the guess, taken again
+[20:04:53] not yet: f-meia4 lacks a shader of the guess, taken again
+[20:04:53] start f-luz4 (render 41d53bfc9533)
+[20:04:54] not yet: f-meia2 lacks a shader of the guess, taken again
+[20:04:54] not yet: f-luz2 lacks a shader of the guess, taken again
+[20:05:01] translate-f: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:05:06] start f-luz2 (render 41d53bfc9533)
+[20:05:06] done translate-f 27.4s (1/16) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:05:06] taken f-luz4 12.9s, counts when the translation has its 44 programs
+[20:05:06] done f-luz4 12.9s (2/16)
+[20:05:06] 41d53bfc9533: 1 pictures of the guess count
+[20:05:07] start f-meia2 (render 41d53bfc9533)
+[20:05:19] taken f-luz2 13.1s, counts when the translation has its 44 programs
+[20:05:19] done f-luz2 13.1s (3/16)
+[20:05:19] 41d53bfc9533: 1 pictures of the guess count
+[20:05:23] done f-meia2 16.6s (4/16)
+[20:05:53] translate-see4: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:05:55] start f-meia4 (render 41d53bfc9533)
+[20:05:56] start f-meia1 (render 41d53bfc9533)
+[20:05:57] start f-salema05 (render 41d53bfc9533)
+[20:05:58] start f-mos2 (render 41d53bfc9533)
+[20:06:01] done translate-see4 82.7s (5/16) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:06:08] done f-meia4 12.6s (6/16)
+[20:06:09] done f-meia1 12.6s (7/16)
+[20:06:10] done f-mos2 11.8s (8/16)
+[20:06:11] done f-salema05 13.5s (9/16)
+[20:06:28] start f-bordeira4 (render 41d53bfc9533)
+[20:06:28] start see4-arr (render 74b678a52d43)
+[20:06:28] start f-arr (render 41d53bfc9533)
+[20:06:35] start f-salema15 (render 41d53bfc9533)
+[20:06:39] done f-bordeira4 11.7s (10/16)
+[20:06:41] done see4-arr 13.5s (11/16)
+[20:06:41] done f-arr 13.5s (12/16)
+[20:06:44] done f-salema15 8.8s (13/16)
+[20:06:44] start f-cor3.7 (render 41d53bfc9533)
+[20:06:51] start f-cor4.6 (render 41d53bfc9533)
+[20:06:54] start f-cor4.15 (render 41d53bfc9533)
+[20:06:54] done f-cor3.7 9.6s (14/16)
+[20:07:01] done f-cor4.6 9.8s (15/16)
+[20:07:05] done f-cor4.15 11.1s (16/16)
+[20:07:10] metrics.js: 14 pictures in 3.31 s: /Users/flo/surf-gpu-work/out/0102-veil-crest6/metrics.json
+[20:07:17] sheet.js: sheets in 4.8 s
+[20:07:18] lossless.js: 4 pictures (0 as differences) 5.7 -> 2.1 MB (36.9 %), pixels checked, in 0.8 s
+[20:07:18] 16 of 16 ok in 163 s: /Users/flo/surf-gpu-work/out/0102-veil-crest6/results.json
