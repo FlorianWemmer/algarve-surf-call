@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:26:54Z",
- "disk_free_gb": 116,
+ "updated": "2027-01-02T10:27:31Z",
+ "disk_free_gb": 114,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:26:54Z",
-   "free_gb": 116,
-   "gpu_now": 85,
-   "gpu_10min": 33,
+   "beat": "2027-01-02T10:27:31Z",
+   "free_gb": 114,
+   "gpu_now": 86,
+   "gpu_10min": 37,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-wedge-films",
    "since": "2027-01-02T10:24:01Z",
    "stage": "pictures",
-   "done": 29,
+   "done": 34,
    "total": 43,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-wedge-labs",
    "since": "2027-01-02T10:24:01Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 11,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -37,7 +37,7 @@
   {
    "id": "0102-foam-parts0",
    "since": "2027-01-02T10:25:06Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 36,
    "total": 36,
    "large": false,
@@ -48,8 +48,18 @@
    "id": "0102-tools-hooks",
    "since": "2027-01-02T10:25:06Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 9,
    "total": 10,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-base-lab",
+   "since": "2027-01-02T10:27:17Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
