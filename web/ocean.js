@@ -2319,8 +2319,13 @@ void main() {
     bool last=!breaksAt(lane.x);
     if(last) {
       float ends=laneAt(position.x-spacing.x).x, beyond=clamp(lane.x,-${lipHalf.toFixed(1)},${lipHalf.toFixed(1)});
-      if(!breaksAt(ends)) ends=laneAt(position.x+spacing.x).x;
-      if(!breaksAt(ends)) { follows.x=1.e5; gl_Position=projectionMatrix*viewMatrix*vec4(ends,0.,-sweptColumn(ends).off,1.); return; }
+      bool drawn=breaksAt(ends);
+      float number=crestAcross(1,weightAcross).w, other=laneAt(position.x+spacing.x).x;
+      if(breaksAt(other)) {
+        if(!drawn) { ends=other; drawn=true; }
+        else if(true) drawn=false;
+      }
+      if(!drawn) { follows.x=1.e5; gl_Position=projectionMatrix*viewMatrix*vec4(ends,0.,-sweptColumn(ends).off,1.); return; }
       for(int i=0;i<9;i++){
         float between=.5*(ends+beyond);
         if(breaksAt(between)) ends=between; else beyond=between;
