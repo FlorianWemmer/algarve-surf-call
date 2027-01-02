@@ -1,0 +1,131 @@
+[20:49:03] 50 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-gate15
+[20:49:03] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:49:03] start auto-translate-3e446cebd951 (translate 3e446cebd951)
+[20:49:03] start auto-translate-cf4efb83c124 (translate cf4efb83c124)
+[20:49:03] build 3e446cebd951 (3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03): page
+[20:49:03] build cf4efb83c124 (cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab): page
+[20:49:14] auto-translate-3e446cebd951: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:49:14] auto-translate-cf4efb83c124: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:49:23] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-zavial (render 3e446cebd951)
+[20:49:24] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-zavial (render 3e446cebd951)
+[20:49:32] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-amado (render 3e446cebd951)
+[20:49:33] auto-translate-cf4efb83c124: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:49:35] not yet: 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-zavial lacks a shader of the guess, taken again
+[20:49:35] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-amado (render 3e446cebd951)
+[20:49:36] not yet: 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-zavial lacks a shader of the guess, taken again
+[20:49:36] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-zavial (render cf4efb83c124)
+[20:49:38] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-arrifana (render 3e446cebd951)
+[20:49:42] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-zavial (render cf4efb83c124)
+[20:49:46] not yet: 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-amado lacks a shader of the guess, taken again
+[20:49:46] auto-translate-3e446cebd951: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:49:47] not yet: 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-amado lacks a shader of the guess, taken again
+[20:49:47] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-amado (render 3e446cebd951)
+[20:49:48] done auto-translate-cf4efb83c124 43.2s (1/50) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:49:50] taken cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-zavial 13.9s, counts when the translation has its 45 programs
+[20:49:50] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-zavial 13.9s (2/50)
+[20:49:50] cf4efb83c124: 1 pictures of the guess count
+[20:49:50] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-zavial (render 3e446cebd951)
+[20:49:53] taken 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-arrifana 14.8s, counts when the translation has its 44 programs
+[20:49:53] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-amado (render 3e446cebd951)
+[20:49:55] taken 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-zavial 5.7s, counts when the translation has its 45 programs
+[20:49:55] taken 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-amado 2.4s, counts when the translation has its 44 programs
+[20:49:56] taken cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-zavial 13.4s, counts when the translation has its 44 programs
+[20:49:56] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-zavial 13.4s (3/50)
+[20:49:56] cf4efb83c124: 1 pictures of the guess count
+[20:49:57] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-zavial (render 3e446cebd951)
+[20:49:57] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-amado (render cf4efb83c124)
+[20:49:57] done auto-translate-3e446cebd951 52.9s (4/50) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:49:57] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-arrifana 14.8s (5/50)
+[20:49:57] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-zavial 5.7s (6/50)
+[20:49:57] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-amado 2.4s (7/50)
+[20:49:57] 3e446cebd951: 3 pictures of the guess count
+[20:49:57] taken 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-amado 10.2s, counts when the translation has its 45 programs
+[20:49:57] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-amado 10.2s (8/50)
+[20:49:57] 3e446cebd951: 1 pictures of the guess count
+[20:49:57] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-arrifana (render cf4efb83c124)
+[20:49:58] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-arrifana (render cf4efb83c124)
+[20:50:01] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-arrifana 3.1s (9/50)
+[20:50:01] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-arrifana (render 3e446cebd951)
+[20:50:02] taken 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-zavial 5.3s, counts when the translation has its 44 programs
+[20:50:02] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-zavial 5.3s (10/50)
+[20:50:02] 3e446cebd951: 1 pictures of the guess count
+[20:50:02] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-tonel (render cf4efb83c124)
+[20:50:04] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-amado 6.8s (11/50)
+[20:50:04] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-tonel (render cf4efb83c124)
+[20:50:04] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-arrifana 4s (12/50)
+[20:50:04] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-tonel (render 3e446cebd951)
+[20:50:06] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-tonel 3.9s (13/50)
+[20:50:06] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-tonel (render 3e446cebd951)
+[20:50:07] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-tonel 3.4s (14/50)
+[20:50:07] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-meia (render cf4efb83c124)
+[20:50:08] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-tonel 3.6s (15/50)
+[20:50:08] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-meia (render 3e446cebd951)
+[20:50:09] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-arrifana 10.9s (16/50)
+[20:50:09] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-meia (render cf4efb83c124)
+[20:50:09] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-tonel 3s (17/50)
+[20:50:09] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-meia (render 3e446cebd951)
+[20:50:10] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-meia 2.6s (18/50)
+[20:50:10] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-rocha (render cf4efb83c124)
+[20:50:11] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-meia 2.6s (19/50)
+[20:50:11] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-rocha (render 3e446cebd951)
+[20:50:11] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-meia 2.1s (20/50)
+[20:50:11] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-rocha (render cf4efb83c124)
+[20:50:11] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-meia 2.3s (21/50)
+[20:50:11] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-rocha (render 3e446cebd951)
+[20:50:13] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-rocha 1.8s (22/50)
+[20:50:13] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-cordoama (render cf4efb83c124)
+[20:50:13] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-rocha 2.8s (23/50)
+[20:50:13] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-cordoama (render cf4efb83c124)
+[20:50:13] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-rocha 2s (24/50)
+[20:50:13] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-cordoama (render 3e446cebd951)
+[20:50:13] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-rocha 2.4s (25/50)
+[20:50:13] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-cordoama (render 3e446cebd951)
+[20:50:15] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-cordoama 1.8s (26/50)
+[20:50:15] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-luz (render cf4efb83c124)
+[20:50:15] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-cordoama 1.9s (27/50)
+[20:50:15] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-luz (render 3e446cebd951)
+[20:50:15] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-cordoama 2.7s (28/50)
+[20:50:15] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-luz (render cf4efb83c124)
+[20:50:17] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-cordoama 3.7s (29/50)
+[20:50:17] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-luz (render 3e446cebd951)
+[20:50:17] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-luz 2.7s (30/50)
+[20:50:17] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-mareta (render cf4efb83c124)
+[20:50:17] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-luz 2.6s (31/50)
+[20:50:17] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-mareta (render 3e446cebd951)
+[20:50:20] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-luz 4.6s (32/50)
+[20:50:20] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-mareta (render cf4efb83c124)
+[20:50:21] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-mareta 3.8s (33/50)
+[20:50:21] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-bordeira (render cf4efb83c124)
+[20:50:21] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-mareta 3.6s (34/50)
+[20:50:21] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-bordeira (render 3e446cebd951)
+[20:50:22] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-luz 5s (35/50)
+[20:50:22] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-mareta (render 3e446cebd951)
+[20:50:24] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-bordeira 2.5s (36/50)
+[20:50:24] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-salema (render cf4efb83c124)
+[20:50:24] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-bordeira 2.6s (37/50)
+[20:50:24] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-salema (render 3e446cebd951)
+[20:50:24] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-mareta 3.7s (38/50)
+[20:50:24] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-bordeira (render cf4efb83c124)
+[20:50:26] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-mareta 3.9s (39/50)
+[20:50:26] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-bordeira (render 3e446cebd951)
+[20:50:26] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-salema 2.5s (40/50)
+[20:50:26] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-odeceixe (render cf4efb83c124)
+[20:50:26] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-salema 2.7s (41/50)
+[20:50:26] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-odeceixe (render 3e446cebd951)
+[20:50:27] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-bordeira 2.9s (42/50)
+[20:50:27] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-salema (render cf4efb83c124)
+[20:50:29] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-bordeira 3.2s (43/50)
+[20:50:29] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-salema (render 3e446cebd951)
+[20:50:29] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/phone-odeceixe 2.7s (44/50)
+[20:50:29] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-odeceixe (render cf4efb83c124)
+[20:50:29] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-odeceixe 3s (45/50)
+[20:50:29] start 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-odeceixe (render 3e446cebd951)
+[20:50:30] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-salema 3.5s (46/50)
+[20:50:32] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-salema 3.3s (47/50)
+[20:50:43] done 3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03/desk-odeceixe 13.5s (48/50)
+[20:50:43] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/desk-odeceixe 14.3s (49/50)
+[20:50:47] start cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-amado (render cf4efb83c124)
+[20:51:00] done cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab/phone-amado 12.9s (50/50)
+[20:51:09] metrics.js: 48 pictures in 8.09 s: /Users/flo/surf-gpu-work/out/0102-veil-gate15/metrics.json
+[20:51:20] sheet.js: sheets in 8.9 s
+[20:51:20] 50 of 50 ok in 140 s: /Users/flo/surf-gpu-work/out/0102-veil-gate15/results.json

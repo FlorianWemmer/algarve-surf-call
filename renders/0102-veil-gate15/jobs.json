@@ -1,0 +1,196 @@
+{
+ "defaults": {
+  "build": [
+   "cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab",
+   "3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400,
+  "timeout": 600
+ },
+ "note": "Veil: soft crests on next6 cf4efb83, twelve beaches as a visitor sees them",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "3e446cebd9510f4f7dfc4c0d44ac891ecbc9ea03",
+   "keep": true,
+   "name": "auto-translate-3e446cebd951"
+  },
+  {
+   "type": "translate",
+   "build": "cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab",
+   "keep": true,
+   "name": "auto-translate-cf4efb83c124"
+  },
+  {
+   "name": "phone-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 2,
+   "out": "phone/zavial.png"
+  },
+  {
+   "name": "desk-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "desk/zavial.png"
+  },
+  {
+   "name": "phone-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 2,
+   "out": "phone/amado.png"
+  },
+  {
+   "name": "desk-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "desk/amado.png"
+  },
+  {
+   "name": "phone-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 2,
+   "out": "phone/arrifana.png"
+  },
+  {
+   "name": "desk-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "desk/arrifana.png"
+  },
+  {
+   "name": "phone-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:00",
+   "dpr": 2,
+   "out": "phone/tonel.png"
+  },
+  {
+   "name": "desk-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1440x900",
+   "out": "desk/tonel.png"
+  },
+  {
+   "name": "phone-meia",
+   "route": "meia-praia?h=10",
+   "clock": "2026-12-31T10:00",
+   "dpr": 2,
+   "out": "phone/meia.png"
+  },
+  {
+   "name": "desk-meia",
+   "route": "meia-praia?h=10",
+   "clock": "2026-12-31T10:00",
+   "size": "1440x900",
+   "out": "desk/meia.png"
+  },
+  {
+   "name": "phone-rocha",
+   "route": "praia-da-rocha?h=12",
+   "clock": "2026-12-31T12:00",
+   "dpr": 2,
+   "out": "phone/rocha.png"
+  },
+  {
+   "name": "desk-rocha",
+   "route": "praia-da-rocha?h=12",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "desk/rocha.png"
+  },
+  {
+   "name": "phone-cordoama",
+   "route": "cordoama?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 2,
+   "out": "phone/cordoama.png"
+  },
+  {
+   "name": "desk-cordoama",
+   "route": "cordoama?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "desk/cordoama.png"
+  },
+  {
+   "name": "phone-luz",
+   "route": "luz-beach?h=15",
+   "clock": "2026-12-31T15:00",
+   "dpr": 2,
+   "out": "phone/luz.png"
+  },
+  {
+   "name": "desk-luz",
+   "route": "luz-beach?h=15",
+   "clock": "2026-12-31T15:00",
+   "size": "1440x900",
+   "out": "desk/luz.png"
+  },
+  {
+   "name": "phone-mareta",
+   "route": "mareta?h=12",
+   "clock": "2026-12-31T12:00",
+   "dpr": 2,
+   "out": "phone/mareta.png"
+  },
+  {
+   "name": "desk-mareta",
+   "route": "mareta?h=12",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "desk/mareta.png"
+  },
+  {
+   "name": "phone-bordeira",
+   "route": "bordeira?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 2,
+   "out": "phone/bordeira.png"
+  },
+  {
+   "name": "desk-bordeira",
+   "route": "bordeira?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "desk/bordeira.png"
+  },
+  {
+   "name": "phone-salema",
+   "route": "salema?h=10",
+   "clock": "2027-01-01T10:00",
+   "dpr": 2,
+   "out": "phone/salema.png"
+  },
+  {
+   "name": "desk-salema",
+   "route": "salema?h=10",
+   "clock": "2027-01-01T10:00",
+   "size": "1440x900",
+   "out": "desk/salema.png"
+  },
+  {
+   "name": "phone-odeceixe",
+   "route": "monte-clerigo?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 2,
+   "out": "phone/odeceixe.png"
+  },
+  {
+   "name": "desk-odeceixe",
+   "route": "monte-clerigo?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "desk/odeceixe.png"
+  }
+ ]
+}
