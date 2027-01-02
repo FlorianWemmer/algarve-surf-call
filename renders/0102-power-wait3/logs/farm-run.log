@@ -1,0 +1,55 @@
+[20:16:27] 14 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-wait3
+[20:16:27] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:16:27] start tnow (translate 61f18ff3a2c7)
+[20:16:27] start twait (translate 992a5c3ffe85)
+[20:16:29] tnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:16:29] start a1-now (render 61f18ff3a2c7)
+[20:16:29] start a2-now (render 61f18ff3a2c7)
+[20:16:29] twait: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:16:34] start a4-now (render 61f18ff3a2c7)
+[20:16:34] start b2-now (render 61f18ff3a2c7)
+[20:16:36] start a3-now (render 61f18ff3a2c7)
+[20:16:44] not yet: a2-now lacks a shader of the guess, taken again
+[20:16:44] start a1-wait (render 992a5c3ffe85)
+[20:16:44] not yet: a1-now lacks a shader of the guess, taken again
+[20:16:44] start a2-wait (render 992a5c3ffe85)
+[20:16:45] tnow: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:16:46] twait: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:16:49] taken b2-now 14.5s, counts when the translation has its 44 programs
+[20:16:49] start a1-now (render 61f18ff3a2c7)
+[20:16:50] taken a4-now 16.2s, counts when the translation has its 44 programs
+[20:16:50] start a2-now (render 61f18ff3a2c7)
+[20:16:51] taken a3-now 15.8s, counts when the translation has its 44 programs
+[20:16:51] start a3-wait (render 992a5c3ffe85)
+[20:16:52] taken a1-now 3.3s, counts when the translation has its 44 programs
+[20:16:52] start a4-wait (render 992a5c3ffe85)
+[20:16:55] taken a2-now 4.4s, counts when the translation has its 44 programs
+[20:16:55] start b2-wait (render 992a5c3ffe85)
+[20:16:55] taken a1-wait 11.5s, counts when the translation has its 45 programs
+[20:16:55] start b3-now (render 61f18ff3a2c7)
+[20:16:55] taken a3-wait 3.8s, counts when the translation has its 45 programs
+[20:16:55] start b3-wait (render 992a5c3ffe85)
+[20:16:55] taken a2-wait 11.5s, counts when the translation has its 45 programs
+[20:16:56] taken a4-wait 3.8s, counts when the translation has its 45 programs
+[20:16:58] taken b3-wait 2.5s, counts when the translation has its 45 programs
+[20:16:58] taken b3-now 2.8s, counts when the translation has its 44 programs
+[20:16:59] taken b2-wait 3.7s, counts when the translation has its 45 programs
+[20:16:59] done tnow 31.3s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:16:59] done b2-now 14.5s (2/14)
+[20:16:59] done a4-now 16.2s (3/14)
+[20:16:59] done a3-now 15.8s (4/14)
+[20:16:59] done a1-now 3.3s (5/14)
+[20:16:59] done a2-now 4.4s (6/14)
+[20:16:59] done b3-now 2.8s (7/14)
+[20:16:59] 61f18ff3a2c7: 6 pictures of the guess count
+[20:16:59] done twait 31.5s (8/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:16:59] done a1-wait 11.5s (9/14)
+[20:16:59] done a3-wait 3.8s (10/14)
+[20:16:59] done a2-wait 11.5s (11/14)
+[20:16:59] done a4-wait 3.8s (12/14)
+[20:16:59] done b3-wait 2.5s (13/14)
+[20:16:59] done b2-wait 3.7s (14/14)
+[20:16:59] 992a5c3ffe85: 6 pictures of the guess count
+[20:16:59] metrics.js: 12 pictures in 0.39 s: /Users/flo/surf-gpu-work/out/0102-power-wait3/metrics.json
+[20:17:00] sheet.js: sheets in 0.8 s
+[20:17:00] 14 of 14 ok in 33 s: /Users/flo/surf-gpu-work/out/0102-power-wait3/results.json
