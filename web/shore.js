@@ -466,6 +466,26 @@ const landShader=main=>atmosphere+landLight+`
   uniform float directSun;
   varying vec3 point;
 `+main;
+// The surveyed stalls at Arrifana cover the plateau. The long switchback
+// down to the beach has parallel parking on one side and a single clear lane.
+function descentParking(roads,full) {
+  const bays=[];
+  for(const {half,rows} of roads) {
+    const drop=rows[0].y-rows.at(-1).y;
+    if(!(Math.abs(drop)>35 && half>=2.2 && half<=2.5)) continue;
+    const downhill=drop>0 ? 1 : -1;
+    for(let i=4;i<rows.length-4;i+=3) {
+      const r=rows[i],near=rows.slice(i-2,i+3);
+      if(near.some(q=>!q.ok || q.free<5 || Math.abs(turnTo(r.yaw,q.yaw))>.15)) continue;
+      const progress=downhill>0 ? i/rows.length : 1-i/rows.length;
+      if(hashed(i+.4)>.20+.35*full+.60*progress) continue;
+      // Leave at least 2.8 m clear. The outer wheels sit on the paved shoulder.
+      const d=downhill*(half-.58);
+      bays.push([r.x+d*r.c,-29-r.z+d*r.t,r.yaw,-i]);
+    }
+  }
+  return bays;
+}
 // Cars, lamps, trees and the shadows under them and under everybody on land. `settle` puts the standing things of a beach
 // in place, `move` drives the rest by the clock.
 function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
@@ -503,16 +523,27 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
         float gloss=.55, far=length(cameraPosition-point), fine=1.-smoothstep(60.,140.,far);
         if (part>4.) {
           float r=length(vec2(at.y-.31,at.z-glass));
-          float spoke=.5+.5*cos(5.*atan(at.y-.31,at.z-glass+1.e-4));
-          paint=r<.205 ? mix(vec3(.62),vec3(.10),smoothstep(.35,.75,spoke)*step(.05,r)*step(r,.185)) : vec3(.035);
-          gloss=r<.205 ? .4 : .05;
+          float angle=atan(at.y-.31,at.z-glass+1.e-4);
+          float spoke=.5+.5*cos(5.*angle+r*3.);
+          float opening=smoothstep(.30,.70,spoke)*smoothstep(.044,.065,r)*(1.-smoothstep(.17,.185,r));
+          float bolts=smoothstep(.8,.98,cos(5.*angle+3.14))*line(r-.036,.005);
+          float metal=1.-smoothstep(.198,.207,r);
+          vec3 alloy=mix(vec3(.64,.65,.66),vec3(.095,.09,.09),opening);
+          alloy*=1.+fine*(.25*line(r-.19,.004)-.75*bolts-.32*line(r-.023,.003));
+          float tread=smoothstep(.28,.304,r)*line(fract((abs(at.x)-shell.y)*24.)-.5,.08);
+          float bead=line(r-.22,.004)+line(r-.264,.003);
+          vec3 rubber=vec3(.074,.072,.070)*(1.+fine*(.22*bead-.36*tread));
+          paint=mix(rubber,alloy,metal);
+          gloss=mix(.11,.84-.67*opening,metal);
         } else if (part>1.5) {
           if (part>2.5) { paint=vec3(.035); gloss=.25; }
         } else {
           float side=smoothstep(.55,.80,abs(m.x)), nose=shell.x-at.z, tail=shell.x+at.z, wide=abs(at.x)/shell.y;
           paint=mix(paint,vec3(.055,.06,.065),1.-smoothstep(.29,.31,at.y-.09*step(min(nose,tail),.42)));
           float dirt=.5+.5*sin(at.z*3.1+tint.r*40.)*sin(at.z*7.7+at.y*9.);
-          paint=mix(paint,vec3(.40,.34,.26),(.20+.25*dirt)*(1.-smoothstep(.25,.75,at.y)));
+          float dust=(.20+.25*dirt)*(1.-smoothstep(.25,.75,at.y));
+          paint=mix(paint,vec3(.40,.34,.26),dust);
+          gloss*=1.-dust;
           float wheel=length(vec2(abs(at.z)-shell.z,at.y-.31));
           paint=mix(paint,vec3(.018),side*(1.-smoothstep(.365,.38,wheel)));
           float low=side*(1.-step(.02,part))*step(.32,at.y);
@@ -528,7 +559,12 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
           float rubber=side*step(.2,glass)*smoothstep(.02,.05,part)*(1.-smoothstep(.90,.93,part));
           paint=mix(paint,vec3(.03),max(rubber*(1.-line(at.z-shell.w+1.08,.03)*.3),0.)*fine);
           float seat=length(vec2(1.9*(fract((at.z-shell.w+.62)/.98)-.5),(part-.22)*.8))-.26;
-          paint=mix(paint,mix(vec3(.050,.066,.078),vec3(.016,.018,.02),pane*(1.-smoothstep(0.,.05,seat))),window);
+          // A shaded headliner, headrests and a lighter band of transmitted sky behind the seats.
+          float headrest=length(vec2(abs(at.x)-.37,at.y-shell.y-.23))-.14;
+          float cabin=max(pane*(1.-smoothstep(0.,.05,seat)),screen*(1.-smoothstep(0.,.04,headrest)));
+          float skylight=smoothstep(.04,.5,part)*(1.-smoothstep(.68,.91,part));
+          vec3 inside=mix(vec3(.044,.06,.07),vec3(.15,.215,.235),skylight*(1.-.48*step(at.z,shell.w-1.08)));
+          paint=mix(paint,mix(inside,vec3(.028,.032,.036),cabin),window);
           gloss=mix(gloss,1.,window);
           float front=step(.35,m.z), rear=step(m.z,-.35);
           float head=step(nose,.42)*step(.60,wide)*smoothstep(.56,.58,at.y)*(1.-smoothstep(.72,.74,at.y))*step(.12,m.z+.3*side);
@@ -552,10 +588,19 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
         float sun=visibilityAt(point,n)*directSun, up=.5+.5*n.y;
         vec3 c=paint*daylight(mix(vec3(.30,.29,.27),vec3(.62,.68,.76),up)*sceneTint[6],vec3(.76,.67,.54),sun*max(0.,dot(n,sunDir)),n.y,.20,dot(n,sunDir));
         vec3 bounce=reflect(-eye,n);
-        float rim=mix(.06,.15,step(.95,gloss))+.85*pow(1.-clamp(dot(n,eye),0.,1.),5.);
-        c+=gloss*mix(.35,1.,step(.95,gloss))*rim*mix(vec3(.22,.21,.19),horizonLight(bounce)*sceneTint[6]*1.1,smoothstep(-.12,.10,bounce.y));
-        c+=gloss*sceneTint[5]*sun*pow(max(0.,dot(bounce,sunDir)),220.)*2.2;
-        c*=mix(.45,1.,smoothstep(.05,.5,at.y));
+        // Clear coat and glass reflect the same horizon as the water. Mix in
+        // linear light, with a broader, dimmer reflection on dusty paint.
+        float edge=1.-clamp(dot(n,eye),0.,1.);
+        float fresnel=.04+.96*edge*edge*edge*edge*edge;
+        float blur=mix(.22,.025,gloss);
+        vec3 sky=mix(horizonLight(bounce),vec3(.38,.57,.77)*sceneTint[6],smoothstep(.02,.9,bounce.y)*(1.-sceneTint[8].x));
+        vec3 ground=mix(vec3(.31,.27,.22),vec3(.15,.17,.115),smoothstep(-.45,.0,bounce.y))*sceneTint[6];
+        vec3 environment=mix(ground,sky,smoothstep(-blur,blur,bounce.y));
+        float coat=gloss*fresnel;
+        c=sqrt(mix(c*c,environment*environment,coat));
+        float gleam=clamp(dot(bounce,sunDir),0.,1.);
+        c+=sceneTint[5]*sun*gloss*(.34*pow(gleam,34.)+1.85*pow(gleam,80.+440.*gloss));
+        c*=mix(.28,1.,smoothstep(.025,.55,at.y));
         gl_FragColor=vec4(air(c,point,1.)+shine,1.);
       }`)});
   const shells=carKinds.map(({length,width,axle,screen},kind)=>{
@@ -650,7 +695,14 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
         float blur=.04+.05*high, dark=1.-smoothstep(-blur,blur,nearest);
         // What stands still is in the shadow map already, so there this adds nothing.
         float sun=directSun*visibilityAt(point+vec3(0.,.06,0.),vec3(0.,1.,0.));
-        float veil=1.-(1.-.52*under*(1.-step(1.,size.z)))*(1.-.60*dark*sun);
+        // Car footprints have two axles, each about 63% of the half length
+        // from the centre. Keep contact dark even under an overcast sky.
+        float contact=.52*under*(1.-step(1.,size.z));
+        if(size.y>1.9 && size.z<1.){
+          vec2 tyre=(abs(at)-vec2(size.x-.065,.63*size.y))/vec2(.19,.24);
+          contact=max(contact,.84*(1.-smoothstep(.3,1.45,dot(tyre,tyre))));
+        }
+        float veil=1.-(1.-contact)*(1.-.60*dark*sun);
         float haze=exp(-length(cameraPosition-point)/2600.);
         gl_FragColor=vec4(vec3(.05,.06,.075)*sceneTint[0],veil*haze);
       }`)}),mostShades);
@@ -732,7 +784,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate=true;
     for (const name of ['state','box',...rises]) if (mesh.geometry.attributes[name]) mesh.geometry.attributes[name].needsUpdate=true;
   };
-  function settle(access,{offset,lateral,level:height,crowd,paved,crew}) {
+  function settle(access,{offset,lateral,level:height,crowd,paved,crew,descent=[]}) {
     level=height;
     parked=[];roads=[];trees=[];rounds.clear();trips=(crew ?? []).map(b=>b.trip);
     for (const mesh of [...all,...casting]) { mesh.count=0; mesh.visible=false; }
@@ -757,14 +809,24 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
       for (let a=i-1;a<=i+1;a++) for (let b=j-1;b<=j+1;b++) if (lanes.get(a+','+b)?.some(p=>boxesTouch(p,spot,.15))) return true;
       return false;
     };
-    for (const [n,stall] of access.stalls.entries()) {
+    const bays=descentParking(descent,full);
+    for (let i=-bays.length;i<access.stalls.length;i++) {
       if (parked.length>=mostParked) break;
-      if (hashed(n)>(n<60 ? full : .5*full+.1)) continue;
+      const roadside=i<0, stall=roadside ? bays[i+bays.length] : access.stalls[i];
+      if (!roadside && hashed(i)>(bays.length ? .28*full : i<60 ? full : .5*full+.1)) continue;
+      // Keep the same car in each bay as the crowd rises and falls.
+      const n=roadside ? stall[3] : i;
       const pick=hashed(n+.5), kind=pick<.44 ? 0 : pick<.68 ? 1 : 2;
       const spot={...place(stall),yaw:stall[2]+(hashed(n+.2)<.3 ? Math.PI : 0)+.05*(hashed(n+.7)-.5),kind,paint:paints[Math.floor(hashed(n+.9)*paints.length)]};
       const stands=carStands(spot,level), {pitch,lean}=stands, {length,width}=carKinds[kind], s=Math.sin(spot.yaw), c=Math.cos(spot.yaw);
-      const onRoad=[-.5,0,.5].some(a=>[-.5,.5].some(b=>paved(spot.x+a*length*s+b*width*c,spot.z+a*length*c-b*width*s)));
-      if (Math.max(Math.abs(pitch),Math.abs(lean))>.2 || onRoad || blocked(spot) || parked.some(p=>boxesTouch(p,spot))) continue;
+      const unsafe=[-.5,0,.5].some(a=>[-.5,.5].some(b=>{
+        const x=spot.x+a*length*s+b*width*c, z=spot.z+a*length*c-b*width*s;
+        if(!roadside) return paved(x,z);
+        // Reject a dropped shoulder or a bank sticking through the body.
+        const y=stands.y+a*length*Math.tan(pitch)+b*width*Math.tan(lean);
+        return !(Math.abs(level(x,z)-y)<.23);
+      }));
+      if (Math.max(Math.abs(pitch),Math.abs(lean))>.2 || unsafe || blocked(spot) || parked.some(p=>boxesTouch(p,spot))) continue;
       parked.push({...spot,kept:{stands}});
       if (Number.isFinite(stands.y)) { standCar(casting[kind],spot,stands); casting[kind].count++; }
     }
@@ -969,11 +1031,17 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
     let last=-1;
     for (const {x,z,s,c,t,y,free,edge,steep,ok} of rows) {
       if (!ok) { last=-1; continue; }
+      // Turn the inner shoulder into a raised kerb only where there is room
+      // for a pavement. Drop it at junctions, driveways and the beach access.
+      const lift=town && half>=2.25 ? Math.max(0,Math.min(1,(edge-.75)/.35,(free-4.5)/3)) : 0;
       const from=xyz.length/3, foot=side=>{
         const u=side*(half+edge+steep*(.55*size+.3)), drop=Math.min(3,Math.max(0,y-height(x+u*c,z-u*t))), out=u+side*(.05+(1-steep)*(.2+.8*drop));
-        return [[out,Math.max(y-4,Math.min(y,height(x+out*c,z-out*t)))-.25],[u,y+.05-.04*steep]];
+        const rise=lift && !open.some(p=>(p.x-x-u*c)**2+(p.z-z+u*t)**2<(p.room+1.25)**2) ? .11*lift : 0;
+        const inner=town ? .035 : edge;
+        return [[out,Math.max(y-4,Math.min(y,height(x+out*c,z-out*t)))-.25],[u,y+.05-.04*steep+rise],
+          [side*(half+inner),y+.05+rise],[side*half,y+.05]];
       };
-      for (const [u,h] of [...foot(-1),[-half-edge,y+.05],[-half,y+.05],[0,y+.07],[half,y+.05],[half+edge,y+.05],...foot(1).reverse()]) { xyz.push(x+u*c,h,z-u*t); road.push(u,s,half,free); verge.push(edge); }
+      for (const [u,h] of [...foot(-1),[0,y+.07],...foot(1).reverse()]) { xyz.push(x+u*c,h,z-u*t); road.push(u,s,half,free); verge.push(edge); }
       if (last>=0) for (let j=0;j<8;j++) {
         const two=[last+j,from+j,last+j+1,last+j+1,from+j,from+j+1];
         faces.push(...two);
@@ -994,9 +1062,9 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
       attribute float verge;
       varying vec3 point,axis;
       varying vec4 lane;
-      varying float rim;
+      varying float rim,altitude;
       void main(){
-        axis=normal;lane=road;rim=verge;
+        axis=normal;lane=road;rim=verge;altitude=position.y;
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
@@ -1004,22 +1072,35 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
       uniform sampler2D foamTile;
       varying vec3 axis;
       varying vec4 lane;
-      varying float rim;
+      varying float rim,altitude;
       float speck(vec2 p){
         vec2 i=floor(p), f=fract(p); f*=f*(3.-2.*f);
         vec4 h=fract(sin(vec4(0.,1.,57.,58.)+mod(i.x,509.)+57.*mod(i.y,509.))*43758.5453);
         return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);
       }
+      // Signed distance to a hand-cut stone. Worn corners and chipped sides
+      // remain inside the cell so that adjacent blocks share a recessed joint.
+      float stoneEdge(vec2 centre,float seed,float fleck){
+        float radius=.06+.13*fract(seed*37.);
+        vec2 corner=max(abs(centre)-(.5-radius),0.);
+        float cut=.031+.032*fract(seed*13.)+.056*(fleck-.5);
+        return length(corner)-radius+min(max(abs(centre.x),abs(centre.y))-.5+radius,0.)+cut;
+      }
       void main(){
         vec3 n=normalize(axis);
         if (n.y<0.) n=-n;
         // grain: metres in a pixel for the noise. On the steep foot of the road lane.x hardly changes.
-        float soft=max(.02,fwidth(lane.x)), grain=max(soft,min(length(dFdx(point)),length(dFdy(point)))), close=1.-smoothstep(.012,.05,grain), mid=1.-smoothstep(.05,.22,grain);
-        float ragged=(speck(point.xz*1.7)-.5)*.34*(1.-smoothstep(.15,.5,grain))+(speck(point.xz*6.3)-.5)*.14*mid, kerb=${town ? 'smoothstep(.75,1.1,rim)*step(4.5,lane.w)' : '0.'};
+        float soft=max(.002,fwidth(lane.x)), grain=max(soft,min(length(dFdx(point)),length(dFdy(point)))), close=1.-smoothstep(.012,.05,grain), mid=1.-smoothstep(.05,.22,grain);
+        float ragged=(speck(point.xz*1.7)-.5)*.34*(1.-smoothstep(.15,.5,grain))+(speck(point.xz*6.3)-.5)*.14*mid, kerb=${town ? 'smoothstep(.75,1.1,rim)*smoothstep(4.5,7.5,lane.w)*step(2.25,lane.z)' : '0.'};
         float off=abs(lane.x)-lane.z+ragged*(1.-kerb)*step(.01,rim);
+        vec3 face=normalize(cross(dFdx(point),dFdy(point)));
+        n=mix(n,face.y<0. ? -face : face,kerb*(1.-smoothstep(.04,.16,abs(off))));
         vec3 worn=texture2D(foamTile,point.xz*.017).rgb;
         vec3 grit=mix(vec3(.5),vec3(speck(point.xz*9.),speck(point.xz*47.),speck(point.zx*21.)),vec3(mid,close,mid));
         vec3 paint=mix(vec3(.25,.247,.245),vec3(.36,.35,.335),worn.b)*(.80+.24*grit.g+.14*grit.r);
+        // Pale broken aggregate in the binder. Fade before individual chips become subpixel.
+        float chip=smoothstep(.61,.85,grit.g)*close;
+        paint+=vec3(.13,.12,.10)*chip;
         vec2 cell=vec2(floor(lane.y/11.),step(0.,lane.x)), inside=vec2(fract(lane.y/11.)*11.-5.5,abs(lane.x)-.5*lane.z);
         float chance=fract(sin(cell.x*91.7+cell.y*37.3+floor(lane.z*9.))*4375.5);
         vec2 border=abs(inside)-vec2(1.+3.4*fract(chance*7.),.35+.7*fract(chance*13.)*.5*lane.z);
@@ -1029,20 +1110,93 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         float crack=abs(speck(point.xz*.38+.35*vec2(speck(point.xz*2.3),speck(point.zx*2.3+7.)))-.5);
         paint*=1.-.30*mid*(1.-smoothstep(.003,.008+.35*soft,crack))*smoothstep(.45,.7,worn.g);
         // Wheels polish two tracks on each side.
-        paint*=1.-.10*(1.-smoothstep(.15,.45,abs(abs(abs(lane.x)-.5*lane.z)-.72)));
+        float track=(1.-smoothstep(.13,.46,abs(abs(abs(lane.x)-.5*lane.z)-.72+.12*(worn.r-.5))))*smoothstep(4.,9.,lane.w);
+        paint*=1.-(.06+.10*worn.g)*track;
         float plain=smoothstep(5.,8.,lane.w), fade=1.-smoothstep(.10,.45,soft);
         float dash=smoothstep(0.,.1,fract(lane.y/7.5))*(1.-smoothstep(.42,.46,fract(lane.y/7.5)));
         float lines=(1.-smoothstep(.055,.055+soft,abs(lane.x)))*dash*step(2.7,lane.z)+(1.-smoothstep(.05,.05+soft,abs(abs(lane.x)-lane.z+.22)))*step(2.95,lane.z);
-        paint=mix(paint,vec3(.80,.79,.75),clamp(lines,0.,1.)*plain*fade*(.55+.45*grit.b));
+        float flake=1.-smoothstep(.56,.77,.5*grit.b+.25*grit.g+.25*worn.r);
+        paint=mix(paint,vec3(.80,.79,.75),clamp(lines,0.,1.)*plain*fade*(.55+.45*grit.b)*flake);
+        // Surface tags are absent. Approximate the diagonal granite paving of
+        // the old beachfront lanes by road width and distance from the beach.
+        float setts=${town ? 'step(2.25,lane.z)*step(lane.z,2.51)*(1.-smoothstep(240.,390.,length(point.xz)))' : '0.'};
+        vec2 laneDx=dFdx(lane.xy), laneDy=dFdy(lane.xy);
+        vec3 worldDx=dFdx(point), worldDy=dFdy(point);
+        // Use the longer pixel dimension along the road, including foreshortening.
+        float footprint=max(length(laneDx),length(laneDy));
+        if(setts>0.){
+          vec2 grid=vec2(lane.x+lane.y,lane.x-lane.y)*4.6;
+          // Bow several courses together, then offset individual joints.
+          grid+=.45*(vec2(speck(point.xz*1.8),speck(point.zx*2.3))-.5)+.26*(grit.rb-.5);
+          float row=floor(grid.y), lengthScale=.86+.22*fract(sin(row*13.7)*419.);
+          grid.x=grid.x*lengthScale+.5*mod(row,2.);
+          vec2 bevel=fract(grid)-.5;
+          float tone=fract(sin(dot(floor(grid),vec2(48.3,17.9)))*4375.5);
+          float edge=stoneEdge(bevel,tone,grit.g);
+          float aa=max(.018,2.35*footprint), detail=1.-smoothstep(.04,.14,footprint);
+          float gap=smoothstep(-aa,aa,edge);
+          vec3 cobble=vec3(.63,.615,.565)*(.85+.25*worn.g+.12*grit.g);
+          float recess=smoothstep(-.095-aa,aa,edge);
+          cobble*=mix(.87,1.+.32*(tone-.5)-.43*gap-.15*recess+.20*(grit.g-.5),detail);
+          // Tilt the worn rim into the joint, fading to a flat dirt bed at its centre.
+          vec2 slope=bevel*smoothstep(vec2(.26),vec2(.45),abs(bevel))*vec2(lengthScale,1.);
+          vec2 tilt=vec2(slope.x+slope.y,slope.x-slope.y);
+          // Invert the projected lane basis so grazing views keep the same bevel direction.
+          float det=laneDx.x*laneDy.y-laneDx.y*laneDy.x;
+          vec3 lip=sign(det)*((tilt.x*laneDy.y-tilt.y*laneDy.x)*worldDx
+                             +(tilt.y*laneDx.x-tilt.x*laneDx.y)*worldDy)/max(1e-9,abs(det));
+          float paved=setts*(1.-smoothstep(-soft,soft,off));
+          n=normalize(n+.69*detail*paved*(1.-gap)*lip);
+          paint=mix(paint,cobble,paved);
+          track*=1.-setts;
+        }
         vec3 dust=mix(vec3(.42,.38,.31),vec3(.52,.47,.38),worn.g)*(.85+.25*grit.g);
         dust=mix(dust,vec3(.27,.29,.15)*(.7+.6*grit.r),mix(.13,smoothstep(.56,.74,speck(point.xz*.9)*.7+.3*grit.b),1.-smoothstep(.12,.45,grain))*smoothstep(.12,.5,off));
-        vec3 side=mix(dust,vec3(.56,.54,.50)*(.93+.14*worn.g)*(1.-.10*step(.94,fract(lane.y*.8))*(1.-smoothstep(.1,.5,fwidth(lane.y)))),kerb);
+        // Calçada: staggered limestone setts with uneven joints and a dark basalt border.
+        vec2 paver=vec2(off,lane.y)*10.+.23*(grit.rb-.5);
+        paver.y+=.5*mod(floor(paver.x),2.);
+        float stone=fract(sin(dot(floor(paver),vec2(37.9,79.3)))*4375.5);
+        float width=max(.018,5.*footprint);
+        float seam=smoothstep(-width,width,stoneEdge(fract(paver)-.5,stone,grit.g));
+        vec3 lime=vec3(.66,.625,.55)*(.88+.24*worn.g);
+        lime*=mix(.91,1.+.28*(stone-.5)-.39*seam+.14*(grit.g-.5),1.-smoothstep(.026,.092,footprint));
+        lime*=1.-.63*(1.-smoothstep(.046,.046+soft,abs(off-.35)))*min(1.,.10/soft);
+        vec3 side=mix(dust,lime,kerb);
         paint=mix(paint,dust,.55*(1.-kerb)*smoothstep(-.75,.05,off+.5*(grit.r-.5)));
         paint=mix(paint,side,smoothstep(-soft,soft,off)*step(${town ? '4.5' : '0.'},lane.w));
         paint=mix(paint,dust*.9,smoothstep(-soft,soft,off-rim));
-        paint=mix(paint,vec3(.68,.665,.63),(1.-smoothstep(.07,.07+soft,abs(off-.07)))*min(1.,.14/soft)*kerb);
+        float block=1.-smoothstep(.005,.005+max(.003,fwidth(lane.y)),abs(fract(lane.y)-.5));
+        vec3 granite=vec3(.68,.665,.63)*(.89+.22*grit.b-.36*block*mid);
+        paint=mix(paint,granite,(1.-smoothstep(.083,.083+soft,abs(off-.083)))*min(1.,.166/soft)*kerb);
+        paint*=1.-.35*kerb*mid*(1.-smoothstep(.015,.095,abs(off+.012)));
+        vec3 ripple=vec3(grit.g-.5,0.,grit.b-.5);
+        n=normalize(n+.27*close*ripple);
+        // The outside skirt can drop metres in a few centimetres. Project
+        // the retaining stones along the verge and elevation, never across it.
+        vec2 wall=vec2(lane.y,altitude);
+        float pixel=max(length(dFdx(wall)),length(dFdy(wall)));
+        float bank=step(lane.z+.29,abs(lane.x))*(1.-smoothstep(.38,.72,abs(face.y)));
+        if(bank>.001){
+          float stain=speck(wall*vec2(.65,.37)), chip=speck(wall*14.);
+          vec2 course=wall*vec2(1.95,3.95)+.18*(chip-.5);
+          float row=fract(sin(floor(course.y)*39.53)*4375.);
+          course.x=course.x*(.76+.45*row)+row;
+          float blockTone=fract(sin(dot(floor(course),vec2(27.2,19.6)))*4175.);
+          vec2 q=fract(course)-.5;
+          float crack=stoneEdge(q,blockTone,chip);
+          float aa=max(.02,1.7*pixel);
+          float mortar=smoothstep(-aa,aa,crack);
+          float detail=1.-smoothstep(.06,.28,pixel);
+          vec3 stone=mix(vec3(.43,.37,.30),vec3(.72,.665,.57),stain);
+          stone*=.92+detail*(.08+.29*(blockTone-.5)+.23*(chip-.5)-.43*mortar);
+          paint=mix(paint,stone,bank);
+          n=normalize(mix(n,face,bank));
+        }
         float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n);
         paint*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6],vec3(.76,.65,.52),sun,n.y,.20,dot(n,sunDir));
+        vec3 eye=normalize(cameraPosition-point);
+        float polish=track*pow(max(0.,dot(reflect(-eye,n),sunDir)),24.);
+        paint+=sceneTint[5]*.095*sun*polish;
         if (cameraPosition.y<0.) discard;
         gl_FragColor=vec4(air(paint,point,1.),1.);
       }`)}));

@@ -625,7 +625,11 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
       box.copy(cell.box);
       g.shifted?.(box);
       if (hidden(box)) continue;
-      const last=cells[cells.length-1], away=g.nearFirst ? box.applyMatrix4(object.matrixWorld).distanceToPoint(eye) : 0;
+      // The shader fades small details by eye distance. Only reject a whole cell
+      // once its nearest point in world space is beyond that fade for this pass.
+      const away=g.nearFirst || g.maxDistance!=null ? box.applyMatrix4(object.matrixWorld).distanceToPoint(eye) : 0;
+      if (g.maxDistance!=null && away>g.maxDistance) continue;
+      const last=cells[cells.length-1];
       if (last && last.start+last.count===cell.start) { last.count+=cell.count; last.away=Math.min(last.away,away); }
       else cells.push({start:cell.start,count:cell.count,away});
     }

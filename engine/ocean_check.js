@@ -29,6 +29,70 @@ const waveNet=createOutline({DataUtils:{toHalfFloat:v=>v},DataTexture:class { co
 // Places on it: the crest, and the back wall of the tube.
 const outlineAtS={crest:.172,under:.585};
 
+// A sloping headland with a paved strip, a roof and a steep inland face.
+{
+  const ground={soil:(x,z)=>x<0 ? 0 : 12+.12*x+Math.max(0,z-550),
+    rooftop:(x,z)=>z>0 && x<220 ? 60 : -Infinity,paved:(x,z)=>Math.abs(z)<15};
+  for(const fine of [false,true]) {
+    const {at,grade,n}=complete(page.groveSites(ground,fine));
+    let ridge=0;
+    for(let i=0;i<n;i++) {
+      const [x,y,z]=at.subarray(4*i,4*i+3);
+      assert.ok(x>0 && z<553 && !ground.paved(x,z) && ground.rooftop(x,z)===-Infinity);
+      assert.ok(Math.abs(y-ground.soil(x,z))<.001 && Math.abs(grade[2*i]-.12)<.001);
+      if(x>720) ridge++;
+    }
+    assert.ok(ridge>0,'scrub continues beyond the near bushes');
+  }
+}
+
+// A north-facing photo patch rotated into local beach coordinates. A
+// single green pixel and dark grey shadows must not generate a stand.
+{
+  const pixels=new Uint8Array(320*320*4);
+  for(let i=0;i<pixels.length;i+=4) pixels.set([55,55,55,255],i);
+  const green=(u,v)=>pixels.set([58,64,42,255],4*(v*320+u));
+  green(90,90);
+  const ground={soil:()=>18,rooftop:(x,z)=>z<-95 ? 27 : -Infinity,paved:x=>x<30};
+  const sample=(exposed,cap=64)=>{
+    const sites=new Float32Array(cap*4);
+    const n=page.woodlandSites(ground,pixels,{x:0,y:1},exposed,sites);
+    return sites.slice(0,n*4);
+  };
+  assert.equal(sample(false).length,0);
+  for(let u=166;u<180;u++) for(let v=163;v<176;v++) green(u,v);
+  const group=sample(false);
+  assert.ok(group.length>12);
+  assert.deepEqual(sample(false,3),group.slice(0,12));
+  for(let i=0;i<group.length;i+=4) {
+    assert.ok(group[i]>=33 && group[i]<80);
+    assert.ok(group[i+2]>=-95+8*group[i+3]-.001 && group[i+2]<=-59);
+    assert.equal(group[i+1],18);
+  }
+  assert.ok(sample(true).every((v,i)=>i%4!==3 || v<1.1));
+}
+
+// The canopy follows the grid edges, including at the corners of the
+// cropped area. No diagonal may span a hollow between adjacent hills.
+{
+  const map={parameters:{widthSegments:8,heightSegments:6},
+    attributes:{position:{getX:k=>k%9-4,getZ:k=>Math.floor(k/9)-3}}};
+  const T={BufferGeometry:class {
+    setAttribute(name,value){this[name]=value;}
+    setIndex(indices){this.indices=indices;}
+  },Float32BufferAttribute:Float32Array};
+  const {position,indices}=page.ridgeStrips(T,map,2);
+  assert.equal(position.length,5*5*6);
+  assert.equal(indices.length,2*5*4*6);
+  for(let i=0;i<indices.length;i+=3) {
+    const tri=indices.slice(i,i+3).map(k=>position.slice(3*k,3*k+3));
+    const spans=[0,1,2].map(j=>Math.max(...tri.map(p=>p[j]))-Math.min(...tri.map(p=>p[j])));
+    assert.equal(spans[1],1);
+    assert.equal(spans[0]+spans[2],1);
+    assert.ok(tri.every(([x,y,z])=>Math.abs(x)<=2 && Math.abs(z)<=2));
+  }
+}
+
 // The film of the coast (web/cinema.js)
 {
   const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'), ids=Object.keys(JSON.parse(read('data/geo/bays.json')));
@@ -625,8 +689,8 @@ assert.equal(boxesTouch({x:0,z:0,yaw:0,kind:0},{x:1.9,z:0,yaw:.6,kind:0},0),true
     const xyz=posts.slice(), tri=[0,1,2];
     complete(page.fracturedRock(xyz,tri,streets,fine,1,false,0,1));
     assert.deepEqual(xyz.slice(0,9),posts);
-    assert.deepEqual(tri.slice(0,3),[0,1,2]);
-    for(let i=3;i<tri.length;i+=3) {
+    for(let k=0;k<3;k++) assert.ok(tri.includes(k));
+    for(let i=0;i<tri.length;i+=3) {
       const [a,b,c]=tri.slice(i,i+3).map(k=>3*k);
       const u=xyz[b]-xyz[a], v=xyz[b+1]-xyz[a+1], w=xyz[b+2]-xyz[a+2];
       const x=xyz[c]-xyz[a], y=xyz[c+1]-xyz[a+1], z=xyz[c+2]-xyz[a+2];
@@ -642,6 +706,122 @@ assert.equal(boxesTouch({x:0,z:0,yaw:0,kind:0},{x:1.9,z:0,yaw:.6,kind:0},0),true
     assert.equal(face(fine,null,1).length,0);
     assert.equal(face(fine,null,18,0).length,0);
   }
+}
+// A flat ledge and a wall share a seam, including after the fine second pass.
+for(const fine of [false,true]) {
+  const xyz=[-6,10,0, 6,10,0, 0,22,-4, 0,10,6], tri=[0,1,2,1,0,3];
+  complete(page.fracturedRock(xyz,tri,null,fine,0,false,0,1));
+  const edges=new Map();
+  for(let i=0;i<tri.length;i+=3) for(let j=0;j<3;j++) {
+    const a=tri[i+j],b=tri[i+(j+1)%3],k=Math.min(a,b)+','+Math.max(a,b);
+    const direction=a<b ? 1 : -1;
+    if(edges.has(k)) assert.equal(edges.get(k),-direction,'overlap '+k);
+    edges.set(k,(edges.get(k)??0)+direction);
+  }
+  // The two triangles form one disk. Neither a boundary split nor a second
+  // subdivision may introduce a hole or leave the middle edge unpaired.
+  assert.ok(tri.length>6);
+  assert.equal(xyz.length/3-edges.size+tri.length/3,1);
+  const perimeter=new Set();
+  for(const [key,balance] of edges) if(balance)
+    for(const i of key.split(',').map(Number)) perimeter.add(i);
+  const seam=Array.from({length:xyz.length/3-4},(_,i)=>i+4).filter(i=>xyz[3*i+1]===10 && Math.abs(xyz[3*i+2])<1.5);
+  assert.ok(seam.length>0 && seam.every(i=>!perimeter.has(i)));
+}
+// Talus is made of closed stones, never scattered onto a road or the wet shelf.
+for(const fine of [false,true]) {
+  const blocks=(floor,road)=>{
+    const xyz=[-5,floor,4, 5,floor,4, 0,floor+8,-4], tri=[0,1,2];
+    complete(page.scree(xyz,tri,fine,1,()=>road));
+    const sides=new Set();
+    for(let i=3;i<tri.length;i+=3) for(let j=0;j<3;j++) {
+      const a=tri[i+j],b=tri[i+(j+1)%3];
+      assert.ok(a>=3 && a<xyz.length/3 && a!==b);
+      if(!sides.delete(b+','+a)) sides.add(a+','+b);
+    }
+    assert.equal(sides.size,0);
+    return xyz.length-9;
+  };
+  assert.ok(blocks(4,false)>0);
+  assert.equal(blocks(4,true),0);
+  assert.equal(blocks(1,false),0);
+}
+// Hillside properties still get wall fixtures, but a road rules out the terrace.
+{
+  function dress(road,house,entry=-1) {
+    const prev={x:0,y:0,length:()=>0,lengthSq:()=>0,distanceTo:()=>8};
+    const facade={prev,p:{x:8,y:0},last:6,roof:9,grade:0,span:2,side:1,house,entry};
+    const streets={roads:road ? [{half:3,rows:[{ok:true,x:4,z:-3,edge:1}]}] : []};
+    const xyz=[],tri=[];
+    complete(page.courtyards([facade],streets,()=>6,xyz,tri,(_,x,y,z)=>xyz.push(x,y,z)/3-1));
+    assert.ok(xyz.length && xyz.every(Number.isFinite));
+    assert.ok(tri.every(i=>i>=0 && i<xyz.length/3));
+    // No planted box across a ground-floor doorway.
+    if(road && entry>=0) for(let i=0;i<xyz.length;i+=3)
+      assert.ok(Math.abs(xyz[i]-(2+4*entry))>1);
+    return Math.min(...xyz.filter((_,i)=>i%3===2));
+  }
+  for(const house of [.2,.7]) {
+    assert.ok(dress(false,house)<-4);
+    assert.ok(dress(true,house)>-.5);
+    for(const entry of [0,1]) dress(true,house,entry);
+  }
+}
+// A business gets a single nearby frontage. A second point cannot claim
+// the same wall, and a freestanding bench needs clear, level ground.
+{
+  const wall={prev:{x:0,y:0,distanceTo:()=>8},p:{x:8,y:0},span:2,entry:0,house:.3,side:1,grade:0,roof:10};
+  const places=page.matchFronts([['cafe',4,1],['restaurant',4,1],['bar',40,21],['bench',11,3]],[wall],()=>6);
+  assert.equal(places.shops.length,1);
+  assert.equal(places.shops[0].kind,'cafe');
+  const draw=(items,ground,lamps=[])=>{
+    const xyz=[],tri=[];
+    const add=(_,x,y,z)=>xyz.push(x,y,z)/3-1;
+    complete(page.courtyards([],null,ground,xyz,tri,add,{...items,pads:[],lamps}));
+    assert.ok(xyz.every(Number.isFinite));
+    assert.ok(tri.every(i=>i>=0 && i<xyz.length/3));
+    return xyz;
+  };
+  const shop={shops:places.shops,furniture:[]};
+  const reach=xyz=>Math.max(...xyz.filter((_,i)=>i%3===2).map(z=>-z));
+  assert.ok(reach(draw(shop,()=>6))>3);
+  assert.ok(reach(draw(shop,()=>6,[[4,-28]]))<1);
+  const bench={shops:[],furniture:places.furniture};
+  assert.ok(draw(bench,()=>6).length);
+  assert.equal(draw(bench,x=>x).length,0);
+  assert.equal(draw(bench,()=>6,[[11,-32]]).length,0);
+}
+// Every view uses the surveyed street generator. Local parking habits
+// follow a shared road survey even when the beach markers face different ways.
+{
+  const read=file=>JSON.parse(fs.readFileSync(path.join(__dirname,'..',file),'utf8'));
+  const villages=read('data/geo/coast-osm.json'), access=read('data/geo/access.json');
+  const descent=[];
+  for(const spot of read('engine/spots.json')) {
+    const area=page.townRoads(spot,{villages,access});
+    assert.ok(area?.ways.length,spot.id);
+    if(area.parkOnDescent) descent.push(spot.id);
+  }
+  assert.deepEqual(descent.sort(),['arrifana','arrifana-point']);
+}
+// Parallel parking on the Arrifana descent leaves a passing lane and
+// avoids junctions, switchbacks and gaps in the road mesh.
+{
+  const rows=Array.from({length:121},(_,i)=>({x:0,z:2.5*i,y:60-.4*i,c:1,t:0,yaw:i===90 ? 1 : 0,
+    free:2.5*Math.abs(i-30),ok:i!==60}));
+  const bays=page.descentParking([{half:2.25,rows}],.8);
+  assert.ok(bays.length>15);
+  for(const [x,q] of bays){
+    const z=-29-q;
+    assert.ok(2.25+x-.95>=2.8);
+    for(const i of [30,60,90]) assert.ok(Math.abs(z-2.5*i)>5);
+  }
+  assert.equal(page.descentParking([{half:1.9,rows}],.8).length,0);
+  // Rotating the descent must rotate its parked cars to the same shoulder.
+  const angled=rows.map(r=>({...r,x:.6*r.z,z:.8*r.z,c:.8,t:.6,yaw:r.yaw+Math.atan2(.6,.8)}));
+  const rotated=page.descentParking([{half:2.25,rows:angled}],.8);
+  assert.equal(rotated.length,bays.length);
+  for(const [x,q] of rotated) assert.ok(Math.abs(.8*x+.6*(q+29)-1.67)<1e-8);
 }
 // A road on a slope is cut in
 {
