@@ -352,7 +352,7 @@ fn stream(p:vec2f)->f32{
   var lace=was.y+was.x*ripe*min(1.,gathers);
   // It thins out faster where there is little of it, and boils clear it sooner than threads. See LACE above.
   let held=opening(p);
-  let life=sea.lip.w*mix(1.5,2.5,smoothstep(.05,.35,lace))*mix(RULE.x,RULE.y,held);
+  let life=sea.lip.w*mix(1.,2.5,smoothstep(.05,.5,lace))*mix(RULE.x,RULE.y,held);
   lace*=exp(-dt/life);
   // White builds within about .15 s, as long as a few centimetres of dense bubbles take to turn white, never at once.
   // It is born where the roller turns, on the side that still rises. Behind the crest it only drains.
