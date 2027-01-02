@@ -2,51 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:10:29Z",
+ "beat": "2027-01-02T12:11:01Z",
  "free_gb": 195,
- "gpu_now": 8,
- "gpu_10min": 53,
+ "gpu_now": 15,
+ "gpu_10min": 51,
  "hold": null,
- "running": [
-  {
-   "id": "0102-sealight-t9",
-   "since": "2027-01-02T12:07:41Z",
-   "stage": "shaders",
-   "done": 28,
-   "total": 28,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
-   "id": "0102-camera-try8",
-   "up": 68,
-   "parts": 73
-  },
-  {
-   "id": "0102-closeout-gate",
-   "up": 0,
-   "parts": 14
-  },
-  {
-   "id": "0102-closeout-wavecheck3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-foam-torn2",
-   "up": 0,
-   "parts": 2
-  },
-  {
-   "id": "0102-crater-columns",
-   "up": 0,
-   "parts": 2
-  },
-  {
    "id": "0102-crater-back",
-   "up": 0,
+   "up": 9,
    "parts": 21
   },
   {
@@ -61,6 +26,11 @@
   },
   {
    "id": "0102-sealight-through-gate2",
+   "up": 0,
+   "parts": 6
+  },
+  {
+   "id": "0102-sealight-t9",
    "up": 0,
    "parts": 6
   }
