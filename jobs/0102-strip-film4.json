@@ -1,0 +1,57 @@
+{
+ "note": "Strip: 3 s at real speed without white, state 26872414: Zavial, Arrifana, Tonel from the side",
+ "defaults": {
+  "raw": "only",
+  "timeout": 900,
+  "size": "390x844",
+  "dpr": 1.5,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "name": "zavial-side",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&eye=side&white=0",
+   "clock": "2027-01-01T15:00",
+   "at": -1.2,
+   "film": {
+    "frames": 100,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/zavial-side.png"
+  },
+  {
+   "name": "arrifana-side",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side&white=0",
+   "clock": "2026-12-31T11:00",
+   "at": -1.2,
+   "film": {
+    "frames": 100,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/arrifana-side.png"
+  },
+  {
+   "name": "tonel-side",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "tonel?h=16&life=1&eye=side&white=0",
+   "clock": "2026-12-31T16:00",
+   "at": -1.2,
+   "film": {
+    "frames": 100,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/tonel-side.png"
+  }
+ ]
+}
