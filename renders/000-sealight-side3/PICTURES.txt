@@ -1,0 +1,2 @@
+22 pictures (22 MB) are on the machine that made them, in out/000-sealight-side3, and not on this branch: GitHub's size quota.
+`farm.py send 000-sealight-side3` there sends them up, as does "upload": true in a job file.
