@@ -1,18 +1,18 @@
 # Render farm
 
-Written 2027-01-02 15:34 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:35 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:34 | 173 GB | 67 %, 41 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:35 | 172 GB | 94 %, 45 % | working |
 
 ## Running (4)
 
 - **0102-smooth-proof1** 5 of 7, pictures, since 15:32, mac-metal-ae13
 - **0102-veil-gate5** 1 of 61, pictures, since 15:32, mac-metal-ae13
-- **0102-crater-eyes4** 17 of 25, pictures, since 15:32, mac-metal-ae13
-- **0102-crater-crumble2** 4 of 14, pictures, since 15:32, mac-metal-ae13
+- **0102-crater-eyes4** 19 of 25, pictures, since 15:32, mac-metal-ae13
+- **0102-crater-crumble2** 12 of 14, pictures, since 15:32, mac-metal-ae13
 
 ## Waiting (1), in order
 
@@ -20,7 +20,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0102-white-end2: 14 of 46 parts
+- 000-0102-white-end2: 29 of 46 parts
 - 0102-crater-pink1: 8 of 31 parts
 - 0102-shade-check2: 0 of 1 parts
 - 0102-smooth-move3: 0 of 82 parts

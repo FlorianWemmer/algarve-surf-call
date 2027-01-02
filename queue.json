@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T15:34:32Z",
- "disk_free_gb": 173,
+ "updated": "2027-01-02T15:35:06Z",
+ "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:34:32Z",
-   "free_gb": 173,
-   "gpu_now": 67,
-   "gpu_10min": 41,
+   "beat": "2027-01-02T15:35:06Z",
+   "free_gb": 172,
+   "gpu_now": 94,
+   "gpu_10min": 45,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "0102-crater-eyes4",
    "since": "2027-01-02T15:32:23Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 19,
    "total": 25,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-crater-crumble2",
    "since": "2027-01-02T15:32:55Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 12,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -71,7 +71,7 @@
  "uploading": [
   {
    "id": "000-0102-white-end2",
-   "up": 14,
+   "up": 29,
    "parts": 46,
    "worker": "mac-metal-ae13"
   },
