@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T19:58:52Z",
+ "beat": "2027-01-02T19:59:25Z",
  "free_gb": 167,
- "gpu_now": 70,
+ "gpu_now": 12,
  "gpu_10min": 26,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "0102-white-mouth20",
    "since": "2027-01-02T19:58:15Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 10,
    "total": 10,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-smooth-bar7",
    "since": "2027-01-02T19:58:29Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 2,
    "large": false,
    "exclusive": false
@@ -38,9 +38,9 @@
   {
    "id": "0102-lip-edge12",
    "since": "2027-01-02T19:58:45Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 24,
+   "total": 27,
    "large": false,
    "exclusive": false
   }

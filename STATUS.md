@@ -1,18 +1,18 @@
 # Render farm
 
-Written 2027-01-02 19:58 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 19:59 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:58 | 167 GB | 70 %, 26 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:59 | 167 GB | 12 %, 26 % | working |
 
 ## Running (4)
 
 - **0102-crater-check-eb55219c** 1 of 1, checks, since 19:55, mac-metal-ae13
-- **0102-white-mouth20** 0 of 10, pictures, since 19:58, mac-metal-ae13
-- **0102-smooth-bar7** 0 of 2, pictures, since 19:58, mac-metal-ae13
-- **0102-lip-edge12** 0 of 24, prepare, since 19:58, mac-metal-ae13
+- **0102-white-mouth20** 10 of 10, pictures, since 19:58, mac-metal-ae13
+- **0102-smooth-bar7** 2 of 2, pictures, since 19:58, mac-metal-ae13
+- **0102-lip-edge12** 0 of 27, pictures, since 19:58, mac-metal-ae13
 
 ## Waiting (1), in order
 
