@@ -2,36 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:33:25Z",
+ "beat": "2027-01-02T17:33:59Z",
  "free_gb": 153,
- "gpu_now": 31,
+ "gpu_now": 32,
  "gpu_10min": 30,
  "hold": null,
  "running": [
   {
-   "id": "0102-smooth-stay1",
-   "since": "2027-01-02T17:30:17Z",
-   "stage": "commit",
-   "done": 6,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-strip-holes14",
    "since": "2027-01-02T17:31:45Z",
    "stage": "pictures",
-   "done": 21,
+   "done": 24,
    "total": 24,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-74",
-   "since": "2027-01-02T17:32:19Z",
-   "stage": "shaders",
-   "done": 5,
-   "total": 5,
    "large": false,
    "exclusive": false
   },
@@ -39,7 +21,7 @@
    "id": "0102-white-heap3",
    "since": "2027-01-02T17:33:14Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 25,
    "large": false,
    "exclusive": false
@@ -47,22 +29,40 @@
   {
    "id": "0102-sealight-glow-check",
    "since": "2027-01-02T17:33:19Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 10,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-power-strips6",
+   "since": "2027-01-02T17:33:37Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-75",
+   "since": "2027-01-02T17:33:48Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 2,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-wedge-one-main3-fr",
-   "up": 75,
-   "parts": 82
+   "id": "000-0102-strip-74",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "0102-wedge-one-white3-fr",
-   "up": 0,
+   "up": 11,
    "parts": 82
   },
   {
@@ -559,6 +559,11 @@
    "id": "0102-veil-front10",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-smooth-stay1",
+   "up": 0,
+   "parts": 15
   },
   {
    "id": "0102-veil-front9",

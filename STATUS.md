@@ -5,15 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:33 | 153 GB | 31 %, 30 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:33 | 153 GB | 32 %, 30 % | working |
 
 ## Running (5)
 
-- **0102-smooth-stay1** 6 of 6, commit, since 17:30, mac-metal-ae13
-- **0102-strip-holes14** 21 of 24, pictures, since 17:31, mac-metal-ae13
-- **000-0102-strip-74** 5 of 5, shaders, since 17:32, mac-metal-ae13
-- **0102-white-heap3** 0 of 25, pictures, since 17:33, mac-metal-ae13
-- **0102-sealight-glow-check** 0 of 10, prepare, since 17:33, mac-metal-ae13
+- **0102-strip-holes14** 24 of 24, pictures, since 17:31, mac-metal-ae13
+- **0102-white-heap3** 2 of 25, pictures, since 17:33, mac-metal-ae13
+- **0102-sealight-glow-check** 0 of 10, pictures, since 17:33, mac-metal-ae13
+- **0102-power-strips6** 0 of 4, pictures, since 17:33, mac-metal-ae13
+- **000-0102-strip-75** 0 of 2, pictures, since 17:33, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -21,8 +21,8 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-wedge-one-main3-fr: 75 of 82 parts
-- 0102-wedge-one-white3-fr: 0 of 82 parts
+- 000-0102-strip-74: 0 of 1 parts
+- 0102-wedge-one-white3-fr: 11 of 82 parts
 - 0102-smooth-next2: 0 of 25 parts
 - 0102-veil-t10: 0 of 2 parts
 - 0102-veil-real8: 0 of 63 parts
@@ -122,6 +122,7 @@ Nothing.
 - 0102-veil-front8: 0 of 1 parts
 - 0102-power-strips5: 0 of 6 parts
 - 0102-veil-front10: 0 of 1 parts
+- 0102-smooth-stay1: 0 of 15 parts
 - 0102-veil-front9: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
@@ -129,6 +130,8 @@ Nothing.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-smooth-stay1 | 01-02 17:33 | 3 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 7.0 s; check: gpu/0102-smooth-stay ok | not yet |
+| 000-0102-strip-74 | 01-02 17:33 | 68 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 13.0 s | not yet |
 | 0102-veil-front9 | 01-02 17:33 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | not yet |
 | 0102-veil-front10 | 01-02 17:33 | 78 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | not yet |
 | 000-0102-strip-73 | 01-02 17:31 | 36 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 8.9 s | yes |
@@ -137,5 +140,3 @@ Nothing.
 | 0102-power-strips5 | 01-02 17:30 | 2 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | not yet |
 | 0102-veil-front8 | 01-02 17:30 | 23 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 5.0 s | not yet |
 | 000-sealight-glow5 | 01-02 17:30 | 77 s | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 3.4 s | yes |
-| 0102-white-whole1 | 01-02 17:30 | 4 min | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s | not yet |
-| 0102-veil-front7 | 01-02 17:30 | 39 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s | not yet |
