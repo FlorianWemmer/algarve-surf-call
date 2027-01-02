@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/foamlook-r2): e71495f7",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-foamlook-r2", "keep": true}
+ ]
+}
