@@ -7,5 +7,6 @@
  "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-eccca2c0 ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "a51a3fddce0ae8b87b5e3e181721dec434741cc2"
 }

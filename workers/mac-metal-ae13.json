@@ -2,35 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:26:49Z",
+ "beat": "2027-01-02T20:27:26Z",
  "free_gb": 165,
- "gpu_now": 4,
+ "gpu_now": 0,
  "gpu_10min": 14,
  "hold": null,
  "running": [
   {
-   "id": "0102-crater-check-eccca2c0",
-   "since": "2027-01-02T20:25:41Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-lip-edge18",
-   "since": "2027-01-02T20:25:56Z",
+   "id": "0102-power-wait8",
+   "since": "2027-01-02T20:27:11Z",
    "stage": "pictures",
-   "done": 22,
-   "total": 22,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-crest16",
-   "since": "2027-01-02T20:26:05Z",
-   "stage": "pictures",
-   "done": 2,
+   "done": 0,
    "total": 14,
    "large": false,
    "exclusive": false
