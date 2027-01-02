@@ -2375,6 +2375,17 @@ void main() {
     placeHere=placeAcross(row,weightAcross); placeSlope=placeAcross(row,slopeAcross);
     restHere=placeAcross(row+here,weightAcross); restSlope=placeAcross(row+here,slopeAcross);
     wave=sweptColumn(lane.x);
+    // Nobody sees into a tube that has shut, so what lies behind the lip's edge there, its lower side, the wall and the water below, lies at
+    // the edge. Or where the wave runs out into the sea the edge would come up out of the water again, and one would look in below it.
+    int edge=int(floor(${sweptTip}*float(here)));
+    float shut=smoothstep(1.55,2.,wave.age);
+    if(row>edge && shut>0.) {
+      vec4 tip=placeAcross(edge+1,weightAcross);
+      if(placeHere.y<tip.y) {
+        placeHere.xy=mix(placeHere.xy,tip.xy,shut);
+        placeSlope.xy=mix(placeSlope.xy,placeAcross(edge+1,slopeAcross).xy,shut);
+      }
+    }
     u=position.z;
     base=vec3(lane.x,0.,-crestHere.z+restHere.z);
     grid=vec2(lane.y*spacing.x,rowStep(-base.z,crestHere.z));
