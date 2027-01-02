@@ -1,0 +1,47 @@
+[20:46:25] 8 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-edgefilm21
+[20:46:26] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:46:26] start auto-translate-5323a65af389 (translate 5323a65af389)
+[20:46:26] start auto-translate-8a1adfbc0855 (translate 8a1adfbc0855)
+[20:46:27] auto-translate-5323a65af389: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:46:27] start side-h (render 5323a65af389)
+[20:46:27] start front-h (render 5323a65af389)
+[20:46:27] start tonel-h (render 5323a65af389)
+[20:46:28] auto-translate-8a1adfbc0855: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:46:28] start side-b (render 8a1adfbc0855)
+[20:46:28] start front-b (render 8a1adfbc0855)
+[20:46:41] not yet: side-h lacks a shader of the guess, taken again
+[20:46:41] start tonel-b (render 8a1adfbc0855)
+[20:46:42] not yet: side-b lacks a shader of the guess, taken again
+[20:46:42] not yet: tonel-h lacks a shader of the guess, taken again
+[20:46:42] not yet: front-h lacks a shader of the guess, taken again
+[20:46:42] auto-translate-5323a65af389: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:46:42] start front-h (render 5323a65af389)
+[20:46:42] start tonel-h (render 5323a65af389)
+[20:46:42] start side-h (render 5323a65af389)
+[20:46:43] not yet: front-b lacks a shader of the guess, taken again
+[20:46:43] auto-translate-8a1adfbc0855: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:46:43] start front-b (render 8a1adfbc0855)
+[20:46:53] taken tonel-b 11.8s, counts when the translation has its 44 programs
+[20:46:55] done auto-translate-8a1adfbc0855 28.7s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:46:55] done tonel-b 11.8s (2/8)
+[20:46:55] 8a1adfbc0855: 1 pictures of the guess count
+[20:46:55] done auto-translate-5323a65af389 28.9s (3/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:46:56] taken tonel-h 13.7s, counts when the translation has its 44 programs
+[20:46:56] done tonel-h 13.7s (4/8)
+[20:46:56] 5323a65af389: 1 pictures of the guess count
+[20:46:57] taken front-b 13.9s, counts when the translation has its 44 programs
+[20:46:57] done front-b 13.9s (5/8)
+[20:46:57] 8a1adfbc0855: 1 pictures of the guess count
+[20:46:58] start side-b (render 8a1adfbc0855)
+[20:47:00] taken front-h 17.2s, counts when the translation has its 44 programs
+[20:47:00] done front-h 17.2s (6/8)
+[20:47:00] 5323a65af389: 1 pictures of the guess count
+[20:47:00] taken side-h 17.4s, counts when the translation has its 44 programs
+[20:47:00] done side-h 17.4s (7/8)
+[20:47:00] 5323a65af389: 1 pictures of the guess count
+[20:47:11] done side-b 13.2s (8/8)
+[20:47:20] metrics.js: 6 pictures in 6.23 s: /Users/flo/surf-gpu-work/out/0102-lip-edgefilm21/metrics.json
+[20:47:25] sheet.js: sheets in 4.4 s
+[20:47:25] films: every tenth frame kept, 12 removed
+[20:47:27] lossless.js: 4 pictures (0 as differences) 6.3 -> 2.6 MB (40.4 %), pixels checked, in 0.8 s
+[20:47:27] 8 of 8 ok in 62 s: /Users/flo/surf-gpu-work/out/0102-lip-edgefilm21/results.json
