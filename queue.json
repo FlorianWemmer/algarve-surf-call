@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T18:11:42Z",
- "disk_free_gb": 155,
+ "updated": "2027-01-02T18:12:18Z",
+ "disk_free_gb": 154,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T18:11:42Z",
-   "free_gb": 155,
-   "gpu_now": 55,
-   "gpu_10min": 28,
+   "beat": "2027-01-02T18:12:18Z",
+   "free_gb": 154,
+   "gpu_now": 38,
+   "gpu_10min": 29,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-smooth-cells4",
    "since": "2027-01-02T18:10:39Z",
    "stage": "pictures",
-   "done": 11,
+   "done": 20,
    "total": 20,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-veil-map6",
    "since": "2027-01-02T18:11:13Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-veil-real14",
    "since": "2027-01-02T18:11:19Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-white-check7",
    "since": "2027-01-02T18:11:22Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 2,
    "large": false,
    "exclusive": false,
@@ -57,10 +57,43 @@
  ],
  "waiting": [
   {
+   "id": "000-0102-white-time6",
+   "kind": "pictures",
+   "total": 39,
+   "pictures": 36,
+   "large": false,
+   "exclusive": true,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-camera-under11",
+   "kind": "pictures",
+   "total": 46,
+   "pictures": 46,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-white-flick6",
    "kind": "pictures",
    "total": 7,
    "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-camera-under12",
+   "kind": "pictures",
+   "total": 46,
+   "pictures": 46,
    "large": false,
    "exclusive": false,
    "needs": [
