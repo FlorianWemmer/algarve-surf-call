@@ -1,0 +1,82 @@
+{
+ "note": "What makes the lower face nearly black",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t32"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t32",
+   "keep": true
+  },
+  {
+   "name": "arr-t160",
+   "route": "arrifana?h=11&life=1&eye=side&trial=160",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t160.png"
+  },
+  {
+   "name": "arr-t161",
+   "route": "arrifana?h=11&life=1&eye=side&trial=161",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t161.png"
+  },
+  {
+   "name": "arr-t162",
+   "route": "arrifana?h=11&life=1&eye=side&trial=162",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t162.png"
+  },
+  {
+   "name": "arr-t163",
+   "route": "arrifana?h=11&life=1&eye=side&trial=163",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t163.png"
+  },
+  {
+   "name": "ton-t0",
+   "route": "tonel?h=16&life=1&eye=front&trial=0",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/t0.png"
+  },
+  {
+   "name": "ton-t160",
+   "route": "tonel?h=16&life=1&eye=front&trial=160",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/t160.png"
+  },
+  {
+   "name": "ton-t161",
+   "route": "tonel?h=16&life=1&eye=front&trial=161",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/t161.png"
+  },
+  {
+   "name": "ton-t162",
+   "route": "tonel?h=16&life=1&eye=front&trial=162",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/t162.png"
+  },
+  {
+   "name": "ton-t163",
+   "route": "tonel?h=16&life=1&eye=front&trial=163",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "out": "ton/t163.png"
+  }
+ ]
+}
