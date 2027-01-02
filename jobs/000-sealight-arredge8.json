@@ -1,0 +1,94 @@
+{
+ "note": "The same edge with the new thickness of e579935b",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-n8",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "see",
+   "route": "arrifana?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "out": "arredge8/see.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "thin",
+   "route": "arrifana?h=16&life=1&eye=front&parts=1&trial=303",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "out": "arredge8/thin.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "part",
+   "route": "arrifana?h=16&life=1&eye=front&parts=1&trial=300",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "out": "arredge8/part.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "place",
+   "route": "arrifana?h=16&life=1&eye=front&parts=1&trial=301",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "out": "arredge8/place.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "see9",
+   "route": "arrifana?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "out": "arredge8/see9.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n8",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "name": "thin9",
+   "route": "arrifana?h=16&life=1&eye=front&parts=1&trial=303",
+   "clock": "2026-12-31T16:00",
+   "at": 0.9,
+   "out": "arredge8/thin9.png"
+  }
+ ]
+}
