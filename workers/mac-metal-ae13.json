@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:27:13Z",
- "free_gb": 155,
- "gpu_now": 7,
- "gpu_10min": 33,
+ "beat": "2027-01-02T17:27:49Z",
+ "free_gb": 154,
+ "gpu_now": 81,
+ "gpu_10min": 35,
  "hold": null,
  "running": [
   {
    "id": "0102-camera-dive8",
    "since": "2027-01-02T17:25:35Z",
-   "stage": "pictures",
-   "done": 31,
+   "stage": "commit",
+   "done": 32,
    "total": 32,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-smooth-jump1",
    "since": "2027-01-02T17:25:35Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -30,26 +30,8 @@
    "id": "0102-white-whole1",
    "since": "2027-01-02T17:25:35Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 11,
    "total": 20,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-sealight-glow",
-   "since": "2027-01-02T17:25:47Z",
-   "stage": "pictures",
-   "done": 14,
-   "total": 19,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-front5",
-   "since": "2027-01-02T17:26:17Z",
-   "stage": "pictures",
-   "done": 1,
-   "total": 5,
    "large": false,
    "exclusive": false
   },
@@ -57,26 +39,39 @@
    "id": "000-0102-white-sheets1",
    "since": "2027-01-02T17:26:21Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 6,
    "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-71",
+   "since": "2027-01-02T17:27:42Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-front6",
+   "since": "2027-01-02T17:27:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-crater-joint1",
-   "up": 37,
-   "parts": 47
-  },
-  {
-   "id": "0102-sealight-cut4",
+   "id": "000-sealight-glow",
    "up": 0,
    "parts": 2
   },
   {
    "id": "0102-smooth-where1",
-   "up": 0,
+   "up": 13,
    "parts": 39
   },
   {
@@ -578,6 +573,11 @@
    "id": "0102-closeout-rag",
    "up": 0,
    "parts": 20
+  },
+  {
+   "id": "0102-veil-front5",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",

@@ -5,27 +5,25 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:27 | 155 GB | 7 %, 33 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:27 | 154 GB | 81 %, 35 % | working |
 
 ## Running (6)
 
-- **0102-camera-dive8** 31 of 32, pictures, since 17:25, mac-metal-ae13
-- **0102-smooth-jump1** 0 of 5, pictures, since 17:25, mac-metal-ae13
-- **0102-white-whole1** 4 of 20, pictures, since 17:25, mac-metal-ae13
-- **000-sealight-glow** 14 of 19, pictures, since 17:25, mac-metal-ae13
-- **0102-veil-front5** 1 of 5, pictures, since 17:26, mac-metal-ae13
-- **000-0102-white-sheets1** 2 of 6, pictures, since 17:26, mac-metal-ae13
+- **0102-camera-dive8** 32 of 32, commit, since 17:25, mac-metal-ae13
+- **0102-smooth-jump1** 5 of 5, pictures, since 17:25, mac-metal-ae13
+- **0102-white-whole1** 11 of 20, pictures, since 17:25, mac-metal-ae13
+- **000-0102-white-sheets1** 6 of 6, pictures, since 17:26, mac-metal-ae13
+- **000-0102-strip-71** 0 of 4, pictures, since 17:27, mac-metal-ae13
+- **0102-veil-front6** 0 of 5, pictures, since 17:27, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (1), in order
 
-1. 000-0102-strip-71: 2 pictures
-2. 0102-power-strips5: 13 pictures
+1. 0102-power-strips5: 13 pictures
 
 ## Pictures going up
 
-- 0102-crater-joint1: 37 of 47 parts
-- 0102-sealight-cut4: 0 of 2 parts
-- 0102-smooth-where1: 0 of 39 parts
+- 000-sealight-glow: 0 of 2 parts
+- 0102-smooth-where1: 13 of 39 parts
 - 0102-one-white-check3: 0 of 1 parts
 - 0102-sealight-face-gate2: 0 of 7 parts
 - 0102-sealight-blink2: 0 of 7 parts
@@ -126,12 +124,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-power-strips4: 0 of 6 parts
 - 0102-veil-front4: 0 of 1 parts
 - 0102-closeout-rag: 0 of 20 parts
+- 0102-veil-front5: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-sealight-glow | 01-02 17:27 | 2 min | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | not yet |
+| 0102-veil-front5 | 01-02 17:27 | 78 s | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-closeout-rag | 01-02 17:25 | 79 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | not yet |
 | 000-0102-strip-70 | 01-02 17:25 | 76 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | yes |
 | 0102-veil-front4 | 01-02 17:25 | 70 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 6.6 s | not yet |
@@ -140,5 +141,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-white-five1 | 01-02 17:23 | 2 min | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | not yet |
 | 000-0102-strip-69 | 01-02 17:23 | 85 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | yes |
 | 0102-veil-front3 | 01-02 17:23 | 87 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s | not yet |
-| 0102-camera-dive7 | 01-02 17:22 | 77 s | 38/38 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s | not yet |
-| 0102-crater-next5 | 01-02 17:22 | 4 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 17.6 s; check: gpu/0102-one-body-next5 ok | not yet |
