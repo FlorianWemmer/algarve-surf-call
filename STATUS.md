@@ -5,20 +5,24 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:25 | 179 GB | 0 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:25 | 178 GB | 61 %, 39 % | working |
 
-## Running (2)
+## Running (4)
 
-- **0102-veil-real** 5 of 5, commit, since 15:23, mac-metal-ae13
-- **0102-striplip-18** 0 of 7, claim, since 15:25, mac-metal-ae13
+- **0102-striplip-18** 8 of 8, pictures, since 15:25, mac-metal-ae13
+- **0102-sealight-face-gate** 29 of 61, pictures, since 15:25, mac-metal-ae13
+- **0102-sealight-face1** 0 of 5, pictures, since 15:25, mac-metal-ae13
+- **0102-veil-check4** checks, since 15:25, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (3), in order
 
-Nothing.
+1. 0102-crater-eyes2: 24 pictures
+2. 0102-smooth-rows1: 9 pictures
+3. 0102-veil-t8: 8 pictures
 
 ## Pictures going up
 
-- 000-0102-white-order2: 45 of 95 parts
+- 000-0102-white-order2: 60 of 95 parts
 - 0102-crater-body7: 5 of 32 parts
 - 0102-sealight-lichen1: 0 of 1 parts
 - 0102-one-white14: 0 of 21 parts
@@ -90,12 +94,14 @@ Nothing.
 - 0102-sealight-lichen-final: 0 of 1 parts
 - 0102-veil-gate3: 0 of 7 parts
 - 0102-crater-eyes3: 0 of 5 parts
+- 0102-veil-real: 0 of 57 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-real | 01-02 15:25 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 20.5 s | not yet |
 | 0102-crater-eyes3 | 01-02 15:24 | 54 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 23.2 s | not yet |
 | 0102-veil-gate3 | 01-02 15:24 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.5 s | not yet |
 | 0102-wedge-one-white2 | 01-02 15:24 | 5 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 12.3 s | not yet |
@@ -105,4 +111,3 @@ Nothing.
 | 0102-striplip-17 | 01-02 15:23 | 76 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | not yet |
 | 0102-power-bed | 01-02 15:23 | 52 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s | not yet |
 | 0102-crater-eyes1 | 01-02 15:22 | 56 s | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-smooth-band2 | 01-02 15:22 | 2 min | run.js rc=1 (results.json written; see logs/) | not yet |
