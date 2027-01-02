@@ -1,24 +1,24 @@
 # Render farm
 
-Written 2027-01-02 17:40 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:41 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:40 | 144 GB | 12 %, 33 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:41 | 143 GB | 19 %, 33 % | working |
 
-## Running (6)
+## Running (5)
 
 - **0102-white-heap4** 25 of 25, commit, since 17:37, mac-metal-ae13
-- **0102-closeout-lobes** 9 of 9, commit, since 17:39, mac-metal-ae13
 - **0102-smooth-stay4** checks, since 17:39, mac-metal-ae13
 - **0102-veil-check12** 1 of 1, checks, since 17:39, mac-metal-ae13
-- **0102-lip-streaks1** 0 of 19, pictures, since 17:40, mac-metal-ae13
-- **000-0102-strip-77** 0 of 6, pictures, since 17:40, mac-metal-ae13
+- **0102-lip-streaks1** 9 of 19, pictures, since 17:40, mac-metal-ae13
+- **000-0102-strip-77** 2 of 6, pictures, since 17:40, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (2), in order
 
-1. 0102-veil-gate12: 66 pictures LARGE
+1. 0102-crater-next5b: 5 pictures
+2. 0102-veil-gate12: 66 pictures LARGE
 
 ## Pictures going up
 
@@ -127,12 +127,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-sealight-glow-check: 0 of 1 parts
 - 0102-power-strips7: 0 of 1 parts
 - 0102-camera-under2: 0 of 15 parts
+- 0102-closeout-lobes: 0 of 17 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-closeout-lobes | 01-02 17:41 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 14.5 s | not yet |
 | 0102-camera-under2 | 01-02 17:40 | 2 min | 47/47 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | not yet |
 | 0102-power-strips7 | 01-02 17:39 | 3 min | check: gpu/0102-power-strips ok | not yet |
 | 0102-sealight-glow-check | 01-02 17:39 | 5 min | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 7.0 s; check: gpu/0102-sealight-glow ok | not yet |
@@ -142,4 +144,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-camera-under1 | 01-02 17:37 | 103 s | 31/31 ok, JOBS 5, adapter apple/metal-3, render mean 7.4 s | not yet |
 | 0102-veil-front11 | 01-02 17:35 | 32 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | not yet |
 | 000-0102-strip-75 | 01-02 17:35 | 109 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 9.9 s | yes |
-| 0102-smooth-stay2 | 01-02 17:35 | 91 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.6 s | not yet |

@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:40:38Z",
- "free_gb": 144,
- "gpu_now": 12,
+ "beat": "2027-01-02T17:41:14Z",
+ "free_gb": 143,
+ "gpu_now": 19,
  "gpu_10min": 33,
  "hold": null,
  "running": [
@@ -14,15 +14,6 @@
    "stage": "commit",
    "done": 25,
    "total": 25,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-lobes",
-   "since": "2027-01-02T17:39:03Z",
-   "stage": "commit",
-   "done": 9,
-   "total": 9,
    "large": false,
    "exclusive": false
   },
@@ -48,7 +39,7 @@
    "id": "0102-lip-streaks1",
    "since": "2027-01-02T17:40:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -57,7 +48,7 @@
    "id": "000-0102-strip-77",
    "since": "2027-01-02T17:40:17Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -588,6 +579,11 @@
    "id": "0102-camera-under2",
    "up": 0,
    "parts": 15
+  },
+  {
+   "id": "0102-closeout-lobes",
+   "up": 0,
+   "parts": 17
   },
   {
    "id": "c2-check",
