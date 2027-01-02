@@ -2,52 +2,25 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:30:44Z",
+ "beat": "2027-01-02T18:31:18Z",
  "free_gb": 153,
- "gpu_now": 90,
- "gpu_10min": 57,
+ "gpu_now": 58,
+ "gpu_10min": 60,
  "hold": null,
  "running": [
-  {
-   "id": "000-0102-strip-96",
-   "since": "2027-01-02T18:27:29Z",
-   "stage": "shaders",
-   "done": 6,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-flick6",
-   "since": "2027-01-02T18:27:29Z",
-   "stage": "commit",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-under11",
    "since": "2027-01-02T18:27:29Z",
    "stage": "pictures",
-   "done": 31,
+   "done": 47,
    "total": 47,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-top1",
-   "since": "2027-01-02T18:27:39Z",
-   "stage": "shaders",
-   "done": 5,
-   "total": 5,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-closeout-pair",
    "since": "2027-01-02T18:27:41Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 6,
    "total": 6,
    "large": false,
@@ -65,9 +38,27 @@
   {
    "id": "0102-crater-preview",
    "since": "2027-01-02T18:30:44Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 10,
+   "total": 12,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-edge1",
+   "since": "2027-01-02T18:30:50Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 15,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-98",
+   "since": "2027-01-02T18:30:57Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
@@ -82,6 +73,11 @@
    "id": "000-0102-strip-95",
    "up": 0,
    "parts": 6
+  },
+  {
+   "id": "000-0102-strip-96",
+   "up": 0,
+   "parts": 2
   },
   {
    "id": "0102-strip-holes13",
@@ -567,6 +563,16 @@
    "id": "0102-smooth-cells4",
    "up": 0,
    "parts": 30
+  },
+  {
+   "id": "0102-white-flick6",
+   "up": 0,
+   "parts": 22
+  },
+  {
+   "id": "0102-veil-top1",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",

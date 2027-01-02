@@ -1,35 +1,34 @@
 # Render farm
 
-Written 2027-01-02 18:30 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 18:31 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:30 | 153 GB | 90 %, 57 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:31 | 153 GB | 58 %, 60 % | working |
 
-## Running (7)
+## Running (6)
 
-- **000-0102-strip-96** 6 of 6, shaders, since 18:27, mac-metal-ae13
-- **0102-white-flick6** 7 of 7, commit, since 18:27, mac-metal-ae13
-- **0102-camera-under11** 31 of 47, pictures, since 18:27, mac-metal-ae13
-- **0102-veil-top1** 5 of 5, shaders, since 18:27, mac-metal-ae13
-- **0102-closeout-pair** 6 of 6, pictures, since 18:27, mac-metal-ae13
+- **0102-camera-under11** 47 of 47, pictures, since 18:27, mac-metal-ae13
+- **0102-closeout-pair** 6 of 6, commit, since 18:27, mac-metal-ae13
 - **0102-smooth-cells5** checks, since 18:30, mac-metal-ae13
-- **0102-crater-preview** 0 of 10, prepare, since 18:30, mac-metal-ae13
+- **0102-crater-preview** 0 of 12, pictures, since 18:30, mac-metal-ae13
+- **0102-lip-edge1** 0 of 15, pictures, since 18:30, mac-metal-ae13
+- **000-0102-strip-98** 0 of 5, pictures, since 18:30, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (5), in order
 
-1. 0102-lip-edge1: 12 pictures
-2. 0102-strip-99: 6 pictures
-3. 0102-camera-under12: 46 pictures
-4. 0102-white-rim1: 14 pictures
+1. 0102-white-rim1: 14 pictures
+2. 0102-veil-map7: 6 pictures
+3. 0102-strip-99: 6 pictures
+4. 0102-camera-under12: 46 pictures
 5. 0102-crater-pair: 14 pictures
-6. 0102-veil-map7: 6 pictures
 
 ## Pictures going up
 
 - 000-0102-white-time6: 0 of 10 parts
 - 000-0102-strip-95: 0 of 6 parts
+- 000-0102-strip-96: 0 of 2 parts
 - 0102-strip-holes13: 0 of 33 parts
 - 0102-camera-dive4: 0 of 1 parts
 - 0102-camera-dive5: 0 of 12 parts
@@ -127,6 +126,8 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-veil-map6: 0 of 1 parts
 - 0102-white-check7: 0 of 1 parts
 - 0102-smooth-cells4: 0 of 30 parts
+- 0102-white-flick6: 0 of 22 parts
+- 0102-veil-top1: 0 of 1 parts
 - c2-check: 0 of 1 parts
 - mac-metal-ae13 cannot send: git push: fatal: '/var/empty/uploads-held-size-quota' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the r
 
@@ -134,6 +135,9 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-strip-96 | 01-02 18:30 | 3 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 15.3 s | not yet |
+| 0102-veil-top1 | 01-02 18:30 | 3 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 11.8 s | not yet |
+| 0102-white-flick6 | 01-02 18:30 | 3 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 21.5 s | not yet |
 | 000-0102-strip-95 | 01-02 18:28 | 89 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 14.4 s | not yet |
 | 000-0102-white-time6 | 01-02 18:27 | 13 min | 39/39 ok, JOBS 5, adapter apple/metal-3, render mean 22.3 s | not yet |
 | 0102-smooth-cells4 | 01-02 18:13 | 2 min | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s; check: gpu/0102-smooth-cells NOT ok | not yet |
@@ -141,6 +145,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-veil-real14 | 01-02 18:12 | 93 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 19.9 s | not yet |
 | 0102-veil-map6 | 01-02 18:12 | 78 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
 | 000-0102-strip-93 | 01-02 18:11 | 52 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.4 s | yes |
-| 0102-strip-holes15 | 01-02 18:11 | 110 s | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 6.3 s | not yet |
-| 0102-white-heap10 | 01-02 18:10 | 117 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | not yet |
-| 000-0102-strip-91 | 01-02 18:10 | 62 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.0 s | yes |
