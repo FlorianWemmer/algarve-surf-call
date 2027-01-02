@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:28:04Z",
- "beat": "2027-01-02T11:31:32Z",
+ "beat": "2027-01-02T11:32:05Z",
  "free_gb": 196,
- "gpu_now": 72,
- "gpu_10min": 58,
+ "gpu_now": 42,
+ "gpu_10min": 57,
  "hold": null,
  "running": [
-  {
-   "id": "0102-wedge-check-onset",
-   "since": "2027-01-02T11:28:06Z",
-   "stage": "commit",
-   "done": 64,
-   "total": 64,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-try4",
    "since": "2027-01-02T11:30:02Z",
    "stage": "pictures",
-   "done": 25,
+   "done": 26,
    "total": 26,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-foam-edge2",
    "since": "2027-01-02T11:30:02Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 31,
    "total": 31,
    "large": false,
    "exclusive": false
@@ -39,12 +30,27 @@
    "id": "0102-crater-switch",
    "since": "2027-01-02T11:30:09Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 11,
    "total": 11,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-through-gate",
+   "since": "2027-01-02T11:31:36Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 61,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-wedge-check-onset",
+   "up": 0,
+   "parts": 44
+  }
+ ],
  "upload_trouble": null
 }
