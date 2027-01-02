@@ -1,0 +1,180 @@
+{
+ "note": "Edge, weld and white inside the tube together, and which way the heap faces",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "a1de490ebde5a082cc14e6ffd7b07e839c9230af",
+   "keep": true,
+   "name": "translate-all3"
+  },
+  {
+   "type": "translate",
+   "build": "c3840405ed281ee2a3f4fb3fb9cf175982559bb7",
+   "keep": true,
+   "name": "translate-sides"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "a1de490ebde5a082cc14e6ffd7b07e839c9230af",
+   "name": "all3-zside",
+   "out": "all3/zside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "film": {
+    "frames": 24,
+    "step": 40,
+    "keep": true
+   },
+   "build": "a1de490ebde5a082cc14e6ffd7b07e839c9230af",
+   "name": "all3-lobe",
+   "out": "all3/lobe.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "a1de490ebde5a082cc14e6ffd7b07e839c9230af",
+   "name": "all3-afront",
+   "out": "all3/afront.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "build": "a1de490ebde5a082cc14e6ffd7b07e839c9230af",
+   "name": "all3-tside",
+   "out": "all3/tside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "all3-amado-front",
+   "build": "a1de490ebde5a082cc14e6ffd7b07e839c9230af",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "all3/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "sides-amado-front",
+   "build": "c3840405ed281ee2a3f4fb3fb9cf175982559bb7",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "sides/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "all3-arrifana-beach",
+   "build": "a1de490ebde5a082cc14e6ffd7b07e839c9230af",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "all3/arrifana-beach.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "name": "all3-arr191",
+   "build": "a1de490ebde5a082cc14e6ffd7b07e839c9230af",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "hide": "riders,people",
+   "film": {
+    "frames": 16,
+    "step": 80,
+    "keep": true
+   },
+   "out": "all3/arr191.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "all3-zavial-side",
+   "build": "a1de490ebde5a082cc14e6ffd7b07e839c9230af",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 60,
+    "keep": true
+   },
+   "out": "all3/zavial-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "all3-tonel-side",
+   "build": "a1de490ebde5a082cc14e6ffd7b07e839c9230af",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "out": "all3/tonel-side.png"
+  }
+ ]
+}
