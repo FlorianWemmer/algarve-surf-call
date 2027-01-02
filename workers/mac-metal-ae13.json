@@ -2,27 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T11:54:03Z",
+ "beat": "2027-01-02T11:54:39Z",
  "free_gb": 197,
- "gpu_now": 71,
- "gpu_10min": 52,
+ "gpu_now": 89,
+ "gpu_10min": 53,
  "hold": null,
  "running": [
   {
    "id": "0102-crater-face",
    "since": "2027-01-02T11:51:33Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 8,
    "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-camera-gate2",
-   "since": "2027-01-02T11:52:03Z",
-   "stage": "pictures",
-   "done": 28,
-   "total": 28,
    "large": false,
    "exclusive": false
   },
@@ -30,7 +21,7 @@
    "id": "0102-camera-try7",
    "since": "2027-01-02T11:52:03Z",
    "stage": "pictures",
-   "done": 13,
+   "done": 23,
    "total": 24,
    "large": false,
    "exclusive": false
@@ -39,16 +30,25 @@
    "id": "0102-sealight-try6",
    "since": "2027-01-02T11:52:47Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 13,
    "total": 18,
    "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-judge-face",
+   "since": "2027-01-02T11:54:26Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 102,
+   "large": true,
    "exclusive": false
   }
  ],
  "uploading": [
   {
    "id": "0102-closeout-before-biggest",
-   "up": 11,
+   "up": 27,
    "parts": 31
   },
   {
@@ -70,6 +70,11 @@
    "id": "0102-lip-slab6",
    "up": 0,
    "parts": 12
+  },
+  {
+   "id": "0102-camera-gate2",
+   "up": 0,
+   "parts": 7
   }
  ],
  "upload_trouble": null
