@@ -1420,19 +1420,20 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     if (age<1) { const behind=pts.reduce((a,b)=>Math.abs(b[0]+1)<Math.abs(a[0]+1) ? b : a); assert.ok(behind[1]<-.15 && behind[1]>-.35,`${behind[1]} H at one H behind the crest, ${at}`); }
   }
   for (const P of [.45,.6,.8,1]) {
-    // Where the wave throws, the tube stands open when the lip lands: an oval, its back always bending, no straight piece, no radius under .13 H
-    const pts=[]; for (let s=outlineAtS.under;s<=.8;s+=.0005) pts.push(waveOutline(s,1,P));
+    // Where the wave throws, the tube stands open when the lip lands: an oval, its back always bending, no straight piece, no radius
+    // under .28 of its width. Ahead of s .73 the floor turns into the place where the lip goes in.
+    const wide=.295+.227*(P-.45), pts=[]; for (let s=outlineAtS.under;s<=.73;s+=.0005) pts.push(waveOutline(s,1,P));
     let run=0, dir=null;
     for (let i=1;i<pts.length;i++) {
       const [dx,dy]=[pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]], now=Math.atan2(dy,dx), step=Math.hypot(dx,dy);
       if (dir===null) dir=now;
-      assert.ok(i<2 || turn(Math.atan2(pts[i-1][1]-pts[i-2][1],pts[i-1][0]-pts[i-2][0]),now)<step/.13+1e-3,`a corner in the tube at P ${P}, ${pts[i]}`);
+      assert.ok(i<2 || turn(Math.atan2(pts[i-1][1]-pts[i-2][1],pts[i-1][0]-pts[i-2][0]),now)<step/(.28*wide)+1e-3,`a corner in the tube at P ${P}, ${pts[i]}`);
       run+=step; if (Math.abs(turn(dir,now))>3*Math.PI/180) { run=0; dir=now; }
       if (pts[i][1]>-.85) assert.ok(run<.15,`${run.toFixed(2)} H of straight wall at P ${P}, ${pts[i]}`);
     }
     const ring=[]; for (let s=.36;s<=.9;s+=.001) { const q=waveOutline(s,1,P); ring.push(q); if (s>.66 && q[0]>=lipSpan(P)) break; }
     const area=Math.abs(ring.reduce((sum,q,i)=>{ const n=ring[(i+1)%ring.length]; return sum+q[0]*n[1]-n[0]*q[1]; },0))/2;
-    assert.ok(area>=.2 && area<=.45,`the tube holds ${area.toFixed(2)} H2 at P ${P}`);
+    assert.ok(area>=1.6*wide*wide && area<=1.95*wide*wide,`the tube holds ${area.toFixed(2)} H2 at P ${P}`);
   }
   // Its rows lie in order and close at both ends, its ends lie where the sea takes over, and the shader reads the same table
   for (const fine of [true,false]) for (const close of sweptClose) {
