@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:19:41Z",
+ "beat": "2027-01-02T15:20:22Z",
  "free_gb": 182,
- "gpu_now": 73,
+ "gpu_now": 44,
  "gpu_10min": 34,
  "hold": null,
  "running": [
   {
-   "id": "000-0102-strip-30",
-   "since": "2027-01-02T15:19:06Z",
-   "stage": "shaders",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0102-white-gate6",
    "since": "2027-01-02T15:19:06Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 37,
    "total": 37,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "000-0102-white-order2",
    "since": "2027-01-02T15:19:06Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 5,
    "total": 35,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-wedge-one-white2",
    "since": "2027-01-02T15:19:06Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -56,8 +47,13 @@
  ],
  "uploading": [
   {
+   "id": "000-0102-strip-30",
+   "up": 0,
+   "parts": 1
+  },
+  {
    "id": "0102-shade-wide1",
-   "up": 21,
+   "up": 32,
    "parts": 37
   },
   {
