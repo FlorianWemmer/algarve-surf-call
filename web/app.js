@@ -422,6 +422,7 @@ function hold(change, find) {
 }
 function route() {
   const [path, query] = location.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(query);
+  S.trial = +(q.get('trial') ?? 0);
   const d = D.days.findIndex(x => x.d === q.get('d'));
   const from = S.view, left = S.spot, been = history.state?.n, back = been != null && been !== step;
   if (been == null) history.replaceState({n: Math.random(), from: from ? shown : null}, '');

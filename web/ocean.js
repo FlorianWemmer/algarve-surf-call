@@ -2251,10 +2251,10 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},opening:{value:1},vivid:{value:1.2},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut,light;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward;uniform float share,grade,vivid,keep,seed,facing,flare;varying vec2 at;float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut,light;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion,opening;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward;uniform float share,grade,vivid,keep,seed,facing,flare;varying vec2 at;float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}'+fragmentShader});
   // Glare: what exceeds .94 of white. Alpha holds the log of the brightness, for the meter.
   const bright=pass(`
     vec4 tap(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return vec4(max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b))),log(max(luma(c),.001)));}
@@ -2333,7 +2333,7 @@ function finish(T,renderer,fine) {
       c+=.55*textureLod(glare,at,1.5).rgb+.5*textureLod(glare,at,3.2).rgb+.4*textureLod(glare,at,4.8).rgb;
       c*=balance;
       // The sea should reach .40, by a gain of 1.8 at most. Highlights are spared.
-      float opened=mix(1.,clamp(.40/exp(texture2D(light,vec2(.5)).r),1.,1.8),grade);
+      float opened=mix(1.,clamp(.40/exp(texture2D(light,vec2(.5)).r),1.,1.8),grade*opening);
       c*=pow(opened,1.-smoothstep(-1.4,.4,log(max(luma(c),1e-4))));
       float peak=max(c.r,max(c.g,c.b));
       if(peak>.70){
@@ -2451,6 +2451,7 @@ function finish(T,renderer,fine) {
     end(grade,low,keep,cloud,view,tint,direct=0,calm=0,adapt=0,take=null) {
       renderer.finer=[1,1];
       develop.uniforms.grade.value=grade;
+      develop.uniforms.opening.value=S.trial>=202 ? 0 : 1;
       const balance=develop.uniforms.balance.value.set(1,1,1);
       if (tint) {
         const light=[0,1,2].map(i=>.45*tint[6].getComponent(i)+.6*direct*tint[5].getComponent(i));
@@ -3136,6 +3137,7 @@ float focusing(vec2 src,vec3 sun,float height){
 #endif
 uniform vec4 bedFrame;
 uniform float lateral;
+uniform float trial;
 uniform float tide;
 float wallHides(float below,float away){
   away+=.5;
@@ -3405,6 +3407,9 @@ void main(){
 #endif
   // Water takes red first: sand shows in the shallows, then pale green, then the deep colour. Nothing else tints it.
   vec3 transmission=exp(-vec3(.82,.37,.46)*path);
+#ifndef JET
+  if(trial==200. || trial==203.) transmission=vec3(0.);
+#endif
   body=mix(body,bottomLight,transmission);
 #ifndef JET
   // Light in the water of a face: from the share of sky it sees and from the lit water before it. Seen more level than
@@ -3586,6 +3591,9 @@ void main(){
   float walled=(1.-smoothstep(-wallBlur,wallBlur,(wallRay.y*toWall-belowCrest)/max(.5,toWall)))
     *smoothstep(.12,.55,H)*smoothstep(.15,.8,belowCrest);
   bounce=mix(bounce,inner,walled);
+#endif
+#ifndef JET
+  if(trial==201. || trial==203.) fresnel=0.;
 #endif
   vec3 c=waterSeen(inner,bounce,fresnel);
 #ifndef JET
@@ -8788,7 +8796,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const localTint=hourLight(T,40,true,1);
   const mapTint=hourLight(T,40,true,1);
   const edgeProfile=profileTexture(1);
-  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},heapTile:{value:tiles.heap},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rockMap()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {trial:{value:S.trial ?? 0},...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},heapTile:{value:tiles.heap},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rockMap()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
                     excursion:{value:0},alongshore:{value:0}};
   uniforms.lateral={value:0};
