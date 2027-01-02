@@ -1,0 +1,32 @@
+{
+ "note": "Veil: d and e at Amado, 4.3 s on",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 14,
+   "step": 40,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "d-amado",
+   "build": "origin/gpu/0102-veil-calm-d",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "out": "d/amado.png"
+  },
+  {
+   "name": "e-amado",
+   "build": "origin/gpu/0102-veil-calm-e",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 4.3,
+   "out": "e/amado.png"
+  }
+ ]
+}
