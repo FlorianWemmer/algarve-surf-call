@@ -1,0 +1,147 @@
+{
+ "note": "Strip: what the green strip at Bordeira's opening is made of",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t",
+   "build": "origin/gpu/0102-one-strip-layers",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-layers",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   },
+   "name": "page",
+   "route": "bordeira",
+   "hide": "riders,people",
+   "out": "film/page.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-layers",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   },
+   "name": "under",
+   "route": "bordeira?h=11&show=2",
+   "hide": "riders,people,spray",
+   "out": "film/under.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-layers",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   },
+   "name": "age",
+   "route": "bordeira?h=11&show=3",
+   "hide": "riders,people,spray",
+   "out": "film/age.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-layers",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   },
+   "name": "cols",
+   "route": "bordeira?h=11&show=5",
+   "hide": "riders,people,spray",
+   "out": "film/cols.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-layers",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   },
+   "name": "share",
+   "route": "bordeira?h=11&show=6",
+   "hide": "riders,people,spray",
+   "out": "film/share.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-layers",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   },
+   "name": "metres",
+   "route": "bordeira?h=11&show=9",
+   "hide": "riders,people,spray",
+   "out": "film/metres.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-layers",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   },
+   "name": "sayhigh",
+   "route": "bordeira?h=11&say=1&side=high",
+   "hide": "riders,people",
+   "out": "film/sayhigh.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-layers",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   },
+   "name": "saylow",
+   "route": "bordeira?h=11&say=1&side=low",
+   "hide": "riders,people",
+   "out": "film/saylow.png"
+  }
+ ]
+}
