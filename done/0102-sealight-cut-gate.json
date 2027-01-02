@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T15:58:05Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 215,
+ "ok": 61,
+ "total": 61,
+ "result": "61/61 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s; check: gpu/0102-sealight-cut ok",
+ "failed": null,
+ "parts": 7,
+ "uploaded": false
+}
