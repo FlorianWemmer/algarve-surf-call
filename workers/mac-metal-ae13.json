@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:33:08Z",
- "free_gb": 151,
- "gpu_now": 43,
- "gpu_10min": 54,
+ "beat": "2027-01-02T18:33:44Z",
+ "free_gb": 150,
+ "gpu_now": 0,
+ "gpu_10min": 53,
  "hold": "PAUSE: update of farm.py, about two minutes",
  "running": [
-  {
-   "id": "0102-camera-under11",
-   "since": "2027-01-02T18:27:29Z",
-   "stage": "shaders",
-   "done": 47,
-   "total": 47,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-smooth-cells5",
    "since": "2027-01-02T18:30:37Z",
@@ -29,36 +20,9 @@
   {
    "id": "0102-crater-preview",
    "since": "2027-01-02T18:30:44Z",
-   "stage": "pictures",
-   "done": 11,
+   "stage": "checks",
+   "done": 12,
    "total": 12,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-lip-edge1",
-   "since": "2027-01-02T18:30:50Z",
-   "stage": "pictures",
-   "done": 9,
-   "total": 15,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-98",
-   "since": "2027-01-02T18:30:57Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-100",
-   "since": "2027-01-02T18:32:01Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 4,
    "large": false,
    "exclusive": false
   }
@@ -76,6 +40,16 @@
   },
   {
    "id": "000-0102-strip-96",
+   "up": 0,
+   "parts": 2
+  },
+  {
+   "id": "000-0102-strip-98",
+   "up": 0,
+   "parts": 3
+  },
+  {
+   "id": "000-0102-strip-100",
    "up": 0,
    "parts": 2
   },
@@ -578,6 +552,16 @@
    "id": "0102-closeout-pair",
    "up": 0,
    "parts": 18
+  },
+  {
+   "id": "0102-camera-under11",
+   "up": 0,
+   "parts": 27
+  },
+  {
+   "id": "0102-lip-edge1",
+   "up": 0,
+   "parts": 2
   },
   {
    "id": "c2-check",
