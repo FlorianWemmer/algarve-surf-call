@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:55:50Z",
+ "beat": "2027-01-02T17:56:26Z",
  "free_gb": 157,
- "gpu_now": 59,
- "gpu_10min": 50,
+ "gpu_now": 46,
+ "gpu_10min": 51,
  "hold": null,
  "running": [
-  {
-   "id": "0102-crater-next6",
-   "since": "2027-01-02T17:47:59Z",
-   "stage": "commit",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-under8",
    "since": "2027-01-02T17:52:19Z",
@@ -30,7 +21,7 @@
    "id": "0102-white-heap7",
    "since": "2027-01-02T17:54:39Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 22,
    "total": 22,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "000-0102-strip-85",
    "since": "2027-01-02T17:55:16Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -50,6 +41,15 @@
    "stage": "pictures",
    "done": 0,
    "total": 1,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-outer1",
+   "since": "2027-01-02T17:55:57Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false
   }
@@ -564,6 +564,11 @@
    "id": "0102-camera-under7",
    "up": 0,
    "parts": 27
+  },
+  {
+   "id": "0102-crater-next6",
+   "up": 0,
+   "parts": 26
   },
   {
    "id": "0102-closeout-uneven-check",
