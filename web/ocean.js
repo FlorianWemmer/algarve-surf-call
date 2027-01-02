@@ -952,10 +952,10 @@ const lipCarry=lipRun+12*peelSlope;
 //   wave number | sea ahead, chop on the crest, stretch of an oblique crest, drawn | age, height and weight of the throw, slope.
 //   sweptPlaces, lower half: y, z, label behind, label ahead. Upper half: the same per s.
 const sweptRows=(fine=true)=>fine ? 120 : 76, sweptTip=.4;
-// Rows per piece of the curve, from the end at the sea (q 0) to the lip's edge (q 1): close together at the sea, where they have to
-// follow its chop as its own rows do. s of the piece = a q + (1 - a) q q, for the back and the front.
-const sweptClose=[.45,.7];
-const sweptAt=(q,a)=>q*(a+(1-a)*q);
+// Rows per piece of the curve, from the end at the sea (q 0) to the lip's edge (q 1), for the back and the front: how close they stand at
+// both ends. At the sea they have to follow its chop as its own rows do, at the edge the round where the lip runs into the water.
+const sweptClose=[[.45,.5],[.7,.6]];
+const sweptAt=(q,[a,b])=>q*(a+q*(3-2*a-b+q*(a+b-2)));
 const lipForm=`
 float lipSpanOf(float P){ return ${lipThrow.span[0].toFixed(3)}+${lipThrow.span[1].toFixed(3)}*P; }
 float lipDropOf(float P){ return ${lipThrow.drop[0].toFixed(3)}+${lipThrow.drop[1].toFixed(3)}*P; }
@@ -968,12 +968,15 @@ float columnX(float c,float count){ float v=2.*c/(count-1.)-1.; return ${lipHalf
 float columnOf(float x,float count){ float v=clamp(x/${lipHalf.toFixed(1)},-1.,1.), r=sqrt(v*v+.037037); return .5*(1.+pow(r+v,.3333333)-pow(r-v,.3333333))*(count-1.); }
 float outlineTip(){ return texelFetch(outlineNet,ivec2(1,0),0).z; }
 // Rows above and below the lip's edge, which has two: each side of the sheet has its own water.
+float sweptPart(float q,vec2 near){ return q*(near.x+q*(3.-2.*near.x-near.y+q*(near.x+near.y-2.))); }
 float sweptS(float row,float rows,float tip){
   float t=floor(${sweptTip}*rows), q=row<=t ? row/t : (rows-1.-row)/(rows-2.-t);
-  return row<=t ? tip*q*(${sweptClose[0]}+${(1-sweptClose[0]).toFixed(2)}*q) : 1.-(1.-tip)*q*(${sweptClose[1]}+${(1-sweptClose[1]).toFixed(2)}*q);
+  return row<=t ? tip*sweptPart(q,vec2(${sweptClose[0]})) : 1.-(1.-tip)*sweptPart(q,vec2(${sweptClose[1]}));
 }
 float sweptRow(float s,float rows,float tip){
-  float t=floor(${sweptTip}*rows), f=s<=tip ? s/tip : (1.-s)/(1.-tip), a=s<=tip ? ${sweptClose[0]} : ${sweptClose[1]}, q=2.*f/(a+sqrt(a*a+4.*(1.-a)*f));
+  float t=floor(${sweptTip}*rows), f=s<=tip ? s/tip : (1.-s)/(1.-tip), q=f;
+  vec2 near=s<=tip ? vec2(${sweptClose[0]}) : vec2(${sweptClose[1]});
+  for(int i=0;i<3;i++) q-=(sweptPart(q,near)-f)/(near.x+q*(2.*(3.-2.*near.x-near.y)+3.*q*(near.x+near.y-2.)));
   return s<=tip ? q*t : rows-1.-q*(rows-2.-t);
 }
 // Smooth noise along the crest, -1 to 1, with a period in metres. Left out where it would be finer than four columns.
@@ -1835,7 +1838,7 @@ function breaker(T,material,outline,fine) {
   shape.setIndex(new T.BufferAttribute(new Uint32Array(index),1));
   const mesh=new T.Mesh(shape,material);
   mesh.frustumCulled=false;
-  mesh.renderOrder=.5;
+  mesh.renderOrder=.45;
   return mesh;
 }
 
@@ -1949,6 +1952,8 @@ void main() {
       vec4 a=texelFetch(crestColumns,ivec2(column,0),0), b=texelFetch(crestColumns,ivec2(column,1),0), e=texelFetch(crestColumns,ivec2(column,2),0);
       vec4 q=texelFetch(sweptPlaces,ivec2(column,cell.y),0);
       vec4 onward=texelFetch(sweptPlaces,ivec2(column,cell.y+here.y),0);
+      // Beside the last column the sea goes on as it is.
+      if(e.w<=0.){ a.z=wave.off; onward=texelFetch(sweptPlaces,ivec2(cell.x,cell.y+here.y),0); }
       float across=columnX(float(column),count), ahead=u;
       to=vec3(across,q.xy);
       from=vec3(across,0.,-a.z+onward.z);
@@ -1978,8 +1983,9 @@ void main() {
     else if(i==2) dx+=p;
     else dz=p-world;
   }
-  // The sea steps aside by where its water is drawn. The swept surface reaches a little farther.
-  if(!own){ float at=(world.z-wave.C.z)/max(.1,wave.D*wave.lean); follows.x=wave.on>0. ? min(10.*(wave.on-.01),min(at+1.8,2.85-at)) : -1.; }
+  // The sea steps aside by where its water is drawn. The breaking wave reaches a little farther, is drawn first and lies nearer: of two
+  // layers there only one may show, they are a little see-through.
+  if(!own){ float at=(world.z-wave.C.z)/max(.1,wave.D*wave.lean); follows.x=min(10.*(wave.on-.05),min(at+1.8,2.85-at)); }
   else {
     // Metres along the curve, counted from the end on this side of the lip's edge, where they are the sea's own.
     bool behind=float(cell.y)<=floor(${sweptTip}*float(here.y));
