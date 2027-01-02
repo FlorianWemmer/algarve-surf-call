@@ -2522,9 +2522,9 @@ vec4 alongCrest(vec2 at,float rate){
         pixelAt=2.*length(toward)/(max(1.,pixelHeight)*projectionMatrix[1][1]);
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`)));
-  // White water that the lip throws up where it lands, in four thin pieces on the breaking wave's columns: a layer on the water across
-  // the landing line, a little up the lip's front (row 0) and ahead to wherever its front is (last row), and three sheets that stand
-  // on the line, free and torn at the top. Each is 0 thick at its edges. Size over time follows a computed landing, in D and sqrt(D/g).
+  // White water that the lip throws up where it lands, in five thin pieces on the breaking wave's columns: a layer on the water across
+  // the landing line, a little up the lip's front (row 0) and ahead to wherever its front is (last row), three sheets that stand
+  // on the line, free and torn at the top, and the floor of the tube, white from the line inwards. Each is 0 thick at its edges. Size over time follows a computed landing, in D and sqrt(D/g).
   const onSwept=`
       // Place on the swept surface at s of column c, and how it runs on along the curve.
       void onSwept(int c,float s,out vec4 q,out vec4 onward){
@@ -2534,8 +2534,8 @@ vec4 alongCrest(vec2 at,float rate){
         onward=mix(texelFetch(sweptPlaces,ivec2(c,R+int(i)),0),texelFetch(sweptPlaces,ivec2(c,R+int(i)+1),0),r-i);
       }`;
   const splash=(lipColumns,across)=>{
-    const places=new Float32Array(12*lipColumns*(across+1)), order=[];
-    for (let sheet=0;sheet<4;sheet++) for (let r=0;r<=across;r++) for (let c=0;c<lipColumns;c++) {
+    const places=new Float32Array(15*lipColumns*(across+1)), order=[];
+    for (let sheet=0;sheet<5;sheet++) for (let r=0;r<=across;r++) for (let c=0;c<lipColumns;c++) {
       const a=(sheet*(across+1)+r)*lipColumns+c;
       places.set([c,r/across,sheet],3*a);
       if (c<lipColumns-1 && r<across) order.push(a,a+lipColumns,a+1,a+1,a+lipColumns,a+lipColumns+1);
@@ -2572,45 +2572,45 @@ vec4 alongCrest(vec2 at,float rate){
           float burst=.5+.5*uneven1(x,.9*D,47.*f.w+11.*sheet,wide), finger=.5+.5*uneven1(x,.28*D,53.*f.w+13.*sheet,wide), lean=uneven1(x,.55*D,59.*f.w+17.*sheet,wide);
           float white=smoothstep(0.,.08,t)*mix(.35,1.,1.-exp(-pow(t/.16,1.5)))*(1.-smoothstep(2.2,3.6,t))*min(1.,2.*(crest.w-.02));
           vec3 to;
-          if(sheet<.5){
-            float front=(.07*smoothstep(0.,.05,t)+1.1*(1.-exp(-t/1.25)))*uneven, back=(.10*smoothstep(0.,.1,t)+.10*smoothstep(.1,.8,t)+.30*smoothstep(.8,1.45,t)+.34*smoothstep(1.45,2.,t))*uneven;
-            bool lip=q<.3;
+          if(sheet<.5 || sheet>3.5){
+            float front=(.05*smoothstep(0.,.05,t)+.75*(1.-exp(-t/.8))+.17*t)*uneven, back=(.10*smoothstep(0.,.1,t)+.10*smoothstep(.1,.8,t)+.30*smoothstep(.8,1.45,t)+.34*smoothstep(1.45,2.,t))*uneven;
+            bool inside=sheet>3.5, lip=q<.3 && !inside;
             if(lip) s=outlineTip();
-            far=lip ? (q/.3-1.)*back : (q-.3)/.7*front;
+            far=inside ? -.55*smoothstep(.3,1.5,t)*uneven*q : lip ? (q/.3-1.)*back : (q-.3)/.7*front;
             onSwept(n,s,at,on);
             vec2 from=at.zw;
             // The curve runs about 5 D per s, but turns on the spot at the lip's edge: a step there must not leap up the wave.
             for(int k=0;k<4;k++){
               s+=(far*D-(lip ? at.z-from.x : at.w-from.y))/max(2.5*D,length(on.xy));
-              s=lip ? clamp(s,.05,outlineTip()) : clamp(s,l.x,.999);
+              s=lip ? clamp(s,.05,outlineTip()) : inside ? clamp(s,outlineTip()+.15,l.x) : clamp(s,l.x,.999);
               onSwept(n,s,at,on);
             }
-            edge=lip ? q/.3 : 1.-(q-.3)/.7;
+            edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
             vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
             // Thickest at the line. Up the lip it thins out to threads and wet sheen.
-            thick=(.04+.12*smoothstep(0.,.8,t))*(lip ? edge*edge : edge);
+            thick=(.04+.12*smoothstep(0.,.8,t))*(lip || inside ? edge*edge : edge);
             edge*=.75;
             to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D)*vec3(0.,up);
-            nearer=lip ? .05 : mix(.05,.35,smoothstep(.3,.5,q));
+            nearer=lip || inside ? .05 : mix(.05,.35,smoothstep(.3,.5,q));
           } else {
             onSwept(n,s,at,on);
             // It leaves flat and fast and stands up within .3 of its time. The three stand apart and differ in height.
             float turn=.2+.75*(1.-exp(-t/.22))+.38*(sheet-2.), high=.8*(1.-exp(-pow(t/.8,1.2)))*(.35+.75*burst*burst+1.1*finger*finger*finger)*(sheet<1.5 ? .7 : sheet<2.5 ? 1. : .8);
             high=(high+.05)*(1.-smoothstep(1.9,3.5,t));
-            float long_=high/max(.45,sin(turn));
-            far=q*long_;
+            float reaches=high/max(.45,sin(turn));
+            far=q*reaches;
             // Torn all over, and more so towards the top. At its root it is part of the layer on the water.
             edge=mix(.62,.45,smoothstep(.6,1.6,t))*(1.-q);
             thick=(.03+.02*smoothstep(0.,.8,t))*(.25+1.2*mix(burst,finger,.5))*(1.-.5*q)*smoothstep(0.,.3,1.-q)*smoothstep(0.,.25,q);
             // What left first is slowed most by its weight: the sheet bends over, each burst to its own side, from its own place at the line.
-            float bent=1.2*smoothstep(.15,1.1,t), risen_=high*((1.+bent)*q-bent*q*q);
-            to=vec3(x,at.x+e.y,at.y)+D*vec3(.45*lean*far,risen_,far*cos(turn)+.20*q*far+.07*lean*min(1.,4.*t));
+            float bent=1.2*smoothstep(.15,1.1,t), climbs=high*((1.+bent)*q-bent*q*q);
+            to=vec3(x,at.x+e.y,at.y)+D*vec3(.45*lean*far,climbs,far*cos(turn)+.20*q*far+.07*lean*min(1.,4.*t));
           }
           if(i==0){
             place=to; way=thick*white*D; body=edge*min(1.,8.*white); tall=min(1.7,D); fore=.4;
             heapPlace=vec3(heapAt(x,wave,far*D+5.*sheet),heapShift(x,wave+sheet));
             // Light comes from above: deep in the splash it is in the shade of its own white.
-            foot=sheet<.5 ? 1.2*edge*smoothstep(.1,.8,t) : 2.4*(1.-q)*smoothstep(.1,.8,t);
+            foot=sheet<.5 || sheet>3.5 ? 1.2*edge*smoothstep(.1,.8,t) : 2.4*(1.-q)*smoothstep(.1,.8,t);
           } else if(i==1) dx-=to; else if(i==2) dx+=to; else dq=to-place;
         }
         vec3 n=cross(dq,dx);
