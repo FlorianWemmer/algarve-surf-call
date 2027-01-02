@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T18:10:33Z",
- "disk_free_gb": 156,
+ "updated": "2027-01-02T18:11:07Z",
+ "disk_free_gb": 155,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T18:10:33Z",
-   "free_gb": 156,
-   "gpu_now": 0,
-   "gpu_10min": 30,
+   "beat": "2027-01-02T18:11:07Z",
+   "free_gb": 155,
+   "gpu_now": 30,
+   "gpu_10min": 29,
    "hold": null
   }
  ],
@@ -17,9 +17,29 @@
   {
    "id": "0102-strip-holes15",
    "since": "2027-01-02T18:09:24Z",
-   "stage": "pictures",
-   "done": 23,
+   "stage": "commit",
+   "done": 24,
    "total": 24,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-93",
+   "since": "2027-01-02T18:10:36Z",
+   "stage": "pictures",
+   "done": 6,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-smooth-cells4",
+   "since": "2027-01-02T18:10:39Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 20,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -34,14 +54,8 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-veil-last10",
-   "up": 14,
-   "parts": 20,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-trystrip2",
-   "up": 0,
+   "up": 17,
    "parts": 24,
    "worker": "mac-metal-ae13"
   },
