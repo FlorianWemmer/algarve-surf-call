@@ -2,36 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:24:45Z",
+ "beat": "2027-01-02T21:25:19Z",
  "free_gb": 158,
- "gpu_now": 67,
- "gpu_10min": 51,
+ "gpu_now": 0,
+ "gpu_10min": 50,
  "hold": null,
  "running": [
-  {
-   "id": "0102-crater-soft7",
-   "since": "2027-01-02T21:22:30Z",
-   "stage": "pictures",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-veil-limit1",
    "since": "2027-01-02T21:22:30Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 28,
    "total": 33,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-crest",
-   "since": "2027-01-02T21:22:33Z",
-   "stage": "pictures",
-   "done": 14,
-   "total": 14,
    "large": false,
    "exclusive": false
   },
@@ -47,9 +29,27 @@
   {
    "id": "000-0102-strip-136",
    "since": "2027-01-02T21:22:51Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "shaders",
+   "done": 5,
    "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-check-4e595886",
+   "since": "2027-01-02T21:25:09Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 0,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-smooth-fold4",
+   "since": "2027-01-02T21:25:15Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 9,
    "large": false,
    "exclusive": false
   }
