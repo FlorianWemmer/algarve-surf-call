@@ -4416,7 +4416,7 @@ void main(){
   inner*=sqrt(1.+.10*passes*luma(crossed*fillLight*fillLight)/max(own,1.e-5));
   inner=sqrt(inner*inner+.8*passes*lipSun*smoothstep(.05,.4,fromBehind)*(sunDir.y+.3*fromBehind)*waterPhase(toSun)*crossed*sunLight*sunLight);
   // The lip's inner side hardly sees the sky. Its light comes in on the outer side and through the water between, the less the thicker it is.
-  float inLip=follows.y*(1.-frontSide)*(1.-lipThin)*smoothstep(0.,.25,-tube.w);
+  float inLip=follows.y*(1.-frontSide)*(1.-lipThin)*smoothstep(0.,.25,-tube.w)*smoothstep(.1,.4,abs(dot(swellNormal,v)));
   vec3 outerLight=follows.y>0. ? .24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight : vec3(0.);
   inner=sqrt(inner*inner+inLip*exp(-vec3(.82,.37,.46)*(1.1+1.2*max(0.,lipDepth)))*outerLight);
   if(lipThin>0.){
