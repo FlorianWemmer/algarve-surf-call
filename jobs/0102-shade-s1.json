@@ -1,0 +1,173 @@
+{
+ "note": "Lip edge and tube on the one-body wave",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "heap,spray,riders,people",
+  "film": {
+   "frames": 4,
+   "step": 250,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "cb1a82f02b91076168c29e8972aecae6162c4089",
+   "keep": true,
+   "name": "tra"
+  },
+  {
+   "type": "translate",
+   "build": "1ec35ff04c2ccfc1637cf21d013bed2ff572462a",
+   "keep": true,
+   "name": "trb"
+  },
+  {
+   "build": "d3b2fb530e61d5f155bb3b00cc196a01fce87b41",
+   "name": "strip-tonelf",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "strip/tonelf.png"
+  },
+  {
+   "build": "d3b2fb530e61d5f155bb3b00cc196a01fce87b41",
+   "name": "strip-tonels",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "out": "strip/tonels.png"
+  },
+  {
+   "build": "d3b2fb530e61d5f155bb3b00cc196a01fce87b41",
+   "name": "strip-arrif",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "out": "strip/arrif.png"
+  },
+  {
+   "build": "d3b2fb530e61d5f155bb3b00cc196a01fce87b41",
+   "name": "strip-arrifront",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "out": "strip/arrifront.png"
+  },
+  {
+   "build": "d3b2fb530e61d5f155bb3b00cc196a01fce87b41",
+   "name": "strip-zavial",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.05,
+   "out": "strip/zavial.png"
+  },
+  {
+   "build": "d3b2fb530e61d5f155bb3b00cc196a01fce87b41",
+   "name": "strip-tube",
+   "route": "arrifana?h=11&life=1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "out": "strip/tube.png"
+  },
+  {
+   "build": "cb1a82f02b91076168c29e8972aecae6162c4089",
+   "name": "a-tonelf",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "a/tonelf.png"
+  },
+  {
+   "build": "cb1a82f02b91076168c29e8972aecae6162c4089",
+   "name": "a-tonels",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "out": "a/tonels.png"
+  },
+  {
+   "build": "cb1a82f02b91076168c29e8972aecae6162c4089",
+   "name": "a-arrif",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "out": "a/arrif.png"
+  },
+  {
+   "build": "cb1a82f02b91076168c29e8972aecae6162c4089",
+   "name": "a-arrifront",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "out": "a/arrifront.png"
+  },
+  {
+   "build": "cb1a82f02b91076168c29e8972aecae6162c4089",
+   "name": "a-zavial",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.05,
+   "out": "a/zavial.png"
+  },
+  {
+   "build": "cb1a82f02b91076168c29e8972aecae6162c4089",
+   "name": "a-tube",
+   "route": "arrifana?h=11&life=1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "out": "a/tube.png"
+  },
+  {
+   "build": "1ec35ff04c2ccfc1637cf21d013bed2ff572462a",
+   "name": "b-tonelf",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "b/tonelf.png"
+  },
+  {
+   "build": "1ec35ff04c2ccfc1637cf21d013bed2ff572462a",
+   "name": "b-tonels",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "out": "b/tonels.png"
+  },
+  {
+   "build": "1ec35ff04c2ccfc1637cf21d013bed2ff572462a",
+   "name": "b-arrif",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "out": "b/arrif.png"
+  },
+  {
+   "build": "1ec35ff04c2ccfc1637cf21d013bed2ff572462a",
+   "name": "b-arrifront",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "out": "b/arrifront.png"
+  },
+  {
+   "build": "1ec35ff04c2ccfc1637cf21d013bed2ff572462a",
+   "name": "b-zavial",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.05,
+   "out": "b/zavial.png"
+  },
+  {
+   "build": "1ec35ff04c2ccfc1637cf21d013bed2ff572462a",
+   "name": "b-tube",
+   "route": "arrifana?h=11&life=1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "out": "b/tube.png"
+  }
+ ]
+}
