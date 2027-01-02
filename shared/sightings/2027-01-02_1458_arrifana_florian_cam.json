@@ -1,0 +1,22 @@
+{
+ "date": "2027-01-02",
+ "from": "14:58",
+ "to": "15:03",
+ "spot": "arrifana",
+ "shape": "mixed",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "approx": true,
+ "crowd": 17,
+ "waves_seen": 13,
+ "waves_closed": 5,
+ "waves_open": 5,
+ "wave_s": 13.5,
+ "set_gap_min": 1.5,
+ "short": "Live 15:00, falling: 5 of 10 clear waves closing, open shoulders between, 15-20 out.",
+ "notes": "Planned look (short period, against 31 Dec 15:00); the swell came at 13 s instead. Blind reader, snapshots about 1 s apart with gaps of 10-28 s; the camera panned or zoomed four times. Size unknown: no rider standing in any frame. Closing (all sets): 15:00:36 (60-85 m in 1.5 s, joined the next peak in 4 s), 15:00:54 the biggest (white across, last gap 3 s), 15:01:54 and 15:02:35 (100-150 m in 3 s), 15:02:50 (120-170 m in 2 s, maybe the same wave as 15:02:37). Open: 14:58:43 set, face 4-5 s at the north end; 15:00:17 small, in between; 15:00:41 set, face 4 s or more; 15:01:24 in between, long green face 4-5 s; 15:01:49 set, left shoulder 5 s. Unclear: 14:58:30, 15:00:58 (three 40 m sections shut, the right end kept a face 5 s), 15:02:37. Sets about 1.5 min apart, 60-80 s lulls. Overcast, flat light, no glare, light texture. 15-20 in the water, most standing in the inside foam, 3-6 outside. watch.js 221 s: outer line 13.5-14 s (sure 0.38); the other lines moved with the pans.",
+ "by": "Florian",
+ "predicted_m": 2.16,
+ "model_m": 2.28
+}
