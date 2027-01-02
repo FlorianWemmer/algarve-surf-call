@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T19:47:01Z",
+ "updated": "2027-01-02T19:47:37Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T19:47:01Z",
+   "beat": "2027-01-02T19:47:37Z",
    "free_gb": 168,
-   "gpu_now": 0,
+   "gpu_now": 53,
    "gpu_10min": 25,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "000-sealight-side1",
    "since": "2027-01-02T19:46:23Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 20,
    "large": false,
    "exclusive": false,
@@ -28,18 +28,8 @@
    "id": "0102-white-weld17",
    "since": "2027-01-02T19:46:26Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 10,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-smooth-bar2",
-   "since": "2027-01-02T19:46:26Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 8,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -53,23 +43,41 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "0102-veil-crest2",
-   "kind": "pictures",
+   "since": "2027-01-02T19:47:31Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 18,
-   "pictures": 16,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
- "uploading": [],
+ "waiting": [],
+ "uploading": [
+  {
+   "id": "0102-smooth-bar2",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T19:47:33Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 66,
+   "ok": 8,
+   "total": 8,
+   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "here": true,
+   "id": "0102-smooth-bar2"
+  },
   {
    "at": "2027-01-02T19:46:42Z",
    "worker": "mac-metal-ae13",
@@ -610,18 +618,6 @@
    "here": true,
    "commit": "a122311281caa5aab5b0516157d5350b4f7129fc",
    "id": "0102-smooth-rim5"
-  },
-  {
-   "at": "2027-01-02T19:25:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 0,
-   "ok": 0,
-   "total": 6,
-   "result": "withdrawn",
-   "failed": "withdrawn before it started",
-   "parts": 0,
-   "uploaded": false,
-   "id": "0102-camera-time3"
   }
  ]
 }

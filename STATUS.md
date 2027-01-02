@@ -5,27 +5,28 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:47 | 168 GB | 0 %, 25 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:47 | 168 GB | 53 %, 25 % | working |
 
 ## Running (4)
 
-- **000-sealight-side1** 0 of 20, pictures, since 19:46, mac-metal-ae13
-- **0102-white-weld17** 0 of 10, pictures, since 19:46, mac-metal-ae13
-- **0102-smooth-bar2** 0 of 8, pictures, since 19:46, mac-metal-ae13
+- **000-sealight-side1** 5 of 20, pictures, since 19:46, mac-metal-ae13
+- **0102-white-weld17** 7 of 10, pictures, since 19:46, mac-metal-ae13
 - **0102-lip-rimtest1** 0 of 12, pictures, since 19:46, mac-metal-ae13
+- **0102-veil-crest2** 0 of 18, pictures, since 19:47, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (0), in order
 
-1. 0102-veil-crest2: 16 pictures
+Nothing.
 
 ## Pictures going up
 
-All up.
+- 0102-smooth-bar2: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-smooth-bar2 | 01-02 19:47 | 66 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | not yet |
 | 0102-crater-check-cf4efb83 | 01-02 19:46 | 4 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-cf4efb83 ok | yes |
 | 0102-strip-126 | 01-02 19:46 | 91 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 10.7 s | numbers, pictures here |
 | 0102-lip-sky11 | 01-02 19:46 | 67 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | numbers, pictures here |
@@ -35,4 +36,3 @@ All up.
 | 0102-smooth-bar1 | 01-02 19:44 | 80 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 12.0 s | numbers, pictures here |
 | 0102-strip-125 | 01-02 19:43 | 2 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.0 s | numbers, pictures here |
 | 0102-lip-edge11 | 01-02 19:42 | 2 min | 15/15 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s | numbers, pictures here |
-| 0102-white-weld16 | 01-02 19:42 | 3 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.7 s | numbers, pictures here |
