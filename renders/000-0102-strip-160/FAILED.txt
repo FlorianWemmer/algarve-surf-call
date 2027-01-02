@@ -1,0 +1,41 @@
+000-0102-strip-160: run.js rc=1 (results.json written; see logs/)
+
+--- last 80 lines of logs/farm-run.log ---
+[23:14:12] 9 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-160
+[23:14:13] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[23:14:13] start t (translate 877093a8cda0)
+[23:14:14] build 877093a8cda0 (origin/gpu/0102-one-strip-rows): page
+[23:14:16] t: pictures go on with a guess of 29 programs, each is checked against the translation
+[23:14:16] start carra0 (render 877093a8cda0)
+[23:14:16] start caste0 (render 877093a8cda0)
+[23:14:16] start carra4 (render 877093a8cda0)
+[23:14:16] start caste4 (render 877093a8cda0)
+[23:14:16] start carra11 (render 877093a8cda0)
+[23:14:29] not yet: caste0 lacks a shader of the guess, taken again
+[23:14:29] not yet: carra4 lacks a shader of the guess, taken again
+[23:14:31] not yet: carra0 lacks a shader of the guess, taken again
+[23:14:31] not yet: carra11 lacks a shader of the guess, taken again
+[23:14:32] not yet: caste4 lacks a shader of the guess, taken again
+[23:14:39] t: pictures go on with a guess of 68 programs, each is checked against the translation
+[23:14:46] start carra4 (render 877093a8cda0)
+[23:14:47] start carra0 (render 877093a8cda0)
+[23:14:47] FAILED t 32.6s (1/9) [wgsl.py failed, see the log]
+[23:14:54] not yet: carra4 lacks a shader of the guess, taken again
+[23:14:54] start carra4 (render 877093a8cda0)
+[23:15:00] start caste0 (render 877093a8cda0)
+[23:15:00] not yet: carra0 lacks a shader of the guess, taken again
+[23:15:00] start carra0 (render 877093a8cda0)
+[23:15:05] FAILED carra4 10.5s (2/9): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 19b087939ecda4; translate this build (type "translate")
+[23:15:05] start caste11 (render 877093a8cda0)
+[23:15:10] FAILED carra0 9.4s (3/9): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 19b087939ecda4; translate this build (type "translate")
+[23:15:10] start carra12 (render 877093a8cda0)
+[23:15:17] FAILED caste0 16.4s (4/9): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 19b087939ecda4; translate this build (type "translate")
+[23:15:17] start caste12 (render 877093a8cda0)
+[23:15:19] FAILED caste11 14.6s (5/9): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 19b087939ecda4; translate this build (type "translate")
+[23:15:22] FAILED carra12 12.5s (6/9): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 19b087939ecda4; translate this build (type "translate")
+[23:15:23] start carra11 (render 877093a8cda0)
+[23:15:25] FAILED caste12 8.7s (7/9): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 19b087939ecda4; translate this build (type "translate")
+[23:15:40] FAILED carra11 17s (8/9): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 19b087939ecda4; translate this build (type "translate")
+[23:15:40] start caste4 (render 877093a8cda0)
+[23:15:54] FAILED caste4 14.1s (9/9): No WGSL: 1 message(s), the first: 3D view: Error: No WGSL for 19b087939ecda4; translate this build (type "translate")
+[23:15:54] 0 of 9 ok in 102 s: /Users/flo/surf-gpu-work/out/000-0102-strip-160/results.json

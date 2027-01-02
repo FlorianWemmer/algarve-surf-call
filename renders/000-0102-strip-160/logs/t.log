@@ -1,0 +1,40 @@
+29 programs, 397 parts, 272 KB
+ROUGH 29
+translate: a guess of 29 programs after 1.5 s, page and walk go on; 6 did not translate, the first: SystemExit: 18585a36afcb05 fragment: error[E30015]: undefined identifier
+error[E38000]: no function found matching entry point name 'main'
+ --> /var/folders/j9/8stcmrc11qg_
+68 programs, 1197 parts, 1105 KB
+ROUGH 68
+translate: a guess of 68 programs after 25.1 s, page and walk go on; 8 did not translate, the first: SystemExit: 18585a36afcb05 fragment: error[E30015]: undefined identifier
+error[E38000]: no function found matching entry point name 'main'
+ --> /var/folders/j9/8stcmrc11qg_
+translate: 2 of the programs were in no guess
+translate: 66 programs collected in 30.7 s
+translate: wgsl.py of this branch failed on the collected shaders: SystemExit: df651010f59ce vertex: error[E30015]: undefined identifier
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp48fybsd2/df651010f59ce.vertex.glsl:950:13
+    |
+950 | follows.y=crestHere.w; follows.z=float(row); tube.w=u; tube.z=breaksAt(laneAt(position.x).x) ? 0. : 1.;
+    | ^^^^^^^ undefined identifier 'follows'.
+----'
+error[E30015]: undefined identifier
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp48fybsd2/df651010f59ce.vertex.glsl:950:23
+    |
+950 | follows.y=crestHere.w; follows.z=float(row); tube.w=u; tube.z=breaksAt(laneAt(position.x).x) ? 0. : 1.;
+    |           ^^^^^^^^^ undefined identifier 'crestHere'.
+----'
+error[E30015]: undefined identifier
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp48fybsd2/df651010f59ce.vertex.glsl:950:36
+    |
+950 | follows.y=crestHere.w; follows.z=float(row); tube.w=u; tube.z=breaksAt(laneAt(position.x).x) ? 0. : 1.;
+    |                        ^^^^^^^ undefined identifier 'follows'.
+----'
+error[E30015]: undefined identifier
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp48fybsd2/df651010f59ce.vertex.glsl:950:52
+    |
+950 | follows.y=crestHere.w; follows.z=float(row); tube.w=u; tube.z=breaksAt(laneAt(position.x).x) ? 0. : 1.;
+    |                                        ^^^ undefined identifier 'row'.
+----'
+error[E30015]: undefined identifier
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmp48fybsd2/df651010f59ce.vertex.glsl:950:58
+    |
+950 | follows.y=crestHere.w; follows.z=float(row); tube.w=u; tube.z=b
