@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:37:12Z",
- "free_gb": 185,
- "gpu_now": 64,
- "gpu_10min": 50,
+ "beat": "2027-01-02T12:37:58Z",
+ "free_gb": 186,
+ "gpu_now": 78,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-closeout-reel5",
    "since": "2027-01-02T12:35:44Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 7,
    "total": 7,
    "large": false,
    "exclusive": false
