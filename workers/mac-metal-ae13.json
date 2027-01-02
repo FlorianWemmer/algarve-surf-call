@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:01:55Z",
- "free_gb": 157,
- "gpu_now": 50,
- "gpu_10min": 47,
+ "beat": "2027-01-02T18:02:33Z",
+ "free_gb": 158,
+ "gpu_now": 16,
+ "gpu_10min": 48,
  "hold": null,
  "running": [
   {
-   "id": "0102-crater-next6b",
-   "since": "2027-01-02T17:56:34Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-camera-under9",
    "since": "2027-01-02T17:59:57Z",
-   "stage": "pictures",
-   "done": 51,
+   "stage": "commit",
+   "done": 55,
    "total": 55,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-white-line1",
    "since": "2027-01-02T18:00:00Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 10,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -47,9 +38,27 @@
   {
    "id": "000-0102-strip-87",
    "since": "2027-01-02T18:00:21Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "commit",
+   "done": 4,
    "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-joint6",
+   "since": "2027-01-02T18:02:25Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 16,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-near14",
+   "since": "2027-01-02T18:02:25Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 15,
    "large": false,
    "exclusive": false
   }
@@ -57,7 +66,7 @@
  "uploading": [
   {
    "id": "0102-white-flicker2",
-   "up": 52,
+   "up": 81,
    "parts": 96
   },
   {
@@ -559,6 +568,11 @@
    "id": "0102-veil-gate14",
    "up": 0,
    "parts": 7
+  },
+  {
+   "id": "0102-crater-next6b",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
