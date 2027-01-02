@@ -1,0 +1,146 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 600,
+  "hide": "riders,people"
+ },
+ "note": "Veil: Arrifana's band alone on next6 4f16c8da, ends at Cordoama, Arrifana and Zavial",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "keep": true,
+   "name": "translate-base"
+  },
+  {
+   "type": "translate",
+   "build": "2d513e9890f294081fb15a4473ceddfcf6591888",
+   "keep": true,
+   "name": "translate-band"
+  },
+  {
+   "name": "base-arr",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.8,
+   "film": {
+    "frames": 9,
+    "step": 120,
+    "keep": true
+   },
+   "out": "base/arr.png"
+  },
+  {
+   "name": "base-arr62",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "size": "1440x900",
+   "dpr": 1,
+   "clock": "2026-12-31T11:00",
+   "at": 6.2,
+   "out": "base/arr62.png"
+  },
+  {
+   "name": "base-zav",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.5,
+   "out": "base/zav.png"
+  },
+  {
+   "name": "base-cor3.7",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 3.7,
+   "out": "base/cor3.7.png"
+  },
+  {
+   "name": "base-cor4.15",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.15,
+   "out": "base/cor4.15.png"
+  },
+  {
+   "name": "base-cor4.6",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "out": "base/cor4.6.png"
+  },
+  {
+   "name": "band-arr",
+   "build": "2d513e9890f294081fb15a4473ceddfcf6591888",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.8,
+   "film": {
+    "frames": 9,
+    "step": 120,
+    "keep": true
+   },
+   "out": "band/arr.png"
+  },
+  {
+   "name": "band-arr62",
+   "build": "2d513e9890f294081fb15a4473ceddfcf6591888",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "size": "1440x900",
+   "dpr": 1,
+   "clock": "2026-12-31T11:00",
+   "at": 6.2,
+   "out": "band/arr62.png"
+  },
+  {
+   "name": "band-zav",
+   "build": "2d513e9890f294081fb15a4473ceddfcf6591888",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.5,
+   "out": "band/zav.png"
+  },
+  {
+   "name": "band-cor3.7",
+   "build": "2d513e9890f294081fb15a4473ceddfcf6591888",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 3.7,
+   "out": "band/cor3.7.png"
+  },
+  {
+   "name": "band-cor4.15",
+   "build": "2d513e9890f294081fb15a4473ceddfcf6591888",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.15,
+   "out": "band/cor4.15.png"
+  },
+  {
+   "name": "band-cor4.6",
+   "build": "2d513e9890f294081fb15a4473ceddfcf6591888",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "out": "band/cor4.6.png"
+  }
+ ]
+}

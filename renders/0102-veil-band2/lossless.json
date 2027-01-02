@@ -1,0 +1,33 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "base/arr.film/no-surf.png": {
+   "file": "base/arr.film/no-surf.webp",
+   "base": null,
+   "pixels": "62ed41c4a4e59cfb",
+   "bytes": 549864,
+   "png": 1533183
+  },
+  "base/arr.film/no-water.png": {
+   "file": "base/arr.film/no-water.webp",
+   "base": null,
+   "pixels": "b8f6dfce6e6ae1d9",
+   "bytes": 624032,
+   "png": 1521241
+  },
+  "band/arr.film/no-surf.png": {
+   "file": "band/arr.film/no-surf.webp",
+   "base": null,
+   "pixels": "f2cd93370d6bf69f",
+   "bytes": 545808,
+   "png": 1523500
+  },
+  "band/arr.film/no-water.png": {
+   "file": "band/arr.film/no-water.webp",
+   "base": null,
+   "pixels": "b8f6dfce6e6ae1d9",
+   "bytes": 624032,
+   "png": 1521241
+  }
+ }
+}
