@@ -1,0 +1,72 @@
+[22:52:06] 20 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-fold12
+[22:52:06] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:52:06] start auto-translate-0102-smooth-fold11-meas (translate 679e7ef9bf10)
+[22:52:06] start auto-translate-0102-smooth-fold12-meas (translate 1fcd98789fef)
+[22:52:08] build 679e7ef9bf10 (origin/gpu/0102-smooth-fold11-meas): page
+[22:52:08] build 1fcd98789fef (origin/gpu/0102-smooth-fold12-meas): page
+[22:52:09] auto-translate-0102-smooth-fold12-meas: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:52:09] start carra-after (render 1fcd98789fef)
+[22:52:09] start carra2-after (render 1fcd98789fef)
+[22:52:09] start rocha-back-after (render 1fcd98789fef)
+[22:52:09] start rocha-side-after (render 1fcd98789fef)
+[22:52:09] start rocha-own-after (render 1fcd98789fef)
+[22:52:09] auto-translate-0102-smooth-fold11-meas: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:52:14] not yet: carra-after lacks a shader of the guess, taken again
+[22:52:14] start carra-before (render 679e7ef9bf10)
+[22:52:14] not yet: rocha-side-after lacks a shader of the guess, taken again
+[22:52:14] start carra2-before (render 679e7ef9bf10)
+[22:52:15] not yet: rocha-back-after lacks a shader of the guess, taken again
+[22:52:15] start rocha-back-before (render 679e7ef9bf10)
+[22:52:15] not yet: carra2-after lacks a shader of the guess, taken again
+[22:52:15] start rocha-side-before (render 679e7ef9bf10)
+[22:52:15] not yet: rocha-own-after lacks a shader of the guess, taken again
+[22:52:15] start rocha-own-before (render 679e7ef9bf10)
+[22:52:18] not yet: carra-before lacks a shader of the guess, taken again
+[22:52:19] not yet: rocha-back-before lacks a shader of the guess, taken again
+[22:52:19] not yet: carra2-before lacks a shader of the guess, taken again
+[22:52:19] not yet: rocha-side-before lacks a shader of the guess, taken again
+[22:52:20] not yet: rocha-own-before lacks a shader of the guess, taken again
+[22:52:42] auto-translate-0102-smooth-fold12-meas: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:52:42] auto-translate-0102-smooth-fold11-meas: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:52:50] done auto-translate-0102-smooth-fold12-meas 42.1s (1/20) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:52:51] done auto-translate-0102-smooth-fold11-meas 42.3s (2/20) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:52:55] start rocha-own-after (render 1fcd98789fef)
+[22:53:06] start carra2-after (render 1fcd98789fef)
+[22:53:06] start rocha-back-after (render 1fcd98789fef)
+[22:53:11] done rocha-own-after 16.2s (3/20)
+[22:53:11] start rocha-side-after (render 1fcd98789fef)
+[22:53:19] done carra2-after 12.9s (4/20)
+[22:53:19] start rocha-side-before (render 679e7ef9bf10)
+[22:53:19] done rocha-back-after 13.2s (5/20)
+[22:53:22] start carra-after (render 1fcd98789fef)
+[22:53:26] done rocha-side-after 14.1s (6/20)
+[22:53:43] done carra-after 21s (7/20)
+[22:53:43] done rocha-side-before 24.4s (8/20)
+[22:53:45] start rocha-own-before (render 679e7ef9bf10)
+[22:54:03] done rocha-own-before 17.6s (9/20)
+[22:54:05] start zav21-back-before (render 679e7ef9bf10)
+[22:54:30] done zav21-back-before 25.3s (10/20)
+[22:54:57] start carra-before (render 679e7ef9bf10)
+[22:55:13] done carra-before 16.7s (11/20)
+[22:55:30] start carra2-before (render 679e7ef9bf10)
+[22:55:35] done carra2-before 5.3s (12/20)
+[22:55:36] start zav21-back-after (render 1fcd98789fef)
+[22:55:46] done zav21-back-after 10.5s (13/20)
+[22:55:47] start zav21-own-before (render 679e7ef9bf10)
+[22:55:54] done zav21-own-before 6.6s (14/20)
+[22:56:15] start rocha-back-before (render 679e7ef9bf10)
+[22:56:21] start zav21-side-after (render 1fcd98789fef)
+[22:56:25] start zav21-side-before (render 679e7ef9bf10)
+[22:56:32] start zav8-back-before (render 679e7ef9bf10)
+[22:56:32] done rocha-back-before 17.1s (15/20)
+[22:56:33] start zav8-back-after (render 1fcd98789fef)
+[22:56:36] done zav21-side-after 15s (16/20)
+[22:56:37] done zav21-side-before 11.9s (17/20)
+[22:56:41] done zav8-back-after 8.6s (18/20)
+[22:56:42] done zav8-back-before 10.2s (19/20)
+[22:56:42] start zav21-own-after (render 1fcd98789fef)
+[22:56:50] done zav21-own-after 8.4s (20/20)
+[22:57:04] metrics.js: 18 pictures in 12.34 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold12/metrics.json
+[22:57:07] sheet.js: sheets in 2.1 s
+[22:57:09] lossless.js: 36 pictures (0 as differences) 56.2 -> 23.4 MB (41.6 %), pixels checked, in 2.4 s
+[22:57:10] 20 of 20 ok in 304 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold12/results.json
