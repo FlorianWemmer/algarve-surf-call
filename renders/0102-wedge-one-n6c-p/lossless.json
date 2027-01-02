@@ -1,0 +1,19 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "film/n6c/carrapateira-pass-front.film/no-surf.png": {
+   "file": "film/n6c/carrapateira-pass-front.film/no-surf.webp",
+   "base": null,
+   "pixels": "980bd2a18e74e229",
+   "bytes": 530792,
+   "png": 1437317
+  },
+  "film/n6c/carrapateira-pass-front.film/no-water.png": {
+   "file": "film/n6c/carrapateira-pass-front.film/no-water.webp",
+   "base": null,
+   "pixels": "82fd610bb1bb1d91",
+   "bytes": 477014,
+   "png": 1259438
+  }
+ }
+}

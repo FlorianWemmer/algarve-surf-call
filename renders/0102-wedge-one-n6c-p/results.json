@@ -1,0 +1,390 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T21:00:07.331Z",
+ "finished": "2027-01-02T21:01:06.999Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "6b407917b2453a3a338f41bc3a706c5b19cee91f": {
+   "sha": "6b407917b2453a3a338f41bc3a706c5b19cee91f",
+   "names": [
+    "6b407917b2453a3a338f41bc3a706c5b19cee91f"
+   ],
+   "dir": "research/lab/render/cache/wt/6b407917b245",
+   "base": null,
+   "build_s": null,
+   "warm": "warm"
+  },
+  "f9f8e5f5bbcf851685fbd6ef1347466771e49876": {
+   "sha": "f9f8e5f5bbcf851685fbd6ef1347466771e49876",
+   "names": [
+    "f9f8e5f5bbcf851685fbd6ef1347466771e49876"
+   ],
+   "dir": "research/lab/render/cache/wt/f9f8e5f5bbcf",
+   "base": "http://127.0.0.1:58339",
+   "build_s": 1.1,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "tr",
+   "type": "translate",
+   "build": "6b407917b2453a3a338f41bc3a706c5b19cee91f",
+   "sha": "6b407917b2453a3a338f41bc3a706c5b19cee91f",
+   "out": "tr.json",
+   "ok": true,
+   "seconds": 35.5,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "tr.json"
+   ],
+   "sha256": "72a8d46d821bc364ff9cf2685b37fb0c674cc666379d20664fa5972e65ca49b3",
+   "committed_sha256": "3b2c1bb76d5eda86b572a01b1d41a8d859a029d7b91ee4283f52b83cd9b093a9",
+   "same_as_commit": false,
+   "source": "cf9753d95e0d7750",
+   "committed_source": "c40471e2b33eec73",
+   "programs": 60,
+   "added": 26,
+   "removed": 26,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "60 programs, 1110 parts, 996 KB"
+   ],
+   "wall_s": 42.6,
+   "waited_s": 0.3
+  },
+  {
+   "i": 1,
+   "name": "tr-eye",
+   "type": "translate",
+   "build": "f9f8e5f5bbcf851685fbd6ef1347466771e49876",
+   "sha": "f9f8e5f5bbcf851685fbd6ef1347466771e49876",
+   "out": "tr-eye.json",
+   "ok": true,
+   "seconds": 47.8,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "tr-eye.json"
+   ],
+   "sha256": "72a8d46d821bc364ff9cf2685b37fb0c674cc666379d20664fa5972e65ca49b3",
+   "committed_sha256": "3b2c1bb76d5eda86b572a01b1d41a8d859a029d7b91ee4283f52b83cd9b093a9",
+   "same_as_commit": false,
+   "source": "cf9753d95e0d7750",
+   "committed_source": "c40471e2b33eec73",
+   "programs": 60,
+   "added": 26,
+   "removed": 26,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 65",
+    "60 programs, 1110 parts, 996 KB"
+   ],
+   "wall_s": 56.1,
+   "waited_s": 0.3
+  },
+  {
+   "i": 2,
+   "name": "carrapateira-pass-front",
+   "type": "render",
+   "build": "f9f8e5f5bbcf851685fbd6ef1347466771e49876",
+   "sha": "f9f8e5f5bbcf851685fbd6ef1347466771e49876",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=front",
+   "size": "1280x720",
+   "clock": "2027-01-01T09:00",
+   "at": -0.5,
+   "hide": "riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 54,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/n6c/carrapateira-pass-front.png",
+   "ok": true,
+   "seconds": 10.3,
+   "exit": 0,
+   "files": [
+    "film/n6c/carrapateira-pass-front.raw.webp",
+    "film/n6c/carrapateira-pass-front.film/000.webp",
+    "film/n6c/carrapateira-pass-front.film/001.webp",
+    "film/n6c/carrapateira-pass-front.film/002.webp",
+    "film/n6c/carrapateira-pass-front.film/003.webp",
+    "film/n6c/carrapateira-pass-front.film/004.webp",
+    "film/n6c/carrapateira-pass-front.film/005.webp",
+    "film/n6c/carrapateira-pass-front.film/006.webp",
+    "film/n6c/carrapateira-pass-front.film/007.webp",
+    "film/n6c/carrapateira-pass-front.film/008.webp",
+    "film/n6c/carrapateira-pass-front.film/009.webp",
+    "film/n6c/carrapateira-pass-front.film/010.webp",
+    "film/n6c/carrapateira-pass-front.film/011.webp",
+    "film/n6c/carrapateira-pass-front.film/012.webp",
+    "film/n6c/carrapateira-pass-front.film/013.webp",
+    "film/n6c/carrapateira-pass-front.film/014.webp",
+    "film/n6c/carrapateira-pass-front.film/015.webp",
+    "film/n6c/carrapateira-pass-front.film/016.webp",
+    "film/n6c/carrapateira-pass-front.film/017.webp",
+    "film/n6c/carrapateira-pass-front.film/018.webp",
+    "film/n6c/carrapateira-pass-front.film/019.webp",
+    "film/n6c/carrapateira-pass-front.film/020.webp",
+    "film/n6c/carrapateira-pass-front.film/021.webp",
+    "film/n6c/carrapateira-pass-front.film/022.webp",
+    "film/n6c/carrapateira-pass-front.film/023.webp",
+    "film/n6c/carrapateira-pass-front.film/024.webp",
+    "film/n6c/carrapateira-pass-front.film/025.webp",
+    "film/n6c/carrapateira-pass-front.film/026.webp",
+    "film/n6c/carrapateira-pass-front.film/027.webp",
+    "film/n6c/carrapateira-pass-front.film/028.webp",
+    "film/n6c/carrapateira-pass-front.film/029.webp",
+    "film/n6c/carrapateira-pass-front.film/030.webp",
+    "film/n6c/carrapateira-pass-front.film/031.webp",
+    "film/n6c/carrapateira-pass-front.film/032.webp",
+    "film/n6c/carrapateira-pass-front.film/033.webp",
+    "film/n6c/carrapateira-pass-front.film/034.webp",
+    "film/n6c/carrapateira-pass-front.film/035.webp",
+    "film/n6c/carrapateira-pass-front.film/036.webp",
+    "film/n6c/carrapateira-pass-front.film/037.webp",
+    "film/n6c/carrapateira-pass-front.film/038.webp",
+    "film/n6c/carrapateira-pass-front.film/039.webp",
+    "film/n6c/carrapateira-pass-front.film/040.webp",
+    "film/n6c/carrapateira-pass-front.film/041.webp",
+    "film/n6c/carrapateira-pass-front.film/042.webp",
+    "film/n6c/carrapateira-pass-front.film/043.webp",
+    "film/n6c/carrapateira-pass-front.film/044.webp",
+    "film/n6c/carrapateira-pass-front.film/045.webp",
+    "film/n6c/carrapateira-pass-front.film/046.webp",
+    "film/n6c/carrapateira-pass-front.film/047.webp",
+    "film/n6c/carrapateira-pass-front.film/048.webp",
+    "film/n6c/carrapateira-pass-front.film/049.webp",
+    "film/n6c/carrapateira-pass-front.film/050.webp",
+    "film/n6c/carrapateira-pass-front.film/051.webp",
+    "film/n6c/carrapateira-pass-front.film/052.webp",
+    "film/n6c/carrapateira-pass-front.film/053.webp",
+    "film/n6c/carrapateira-pass-front.film/no-surf.webp",
+    "film/n6c/carrapateira-pass-front.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 2,
+    "out": "/Users/flo/surf-gpu-work/out/0102-wedge-one-n6c-p/film/n6c/carrapateira-pass-front.png",
+    "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=front",
+    "size": "1280x720",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 7.6,
+    "frame_ms": 41.97,
+    "total_s": 7.6,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -0.5,
+    "zoom": null,
+    "hide": "riders,people",
+    "film": {
+     "frames": 54,
+     "step": 33.333,
+     "keep": true,
+     "masks": true,
+     "step_min": 33.33,
+     "step_max": 33.33,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 8.027644303480255,
+     "n": 92,
+     "top": 1.2262263298034668,
+     "x0": 38,
+     "way": 1,
+     "throwing": true,
+     "t0": 1355.8999999999858,
+     "H": 5.027644303480256,
+     "P": 0.45286957927641547,
+     "at": 1.4999999999859028,
+     "late": [
+      16,
+      -6.9999999999936335
+     ],
+     "first": [
+      [
+       2,
+       -6
+      ],
+      [
+       4,
+       -6.1
+      ],
+      [
+       6,
+       -6.1
+      ],
+      [
+       8,
+       -5.9
+      ],
+      [
+       10,
+       -5.7
+      ],
+      [
+       12,
+       -5.4
+      ],
+      [
+       14,
+       -5
+      ],
+      [
+       16,
+       -4.5
+      ],
+      [
+       18,
+       -4
+      ],
+      [
+       20,
+       -3.6
+      ],
+      [
+       22,
+       -3.2
+      ],
+      [
+       24,
+       -2.9
+      ],
+      [
+       26,
+       -2.4
+      ],
+      [
+       28,
+       -1.9
+      ],
+      [
+       30,
+       -1.5
+      ],
+      [
+       32,
+       -0.6
+      ],
+      [
+       34,
+       0.1
+      ],
+      [
+       36,
+       0.3
+      ],
+      [
+       38,
+       0
+      ],
+      [
+       40,
+       -0.3
+      ]
+     ],
+     "z0": -29.11863737105698,
+     "face": 3.2,
+     "period": 14.7,
+     "sun": [
+      0.7502671010850136,
+      0.1873813145857246,
+      0.6340248575360558
+     ],
+     "wind": 0.3142857142857143
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 10.3,
+   "waited_s": 47.5
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 0.4
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 0.9
+  }
+ }
+}
