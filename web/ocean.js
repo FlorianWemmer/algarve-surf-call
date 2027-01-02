@@ -982,9 +982,9 @@ float uneven1(float x,float period,float seed,float dx){
   return (2.*mix(a,b,f*f*f*(f*(6.*f-15.)+10.))-1.)*smoothstep(3.,5.,period/dx);
 }
 // How much farther the lip reaches there, and how far its edge hangs past the curve's, in H. The edge hangs in lobes, round
-// below and pointed between them, and they grow as it falls.
+// // below and pointed between them, and they grow as it falls. Gone when it lands: from then on lip and sea meet in one point of the curve.
 vec2 lipLobes(float x,float wave,float age,float H,float dx){
-  float falls=smoothstep(.3,1.,age)*(1.-smoothstep(1.1,1.5,age));
+  float falls=smoothstep(.3,.8,age)*(1.-smoothstep(.8,1.,age));
   return falls*vec2(.06*uneven1(x,H,17.*wave,dx)+.02*uneven1(x,.6*H,23.*wave,dx),
     .10*(2.*abs(uneven1(x,.55*H,29.*wave,dx))-.7)+.045*(2.*abs(uneven1(x,.27*H,37.*wave,dx))-.7));
 }
@@ -1608,7 +1608,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       float on=smoothstep(.6,.97,S0/all)*smoothstep(0.,.3,weight)*ease5(-2.2,-.9,t)*(1.-ease5(2.4,3.2,t));
       // What the wave still has to grow before it throws, and what it loses after the lip has left, is in the outline.
       float tall=a.x-c.x, D=max(.1,mix(tall/mix(.865,.998,smoothstep(-2.,.3,age)),max(tall,H),smoothstep(.2,1.,t)));
-      gl_FragColor=at.y==0 ? vec4(c.x+D,a.y,a.z,on) : at.y==1 ? vec4(age,D,max(.45,min(b.z,1.)),form.w) : at.y==2 ? vec4(c.x,c.y,lean,step(1.e-5,on)) : at.y==3 ? vec4(t,H,weight,slope)
+      gl_FragColor=at.y==0 ? vec4(c.x+D,a.y,a.z,on) : at.y==1 ? vec4(age,D,max(.45,min(b.z,1.)),form.w) : at.y==2 ? vec4(c.x,c.y,lean,1.) : at.y==3 ? vec4(t,H,weight,slope)
         : vec4(.8,(age-1.)*lipTimeOf(b.z)*sqrt(H/9.81),sqrt(9.81*D)*1.5,lipDropOf(b.z)*D);
     }`);
   // Where the sea draws the water that rests so many heights from the crest: heights ahead of the crest.
@@ -1673,8 +1673,6 @@ function waveMaps(T,renderer,uniforms,fine) {
       // No two places throw alike: the lip reaches .06 heights farther or less, and its edge hangs in lobes.
       float x=columnX(float(c),${lipColumns.toFixed(1)}), dx=columnX(float(c)+1.,${lipColumns.toFixed(1)})-x;
       vec2 far=lipLobes(x,b.w,b.x,b.y,dx);
-      // Once it has landed it only reaches farther, never less, or its edge would stand out of the water.
-      far=mix(far,vec2(0.,.05)+.5*(far+sqrt(far*far+.0009)),smoothstep(.85,1.1,b.x));
       vec2 width=vec2(.19,.09), apart=clamp((s-more.z)/width,-1.,1.), swing=.5+.5*cos(3.1415927*apart), turn=-1.5707963*sin(3.1415927*apart)/width, from=q.xy-vec2(.1,-.01);
       q1.xy=q1.xy*(1.+dot(far,swing))+from*dot(far,turn);
       q.xy+=from*dot(far,swing);
@@ -1734,13 +1732,17 @@ function waveMaps(T,renderer,uniforms,fine) {
     }`);
   // The same surface, its slopes turned so that lip and water share one at the contact.
   const joined=inRows(2*sweptRows(fine),`
-    uniform highp sampler2D tracedPlaces, metPlaces;
+    uniform highp sampler2D crestColumns, tracedPlaces, metPlaces;
     void main(){
       const int rows=${sweptRows(fine)}, edge=${Math.floor(sweptTip*sweptRows(fine))};
       ivec2 at=ivec2(gl_FragCoord.xy);
       vec4 q=texelFetch(tracedPlaces,at,0);
       gl_FragColor=q;
       if(at.y<rows) return;
+      // Where the curve hardly moves on it has no direction of its own: there its neighbours' counts.
+      float pace=length(q.xy), D=texelFetch(crestColumns,ivec2(at.x,1),0).y;
+      if(pace<.1*D) q.xy+=(1.-smoothstep(.05*D,.1*D,pace))*.5*(texelFetch(tracedPlaces,ivec2(at.x,max(rows,at.y-2)),0).xy+texelFetch(tracedPlaces,ivec2(at.x,min(2*rows-1,at.y+2)),0).xy);
+      gl_FragColor=q;
       vec4 m=texelFetch(metPlaces,ivec2(at.x,0),0);
       float far=distance(texelFetch(tracedPlaces,at-ivec2(0,rows),0).xy,m.xy)/m.w;
       if(m.z==0. || far>=1.) return;
@@ -1954,6 +1956,9 @@ float acrossAt(float x){
 ${[['crestAcross','crestColumns'],['placeAcross','sweptPlaces'],['lightAcross','sweptLight']].map(([name,map])=>`vec4 ${name}(int row,vec4 by){
   return by.x*texelFetch(${map},ivec2(firstAcross,row),0)+by.y*texelFetch(${map},ivec2(firstAcross+1,row),0)+by.z*texelFetch(${map},ivec2(firstAcross+2,row),0)+by.w*texelFetch(${map},ivec2(firstAcross+3,row),0);
 }`).join('\n')}`;
+// Whether the breaking wave is drawn in the column at x.
+const breaksShader=`
+bool breaksAt(float x){ return face>1. && lipAny>0. && acrossAt(x)>=0. && crestAcross(0,weightAcross).w>1.e-4; }`;
 const roughShader=`
 uniform sampler2DArray seaSlope;
 varying float rough;
@@ -1988,7 +1993,7 @@ float overBed(vec3 p){
   return mix(p.y,p.y<0. ? -eased(-p.y,.70*still) : eased(p.y,1.1*still+.3),surveyed);
 }`;
 const surface = waves + ragShader + roughShader + bedShader + laneShader + `
-uniform highp sampler2D sweptLight;` + acrossShader + `
+uniform highp sampler2D sweptLight;` + acrossShader + breaksShader + `
 // position.x: column, from -1 to 1. position.z: in the sea the row at rest, in metres, in the breaking wave its place at rest in heights
 // ahead of the crest. position.y: 0 in the sea, in the breaking wave 1 and its row. spacing: step of a column in the measure of
 // position.x, and in the sea the step of a row in metres, in the breaking wave how fast s runs over position.z.
@@ -2056,9 +2061,9 @@ void main() {
   vec3 base;
   follows=vec3(-1.,0.,0.);
   if(own){
-    // Columns without a throw are not drawn: a corner at 0,0,0,0 leaves its triangles without an area.
+    // Columns without a throw are not drawn: their corners lie in one point each and throw away what hangs on them.
     vec3 lane=laneAt(position.x);
-    if(face<=1. || lipAny<=0. || acrossAt(lane.x)<0.) { gl_Position=vec4(0.); return; }
+    if(!breaksAt(lane.x)) { follows.x=1.; gl_Position=projectionMatrix*viewMatrix*vec4(lane.x,0.,-sweptColumn(lane.x).off,1.); return; }
     crestHere=crestAcross(0,weightAcross); crestSlope=crestAcross(0,slopeAcross);
     placeHere=placeAcross(row,weightAcross); placeSlope=placeAcross(row,slopeAcross);
     restHere=placeAcross(row+here,weightAcross); restSlope=placeAcross(row+here,slopeAcross);
@@ -2109,9 +2114,18 @@ void main() {
     else if(i==2) dx+=p;
     else dz=p-world;
   }
-  // The sea steps aside by where its water is drawn. The breaking wave reaches a little farther, is drawn first and lies nearer: of two
-  // layers there only one may show, they are a little see-through.
-  if(!own){ float at=(world.z-wave.C.z)/max(.1,wave.D*wave.lean); follows.x=min(10.*(wave.on-.05),min(at+1.8,2.85-at)); }
+  // The sea steps aside from the third row of the breaking wave to its third last, by where their water lies at rest: there both draw the
+  // same. The breaking wave is drawn first and lies nearer, so of the two layers, both a little see-through, only one shows.
+  // Only where it is drawn in the columns to both sides too, or the sea would open beside it. Kept within 1: pixels at the rim of a
+  // triangle are worked out a little beyond it, and a steep value would throw single ones away.
+  if(!own){
+    float u=incidence.x>0. ? -position.x : position.x;
+    follows.x=-1.;
+    if(breaksAt(laneAt(u-spacing.x).x) && breaksAt(laneAt(u+spacing.x).x) && breaksAt(base.x)){
+      float lies=base.z+crestAcross(0,weightAcross).z;
+      follows.x=clamp(min(10.*(wave.on-.05),min(lies-placeAcross(here+3,weightAcross).z,placeAcross(2*here-4,weightAcross).z-lies)/max(.1,wave.D)),-1.,1.);
+    }
+  }
   else {
     // Metres along the curve, counted from the end on this side of the lip's edge, where they are the sea's own.
     bool behind=float(row)<=floor(${sweptTip}*float(here));
@@ -2136,7 +2150,9 @@ void main() {
     int edge=int(floor(${sweptTip}*float(here)));
     bool behind=row<=edge;
     vec2 toEdge=placeAcross(edge+(behind ? 0 : 1),weightAcross).zw-placeHere.zw;
-    tube=vec4(on*shadow.x,on*smoothstep(-.25,.25,seen-shadow.y)*smoothstep(0.,.6,shadow.w),shadow.z,behind ? toEdge.x+4.*smoothstep(1.,1.3,wave.age) : toEdge.y);
+    // The mirror shows the lip above its own angle, and whatever points down shows dark water, ahead or behind.
+    float darkly=max(smoothstep(-.25,.25,seen-shadow.y),smoothstep(0.,.5,-mirrored.y));
+    tube=vec4(on*shadow.x,on*darkly*smoothstep(0.,.6,shadow.w),shadow.z,behind ? toEdge.x+4.*smoothstep(1.,1.3,wave.age) : toEdge.y);
   }
   world.y+=open.z;
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
@@ -9567,10 +9583,12 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       uniform highp sampler2D sweptLight;`+acrossShader+`
       void main(){
         float x=laneAt(position.x).x;
-        gl_Position=vec4(0.);
-        if(acrossAt(x)<0. || crestAcross(0,weightAcross).w*sweptShare(position.z)<.99) return;
+        gl_Position=vec4(0.,0.,2.,1.);
+        if(acrossAt(x)<0.) return;
         vec4 place=placeAcross(int(position.y)-1,weightAcross);
         gl_Position=projectionMatrix*viewMatrix*vec4(x,place.x+crestAcross(2,weightAcross).y,place.y,1.);
+        // The rest casts none: it lies beyond what the shadow map holds.
+        if(crestAcross(0,weightAcross).w*sweptShare(position.z)<.99) gl_Position.z=2.*gl_Position.w;
       }`,
     fragmentShader:'void main(){gl_FragColor=vec4(1.);}'}));
   lipCaster.frustumCulled=false;
