@@ -1,0 +1,53 @@
+[21:16:34] 10 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-fold2
+[21:16:34] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:16:34] start auto-translate-0102-smooth-fold2-meas (translate 472f2d14ded6)
+[21:16:35] build 472f2d14ded6 (origin/gpu/0102-smooth-fold2-meas): page
+[21:16:36] auto-translate-0102-smooth-fold2-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:16:36] start 0 (render 472f2d14ded6)
+[21:16:36] start 1 (render 472f2d14ded6)
+[21:16:36] start 2 (render 472f2d14ded6)
+[21:16:36] start 3 (render 472f2d14ded6)
+[21:16:36] start 4 (render 472f2d14ded6)
+[21:16:51] not yet: 1 lacks a shader of the guess, taken again
+[21:16:52] not yet: 4 lacks a shader of the guess, taken again
+[21:16:52] not yet: 3 lacks a shader of the guess, taken again
+[21:16:53] not yet: 2 lacks a shader of the guess, taken again
+[21:16:53] not yet: 0 lacks a shader of the guess, taken again
+[21:16:54] auto-translate-0102-smooth-fold2-meas: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:16:54] start 0 (render 472f2d14ded6)
+[21:16:54] start 2 (render 472f2d14ded6)
+[21:16:54] start 3 (render 472f2d14ded6)
+[21:16:54] start 4 (render 472f2d14ded6)
+[21:16:54] start 1 (render 472f2d14ded6)
+[21:17:07] taken 1 13.1s, counts when the translation has its 44 programs
+[21:17:07] start 5 (render 472f2d14ded6)
+[21:17:08] taken 4 13.1s, counts when the translation has its 44 programs
+[21:17:08] start 9 (render 472f2d14ded6)
+[21:17:08] taken 2 13.2s, counts when the translation has its 44 programs
+[21:17:08] start 0-2.0 (render 472f2d14ded6)
+[21:17:09] taken 0 14.8s, counts when the translation has its 44 programs
+[21:17:09] start 1-2.0 (render 472f2d14ded6)
+[21:17:10] taken 3 15.4s, counts when the translation has its 44 programs
+[21:17:10] done auto-translate-0102-smooth-fold2-meas 34.5s (1/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:17:10] done 1 13.1s (2/10)
+[21:17:10] done 4 13.1s (3/10)
+[21:17:10] done 2 13.2s (4/10)
+[21:17:10] done 0 14.8s (5/10)
+[21:17:10] done 3 15.4s (6/10)
+[21:17:10] 472f2d14ded6: 5 pictures of the guess count
+[21:17:11] taken 5 3.2s, counts when the translation has its 44 programs
+[21:17:11] done 5 3.2s (7/10)
+[21:17:11] 472f2d14ded6: 1 pictures of the guess count
+[21:17:11] taken 9 3.3s, counts when the translation has its 44 programs
+[21:17:11] done 9 3.3s (8/10)
+[21:17:11] 472f2d14ded6: 1 pictures of the guess count
+[21:17:11] taken 0-2.0 3.2s, counts when the translation has its 44 programs
+[21:17:11] done 0-2.0 3.2s (9/10)
+[21:17:11] 472f2d14ded6: 1 pictures of the guess count
+[21:17:12] taken 1-2.0 2.6s, counts when the translation has its 44 programs
+[21:17:12] done 1-2.0 2.6s (10/10)
+[21:17:12] 472f2d14ded6: 1 pictures of the guess count
+[21:17:21] metrics.js: 9 pictures in 7.77 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold2/metrics.json
+[21:17:25] sheet.js: sheets in 3.5 s
+[21:17:28] lossless.js: 18 pictures (0 as differences) 31.0 -> 12.9 MB (41.7 %), pixels checked, in 2.3 s
+[21:17:28] 10 of 10 ok in 54 s: /Users/flo/surf-gpu-work/out/0102-smooth-fold2/results.json
