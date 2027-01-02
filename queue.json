@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T11:54:39Z",
- "disk_free_gb": 197,
+ "updated": "2027-01-02T11:55:15Z",
+ "disk_free_gb": 196,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T11:54:39Z",
-   "free_gb": 197,
-   "gpu_now": 89,
+   "beat": "2027-01-02T11:55:15Z",
+   "free_gb": 196,
+   "gpu_now": 47,
    "gpu_10min": 53,
    "hold": null
   }
@@ -28,7 +28,7 @@
    "id": "0102-camera-try7",
    "since": "2027-01-02T11:52:03Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 24,
    "total": 24,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-sealight-try6",
    "since": "2027-01-02T11:52:47Z",
    "stage": "pictures",
-   "done": 13,
+   "done": 18,
    "total": 18,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-wedge-judge-face",
    "since": "2027-01-02T11:54:26Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 16,
    "total": 102,
    "large": true,
    "exclusive": false,
@@ -70,14 +70,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-closeout-before-biggest",
-   "up": 27,
-   "parts": 31,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-judge-main",
-   "up": 0,
+   "up": 10,
    "parts": 17,
    "worker": "mac-metal-ae13"
   },
@@ -176,7 +170,8 @@
    "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s",
    "failed": null,
    "parts": 31,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "40fbca584052d3af4bed9664e7c04e8246d6a512",
    "id": "0102-closeout-before-biggest"
   },
   {
