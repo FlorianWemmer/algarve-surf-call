@@ -3758,7 +3758,10 @@ vec3 waterSky(vec3 way){
   float up=max(0.,way.y);
   return mix(mix(horizonLight(way),sceneTint[3],1.-exp(-8.5*up)),sceneTint[4],1.-exp(-16.*up*up));
 }
-vec3 waterDeep(float sun){ return vec3(.144,.216,.255)*mix(vec3(1.14,.95,.99),vec3(1.21,1.14,1.16),sun)*mix(1.,.76,sceneTint[7].y); }
+// Deep water sends back what it scatters over what it loses: the losses of the way to the bed, fine sand that scatters
+// blue a little more (1/wavelength), and the light of a blue sky. Square root, at luminance 1.
+const vec3 waterOwn=vec3(.600,1.071,1.198);
+vec3 waterDeep(float sun){ return waterOwn*mix(.201,.237,sun)*mix(1.,.76,sceneTint[7].y); }
 vec3 waterLevel(vec3 skyward,float cosine,float sun,vec3 fill,float sigma){
   vec3 deep=waterDeep(sun)*fill, sky=waterSky(skyward);
   return mix(deep*deep,sky*sky+.5*aureole(skyward),waterFresnel(cosine,sigma));
@@ -3937,6 +3940,9 @@ void main(){
   vec3 ray = reflect(-v,n);
   float dip=ray.y;
   if(dip<0.) ray.y=.11*(1.-exp(5.*dip));
+  // On a face many ripples cross the horizon: their spread rounds it off, or each one would mirror the land as a thin line.
+  float low=dip-.11;
+  ray.y=mix(ray.y,.11+.5*(low+sqrt(low*low+.02)),wallSlope*(1.-unresolved)*smoothstep(.12,.55,face*crest.w));
   float slopeVariance=.003+.00512*max(breeze,2.7);
   float lost=clamp(sea.z,0.,1.);
   float variance=slopeVariance*max(unresolved,lost);
@@ -3966,7 +3972,7 @@ void main(){
   fresnel=max(fresnel,mix(mix(fresnel,levelFresnel,calm),.021+.979*pow(1.-clamp(dot(plane,v),0.,1.),5.*exp(-2.69*faceSigma))
     /(1.+22.7*faceSigma*sqrt(faceSigma)),faceShare));
 #endif
-  vec3 body = mix(vec3(.123,.190,.232),vec3(.239,.334,.353),.1768+.21*crest.z);
+  vec3 body = waterOwn*mix(.181,.318,.1768+.21*crest.z);
 #ifndef JET
   // A crest stands in the light on both sides: traced through the water, up to a third more comes out of it than beside it.
   body*=1.+.15*smoothstep(.3,.8,world.y/max(.4,face*crest.w));
@@ -4141,8 +4147,7 @@ void main(){
 #ifdef JET
   body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.x);
 #else
-  body*=min(min(1.-hidden*across,1.-.5*tube.x),min(1.-.28*wall*frontSide*across*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)*across))
-    *mix(vec3(1.),vec3(.68,1.,.98),tube.x);
+  body*=min(min(1.-hidden*across,1.-.5*tube.x),min(1.-.28*wall*frontSide*across*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)*across));
 #endif
   bounce=mix(bounce,vec3(luma(bounce)),.14);
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
@@ -4167,8 +4172,9 @@ void main(){
   float fromBehind=max(0.,-dot(sunDir.xz,onward)), toSun=max(0.,-dot(v,sunDir));
   vec3 looking=-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]);
   float intoSun=lipSun*smoothstep(.8,.95,max(toSun,dot(looking,sunDir)));
-#endif
+#else
   inner+=.10*tube.x*lipBack*sunLight*vec3(.55,.75,.70);
+#endif
 #ifndef JET
   // Light that crosses the crest to the eye, in and out again, by the loss on the way to the bed: most under the crest, none at the foot.
   // The sky's is scattered on its way and has the water's own colour, the sun's comes straight and greener.
@@ -4187,9 +4193,11 @@ void main(){
     vec3 behind=mix(.35*inner*inner,lipPassed*skyThrough*skyThrough,roof);
     inner=sqrt(mix(inner*inner,mix(.6*inner*inner+lit,behind,lipClear),lipThin));
   }
-  float climbs=k*dot(incidence.xy,vec2(ray.x,-ray.z)), crestTurn=mod(crest.x,6.2831853);
+  // On a face, the share of the ripples that mirror the wave's own wall: the ray at the slope of the wave, and their spread around it.
+  vec3 wallRay=mix(ray,reflect(-v,plane),wall); float wallBlur=mix(.02+spreadY,2.66*sqrt(slopeVariance),wall);
+  float climbs=k*dot(incidence.xy,vec2(wallRay.x,-wallRay.z)), crestTurn=mod(crest.x,6.2831853);
   float toWall=(climbs>0. ? 6.2831853-crestTurn : crestTurn)/max(1.e-4,abs(climbs)), belowCrest=max(0.,.62*H-world.y);
-  float walled=(1.-smoothstep(-.02-spreadY,.02+spreadY,(ray.y*toWall-belowCrest)/max(.5,toWall)))
+  float walled=(1.-smoothstep(-wallBlur,wallBlur,(wallRay.y*toWall-belowCrest)/max(.5,toWall)))
     *smoothstep(.12,.55,H)*smoothstep(.15,.8,belowCrest);
   bounce=mix(bounce,inner,walled);
 #endif
@@ -5339,9 +5347,11 @@ function* village(T,spot,coast,light,load,redraw) {
   coast.geometry.userData.height=(x,z)=>Math.max(h(x,z),rooftop(x,z));
   const buildings=new T.Mesh(g,material);
   coast.userData.roofs=g;
+  buildings.name='buildings';
   coast.add(buildings);
   const streets=yield* pavedRoads(T,coast.geometry.userData.streets,h,light);
   if (!streets) return;
+  streets.name='streets';
   coast.add(streets);
   const paving=yield* indexHeights(streets.geometry,8), {ground}=coast.geometry.userData;
   coast.geometry.userData.ground=(x,z)=>Math.max(ground(x,z),paving(x,z));
@@ -5593,6 +5603,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
   mesh.setColorAt(0,new T.Color());
   mesh.frustumCulled=false;
   mesh.visible=false;
+  mesh.name='beach';
   group.add(mesh);
   const bone=new T.Object3D(), up=new T.Vector3(0,1,0);
   const coat=[0x8f5a43,0x47606f,0xb9a98a,0x55685e,0x6b4549,0x4a4e52,0x72878c,0xc6c0b4,0x927549,0x3f3d47];
@@ -9396,12 +9407,13 @@ function seaLanes({eye,right,up,ahead,tanX,tanY,focal},lines,columns,edge=12,kno
 }
 // How large the scene is drawn, in pixels, and the least ms from one picture to the next (beat): 10.5 for full motion,
 // 32 for every other picture. It gets smaller only when pictures come late and the card is what takes so long, at once
-// by as much as it needs. It grows when the card has time to spare, or for a try after a long calm, and waits for a
+// by as much as it needs. A few late ones are enough when the card needs nearly the whole 16.7 ms. A phone starts small
+// (start). It grows when the card has time to spare, or for a try after a long calm, and waits for a
 // quiet moment to do so. After a try that fails the next one is a long time off. What holds is kept for the next visit.
 // A smaller size that wins no time is taken back: the browser may show 30 pictures a second to save the battery.
-function pacer({most,least,phone},kept,keep) {
+function pacer({most,least,start,phone},kept,keep) {
   const enough=12, first=30000, clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-  let pixels=kept>0 ? clamp(kept,least,most) : most, beat=10.5, cost=enough, costs=[], seen=0, late=0, span=0, mean=0, slow=0, skip=0, calm=0, patience=first, before=null, larger=null, helps=true;
+  let pixels=kept>0 ? clamp(kept,least,most) : start, beat=10.5, cost=enough, costs=[], seen=0, late=0, span=0, mean=0, slow=0, skip=0, calm=0, patience=first, before=null, larger=null, helps=true;
   function set(to,every) {
     pixels=Math.max(least,to);
     beat=every;
@@ -9430,7 +9442,7 @@ function pacer({most,least,phone},kept,keep) {
         costs=[];
         if (share>.02) calm=0;
         if (share<=.12 && beat<20) { helps=true; larger=null; }
-        slow=share>.4 ? 3 : share>.12 ? slow+1 : 0;
+        slow=share>.4 || share>.12 && cost>18 ? 3 : share>.12 || share>.04 && cost>15 ? slow+1 : 0;
       }
       const size=Math.min(pixels,whole);
       if (slow>=3) {
@@ -9536,6 +9548,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         gl_FragColor=vec4(c,1.);
       }`
   }));
+  sky.name='sky';
   sky.renderOrder = 1;
   scene.background = new T.Color();
   scene.matrixAutoUpdate=waterGroup.matrixAutoUpdate=false;
@@ -9688,6 +9701,10 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
   const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
+  lipMesh.name='lip';
+  puffs.name='whitewater';
+  sea.name='sea';
+  deepSea.name='deep sea';
   waterGroup.add(sea,deepSea,puffs);
   uniforms.foamField={value:null};
   Object.assign(uniforms,{seaSlope:{value:null},seaHeight:{value:null},seaCells:{value:volume ? 256 : 128}});
@@ -9697,6 +9714,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   waterGroup.add(reflected);
   let lineup={bases:[],limit:0};
   const riders=new T.Group();
+  riders.name='surfers';
   reflected.add(riders);
   const {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through,throwAt,parts:riderParts} = makeRider(T,riders,uniforms,camera,volume);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
@@ -9868,6 +9886,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   uniforms.tracedPlaces.value=maps.tracedPlaces;
   uniforms.metPlaces.value=maps.metPlaces;
   uniforms.sweptLight.value=maps.sweptLight;
+  surf.spray.name='spray';
   waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();
   const ashore=beachgoers(T,waterGroup,uniforms), life=streetLife(T,waterGroup,uniforms), ahead=new T.Vector3(), feet=new T.Vector3();
@@ -10119,7 +10138,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const reef=new T.Vector3(), rockBed=rockMap();
     const land=yield* headlands(T,spot,grain,reef,{...uniforms,rockBed:{value:rockBed}},volume);
     yield* village(T,spot,land,uniforms,load,arrive);
-    land.add(yield* scrub(T,land,volume,uniforms.pixelHeight));
+    land.name='land';
+    land.add(Object.assign(yield* scrub(T,land,volume,uniforms.pixelHeight),{name:'scrub'}));
     return {land,reef,rockBed};
   }
   function prepare(spot) {
@@ -10239,7 +10259,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true, blending = false, preview=false, handover = 0;
   const most=volume ? 8300000 : 2600000;
-  const tempo=pacer({most,least:560000,phone:!volume},+stored('surf-pixels'),pixels=>stored('surf-pixels',Math.round(pixels)));
+  const tempo=renderer.tempo ?? pacer({most,least:560000,start:volume ? most : 1000000,phone:!volume},+stored('surf-size'),pixels=>stored('surf-size',Math.round(pixels)));
   let crisp=1;
   const shot={time:0,eye:new T.Vector3(),turn:new T.Quaternion()};
   const fullScale=()=>Math.min(devicePixelRatio,2.1);
@@ -10353,7 +10373,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     if (canvas.style.visibility === 'hidden' || !visible || document.hidden || !canvas.clientWidth) return;
     if (!open && !ready(ms)) { if (compiled && !compiled.done) return; frame=requestAnimationFrame(render); return; }
     const idle=preview && !dirty && !flight && !blending && view.r===target;
-    if (dirty || ms-previous >= (idle ? 64 : flight ? 10.5 : tempo.beat)) {
+    if (!renderer.behind && (dirty || ms-previous >= (idle ? 64 : flight ? 10.5 : tempo.beat))) {
       if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);
       // The first wave breaks when the picture has faded in.
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
@@ -10364,6 +10384,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       tuneResolution(ms-previous,take?.shot);
       previous = ms;
       dirty = false;
+      renderer.scope('camera');
       const w = canvas.clientWidth, h = canvas.clientHeight;
       camera.aspect = w/h;
       updateImagery();
@@ -10446,17 +10467,21 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         const shadow=(1-smoothstep(camera.position.y,600,1200))*(1-cloudTransmission());
         uniforms.directSun.value=uniforms.skySun.value*(1-.88*shadow);
         uniforms.sceneTint.value[8].z*=1-.88*shadow;
+        renderer.scope('people');
         ashore(coast,photo===beach ? texture : null,camera,Math.abs(Math.round(beach.x)),S.mode==='still' && S.stage ? behindCard : null);
         life.move(lineup,uniforms.clock.value,camera.position,camera.getWorldDirection(ahead));
         paddle(lineup);
         simplified(true);
+        renderer.scope('waves');
         windSea.update();
         surf.update(beach.spot.id);
         stand(renderer);
+        renderer.scope('shadows');
         followGround(focus,floor);
         castShadows();
       }
       if (near>0) { seaGrid.suit(camera.position.distanceTo(riderAt.set(focus.x,floor,focus.z))); layOut(); plumb(); }
+      renderer.scope('mirror');
       reflectCoast(focus,floor,near);
       if (near>0) {
         const small=camera.position.y>10+.04*rows*camera.projectionMatrix.elements[5];
@@ -10465,6 +10490,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         simplified(small);
       }
       paint=()=>{
+      renderer.scope('picture');
       const swung=shot.eye.distanceTo(camera.position), turned=shot.turn.angleTo(camera.quaternion);
       shot.turn.copy(camera.quaternion);
       film.begin(swung<1.e-3 && turned<1.e-4 && near===1 && moving,camera,share,finer);
@@ -10482,6 +10508,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         overview.detail.value=near;
         overview.opacityScale.value=1;
       } else renderer.render(scene,camera);
+      renderer.scope('finish');
       const ticked=uniforms.clock.value-shot.time;
       const keep=moving && !flight && ticked>0 && ticked<.06 ? .45*Math.exp(-ticked/.036)*Math.exp(-swung*9) : 0;
       shot.time=uniforms.clock.value;
@@ -10496,11 +10523,12 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       }
       };
       paint();
+      renderer.scope();
       if (!S.overview && (ms-told>400 || Math.abs(uniforms.clock.value-toldAt)>2)) { told=ms; toldAt=uniforms.clock.value; tellSet(); }
       if (!open && (!awaiting.size || ms-born>6000)) { reveal(); return; }
       if (coming || chores.length) work(4);
     }
-    if (!frame && ((moving && (waterGroup.visible || preview)) || blending || flight || pulled() || easing || veil.left>0 || slides.length || view.r!==target || !open)) frame=requestAnimationFrame(render);
+    if (!frame && (dirty || (moving && (waterGroup.visible || preview)) || blending || flight || pulled() || easing || veil.left>0 || slides.length || view.r!==target || !open)) frame=requestAnimationFrame(render);
   }
   function invalidate() {
     dirty = true;

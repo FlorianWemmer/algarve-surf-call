@@ -253,7 +253,7 @@ def write(programs):
 
 BLIND = """
 const none=()=>{}, __blind={capabilities:{maxTextureSize:8192},autoClear:true,
-  render:none,setRenderTarget:none,setClearColor:none,clearDepth:none,initTexture:none,copyFramebufferToTexture:none,present:none,show:none,done:()=>Promise.resolve(),pour:(map,late,then)=>then(),
+  render:none,setRenderTarget:none,setClearColor:none,clearDepth:none,initTexture:none,copyFramebufferToTexture:none,present:none,show:none,scope:none,done:()=>Promise.resolve(),pour:(map,late,then)=>then(),
   compile(o){const s=new Set();o.traverse(x=>x.material&&s.add(x.material));return s;},setSize(w,h){this.w=w;this.h=h;},getDrawingBufferSize(v){return v.set(this.w||1,this.h||1);},
   isReady:()=>true,windSea:()=>({update:none}),simulate:()=>({update:none,sheet:[],spray:{isObject3D:true,parent:null,removeFromParent:none,dispatchEvent:none,traverse:none,updateMatrixWorld:none}})};
 """

@@ -89,7 +89,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   function recording() {
     if (!encoder) {
       encoder=device.createCommandEncoder();
-      queueMicrotask(()=>{ const shows=presents; if (shows) present(); flush(); if (shows && timing) timed(); });
+      queueMicrotask(()=>{ const shows=presents; if (shows) present(); flush(); if (shows) sent(); });
     }
     return encoder;
   }
@@ -117,21 +117,29 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   function destroy(gpu) { if (gpu) { flush(); gpu.destroy(); } }
 
   // ---- time ----
-  // What the card needs for a picture: by its own clock from time() to the copy to the canvas, or else from handing
-  // the work over until it is done. One picture at a time.
-  let clock=device.features.has('timestamp-query') && {querySet:device.createQuerySet({type:'timestamp',count:2}),
+  // What the card needs for a picture: by its own clock from time() to the copy to the canvas, or else until it is done,
+  // from handing it over or from the end of the one before. One picture at a time. Safari ends a pass on its clock when
+  // the corners are done, not the pixels (WebKit bug 338195), and a slow picture would look like a fast one.
+  let clock=device.features.has('timestamp-query') && !navigator.vendor.startsWith('Apple') && {querySet:device.createQuerySet({type:'timestamp',count:2}),
     ticks:device.createBuffer({size:16,usage:BUFFER.QUERY_RESOLVE|BUFFER.COPY_SRC}),copy:device.createBuffer({size:16,usage:BUFFER.COPY_DST|BUFFER.MAP_READ})};
-  let timing=null, reads=false;
+  let timing=null, reads=false, queued=0, ended=0;
   function time(then) {
     if (timing || reads) return;
     timing=then;
     if (clock) recording().beginComputePass({timestampWrites:{querySet:clock.querySet,beginningOfPassWriteIndex:0}}).end();
   }
-  function timed() {
-    const then=timing, from=performance.now(), tell=ms=>{ reads=false; then(ms); };
+  function sent() {
+    const then=timing, from=performance.now(), tell=ms=>{ reads=false; then(ms); }, own=clock;
     timing=null;
-    reads=true;
-    if (!clock) return queue.onSubmittedWorkDone().then(()=>tell(performance.now()-from));
+    reads||=!!then;
+    queued++;
+    queue.onSubmittedWorkDone().then(()=>{
+      const end=performance.now(), ms=end-Math.max(from,ended);
+      ended=end;
+      queued--;
+      if (then && !own) tell(ms);
+    });
+    if (!then || !own) return;
     clock.copy.mapAsync(GPUMapMode.READ).then(()=>{
       const [a,b]=new BigInt64Array(clock.copy.getMappedRange()), ms=Number(b-a)/1e6;
       clock.copy.unmap();
@@ -533,7 +541,8 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   function collect(object,camera,solid,clear) {
     if (!object.visible) return;
     const order=object.renderOrder, m=object.material;
-    if (object.native) clear.push({object,z:0,order});
+    if (api.leaveOut?.(object));
+    else if (object.native) clear.push({object,z:0,order});
     else if (object.layers.test(camera.layers) && (object.isMesh || object.isPoints) && m.visible && object.geometry && (!object.frustumCulled || frustum.intersectsObject(object)))
       (m.transparent ? clear : solid).push({object,m,z:at.setFromMatrixPosition(object.matrixWorld).applyMatrix4(viewProjection).z,order});
     for (const child of object.children) collect(child,camera,solid,clear);
@@ -692,7 +701,11 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
 
   let copied=null, reading=false;
   const api={
-    device,autoClear:true,main:null,
+    device,autoClear:true,main:null,precise:!!clock,
+    // Two pictures are on their way to the screen: one more would only wait there and come late.
+    get behind() { return queued>1; },
+    // Marks where a part of the work for a picture begins. For profile.js, which also sets leaveOut() and tempo.
+    scope() {},
     // The part of the target to draw into, as x, y, width and height. Clearing always takes all of it.
     region:null,
     // How many pixels of the screen one of the picture stands for, each way, for what stands still and for
