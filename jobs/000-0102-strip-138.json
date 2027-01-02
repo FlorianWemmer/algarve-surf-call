@@ -1,0 +1,89 @@
+{
+ "note": "Strip: sea ends on a row of the breaking wave, Carrapateira phone",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tg",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tm",
+   "build": "origin/gpu/0102-one-strip-seam",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "name": "carra-gap",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "film/carra-gap.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "name": "carra-page",
+   "build": "origin/gpu/0102-one-strip-seam",
+   "hide": "riders,people",
+   "out": "film/carra-page.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=above",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "name": "tonel-gap",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "film/tonel-gap.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=above",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "name": "tonel-page",
+   "build": "origin/gpu/0102-one-strip-seam",
+   "hide": "riders,people,heap,spray",
+   "out": "film/tonel-page.png"
+  }
+ ]
+}
