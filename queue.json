@@ -1,35 +1,46 @@
 {
- "updated": "2027-01-02T12:12:14Z",
+ "updated": "2027-01-02T12:12:47Z",
  "disk_free_gb": 195,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:12:14Z",
+   "beat": "2027-01-02T12:12:47Z",
    "free_gb": 195,
-   "gpu_now": 53,
+   "gpu_now": 49,
    "gpu_10min": 54,
    "hold": null
   }
  ],
- "running": [],
- "waiting": [],
- "uploading": [
+ "running": [
   {
-   "id": "0102-closeout-rides",
-   "up": 7,
-   "parts": 25,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-lip-slab-lab",
-   "up": 0,
-   "parts": 4,
+   "id": "0102-sealight-through-final",
+   "since": "2027-01-02T12:12:21Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T12:12:43Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 21,
+   "ok": 9,
+   "total": 9,
+   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "f7f4716b0c9af9e5d3629ef2259ff6e77e09be4d",
+   "id": "0102-foam-torn3"
+  },
   {
    "at": "2027-01-02T12:12:01Z",
    "worker": "mac-metal-ae13",
@@ -39,7 +50,8 @@
    "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 17.7 s",
    "failed": null,
    "parts": 25,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "2bba50e11c9c2194869175a1d68228e29786f64f",
    "id": "0102-closeout-rides"
   },
   {
@@ -51,7 +63,8 @@
    "result": "7/7 ok, JOBS 5, adapter apple/metal-3",
    "failed": null,
    "parts": 4,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "9042fc9a9b0b43ff41ce3a877146034610345f51",
    "id": "0102-lip-slab-lab"
   },
   {
@@ -534,19 +547,6 @@
    "uploaded": true,
    "commit": "1e42ee83eacd869af1785de9e6412f6211cf41e2",
    "id": "0102-lip-slab5"
-  },
-  {
-   "at": "2027-01-02T11:47:41Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 70,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "a164740a8961358e4cf6e8a122d13ced29f055e1",
-   "id": "0102-farm-time2"
   }
  ]
 }

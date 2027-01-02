@@ -2,23 +2,22 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:12:14Z",
+ "beat": "2027-01-02T12:12:47Z",
  "free_gb": 195,
- "gpu_now": 53,
+ "gpu_now": 49,
  "gpu_10min": 54,
  "hold": null,
- "running": [],
- "uploading": [
+ "running": [
   {
-   "id": "0102-closeout-rides",
-   "up": 7,
-   "parts": 25
-  },
-  {
-   "id": "0102-lip-slab-lab",
-   "up": 0,
-   "parts": 4
+   "id": "0102-sealight-through-final",
+   "since": "2027-01-02T12:12:21Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
   }
  ],
+ "uploading": [],
  "upload_trouble": null
 }
