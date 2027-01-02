@@ -2037,7 +2037,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       float x=${memoryRange[0].toFixed(1)}+uv.x*${(memoryRange[1]-memoryRange[0]).toFixed(1)}, d=${memoryRange[3].toFixed(1)}-uv.y*${(memoryRange[3]-memoryRange[2]).toFixed(1)};
       float dt=memoryStep.x;
       vec4 was=texture2D(memoryBefore,uv-vec2(alongshore/${(memoryRange[1]-memoryRange[0]).toFixed(1)},memoryStep.z/${(memoryRange[3]-memoryRange[2]).toFixed(1)})*dt);
-      float lo=memoryStep.y*memoryRule.x*mix(1.,2.5,smoothstep(.05,.5,was.g)), hi=memoryStep.y*memoryRule.y*mix(1.,2.5,smoothstep(.05,.5,was.b));
+      float lo=memoryStep.y*memoryRule.x*mix(1.5,2.5,smoothstep(.05,.35,was.g)), hi=memoryStep.y*memoryRule.y*mix(1.5,2.5,smoothstep(.05,.35,was.b));
       vec4 now=vec4(was.r*exp(-dt/memoryRule.z),min(1.,was.g*exp(-dt/lo)+was.r*ripened(lo,dt)),min(1.,was.b*exp(-dt/hi)+was.r*ripened(hi,dt)),min(60.,was.a+dt));
       float phase=phaseAt(x,d,clock), n=floor(phase/6.2831853);
       if(dt>0. && n>floor((phase-omega*dt)/6.2831853)){
@@ -3903,8 +3903,9 @@ vec4 foamAt(vec2 p,vec2 px,vec2 py,float c,float pixel){
 }
 // Foam lies as thick on average as lies says, 1 hides 95 %. It drains and tears, so the thinner, the less of the water it covers.
 float foamSpread(float lies){ return 1.-exp(-2.8*pow(lies,.65)); }
-// Old foam is a single layer of bubbles, which never hides all. Only thick foam does.
-float foamTop(float lies){ return foamHides(.12+1.6*lies); }
+// Old foam is a single layer of bubbles, which never hides all. Only thick foam does. Its holes grow, but what is left between them
+// stays white until it tears.
+float foamTop(float lies){ return foamHides(max(.12+1.6*lies,.42*smoothstep(0.,.05,lies))); }
 // What it hides on average: it thickens with the square of the way from the rim of a hole, so most of a thread is thin
 // and only its knots are white.
 float foamMean(float lies,float covers){ float a=3.*sqrt(max(1.e-6,lies/max(1.e-4,covers))); return foamTop(lies)*covers*(1.-.886*tanh(1.129*a)/a); }
@@ -4674,7 +4675,8 @@ void main(){
 #endif
     // It lies in rafts of 3 to 15 m with nearly clear water between them, the more the older it is.
     float rafts=eddy-.7, patches=min(2.2,mix(.9*exp(2.*rafts),.65*exp(5.*rafts),smoothstep(.5,4.,age))), drained=newest*min(1.2,patches);
-    float lies=.95*pow(drained,1.25)+.25*(1.-steepOff)*lace*patches;
+    // What fresh white turns into lies thick at first and opens over about ten seconds.
+    float lies=.95*pow(drained,1.25)+(.32+.8*exp(-.25*age)*(1.-exp(-age)))*(1.-steepOff)*lace*patches;
     // Fresh white on the front of a wave means that it still rolls there: decimetres of bubbles, closed. The bubbles below tell how
     // long it has been turning, so it is torn at the foot and closed above. Behind the crest it drains to the net.
     float rolls=0.;
