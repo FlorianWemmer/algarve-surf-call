@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:25:05Z",
+ "updated": "2027-01-02T16:26:23Z",
  "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:25:05Z",
+   "beat": "2027-01-02T16:26:23Z",
    "free_gb": 166,
    "gpu_now": 0,
-   "gpu_10min": 19,
+   "gpu_10min": 17,
    "hold": null
   }
  ],
@@ -123,6 +123,17 @@
    "exclusive": false,
    "needs": [
     "metal"
+   ]
+  },
+  {
+   "id": "0102-one-white-check6",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
    ]
   }
  ],
