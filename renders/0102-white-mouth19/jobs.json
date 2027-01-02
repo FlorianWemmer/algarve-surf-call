@@ -1,0 +1,87 @@
+{
+ "note": "White in the open end of the tube at Carrapateira, and that it does not show elsewhere",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "a5be165eb78a4dd7aa4553241596b650d86bdeb9",
+   "keep": true,
+   "name": "translate-weld19"
+  },
+  {
+   "type": "translate",
+   "build": "8cab681ea6baa975c63abe9b460bd313283a5169",
+   "keep": true,
+   "name": "translate-mouth19"
+  },
+  {
+   "clock": "2027-01-01T09:00",
+   "at": 0.1,
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side",
+   "build": "a5be165eb78a4dd7aa4553241596b650d86bdeb9",
+   "name": "weld19-carr",
+   "out": "weld19/carr.png"
+  },
+  {
+   "clock": "2027-01-01T09:00",
+   "at": 0.1,
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side",
+   "build": "8cab681ea6baa975c63abe9b460bd313283a5169",
+   "name": "mouth19-carr",
+   "out": "mouth19/carr.png"
+  },
+  {
+   "clock": "2027-01-01T09:00",
+   "at": 0.1,
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=front",
+   "build": "a5be165eb78a4dd7aa4553241596b650d86bdeb9",
+   "name": "weld19-carf",
+   "out": "weld19/carf.png"
+  },
+  {
+   "clock": "2027-01-01T09:00",
+   "at": 0.1,
+   "size": "1280x720",
+   "dpr": 1,
+   "hide": "riders,people",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=front",
+   "build": "8cab681ea6baa975c63abe9b460bd313283a5169",
+   "name": "mouth19-carf",
+   "out": "mouth19/carf.png"
+  }
+ ]
+}

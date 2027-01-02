@@ -1,0 +1,32 @@
+[19:54:38] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-mouth19
+[19:54:45] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:54:45] start translate-weld19 (translate a5be165eb78a)
+[19:54:45] start translate-mouth19 (translate 8cab681ea6ba)
+[19:54:52] build a5be165eb78a (a5be165eb78a4dd7aa4553241596b650d86bdeb9): page
+[19:54:52] build 8cab681ea6ba (8cab681ea6baa975c63abe9b460bd313283a5169): page
+[19:54:57] translate-mouth19: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:54:58] translate-weld19: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:55:09] start mouth19-carr (render 8cab681ea6ba)
+[19:55:10] translate-mouth19: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:55:15] start mouth19-carf (render 8cab681ea6ba)
+[19:55:22] translate-weld19: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:55:22] start weld19-carr (render a5be165eb78a)
+[19:55:24] start weld19-carf (render a5be165eb78a)
+[19:55:24] done translate-mouth19 31.9s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:55:24] taken mouth19-carr 15.6s, counts when the translation has its 44 programs
+[19:55:24] done mouth19-carr 15.6s (2/6)
+[19:55:24] 8cab681ea6ba: 1 pictures of the guess count
+[19:55:30] taken mouth19-carf 14.6s, counts when the translation has its 44 programs
+[19:55:30] done mouth19-carf 14.6s (3/6)
+[19:55:30] 8cab681ea6ba: 1 pictures of the guess count
+[19:55:33] taken weld19-carr 11.3s, counts when the translation has its 44 programs
+[19:55:33] done translate-weld19 41.3s (4/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:55:33] done weld19-carr 11.3s (5/6)
+[19:55:33] a5be165eb78a: 1 pictures of the guess count
+[19:55:34] taken weld19-carf 10.3s, counts when the translation has its 44 programs
+[19:55:34] done weld19-carf 10.3s (6/6)
+[19:55:34] a5be165eb78a: 1 pictures of the guess count
+[19:55:36] metrics.js: 4 pictures in 1.61 s: /Users/flo/surf-gpu-work/out/0102-white-mouth19/metrics.json
+[19:55:38] sheet.js: sheets in 1.7 s
+[19:55:39] lossless.js: 8 pictures (0 as differences) 10.8 -> 4.0 MB (37.4 %), pixels checked, in 0.6 s
+[19:55:39] 6 of 6 ok in 61 s: /Users/flo/surf-gpu-work/out/0102-white-mouth19/results.json
