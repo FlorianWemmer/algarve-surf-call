@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T00:19:22Z",
- "disk_free_gb": 131,
+ "updated": "2027-01-02T00:19:56Z",
+ "disk_free_gb": 130,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:19:22Z",
-   "free_gb": 131,
-   "gpu_now": 61,
+   "beat": "2027-01-02T00:19:56Z",
+   "free_gb": 130,
+   "gpu_now": 62,
    "gpu_10min": 74,
    "hold": null
   }
@@ -17,8 +17,8 @@
   {
    "id": "000-0-2300-shoulder-cuts2",
    "since": "2027-01-02T00:03:28Z",
-   "stage": "pictures",
-   "done": 30,
+   "stage": "shaders",
+   "done": 31,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "000-2227-foamlook-8",
    "since": "2027-01-02T00:08:24Z",
    "stage": "pictures",
-   "done": 69,
+   "done": 76,
    "total": 135,
    "large": true,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-1-0002-tube-slabdbg",
    "since": "2027-01-02T00:17:05Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 2,
    "total": 2,
    "large": false,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "000-0-1-0018-early-g",
    "since": "2027-01-02T00:17:12Z",
    "stage": "pictures",
-   "done": 33,
+   "done": 56,
    "total": 78,
    "large": true,
    "exclusive": false,
