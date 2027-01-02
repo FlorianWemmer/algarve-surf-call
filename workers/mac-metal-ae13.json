@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T12:57:14Z",
- "free_gb": 171,
- "gpu_now": 77,
- "gpu_10min": 46,
+ "beat": "2027-01-02T12:57:53Z",
+ "free_gb": 170,
+ "gpu_now": 89,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
@@ -29,7 +29,7 @@
   {
    "id": "0102-sealight-t11",
    "since": "2027-01-02T12:53:30Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 33,
    "total": 33,
    "large": false,
@@ -57,7 +57,7 @@
    "id": "0102-wedge-one-main",
    "since": "2027-01-02T12:55:03Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 10,
    "total": 31,
    "large": false,
    "exclusive": false
