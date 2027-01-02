@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:52:11Z",
- "free_gb": 159,
- "gpu_now": 0,
- "gpu_10min": 44,
+ "beat": "2027-01-02T17:52:50Z",
+ "free_gb": 158,
+ "gpu_now": 73,
+ "gpu_10min": 42,
  "hold": null,
  "running": [
   {
@@ -14,24 +14,6 @@
    "stage": "checks",
    "done": 8,
    "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-heap6",
-   "since": "2027-01-02T17:49:39Z",
-   "stage": "commit",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-gate13",
-   "since": "2027-01-02T17:49:39Z",
-   "stage": "shaders",
-   "done": 27,
-   "total": 27,
    "large": false,
    "exclusive": false
   },
@@ -45,19 +27,10 @@
    "exclusive": false
   },
   {
-   "id": "000-0102-strip-83",
-   "since": "2027-01-02T17:51:07Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-camera-under7",
    "since": "2027-01-02T17:52:05Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 47,
    "large": false,
    "exclusive": false
@@ -65,32 +38,31 @@
   {
    "id": "0102-closeout-uneven-check",
    "since": "2027-01-02T17:52:11Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-under8",
+   "since": "2027-01-02T17:52:19Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 47,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-crater-after191",
-   "up": 10,
-   "parts": 13
-  },
-  {
-   "id": "0102-crater-z305b",
+   "id": "000-0102-strip-83",
    "up": 0,
-   "parts": 9
-  },
-  {
-   "id": "0102-sealight-meia1",
-   "up": 0,
-   "parts": 1
+   "parts": 5
   },
   {
    "id": "0102-white-flicker1",
-   "up": 0,
+   "up": 1,
    "parts": 81
   },
   {
@@ -597,6 +569,16 @@
    "id": "0102-camera-under6",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-white-heap6",
+   "up": 0,
+   "parts": 25
+  },
+  {
+   "id": "0102-veil-gate13",
+   "up": 0,
+   "parts": 3
   },
   {
    "id": "c2-check",
