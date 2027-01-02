@@ -553,6 +553,9 @@ const setShader=`
 uniform vec2 setPlan[11];
 uniform vec4 setHeights[10];
 uniform float uneven;
+uniform float look;
+uniform float off_;
+bool without(float n){ return abs(off_-n)<.5; }
 uniform vec4 crestSeed;
 float crestLead(float x,float phase){
   vec2 X=vec2(x,0.), b=${crestBands.map(([a,along,wave,start])=>`${a.toFixed(2)}*cos(${along.toFixed(3)}*X${wave ? `+(${wave.toFixed(2)})*phase` : ''}${start ? `+(${start.toFixed(5)})` : ''})`).join('+')};
@@ -730,7 +733,7 @@ function waveUniforms(T) {
   const heights=bakeHeight(), heightMap=smoothMap(T,heights.data,heights.width,heights.height);
   heightMap.type=T.HalfFloatType;
   return {heightMap:{value:heightMap},face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
-          closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},crestSeed:{value:new T.Vector4()},peelGain:{value:.065},sectionBands:{value:1},
+          closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},look:{value:+(/look=(\d+)/.exec(globalThis.location?.hash ?? '')?.[1] ?? 0)},off_:{value:+(/off=(\d+)/.exec(globalThis.location?.hash ?? '')?.[1] ?? 0)},crestSeed:{value:new T.Vector4()},peelGain:{value:.065},sectionBands:{value:1},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
           crestBend:{value:Object.assign(smoothMap(T,new Uint16Array(4*barTexels),barTexels,1),{type:T.HalfFloatType,metres:new Float32Array(barTexels),half:T.DataUtils.toHalfFloat})},
           bankLine:{value:Object.assign(smoothMap(T,new Uint8Array(4*barTexels*barWaves).map((_,i)=>[128,255,0,0][i%4]),barTexels,barWaves),{wrapT:T.RepeatWrapping})},
@@ -1355,6 +1358,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   // swell passes 1 on the way there the bank would come in faster than one moves on, and the sea would fold.
   float near=6.2831853*floor(phase/6.2831853+.5), off=phase-near;
   float offshore=mix(outerShift(x,crestGroup(x,near)),outerShift(x,group),smoothstep(1.,3.1415927,abs(off)));
+  if(without(4.)) offshore=0.; if(without(5.)) offshore=outerShift(x,crestGroup(x,near));
   bank+=offshore;
   if(d<=65.){
     float room=65.-bank, lead=min(7.,.2*room), u=clamp((d-bank-lead)/(room-lead),0.,1.);
@@ -1381,10 +1385,11 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float peak = cos(phase), slope = sin(phase);
   float toBank=bank-d+slope/(k*max(.38,incidence.y)), run=max(0.,toBank);
   float lip=peeling(x,phase-slope,run-ownLine(x,group));
+  if(without(1.)) lip=1.; if(without(2.)) lip=0.; if(without(3.)) attenuation=1.;
   float loss=group*mix(1.,mix(max(attenuation,1.),attenuation,lip),beach*(1.-smoothstep(0.,6.,db)));
   // Half the wave height. crestRise() also sets lag, which the next lines need.
   float a = .5*face*loss*shoal*crestRise(x,phase,d-bank);
-  a*=lag;
+  if(!without(8.)) a*=lag;
   float travel = min(.72/k,excursion*loss*shoal*lag);
   float p2 = peak*peak;
   vec3 pass = 1.-smoothstep(vec3(1.2),vec3(3.14),stepAngle*vec3(1.,2.,3.));
@@ -1398,9 +1403,9 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float born=lipAgeOf(hard,(off+(bank-clamp(throwing.x,-7.,${lipCarry.toFixed(1)})-d)*rate)/omega,tall);
   // While the lip flies the table holds its top. Here the face below counts, which stays as it stood at the throw until the lip is down:
   // the swept surface joins it and the lip looks for its ground there.
-  born=mix(born,min(born,max(0.,2.25*(born-1.))),smoothstep(0.,.3,lipped));
+  born=mix(born,min(born,max(0.,2.25*(born-1.))),smoothstep(0.,.3,lipped)*(abs(look-1.)<.5 ? 0. : 1.)+(abs(look-2.)<.5 ? 1. : 0.)*(1.-smoothstep(0.,.3,lipped)));
   // Out in deeper water the same wave is longer for its height (solitary wave).
-  place/=pow(1.+.0195*max(0.,d-bank)/max(.1,face),1.5);
+  if(!without(6.)) place/=pow(1.+.0195*max(0.,d-bank)/max(.1,face),1.5);
   float crestHeight=outlineHeight(place,born,hard)*(1.-smoothstep(2.2,3.14,abs(off)));
   // The crest stands 1.5 a over still water, the trough lies .57 a under it: a steep wave draws the water ahead of it down.
   form=mix(form,2.07*crestHeight-.57,gathered);
@@ -1429,6 +1434,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float curl=max(outer,1.-jetted)*breaking*plunge*smoothstep(.5,1.6,face*group)*(.23+.77*lip)
              *smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle));
   curl=max(curl,fresh*again/.8*smoothstep(.2,.6,H)*smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle)));
+  if(abs(look-4.)<.5) curl=0.;
   float drop=smoothstep(-.13,.04,slope)*(1.-smoothstep(.04,.23,slope));
   float localGroup=min(1.,loss/max(1./170.,profile.z));
   float fill=profile.w;
@@ -1450,7 +1456,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
     float approach=smoothstep(-10.,-.75,age)*(1.-developed)*smoothstep(-.85,-.12,peak)
        *smoothstep(.04,.55,activeRoller)*(1.-smoothstep(12.,34.,abs(db)));
     float shape=approach+inside*developed;
-    if(shape>0.){
+    if(shape>0. && abs(look-3.)>.5){
       float orbital=1.-travel*rate*incidence.y;
       float ahead=uneven*(3.2*crestLead(x,phase-slope)+1.6*sin(.113*x+.31*(phase-slope)+1.7));
       ahead/=1.+.6*abs(ahead);
@@ -1471,7 +1477,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       }
     }
   }
-  y+=(.46-.33*gathered)*a*beach*(1.-smoothstep(8.,45.,db))*smoothstep(.2,.9,H);
+  if(!without(7.)) y+=(.46-.33*gathered)*a*beach*(1.-smoothstep(8.,45.,db))*smoothstep(.2,.9,H);
   level=y-level;
   crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),bore*onset,mix(group*shoal*lag,localGroup,inside));
   z-=bow;
@@ -3955,6 +3961,7 @@ float focusing(vec2 src,vec3 sun,float height){
 uniform vec4 bedFrame;
 uniform float lateral;
 uniform float tide;
+uniform float look;
 float wallHides(float below,float away){
   away+=.5;
   return .45*below*below/(below*below+away*away)*smoothstep(.15,.8,below);
@@ -4823,6 +4830,15 @@ void main(){
   alpha*=smoothstep(parts-partEdge,parts+partEdge,billows);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
+#ifndef JET
+  if(abs(look-5.)<.5) gl_FragColor=vec4(.5+.5*swellNormal,1.);
+  if(abs(look-9.)<.5) gl_FragColor=vec4(fract(.1*rest.x),fract(rest.x),fract(.01*rest.x+.5),1.);
+  if(look>5.5 && look<6.5){ vec3 flat_=normalize(cross(dFdx(world),dFdy(world))); if(flat_.y<0.) flat_=-flat_; gl_FragColor=vec4(.5+.5*flat_,1.); }
+  if(abs(look-7.)<.5) gl_FragColor=vec4(vec3(step(.5,fract(5.*world.y)))*vec3(1.,.6,.2)+vec3(0.,0.,.25*floor(world.y+3.)),1.);
+  if(abs(look-8.)<.5) gl_FragColor=vec4(fract(world.z),fract(.1*world.z),.3,1.);
+  if(abs(look-10.)<.5) gl_FragColor=vec4(fract(crest.x/6.2831853+.5),fract(4.*crest.x),0.,1.);
+  if(abs(look-11.)<.5) gl_FragColor=vec4(vec3(.5)+vec3(swellNormal.z),1.);
+#endif
 #ifndef JET
   // At the horizon the middle of a pixel can lie past the edge of the sea. Its place comes out far too distant or behind the camera.
   float inFront=dot(cameraPosition-world,vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
