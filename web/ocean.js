@@ -10205,7 +10205,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   lipMesh.name=lipRim.name='lip';
   // The edge runs out clear. It is drawn once everything is there that can lie behind it: sea, sky and land.
   lipRim.frustumCulled=false;
-  lipRim.renderOrder=3.2;
+  lipRim.renderOrder=3.2; lipRim.material=new T.ShaderMaterial({uniforms,vertexShader:surface,fragmentShader:'void main(){gl_FragColor=vec4(1.,0.,0.,1.);}',side:T.DoubleSide});
   waterGroup.add(lipRim);
   puffs.name='whitewater';
   sea.name='sea';
