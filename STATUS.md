@@ -1,25 +1,27 @@
 # Render farm
 
-Written 2027-01-02 18:34 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 18:35 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:34 | 155 GB | 0 %, 44 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:35 | 154 GB | 0 %, 41 % | PAUSE: update of farm.py, about two minutes |
 
 ## Running (0)
 
 Nothing.
 
-## Waiting (7), in order
+## Waiting (9), in order
 
-1. 0102-camera-under12: 46 pictures
-2. 0102-white-rim1: 14 pictures
-3. 0102-crater-pair: 14 pictures
-4. 0102-veil-map7: 6 pictures
-5. 0102-strip-99: 6 pictures
-6. 0102-strip-101: 10 pictures
-7. 0102-white-inner1: 4 pictures
+1. 000-0102-strip-102: 2 pictures
+2. 0102-camera-under12: 46 pictures
+3. 0102-white-rim1: 14 pictures
+4. 0102-crater-pair: 14 pictures
+5. 0102-veil-map7: 6 pictures
+6. 0102-strip-99: 6 pictures
+7. 0102-lip-edge2: 16 pictures
+8. 0102-strip-101: 10 pictures
+9. 0102-white-inner1: 4 pictures
 
 ## Pictures going up
 
