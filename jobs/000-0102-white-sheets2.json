@@ -1,0 +1,81 @@
+{
+ "note": "Landing white: is the straight edge in the air the near limit?",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "5b7382ae8c98f18911a9e9dbbdfce490fe5fa9ae",
+   "keep": true,
+   "name": "translate-tell"
+  },
+  {
+   "type": "translate",
+   "build": "66fa4e7b3ac3a65c1a6a9a6f33770daa5f8b2c69",
+   "keep": true,
+   "name": "translate-near"
+  },
+  {
+   "name": "tell-amado",
+   "build": "5b7382ae8c98f18911a9e9dbbdfce490fe5fa9ae",
+   "route": "amado?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "size": "720x900",
+   "dpr": 1,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "out": "tell/amado.png"
+  },
+  {
+   "name": "tell-zavial",
+   "build": "5b7382ae8c98f18911a9e9dbbdfce490fe5fa9ae",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.5,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 6,
+    "step": 100,
+    "keep": true
+   },
+   "out": "tell/zavial.png"
+  },
+  {
+   "name": "near-amado",
+   "build": "66fa4e7b3ac3a65c1a6a9a6f33770daa5f8b2c69",
+   "route": "amado?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "size": "720x900",
+   "dpr": 1,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "out": "near/amado.png"
+  },
+  {
+   "name": "near-zavial",
+   "build": "66fa4e7b3ac3a65c1a6a9a6f33770daa5f8b2c69",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.5,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 6,
+    "step": 100,
+    "keep": true
+   },
+   "out": "near/zavial.png"
+  }
+ ]
+}
