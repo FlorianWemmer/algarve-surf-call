@@ -1,0 +1,64 @@
+{
+ "note": "White of the landing on the swept surface",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 30,
+   "step": 60,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate",
+   "build": "58dcd01088cd4a024b742feeace9e2c18d89685e",
+   "keep": true
+  },
+  {
+   "name": "tonel-side",
+   "build": "58dcd01088cd4a024b742feeace9e2c18d89685e",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "tonel-side.png"
+  },
+  {
+   "name": "tonel-front",
+   "build": "58dcd01088cd4a024b742feeace9e2c18d89685e",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "tonel-front.png"
+  },
+  {
+   "name": "tonel-front-bare",
+   "build": "58dcd01088cd4a024b742feeace9e2c18d89685e",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "tonel-front-bare.png",
+   "hide": "heap"
+  },
+  {
+   "name": "arrifana-side",
+   "build": "58dcd01088cd4a024b742feeace9e2c18d89685e",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "out": "arrifana-side.png"
+  },
+  {
+   "name": "arrifana-side-bare",
+   "build": "58dcd01088cd4a024b742feeace9e2c18d89685e",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "out": "arrifana-side-bare.png",
+   "hide": "heap"
+  }
+ ]
+}
