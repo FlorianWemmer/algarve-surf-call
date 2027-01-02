@@ -1,0 +1,58 @@
+[22:09:45] 10 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-144
+[22:09:45] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:09:45] start tpan-e (translate b777463b8335)
+[22:09:45] start tgape (translate e67fede40ce6)
+[22:09:45] start tpan-f (translate b5370db800f7)
+[22:09:45] start tgapf (translate 8bc4a660e225)
+[22:09:52] build b777463b8335 (origin/gpu/0102-one-strip-pan-e): page
+[22:09:52] build e67fede40ce6 (origin/gpu/0102-one-strip-gape): page
+[22:09:52] build b5370db800f7 (origin/gpu/0102-one-strip-pan-f): page
+[22:09:52] build 8bc4a660e225 (origin/gpu/0102-one-strip-gapf): page
+[22:09:55] tpan-f: pictures go on with a guess of 34 programs, each is checked against the translation
+[22:09:55] tgape: pictures go on with a guess of 34 programs, each is checked against the translation
+[22:09:55] tpan-e: pictures go on with a guess of 34 programs, each is checked against the translation
+[22:09:55] tgapf: pictures go on with a guess of 34 programs, each is checked against the translation
+[22:09:58] start carra-gap-e (render e67fede40ce6)
+[22:09:58] start arr-page-e (render b777463b8335)
+[22:10:04] start arr-gap-f (render 8bc4a660e225)
+[22:10:13] tpan-f: pictures go on with a guess of 66 programs, each is checked against the translation
+[22:10:16] tgape: pictures go on with a guess of 66 programs, each is checked against the translation
+[22:10:16] not yet: arr-page-e lacks a shader of the guess, taken again
+[22:10:16] start carra-gap-f (render 8bc4a660e225)
+[22:10:17] not yet: carra-gap-e lacks a shader of the guess, taken again
+[22:10:17] start carra-gap-e (render e67fede40ce6)
+[22:10:20] not yet: arr-gap-f lacks a shader of the guess, taken again
+[22:10:20] start arr-page-f (render b5370db800f7)
+[22:10:21] start arr-gap-e (render e67fede40ce6)
+[22:10:25] done tpan-f 32.5s (1/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:10:25] not yet: carra-gap-f lacks a shader of the guess, taken again
+[22:10:29] taken carra-gap-e 11.9s, counts when the translation has its 44 programs
+[22:10:30] done tgape 36.9s (2/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:10:30] done carra-gap-e 11.9s (3/10)
+[22:10:30] e67fede40ce6: 1 pictures of the guess count
+[22:10:34] taken arr-page-f 14.6s, counts when the translation has its 45 programs
+[22:10:34] done arr-page-f 14.6s (4/10)
+[22:10:34] b5370db800f7: 1 pictures of the guess count
+[22:10:36] taken arr-gap-e 14.6s, counts when the translation has its 45 programs
+[22:10:36] done arr-gap-e 14.6s (5/10)
+[22:10:36] e67fede40ce6: 1 pictures of the guess count
+[22:10:45] tpan-e: pictures go on with a guess of 66 programs, each is checked against the translation
+[22:10:49] start arr-page-e (render b777463b8335)
+[22:10:53] tgapf: pictures go on with a guess of 66 programs, each is checked against the translation
+[22:10:55] start carra-gap-f (render 8bc4a660e225)
+[22:10:58] done tpan-e 65.5s (6/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:11:06] taken arr-page-e 16.6s, counts when the translation has its 45 programs
+[22:11:06] done arr-page-e 16.6s (7/10)
+[22:11:06] b777463b8335: 1 pictures of the guess count
+[22:11:07] start arr-gap-f (render 8bc4a660e225)
+[22:11:10] done tgapf 76.7s (8/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:11:11] taken carra-gap-f 15.4s, counts when the translation has its 44 programs
+[22:11:11] done carra-gap-f 15.4s (9/10)
+[22:11:11] 8bc4a660e225: 1 pictures of the guess count
+[22:11:25] taken arr-gap-f 17.7s, counts when the translation has its 45 programs
+[22:11:25] done arr-gap-f 17.7s (10/10)
+[22:11:25] 8bc4a660e225: 1 pictures of the guess count
+[22:11:31] metrics.js: 6 pictures in 4.6 s: /Users/flo/surf-gpu-work/out/0102-strip-144/metrics.json
+[22:11:34] sheet.js: sheets in 3.0 s
+[22:11:35] lossless.js: 12 pictures (0 as differences) 14.7 -> 4.5 MB (30.4 %), pixels checked, in 0.8 s
+[22:11:36] 10 of 10 ok in 111 s: /Users/flo/surf-gpu-work/out/0102-strip-144/results.json
