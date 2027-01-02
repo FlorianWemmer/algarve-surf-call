@@ -2254,11 +2254,17 @@ function finish(T,renderer,fine) {
   const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut,light;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward;uniform float share,grade,vivid,keep,seed,facing,flare;varying vec2 at;float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths,light;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward;uniform float share,grade,vivid,keep,seed,facing,flare;varying vec2 at;float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}'+fragmentShader});
+  // An eighth of the screen, in multiples of 16: its four smaller copies divide evenly.
+  glare.texture.copies=4;
   // Glare: what exceeds .94 of white. Alpha holds the log of the brightness, for the meter.
   const bright=pass(`
     vec4 tap(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return vec4(max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b))),log(max(luma(c),.001)));}
-    void main(){gl_FragColor=.25*(tap(at+texel)+tap(at-texel)+tap(at+texel*vec2(1.,-1.))+tap(at+texel*vec2(-1.,1.)));}`);
+    void main(){
+      vec4 sum=vec4(0.);
+      for(int i=0;i<4;i++) for(int j=0;j<4;j++) sum+=tap(at+texel*(2.*vec2(float(i),float(j))-3.));
+      gl_FragColor=sum/16.;
+    }`);
   // The depth copy has half the rows and columns of the frame. Read it by texel: by uv the taps flip.
   const sounding=`
     ivec2 pixelAt(vec2 p){ivec2 size=textureSize(depths,0);return clamp(ivec2(floor(p*vec2(size))),ivec2(0),size-1);}`;
@@ -2296,23 +2302,24 @@ function finish(T,renderer,fine) {
       gl_FragColor=vec4(vec3(sum/all),1.);
     }`);
   // Mean log brightness of the water (what lies under 1.5 to 4 m), or of the whole picture with little in view.
+  // Looks at 16 x 16 points, all of them for a first picture, then 16 with each, one in every row and column.
+  // x: the result. yzw: running means of all, of the water and of its share, in full floats: half ones lose small steps.
   const meter=pass(sounding+`
     void main(){
-      vec2 size=vec2(textureSize(glare,0));
-      float level=max(0.,log2(max(size.x,size.y)/16.)), all=0., wet=0., weight=0.;
-      for(int i=0;i<16;i++) for(int j=0;j<16;j++){
-        vec2 p=(vec2(float(i),float(j))+.5)/16.;
-        float l=textureLod(glare,p,level).a, w=0.;
-        float d=texelFetch(depths,pixelAt(p),0).r;
+      vec3 sum=vec3(0.);
+      int rounds=keep>0. ? 1 : 16;
+      for(int j=0;j<rounds;j++) for(int i=0;i<16;i++){
+        vec2 p=(vec2(float(i),mod(float(7*i+j)+seed,16.))+.5)/16.;
+        float l=textureLod(glare,p,4.).a, w=0., d=texelFetch(depths,pixelAt(p),0).r;
         if(occlusion>0. && d<1.){
           vec4 q=unproject*vec4(2.*vec3(p,d)-1.,1.);
           w=1.-smoothstep(1.5,4.,dot(upward.xyz,q.xyz/q.w)+upward.w);
         }
-        all+=l; wet+=w*l; weight+=w;
+        sum+=vec3(l,w*l,w);
       }
-      float whole=all/256., water=weight>0. ? wet/weight : whole;
-      gl_FragColor=vec4(mix(mix(whole,water,smoothstep(.03,.12,weight/256.)),texture2D(past,vec2(.5)).r,keep),weight/256.,0.,1.);
-    }`), meters=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type,depthBuffer:false}));
+      sum=mix(sum/float(16*rounds),texelFetch(light,ivec2(0),0).gba,keep);
+      gl_FragColor=vec4(mix(sum.x,sum.y/max(sum.z,1.e-4),smoothstep(.03,.12,sum.z)),sum);
+    }`), meters=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type:T.FloatType,depthBuffer:false}));
   let metered=0, filmed={};
   // Grading: upscale, occlusion, glare, white balance, exposure, tone curve, motion blur, dither.
   const develop=pass(`
@@ -2330,10 +2337,10 @@ function finish(T,renderer,fine) {
     void main(){
       vec3 raw=scene(), c=min(raw,vec3(3.));
       if(occlusion>0.) c*=mix(vec3(1.),mix(vec3(.12,.19,.25),vec3(1.),texture2D(shut,at).r),occlusion);
-      c+=.55*textureLod(glare,at,1.5).rgb+.5*textureLod(glare,at,3.2).rgb+.4*textureLod(glare,at,4.8).rgb;
+      c+=.55*textureLod(glare,at,.5).rgb+.5*textureLod(glare,at,2.2).rgb+.4*textureLod(glare,at,3.8).rgb;
       c*=balance;
       // The sea should reach .40, by a gain of 1.8 at most. Highlights are spared.
-      float opened=mix(1.,clamp(.40/exp(texture2D(light,vec2(.5)).r),1.,1.8),grade);
+      float opened=mix(1.,clamp(.40/exp(texelFetch(light,ivec2(0),0).r),1.,1.8),grade);
       c*=pow(opened,1.-smoothstep(-1.4,.4,log(max(luma(c),1e-4))));
       float peak=max(c.r,max(c.g,c.b));
       if(peak>.70){
@@ -2431,7 +2438,7 @@ function finish(T,renderer,fine) {
         // Past pictures have the size of the screen. They stay when only the scene changes its size, or the sea flashes sharp.
         exposed&&=films[0].width===size.x && films[0].height===size.y;
         frame.setSize(drawn.x,drawn.y);
-        glare.setSize(Math.max(1,size.x>>2),Math.max(1,size.y>>2));
+        glare.setSize(16*Math.ceil(size.x/128),16*Math.ceil(size.y/128));
         for (const f of films) f.setSize(size.x,size.y);
         for (const f of history) f.setSize(size.x,size.y);
         resolve.uniforms.texel.value.set(1/drawn.x,1/drawn.y);
@@ -2440,7 +2447,7 @@ function finish(T,renderer,fine) {
         for (const f of hollow) f.setSize(Math.ceil(drawn.x/2),Math.ceil(drawn.y/2));
         occlude.uniforms.texel.value.set(1/drawn.x,1/drawn.y);
         smoothen.uniforms.step.value.set(1/hollow[0].width,1/hollow[0].height);
-        bright.uniforms.texel.value.set(1/size.x,1/size.y);
+        bright.uniforms.texel.value.set(.125/glare.width,.125/glare.height);
       }
       age=fine || !still || !exposed || !hollowed || age>=2 ? 0 : age+1;
       renderer.keepsDepth=!age;
@@ -2491,18 +2498,22 @@ function finish(T,renderer,fine) {
       }
       draw(bright,glare);
       const now=performance.now();
-      meter.uniforms.past.value=meters[0].texture;
-      meter.uniforms.occlusion.value=view ? 1 : 0;
-      if (view) {
-        const m=view.matrixWorld.elements;
-        meter.uniforms.unproject.value.copy(view.projectionMatrixInverse);
-        meter.uniforms.upward.value.set(m[1],m[5],m[9],m[13]);
+      // A shot holds the exposure of its first picture.
+      if (!held) {
+        meter.uniforms.light.value=meters[0].texture;
+        meter.uniforms.seed.value=develop.uniforms.seed.value;
+        meter.uniforms.occlusion.value=view ? 1 : 0;
+        if (view) {
+          const m=view.matrixWorld.elements;
+          meter.uniforms.unproject.value.copy(view.projectionMatrixInverse);
+          meter.uniforms.upward.value.set(m[1],m[5],m[9],m[13]);
+        }
+        meter.uniforms.keep.value=!shot && metered && adapt ? Math.exp(-Math.min(.1,(now-metered)/1000)/adapt) : 0;
+        draw(meter,meters[1]);
+        develop.uniforms.light.value=meters[1].texture;
+        meters.reverse();
       }
-      meter.uniforms.keep.value=shot ? +held : metered && adapt ? Math.exp(-Math.min(.1,(now-metered)/1000)/adapt) : 0;
       metered=now;
-      draw(meter,meters[1]);
-      develop.uniforms.light.value=meters[1].texture;
-      meters.reverse();
       develop.uniforms.occlusion.value=view ? .70 : 0;
       hollowed=!!view;
       if (view && !age) {
