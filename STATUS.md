@@ -5,12 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:11 | 167 GB | 53 %, 28 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:11 | 167 GB | 0 %, 27 % | idle |
 
-## Running (2)
+## Running (0)
 
-- **000-sealight-line** 6 of 9, pictures, since 20:09, mac-metal-ae13
-- **0102-veil-crest8** 14 of 14, pictures, since 20:09, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -24,6 +23,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-sealight-line | 01-02 20:11 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | numbers, pictures here |
+| 0102-veil-crest8 | 01-02 20:11 | 94 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 10.5 s | numbers, pictures here |
 | 0102-lip-edgefilm14 | 01-02 20:11 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 14.2 s | numbers, pictures here |
 | 0102-lip-edge14 | 01-02 20:11 | 114 s | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s | numbers, pictures here |
 | 0102-veil-crest7 | 01-02 20:09 | 36 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | numbers, pictures here |
@@ -32,5 +33,3 @@ All up.
 | 0102-lip-read13 | 01-02 20:07 | 2 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s | numbers, pictures here |
 | 0102-veil-crest6 | 01-02 20:07 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 12.2 s | numbers, pictures here |
 | 0102-lip-edge13 | 01-02 20:07 | 2 min | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s | numbers, pictures here |
-| 000-sealight-car | 01-02 20:06 | 106 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | numbers, pictures here |
-| 0102-veil-crest5 | 01-02 20:03 | 84 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s | numbers, pictures here |
