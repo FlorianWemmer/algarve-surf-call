@@ -1,0 +1,61 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "film/n6b/arrifana-pass-front.film/no-surf.png": {
+   "file": "film/n6b/arrifana-pass-front.film/no-surf.webp",
+   "base": null,
+   "pixels": "7c278cc26a765e94",
+   "bytes": 702060,
+   "png": 1724779
+  },
+  "film/n6b/arrifana-pass-front.film/no-water.png": {
+   "file": "film/n6b/arrifana-pass-front.film/no-water.webp",
+   "base": null,
+   "pixels": "3b4baa3ee626dd8a",
+   "bytes": 552276,
+   "png": 1371228
+  },
+  "film/n6b/arrifana-pass-side.film/no-surf.png": {
+   "file": "film/n6b/arrifana-pass-side.film/no-surf.webp",
+   "base": null,
+   "pixels": "40b33124da795756",
+   "bytes": 741420,
+   "png": 1733237
+  },
+  "film/n6b/arrifana-pass-side.film/no-water.png": {
+   "file": "film/n6b/arrifana-pass-side.film/no-water.webp",
+   "base": null,
+   "pixels": "c05b975425edf2ed",
+   "bytes": 647002,
+   "png": 1519802
+  },
+  "film/n6b/carrapateira-pass-front.film/no-surf.png": {
+   "file": "film/n6b/carrapateira-pass-front.film/no-surf.webp",
+   "base": null,
+   "pixels": "7deb87ec4d7033b3",
+   "bytes": 529046,
+   "png": 1433966
+  },
+  "film/n6b/carrapateira-pass-front.film/no-water.png": {
+   "file": "film/n6b/carrapateira-pass-front.film/no-water.webp",
+   "base": null,
+   "pixels": "b433ff7411848b04",
+   "bytes": 476904,
+   "png": 1259333
+  },
+  "film/n6b/carrapateira-pass-side.film/no-surf.png": {
+   "file": "film/n6b/carrapateira-pass-side.film/no-surf.webp",
+   "base": null,
+   "pixels": "716528bbd0e1b892",
+   "bytes": 550414,
+   "png": 1447661
+  },
+  "film/n6b/carrapateira-pass-side.film/no-water.png": {
+   "file": "film/n6b/carrapateira-pass-side.film/no-water.webp",
+   "base": null,
+   "pixels": "e0567ce4e578a222",
+   "bytes": 459476,
+   "png": 1246522
+  }
+ }
+}

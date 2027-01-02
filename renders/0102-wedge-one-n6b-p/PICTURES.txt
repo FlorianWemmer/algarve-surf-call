@@ -1,0 +1,2 @@
+229 pictures (181 MB) are on the machine that made them, in out/0102-wedge-one-n6b-p, and not on this branch: GitHub's size quota.
+`farm.py send 0102-wedge-one-n6b-p` there sends them up, as does "upload": true in a job file.

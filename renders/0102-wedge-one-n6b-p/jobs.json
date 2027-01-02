@@ -1,0 +1,89 @@
+{
+ "note": "One-body score, n6b 372e8db2: nine films at real speed, 15 cuts, six pictures, parts pass",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "372e8db2f33ecac232c3ba7a23ca5dc72b97f678",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-eye",
+   "build": "39c4abf77f8b7144a6aa88a324b315d57dd060c3",
+   "keep": true
+  },
+  {
+   "build": "39c4abf77f8b7144a6aa88a324b315d57dd060c3",
+   "name": "arrifana-pass-front",
+   "route": "arrifana?h=16&life=1&hold=80,1,32&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 54,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/n6b/arrifana-pass-front.png"
+  },
+  {
+   "build": "39c4abf77f8b7144a6aa88a324b315d57dd060c3",
+   "name": "arrifana-pass-side",
+   "route": "arrifana?h=16&life=1&hold=80,1,32&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 54,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/n6b/arrifana-pass-side.png"
+  },
+  {
+   "build": "39c4abf77f8b7144a6aa88a324b315d57dd060c3",
+   "name": "carrapateira-pass-front",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=front",
+   "clock": "2027-01-01T09:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 54,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/n6b/carrapateira-pass-front.png"
+  },
+  {
+   "build": "39c4abf77f8b7144a6aa88a324b315d57dd060c3",
+   "name": "carrapateira-pass-side",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=side",
+   "clock": "2027-01-01T09:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 54,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/n6b/carrapateira-pass-side.png"
+  }
+ ]
+}

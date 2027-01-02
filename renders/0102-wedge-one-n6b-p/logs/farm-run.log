@@ -1,0 +1,27 @@
+[20:56:35] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-wedge-one-n6b-p
+[20:56:35] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:56:35] start tr (translate 372e8db2f33e)
+[20:56:35] start tr-eye (translate 39c4abf77f8b)
+[20:56:38] build 39c4abf77f8b (39c4abf77f8b7144a6aa88a324b315d57dd060c3): page
+[20:56:41] tr-eye: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:56:57] start arrifana-pass-front (render 39c4abf77f8b)
+[20:57:08] start carrapateira-pass-side (render 39c4abf77f8b)
+[20:57:16] not yet: arrifana-pass-front lacks a shader of the guess, taken again
+[20:57:16] start arrifana-pass-side (render 39c4abf77f8b)
+[20:57:22] not yet: carrapateira-pass-side lacks a shader of the guess, taken again
+[20:57:26] not yet: arrifana-pass-side lacks a shader of the guess, taken again
+[20:57:44] tr-eye: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:58:00] done tr-eye 81.4s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:58:20] done tr 101.8s (2/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:58:23] start arrifana-pass-side (render 39c4abf77f8b)
+[20:58:38] start carrapateira-pass-side (render 39c4abf77f8b)
+[20:58:41] done arrifana-pass-side 18.1s (3/6)
+[20:58:42] start arrifana-pass-front (render 39c4abf77f8b)
+[20:58:51] start carrapateira-pass-front (render 39c4abf77f8b)
+[20:58:53] done carrapateira-pass-side 14.5s (4/6)
+[20:58:55] done arrifana-pass-front 13.6s (5/6)
+[20:59:03] done carrapateira-pass-front 12s (6/6)
+[20:59:09] metrics.js: 4 pictures in 3.94 s: /Users/flo/surf-gpu-work/out/0102-wedge-one-n6b-p/metrics.json
+[20:59:14] sheet.js: sheets in 4.4 s
+[20:59:17] lossless.js: 8 pictures (0 as differences) 11.7 -> 4.7 MB (39.7 %), pixels checked, in 2.1 s
+[20:59:17] 6 of 6 ok in 163 s: /Users/flo/surf-gpu-work/out/0102-wedge-one-n6b-p/results.json
