@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T22:26:58Z",
- "free_gb": 153,
- "gpu_now": 34,
- "gpu_10min": 43,
+ "beat": "2027-01-02T22:27:33Z",
+ "free_gb": 152,
+ "gpu_now": 100,
+ "gpu_10min": 46,
  "hold": null,
  "running": [
   {
    "id": "0102-body-cut4",
    "since": "2027-01-02T22:26:16Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -45,12 +45,6 @@
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "0102-strip-151",
-   "up": 0,
-   "parts": 1
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }

@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:26:58Z",
- "disk_free_gb": 153,
+ "updated": "2027-01-02T22:27:33Z",
+ "disk_free_gb": 152,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:26:58Z",
-   "free_gb": 153,
-   "gpu_now": 34,
-   "gpu_10min": 43,
+   "beat": "2027-01-02T22:27:33Z",
+   "free_gb": 152,
+   "gpu_now": 100,
+   "gpu_10min": 46,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-body-cut4",
    "since": "2027-01-02T22:26:16Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -68,14 +68,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "0102-strip-151",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T22:26:57Z",
@@ -86,8 +79,9 @@
    "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 13.5 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "1c692739ec4f23bffa3124e1e51c50c353773071",
    "id": "0102-strip-151"
   },
   {
