@@ -6515,11 +6515,11 @@ function makeRider(T,scene,sea,camera,volume) {
     renderer.setRenderTarget(footingView);
     renderer.render(footingPoints,overhead);
     renderer.setRenderTarget(null);
-    const asked=probes.length;
+    const asked=probes.length, when=sea.clock.value;
     if (asked) renderer.read(footingView,asked,(data,row)=>{
       if (!probes.length) return;
       const at=(k,i)=>[0,1,2].map(j=>data[row*k+4*i+j]);
-      felt=Array.from({length:asked},(_,i)=>({bow:at(0,i),tail:at(1,i),middle:at(2,i),asked:at(3,i)}));
+      felt=Array.from({length:asked},(_,i)=>({bow:at(0,i),tail:at(1,i),middle:at(2,i),asked:at(3,i),when}));
     });
   }
   // Places the cinema camera asks about take the first columns. Their water is read back later, into felt.
@@ -7314,7 +7314,11 @@ function makeRider(T,scene,sea,camera,volume) {
     const {line}=turn, {pop}=line, whereIs=t=>t<0 ? paddling(turn,pops+t) : afterRide(turn,t), p=whereIs(t), inside=clamp(t,0,line.time);
     const yaw=p.yaw ?? headingAt(turn,t), rate=(headingAt(turn,inside+.24)-headingAt(turn,inside-.24))/.48, e=t-line.time;
     const near=[-.9,-.45,0,.45,.9].map(s=>whereIs(t+s)), mean=k=>near.reduce((sum,q)=>sum+q[k],0)/5, x=mean('x');
-    return {way:line.way,x:p.x,z:p.z,yaw,calm:{x,z:riderZ(sea,x,mean('z'))},stands:smooth(t,.25*pop,1.1*pop)*(1-smooth(e,0,.8)),bank:leanAt(rate,lineAt(line,inside).pace)*softly(t,.5*pop,pop+.3)*(1-smooth(e,0,.8))};
+    person=turn.base.who;
+    const {pose,lean,pitch,high}=riding(turn,pops+t), head=at3(bodyOf(pose).head).multiplyScalar(person.size);
+    if (person.goofy) head.x*=-1;
+    head.y+=high;
+    return {head:head.applyAxisAngle(point(0,0,1),lean),lean,pitch,way:line.way,x:p.x,z:p.z,yaw,calm:{x,z:riderZ(sea,x,mean('z'))},stands:smooth(t,.25*pop,1.1*pop)*(1-smooth(e,0,.8)),bank:leanAt(rate,lineAt(line,inside).pace)*softly(t,.5*pop,pop+.3)*(1-smooth(e,0,.8))};
   }
   // The plan of the block around this moment, made for all waves that matter by then. With a limit in milliseconds the
   // work stops there and goes on with the next call.
@@ -7365,34 +7369,28 @@ function makeRider(T,scene,sea,camera,volume) {
     return {yaw,rate,fore:fore*steady,pose:ridePose({...kind,crouch,toe,fore:fore*steady,drive:w.drive,coil:open(.30),hips:open(.17),trail:toes*Math.tanh(.4*rateAt(t-.18)),swing:face>0 ? w.thrown-.7*w.wound : .4*w.wound-w.thrown,
       look,tilt:.14*w.thrown-.20*w.low,aim:look,dip:w.low,level:.6*toes*leanAt(rate)*steady,backside:face<0 ? steady : 0,skill,seed,clock,wobble:1-skill+.4*land})};
   }
-  function drawTurn(turn,clock) {
-    const t=clock-turn.pops, {line}=turn, {pop}=line, e=t-line.time, {skill,seed}=person, right=person.goofy;
-    const at=afterRide(turn,t);
-    anchor.set(at.x,0,at.z);
-    figure(at.x,at.z,48);
-    spray(turn,t);
-    if (t>.4*pop && e<2) wakesOf.push([at.x,at.z,at.yaw ?? headingAt(turn,t),.30*smooth(t,.4*pop,pop)*(1-smooth(e,0,line.end==='straight' ? 2.4 : .5))]);
-    goofy=right;
+  // Body and board of `person` on a wave: the pose, roll and pitch of the board, the lean of the body and how high it floats.
+  function riding(turn,clock) {
+    const t=clock-turn.pops, {line}=turn, {pop}=line, e=t-line.time, {skill,seed}=person, right=person.goofy, at=afterRide(turn,t);
     const lying=()=>lyingPose({phase:strokes(clock)+sprinted(t)+.5*right,effort:1-smooth(t,0,.2),sprint:1-smooth(e,0,1),skill,seed});
     const ridden=wavePose(turn,Math.min(t,line.time),clock), lean=leanAt(ridden.rate,lineAt(line,Math.min(t,line.time)).pace);
     const kind=boardKinds[person.kind], getUp=(to,u)=>lies() ? slideUp(lying(),to,u) : popUp(lying(),to,u,{skill,...kind});
     let yaw=ridden.yaw, stood=getUp(ridden.pose,mixed(-.3,1.05,Math.min(t,line.time)/pop)), bank=lean*softly(t,.5*pop,pop+.3), pose;
-    const bend=clamp(-.25*ridden.rate,-.4,.4)+.06*Math.sin(3*t+seed);
     const planing=smooth(t,0,pop)*(1-smooth(e,1,line.end==='straight' ? 3.4 : 3))*(turn.spill?.cause==='sit' ? 1-smooth(e,-.9,0) : 1);
-    anchor.y=mixed(-draught(),.09,planing);
-    dive.set(0,lies() ? mixed(sternDown,.03-.07*ridden.trim,planing) : (ridden.fore<0 ? -.13 : -.01)*ridden.fore*(1-smooth(e,0,.5)));
+    let pitch=lies() ? mixed(sternDown,.03-.07*ridden.trim,planing) : (ridden.fore<0 ? -.13 : -.01)*ridden.fore*(1-smooth(e,0,.5));
     if (turn.spill) {
       const gone=smooth(e,-.5,0);
       stood=losing(stood,turn.spill,gone);
-      dive.y-=spills[turn.spill.cause].nose*gone*(1-smooth(e,.25,.9));
+      pitch-=spills[turn.spill.cause].nose*gone*(1-smooth(e,.25,.9));
     }
-    if (e<=0) pose=stood;
+    const falls=e>0 && line.end!=='kick' && line.end!=='straight';
+    if (e<=0 || falls) pose=stood;
     else {
       yaw=at.yaw;
       if (line.end==='kick') {
         bank=mixed(bank,-.5*line.way*Math.sin(Math.PI*smooth(e,0,1.3)),smooth(e,0,.3));
         const over=smooth(e,0,.55)*(1-smooth(e,1.0,2.0));
-        dive.y+=.44*over;
+        pitch+=.44*over;
         let back;
         if (lies()) back=pronePose({way:line.way,lean:.8*line.way*over,trim:-over,skill,seed,clock});
         else {
@@ -7400,22 +7398,31 @@ function makeRider(T,scene,sea,camera,volume) {
           back.hands=back.hands.map(h=>plus(h,vec(0,.16,0),over));
         }
         pose=getUp(between2(stood,back,smooth(e,0,.45)),1.4-1.7*smooth(e,1.0,3.0));
-      } else if (line.end==='straight') {
+      } else {
         bank*=1-smooth(e,0,.5);
         const low=lies() ? pronePose({way:line.way,trim:-.5+.2*Math.sin(5*e),lean:.15*Math.sin(4*e),skill,seed,clock,rough:1})
           : ridePose({...kind,crouch:.85+.06*Math.sin(5*e),fore:-.4,toe:.06*Math.sin(3*e),look:0,skill:.6*skill,seed,clock,wobble:1.2});
         pose=getUp(between2(stood,low,smooth(e,0,.6)),1.4-1.7*smooth(e,1.9,3.5));
-      } else {
-        fallOff(turn,e,clock,stood,bank,bend);
-        return;
       }
     }
     const face=.34*Math.min(1,line.height/1.3)*Math.sin(Math.PI*clamp(lineAt(line,Math.min(t,line.time)).lift,.08,.92))*Math.sin(yaw)*smooth(t,.6*pop,pop+.6)*(1-smooth(e,0,.8));
+    return {at,t,e,yaw,rate:ridden.rate,pose,falls,bank,roll:bank+face,lean:bank+.25*face,pitch,high:mixed(-draught(),.09,planing)};
+  }
+  function drawTurn(turn,clock) {
+    const {at,t,e,yaw,rate,pose,falls,bank,roll,lean,pitch,high}=riding(turn,clock), {line}=turn, {pop}=line, kind=boardKinds[person.kind];
+    anchor.set(at.x,high,at.z);
+    figure(at.x,at.z,48);
+    spray(turn,t);
+    if (t>.4*pop && e<2) wakesOf.push([at.x,at.z,at.yaw ?? headingAt(turn,t),.30*smooth(t,.4*pop,pop)*(1-smooth(e,0,line.end==='straight' ? 2.4 : .5))]);
+    goofy=person.goofy;
+    dive.set(0,pitch);
+    const bend=clamp(-.25*rate,-.4,.4)+.06*Math.sin(3*t+person.seed);
+    if (falls) return fallOff(turn,e,clock,pose,bank,bend);
     calm=smooth(e,1.5,turn.rest);
-    angles.set(yaw,bank+face);
+    angles.set(yaw,roll);
     drawBoard(point(0,.031,0));
-    angles.y=bank+.25*face;
-    const {feet}=drawBody(pose,{swing:clamp(-.10*ridden.rate,-.5,.5)}), tail=tailOf(kind);
+    angles.y=lean;
+    const {feet}=drawBody(pose,{swing:clamp(-.10*rate,-.5,.5)}), tail=tailOf(kind);
     if (pixel<.02 && !lies()) drawCord(trailOf(scaled(feet[0],size),vec(0,.075,-.92*tail),leashOf[person.kind],cordBits,bend,mixed(1.6,.2,smooth(t,.8*pop,pop+1.2))),smooth(t,.3*pop,pop)*(1-smooth(e,turn.rest-.6,turn.rest)));
     goofy=false;
   }
@@ -10034,7 +10041,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     } else tap=e;
   });
   const radian=Math.PI/180, axis=new T.Vector3(), turnBy=new T.Quaternion();
-  let asks=[], onStage={since:0,pictures:0}, intermission=null, cast=null;
+  let asks=[], boards=[], onStage={since:0,pictures:0}, intermission=null, cast=null;
   function seenBy({eye,look}) {
     probe(asks);
     asks=[];
@@ -10057,6 +10064,16 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     asks.push([x,z,yaw]);
     const off=f=>(f.asked[2]===0)===(yaw===0) ? Math.hypot(f.asked[0]-x,f.asked[1]-z) : Infinity;
     return felt().reduce((best,f)=>off(f)<(best ? off(best) : 4) ? f : best,null);
+  }
+  // Answers come a picture or more late: the board goes on as it moved between the last two.
+  function boardAt(x,z,yaw) {
+    const f=answer([x,z,yaw]);
+    if (!f) return null;
+    if (f!==boards[0]) boards=[f,boards[0]];
+    const [a,b]=boards, past=b ? a.when-b.when : 0, on=past>0 && past<.2 ? Math.min(2,Math.max(0,uniforms.clock.value-a.when)/past) : 0;
+    const from=(g,k)=>[g[k][0]-g.asked[0],g[k][1],g[k][2]-g.asked[1]];
+    const [bow,tail,middle]=['bow','tail','middle'].map(k=>from(a,k).map((v,i)=>v+(on && on*(v-from(b,k)[i]))));
+    return {bow,tail,middle};
   }
   // The drawn water stands up to 3 m beside the place asked about: take a row of answers and read the height between them.
   function waterOver(x,z) {
@@ -10138,11 +10155,14 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     },
     // `ahead`: for a plan, without asking for the water under him.
     surfer(ride,t,ahead) {
-      const s=aboard(ride,t), f=ahead ? null : answer([s.x,s.z,s.yaw]), lie=f ? f.bow.map((v,i)=>v-f.tail[i]) : [Math.sin(s.yaw),0,Math.cos(s.yaw)];
+      const s=aboard(ride,t), f=ahead ? null : boardAt(s.x,s.z,s.yaw), lie=f ? f.bow.map((v,i)=>v-f.tail[i]) : [Math.sin(s.yaw),0,Math.cos(s.yaw)];
       const fore=new T.Vector3(...lie).normalize(), side=new T.Vector3(0,1,0).cross(fore).normalize(), up=fore.clone().cross(side);
       const at=new T.Vector3(s.x,0,riderZ(uniforms,s.x,s.z));
-      if (f) at.set(s.x+f.middle[0]-f.asked[0],f.middle[1],s.z+f.middle[2]-f.asked[1]);
-      return {...s,x:at.x,y:f ? at.y : null,z:at.z,fore:fore.toArray(),on:(a,b,c)=>at.clone().addScaledVector(side,a).addScaledVector(up,b).addScaledVector(fore,c).toArray()};
+      if (f) at.set(s.x+f.middle[0],f.middle[1],s.z+f.middle[2]);
+      // The head as the riders' vertex shader places it.
+      const nose=fore.clone().setY(fore.y+s.pitch).normalize(), over=nose.clone().cross(side), sag=f ? Math.max(0,f.middle.reduce((sum,v,i)=>sum+(.5*(f.bow[i]+f.tail[i])-v)*over.getComponent(i),0)) : 0;
+      const head=at.clone().addScaledVector(side,s.head.x).addScaledVector(over,s.head.y+sag).addScaledVector(nose,s.head.z).toArray();
+      return {...s,head,x:at.x,y:f ? at.y : null,z:at.z,fore:fore.toArray(),on:(a,b,c)=>at.clone().addScaledVector(side,a).addScaledVector(up,b).addScaledVector(fore,c).toArray()};
     },
     go(id,height,period,light) {
       const {spot}=overview.locations.find(m=>m.spot.id===id), pick=reelHour(D.days,D.hours,spot,light), {day,hour}=S;

@@ -29,19 +29,6 @@ const reelMix=(a,b,t)=>a+(b-a)*t;
 // A hand that holds the camera, or the air under a drone: never quite still, never in a rhythm.
 const reelDrift=(t,seed)=>.55*Math.sin(.71*t+seed)+.3*Math.sin(1.37*t+2.1*seed)+.15*Math.sin(2.9*t+.7*seed);
 
-// Where the head of who stands sits over the middle of his board, in metres toward the nose (bodyOf() in surfer.js).
-const reelHeads={short:-.16,body:-.16,mid:-.10,long:-.03,soft:-.01};
-// The lean of a rider as drawTurn() in ocean.js draws him: the bank of his turn and a quarter of the lean of the board
-// against the face. `s.t` are seconds since the pop of the wave; without the line of the ride only the bank.
-function reelLean(s,ride) {
-  const line=ride?.turn?.line, points=line?.points, t=s.t;
-  if (!points?.length || t==null) return s.bank ?? 0;
-  const f=Math.min(Math.max(0,Math.min(t,line.time)/.05),points.length-1), i=Math.floor(f), j=Math.min(i+1,points.length-1);
-  const lift=reelMix(points[i].lift,points[j].lift,f-i), pop=line.pop;
-  const face=.34*Math.min(1,line.height/1.3)*Math.sin(Math.PI*Math.min(.92,Math.max(.08,lift)))*Math.sin(s.yaw)*reelEase(.6*pop,pop+.6,t)*(1-reelEase(0,.8,t-line.time));
-  return s.bank+.25*face;
-}
-
 // Shots of the place, eight seconds each: `u` runs from 0 to 1, `t` are seconds since the cut.
 // hand, air, afloat: how much the camera shakes in a hand or the air and goes with the water.
 const reelViews={
@@ -90,15 +77,12 @@ const reelRides={
   // A camera on an arm at the nose, out on the side of the beach, looks back at the surfer, the wave behind him. Over the
   // nose itself the white deck would fill a fifth of a narrow picture.
   nose:s=>({eye:s.on(-.9*s.way,.6,1.5),look:s.on(0,reelMix(.42,.80,s.stands),-.3),lens:66,mount:1,roll:.2*s.bank,close:true}),
-  // What he sees himself. The eye is just above and before his head, which is not drawn for him: to the side of his toes,
-  // lower when he lies, further forward on a long board. His body leans, his head stays nearly level: .15 of the
-  // lean, and minus, as the camera turns the other way round than the board in ocean.js.
-  eyes:(s,u,ride)=>{
-    const who=ride?.who ?? {}, m=who.goofy ? -1 : 1, up=s.stands, lean=reelLean(s,ride), c=Math.cos(lean), n=Math.sin(lean);
-    const [a,b,f]=[reelMix(0,-.11*m,up),reelMix(.50,1.30,up)+.08,reelMix(.30,reelHeads[who.kind] ?? -.1,up)];
-    const ahead=s.yaw+.95*(s.way*1.76-s.yaw)*up, at=s.on(a*c-b*n,a*n+b*c,f), forward=reelMix(.12,.18,up);
-    const eye=[at[0]+forward*Math.sin(ahead),at[1],at[2]+forward*Math.cos(ahead)], down=reelMix(.14,.34,up)-.5*s.fore[1];
-    return {eye,look:[eye[0]+4*Math.sin(ahead),eye[1]-4*down,eye[2]+4*Math.cos(ahead)],lens:90,mount:1,roll:-.15*lean,close:true,blind:true};
+  // What he sees himself, from before the middle of his head, which is not drawn for him. His body leans, his head stays
+  // nearly level: .15 of the lean, and minus, as the camera turns the other way round than the board in ocean.js.
+  eyes:s=>{
+    const up=s.stands, ahead=s.yaw+.95*(s.way*1.76-s.yaw)*up, [x,y,z]=s.head, down=reelMix(.14,.34,up)-.5*s.fore[1];
+    const eye=[x+.12*Math.sin(ahead),y+.08,z+.12*Math.cos(ahead)];
+    return {eye,look:[eye[0]+4*Math.sin(ahead),eye[1]-4*down,eye[2]+4*Math.cos(ahead)],lens:90,mount:1,roll:-.15*s.lean,close:true,blind:true};
   },
   // Afloat in the flat water where he will pass, the camera only turns after him.
   pass:(s,u,{passing:{x,z}})=>({eye:[x,.9,z],look:[s.calm.x,s.calm.y+.7,s.calm.z],lens:Math.min(50,Math.max(15,480/Math.hypot(s.calm.x-x,s.calm.z-z))),afloat:.6,hand:1})

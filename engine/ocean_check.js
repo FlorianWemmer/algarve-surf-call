@@ -27,7 +27,7 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   const {reelPlaces,reelAt,reelHour,reelLights}=vm.runInNewContext(script('cinema')+'\n;({reelPlaces,reelAt,reelHour,reelLights})',{});
   for (const [id] of reelPlaces) assert.ok(ids.includes(id),`the film goes to ${id}, which is no beach of the page`);
   const line=time=>({time,pop:.75,height:1.5,points:Array.from({length:Math.round(time/.05)+1},(_,i)=>({x:.35*i,lift:.5}))});
-  const ride=(time,end)=>({time,end,pops:60,way:1,who:{},turn:{wave:4,x0:0,line:line(time)},passing:{x:4,z:-12}}), surfer={x:3,y:.5,z:-20,way:1,yaw:.4,bank:.1,stands:1,fore:[.4,-.1,.9],calm:{x:3,y:.5,z:-20},on:(a,b,c)=>[3+a,.5+b,-20+c]};
+  const ride=(time,end)=>({time,end,pops:60,way:1,who:{},turn:{wave:4,x0:0,line:line(time)},passing:{x:4,z:-12}}), surfer={x:3,y:.5,z:-20,way:1,yaw:.4,bank:.1,stands:1,fore:[.4,-.1,.9],calm:{x:3,y:.5,z:-20},head:[3,1.9,-20],lean:.1,on:(a,b,c)=>[3+a,.5+b,-20+c]};
   const place=()=>({x:90,y:30,z:40}), set={middle:{x:0,z:-29},pack:{x:4,z:-40},lookout:place,sand:place,rides:[ride(4,'kick'),ride(9,'fall')]};
   for (let turn=0;turn<20;turn++) for (const alone of [false,true]) {
     const shots=reelAt(alone ? {...set,lookout:()=>null,sand:()=>null,rides:[]} : set,turn);
