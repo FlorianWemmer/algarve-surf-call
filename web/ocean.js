@@ -2122,7 +2122,9 @@ void main() {
     int edge=int(floor(${sweptTip}*float(here)));
     bool behind=row<=edge;
     vec2 toEdge=placeAcross(edge+(behind ? 0 : 1),weightAcross).zw-placeHere.zw;
-    tube=vec4(on*shadow.x,on*smoothstep(-.25,.25,seen-shadow.y)*smoothstep(0.,.6,shadow.w),shadow.z,behind ? toEdge.x+4.*smoothstep(1.,1.3,wave.age) : toEdge.y);
+    // The mirror shows the lip above its own angle, and whatever points down shows dark water, ahead or behind.
+    float darkly=max(smoothstep(-.25,.25,seen-shadow.y),smoothstep(0.,.5,-mirrored.y));
+    tube=vec4(on*shadow.x,on*darkly*smoothstep(0.,.6,shadow.w),shadow.z,behind ? toEdge.x+4.*smoothstep(1.,1.3,wave.age) : toEdge.y);
   }
   world.y+=open.z;
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
