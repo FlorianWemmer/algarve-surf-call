@@ -1,0 +1,71 @@
+[21:59:05] 12 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-142
+[21:59:05] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:59:05] start tpan-c (translate 049c580a6c9a)
+[21:59:05] start tgapc (translate de8748c31aca)
+[21:59:05] start tpan-d (translate 274bf5daa694)
+[21:59:05] start tgapd (translate f4eb61ed6a64)
+[21:59:14] build 049c580a6c9a (origin/gpu/0102-one-strip-pan-c): page
+[21:59:14] build de8748c31aca (origin/gpu/0102-one-strip-gapc): page
+[21:59:14] build 274bf5daa694 (origin/gpu/0102-one-strip-pan-d): page
+[21:59:14] build f4eb61ed6a64 (origin/gpu/0102-one-strip-gapd): page
+[21:59:15] tgapc: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:59:15] start arr-gap-c (render de8748c31aca)
+[21:59:15] start carra-gap-c (render de8748c31aca)
+[21:59:15] tpan-d: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:59:15] start arr-page-d (render 274bf5daa694)
+[21:59:15] start carra-page-d (render 274bf5daa694)
+[21:59:15] tpan-c: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:59:15] start arr-page-c (render 049c580a6c9a)
+[21:59:15] tgapd: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:59:29] not yet: arr-page-c lacks a shader of the guess, taken again
+[21:59:29] start arr-gap-d (render f4eb61ed6a64)
+[21:59:29] not yet: carra-page-d lacks a shader of the guess, taken again
+[21:59:29] start carra-gap-d (render f4eb61ed6a64)
+[21:59:29] not yet: carra-gap-c lacks a shader of the guess, taken again
+[21:59:30] not yet: arr-page-d lacks a shader of the guess, taken again
+[21:59:30] not yet: arr-gap-c lacks a shader of the guess, taken again
+[21:59:31] tgapc: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:59:31] start arr-gap-c (render de8748c31aca)
+[21:59:31] start carra-gap-c (render de8748c31aca)
+[21:59:31] tpan-d: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:59:31] start arr-page-d (render 274bf5daa694)
+[21:59:41] not yet: carra-gap-d lacks a shader of the guess, taken again
+[21:59:41] start carra-page-d (render 274bf5daa694)
+[21:59:41] not yet: arr-gap-d lacks a shader of the guess, taken again
+[21:59:42] taken arr-page-d 11s, counts when the translation has its 45 programs
+[21:59:42] taken arr-gap-c 11.4s, counts when the translation has its 45 programs
+[21:59:42] taken carra-gap-c 11.7s, counts when the translation has its 44 programs
+[21:59:43] done tpan-d 28.9s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:59:43] done arr-page-d 11s (2/12)
+[21:59:43] 274bf5daa694: 1 pictures of the guess count
+[21:59:43] done tgapc 29.2s (3/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:59:43] done arr-gap-c 11.4s (4/12)
+[21:59:43] done carra-gap-c 11.7s (5/12)
+[21:59:43] de8748c31aca: 2 pictures of the guess count
+[21:59:51] taken carra-page-d 10.4s, counts when the translation has its 44 programs
+[21:59:51] done carra-page-d 10.4s (6/12)
+[21:59:51] 274bf5daa694: 1 pictures of the guess count
+[21:59:54] tpan-c: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:59:54] start arr-page-c (render 049c580a6c9a)
+[21:59:54] start carra-page-c (render 049c580a6c9a)
+[21:59:54] tgapd: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:59:54] start arr-gap-d (render f4eb61ed6a64)
+[21:59:54] start carra-gap-d (render f4eb61ed6a64)
+[22:00:05] done tpan-c 51.3s (7/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:00:05] done tgapd 51.5s (8/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:00:05] taken arr-page-c 11.4s, counts when the translation has its 45 programs
+[22:00:05] done arr-page-c 11.4s (9/12)
+[22:00:05] 049c580a6c9a: 1 pictures of the guess count
+[22:00:06] taken arr-gap-d 11.4s, counts when the translation has its 45 programs
+[22:00:06] done arr-gap-d 11.4s (10/12)
+[22:00:06] f4eb61ed6a64: 1 pictures of the guess count
+[22:00:06] taken carra-page-c 11.7s, counts when the translation has its 44 programs
+[22:00:06] done carra-page-c 11.7s (11/12)
+[22:00:06] 049c580a6c9a: 1 pictures of the guess count
+[22:00:06] taken carra-gap-d 11.9s, counts when the translation has its 44 programs
+[22:00:06] done carra-gap-d 11.9s (12/12)
+[22:00:06] f4eb61ed6a64: 1 pictures of the guess count
+[22:00:08] metrics.js: 8 pictures in 1.26 s: /Users/flo/surf-gpu-work/out/0102-strip-142/metrics.json
+[22:00:09] sheet.js: sheets in 0.8 s
+[22:00:09] lossless.js: 16 pictures (0 as differences) 22.0 -> 7.4 MB (33.8 %), pixels checked, in 0.8 s
+[22:00:10] 12 of 12 ok in 65 s: /Users/flo/surf-gpu-work/out/0102-strip-142/results.json
