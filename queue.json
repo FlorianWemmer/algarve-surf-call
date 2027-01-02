@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T15:32:04Z",
+ "updated": "2027-01-02T15:32:40Z",
  "disk_free_gb": 174,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:32:04Z",
+   "beat": "2027-01-02T15:32:40Z",
    "free_gb": 174,
-   "gpu_now": 70,
-   "gpu_10min": 37,
+   "gpu_now": 28,
+   "gpu_10min": 38,
    "hold": null
   }
  ],
@@ -17,19 +17,9 @@
   {
    "id": "000-0102-white-end2",
    "since": "2027-01-02T15:30:37Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 52,
    "total": 52,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-sealight-blink",
-   "since": "2027-01-02T15:30:37Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -38,18 +28,38 @@
    "id": "0102-strip-holes7",
    "since": "2027-01-02T15:30:37Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 16,
    "total": 16,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-crater-meet1",
-   "since": "2027-01-02T15:30:37Z",
+   "id": "0102-smooth-proof1",
+   "since": "2027-01-02T15:32:17Z",
    "stage": "pictures",
-   "done": 2,
-   "total": 3,
+   "done": 1,
+   "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-gate5",
+   "since": "2027-01-02T15:32:23Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 61,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-eyes4",
+   "since": "2027-01-02T15:32:23Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 25,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -57,32 +67,10 @@
  ],
  "waiting": [
   {
-   "id": "0102-smooth-proof1",
+   "id": "0102-crater-crumble2",
    "kind": "pictures",
-   "total": 6,
-   "pictures": 5,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-veil-gate5",
-   "kind": "pictures",
-   "total": 60,
-   "pictures": 60,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-crater-eyes4",
-   "kind": "pictures",
-   "total": 24,
-   "pictures": 24,
+   "total": 12,
+   "pictures": 12,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -99,23 +87,12 @@
    "needs": [
     "metal"
    ]
-  },
-  {
-   "id": "0102-crater-crumble2",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
   }
  ],
  "uploading": [
   {
    "id": "0102-one-white15",
-   "up": 0,
+   "up": 15,
    "parts": 21,
    "worker": "mac-metal-ae13"
   },
@@ -558,6 +535,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-crater-meet1",
+   "up": 0,
+   "parts": 8,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -565,6 +548,31 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T15:32:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 113,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 5, adapter apple/metal-3, render mean 10.5 s",
+   "failed": null,
+   "parts": 8,
+   "uploaded": false,
+   "id": "0102-crater-meet1"
+  },
+  {
+   "at": "2027-01-02T15:32:22Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 105,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": true,
+   "commit": "c004fdce51c46a00140ab13abb86d7f070a1aaea",
+   "id": "000-sealight-blink"
+  },
   {
    "at": "2027-01-02T15:31:22Z",
    "worker": "mac-metal-ae13",
@@ -1029,31 +1037,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-sealight-lichen4"
-  },
-  {
-   "at": "2027-01-02T15:15:26Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 141,
-   "ok": 7,
-   "total": 7,
-   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 13.5 s",
-   "failed": null,
-   "parts": 25,
-   "uploaded": false,
-   "id": "0102-one-white17"
-  },
-  {
-   "at": "2027-01-02T15:15:05Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 37,
-   "ok": 7,
-   "total": 7,
-   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "1deaa77102d9ef5c88a7ffd4751227ebfeb9df68",
-   "id": "000-0102-strip-29"
   }
  ]
 }
