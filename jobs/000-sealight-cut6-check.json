@@ -1,0 +1,14 @@
+{
+ "note": "The half cut of dark tones on next6: translation and check",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-cut6",
+   "keep": true
+  },
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-sealight-cut6"
+  }
+ ]
+}
