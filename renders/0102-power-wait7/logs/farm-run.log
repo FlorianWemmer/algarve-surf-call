@@ -1,0 +1,40 @@
+[20:24:28] 10 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-wait7
+[20:24:28] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:24:28] start tnow (translate 61f18ff3a2c7)
+[20:24:28] start twait (translate 992a5c3ffe85)
+[20:24:37] twait: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:24:37] tnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:24:46] start r3-wait (render 992a5c3ffe85)
+[20:24:50] start r4-wait (render 992a5c3ffe85)
+[20:24:50] start r1-now (render 61f18ff3a2c7)
+[20:24:50] start r1-wait (render 992a5c3ffe85)
+[20:24:51] start r2-wait (render 992a5c3ffe85)
+[20:24:52] twait: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:24:52] tnow: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:24:59] taken r3-wait 13.2s, counts when the translation has its 45 programs
+[20:24:59] start r2-now (render 61f18ff3a2c7)
+[20:25:01] taken r4-wait 10.9s, counts when the translation has its 44 programs
+[20:25:01] start r3-now (render 61f18ff3a2c7)
+[20:25:02] taken r2-now 3.1s, counts when the translation has its 44 programs
+[20:25:02] start r4-now (render 61f18ff3a2c7)
+[20:25:02] taken r1-now 12.6s, counts when the translation has its 44 programs
+[20:25:03] taken r1-wait 12.4s, counts when the translation has its 45 programs
+[20:25:03] taken r2-wait 11.7s, counts when the translation has its 45 programs
+[20:25:04] taken r3-now 3.2s, counts when the translation has its 44 programs
+[20:25:04] done tnow 34.6s (1/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:25:04] done r2-now 3.1s (2/10)
+[20:25:04] done r1-now 12.6s (3/10)
+[20:25:04] done r3-now 3.2s (4/10)
+[20:25:04] 61f18ff3a2c7: 3 pictures of the guess count
+[20:25:04] done twait 34.6s (5/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:25:04] done r3-wait 13.2s (6/10)
+[20:25:04] done r4-wait 10.9s (7/10)
+[20:25:04] done r1-wait 12.4s (8/10)
+[20:25:04] done r2-wait 11.7s (9/10)
+[20:25:04] 992a5c3ffe85: 4 pictures of the guess count
+[20:25:04] taken r4-now 1.9s, counts when the translation has its 43 programs
+[20:25:04] done r4-now 1.9s (10/10)
+[20:25:04] 61f18ff3a2c7: 1 pictures of the guess count
+[20:25:05] metrics.js: 8 pictures in 0.23 s: /Users/flo/surf-gpu-work/out/0102-power-wait7/metrics.json
+[20:25:06] sheet.js: sheets in 0.7 s
+[20:25:06] 10 of 10 ok in 39 s: /Users/flo/surf-gpu-work/out/0102-power-wait7/results.json
