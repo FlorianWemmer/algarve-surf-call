@@ -2,39 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:24:52Z",
+ "beat": "2027-01-02T13:25:30Z",
  "free_gb": 213,
  "gpu_now": 0,
- "gpu_10min": 39,
+ "gpu_10min": 38,
  "hold": null,
  "running": [
-  {
-   "id": "0102-shade-b1",
-   "since": "2027-01-02T13:22:18Z",
-   "stage": "commit",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-foam-through-film3",
-   "since": "2027-01-02T13:22:18Z",
-   "stage": "commit",
-   "done": 9,
-   "total": 9,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-foam-through-gate3",
-   "since": "2027-01-02T13:22:18Z",
-   "stage": "commit",
-   "done": 73,
-   "total": 73,
-   "large": true,
-   "exclusive": false
-  },
   {
    "id": "000-0102-strip-cut2",
    "since": "2027-01-02T13:24:19Z",
@@ -47,9 +20,45 @@
   {
    "id": "0102-wedge-tall-riders",
    "since": "2027-01-02T13:24:19Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 8,
    "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-q7",
+   "since": "2027-01-02T13:25:22Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-q8",
+   "since": "2027-01-02T13:25:22Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-w3",
+   "since": "2027-01-02T13:25:22Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-one-sheet-eye5",
+   "since": "2027-01-02T13:25:25Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false
   }
@@ -57,7 +66,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-main",
-   "up": 17,
+   "up": 22,
    "parts": 31
   },
   {
@@ -219,6 +228,21 @@
    "id": "0102-foam-through-check3",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-foam-through-film3",
+   "up": 0,
+   "parts": 67
+  },
+  {
+   "id": "0102-foam-through-gate3",
+   "up": 0,
+   "parts": 8
+  },
+  {
+   "id": "0102-shade-b1",
+   "up": 0,
+   "parts": 11
   }
  ],
  "upload_trouble": null
