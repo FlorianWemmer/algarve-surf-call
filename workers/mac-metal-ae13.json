@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:35:58Z",
- "beat": "2027-01-02T18:41:21Z",
+ "beat": "2027-01-02T18:42:02Z",
  "free_gb": 168,
- "gpu_now": 22,
- "gpu_10min": 51,
+ "gpu_now": 15,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
-  {
-   "id": "0102-strip-101",
-   "since": "2027-01-02T18:40:19Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-veil-map7",
    "since": "2027-01-02T18:40:23Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-white-rim1",
    "since": "2027-01-02T18:40:23Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 9,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -43,209 +34,27 @@
    "total": 8,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-sealight-shade",
+   "since": "2027-01-02T18:41:48Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-106",
+   "since": "2027-01-02T18:42:01Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "000-0102-strip-104",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under8",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-closeout-uneven-check",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-lip-outer1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-heap7",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-check14",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-lip-outer2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-tip",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-cells1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-gate14",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under9",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-next6b",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-line1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-joint6",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-tip2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-near14",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-line2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-lip-streaks6-check",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under10",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-cells2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-tip3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-lip-streaks3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-heap8",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-tip4",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-last12",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-num14",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-heap10",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-cells3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-strip-holes15",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-real14",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-map6",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-check7",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-cells4",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-white-flick6",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-veil-top1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-camera-under11",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-closeout-pair",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-lip-edge1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-crater-preview",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-cells5",
-   "up": 0,
-   "parts": 1
-  },
   {
    "id": "0102-crater-pair",
    "up": 0,
@@ -268,6 +77,11 @@
   },
   {
    "id": "0102-closeout-block",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-strip-101",
    "up": 0,
    "parts": 1
   },
