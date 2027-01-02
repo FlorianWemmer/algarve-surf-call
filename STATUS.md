@@ -1,16 +1,16 @@
 # Render farm
 
-Written 2027-01-02 11:03 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 11:04 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 11:03 | 108 GB | 82 %, 55 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 11:04 | 108 GB | 68 %, 54 % | working |
 
 ## Running (3)
 
-- **0102-sealight-try2** 4 of 66 LARGE, pictures, since 11:01, mac-metal-ae13
-- **0102-foam-try3** 23 of 27, pictures, since 11:02, mac-metal-ae13
+- **0102-sealight-try2** 48 of 66 LARGE, pictures, since 11:01, mac-metal-ae13
+- **0102-foam-try3** 27 of 27, commit, since 11:02, mac-metal-ae13
 - **0102-sealight-back-gate** 0 of 61, pictures, since 11:03, mac-metal-ae13
 
 ## Waiting (0), in order

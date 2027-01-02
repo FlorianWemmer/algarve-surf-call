@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:03:38Z",
+ "updated": "2027-01-02T11:04:15Z",
  "disk_free_gb": 108,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T11:03:38Z",
+   "beat": "2027-01-02T11:04:15Z",
    "free_gb": 108,
-   "gpu_now": 82,
-   "gpu_10min": 55,
+   "gpu_now": 68,
+   "gpu_10min": 54,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-sealight-try2",
    "since": "2027-01-02T11:01:53Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 48,
    "total": 66,
    "large": true,
    "exclusive": false,
@@ -27,8 +27,8 @@
   {
    "id": "0102-foam-try3",
    "since": "2027-01-02T11:02:06Z",
-   "stage": "pictures",
-   "done": 23,
+   "stage": "commit",
+   "done": 27,
    "total": 27,
    "large": false,
    "exclusive": false,
