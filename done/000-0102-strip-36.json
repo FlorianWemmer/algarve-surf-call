@@ -7,5 +7,6 @@
  "result": "FAILED, see FAILED.txt",
  "failed": "run.js rc=2, no results.json: run.js: unknown build: origin/gpu/0102-one-strip-rows",
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "1f15e81b625178dcf8fb495c180a1a97554ed0e1"
 }
