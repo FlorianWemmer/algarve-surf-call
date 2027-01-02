@@ -265,7 +265,9 @@ async function render(j,s,b,guess) {
   const png=path.join(OUT,j.out), stem=png.replace(/\.png$/,''), raws=[stem+'.raw.webp',stem+'.raw.png'], only=j.raw==='only' || !!j.film && !j.raw, log=path.join(OUT,'logs',j.name.replace(/\//g,'_')+'.log'); fs.mkdirSync(path.dirname(png),{recursive:true});
   if (j.film?.frames && !j.timeout && !env.TIMEOUT && C.GPU) j.timeout=C.DEFAULTS.timeout+j.film.frames;      // a film of 600 frames took 50 s, and over 180 s beside eight others
   const limit=(+(j.timeout||env.TIMEOUT)||C.DEFAULTS.timeout)+(C.GPU ? 90 : 180), warnings=[];
-  let scene=null, r=null; for (const f of raws) fs.rmSync(f,{force:true});      // of an earlier try
+  // Nothing of an earlier try stays: with raw:"only" the PNG is only written when the scene gave up, and one of a guess that lacked
+  // a shader lay beside the good picture that was taken after it (2 Jan 2027).
+  let scene=null, r=null; const clear=()=>{ for (const f of [png,...raws]) fs.rmSync(f,{force:true}); }; clear();
   if (b) {
     const start=Date.now(), shot=Object.fromEntries(SHOT.filter(k=>j[k]!=null && j[k]!==false && j[k]!=='').map(k=>[k,j[k]===true ? 1 : j[k]]));
     if (env.TIMEOUT && !j.timeout) shot.timeout=+env.TIMEOUT;
@@ -274,7 +276,7 @@ async function render(j,s,b,guess) {
     r={seconds:+((Date.now()-start)/1000).toFixed(1),code:scene.built ? 0 : 3,killed:!!scene.killed};
     // Anything wrong in a shared browser: once more in one of its own, which has the last word. A page that gave up on its 3D view would do so again.
     if (!guess && !scene.built && !/^GAVE UP (?!the page crashed)|^PATCH/.test(scene.errors?.[0]||'') || !guess && scene.built && (scene.steady===false || scene.flat)) {
-      warnings.push(`taken again in a browser of its own: ${(scene.error||scene.errors?.[0]||'not steady').slice(0,160)}`); scene=null; }
+      warnings.push(`taken again in a browser of its own: ${(scene.error||scene.errors?.[0]||'not steady').slice(0,160)}`); scene=null; clear(); }
   }
   if (!scene) {
     const warm=env.WARM||path.join(CACHE,'warm',SHARED ? 'shared-'+C.MODE : s ? s.tag+'-'+C.MODE : 'base-'+C.MODE);
@@ -283,13 +285,12 @@ async function render(j,s,b,guess) {
   }
   const film=j.film && exists(stem+'.film') ? fs.readdirSync(stem+'.film').filter(f=>/\.(png|webp)$/.test(f)).sort().map(f=>path.join(stem+'.film',f)) : [];
   const raw=raws.find(exists)||raws[1], files=[png,raw,...film].filter(exists).map(f=>path.relative(OUT,f));
-  if (scene.nowgsl?.length) warnings.push(`No WGSL: ${scene.nowgsl.length} message(s); translate this build (type "translate")`);
   if (C.GPU && scene.software===true) warnings.push('GPU=1 but the page got a software adapter: check GPU_ARGS / --probe');
   if (/^the fallback/.test(scene.font||'')) warnings.push('without the web font: '+scene.font);
   if (r.killed) warnings.push(`killed after ${limit} s`);
   // Nothing but one colour is no picture, and what the page said about it stands beside it.
   const said=(scene.errors||[]).filter(l=>/^(PAGEERROR|error@)/.test(l)); if (said.length) warnings.push(`the page reported ${said.length} kind${said.length>1 ? 's' : ''} of error, the first: ${said[0].slice(0,200)}`);
-  const error=scene.flat ? `the whole picture is one colour, ${scene.flat}`+(said[0] ? '; '+said[0].slice(0,300) : '') : undefined;
+  const error=scene.flat ? `the whole picture is one colour, ${scene.flat}`+(said[0] ? '; '+said[0].slice(0,300) : '') : scene.nowgsl?.length ? `No WGSL: ${scene.nowgsl.length} message(s), the first: ${scene.nowgsl[0].split('\n')[0].slice(0,120)}; translate this build (type "translate")` : undefined;
   return {error,ok:!error && !!scene.built && files.includes(path.relative(OUT,only ? raw : png)),seconds:r.seconds,exit:r.code,files,warnings,scene};
 }
 // translate.py first: the same wgsl.py, without its fixed waits. If it can not collect the shaders, the branch's own

@@ -201,7 +201,7 @@ Everything goes to `OUT` (default `research/lab/render/out/<UTC time>/`, not in 
     - `built`, `warm`, `build_s` (seconds until the picture was taken), `frame_ms` (GPU ms of the main passes of that
       frame), `total_s`;
     - `adapter` and `software`: which card drew it;
-    - `nowgsl`: every "No WGSL for ..." message. The page then had no translation for a shader: run a translate job;
+    - `nowgsl`: every "No WGSL for ..." message. The page then had no translation for a shader, and the picture counts as failed: run a translate job;
     - `lipat`: the wave that `at` picked;
     - `errors`: console errors and warnings.
 
