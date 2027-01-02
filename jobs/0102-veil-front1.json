@@ -1,0 +1,186 @@
+{
+ "note": "Veil: how white the broken front is on main and with my foam, and what the field holds there",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "frames": 1
+ },
+ "jobs": [
+  {
+   "name": "main-amado-3",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "main/amado-3.png"
+  },
+  {
+   "name": "main-amado-5",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "main/amado-5.png"
+  },
+  {
+   "name": "main-arrifana-4",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "hide": "riders,people",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "main/arrifana-4.png"
+  },
+  {
+   "name": "main-cordoama-4.5",
+   "build": "origin/gpu/0102-veil-mp-main",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "main/cordoama-4.5.png"
+  },
+  {
+   "name": "mine-amado-3",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "mine/amado-3.png"
+  },
+  {
+   "name": "mine-amado-5",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "mine/amado-5.png"
+  },
+  {
+   "name": "mine-arrifana-4",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "mine/arrifana-4.png"
+  },
+  {
+   "name": "mine-cordoama-4.5",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "mine/cordoama-4.5.png"
+  },
+  {
+   "name": "bare-amado-3",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people,heap,spray",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "bare/amado-3.png"
+  },
+  {
+   "name": "bare-amado-5",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people,heap,spray",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "bare/amado-5.png"
+  },
+  {
+   "name": "bare-arrifana-4",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people,heap,spray",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "bare/arrifana-4.png"
+  },
+  {
+   "name": "bare-cordoama-4.5",
+   "build": "origin/gpu/0102-veil-mp-mine",
+   "hide": "riders,people,heap,spray",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "bare/cordoama-4.5.png"
+  },
+  {
+   "name": "map-amado-3",
+   "build": "origin/gpu/0102-veil-front-map",
+   "hide": "riders,people,heap,spray",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "map/amado-3.png"
+  },
+  {
+   "name": "map-amado-5",
+   "build": "origin/gpu/0102-veil-front-map",
+   "hide": "riders,people,heap,spray",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "map/amado-5.png"
+  },
+  {
+   "name": "map-arrifana-4",
+   "build": "origin/gpu/0102-veil-front-map",
+   "hide": "riders,people,heap,spray",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "map/arrifana-4.png"
+  },
+  {
+   "name": "map-cordoama-4.5",
+   "build": "origin/gpu/0102-veil-front-map",
+   "hide": "riders,people,heap,spray",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "map/cordoama-4.5.png"
+  }
+ ]
+}
