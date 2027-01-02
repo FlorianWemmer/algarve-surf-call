@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T13:21:29Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 333,
+ "ok": 1,
+ "total": 1,
+ "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-foam-through ok",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}
