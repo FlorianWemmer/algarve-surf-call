@@ -37,7 +37,7 @@ export function createOutline(T) {
   for (let s=.28, far=-1;s<.5;s+=.001) { const x=outline(s,.5,1)[0]; if (x>far) { far=x; tip=s; } }
   const rest=s=>outline(s,-.74,.5)[0];
   data.set([N,K,V0,DV, FROM,TO,tip,L.length, ...L.flatMap(p=>[p,0,0,0])]);
-  { const m=+(new URLSearchParams(globalThis.location?.hash.split('?')[1]).get('strip') ?? 2); data.set([+(m>1),+(m>0),0,0],4*63); }
+  { const q=new URLSearchParams(globalThis.location?.hash.split('?')[1]), m=+(q.get('strip') ?? 2); data.set([+(m>1),+(m>0),+(q.get('show') ?? 0),0],4*63); }
   for (let i=0;i<width;i++) {
     const u=-2+5.4*i/(width-1);
     let a=0, b=1;
