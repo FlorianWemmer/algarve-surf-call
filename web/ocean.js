@@ -9542,6 +9542,15 @@ function makeRider(T,scene,sea,camera,volume) {
     }
     return plan;
   }
+  // Works at the plans for a moment for so many milliseconds. True when paddle() can show it without more of them.
+  function planned(route,clock,limit) {
+    noteSea();
+    const wave=Math.floor((clock+34)*sea.omega.value/tau);
+    return !(route.limit>0) || [route,...route.others].every(peak=>{
+      const plan=planAt(peak,clock,limit), block=Math.floor((clock+blockLead)*sea.omega.value/tau/blockWaves);
+      return !plan.job && plan.next>Math.min((block+1)*blockWaves-1,wave);
+    });
+  }
   function turnAt(route,base,clock) {
     const plan=planAt(route,clock);
     const turn=plan.turns.get(base)?.find(t=>clock>=t.from && clock<t.to);
@@ -10081,7 +10090,7 @@ function makeRider(T,scene,sea,camera,volume) {
       mesh.instanceColor.needsUpdate=true;
     }
   }
-  return {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt:()=>felt,through(who) { eyes=who; },throwAt,parts:[[footingPoints,footingView]]};
+  return {paddle,planned,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt:()=>felt,through(who) { eyes=who; },throwAt,parts:[[footingPoints,footingView]]};
 }
 
 // WMO weather codes with a closed sky: overcast (3), fog and all kinds of rain (45 and up).
@@ -11299,7 +11308,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const riders=new T.Group();
   riders.name='surfers';
   reflected.add(riders);
-  const {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through,throwAt,parts:riderParts} = makeRider(T,riders,uniforms,camera,volume);
+  const {paddle,planned,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through,throwAt,parts:riderParts} = makeRider(T,riders,uniforms,camera,volume);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   camera.layers.enable(1);
   const targetView = new T.WebGLRenderTarget(1,1,{
@@ -11748,10 +11757,15 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     },()=>{ if (beach?.spot===spot && photo!==beach) wanted=null; });
   }
   const chores=[];
+  let search=null;
   function work(limit) {
     const end=performance.now()+limit;
     while (chores.length) {
       if (chores[0].next().done) chores.shift();
+      if (performance.now()>=end) return;
+    }
+    while (search) {
+      if (search.next().done) search=null;
       if (performance.now()>=end) return;
     }
     while (coming && !coming.land) {
@@ -12134,9 +12148,9 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       renderer.scope();
       if (!S.overview && (ms-told>400 || Math.abs(uniforms.clock.value-toldAt)>2)) { told=ms; toldAt=uniforms.clock.value; tellSet(); }
       if (!open && (!awaiting.size || ms-born>6000)) { reveal(); return; }
-      if (coming || chores.length) work(4);
+      if (coming || chores.length || search) work(search ? 7 : 4);
     }
-    if (!frame && (dirty || (moving && (waterGroup.visible || preview)) || blending || flight || pulled() || easing || veil.left>0 || slides.length || view.r!==target || !open)) frame=requestAnimationFrame(render);
+    if (!frame && (dirty || search || (moving && (waterGroup.visible || preview)) || blending || flight || pulled() || easing || veil.left>0 || slides.length || view.r!==target || !open)) frame=requestAnimationFrame(render);
   }
   function invalidate() {
     dirty = true;
@@ -12580,31 +12594,28 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const {clock,omega,interval,setPlan,setHeights,face}=uniforms, period=2*Math.PI/omega.value, plan=setPlan.value;
     let running=clock.value;
     const pause=function*() { clock.value=running; yield; running=clock.value; };
+    const at=function*(time) { do yield* pause(); while(!planned(lineup,time,2)); clock.value=time; paddle(lineup); };
     const shot=shots.get(heading().key), box=stageBox();
     const rises=clamp(1.2-.5*face.value,-1.2,1);
     const offers=[];
     const offer=(score,time,wave,rider)=>{ offers.push({score,time,wave,rider}); };
     const far=!!shot?.near && 2*shot.head/box.h<.06;
     for (let set=0;set<(plan[20] ? 10 : 1);set++) for (let i=0;i<(plan[20] ? plan[2*set+1]-plan[2*set]+1 : 3) && i<4;i++) {
-      yield* pause();
       const wave=(plan[20] ? plan[2*set] : 0)+i, time=wave*period+2;
       const height=groupHeight(wave*period,omega.value,interval.value,plan,setHeights.value,1,1);
-      clock.value=time+1;
-      paddle(lineup);
+      yield* at(time+1);
       const riders=lineup.riders.filter(r=>r.t>-1 && r.t<r.ride).map(r=>({...r,zero:clock.value-r.t}));
       offer(3*height-(far ? 0 : .6*i)-20-(riders.length ? 5 : 0)+(throwsAt(uniforms,wave) ? 6*height+(far ? 0 : .6*i) : 0),time+(moving ? rises : peelTime),wave);
       for (const r of riders) {
         if (r.wipe) continue;
         let score=3*height-(far ? 0 : .8*i)-(riders.some(o=>o.wipe) ? 1.5 : 0), from=0, last=0, green=0;
-        for (const at of rideTimes) if (at<r.ride-.2) {
-          yield* pause();
-          clock.value=r.zero+at;
-          paddle(lineup);
+        for (const t of rideTimes) if (t<r.ride-.2) {
+          yield* at(r.zero+t);
           const now=riding(r);
           if (!now) break;
           const {ahead,behind,gone}=shoulderOf(now);
           score+=3.2*ahead+.5*behind-1.2*gone;
-          if (at<3) green+=ahead/3;
+          if (t<3) green+=ahead/3;
           for (const other of lineup.riders) if (other!==now && other.t>0 && other.t<other.ride) score-=shoulderOf(other).ahead<.3 ? .4 : .2;
           if (!shot?.near || !box) continue;
           const [x,y,nearer]=inShot(shot,box,now.x,.9,riderZ(uniforms,now.x,now.z));
@@ -12630,20 +12641,20 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     for (const o of offers) {
       let {score,time}=o;
       if (throwsAt(uniforms,o.wave) && (o.rider ? ridden++<3 : alone++<3)) {
-        if (!free.has(o.wave)) { const t=yield* throwMoment({wave:o.wave},pause); free.set(o.wave,t==null ? null : {time:t,seen:throwSeen(o.wave,t)}); }
+        if (!free.has(o.wave)) { const t=yield* throwMoment({wave:o.wave},pause,at); free.set(o.wave,t==null ? null : {time:t,seen:throwSeen(o.wave,t)}); }
         let seen=0;
-        const own=o.rider ? yield* throwMoment(o,pause) : undefined, loose=free.get(o.wave);
+        const own=o.rider ? yield* throwMoment(o,pause,at) : undefined, loose=free.get(o.wave);
         if (own!=null) { time=own; seen=throwSeen(o.wave,own); }
         if (loose && loose.seen>seen) ({time,seen}=loose);
         score+=40*seen;
       }
       if (score>best.score+1e-6) best={...o,score,time};
     }
-    if (best.wave!=null) best.time=yield* breakingMoment(best,pause);
+    if (best.wave!=null) best.time=yield* breakingMoment(best,at);
     clock.value=running;
     return best.time;
   }
-  function* breakingMoment({wave,time,rider},pause) {
+  function* breakingMoment({wave,time,rider},at) {
     const {clock}=uniforms, early=moving ? .5 : 0, throws=throwsAt(uniforms,wave), shot=shots.get(heading().key), box=stageBox();
     const seen=(x,z)=>{
       if (!shot?.near) return true;
@@ -12652,12 +12663,11 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     };
     const small=!rider && uniforms.face.value<1.2, most=small ? .85 : .3, over=small ? .95 : .7;
     let pick=null;
-    for (let at=0;at<=3.5;at+=.25) {
-      yield* pause();
-      const d=time-early+at, white=whiteSeen(wave,d);
-      let score=2*smooth01((white-.04)/(most-.04))-2*smooth01((white-over)/.25)-.1*at+(throws ? 1.5*throwSeen(wave,d) : 0);
-      clock.value=d;
-      paddle(lineup);
+    for (let after=0;after<=3.5;after+=.25) {
+      const d=time-early+after;
+      yield* at(d);
+      const white=whiteSeen(wave,d);
+      let score=2*smooth01((white-.04)/(most-.04))-2*smooth01((white-over)/.25)-.1*after+(throws ? 1.5*throwSeen(wave,d) : 0);
       if (rider) {
         const now=riding(rider);
         score+=now && !now.wipe && now.t<now.ride && shoulderOf(now).ahead>.5 && seen(now.x,now.z) ? 1 : -1;
@@ -12703,14 +12713,12 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     }
     return seen;
   }
-  function* throwMoment({wave,rider},pause) {
+  function* throwMoment({wave,rider},pause,at) {
     const {clock}=uniforms, half=.63;
     if (rider) {
       let pick=null;
-      for (let at=.15;at<Math.min(rider.ride-.3,4.5);at+=.1) {
-        yield* pause();
-        clock.value=rider.zero+at;
-        paddle(lineup);
+      for (let t=.15;t<Math.min(rider.ride-.3,4.5);t+=.1) {
+        yield* at(rider.zero+t);
         const now=riding(rider);
         if (!now || now.wipe) continue;
         const way=now.right ? 1 : -1, here=throwAt(now.x,wave,clock.value);
@@ -12893,11 +12901,11 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         };
         if (length===220 && !fresh && !changed && !flight) afterwards=setTimeout(()=>{
           if (S.overview || flight || beach?.spot!==spot || still && ridden()) return;
-          chores.push(later());
+          search=later();
           invalidate();
         },450);
         else if (wide || fresh || changed || flight || !ridden()) {
-          if (open && !flying && !flight) chores.push(later());
+          if (open && !flying && !flight) search=later();
           else {
             const start=yield* bestWave();
             uniforms.clock.value=start;
@@ -12926,6 +12934,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       for (const [o,was] of culled) o.frustumCulled=was;
     }
     chores.length=0;
+    search=null;
     if (flying) chores.push(finishing());
     else complete(finishing());
     invalidate();
