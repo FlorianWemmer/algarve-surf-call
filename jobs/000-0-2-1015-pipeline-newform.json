@@ -1,0 +1,36 @@
+{
+ "defaults": {
+  "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+  "clock": "2026-12-31T11:00",
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "arrifana",
+   "route": "arrifana",
+   "size": "1440x900"
+  },
+  {
+   "name": "amado-at",
+   "route": "amado?h=16",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": -1.5
+  },
+  {
+   "name": "zavial-film",
+   "route": "zavial-beach?film=1&ride=1&turn=1",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "film": {
+    "frames": 12,
+    "step": 175
+   }
+  },
+  {
+   "name": "tr",
+   "type": "translate"
+  }
+ ]
+}
