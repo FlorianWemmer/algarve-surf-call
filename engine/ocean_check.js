@@ -116,6 +116,9 @@ const outlineAtS={crest:.172,under:.585};
       assert.ok(s.length>=1.5,`turn ${turn}, a ride of ${time} s (${end}): ${s.name} lasts ${s.length.toFixed(2)} s`);
       if (falls && (s.name==='eyes' || s.name==='nose')) assert.ok(s.start+s.length<=time-.29,`turn ${turn}, a fall after ${time} s: ${s.name} until ${(s.start+s.length*s.pace).toFixed(2)} s`);
     }
+    // Who lies on his board is only filmed from low beside and before him
+    const low=reelAt({...set,rides:[{...ride(time,end),who:{n:1,kind:'body'}}]},turn).filter(s=>s.ride);
+    assert.ok(low.length && low.every(s=>['water','pass'].includes(s.name) && s.length>=1.5),`turn ${turn}, lying for ${time} s: ${low.map(s=>s.name+' '+s.length.toFixed(1))}`);
   }
   // Waves that throw: a peel has a side and a pace a camera can follow, a wall that falls at once has none. A ride with the
   // lip behind the surfer starts with a camera that faces it, and no kind of shot takes over 40 % of a round.

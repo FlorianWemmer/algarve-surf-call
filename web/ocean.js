@@ -10029,7 +10029,7 @@ function makeRider(T,scene,sea,camera,volume) {
     noteSea();
     const found=[];
     if (route.limit>0) for (let c=from;c<to;c+=4) for (const base of route.bases) {
-      if (base.pupil || base.who.kind==='body') continue;
+      if (base.pupil) continue;
       const turn=turnAt(base.route ?? route,base,c), line=turn?.line;
       if (!line || line.time<line.pop+2 || turn.pops<from || found.some(r=>r.turn.base===base && Math.abs(r.pops-turn.pops)<1)) continue;
       const trip=base.trip && roundAt(base,turn.pops);

@@ -216,9 +216,15 @@ function reelStory({lip,turn:taken,worth,time,end},turn,nose) {
   }
   return out-before>=least ? [...outside(reelStart,before,[a,b]),...rest(before)] : outside(reelStart,out,alone);
 }
+// Somebody who lies is filmed from low down, before him and beside him. From behind he is a pair of fins, and the cameras on the
+// board are made for a body that stands.
+function reelLow({worth,time,end},turn) {
+  const last=worth ?? time, out=last+(last===time && end==='fall' ? 1.4 : .9), [a,b]=turn%2 ? ['water','pass'] : ['pass','water'];
+  return out-reelStart>5 ? [[a,(reelStart+out)/2],[b,out]] : [[a,out]];
+}
 function reelRide(ride,turn,nose=true) {
   let start=reelStart;
-  return reelStory(ride,turn,nose).map(([name,end],i)=>{
+  return (ride.who?.kind==='body' ? reelLow(ride,turn) : reelStory(ride,turn,nose)).map(([name,end],i)=>{
     const shot={name,ride,start,length:end-start,fade:i ? 0 : 700,shot:reelRides[name]};
     start=end;
     return shot;
