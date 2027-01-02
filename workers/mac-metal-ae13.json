@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:32:27Z",
- "beat": "2027-01-02T13:35:22Z",
+ "beat": "2027-01-02T13:35:55Z",
  "free_gb": 214,
- "gpu_now": 64,
- "gpu_10min": 25,
+ "gpu_now": 33,
+ "gpu_10min": 26,
  "hold": null,
  "running": [
   {
@@ -18,19 +18,60 @@
    "exclusive": false
   },
   {
-   "id": "0102-shade-e1",
-   "since": "2027-01-02T13:32:28Z",
+   "id": "000-0102-strip-film1",
+   "since": "2027-01-02T13:35:22Z",
    "stage": "pictures",
-   "done": 31,
-   "total": 31,
+   "done": 5,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-water-judge",
+   "since": "2027-01-02T13:35:22Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-t6",
+   "since": "2027-01-02T13:35:37Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 38,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-close2",
+   "since": "2027-01-02T13:35:37Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-sand2",
+   "since": "2027-01-02T13:35:39Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 1,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
+   "id": "000-0102-strip-7",
+   "up": 0,
+   "parts": 1
+  },
+  {
    "id": "0102-wedge-one-main-fp",
-   "up": 8,
+   "up": 31,
    "parts": 96
   },
   {
@@ -227,6 +268,11 @@
    "id": "0102-wedge-sand",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-shade-e1",
+   "up": 0,
+   "parts": 21
   }
  ],
  "upload_trouble": null

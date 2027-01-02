@@ -5,25 +5,25 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:35 | 214 GB | 64 %, 25 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:35 | 214 GB | 33 %, 26 % | working |
 
-## Running (2)
+## Running (6)
 
 - **0102-crater-close** 16 of 16, commit, since 13:32, mac-metal-ae13
-- **0102-shade-e1** 31 of 31, pictures, since 13:32, mac-metal-ae13
+- **000-0102-strip-film1** 5 of 5, pictures, since 13:35, mac-metal-ae13
+- **0102-sealight-water-judge** 0 of 4, pictures, since 13:35, mac-metal-ae13
+- **0102-veil-t6** 0 of 38, pictures, since 13:35, mac-metal-ae13
+- **0102-crater-close2** 0 of 8, pictures, since 13:35, mac-metal-ae13
+- **0102-wedge-sand2** 1 of 1, pictures, since 13:35, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (1), in order
 
-1. 000-0102-strip-7: other
-2. 000-0102-strip-film1: 4 pictures
-3. 0102-sealight-water-judge: 2 pictures
-4. 0102-veil-t6: 36 pictures
-5. 0102-crater-close2: 7 pictures
-6. c2-check: check
+1. c2-check: check
 
 ## Pictures going up
 
-- 0102-wedge-one-main-fp: 8 of 96 parts
+- 000-0102-strip-7: 0 of 1 parts
+- 0102-wedge-one-main-fp: 31 of 96 parts
 - 0102-foam-through-check2: 0 of 1 parts
 - 0102-foam-through-gate2: 0 of 8 parts
 - 0102-wedge-one-today-fp: 0 of 95 parts
@@ -63,11 +63,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-crater-ground: 0 of 1 parts
 - 0102-striplip-2: 0 of 1 parts
 - 0102-wedge-sand: 0 of 1 parts
+- 0102-shade-e1: 0 of 21 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-shade-e1 | 01-02 13:35 | 3 min | 31/31 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | not yet |
+| 000-0102-strip-7 | 01-02 13:35 | 18 s | 3/3 ok, JOBS 5, adapter apple/metal-3 | not yet |
 | 0102-striplip-2 | 01-02 13:35 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | not yet |
 | 0102-wedge-sand | 01-02 13:35 | 15 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s | not yet |
 | 0102-crater-ground | 01-02 13:35 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | not yet |
@@ -76,5 +79,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-sealight-water-side | 01-02 13:35 | 43 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s | not yet |
 | 000-0102-strip-6 | 01-02 13:34 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.0 s | yes |
 | 0102-veil-film2 | 01-02 13:33 | 4 s | run.js rc=2, no results.json: run.js: two jobs write the same out: arrifana-close.png, amado-above.png | not yet |
-| 0102-sealight-water-beach | 01-02 13:33 | 75 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.4 s | not yet |
-| 0102-veil-t5 | 01-02 13:32 | 0 s | withdrawn before it started | not yet |
