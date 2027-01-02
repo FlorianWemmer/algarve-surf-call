@@ -323,16 +323,15 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
 // Surfers: who they are, where they ride and how they move
 {
   const crowd=face=>Array.from({length:400},(_,n)=>surferOf(n,face)), share=(list,f)=>list.filter(f).length/list.length;
-  near(share(crowd(1),w=>w.female),.42,.06);
+  near(share(crowd(1).filter(w=>w.kind!=='body'),w=>w.female),.42,.07);
   assert.ok(share(crowd(.6),w=>w.kind==='soft')>.05 && share(crowd(2.5),w=>w.kind==='soft')===0);
   assert.ok(crowd(1).every(w=>w.skill>=0 && w.skill<=1 && boardKinds[w.kind]));
-  // Four in ten lie on a bodyboard, spread evenly, men and women, in all colours, but nobody who learns
+  // Four in ten lie on a bodyboard, spread evenly, but nobody who learns. They all have the same build, suit and board
   const flat=w=>w.kind==='body';
   for (let n=0;n<400;n+=50) {
     const lying=Array.from({length:50},(_,i)=>surferOf(n+i,1.2)).filter(flat);
     near(lying.length,20,1.01);
-    near(share(lying,w=>w.female),.42,.17);
-    assert.equal(new Set(lying.map(w=>w.paint)).size,8);
+    assert.equal(new Set(lying.map(({n,skill,tone,seed,...look})=>JSON.stringify(look))).size,1);
   }
   assert.ok(crowd(1).filter(flat).every(w=>!w.goofy) && !Array.from({length:400},(_,n)=>surferOf(n,1,true)).some(flat));
   // The wave breaks first at 0 and peels to both sides, to the left three times as fast

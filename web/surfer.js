@@ -14,6 +14,8 @@ const boardKinds={
 // A longboard needs room for the nose on the drop. Allow two metres of run per metre of rise and no pitching lip.
 const faceRun=(height,steep)=>3.6*Math.sqrt(Math.max(.7,height))*steep;
 const longboardWave=(height,steep=1,throws=false)=>!throws && height<=1.6 && faceRun(height,steep)>=2*height;
+// Everybody on a bodyboard has the same build, black suit and yellow board.
+const regular={female:false,goofy:false,kind:'body',size:1,build:1.4,hair:null,suit:0,paint:0};
 // Skill runs from 0, the first week, to 1. A big day keeps learners ashore.
 function surferOf(n,face,learner=false,steep=1) {
   const h=j=>hashed(7.31*n+j);
@@ -21,13 +23,14 @@ function surferOf(n,face,learner=false,steep=1) {
   const even=step=>(.5+step*n)%1;
   const big=softly(face,.9,2.1), r=even(.75487766), female=even(.56984029)<(learner ? .5 : .42), pick=h(.57);
   const skill=learner ? .04+.18*r : r<.15*(1-big) ? .26+.12*h(.71) : r<.62-.30*big ? .45+.2*h(.71) : .74+.26*h(.71);
-  // Four in ten lie on a bodyboard. This step stays apart from the one for women, or a beach would get only men or only women lying down.
-  const lies=!learner && even(.31662479)<.4;
+  const tone=Math.floor(6*h(.37)), seed=6.283*h(.07);
+  // Four in ten lie on a bodyboard.
+  if (!learner && even(.31662479)<.4) return {n,skill,...regular,tone,seed};
   const long=longboardWave(face,steep);
-  const kind=lies ? 'body' : learner ? 'soft' : skill<.4 ? (pick<.65 ? 'soft' : 'mid') : skill<.7 ? (pick<.45 ? 'mid' : long && pick<.80-.3*big ? 'long' : 'short') : long && pick<.14*(1-big) ? 'long' : pick<.24 ? 'mid' : 'short';
-  return {n,skill,female,goofy:!lies && h(.41)<.35,kind,size:female ? .915+.055*h(.83) : .965+.075*h(.83),build:2*h(.97)-1,
+  const kind=learner ? 'soft' : skill<.4 ? (pick<.65 ? 'soft' : 'mid') : skill<.7 ? (pick<.45 ? 'mid' : long && pick<.80-.3*big ? 'long' : 'short') : long && pick<.14*(1-big) ? 'long' : pick<.24 ? 'mid' : 'short';
+  return {n,skill,female,goofy:h(.41)<.35,kind,size:female ? .915+.055*h(.83) : .965+.075*h(.83),build:2*h(.97)-1,
     hair:female ? ['tail','tail','plait','knot','loose'][Math.floor(5*h(.63))] : h(.63)<.15 ? (h(.77)<.5 ? 'knot' : 'loose') : null,
-    tone:Math.floor(6*h(.37)),suit:Math.floor(8*h(.47)),paint:Math.floor(8*(lies ? even(.4494897) : h(.53))),seed:6.283*h(.07)};
+    tone,suit:Math.floor(8*h(.47)),paint:Math.floor(8*h(.53)),seed};
 }
 
 // ---------- the line on a wave ----------

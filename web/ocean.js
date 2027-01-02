@@ -9887,11 +9887,53 @@ function makeRider(T,scene,sea,camera,volume) {
     fin:[[-.045,.002,.002,-.018],[-.035,.038,.024,-.018],[.04,.050,.034,-.008],[.12,.056,.027,-.017],[.19,.075,.014,-.024],[.30,.098,.009,-.026],[.375,.104,.006,-.028],[.38,.095,.001,-.028]]};
   const foil=[[-9,-55,56],[0,-55,56],[22,-49,51],[46,-53,38],[70,-68,14],
               [94,-81,-12],[108,-89,-37],[115,-81,-72]];
+  const stationsOf=outline=>[...outline.slice(0,-1).flatMap((q,i)=>[0,1,2,3].map(j=>j ? q.map((v,a)=>spline(outline[Math.max(0,i-1)][a],v,outline[i+1][a],outline[Math.min(outline.length-1,i+2)][a],j/4)) : q)),outline.at(-1)];
+  // The words on the slick, a line each, as strokes: letters 1 high, lines through their middle. Shapes cost no texture and no draw call.
+  const slickWords=['LAST','DARKNESS'], arc=(x,y,rx,ry,from,to,n=8)=>Array.from({length:n+1},(_,i)=>{ const a=(from+(to-from)*i/n)*Math.PI/180; return [x+rx*Math.cos(a),y+ry*Math.sin(a)]; });
+  const stem=[[.08,0],[.08,1]], letters={A:[.62,[[.08,0],[.29,.98]],[[.33,.98],[.54,0]],[[.14,.28],[.48,.28]]],
+    D:[.60,stem,[[.08,.92],...arc(.25,.5,.27,.42,90,-90),[.08,.08]]],E:[.52,stem,[[.08,.92],[.52,.92]],[[.08,.5],[.47,.5]],[[.08,.08],[.52,.08]]],
+    K:[.58,stem,[[.52,1],[.10,.42]],[[.22,.56],[.52,0]]],L:[.50,stem,[[.08,.08],[.50,.08]]],N:[.62,stem,[[.08,.97],[.54,.03]],[[.54,0],[.54,1]]],
+    R:[.58,stem,[[.08,.92],...arc(.29,.71,.21,.21,90,-90),[.08,.50]],[[.28,.50],[.50,0]]],
+    S:[.58,[...arc(.29,.71,.21,.21,20,270),...arc(.29,.29,.21,.21,90,-160).slice(1)]],T:[.58,[[0,.92],[.58,.92]],[[.29,0],[.29,1]]]};
+  // Everybody's bodyboard. Deck and slick are two halves that meet at the rail. Both are yellow with a black rim.
+  function bodyShape(deck) {
+    const xyz=[], rgb=[], faces=[], stations=stationsOf(outlines.body), black=[.05,.06,.35], up=deck ? 1 : -1, {lerp}=T.MathUtils;
+    const section=z=>{ const i=Math.max(1,stations.findIndex(s=>s[0]>=z)), [a,b]=[stations[i-1],stations[i]]; return b.map((v,k)=>lerp(a[k],v,(z-a[0])/(b[0]-a[0]))); };
+    // u runs from -1 to 1 across the board. The tail is a crescent.
+    const add=([z,w,h,lift],u,colour,proud=0)=>{
+      xyz.push(w*u,lift+up*(h*(1-u*u)**.25+proud),z+.05*Math.max(0,1-(w*u/.2)**2)*(1-softly(z,-.53,-.25)));
+      rgb.push(...colour);
+    };
+    const across=[1,.985,.925,.905,.7,.38,0,-.38,-.7,-.905,-.925,-.985,-1], n=across.length, ends=[-.497,-.490,.488,.495];
+    [...stations,...ends.map(section)].sort((a,b)=>a[0]-b[0]).forEach((s,i)=>{
+      for (const [j,u] of across.entries()) {
+        add(s,u,Math.abs(u)>.92 || s[0]<-.495 || s[0]>.49 ? black : [1,1,1]);
+        const k=i*n+j;
+        if (i && j) faces.push(...(deck ? [k-n-1,k-n,k-1,k-1,k-n,k] : [k-n-1,k-1,k-n,k-1,k,k-n]));
+      }
+    });
+    if (deck) return solid(xyz,faces,rgb);
+    // They run from the tail to the nose and stand upright when the board is lifted overhead. Each line: its foot across the board, height and length.
+    for (const [n,foot,tall,long] of [[0,.005,.195,.60],[1,-.195,.165,.76]]) {
+      const word=[...slickWords[n]].map(c=>letters[c]), gap=.17, scale=long/word.reduce((sum,[w])=>sum+w+gap,-gap);
+      let from=.02-long/2;
+      for (const [width,...strokes] of word) {
+        for (const stroke of strokes) {
+          const line=stroke.length>2 ? stroke : [0,1,2,3].map(i=>stroke[0].map((v,k)=>lerp(v,stroke[1][k],i/3))), root=xyz.length/3;
+          line.forEach((p,i)=>{
+            const a=line[i-1] ?? p, b=line[i+1] ?? p, far=Math.hypot(b[0]-a[0],b[1]-a[1]), side=[(a[1]-b[1])/far,(b[0]-a[0])/far];
+            for (const s of [-.08,.08]) { const at=section(from+scale*(p[0]+s*side[0])); add(at,-(foot+tall*(p[1]+s*side[1]))/at[1],black,.002); }
+            const k=root+2*i;
+            if (i) faces.push(k-2,k,k-1,k,k+1,k-1);
+          });
+        }
+        from+=scale*(width+gap);
+      }
+    }
+    return solid(xyz,faces,rgb);
+  }
   function boardShape(outline,skin=false) {
-    const vertices=[], indices=[], stations=[], round=16, crescent=outline===outlines.body, plain=skin || crescent || outline===outlines.fin;
-    for (let i=0;i<outline.length-1;i++) for (let j=0;j<4;j++)
-      stations.push(outline[i].map((_,a)=>j ? spline(outline[Math.max(0,i-1)][a],outline[i][a],outline[i+1][a],outline[Math.min(outline.length-1,i+2)][a],j/4) : outline[i][a]));
-    stations.push(outline.at(-1));
+    const vertices=[], indices=[], stations=stationsOf(outline), round=16, plain=skin || outline===outlines.fin;
     for (const [z,w,h,lift] of stations) {
       const start=vertices.length/3;
       if (skin) for (let j=0;j<9;j++) {
@@ -9907,32 +9949,8 @@ function makeRider(T,scene,sea,camera,volume) {
         }
       }
     }
-    if (crescent) for (let i=0;i<vertices.length;i+=3) vertices[i+2]+=.05*Math.max(0,1-(vertices[i]/.2)**2)*(1-softly(vertices[i+2],-.53,-.25));
     const colours=new Array(vertices.length).fill(1), tail=outline===outlines.short ? 0 : -.24;
     const trim=(x,y,z)=>{ vertices.push(x,y,z); colours.push(.045,.065,.085); };
-    // Print the slick once. Each run of ink is a narrow quad, shared by every bodyboard.
-    if (crescent && !skin) {
-      const label=document.createElement('canvas');
-      label.width=160; label.height=32;
-      const ink=label.getContext('2d');
-      ink.font='900 25px Arial';
-      ink.textAlign='center';
-      ink.fillText('LAST DARKNESS',80,25,156);
-      const pixels=ink.getImageData(0,0,160,32).data;
-      for (let row=0;row<32;row++) {
-        let start=-1;
-        for (let j=0;j<=160;j++) {
-          if (j<160 && pixels[4*(160*row+j)+3]>127) {
-            if (start<0) start=j;
-          } else if (start>=0) {
-            const i=vertices.length/3, a=(row-16)*.007, b=(start-80)*.005, c=(j-80)*.005;
-            trim(a,-.029,b); trim(a+.007,-.029,b); trim(a+.007,-.029,c); trim(a,-.029,c);
-            indices.push(i,i+1,i+2,i,i+2,i+3);
-            start=-1;
-          }
-        }
-      }
-    }
     if (!plain) for (const side of [-1,0,1]) {
       const root=vertices.length/3;
       for (const [d,a,b] of foil) {
@@ -9960,7 +9978,7 @@ function makeRider(T,scene,sea,camera,volume) {
     return solid(vertices,indices,colours);
   }
   const board=batch(boardShape(outlines.short),maxPeople), roundBoard=batch(boardShape(outlines.round),maxPeople), softDeck=batch(boardShape(outlines.round,true),maxPeople);
-  const bodyBoard=batch(boardShape(outlines.body),maxPeople), bodyDeck=batch(boardShape(outlines.body,true),maxPeople), fins=batch(boardShape(outlines.fin),2*maxPeople);
+  const bodyBoard=batch(bodyShape(false),maxPeople), bodyDeck=batch(bodyShape(true),maxPeople), fins=batch(boardShape(outlines.fin),2*maxPeople);
   const hulls={short:board,round:roundBoard,body:bodyBoard}, decks={round:softDeck,body:bodyDeck}, boardParts=new Set([...Object.values(hulls),...Object.values(decks)]);
   const bone = new T.Object3D(), vertical = new T.Vector3(0,1,0);
   const suit=new T.Color(.13,.14,.15), colours=list=>list.map(c=>new T.Color(...c));
@@ -9990,7 +10008,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const panels=colours([[.045,.065,.085],[.10,.16,.30],[.045,.065,.085],[.30,.31,.33],[.09,.27,.27],[.045,.065,.085],[.34,.09,.13],[.20,.17,.32]]);
   const rented=colours([[.10,.42,.66],[.86,.50,.10],[.70,.86,.16],[.78,.12,.20]]);
   const foamies=colours([[.12,.50,.74],[.20,.62,.60],[.93,.78,.24],[.88,.36,.20],[.55,.74,.84],[.16,.34,.62],[.90,.55,.62],[.50,.72,.36]]), slick=new T.Color(.90,.91,.91);
-  const bodies=[[[.16,.17,.19],[.92,.72,.16]],[[.13,.30,.52],[.90,.91,.91]],[[.80,.24,.18],[.20,.21,.23]],[[.90,.90,.87],[.16,.46,.66]],[[.16,.17,.19],[.42,.70,.30]],[[.18,.52,.52],[.90,.88,.80]],[[.93,.76,.22],[.16,.17,.19]],[[.17,.20,.33],[.86,.36,.20]]].map(colours);
+  const sunny=new T.Color(.97,.81,.13);
   let person=null, goofy=false, adrift=false, grounded=0, calm=0, people=[], size=1;
   // Adds one instance: p in metres on the board (x left, y up, z to the nose), then the scale along x, y, z. It is turned
   // like bone, or like the axes of the matrix `frame`.
@@ -10013,10 +10031,10 @@ function makeRider(T,scene,sea,camera,volume) {
     bone.quaternion.identity();
   }
   function drawBoard(p,turned=null) {
-    const {hull,long,wide}=boardKinds[person.kind], [top,paint]=person.kind==='soft' ? [foamies[person.paint],slick] : person.kind==='body' ? bodies[person.paint] : [null,boards[person.paint]];
+    const {hull,long,wide}=boardKinds[person.kind], [top,paint]=person.kind==='soft' ? [foamies[person.paint],slick] : person.kind==='body' ? [sunny,sunny] : [null,boards[person.paint]];
     const set=()=>{ if (turned) bone.quaternion.copy(turned); };
     set();
-    part(p,wide,1,long,hull==='body' && paint.g<.6 ? slick : paint,hulls[hull]);
+    part(p,wide,1,long,paint,hulls[hull]);
     if (top) { set(); part(p,wide,1,long,top,decks[hull],.3); }
   }
   const axis=new T.Vector3(), forwards=new T.Vector3(), sideways=new T.Vector3();
