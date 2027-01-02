@@ -1,0 +1,131 @@
+{
+ "note": "Crater: which commit brought the gap at the lip's corner and the angular foot at Tonel",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "keep": true,
+   "name": "auto-translate-1024ffa8cd6c"
+  },
+  {
+   "type": "translate",
+   "build": "61f18ff3a2c77f731c72c92114c62ecfdae42344",
+   "keep": true,
+   "name": "auto-translate-61f18ff3a2c7"
+  },
+  {
+   "type": "translate",
+   "build": "d81339f2147efe66830dbcc2c0f2ee3fdca548ba",
+   "keep": true,
+   "name": "auto-translate-d81339f2147e"
+  },
+  {
+   "build": "61f18ff3a2c77f731c72c92114c62ecfdae42344",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "tonels-1strip",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": 1.2,
+   "out": "which/tonels-1strip.png"
+  },
+  {
+   "build": "d81339f2147efe66830dbcc2c0f2ee3fdca548ba",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "tonels-2light",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": 1.2,
+   "out": "which/tonels-2light.png"
+  },
+  {
+   "build": "61f18ff3a2c77f731c72c92114c62ecfdae42344",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "amados-1strip",
+   "route": "amado?h=16&life=1&eye=side",
+   "at": 1.4,
+   "out": "which/amados-1strip.png"
+  },
+  {
+   "build": "d81339f2147efe66830dbcc2c0f2ee3fdca548ba",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "amados-2light",
+   "route": "amado?h=16&life=1&eye=side",
+   "at": 1.4,
+   "out": "which/amados-2light.png"
+  },
+  {
+   "build": "61f18ff3a2c77f731c72c92114c62ecfdae42344",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavs-1strip",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 2.2,
+   "out": "which/zavs-1strip.png"
+  },
+  {
+   "build": "d81339f2147efe66830dbcc2c0f2ee3fdca548ba",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavs-2light",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "at": 2.2,
+   "out": "which/zavs-2light.png"
+  },
+  {
+   "build": "61f18ff3a2c77f731c72c92114c62ecfdae42344",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrs-1strip",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 1.4,
+   "out": "which/arrs-1strip.png"
+  },
+  {
+   "build": "d81339f2147efe66830dbcc2c0f2ee3fdca548ba",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrs-2light",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 1.4,
+   "out": "which/arrs-2light.png"
+  },
+  {
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arrs-3wait",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 1.4,
+   "out": "which/arrs-3wait.png"
+  }
+ ]
+}
