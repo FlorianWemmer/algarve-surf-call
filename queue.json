@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T20:48:09Z",
- "disk_free_gb": 164,
+ "updated": "2027-01-02T20:48:43Z",
+ "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:48:09Z",
-   "free_gb": 164,
-   "gpu_now": 52,
-   "gpu_10min": 34,
+   "beat": "2027-01-02T20:48:43Z",
+   "free_gb": 163,
+   "gpu_now": 34,
+   "gpu_10min": 33,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-camera-sweep1",
-   "since": "2027-01-02T20:43:18Z",
-   "stage": "shaders",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-veil-check16",
    "since": "2027-01-02T20:44:21Z",
@@ -48,7 +38,7 @@
    "id": "0102-crater-tubesince2",
    "since": "2027-01-02T20:47:33Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 15,
    "total": 22,
    "large": false,
    "exclusive": false,
@@ -102,6 +92,20 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:48:23Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 305,
+   "ok": 3,
+   "total": 4,
+   "result": "3/4 ok, JOBS 5, adapter apple/metal-3, render mean 9.9 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "c7752c96e80ed0871bb857193f44edf8d8ba69ca",
+   "id": "0102-camera-sweep1"
+  },
   {
    "at": "2027-01-02T20:47:51Z",
    "worker": "mac-metal-ae13",
@@ -645,20 +649,6 @@
    "here": true,
    "commit": "940a0ba974b9d50460f0199e480e024eece695c0",
    "id": "0102-veil-paint1"
-  },
-  {
-   "at": "2027-01-02T20:22:08Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 93,
-   "ok": 22,
-   "total": 22,
-   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "cedb839a04563da45bba46212a2c17cba811e249",
-   "id": "0102-power-wait5"
   }
  ]
 }
