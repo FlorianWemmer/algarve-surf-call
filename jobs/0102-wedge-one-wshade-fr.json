@@ -1,0 +1,53 @@
+{
+ "note": "One-body score, wshade 205fa41a: nine films at real speed, 15 cuts, six pictures, parts film,rocha",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "205fa41abe0ecd5a368d9144394014024e415ad6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-eye",
+   "build": "c0d35d7ae9d3f26f80d72589df4b9740b4da1e45",
+   "keep": true
+  },
+  {
+   "build": "c0d35d7ae9d3f26f80d72589df4b9740b4da1e45",
+   "name": "amado-side",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/wshade/amado-side.png"
+  },
+  {
+   "build": "c0d35d7ae9d3f26f80d72589df4b9740b4da1e45",
+   "name": "rocha-side",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/wshade/rocha-side.png"
+  }
+ ]
+}
