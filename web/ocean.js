@@ -10084,6 +10084,16 @@ function makeRider(T,scene,sea,camera,volume) {
     const lip=throwAt(x,wave,time);
     return !!lip && lip.w>.4 && lip.t>.26 && lip.t<3;
   }
+  // Seconds of one unit of a lip's age.
+  const lipUnit=({P,H})=>lipTime(P)*Math.sqrt(Math.max(.1,H)/9.81);
+  // How deep the lip presses whoever is off his feet under, board and all: from just before it comes down on the place until its foam has passed.
+  // Whom the crest had passed before its lip flew stays up.
+  function pressed(x,z) {
+    const phase=boardPhase(x,z), wave=Math.round(phase/tau), passed=(phase-tau*wave)/sea.omega.value, lip=throwAt(x,wave,sea.clock.value);
+    if (!lip) return 0;
+    const flown=(lip.t-.35)*lipUnit(lip);
+    return 1.6*smooth(lip.w,.02,.15)*smooth(flown,-.1,.15)*smooth(flown-passed,0,.1)*smooth(passed,-1.5,-1.1)*(1-smooth(passed,.5,1.2));
+  }
   // When the lip of a wave reaches an age, along the crest, worked out every 2.5 m where somebody asks. Infinity: none comes down there.
   function lipAlong(wave,age) {
     const at=crestTime(wave), kept=new Map(), timeAt=i=>{
@@ -10538,7 +10548,7 @@ function makeRider(T,scene,sea,camera,volume) {
     spray(turn,t);
     if (t>.4*pop && e<2) wakesOf.push([at.x,at.z,at.yaw ?? headingAt(turn,t),.30*smooth(t,.4*pop,pop)*(1-smooth(e,0,line.end==='straight' ? 2.4 : .5))]);
     goofy=person.goofy;
-    dive.set(0,pitch);
+    dive.set(e>0 ? pressed(at.x,at.z) : 0,pitch);
     const bend=clamp(-.25*rate,-.4,.4)+.06*Math.sin(3*t+person.seed);
     if (falls) return fallOff(turn,e,clock,pose,bank,bend);
     calm=smooth(e,1.5,turn.rest);
@@ -10915,6 +10925,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const heavy=kind.hull==='round', flat=lies(), held=divePose(flat ? 1.25*diveTime : diveTime,m,heavy ? 1 : person.skill,flat ? .55 : kind.long);
     const [press,kick,duck]=['press','kick','duck'].map(k=>heavy ? 0 : dip*held[k]), grip=Math.max(dip*(heavy ? smooth(diveTime,-2.6,-2.15)*(1-smooth(diveTime,1.7,2.3)) : held.grip),rise), over=heavy ? dip*smooth(diveTime,-2.1,-1.0)*(1-smooth(diveTime,.45,1.6)) : 0;
     dive.multiplyScalar(heavy ? 0 : dip);
+    if (heavy && over>0) dive.x=over*pressed(anchor.x,anchor.z);
     const sit=1-smooth(m.stance,0,.5), perch=sit*(1-grip)*(1-rise);
     if (!stand) scull(yaw,sit);
     calm=1-(m.sprint ?? 0)*smooth(m.sprinting ?? 0,-1.5,-.3);
@@ -10925,6 +10936,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const {lost}=m, since=lost ? clock-lost.time : 0;
     if (lost && since>lost.from && since<lost.end) {
       angles.y*=1-smooth(since,lost.from,lost.from+.5)*(1-smooth(since,...lost.climb));
+      dive.x=Math.max(dive.x,pressed(anchor.x,anchor.z));
       return drawApart(lost,since,clock,p,p,.02);
     }
     grounded=stand;
