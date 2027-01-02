@@ -4348,6 +4348,7 @@ void main(){
     brim=vec3(about.x-about.y,about.z-about.w,about.w)*smoothstep(.03,.16,swellNormal.z)*(1.-follows.y);
   }
   // After the smoothing, which reads the neighbours as they are.
+  float rawField=left_.r;
   left_.rga*=1.+min(0.,impactFoam);
 #endif
   float older=0.;
@@ -4673,6 +4674,9 @@ void main(){
     // Its soft shade on the water under its lower edge.
     c*=1.-.34*smoothstep(.15,.8,brim.z)*smoothstep(0.,.5,-brim.y)*(1.-.5*shade);
     c=mix(c,bubblesRGB,cover);
+#ifndef JET
+    c=clamp(vec3(max(0.,-impactFoam),crest.z,rawField),0.,1.);
+#endif
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
 #endif
