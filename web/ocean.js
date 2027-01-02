@@ -10965,6 +10965,10 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         simplified(true);
         renderer.scope('waves');
         surf.update(beach.spot.id);
+        if (S.life && open && /cols=1/.test(location.hash) && !S.colsSaid) { S.colsSaid=true; const ask=new URLSearchParams(location.hash.split('?')[1]), lo=+ask.get('from'), hi=+ask.get('to');
+          renderer.read(maps.parts[6][1],maps.columns,(d,row)=>{ const e=Float32Array.from(d), at=[]; for (let c=0;c<maps.columns;c++) { const v=2*c/(maps.columns-1)-1, x=110*v*(.5+.5*v*v); if (x>=lo && x<=hi) at.push([c,x]); }
+            const E=(r,k,c)=>e[row*r+4*c+k], some=Array.from({length:26},(_,i)=>at[Math.round(i*(at.length-1)/25)]); if (!some.some(([c])=>E(2,3,c)>0)) { S.colsSaid=false; return; }
+            const say=(n,f)=>console.warn(n+' '+some.map(([c,x])=>E(2,3,c)>0 || n==='PLACES' ? f(c,x) : '-').join(' ')); say('PLACES',(c,x)=>x.toFixed(1)); say('AGES',c=>E(3,0,c).toFixed(2)); say('STRENGTHS',c=>E(1,2,c).toFixed(2)); say('HEIGHTSSHARE',c=>E(3,1,c).toFixed(1)+'/'+E(0,3,c).toFixed(1)); }); }
         windSea.update();
         // Measurement only: the columns of the breaking wave, every .2 s of its clock
         if (S.life && open && Math.abs(uniforms.clock.value-(S.cols ?? -9))>.19) { S.cols=uniforms.clock.value; const t=maps.parts[6][1], at=uniforms.clock.value-life_?.t0;
