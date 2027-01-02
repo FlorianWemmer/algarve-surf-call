@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:16:52Z",
+ "updated": "2027-01-02T16:17:24Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:16:52Z",
+   "beat": "2027-01-02T16:17:24Z",
    "free_gb": 159,
    "gpu_now": 0,
-   "gpu_10min": 31,
+   "gpu_10min": 29,
    "hold": null
   }
  ],
@@ -26,6 +26,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0102-strip-52",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-one-white-check4",
    "kind": "check",
@@ -53,6 +64,39 @@
    "kind": "pictures",
    "total": 21,
    "pictures": 20,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-veil-mp1",
+   "kind": "pictures",
+   "total": 18,
+   "pictures": 18,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-n3-law",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 9,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-n3-old",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 9,
    "large": false,
    "exclusive": false,
    "needs": [
