@@ -1,43 +1,33 @@
 {
- "updated": "2027-01-02T19:21:15Z",
+ "updated": "2027-01-02T19:21:50Z",
  "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:21:15Z",
+   "beat": "2027-01-02T19:21:50Z",
    "free_gb": 168,
-   "gpu_now": 26,
-   "gpu_10min": 41,
+   "gpu_now": 9,
+   "gpu_10min": 40,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-wedge-pass2",
-   "since": "2027-01-02T19:19:24Z",
+   "id": "0102-lip-read8",
+   "since": "2027-01-02T19:21:36Z",
    "stage": "pictures",
-   "done": 8,
-   "total": 9,
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-lip-edge8",
-   "since": "2027-01-02T19:19:24Z",
-   "stage": "pictures",
-   "done": 16,
-   "total": 20,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-sealight-arredge8",
-   "since": "2027-01-02T19:20:52Z",
-   "stage": "pictures",
+   "id": "000-sealight-arch",
+   "since": "2027-01-02T19:21:50Z",
+   "stage": "prepare",
    "done": 0,
    "total": 7,
    "large": false,
@@ -80,21 +70,10 @@
    ]
   },
   {
-   "id": "0102-lip-read8",
+   "id": "0102-smooth-rim5",
    "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-camera-face1",
-   "kind": "pictures",
-   "total": 27,
-   "pictures": 27,
+   "total": 5,
+   "pictures": 5,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -111,10 +90,63 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-camera-face1",
+   "kind": "pictures",
+   "total": 27,
+   "pictures": 27,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:21:36Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 132,
+   "ok": 9,
+   "total": 9,
+   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "f03a6cce2a80044b1a0e298b5b7c281628b7d6ad",
+   "id": "0102-wedge-pass2"
+  },
+  {
+   "at": "2027-01-02T19:21:35Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 42,
+   "ok": 7,
+   "total": 7,
+   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "17471701679c359ac2b6529417f0f4377b99545c",
+   "id": "000-sealight-arredge8"
+  },
+  {
+   "at": "2027-01-02T19:21:32Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 129,
+   "ok": 20,
+   "total": 20,
+   "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 8.2 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "30e4f114077c0b26c52f23a3572de08b3da06e7e",
+   "id": "0102-lip-edge8"
+  },
   {
    "at": "2027-01-02T19:21:01Z",
    "worker": "mac-metal-ae13",
@@ -626,48 +658,6 @@
    "here": true,
    "commit": "29cbb65c2e8872ad43e1b990f34665173406f980",
    "id": "0102-smooth-rim1"
-  },
-  {
-   "at": "2027-01-02T19:03:43Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 104,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "d2cf4bcb6ad4dbaf9cd150b36598fc1149043137",
-   "id": "0102-lip-read5"
-  },
-  {
-   "at": "2027-01-02T19:03:29Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 125,
-   "ok": 20,
-   "total": 20,
-   "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "1ece5402fab105ccd0cbbd8ede366252adb51b0d",
-   "id": "0102-lip-edge5"
-  },
-  {
-   "at": "2027-01-02T19:03:24Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 334,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.9 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "c637b29547b410c0edd92263cc93c0a249711570",
-   "id": "0102-camera-body1"
   }
  ]
 }
