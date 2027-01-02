@@ -972,7 +972,7 @@ float uneven1(float x,float period,float seed,float dx){
   return (2.*mix(a,b,f*f*f*(f*(6.*f-15.)+10.))-1.)*smoothstep(3.,5.,period/dx);
 }
 // How much farther the lip reaches there, and how far its edge hangs past the curve's, in H. The edge hangs in lobes, round
-// // below and pointed between them, and they grow as it falls. Gone when it lands: from then on lip and sea meet in one point of the curve.
+// below and pointed between them, and they grow as it falls. Gone when it lands: from then on lip and sea meet in one point of the curve.
 vec2 lipLobes(float x,float wave,float age,float H,float dx){
   float falls=smoothstep(.3,.8,age)*(1.-smoothstep(.8,1.,age));
   return falls*vec2(.06*uneven1(x,H,17.*wave,dx)+.02*uneven1(x,.6*H,23.*wave,dx),
@@ -1756,7 +1756,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       ivec2 at=ivec2(gl_FragCoord.xy);
       gl_FragColor=vec4(0.,3.1415927,9.,0.);
       if(texelFetch(crestColumns,ivec2(at.x,2),0).w<=0.) return;
-      float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, top=3.1415927, thick=9.;
+      float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, top=3.1415927, thick=9., into=0.;
       vec2 P=texelFetch(sweptPlaces,at,0).yx, T=normalize(texelFetch(sweptPlaces,at+ivec2(0,rows),0).yx+vec2(1.e-5,0.)), N=vec2(-T.y,T.x), last=vec2(0.);
       vec4 sunk=texelFetch(metPlaces,ivec2(at.x,2),0), end=texelFetch(metPlaces,ivec2(at.x,3),0);
       for(int i=0;i<parts;i++){
@@ -1767,11 +1767,13 @@ function waveMaps(T,renderer,uniforms,fine) {
         bool within=row<=edge ? n>sunk.z : n<sunk.x || (n>sunk.y && n<sunk.w);
         if(row<at.y && dot(b,N)>.004*D) top=min(top,max(0.,atan(b.y,b.x)));
         float den=across(-N,e), t=across(a,e)/(abs(den)<1.e-5 ? 1.e-5 : den), k=across(a,-N)/(abs(den)<1.e-5 ? 1.e-5 : den);
-        if(i>0 && !within && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D) thick=min(thick,t);
+        if(i>0 && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D && t<thick){ thick=t; into=within ? 1. : 0.; }
       }
-      // Towards the end of a tube that the lip has shut, and where the tube is hardly open, the water is as good as solid.
-      float solid=end.w*max(1.-smoothstep(0.,.7*D,distance(P-thick*N,end.yx)),1.-smoothstep(.05*D,.45*D,end.z));
-      thick=min(9.,thick+4.*D*solid);
+      // Light passes the landed curtain as long as there is air behind it. Towards the end of the tube, and where it is hardly open,
+      // the water gets solid by degrees.
+      float deep=distance(texelFetch(metPlaces,ivec2(at.x,0),0).xy,texelFetch(sweptPlaces,ivec2(at.x,edge),0).xy);
+      float solid=end.w*smoothstep(0.,.5*D,deep)*max(max(into,1.-smoothstep(0.,.5*D,distance(P-thick*N,end.yx))),1.-smoothstep(.03*D,.15*D,end.z));
+      thick=min(9.,thick+3.*D*solid*solid);
       float f=atan(N.y,N.x), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
       // Last: how far the water over this place stands out of its plane. 0 on a face that hides nothing, so that nothing starts at once.
       gl_FragColor=vec4(1.-seenOf(lo,min(hi,top),f)/max(.05,seenOf(lo,hi,f)),min(hi,top),thick,max(0.,hi-top));
