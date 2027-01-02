@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:50:09Z",
+ "beat": "2027-01-02T21:51:02Z",
  "free_gb": 155,
- "gpu_now": 36,
- "gpu_10min": 38,
+ "gpu_now": 41,
+ "gpu_10min": 37,
  "hold": null,
  "running": [
-  {
-   "id": "0102-crater-check-705e089d",
-   "since": "2027-01-02T21:43:11Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-longest3",
    "since": "2027-01-02T21:45:37Z",

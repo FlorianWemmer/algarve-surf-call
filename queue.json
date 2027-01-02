@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T21:50:09Z",
+ "updated": "2027-01-02T21:51:02Z",
  "disk_free_gb": 155,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:50:09Z",
+   "beat": "2027-01-02T21:51:02Z",
    "free_gb": 155,
-   "gpu_now": 36,
-   "gpu_10min": 38,
+   "gpu_now": 41,
+   "gpu_10min": 37,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-crater-check-705e089d",
-   "since": "2027-01-02T21:43:11Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-camera-longest3",
    "since": "2027-01-02T21:45:37Z",
@@ -48,6 +38,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T21:50:48Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 457,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-705e089d ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "7db7174fd24cd1413819792f3c7cd0c71031426e",
+   "id": "0102-crater-check-705e089d"
+  },
   {
    "at": "2027-01-02T21:49:42Z",
    "worker": "mac-metal-ae13",
@@ -586,20 +589,6 @@
    "uploaded": true,
    "commit": "fefdf0d56f3c335e04895e5442fce2c91dd628d7",
    "id": "0102-white-check10"
-  },
-  {
-   "at": "2027-01-02T21:18:17Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 48,
-   "ok": 5,
-   "total": 7,
-   "result": "5/7 ok, JOBS 5, adapter apple/metal-3, render mean 5.0 s",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "176a1f4f4ffd5513004fdb816ca0d8136f9a0e95",
-   "id": "000-0102-strip-134"
   }
  ]
 }
