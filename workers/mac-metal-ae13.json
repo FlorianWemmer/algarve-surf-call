@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T23:00:14Z",
- "free_gb": 147,
- "gpu_now": 22,
- "gpu_10min": 48,
+ "beat": "2027-01-02T23:00:48Z",
+ "free_gb": 148,
+ "gpu_now": 20,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
@@ -14,15 +14,6 @@
    "stage": "shaders",
    "done": 26,
    "total": 26,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-paint2",
-   "since": "2027-01-02T22:57:14Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
    "large": false,
    "exclusive": false
   },
@@ -45,19 +36,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-crater-hook8",
-   "since": "2027-01-02T22:58:21Z",
-   "stage": "pictures",
-   "done": 2,
-   "total": 3,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-white-sink",
    "since": "2027-01-02T22:59:49Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 14,
    "large": false,
    "exclusive": false

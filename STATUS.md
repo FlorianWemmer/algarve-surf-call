@@ -5,21 +5,20 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 23:00 | 147 GB | 22 %, 48 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 23:00 | 148 GB | 20 %, 49 % | working |
 
-## Running (6)
+## Running (4)
 
 - **0102-camera-trial7** 26 of 26, shaders, since 22:52, mac-metal-ae13
-- **0102-veil-paint2** 12 of 12, pictures, since 22:57, mac-metal-ae13
 - **0102-smooth-fold13** 28 of 28, pictures, since 22:57, mac-metal-ae13
 - **0102-camera-boards1** 5 of 5, shaders, since 22:57, mac-metal-ae13
-- **0102-crater-hook8** 2 of 3, pictures, since 22:58, mac-metal-ae13
-- **0102-white-sink** 0 of 14, pictures, since 22:59, mac-metal-ae13
+- **0102-white-sink** 7 of 14, pictures, since 22:59, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (3), in order
 
-1. 0102-body-one4: 13 pictures
-2. 0102-camera-trial8: 28 pictures
+1. 000-gate-9d0c155057: gate, exclusive
+2. 0102-body-one4: 13 pictures
+3. 0102-camera-trial8: 28 pictures
 
 ## Pictures going up
 
@@ -29,6 +28,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-crater-hook8 | 01-02 23:00 | 2 min | run.js rc=1 (results.json written; see logs/) | numbers, pictures here |
+| 0102-veil-paint2 | 01-02 23:00 | 3 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 12.7 s | numbers, pictures here |
 | 000-0102-release1 | 01-02 22:59 | 3 min | check: gpu/0102-release1 ok | yes |
 | 0102-camera-plate2 | 01-02 22:58 | 2 min | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s | numbers, pictures here |
 | 0102-camera-plate1 | 01-02 22:58 | 3 min | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s | numbers, pictures here |
@@ -37,5 +38,3 @@ All up.
 | 0102-smooth-fold12 | 01-02 22:57 | 5 min | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 14.2 s | numbers, pictures here |
 | 0102-crater-open7 | 01-02 22:54 | 2 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 17.7 s | numbers, pictures here |
 | 0102-body-one2 | 01-02 22:52 | 22 s | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 4.3 s | numbers, pictures here |
-| 0102-crater-check-2d32f52e | 01-02 22:51 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-2d32f52e ok | yes |
-| 0102-body-one1 | 01-02 22:51 | 3 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | numbers, pictures here |
