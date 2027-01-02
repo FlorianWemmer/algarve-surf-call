@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:43:29Z",
+ "updated": "2027-01-02T13:44:10Z",
  "disk_free_gb": 210,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:32:27Z",
-   "beat": "2027-01-02T13:43:29Z",
+   "beat": "2027-01-02T13:44:10Z",
    "free_gb": 210,
-   "gpu_now": 12,
-   "gpu_10min": 33,
+   "gpu_now": 35,
+   "gpu_10min": 34,
    "hold": null
   }
  ],
@@ -47,7 +47,7 @@
   {
    "id": "0102-veil-gate",
    "since": "2027-01-02T13:42:20Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 61,
    "total": 61,
    "large": false,
@@ -68,8 +68,18 @@
    "id": "0102-one-white2",
    "since": "2027-01-02T13:43:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sheet-band",
+   "since": "2027-01-02T13:43:47Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 3,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -112,14 +122,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-foam-through-gate2",
-   "up": 1,
-   "parts": 8,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-one-today-fp",
-   "up": 0,
+   "up": 7,
    "parts": 95,
    "worker": "mac-metal-ae13"
   },
