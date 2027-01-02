@@ -979,7 +979,7 @@ float uneven1(float x,float period,float seed,float dx){
 vec2 lipLobes(float x,float wave,float age,float H,float dx){
   float falls=smoothstep(.3,1.,age)*(1.-smoothstep(1.1,1.5,age));
   return falls*vec2(.06*uneven1(x,H,17.*wave,dx)+.02*uneven1(x,.6*H,23.*wave,dx),
-    .05*(2.*abs(uneven1(x,.34*H,29.*wave,dx))-.7)+.02*(2.*abs(uneven1(x,.15*H,37.*wave,dx))-.7));
+    .10*(2.*abs(uneven1(x,.55*H,29.*wave,dx))-.7)+.045*(2.*abs(uneven1(x,.27*H,37.*wave,dx))-.7));
 }
 float ease5(float a,float b,float x){ float t=clamp((x-a)/(b-a),0.,1.); return t*t*t*(t*(6.*t-15.)+10.); }
 // How much of the swept surface shows u heights ahead of the crest at rest. At its ends it is the sea itself.
@@ -3761,16 +3761,19 @@ void main(){
   // The sky's is scattered on its way and has the water's own colour, the sun's comes straight and greener.
   vec3 crossed=exp(-vec3(.82,.37,.46)*2.*(2.3*max(0.,.586*H-world.y)+.18*H));
   // Water of the lip: as thick as it is from side to side there, not as deep as it lies under the crest. Its edge is round.
-  float toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.015), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/max(.5,H)));
+  float toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/max(.5,H)));
   float passes=wall*frontSide*across*(1.-lipThin), own=luma(inner*inner);
   inner*=sqrt(1.+.10*passes*luma(crossed*fillLight*fillLight)/max(own,1.e-5));
   inner=sqrt(inner*inner+.8*passes*lipSun*smoothstep(.05,.4,fromBehind)*(sunDir.y+.3*fromBehind)*waterPhase(toSun)*crossed*sunLight*sunLight);
   if(lipThin>0.){
     // Little water scatters little light and lets through what lies behind it: the dark tube, or the sky over its roof.
-    float lipWay=lipDepth/max(.22,abs(dot(swellNormal,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
-    vec3 lipPassed=exp(-vec3(.82,.37,.46)*(.7+2.*lipWay+1.2*min(toTip,1.5))), skyThrough=horizonLight(-v);
+    // It hangs in streaks, thicker and thinner.
+    float lipPixel=max(length(dFdx(world)),length(dFdy(world)));
+    float streaks=.55*grainAt(vec2(2.6*rest.x,.5*tube.w),2.6*lipPixel)+.45*grainAt(vec2(7.5*rest.x,1.1*tube.w+9.),7.5*lipPixel)-.5;
+    float lipWay=lipDepth*clamp(1.+2.4*streaks,.35,1.9)/max(.22,abs(dot(swellNormal,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
+    vec3 lipPassed=exp(-vec3(.82,.37,.46)*(1.1+2.4*lipWay+1.2*min(toTip,1.5))), skyThrough=horizonLight(-v);
     vec3 lit=lipPassed*(.16*fillLight*fillLight+.8*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight);
-    vec3 behind=mix(.2*inner*inner,lipPassed*skyThrough*skyThrough,roof);
+    vec3 behind=mix(.35*inner*inner,lipPassed*skyThrough*skyThrough,roof);
     inner=sqrt(mix(inner*inner,mix(.6*inner*inner+lit,behind,lipClear),lipThin));
   }
   float climbs=k*dot(incidence.xy,vec2(ray.x,-ray.z)), crestTurn=mod(crest.x,6.2831853);
@@ -4071,12 +4074,13 @@ void main(){
   }
   // The lip's edge tears into white threads, in a band of uneven width with gaps. Texture sizes are set by hand, so it may branch.
   float rimPixel=max(length(dFdx(world)),length(dFdy(world))), rimAt=toTip/max(.5,H);
+  vec3 rimRGB=.95*foamLight(vec3(0.,1.,0.),sunDir,directSun,foamSun(directSun,shade,1.),1.);
   if(rimAt<.12 && follows.y>.5){
     vec2 rim=vec2(rest.x,tube.w);
     float uneven=.65*grainAt(vec2(1.1*rim.x,7.5),1.1*rimPixel)+.35*grainAt(vec2(4.3*rim.x,19.5),4.3*rimPixel);
     float threads=.6*grainAt(rim*vec2(15.,2.6),15.*rimPixel)+.4*grainAt(rim*vec2(38.,6.),38.*rimPixel);
-    float band=(.006+.085*smoothstep(.38,.72,uneven))*smoothstep(.3,.8,-follows.x-4.), near=1.-rimAt/max(band,1.e-3);
-    c=mix(c,bubblesRGB,foamHides(1.1*smoothstep(0.,.7,near)*smoothstep(.62,.95,threads+.45*near)));
+    float band=.10*smoothstep(.42,.75,uneven)*smoothstep(.3,.8,-follows.x-4.), near=1.-rimAt/max(band,1.e-3);
+    c=mix(c,rimRGB,foamHides(1.6*smoothstep(0.,.5,near)*smoothstep(.6,.85,threads+.32*near)));
   }
 #endif
   c*=1.-.03*diffuseShade;
