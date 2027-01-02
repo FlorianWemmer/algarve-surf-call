@@ -1,0 +1,10 @@
+{
+ "note": "Landing line: check with vertex budget",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-one-white",
+   "name": "check-one-white"
+  }
+ ]
+}
