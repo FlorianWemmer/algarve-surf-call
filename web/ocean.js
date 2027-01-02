@@ -2764,15 +2764,33 @@ vec4 alongCrest(vec2 at,float rate){
       uniform highp sampler2D metPlaces;
       // Where acrossAt() stands: s where lip and water meet, seen from outside, on the lip and on the water, and metres the tube stands
       // open behind them. The lip's edge itself dives under.
-      float touched=0.;
       vec3 meets(){
         vec4 sum=vec4(0.);
         for(int k=0;k<4;k++){
           vec4 m=texelFetch(metPlaces,ivec2(firstAcross+k,1),0);
           sum+=max(0.,weightAcross[k])*step(1.e-3,m.z)*vec4(m.xy,texelFetch(metPlaces,ivec2(firstAcross+k,3),0).z,1.);
         }
-        touched=sum.w;
         return sum.w>1.e-4 ? sum.xyz/sum.w : vec3(.363,.81,0.);
+      }
+      float contactIn(int c){ return step(1.e-3,texelFetch(metPlaces,ivec2(c,1),0).z); }
+      // Where the contact of lip and water ends along the crest, seen from x, where acrossAt() stands: its height and place, its x, and how many
+      // metres x lies behind it, below 0 ahead of it. Far from an end: 99. The end runs on between the columns: it is where the lip's edge,
+      // under the water in the last column that touches and over it in the next, goes through the water.
+      vec4 cornerNear(float x){
+        int c=firstAcross+1, last=textureSize(metPlaces,0).x-1, on=-1, side=1, edge=int(floor(${sweptTip}*float(textureSize(sweptPlaces,0).y/2)));
+        if(contactIn(c)+contactIn(c+1)>1.5){
+          if(contactIn(c+2)<.5) on=c+1;
+          else if(contactIn(c-1)<.5){ on=c; side=-1; }
+        } else for(int k=0;k<12 && on<0;k++){
+          if(c-k>=0 && contactIn(c-k)>.5) on=c-k;
+          else if(c+1+k<=last && contactIn(c+1+k)>.5){ on=c+1+k; side=-1; }
+        }
+        if(on<0) return vec4(0.,0.,x,99.);
+        vec2 meet=texelFetch(metPlaces,ivec2(on,0),0).xy;
+        float from=columnX(float(on),float(last+1)), to=columnX(float(on+side),float(last+1)),
+          under=max(0.,meet.x-texelFetch(sweptPlaces,ivec2(on,edge),0).x), over=max(0.,texelFetch(sweptPlaces,ivec2(on+side,edge),0).x-meet.x),
+          end=mix(from,to,under/max(1.e-3,under+over))-.04*float(side);
+        return vec4(meet,end,float(side)*(end-x));
       }
       // Place on the swept surface at s, where acrossAt() stands, and how it runs on along the curve.
       vec4 onSwept(float s,int onwards){
@@ -2821,7 +2839,7 @@ vec4 alongCrest(vec2 at,float rate){
         middle=0.;
         facing=1.;
         vec3 lane=laneAt(position.x);
-        float wide=max(.05,lane.y*${(2/(rows>30 ? seaGrids.fine : seaGrids.phone)[0][0]).toFixed(7)}), sheet=position.z, way=0., nearer=.35, least=.05, found=0., together=1.;
+        float wide=max(.05,lane.y*${(2/(rows>30 ? seaGrids.fine : seaGrids.phone)[0][0]).toFixed(7)}), sheet=position.z, way=0., nearer=.35, least=.05, found=0.;
         if(face<=1. || lipAny<=0. || acrossAt(lane.x)<0.) return;
         vec3 dx=vec3(0.), dq=vec3(0.);
         // This place, its neighbour columns and a step onwards, for the normal. A column that has not touched yet lies flat on the line,
@@ -2829,14 +2847,17 @@ vec4 alongCrest(vec2 at,float rate){
         for(int i=0;i<4;i++){
           float q=position.y+(i==3 ? .02 : 0.), x=lane.x+(i==1 ? -wide : i==2 ? wide : 0.);
           if(acrossAt(x)<0.){ x=lane.x; acrossAt(x); }
+          // The white hangs on the lip's corner, not on a time: the corner runs faster along the crest than any white would spread. Columns
+          // ahead of it stand in it. After .6 of its time the white lies on its own.
+          vec4 corner=cornerNear(x);
+          float old=smoothstep(.3,.6,max(0.,crestAcross(4,weightAcross).y)/sqrt(max(.1,crestAcross(1,weightAcross).y)/9.81));
+          if(corner.w<0.){ x=mix(corner.z,x,old); acrossAt(x); }
           vec4 crest=crestAcross(0,weightAcross), f=crestAcross(1,weightAcross), e=crestAcross(2,weightAcross), l=crestAcross(4,weightAcross), at, on;
           // The wave's number is a seed: a whole number again after the reading between columns, or the noise jumps.
           f.w=floor(f.w+.5);
           vec3 met=meets();
-          float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=met.y, far=0., thick=0., edge=1., begun=max(smoothstep(0.,.08,t),smoothstep(.2,.5,touched));
-          // At first only where lip and water are at one place: beside it this layer would hang between them like a curtain.
-          // That holds for the columns beside it too, for the triangles between them.
-          if(i<3 && t<.6) together=min(together,max(smoothstep(.3,.6,t),1.-smoothstep(.015,.05,distance(onSwept(met.x,0).xy,onSwept(met.y,0).xy)/D)));
+          float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=met.y, far=0., thick=0., edge=1.,
+            behind=corner.w/D, begun=max(smoothstep(0.,.25,behind),old);
           // Measured on the face of the hour: on the height of the moment the pattern would slide along as the wave grows lower.
           // No two places along the line throw alike, but all throw: bursts about as wide as they are high, and single fingers in them.
           float uneven=1.+.25*uneven1(x,1.3*face,41.*f.w+7.*sheet,wide)+.25*uneven1(x,.4*face,43.*f.w+7.*sheet,wide);
@@ -2858,6 +2879,9 @@ vec4 alongCrest(vec2 at,float rate){
             else if(i==3) s=found+.02*(inside ? -.55*smoothstep(.3,1.5,t)*uneven : lip ? back/.3 : front/.7)*D/max(2.5*D,length(onSwept(found,1).xy));
             else s=found;
             at=onSwept(s,0); on=onSwept(s,1);
+            // Flat in the corner at first: read between columns the curves of lip and floor miss each other there, and white would hang
+            // from one to the other like a curtain.
+            if(corner.w<50.) at.xy=mix(corner.xy,at.xy,begun);
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
             // Once the tube is shut, its floor lies close under the lip and would show through it. Later there is no tube any more.
             if(inside) white*=smoothstep(.04,.18,met.z/D)*(1.-smoothstep(1.,1.5,t));
@@ -2872,10 +2896,12 @@ vec4 alongCrest(vec2 at,float rate){
             if(!inside && !lip) least=nearer;
           } else {
             // No two stand on one line, or it would show as a crease in the white.
-            at=onSwept(s,0)+vec4(0.,D*(.05*(sheet-1.)+.06+.06*uneven1(x,.7*face,67.*f.w+19.*sheet,wide))*smoothstep(0.,.3,t),0.,0.);
+            at=onSwept(s,0);
+            if(corner.w<50.) at.xy=mix(corner.xy,at.xy,begun);
+            at+=vec4(0.,D*(.05*(sheet-1.)+.06+.06*uneven1(x,.7*face,67.*f.w+19.*sheet,wide))*smoothstep(0.,.3,t),0.,0.);
             // It leaves flat and fast and stands up within .3 of its time. The three stand apart and differ in height.
             float turn=.2+.75*(1.-exp(-t/.22))+.38*(sheet-2.), high=.8*(1.-exp(-pow(t/.8,1.2)))*(.60+.55*burst*burst+.40*finger*finger)*(sheet<1.5 ? .7 : sheet<2.5 ? 1. : .8);
-            high=(high+.05)*(1.-smoothstep(1.9,3.5,t));
+            high=(high+.05)*(1.-smoothstep(1.9,3.5,t))*max(smoothstep(-.05,.50,behind),old);
             float reaches=high/max(.45,sin(turn));
             far=q*reaches;
             // Torn all over, and more so towards the top. At its root it is part of the layer on the water.
@@ -2903,7 +2929,6 @@ vec4 alongCrest(vec2 at,float rate){
         // A sheet pulled wide between a high burst and a low one is the same froth on more surface: thinner, and torn.
         float pulled=sheet>.5 && sheet<3.5 ? max(1.,length(dx)/(2.*wide)/1.6) : 1.;
         way/=pulled; body/=sqrt(pulled);
-        way*=together; body*=together;
         vec3 n=cross(dq,dx), eye=cameraPosition-place;
         if(sheet>.5 && sheet<3.5){
           facing=dot(n,eye)/max(1.e-9,length(n)*length(eye));
