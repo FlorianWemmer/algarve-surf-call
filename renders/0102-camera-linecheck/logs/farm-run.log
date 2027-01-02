@@ -1,0 +1,4 @@
+[22:06:46] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-linecheck
+[22:06:46] start auto-translate-0102-camera-line (translate 32c40a480010)
+[22:08:24] done auto-translate-0102-camera-line 95.4s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[22:08:24] 1 of 1 ok in 98 s: /Users/flo/surf-gpu-work/out/0102-camera-linecheck/results.json

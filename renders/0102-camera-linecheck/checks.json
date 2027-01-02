@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-camera-line",
+   "commit": "e45fa989be870d25b93e2ed97b9dc68b8c40901f",
+   "translated": true,
+   "shaders_commit": "a3366d1956ed32ccf4f49ff6c36e6be735e85b68",
+   "programs": 65,
+   "compile_check": {
+    "ok": true,
+    "seconds": 3.6,
+    "log": "logs/compile_check-0102-camera-line.log",
+    "said": "All 7 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 98.6,
+    "log": "logs/ocean_check-0102-camera-line.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}

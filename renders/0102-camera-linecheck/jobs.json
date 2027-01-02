@@ -1,0 +1,10 @@
+{
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-line",
+   "keep": false,
+   "name": "auto-translate-0102-camera-line"
+  }
+ ]
+}
