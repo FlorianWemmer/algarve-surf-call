@@ -93,6 +93,35 @@ const outlineAtS={crest:.172,under:.585};
   }
 }
 
+// The diagonal of a triangulated roof plane is not a ridge. A valley
+// remains open, and changing the face winding must not change the caps.
+{
+  const triangles=[0,1,2,0,2,3,0,3,4,0,4,1];
+  const hip=h=>[0,h,0,-3,0,-3,3,0,-3,3,0,3,-3,0,3];
+  assert.equal(page.roofFolds(hip(1),0,triangles).length,4);
+  assert.equal(page.roofFolds(hip(1),0,triangles.slice().reverse()).length,4);
+  for(const h of [0,-1]) assert.equal(page.roofFolds(hip(h),0,triangles).length,0);
+  const pitched=[-4,0,-3,4,0,-3,4,0,3,-4,0,3,-1,1,0,1,1,0];
+  const caps=page.roofFolds(pitched,0,[0,1,5,0,5,4,1,2,5,2,3,4,2,4,5,3,0,4]);
+  assert.equal(caps.length,5);
+  assert.ok(caps.some(([a,b])=>a===12 && b===15));
+}
+
+// Follow warm sand inland across an isolated dark umbrella. Stop at
+// the rock mask, rooftops and paving, and leave detached pale lots alone.
+{
+  const pixels=new Uint8Array(320*320*4), mask=new Uint8Array(320*320);
+  const at=(u,v)=>320*(160+v)+160+u;
+  for(let u=-2;u<=2;u++) for(let v=0;v<=9;v++) pixels.set([210,184,166,255],4*at(u,v));
+  pixels.set([40,50,57,255],4*at(0,2));
+  pixels[4*at(1,3)+3]=0;
+  const ground={soil:(x,z)=>z< -24 ? 1.4 : 4,paved:(x,z)=>z===3.5,rooftop:x=>x===-7.5 ? 8 : -Infinity};
+  page.beachMask(ground,pixels,{x:1,y:0},mask);
+  assert.equal(mask[at(0,2)],255);
+  assert.equal(mask[at(0,5)],255);
+  for(const [u,v] of [[1,3],[-2,2],[0,6],[0,8]]) assert.equal(mask[at(u,v)],0);
+}
+
 // The film of the coast (web/cinema.js)
 {
   const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'), ids=Object.keys(JSON.parse(read('data/geo/bays.json')));

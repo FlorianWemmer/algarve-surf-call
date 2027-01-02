@@ -101,7 +101,9 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #tools{position:relative;z-index:1}#card{position:relative;z-index:2}
 .nb{white-space:nowrap}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--sheet)}}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--glass:var(--sheet);--blur:none}}
+/* Over the moving scene a blur would be worked out again for every picture. #board is solid: ocean.js draws nothing behind it */
+#hero,#scene{--blur:none;--glass:light-dark(rgb(250 253 254/.9),rgb(9 32 42/.84))}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root,#hero,#scene{--glass:var(--sheet);--blur:none}}
 .glass,#answer :is(.call,.line),#controls button,#tools button,#closeScene,#toCoast,#findMap,#film,:is([data-view=home],[data-view=beach]) #top>:is(#back,#share,#profile,#mate,#find){color:var(--ink);background:var(--glass);box-shadow:var(--rim);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 :is(#controls,#tools) button:hover,:is(#closeScene,#toCoast,#findMap,#film):hover,:is([data-view=home],[data-view=beach]) #top>:is(#back,#share,#profile,#mate,#find):hover{background:var(--raise)}
 #days ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -467,7 +469,7 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #mapCredit{margin-right:auto;align-self:end;font-size:14px;line-height:20px;color:#fff;opacity:.75;text-decoration:none;pointer-events:auto}[data-map] #mapCredit{margin:0 0 0 auto}#scene:not([data-map]) #mapCredit{text-shadow:0 0 6px #04202b,0 0 2px #04202b}
 #readout{bottom:max(16px,env(safe-area-inset-bottom));max-width:calc(var(--max) - 2*var(--gut));margin-inline:auto}
 #readout :is(button,#board){pointer-events:auto}
-#readout #board{padding:8px}#board{position:relative;border-radius:24px;transition:translate .25s cubic-bezier(.2,.8,.3,1)}#board.held{transition:none}#scene:not([data-map]) #readout #board{padding-top:20px;cursor:pointer}
+#readout #board{padding:8px;background:var(--sheet)}#board{position:relative;border-radius:24px;transition:translate .25s cubic-bezier(.2,.8,.3,1)}#board.held{transition:none}#scene:not([data-map]) #readout #board{padding-top:20px;cursor:pointer}
 #pullUp{position:absolute;inset:0 0 auto;height:20px}#pullUp::before{content:"";position:absolute;left:50%;top:8px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--soft);opacity:.55}#pullUp:hover::before{opacity:1}#board #days{padding-bottom:8px;border-bottom:1px solid var(--line)}#line{display:grid;align-items:center;gap:8px;padding-top:8px}#board .stats{padding-block:4px 8px}
 [data-map] #line{grid-template-columns:auto minmax(0,1fr)}#allDay{min-height:44px;padding:0 12px;border-radius:var(--r-m);font-size:14px;font-weight:600}#allDay[aria-pressed=true]{background:var(--on);color:var(--on-ink)}#allDay:not([aria-pressed=true]):hover{background:var(--pick)}
 #timeline.all input::-webkit-slider-thumb{opacity:0}#timeline.all input::-moz-range-thumb{opacity:0}
