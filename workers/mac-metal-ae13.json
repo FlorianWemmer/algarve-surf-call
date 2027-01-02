@@ -2,31 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:43:19Z",
- "free_gb": 159,
- "gpu_now": 54,
- "gpu_10min": 35,
+ "beat": "2027-01-02T16:43:53Z",
+ "free_gb": 160,
+ "gpu_now": 1,
+ "gpu_10min": 33,
  "hold": null,
- "running": [
-  {
-   "id": "0102-white-flicker2",
-   "since": "2027-01-02T16:37:52Z",
-   "stage": "pictures",
-   "done": 30,
-   "total": 31,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
-   "id": "000-0102-strip-59",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-wedge-one-white2",
-   "up": 19,
+   "up": 48,
    "parts": 83
   },
   {
@@ -573,6 +558,11 @@
    "id": "0102-veil-gate9",
    "up": 0,
    "parts": 7
+  },
+  {
+   "id": "0102-white-flicker2",
+   "up": 0,
+   "parts": 96
   },
   {
    "id": "c2-check",
