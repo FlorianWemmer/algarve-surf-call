@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T14:30:14Z",
+ "updated": "2027-01-02T14:30:49Z",
  "disk_free_gb": 198,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:30:14Z",
+   "beat": "2027-01-02T14:30:49Z",
    "free_gb": 198,
-   "gpu_now": 42,
-   "gpu_10min": 28,
+   "gpu_now": 57,
+   "gpu_10min": 33,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-0102-strip-15",
-   "since": "2027-01-02T14:29:41Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-one-white8",
    "since": "2027-01-02T14:29:41Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-power-body2",
    "since": "2027-01-02T14:29:41Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -47,8 +37,8 @@
   {
    "id": "0102-sealight-dark1",
    "since": "2027-01-02T14:29:41Z",
-   "stage": "pictures",
-   "done": 7,
+   "stage": "shaders",
+   "done": 10,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -123,6 +113,17 @@
    ]
   },
   {
+   "id": "0102-crater-gap1",
+   "kind": "pictures",
+   "total": 1,
+   "pictures": 1,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-smooth-move1",
    "kind": "pictures",
    "total": 9,
@@ -136,20 +137,14 @@
  ],
  "uploading": [
   {
-   "id": "0102-one-white5",
-   "up": 6,
-   "parts": 13,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-peel2-check",
+   "id": "000-0102-strip-15",
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-crater-body3",
-   "up": 0,
+   "up": 4,
    "parts": 32,
    "worker": "mac-metal-ae13"
   },
@@ -407,6 +402,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T14:30:44Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 63,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 12.5 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0102-strip-15"
+  },
   {
    "at": "2027-01-02T14:28:07Z",
    "worker": "mac-metal-ae13",
@@ -877,18 +884,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-crater-tally"
-  },
-  {
-   "at": "2027-01-02T13:59:35Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 240,
-   "ok": 61,
-   "total": 61,
-   "result": "61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.3 s; check: gpu/0102-sealight-water ok",
-   "failed": null,
-   "parts": 7,
-   "uploaded": false,
-   "id": "0102-sealight-water-gate2"
   }
  ]
 }
