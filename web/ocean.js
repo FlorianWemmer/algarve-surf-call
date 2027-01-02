@@ -2391,7 +2391,7 @@ void main() {
     float green=on*wave.nose*(1.-smoothstep(1.2,2.2,wave.age));
     crest.yz*=1.-green; frontAge*=1.-green; rolled*=1.-green;
     // Over the lip and its tube the chop is that of the crest: both sides of the sheet move together.
-    float over=on*ease5(-.3,.1,u)*(1.-ease5(.8,1.7,u));
+    float over=on*ease5(-.3,.1,u)*(1.-ease5(1.35,2.3,u));
     open.z=mix(open.z,wave.chop,over);
     // The white of the landing is a surface of its own there, whitewater(). Below 0: from the crest over lip and tube to where that white
     // ends, the sea leaves out as much of what the foam field holds where this water lay at rest, until the wave has crumbled.
