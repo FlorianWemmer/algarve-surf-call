@@ -1,42 +1,31 @@
 {
- "updated": "2027-01-02T23:01:22Z",
- "disk_free_gb": 149,
+ "updated": "2027-01-02T23:01:56Z",
+ "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T23:01:22Z",
-   "free_gb": 149,
-   "gpu_now": 41,
-   "gpu_10min": 47,
+   "beat": "2027-01-02T23:01:56Z",
+   "free_gb": 160,
+   "gpu_now": 5,
+   "gpu_10min": 46,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-camera-boards1",
-   "since": "2027-01-02T22:57:41Z",
-   "stage": "shaders",
-   "done": 5,
-   "total": 5,
+   "id": "000-gate-9d0c155057",
+   "since": "2027-01-02T23:01:46Z",
+   "stage": "gate",
+   "done": 0,
+   "total": 0,
    "large": false,
-   "exclusive": false,
+   "exclusive": true,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-gate-9d0c155057",
-   "kind": "gate",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": true,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-body-one4",
    "kind": "pictures",
@@ -62,6 +51,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T23:01:41Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 240,
+   "ok": 1,
+   "total": 5,
+   "result": "1/5 ok, JOBS 5, adapter apple/metal-3, render mean 2.1 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 1,
+   "uploaded": true,
+   "commit": "9ef4126041cb43fd0b7327fb8c1a2494fa6f88e1",
+   "id": "0102-camera-boards1"
+  },
   {
    "at": "2027-01-02T23:01:18Z",
    "worker": "mac-metal-ae13",
@@ -600,20 +602,6 @@
    "uploaded": true,
    "commit": "ad82531e0f42a7da731f76fd7b76d83c529c6f71",
    "id": "0102-crater-check-aac49149"
-  },
-  {
-   "at": "2027-01-02T22:34:45Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 103,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "070fba27f4496b174364ec8904fac4e755a9501a",
-   "id": "0102-camera-open2"
   }
  ]
 }
