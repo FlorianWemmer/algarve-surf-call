@@ -1,0 +1,53 @@
+{
+ "note": "Tonel from the side at 2.6 s: whose are the threads on an upright line, landing, spray or sea",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "keep": true,
+   "name": "translate-full"
+  },
+  {
+   "type": "translate",
+   "build": "13cac4cdea05dfa0cc5556ec5410f461389ee692",
+   "keep": true,
+   "name": "translate-noland"
+  },
+  {
+   "type": "translate",
+   "build": "767ef669b4a13da4e6a6fd5e626386cce9916f7c",
+   "keep": true,
+   "name": "translate-nowhite"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 2.6,
+   "build": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "name": "full-tonel",
+   "out": "full/tonel.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 2.6,
+   "build": "13cac4cdea05dfa0cc5556ec5410f461389ee692",
+   "name": "noland-tonel",
+   "out": "noland/tonel.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 2.6,
+   "build": "767ef669b4a13da4e6a6fd5e626386cce9916f7c",
+   "name": "nowhite-tonel",
+   "out": "nowhite/tonel.png"
+  }
+ ]
+}

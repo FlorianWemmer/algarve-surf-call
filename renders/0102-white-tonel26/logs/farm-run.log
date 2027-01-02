@@ -1,0 +1,31 @@
+[20:01:21] 6 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-tonel26
+[20:01:21] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:01:21] start translate-full (translate 8a1adfbc0855)
+[20:01:21] start translate-noland (translate 13cac4cdea05)
+[20:01:21] start translate-nowhite (translate 767ef669b4a1)
+[20:01:26] build 13cac4cdea05 (13cac4cdea05dfa0cc5556ec5410f461389ee692): page
+[20:01:26] build 767ef669b4a1 (767ef669b4a13da4e6a6fd5e626386cce9916f7c): page
+[20:01:35] translate-nowhite: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:01:35] translate-noland: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:01:56] translate-nowhite: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:02:00] translate-full: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:02:05] start full-tonel (render 8a1adfbc0855)
+[20:02:10] translate-noland: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:02:11] done translate-nowhite 44.1s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:02:13] start noland-tonel (render 13cac4cdea05)
+[20:02:13] start nowhite-tonel (render 767ef669b4a1)
+[20:02:15] not yet: full-tonel lacks a shader of the guess, taken again
+[20:02:16] done translate-noland 48.5s (2/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:02:18] done nowhite-tonel 4.9s (3/6)
+[20:02:18] taken noland-tonel 5.2s, counts when the translation has its 44 programs
+[20:02:18] done noland-tonel 5.2s (4/6)
+[20:02:18] 13cac4cdea05: 1 pictures of the guess count
+[20:02:22] translate-full: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:02:22] start full-tonel (render 8a1adfbc0855)
+[20:02:27] taken full-tonel 5s, counts when the translation has its 44 programs
+[20:02:33] done translate-full 41.1s (5/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:02:33] done full-tonel 5s (6/6)
+[20:02:33] 8a1adfbc0855: 1 pictures of the guess count
+[20:02:34] metrics.js: 3 pictures in 0.32 s: /Users/flo/surf-gpu-work/out/0102-white-tonel26/metrics.json
+[20:02:35] sheet.js: sheets in 1.1 s
+[20:02:35] 6 of 6 ok in 74 s: /Users/flo/surf-gpu-work/out/0102-white-tonel26/results.json
