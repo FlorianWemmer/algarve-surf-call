@@ -4697,6 +4697,168 @@ function townRoads(spot) {
   for (const way of [walk,drive].filter(w=>w.length>1).map(w=>trackWay(w.map(([x,q])=>({x,z:-29-q})),3))) for (let m=0;m<=way.length;m+=1.5) open.push({...way.point(m),room:2.4});
   return {ways,open,town:area.ways.filter(w=>w[0]>0).length>80};
 }
+// Dress one outward-facing yard per nearby building. Use the existing house
+// batch so these small silhouettes also enter its depth and shadow passes.
+function* courtyards(facades,streets,ground,pos,ix,add) {
+  // Some village centres are hundreds of metres uphill from the beach marker.
+  // Spend detail on the nearest street even there, with a limit for dense towns.
+  if(!facades.length) return;
+  const nearest=facades.slice().sort((a,b)=>a.prev.lengthSq()-b.prev.lengthSq());
+  const reach=Math.max(260,nearest[0].prev.length()+140);
+  const built=yield* indexHeights({attributes:{position:{array:pos}},index:{array:ix}},6);
+  const occupied=new Set(), dressed=new Set(), cell=(x,z)=>Math.floor(x)*4096+Math.floor(z);
+  let samples=0;
+  for(const {rows,half} of streets?.roads ?? []) for(const row of rows) {
+    if(++samples%500===0) yield;
+    if(!row.ok || row.x*row.x+row.z*row.z>(reach+55)**2) continue;
+    const r=Math.ceil(half+row.edge+1);
+    for(let i=-r;i<=r;i++) for(let j=-r;j<=r;j++) if(i*i+j*j<=r*r)
+      occupied.add(cell(row.x+i,row.z+j));
+  }
+  const plaster=[.94,.90,.80], clay=[.68,.31,.17], wood=[.37,.22,.12], iron=[.13,.16,.16];
+  for(const [j,b] of nearest.entries()) {
+    if(dressed.size>=90 || b.prev.length()>reach) break;
+    if(j%12===0) yield;
+    const {prev,p,side,house}=b;
+    if(dressed.has(house)) continue;
+    const width=prev.distanceTo(p);
+    if(width<4.2) continue;
+    const dx=(p.x-prev.x)/width,dz=(p.y-prev.y)/width;
+    const east=(x,z)=>prev.x+dx*x+side*dz*z, south=(x,z)=>prev.y+dz*x-side*dx*z;
+    const paint=house<.36 ? [.16,.36,.56] : house<.73 ? [.19,.34,.28] : [.65,.43,.21];
+    function place(x,z,r,depth=r) {
+      let top=-Infinity,low=Infinity;
+      for(const u of [-r,0,r]) for(const w of [-depth,0,depth]) {
+        const a=east(x+u,z+w),c=south(x+u,z+w),h=ground(a,c);
+        if(!Number.isFinite(h) || h<2.8 || built(a,c)>h || occupied.has(cell(a,c))) return;
+        top=Math.max(top,h);low=Math.min(low,h);
+      }
+      if(top-low>Math.min(1.18,r*1.04)) return;
+      return {top,low};
+    }
+    let base;
+    function point(x,y,z,rgb) {
+      return add(house,east(x,z),y,south(x,z),rgb,y-base);
+    }
+    function box(x,z,y,w,d,top,rgb) {
+      const k=pos.length/3;
+      for(const h of [y,top]) for(const [a,c] of [[-1,-1],[-1,1],[1,1],[1,-1]])
+        point(x+a*w*.5,h,z+c*d*.5,rgb);
+      for(let i=0;i<4;i++) {
+        const a=k+i,c=k+(i+1)%4;
+        ix.push(a,c,c+4,a,c+4,a+4);
+      }
+      ix.push(k+4,k+5,k+6,k+4,k+6,k+7,k,k+2,k+1,k,k+3,k+2);
+    }
+    function planter(x,z,y) {
+      const k=pos.length/3;
+      for(const [r,h] of [[.20,-.13],[.31,.47],[.34,.55]]) for(let i=0;i<8;i++){
+        const a=i*Math.PI/4;
+        point(x+r*Math.cos(a),y+h,z+r*Math.sin(a),clay);
+        const u=k+i,v=k+(i+1)%8;
+        if(h<0) ix.push(u,v,v+8,u,v+8,u+8);
+        else if(h<.5) ix.push(u+8,v+8,v+16,u+8,v+16,u+16);
+      }
+      for(let i=1;i<7;i++) ix.push(k+16,k+16+i,k+17+i);
+      // Two whorls of pointed, folded agave leaves.
+      for(let i=0;i<14;i++) {
+        const a=i*2.4+house*7,u=Math.cos(a),v=Math.sin(a),r=.58-.025*i;
+        const leaf=i%2 ? [.23,.36,.25] : [.34,.46,.31];
+        const root=point(x,y+.54,z,leaf);
+        point(x+u*r*.52-v*.098,y+.69,z+v*r*.52+u*.098,leaf);
+        point(x+u*r,y+.73+.045*i,z+v*r,leaf);
+        point(x+u*r*.52+v*.098,y+.69,z+v*r*.52-u*.098,leaf);
+        ix.push(root,root+1,root+2,root,root+2,root+3);
+      }
+    }
+    // Rainwater pipes, a wall lantern and planted window boxes also fit
+    // hillside houses where the terrain rules out a level terrace.
+    const near=prev.length()<reach-45;
+    base=b.last;
+    if(near && b.roof>base+2.5) {
+      dressed.add(house);
+      box(.23,.10,base-.25,.098,.11,b.roof-.19,[.52,.51,.45]);
+      box(.63,.14,base+1.92,.18,.28,base+2.01,iron);
+      box(.63,.20,base+2.01,.15,.15,base+2.24,[.95,.84,.55]);
+      box(.63,.20,base+2.24,.24,.24,base+2.32,iron);
+      const bay=width/b.span;
+      for(let j=0;j<b.span;j++) {
+        const x=(j+.5)*bay, y=b.roof-2.23;
+        if(y<b.last-b.grade*(j+.5)+.55 || hashed(house+3*j)>.48) continue;
+        box(x,.18,y,bay*.45,.33,y+.24,house<.65 ? clay : paint);
+        for(let m=-2;m<=2;m++) {
+          const height=.10+.14*hashed(5*m+j+house);
+          const k=pos.length/3, leaf=[.21,.34+.44*height,.14];
+          const u=x+m*.075*bay;
+          for(let l=0;l<5;l++) {
+            const a=l*Math.PI*.4;
+            point(u+.19*Math.cos(a),y+.21,.19+.2*Math.sin(a),leaf);
+          }
+          point(u,y+.24+height,.19,leaf);
+          for(let l=0;l<5;l++) ix.push(k+l,k+(l+1)%5,k+5);
+        }
+      }
+    }
+    const centre=width*.5, z=3.25, site=place(centre,z,1.72);
+    if(site) {
+      const {top,low}=site;
+      base=top;
+      // A paved sitting area, with a low garden wall and an opening to the street.
+      box(centre,z,low-.11,3.5,3.5,top+.04,[.68,.60,.49]);
+      for(const sign of [-1,1]) {
+        box(centre+sign*1.13,z+1.63,top,1.21,.22,top+.66,plaster);
+        box(centre+sign*1.13,z+1.63,top+.66,1.24,.26,top+.74,clay);
+      }
+      // Run steps down from the opening until the tread meets the slope.
+      const steps=[];
+      for(let step=1;step<=6;step++) {
+        const at=z+1.75+.32*(step-.5), tread=top+.04-.165*step;
+        const below=place(centre,at,.51,.16);
+        if(!below || below.top>=tread) break;
+        box(centre,at,below.low-.07,1.02,.32,tread,[.77,.70,.60]);
+        steps.push(cell(east(centre,at),south(centre,at)));
+      }
+      for(const key of steps) occupied.add(key);
+      planter(centre+(house<.5 ? -.94 : .94),z+1.04,top+.04);
+      if(house<.56) {
+        // Cafe table, shaded by a scalloped canvas parasol.
+        box(centre,z,top,.085,.085,top+2.44,wood);
+        box(centre,z,top+.73,1,.74,top+.8,plaster);
+        for(const sign of [-1,1]){
+          const x=centre+sign*.86;
+          box(x,z,top+.43,.45,.52,top+.51,paint);
+          box(x+sign*.19,z,top+.51,.07,.52,top+.96,paint);
+          for(const f of [-1,1]) box(x,z+.19*f,top,.36,.06,top+.43,wood);
+        }
+        for(let i=0;i<12;i++) {
+          const cloth=i%2 ? plaster : paint, k=point(centre,top+2.61,z,cloth);
+          for(const a of [i*Math.PI/6,(i+1)*Math.PI/6]) for(const h of [2.2,2.07])
+            point(centre+1.38*Math.cos(a),top+h,z+1.38*Math.sin(a),cloth);
+          ix.push(k,k+1,k+3,k+1,k+2,k+3,k+3,k+2,k+4);
+        }
+      } else {
+        for(const sign of [-1,1]) for(const end of [-1,1])
+          box(centre+sign*1.45,z+end*1.43,top,.13,.13,top+2.45,wood);
+        for(const sign of [-1,1]) box(centre,z+sign*1.43,top+2.45,3.28,.16,top+2.62,wood);
+        for(let i=-5;i<=5;i++) box(centre+.30*i,z,top+2.62,.14,3.36,top+2.73,wood);
+        // Built-in bench and coloured backrest below the pergola.
+        box(centre,z-1,top,2,.56,top+.49,plaster);
+        box(centre,z-1.24,top+.49,2,.10,top+.89,paint);
+      }
+      for(let x=-2;x<=2;x++) for(let w=-2;w<=2;w++)
+        occupied.add(cell(east(centre,z)+x,south(centre,z)+w));
+      dressed.add(house);
+    }
+    const x=house<.5 ? .85 : width-.85, pot=place(x,1.1,.4);
+    if(pot) {
+      base=pot.top;
+      planter(x,1.1,base);
+      occupied.add(cell(east(x,1.1),south(x,1.1)));
+      dressed.add(house);
+    }
+  }
+}
+
 // Houses and roads from OpenStreetMap. A positive size is a building height, a negative one a road width.
 function* village(T,spot,coast,light,load,redraw) {
   const {tide,sunDir,directSun,groundDepth,groundVP,sceneTint}=light;
@@ -4726,6 +4888,15 @@ function* village(T,spot,coast,light,load,redraw) {
   const vertex=(x,y,z,tint,u=0,v=0,clearance=2)=>{uv.push(u,v);col.push(...tint,clearance);houses.push(house);return pos.push(x,y,z)/3-1};
   const local=(e,n)=>new T.Vector2(c*e-s*n,-29-s*e-c*n);
   const walls=new Map(), yards=[], facades=[];
+  // Count party walls before extending either roof. Endpoints here are exact OSM decimetres.
+  function wallKey(v,j) {
+    const from=v.at(2*j-2)+','+v.at(2*j-1), to=v[2*j]+','+v[2*j+1];
+    return from<to ? from+'/'+to : to+'/'+from;
+  }
+  for(const [size,...v] of area.ways) if(size>0) for(let j=0;j<v.length/2;j++) {
+    const key=wallKey(v,j);
+    walls.set(key,(walls.get(key)??0)+1);
+  }
   // Sweep a masonry profile up a closed outline. Shared corners keep the additions in the house batch.
   // Vertical faces use wall shade, horizontal caps use the roof colour channels.
   function masonry(outline,profile,kind) {
@@ -4793,6 +4964,40 @@ function* village(T,spot,coast,light,load,redraw) {
         }
       } else for(const face of faces)ix.push(...face.map(j=>j+base));
       const side=T.ShapeUtils.isClockWise(ring) ? -1 : 1;
+      // Carry the roof surface past the wall, then turn down the fascia and back under the soffit.
+      // Short edges limit the whole offset so inside corners cannot fold back through one another.
+      const open=ring.map((p,j)=>walls.get(wallKey(v,j))===1);
+      const reach=Math.min((hip ? .45 : .30)+.16*house,...ring.map((p,j)=>.26*p.distanceTo(ring.at(j-1))));
+      if(reach>.045) {
+        const normals=ring.map((p,j)=>{
+          const a=ring.at(j-1);
+          return new T.Vector2(p.y-a.y,a.x-p.x).normalize().multiplyScalar(side);
+        });
+        const drop=hip ? reach*.34 : 0, thickness=hip ? .145 : .22;
+        const edge=ring.map((p,j)=>{
+          const k=(j+1)%ring.length;
+          if(!open[j] && !open[k]) return;
+          const a=normals[j], b=normals[k], dot=a.dot(b);
+          // Slide the corner along a party wall. Two exposed faces share a mitred corner.
+          const shift=open[j] && open[k] ? a.clone().add(b).multiplyScalar(reach/Math.max(.65,1+dot))
+            : (open[j] ? a : b).clone().addScaledVector(open[j] ? b : a,-dot).multiplyScalar(reach/Math.max(.55,1-dot*dot));
+          const taper=shift.lengthSq()<.0001;
+          const q=taper ? p : p.clone().add(shift), fall=taper ? 0 : drop;
+          const i=roofVertex(q,-fall);
+          vertex(q.x,roof-fall,q.y,[.94,-9,.94],.90,.82);
+          vertex(q.x,roof-drop-thickness,q.y,[.68,-9,.94],.90,.82);
+          vertex(p.x,roof-drop-thickness,p.y,[.33,-9,.94],.90,.82);
+          return {i,taper};
+        });
+        for(let j=0;j<ring.length;j++) if(open[j]) {
+          const k=(j+ring.length-1)%ring.length;
+          const a=side<0 ? k : j, b=side<0 ? j : k, u=edge[a].i, w=edge[b].i;
+          if(edge[a].taper && edge[b].taper) continue;
+          if(!edge[a].taper) ix.push(base+a,u,w,u+2,u+3,w+3);
+          if(!edge[b].taper) ix.push(base+a,w,base+b,u+2,w+3,w+2);
+          ix.push(u+1,u+2,w+2,u+1,w+2,w+1);
+        }
+      }
       // Low parapets around flat roof terraces. Limit mitres at sharp corners and skip tiny setbacks.
       if(!hip && mid.length()<460 && ring.every((p,j)=>p.distanceTo(ring.at(j-1))>1)) {
         const rim=ring.map((p,j)=>{
@@ -4805,7 +5010,7 @@ function* village(T,spot,coast,light,load,redraw) {
       }
       let prev=ring.at(-1),last=heights.at(-1);
       for(const [j,p] of ring.entries()){
-        const span=p.distanceTo(prev)<1.9 ? 0 : Math.round(p.distanceTo(prev)/3.4),levels=(roof-foot+1)/3;
+        const span=!open[j] || p.distanceTo(prev)<1.9 ? 0 : Math.round(p.distanceTo(prev)/3.4),levels=(roof-foot+1)/3;
         const grade=(last-heights[j])/Math.max(1,span);
         const bottom=[0,roof-last,grade], eave=[1,roof-last,grade];
         const i=vertex(prev.x,foot-1,prev.y,bottom,0,levels,foot-1-last);
@@ -4813,15 +5018,8 @@ function* village(T,spot,coast,light,load,redraw) {
         vertex(p.x,roof,p.y,eave,span,0,roof-heights[j]);
         vertex(prev.x,roof,prev.y,eave,0,0,roof-last);
         ix.push(i,i+1,i+2,i,i+2,i+3);
-        if(span) {
-          const from=v.at(2*j-2)+','+v.at(2*j-1), to=v[2*j]+','+v[2*j+1];
-          const key=from<to ? from+'/'+to : to+'/'+from;
-          const first=walls.get(key);
-          if(first===undefined) walls.set(key,i);
-          else for(const wall of [first,i]) uv[2*wall+2]=uv[2*wall+4]=0;
-          if(span>=1 && mid.length()<490 && side*(p.x-prev.x)>.35*p.distanceTo(prev))
-            facades.push({i,prev,p,side,roof,house,foot,span,grade,last});
-        }
+        if(span && mid.length()<490 && side*(p.x-prev.x)>.35*p.distanceTo(prev))
+          facades.push({prev,p,side,roof,house,foot,span,grade,last});
         prev=p;last=heights[j];
       }
       draw(ring,'#00ff00',3);
@@ -4830,11 +5028,10 @@ function* village(T,spot,coast,light,load,redraw) {
       draw(ring,'#ff0000',-size,false);
     }
   }
-  // Wait for both sides of party walls to be known before projecting sea-facing balconies and trim.
+  // Project sea-facing balconies and trim in batches.
   for(const [j,b] of facades.entries()) {
     if(j%32===0) yield;
-    const {i,prev,p,side,roof}=b;
-    if(!uv[2*i+2]) continue;
+    const {prev,p,side,roof}=b;
     house=b.house;
     const along=p.clone().sub(prev).normalize(), out=new T.Vector2(side*along.y,-side*along.x);
     const width=prev.distanceTo(p), bay=width/b.span;
@@ -4854,7 +5051,6 @@ function* village(T,spot,coast,light,load,redraw) {
       if(!awning) for(const q of [k,k+1]) ix.push(q,q+2,q+4,q,q+4,q+6);
     }
     if(prev.length()<360) {
-      ledge(.06,width-.06,roof-.03,.24+.16*house,false);
       for(let w=0;w<b.span;w++) {
         const centre=(w+.5)*bay, clearance=roof-b.last+b.grade*(w+.5)-.20*Math.abs(b.grade);
         for(let row=0;row+2.57<=clearance;row+=3) {
@@ -4877,6 +5073,10 @@ function* village(T,spot,coast,light,load,redraw) {
       masonry(outline,[[0,y-.18,.48],[0,y+.84,1],[.14,y+.84,1],[.14,y,.55]],'balcony');
     }
   }
+  yield* courtyards(facades,coast.geometry.userData.streets,h,pos,ix,(owner,x,y,z,rgb,clearance)=>{
+    house=owner;
+    return vertex(x,y,z,[rgb[0],-11,-1],rgb[1],rgb[2],clearance);
+  });
   ctx.globalCompositeOperation='lighter';
   for (const [width,blue] of [[16,48],[11,56],[6,64],[2,72]]) for (const ring of yards) draw(ring,`rgb(0,0,${blue})`,width);
   ctx.globalCompositeOperation='source-over';
@@ -5017,7 +5217,12 @@ function* village(T,spot,coast,light,load,redraw) {
           float ledge=1.-smoothstep(.01,.048+aa.y,abs(wall.y-.063));
           lit*=1.+detail*(.16*(1.-smoothstep(.015,.054,wall.y))-.53*ledge);
         }
-        if(paint.g< -9.5 && paint.z<0.) {
+        // Garden objects carry their own RGB in the otherwise unused wall coordinates.
+        if(paint.g< -10.5) {
+          lit=vec3(paint.x,wall)*daylight((vec3(.49,.53,.59)+.22*n.y)*sceneTint[6],vec3(.76,.65,.52),
+              directSun*visible*max(0.,dot(n,sunDir)),n.y,.18,dot(n,sunDir));
+          lit*=mix(.58,1.,smoothstep(0.,.7,paint.a));
+        } else if(paint.g< -9.5 && paint.z<0.) {
           float stripe=.5+.5*cos(6.283185*wall.x)*(1.-smoothstep(.17,.50,fwidth(wall.x)));
           lit=daylight(vec3(.54,.56,.60)*sceneTint[6],vec3(.76,.65,.52),directSun*visible*max(0.,dot(n,sunDir)),n.y,.20,1.)
              *mix(woodwork(pick(3.)),vec3(.94,.90,.78),smoothstep(.24,.72,stripe));

@@ -674,6 +674,23 @@ for(const fine of [false,true]) {
   assert.equal(blocks(4,true),0);
   assert.equal(blocks(1,false),0);
 }
+// Hillside properties still get wall fixtures, but a road rules out the terrace.
+{
+  function dress(road,house) {
+    const prev={x:0,y:0,length:()=>0,lengthSq:()=>0,distanceTo:()=>8};
+    const facade={prev,p:{x:8,y:0},last:6,roof:9,grade:0,span:2,side:1,house};
+    const streets={roads:road ? [{half:3,rows:[{ok:true,x:4,z:-3,edge:1}]}] : []};
+    const xyz=[],tri=[];
+    complete(page.courtyards([facade],streets,()=>6,xyz,tri,(_,x,y,z)=>xyz.push(x,y,z)/3-1));
+    assert.ok(xyz.length && xyz.every(Number.isFinite));
+    assert.ok(tri.every(i=>i>=0 && i<xyz.length/3));
+    return Math.min(...xyz.filter((_,i)=>i%3===2));
+  }
+  for(const house of [.2,.7]) {
+    assert.ok(dress(false,house)<-4);
+    assert.ok(dress(true,house)>-.5);
+  }
+}
 // A road on a slope is cut in
 {
   const xyz=[], tri=[], n=9, slope=.7;
