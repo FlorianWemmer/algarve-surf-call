@@ -5,24 +5,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:32 | 215 GB | 0 %, 33 % | stopped |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:32 | 215 GB | None %, None % | working |
 
-## Running (0)
+## Running (6)
 
-Nothing.
+- **000-0102-strip-6** 0 of 6, prepare, since 13:32, mac-metal-ae13
+- **0102-crater-close** 0 of 15, prepare, since 13:32, mac-metal-ae13
+- **0102-sealight-water-beach** 0 of 6, prepare, since 13:32, mac-metal-ae13
+- **0102-shade-e1** 0 of 31, prepare, since 13:32, mac-metal-ae13
+- **0102-striplip-2** 0 of 4, prepare, since 13:32, mac-metal-ae13
+- **0102-crater-ground** 0 of 5, prepare, since 13:32, mac-metal-ae13
 
-## Waiting (10), in order
+## Waiting (4), in order
 
-1. 000-0102-strip-6: 3 pictures
-2. 0102-crater-close: 14 pictures
-3. 0102-sealight-water-beach: 4 pictures
-4. 0102-shade-e1: 30 pictures
-5. 0102-striplip-2: 4 pictures
-6. 0102-crater-ground: 1 pictures
-7. 0102-sealight-water-judge: 2 pictures
-8. 0102-sealight-water-side: 4 pictures
-9. 0102-sealight-water-sun: 4 pictures
-10. c2-check: check
+1. 0102-sealight-water-judge: 2 pictures
+2. 0102-sealight-water-side: 4 pictures
+3. 0102-sealight-water-sun: 4 pictures
+4. c2-check: check
 
 ## Pictures going up
 

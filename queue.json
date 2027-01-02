@@ -1,86 +1,81 @@
 {
- "updated": "2027-01-02T13:32:24Z",
+ "updated": "2027-01-02T13:32:28Z",
  "disk_free_gb": 215,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
-   "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:32:24Z",
+   "since": "2027-01-02T13:32:27Z",
+   "beat": "2027-01-02T13:32:28Z",
    "free_gb": 215,
-   "gpu_now": 0,
-   "gpu_10min": 33,
-   "hold": "stopped"
+   "gpu_now": null,
+   "gpu_10min": null,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "000-0102-strip-6",
-   "kind": "pictures",
+   "since": "2027-01-02T13:32:28Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 6,
-   "pictures": 3,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-crater-close",
-   "kind": "pictures",
+   "since": "2027-01-02T13:32:28Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 15,
-   "pictures": 14,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-sealight-water-beach",
-   "kind": "pictures",
+   "since": "2027-01-02T13:32:28Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 6,
-   "pictures": 4,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-shade-e1",
-   "kind": "pictures",
+   "since": "2027-01-02T13:32:28Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 31,
-   "pictures": 30,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-striplip-2",
-   "kind": "pictures",
+   "since": "2027-01-02T13:32:28Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 4,
-   "pictures": 4,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-crater-ground",
-   "kind": "pictures",
+   "since": "2027-01-02T13:32:28Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 5,
-   "pictures": 1,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
   {
    "id": "0102-sealight-water-judge",
    "kind": "pictures",
