@@ -1,0 +1,63 @@
+[21:34:24] 11 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-139
+[21:34:24] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:34:24] start tgb (translate 4c194f68e830)
+[21:34:24] start tga (translate 6996884b7ff4)
+[21:34:24] start tpb (translate 688dfc8a3ef4)
+[21:34:24] start tpa (translate 27ccbe0b3123)
+[21:34:34] build 4c194f68e830 (origin/gpu/0102-one-strip-gapb): page
+[21:34:34] build 6996884b7ff4 (origin/gpu/0102-one-strip-gapa): page
+[21:34:34] build 688dfc8a3ef4 (origin/gpu/0102-one-strip-pan-b): page
+[21:34:34] build 27ccbe0b3123 (origin/gpu/0102-one-strip-pan-a): page
+[21:34:41] tga: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:34:41] tpb: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:34:41] tgb: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:34:42] tpa: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:34:42] start gb-page (render 4c194f68e830)
+[21:34:48] start ga-pan (render 6996884b7ff4)
+[21:34:50] start gb-pan (render 4c194f68e830)
+[21:34:54] start ga-page (render 6996884b7ff4)
+[21:35:00] not yet: gb-page lacks a shader of the guess, taken again
+[21:35:00] start pa-page (render 27ccbe0b3123)
+[21:35:00] tpb: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:35:03] tga: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:35:06] not yet: ga-pan lacks a shader of the guess, taken again
+[21:35:06] start ga-pan (render 6996884b7ff4)
+[21:35:07] start pb-page (render 688dfc8a3ef4)
+[21:35:08] not yet: gb-pan lacks a shader of the guess, taken again
+[21:35:08] start pa-pan (render 27ccbe0b3123)
+[21:35:11] not yet: pa-page lacks a shader of the guess, taken again
+[21:35:13] done tga 37.5s (1/11) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:35:13] done tpb 37.7s (2/11) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:35:14] taken ga-page 19.2s, counts when the translation has its 44 programs
+[21:35:14] done ga-page 19.2s (3/11)
+[21:35:14] 6996884b7ff4: 1 pictures of the guess count
+[21:35:15] not yet: pa-pan lacks a shader of the guess, taken again
+[21:35:17] taken ga-pan 10.9s, counts when the translation has its 44 programs
+[21:35:17] done ga-pan 10.9s (4/11)
+[21:35:17] 6996884b7ff4: 1 pictures of the guess count
+[21:35:21] taken pb-page 13.9s, counts when the translation has its 44 programs
+[21:35:21] done pb-page 13.9s (5/11)
+[21:35:21] 688dfc8a3ef4: 1 pictures of the guess count
+[21:35:26] tgb: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:35:26] start gb-pan (render 4c194f68e830)
+[21:35:26] start gb-page (render 4c194f68e830)
+[21:35:31] tpa: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:35:31] start pa-pan (render 27ccbe0b3123)
+[21:35:31] start pa-page (render 27ccbe0b3123)
+[21:35:42] taken gb-pan 16.2s, counts when the translation has its 44 programs
+[21:35:43] done tpa 66.8s (6/11) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:35:43] taken gb-page 17.4s, counts when the translation has its 44 programs
+[21:35:45] done tgb 69.1s (7/11) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:35:45] done gb-pan 16.2s (8/11)
+[21:35:45] done gb-page 17.4s (9/11)
+[21:35:45] 4c194f68e830: 2 pictures of the guess count
+[21:35:46] taken pa-page 15.2s, counts when the translation has its 44 programs
+[21:35:46] done pa-page 15.2s (10/11)
+[21:35:46] 27ccbe0b3123: 1 pictures of the guess count
+[21:35:46] taken pa-pan 15.4s, counts when the translation has its 44 programs
+[21:35:46] done pa-pan 15.4s (11/11)
+[21:35:46] 27ccbe0b3123: 1 pictures of the guess count
+[21:36:07] metrics.js: 7 pictures in 18.64 s: /Users/flo/surf-gpu-work/out/0102-strip-139/metrics.json
+[21:36:22] sheet.js: sheets in 13.4 s
+[21:36:27] lossless.js: 14 pictures (0 as differences) 18.8 -> 5.9 MB (31.2 %), pixels checked, in 4.4 s
+[21:36:28] 11 of 11 ok in 124 s: /Users/flo/surf-gpu-work/out/0102-strip-139/results.json
