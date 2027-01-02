@@ -1,0 +1,56 @@
+{
+ "note": "Strip: crater's sail at Bordeira, normal and in loud colour",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "dpr": 1,
+  "size": "1440x900",
+  "clock": "2026-12-31T11:00"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tj",
+   "build": "origin/gpu/0102-one-strip-joint3-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tg",
+   "build": "origin/gpu/0102-one-strip-joint-gap",
+   "keep": true
+  },
+  {
+   "name": "sail-2.8",
+   "build": "origin/gpu/0102-one-strip-joint3-meas",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45",
+   "at": 2.8,
+   "hide": "riders,people",
+   "out": "sail-2.8.png"
+  },
+  {
+   "name": "sail-3.2",
+   "build": "origin/gpu/0102-one-strip-joint3-meas",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45",
+   "at": 3.2,
+   "hide": "riders,people",
+   "out": "sail-3.2.png"
+  },
+  {
+   "name": "sail-2.8-gap",
+   "build": "origin/gpu/0102-one-strip-joint-gap",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45",
+   "at": 2.8,
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "sail-2.8-gap.png"
+  },
+  {
+   "name": "sail-3.2-gap",
+   "build": "origin/gpu/0102-one-strip-joint-gap",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45",
+   "at": 3.2,
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "sail-3.2-gap.png"
+  }
+ ]
+}
