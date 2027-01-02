@@ -971,11 +971,12 @@ float uneven1(float x,float period,float seed,float dx){
   float i=floor(x/period), f=x/period-i, a=fract(sin(mod(i+seed,911.)*12.9898)*43758.5453), b=fract(sin(mod(i+1.+seed,911.)*12.9898)*43758.5453);
   return (2.*mix(a,b,f*f*f*(f*(6.*f-15.)+10.))-1.)*smoothstep(3.,5.,period/dx);
 }
-// How much farther the lip reaches there, and how far its edge hangs past the curve's, in H. The edge hangs in lobes, round
-// below and pointed between them, and they grow as it falls. Gone when it lands: from then on lip and sea meet in one point of the curve.
+// How much farther the lip reaches there, and how far its edge hangs past the curve's, in H. The edge hangs in lobes of three
+// sizes, round below and pointed between them, which grow as it falls and are gone when it lands. From then on the edge lies
+// evenly deeper, or its round rim would stand out of the water like a hose.
 vec2 lipLobes(float x,float wave,float age,float H,float dx){
   float falls=smoothstep(.3,.8,age)*(1.-smoothstep(.8,1.,age));
-  return falls*vec2(.06*uneven1(x,H,17.*wave,dx)+.02*uneven1(x,.6*H,23.*wave,dx),
+  return vec2(0.,.08*smoothstep(.85,1.05,age))+falls*vec2(.06*uneven1(x,H,17.*wave,dx)+.02*uneven1(x,.6*H,23.*wave,dx),
     .10*(2.*abs(uneven1(x,.55*H,29.*wave,dx))-.7)+.045*(2.*abs(uneven1(x,.27*H,37.*wave,dx))-.7)+.025*(2.*abs(uneven1(x,.16*H,41.*wave,dx))-.7));
 }
 float ease5(float a,float b,float x){ float t=clamp((x-a)/(b-a),0.,1.); return t*t*t*(t*(6.*t-15.)+10.); }
