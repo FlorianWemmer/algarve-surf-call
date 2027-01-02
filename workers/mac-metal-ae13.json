@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:26:11Z",
- "free_gb": 115,
- "gpu_now": 60,
- "gpu_10min": 27,
+ "beat": "2027-01-02T10:26:54Z",
+ "free_gb": 116,
+ "gpu_now": 85,
+ "gpu_10min": 33,
  "hold": null,
  "running": [
   {
    "id": "0102-wedge-films",
    "since": "2027-01-02T10:24:01Z",
    "stage": "pictures",
-   "done": 28,
+   "done": 29,
    "total": 43,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-foam-parts0",
    "since": "2027-01-02T10:25:06Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 36,
    "total": 36,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-tools-hooks",
    "since": "2027-01-02T10:25:06Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 10,
    "large": false,
    "exclusive": false
