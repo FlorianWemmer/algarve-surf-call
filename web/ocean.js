@@ -9615,6 +9615,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       invalidate();
     });
   }
+  const test_=new URLSearchParams(location.hash.split('?')[1]).get('test'); let started_=false, run_=0;
   // One frame. The order counts: camera, people, water, shadows, mirror, then the picture.
   function render(ms) {
     frame = 0;
@@ -9626,6 +9627,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       // The first wave breaks when the picture has faded in.
       if (!open && S.life && !life_) opens=lifeWave(opens);
       if (!open) uniforms.clock.value=opens-(moving ? .5 : 0);
+      if (test_ && open) { if (!started_ && uniforms.clock.value>=opens) started_=true; if (started_ && test_==='pan') { run_+=uniforms.clock.value-opens; uniforms.clock.value=opens; } }
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       animate(dt);
       const take=cinema.on ? cinema.step(dt) : S.life?.eye ? lifeTake() : null;
@@ -9670,7 +9672,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       const az = view.yaw+bearing, lift=view.pitch, reach=view.r*Math.cos(lift);
       camera.near = Math.max(.16,view.r*.001);
       camera.fov=lens(view.r);
-      camera.setViewOffset(w,h,0,(.5-(view.shift??.5))*h,w,h);
+      camera.setViewOffset(w,h,test_==='pan' ? Math.round(run_/.035)*w/canvas.width : 0,(.5-(view.shift??.5))*h,w,h);
       camera.updateProjectionMatrix();
       overview.showLandmarks(near<1 && view.r<14000);
       const floor=Math.max(floorAt(view.x,view.z),overview.landmarkFocus(view.x,view.z));
@@ -9736,7 +9738,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       paint=()=>{
       const swung=shot.eye.distanceTo(camera.position), turned=shot.turn.angleTo(camera.quaternion);
       shot.turn.copy(camera.quaternion);
-      film.begin(swung<1.e-3 && turned<1.e-4 && near===1 && moving,camera,share,finer);
+      film.begin(test_==='rest' || !test_ && swung<1.e-3 && turned<1.e-4 && near===1 && moving,camera,share,finer);
       if (near>0 && near<1) {
         overview.detail.value=1;
         renderer.continues=true;
@@ -10295,7 +10297,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }
   function lifeTake() {
     const b=life_; if (!b) return null;
-    const t=uniforms.clock.value, z=riderZ(uniforms,b.x0,-crestAt(b.x0,t,b.n).d), H=b.H, w=b.way, x=b.x0;
+    const t=test_ ? opens : uniforms.clock.value, z=riderZ(uniforms,b.x0,-crestAt(b.x0,t,b.n).d), H=b.H, w=b.way, x=b.x0;
     const [eye,look,lens]={side:[[x+w*(5+2.2*H),1.25,z+2+1.4*H],[x-w*1,.5*H,z+.4],46],front:[[x+w*3,1.6,z+9+4*H],[x+w*1,.45*H,z],34],above:[[x+w*3,15+4*H,z+9+3*H],[x+w*3,0,z+2],46],
       tube:[[x+w*(3.5+1.2*H),.9,z+1.2+.8*H],[x-w*3,.6*H,z+.9],58],back:[[x+w*4,2.5+H,z-9-3*H],[x,.4*H,z],46],beach:[[x+w*6,2.2,b.z0+45],[x,.5*H,z],18]}[S.life.eye];
     return {eye,look,lens,roll:0,pan:0,tilt:0,close:false,blind:null,shot:null};
