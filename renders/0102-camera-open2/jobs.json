@@ -1,0 +1,55 @@
+{
+ "note": "How the page opens on next7 without the riders line, four beaches",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "keep": true,
+   "name": "auto-translate-0102-camera-bench-c"
+  },
+  {
+   "name": "without-cordoama",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "cordoama",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/without-cordoama.png"
+  },
+  {
+   "name": "without-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "arrifana-point",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/without-arrifana-point.png"
+  },
+  {
+   "name": "without-bordeira",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/without-bordeira.png"
+  },
+  {
+   "name": "without-tonel",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "tonel",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "o/without-tonel.png"
+  }
+ ]
+}

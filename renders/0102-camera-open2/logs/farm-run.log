@@ -1,0 +1,28 @@
+[22:33:11] 5 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-open2
+[22:33:11] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:33:11] start auto-translate-0102-camera-bench-c (translate ec833fd410a2)
+[22:33:15] build ec833fd410a2 (origin/gpu/0102-camera-bench-c): page
+[22:33:25] auto-translate-0102-camera-bench-c: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:33:25] start without-cordoama (render ec833fd410a2)
+[22:33:33] start without-tonel (render ec833fd410a2)
+[22:33:36] not yet: without-cordoama lacks a shader of the guess, taken again
+[22:33:36] start without-arrifana-point (render ec833fd410a2)
+[22:33:44] auto-translate-0102-camera-bench-c: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:33:46] not yet: without-tonel lacks a shader of the guess, taken again
+[22:33:46] start without-tonel (render ec833fd410a2)
+[22:33:50] start without-cordoama (render ec833fd410a2)
+[22:33:51] taken without-arrifana-point 14.4s, counts when the translation has its 49 programs
+[22:33:52] start without-bordeira (render ec833fd410a2)
+[22:33:54] taken without-tonel 8.6s, counts when the translation has its 49 programs
+[22:33:58] taken without-cordoama 7.8s, counts when the translation has its 49 programs
+[22:33:58] done auto-translate-0102-camera-bench-c 42.4s (1/5) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:33:58] done without-arrifana-point 14.4s (2/5)
+[22:33:58] done without-tonel 8.6s (3/5)
+[22:33:58] done without-cordoama 7.8s (4/5)
+[22:33:58] ec833fd410a2: 3 pictures of the guess count
+[22:33:58] taken without-bordeira 6.7s, counts when the translation has its 48 programs
+[22:33:58] done without-bordeira 6.7s (5/5)
+[22:33:58] ec833fd410a2: 1 pictures of the guess count
+[22:33:59] metrics.js: 4 pictures in 0.09 s: /Users/flo/surf-gpu-work/out/0102-camera-open2/metrics.json
+[22:34:01] sheet.js: sheets in 1.7 s
+[22:34:01] 5 of 5 ok in 50 s: /Users/flo/surf-gpu-work/out/0102-camera-open2/results.json
