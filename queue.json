@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T19:04:02Z",
+ "updated": "2027-01-02T19:04:45Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:04:02Z",
+   "beat": "2027-01-02T19:04:45Z",
    "free_gb": 167,
-   "gpu_now": 0,
+   "gpu_now": 33,
    "gpu_10min": 33,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-smooth-rim1",
-   "since": "2027-01-02T19:03:21Z",
-   "stage": "shaders",
-   "done": 11,
-   "total": 11,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-ends3",
    "since": "2027-01-02T19:03:27Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 14,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -48,16 +38,52 @@
    "id": "000-0102-strip-112",
    "since": "2027-01-02T19:03:55Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-edge6",
+   "since": "2027-01-02T19:04:37Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 16,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-lip-read6",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:04:09Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 48,
+   "ok": 11,
+   "total": 11,
+   "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 4.6 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "29cbb65c2e8872ad43e1b990f34665173406f980",
+   "id": "0102-smooth-rim1"
+  },
   {
    "at": "2027-01-02T19:03:43Z",
    "worker": "mac-metal-ae13",
@@ -602,20 +628,6 @@
    "here": true,
    "commit": "404670b35968825f323ec7864d076789cf638257",
    "id": "0102-camera-under12"
-  },
-  {
-   "at": "2027-01-02T18:40:17Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 105,
-   "ok": 15,
-   "total": 20,
-   "result": "15/20 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "25c5acd7991f1da8086bbfaefbf76bcd955385ff",
-   "id": "0102-lip-edge2"
   }
  ]
 }

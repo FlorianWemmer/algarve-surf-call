@@ -5,18 +5,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:04 | 167 GB | 0 %, 33 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:04 | 167 GB | 33 %, 33 % | working |
 
 ## Running (4)
 
-- **0102-smooth-rim1** 11 of 11, shaders, since 19:03, mac-metal-ae13
-- **0102-veil-ends3** 0 of 14, pictures, since 19:03, mac-metal-ae13
+- **0102-veil-ends3** 14 of 14, pictures, since 19:03, mac-metal-ae13
 - **0102-crater-next6c** 0 of 1, pictures, since 19:03, mac-metal-ae13
-- **000-0102-strip-112** 0 of 5, pictures, since 19:03, mac-metal-ae13
+- **000-0102-strip-112** 1 of 5, pictures, since 19:03, mac-metal-ae13
+- **0102-lip-edge6** 0 of 16, prepare, since 19:04, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 0102-lip-read6: 6 pictures
 
 ## Pictures going up
 
@@ -26,6 +26,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-smooth-rim1 | 01-02 19:04 | 48 s | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 4.6 s | numbers, pictures here |
 | 0102-lip-read5 | 01-02 19:03 | 104 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | numbers, pictures here |
 | 0102-lip-edge5 | 01-02 19:03 | 2 min | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | numbers, pictures here |
 | 0102-camera-body1 | 01-02 19:03 | 5 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.9 s | numbers, pictures here |
@@ -35,4 +36,3 @@ All up.
 | 0102-veil-ends2 | 01-02 19:01 | 2 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 11.2 s | numbers, pictures here |
 | 0102-lip-read4 | 01-02 18:59 | 87 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.1 s | numbers, pictures here |
 | 0102-strip-110 | 01-02 18:59 | 78 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | numbers, pictures here |
-| 0102-strip-holes16 | 01-02 18:58 | 2 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s | numbers, pictures here |
