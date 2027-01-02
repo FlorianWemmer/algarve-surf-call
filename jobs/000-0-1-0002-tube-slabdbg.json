@@ -1,0 +1,24 @@
+{
+ "note": "Tube builder, debug: the opaque white slab in the barrel with the lip cavity (gpu/lip-cf-cav, frame 290, L* 75). The sheet in false colour: R fresnel, G sky reflection share, B light-from-behind share. Raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 295,
+    "step": 100
+   },
+   "name": "slabdbg-film",
+   "build": [
+    "491213da866824bb373ea3b73a0dabd9d0d97fb3"
+   ],
+   "out": "slab/phone/arrifana.png"
+  }
+ ]
+}
