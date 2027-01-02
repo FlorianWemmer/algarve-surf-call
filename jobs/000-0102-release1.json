@@ -1,0 +1,1 @@
+{"note":"Lead: check of the release, goes live right after","jobs":[{"type":"check","build":"origin/gpu/0102-release1","name":"check-release1"}]}
