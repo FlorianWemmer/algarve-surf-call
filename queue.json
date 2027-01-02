@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:48:10Z",
+ "updated": "2027-01-02T11:48:44Z",
  "disk_free_gb": 199,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T11:48:10Z",
+   "beat": "2027-01-02T11:48:44Z",
    "free_gb": 199,
-   "gpu_now": 49,
-   "gpu_10min": 50,
+   "gpu_now": 50,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-sealight-try5",
    "since": "2027-01-02T11:45:25Z",
    "stage": "pictures",
-   "done": 31,
+   "done": 36,
    "total": 38,
    "large": false,
    "exclusive": false,
@@ -38,46 +38,47 @@
    "id": "0102-camera-try6",
    "since": "2027-01-02T11:47:47Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 14,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-before-biggest",
+   "since": "2027-01-02T11:48:27Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-edge-film",
+   "since": "2027-01-02T11:48:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [
+ "waiting": [
   {
-   "id": "0102-crater-shots",
-   "up": 5,
-   "parts": 13,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-edge3",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-check2",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-farm-time2",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-lip-slab5",
-   "up": 0,
-   "parts": 12,
-   "worker": "mac-metal-ae13"
+   "id": "0102-closeout-wavecheck2",
+   "kind": "wavecheck",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T11:47:56Z",
@@ -88,7 +89,8 @@
    "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s",
    "failed": null,
    "parts": 12,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "1e42ee83eacd869af1785de9e6412f6211cf41e2",
    "id": "0102-lip-slab5"
   },
   {
@@ -100,7 +102,8 @@
    "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "a164740a8961358e4cf6e8a122d13ced29f055e1",
    "id": "0102-farm-time2"
   },
   {
@@ -112,7 +115,8 @@
    "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout ok",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "5db37e932dfda5f0b7ed4dc75c277aeccc79ae1f",
    "id": "0102-closeout-check2"
   },
   {
@@ -124,7 +128,8 @@
    "result": "17/17 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "64ab454d250bc3c26a1e9239d53bdbad05ce58c8",
    "id": "0102-foam-edge3"
   },
   {
@@ -136,7 +141,8 @@
    "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 23.8 s",
    "failed": null,
    "parts": 13,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "41055cd9d83152e09820bb5cbed6ad3ccc22b779",
    "id": "0102-crater-shots"
   },
   {
