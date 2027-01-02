@@ -1,0 +1,56 @@
+{
+ "note": "Strip: whose is the patch with slanted edges at Zavial from the beach",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tc",
+   "build": "origin/gpu/0102-one-strip-ages",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t7",
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-ages",
+   "name": "age",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "age.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "name": "noheap",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "noheap.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-joint7-meas",
+   "name": "plain",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "out": "plain.png"
+  }
+ ]
+}
