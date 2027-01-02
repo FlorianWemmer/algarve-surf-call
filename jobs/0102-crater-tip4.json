@@ -1,0 +1,41 @@
+{
+ "note": "Crater: throw map at ten a second, counted, and the next wave taking over its row",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-crater-tip-ten",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "tip-ten-next",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": -4.6,
+   "out": "tip4/tip-ten-next.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 40,
+    "step": 25,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-crater-tip-all",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "tip-all-next",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": -4.6,
+   "out": "tip4/tip-all-next.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 40,
+    "step": 25,
+    "keep": true
+   }
+  }
+ ]
+}
