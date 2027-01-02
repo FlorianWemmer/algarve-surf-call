@@ -1,0 +1,69 @@
+{
+ "note": "Crater: black specks in the spray behind a board, Ponta Ruiva",
+ "jobs": [
+  {
+   "build": "bad413c32ee8d1c9c5671eddae3acba336ecba5b",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T11:00",
+   "name": "next7-1",
+   "route": "ponta-ruiva",
+   "out": "speck/next7-1.png",
+   "film": {
+    "frames": 6,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "bad413c32ee8d1c9c5671eddae3acba336ecba5b",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T11:00",
+   "name": "next7-2",
+   "route": "ponta-ruiva",
+   "out": "speck/next7-2.png",
+   "film": {
+    "frames": 6,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "a3366d1956ed32ccf4f49ff6c36e6be735e85b68",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T11:00",
+   "name": "camline-1",
+   "route": "ponta-ruiva",
+   "out": "speck/camline-1.png",
+   "film": {
+    "frames": 6,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "a3366d1956ed32ccf4f49ff6c36e6be735e85b68",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T11:00",
+   "name": "camline-2",
+   "route": "ponta-ruiva",
+   "out": "speck/camline-2.png",
+   "film": {
+    "frames": 6,
+    "step": 16,
+    "keep": true
+   }
+  }
+ ]
+}

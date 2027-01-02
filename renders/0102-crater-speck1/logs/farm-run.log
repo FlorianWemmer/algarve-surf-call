@@ -1,0 +1,14 @@
+[22:36:39] 4 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-speck1
+[22:36:39] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:36:39] start next7-1 (render bad413c32ee8)
+[22:36:39] start next7-2 (render bad413c32ee8)
+[22:36:39] start camline-1 (render a3366d1956ed)
+[22:36:39] start camline-2 (render a3366d1956ed)
+[22:36:49] done next7-1 9.8s (1/4)
+[22:36:50] done next7-2 10.3s (2/4)
+[22:36:50] done camline-2 10.4s (3/4)
+[22:36:50] done camline-1 10.8s (4/4)
+[22:36:52] metrics.js: 4 pictures in 1.11 s: /Users/flo/surf-gpu-work/out/0102-crater-speck1/metrics.json
+[22:36:53] sheet.js: sheets in 1.0 s
+[22:36:54] lossless.js: 8 pictures (0 as differences) 6.0 -> 2.2 MB (36.3 %), pixels checked, in 0.4 s
+[22:36:54] 4 of 4 ok in 15 s: /Users/flo/surf-gpu-work/out/0102-crater-speck1/results.json

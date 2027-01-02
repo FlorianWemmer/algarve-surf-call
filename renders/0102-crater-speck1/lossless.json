@@ -1,0 +1,61 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "speck/next7-1.film/no-surf.png": {
+   "file": "speck/next7-1.film/no-surf.webp",
+   "base": null,
+   "pixels": "4936fd38e6717eeb",
+   "bytes": 138978,
+   "png": 364043
+  },
+  "speck/next7-1.film/no-water.png": {
+   "file": "speck/next7-1.film/no-water.webp",
+   "base": null,
+   "pixels": "12209aa35cb8f0fa",
+   "bytes": 99144,
+   "png": 273094
+  },
+  "speck/next7-2.film/no-surf.png": {
+   "file": "speck/next7-2.film/no-surf.webp",
+   "base": null,
+   "pixels": "187cc1f31abc0819",
+   "bytes": 503846,
+   "png": 1361545
+  },
+  "speck/next7-2.film/no-water.png": {
+   "file": "speck/next7-2.film/no-water.webp",
+   "base": null,
+   "pixels": "2792e20111b37519",
+   "bytes": 350588,
+   "png": 1007919
+  },
+  "speck/camline-1.film/no-surf.png": {
+   "file": "speck/camline-1.film/no-surf.webp",
+   "base": null,
+   "pixels": "094a9ce5f60089fe",
+   "bytes": 138954,
+   "png": 364029
+  },
+  "speck/camline-1.film/no-water.png": {
+   "file": "speck/camline-1.film/no-water.webp",
+   "base": null,
+   "pixels": "f807f8d5c6370f24",
+   "bytes": 99014,
+   "png": 272984
+  },
+  "speck/camline-2.film/no-surf.png": {
+   "file": "speck/camline-2.film/no-surf.webp",
+   "base": null,
+   "pixels": "00c8981f189ea99e",
+   "bytes": 501838,
+   "png": 1360156
+  },
+  "speck/camline-2.film/no-water.png": {
+   "file": "speck/camline-2.film/no-water.webp",
+   "base": null,
+   "pixels": "4cdcde26ff35feb2",
+   "bytes": 349174,
+   "png": 1007795
+  }
+ }
+}
