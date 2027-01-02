@@ -1177,6 +1177,9 @@ vec2 rollerOn(float depth,vec3 white,float I){
   float lift=(.12+.1*I)*smoothstep(0.,2.,white.z)*6.25*pow(max(s,1.e-5),.9)*pow(max(1.-s,1.e-5),2.1);
   return vec2(smoothstep(white.x-.04,white.x,depth)*(1.-smoothstep(white.y-.04,white.y+.02,depth)),lift);
 }
+// Where the white of crest m runs down in tongues, about -1.7 to 1.7, and how much farther one reaches. None is as wide as the next.
+float lobesAt(float x,float m){ return sin(1.9*x+2.3*sin(.43*x+m))+.7*sin(3.7*x+1.7*sin(.9*x)+1.); }
+float tongueAt(float x,float lobes){ return 1.05+.12*lobes+.5*smoothstep(.5,1.6,lobes)*(.55+.45*sin(.83*x+1.1)); }
 // Twins of lipSpan(), lipDrop(), lipTime() and lipAge() in JS, in H and sqrt(H/g). P: hardness, 0 to 1.
 ${lipForm}
 // Age of a throw: 0 face vertical, .26 a full lip leaves, 1 it lands. sec: since it reached its throw point.
@@ -1474,26 +1477,33 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       // Then the bore takes over. A weak roller is smaller, not fainter.
       float spilling=crumbles*smoothstep(.02,.25,activeRoller)*smoothstep(.3,.45,seam)*(1.-smoothstep(3.5,6.,along));
       // On top of it the crest turns dense as long as the wave rolls, and before a section breaks in places. It comes down in seconds, in
-      // tongues of which none is as wide as the next. On a small wave it stays in the upper half. From 1 m it fades, and from 1.5 m there is
-      // none: a tall wave has its own torn front. So has the stretch beside a lip, also after that has landed.
+      // tongues of which none is as wide as the next. On a small wave it stays in the upper half for a second or two and covers the front
+      // after about three, here sooner, there later. From 1 m it fades, and from 1.5 m there is none: a tall wave has its own torn front.
+      // So has the stretch beside a lip, also after that has landed.
       float soft=min(1.,2.-2.*smoothstep(1.,1.5,face));
-      float lobes=sin(1.9*x+2.3*sin(.43*x+phase-slope))+.7*sin(3.7*x+1.7*sin(.9*x)+1.);
+      float lobes=lobesAt(x,phase-slope);
       float rolling=soft*smoothstep(.6,1.,crumbles)*smoothstep(.02,.12,activeRoller)*mix(.55*smoothstep(-.4,.8,lobes),1.,smoothstep(.3,.45,seam));
-      float comes=min(min(along,1.1*max(0.,(toBank-ownLine(x,group))*rate/omega+.2)),mix(1.,4.,smoothstep(.6,1.4,H)));
-      if(max(max(spilling,rolling),fresh)>0. && abs(place-1.1)<1.1){
+      float turned=max(0.,(toBank-ownLine(x,group))*rate/omega+.2);
+      float comes=min(min(along,1.1*turned),mix(1.,4.,smoothstep(.6,1.4,H))+1.6*smoothstep(1.2,3.,turned+.4*sin(.83*x+1.1)+.25*sin(2.1*x+phase-slope)));
+      // The crest's white reaches a little over its back, or a dark strip of water shows along the top.
+      bool front=abs(place-1.1)<1.1;
+      if(max(max(spilling,rolling),fresh)>0. && (front || soft>0. && abs(place+.2)<=.2)){
         float depth=1.-crestHeight, I=.8*plunge;
         float inner=smoothstep(.3,.7,fresh/(fresh+spilling+1.e-4));
         float late=mix(min(since-lands,6.*activeRoller),3.*fresh,inner); along=mix(along,9.,inner); I=mix(I,again,inner);
         vec3 rolls=spillWhite(I,late,along);
-        vec2 roll=max(spilling,fresh)*rollerOn(depth,rolls,I);
+        vec2 roll=front ? max(spilling,fresh)*rollerOn(depth,rolls,I) : vec2(0.);
         roll.y*=1.-developed*(1.-inner);
         y+=pass.z*H*roll.y;
         rollerFoam=roll.x*gated;
         vec3 white=spillWhite(I,late,mix(comes,9.,inner));
-        float toe=min(1.,white.y*(1.05+.12*lobes+.5*smoothstep(.5,1.6,lobes)*(.55+.45*sin(.83*x+1.1))));
+        float tongue=tongueAt(x,lobes), toe=min(1.,white.y*tongue);
+        // Torn over the lower part of the front, and over more of it where the side of a tongue is steep, or it stands upright.
+        float side=white.y*abs(tongueAt(x+.1,lobesAt(x+.1,phase-slope))-tongue)/.1, tears=max(max(.02,min(.38,.9*toe)),min(.95*toe,.7*side));
         // The roller's own edge is narrower than the mesh is fine, and a slanted one ran in stairs. Here it is wide enough for foam to tear.
         crestFoam=gated*max(soft*max(spilling,fresh)*smoothstep(rolls.x-.04,rolls.x,depth)*clamp(.5+(rolls.y-.01-depth)/clamp(.8*rolls.y,.06,.3),-8.,1.),
-                            max(rolling,soft*fresh)*smoothstep(white.x-.04,white.x,depth)*clamp((1.12*toe-depth)/max(.02,min(.38,.9*toe)),-8.,1.));
+                            max(rolling,soft*fresh)*smoothstep(white.x-.04,white.x,depth)*clamp((1.12*toe-depth)/tears,-8.,1.));
+        if(!front) crestFoam*=smoothstep(-.4,-.15,place);
         if(crestFoam!=0. && lipAny>0.) crestFoam*=1.-lipBeside(x,near);
       }
     }
