@@ -1565,17 +1565,20 @@ vec3 sweptPoint(Swept w,float s){
              mix(texelFetch(sweptPlaces,i+ivec2(0,1),0),texelFetch(sweptPlaces,i+ivec2(1,1),0),f.x),f.y);
   return vec3(w.C.x,q.xy);
 }
-// The drawn water at a place at rest. Under a lip it is the wall, never the lip itself.
+// The drawn water at a place at rest. Under a lip it is the wall, never the lip itself. passed: 1 there, 0 from the crest on.
+float passed=0.;
 vec3 surfaceAt(vec3 base, out vec4 crest) {
   float impact, H;
   Swept w=sweptColumn(base.x);
   vec3 p=receiverAt(unfolded(base,clock,vec2(0.),crest,H),w.C,w.j,crest,impact);
   float u=(p.z-w.C.z)/max(.01,w.D*w.lean), on=sweptShare(u)*w.on;
-  turned=on;
+  turned=on; passed=0.;
   if(on<=0.) return p;
-  float s=sweptPlace(u);
-  s=mix(s,max(s,outlineTip()+.28),smoothstep(0.,.4,w.age)*smoothstep(0.,.3,u));
-  return mix(p,sweptPoint(w,s),on);
+  float s=sweptPlace(u), old=smoothstep(0.,.4,w.age), under=smoothstep(0.,.3,u);
+  // Between the crest and the wall it goes straight through the wave. The curve itself leads around the lip's edge there.
+  vec3 top=sweptPoint(w,mix(s,min(s,sweptPlace(0.)),old*(1.-under))), wall=sweptPoint(w,max(s,outlineTip()+.28));
+  passed=on*old*under;
+  return mix(p,mix(top,wall,old*under),on);
 }`;
 
 // Pictures of the wave for gpu/surf.js and gpu/lip.js, the throw line, and the foam memory of the bay.
@@ -7617,7 +7620,11 @@ function makeRider(T,scene,sea,camera,volume) {
       void main(){
         vec4 unused;
         vec3 dir=vec3(sin(position.z),0.,cos(position.z));
-        found.xyz=surfaceAt(vec3(position.x,0.,position.y)+(slot.y<.5 ? .75 : slot.y<1.5 ? -.75 : 0.)*dir,unused);
+        vec3 rest=vec3(position.x,0.,position.y), aside=(slot.y<.5 ? .75 : slot.y<1.5 ? -.75 : 0.)*dir, middle=surfaceAt(rest,unused);
+        float mine=passed;
+        found.xyz=surfaceAt(rest+aside,unused);
+        // A board passes a lip as one body: an end that would lie on the lip's other side stays level with the middle.
+        if(slot.y<1.5) found.xyz=mix(found.xyz,middle+aside,abs(passed-mine));
         found.y=overBed(found.xyz);
         found.w=slot.y>1.5 && slot.y<2.5 ? (halfWidth>0. ? contour(position.x) : 0.) : turned;
         if(slot.y>2.5) found.xyz=position;
