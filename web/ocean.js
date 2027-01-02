@@ -1240,8 +1240,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float ridge=beach*smoothstep(.35,.95,a)*(1.-smoothstep(12.,28.,abs(db)));
   sheet=max(max(sheet,inside),ridge)*smoothstep(.1,.82,peak);
   vec2 lies=vec2(x,-d-bow);
-  lifted=textureLod(seaHeight,vec3(lies/seaPatch.x,0.),max(0.,log2(stepLength*seaCells/seaPatch.x*1.6))).x/(1.+sheet*radius*radius*1.6)
-        +textureLod(seaHeight,vec3(lies/seaPatch.y,1.),max(0.,log2(stepLength*seaCells/seaPatch.y*1.6))).x/(1.+sheet*radius*radius*7.);
+  lifted=textureLod(seaHeight,vec3(lies/seaPatch.x,0.),max(0.,log2(stepLength*seaCells/seaPatch.x*1.6))).w/(1.+sheet*radius*radius*1.6)
+        +textureLod(seaHeight,vec3(lies/seaPatch.y,1.),max(0.,log2(stepLength*seaCells/seaPatch.y*1.6))).w/(1.+sheet*radius*radius*7.);
   y+=lifted;
   float crossSea = 1.-smoothstep(22.,95.,abs(x)+abs(d-29.));
   y += a*crossSea*(1.-p2)*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
@@ -9082,7 +9082,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     mirroredTime=time;
     uniforms.shoreMatrix.value.copy(vp);
     const height=(volume ? 1080 : 560)/Math.max(1,camera.aspect);
-    targetView.setSize(Math.max(1,Math.round(height*camera.aspect)),Math.max(1,Math.round(height)));
+    targetView.setSize(...[height*camera.aspect,height].map(n=>16*Math.max(1,Math.round(n/16))));
     if (!same) {
       mirroredSun=uniforms.directSun.value;
       renderer.setRenderTarget(targetView);
@@ -9770,8 +9770,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         paddle(lineup);
         simplified(true);
         renderer.scope('waves');
-        windSea.update();
         surf.update(beach.spot.id);
+        windSea.update();
         stand(renderer);
         renderer.scope('shadows');
         followGround(focus,floor);

@@ -595,7 +595,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     fill(dt);
     renderer.send(sea,block);
     const waves=renderer.picture(maps.waves.texture), lip=renderer.picture(maps.lip.texture);
-    const cuts=throwing && sheet.cut(dt), pass=renderer.recording().beginComputePass();
+    const cuts=throwing && sheet.cut(dt), pass=renderer.computing();
     if (throwing) {
       sheet.advance(pass,cuts,shown);
       const nodes=sheet.nodes();
@@ -606,7 +606,6 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
       }
     }
     run(pass,drift,once('d'+turn+waves.id,()=>group(drifting,sea,views[turn],landed,waves.view,views[1-turn],soft)),...overField);
-    pass.end();
     turn=1-turn;
   }
   // At an opening, after a jump or at another beach: the field as the waves of the last minutes left it, then its
@@ -623,9 +622,8 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     renderer.send(bend,bow);
     fill(0);
     renderer.send(sea,block);
-    const remembered=renderer.picture(maps.memory.texture()), pass=renderer.recording().beginComputePass();
+    const remembered=renderer.picture(maps.memory.texture()), pass=renderer.computing();
     run(pass,seed,once('s'+turn+remembered.id,()=>group(seeding,sea,remembered.view,soft,views[turn],bend)),...overField);
-    pass.end();
     // Sent off in parts, so that the graphics card begins while the rest is still being recorded.
     renderer.flush();
     for (let t=WARM;t>1.4;t-=coarse) { uniforms.clock.value=now-t; advance(coarse,false); }
