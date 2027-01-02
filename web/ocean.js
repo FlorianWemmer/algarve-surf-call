@@ -2215,6 +2215,7 @@ varying vec3 spilled;
 // In the breaking wave: share of the sky it hides, share of the mirror it fills, metres of water under this place, metres along
 // the curve to the lip's edge (below 0: on the underside).
 varying vec4 tube;
+varying float showing;
 // Phase the shelf adds beyond 65 m. Must follow the same path as unfolded().
 float shelfPhase(float x,float d,float bow){
   if(d<=65.) return 0.;
@@ -2356,7 +2357,7 @@ void main() {
   vec3 upright=cross(dz,dx);
   float steepness=dot(upright,upright);
   swellNormal = steepness>1.e-16 ? upright*inversesqrt(steepness) : vec3(0.,1.,0.);
-  tube=vec4(0.,0.,9.,99.);
+  tube=vec4(0.,0.,9.,99.); showing=texelFetch(outlineNet,ivec2(63,0),0).b;
   if(own){
     vec4 shadow=lightAcross(row,weightAcross);
     vec3 mirrored=reflect(normalize(world-cameraPosition),swellNormal);
@@ -3950,6 +3951,7 @@ varying vec3 rest, swellNormal, follows;
 // tube: x share of the sky that lip and wall hide, y share of the mirror they fill, z metres of water under this place, w metres to the lip's
 // edge along the curve, below 0 on its underside.
 varying vec4 tube;
+varying float showing;
 #else
 varying vec3 jetNormal;
 const vec4 tube=vec4(0.,0.,9.,99.);
@@ -4265,7 +4267,7 @@ void main(){
 #endif
   float shade=0.;
   if (directSun>0.) {
-    shade=max(landShadow(world,vec3(0.,1.,0.)),shadowAt(riderDepth,riderVP,world,.025/2600.));
+    shade=showing>4.5 ? 0. : max(landShadow(world,vec3(0.,1.,0.)),shadowAt(riderDepth,riderVP,world,.025/2600.));
   }
   float skyLeg=mix(1.204,inversesqrt(.4375+.5625*sunDir.y*sunDir.y),directSun);
 #ifdef JET
@@ -4882,6 +4884,8 @@ void main(){
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
 #ifndef JET
+  { int show=int(showing+.5);
+    if(show>0 && show<5) gl_FragColor=vec4(show==1 ? vec3(shade) : show==2 ? (follows.x<-1.4 && follows.x>-7.9 ? vec3(1.,follows.y,0.) : vec3(.3)) : show==3 ? vec3(tube.x) : vec3(.5+.8*swellNormal.z),1.); }
   // At the horizon the middle of a pixel can lie past the edge of the sea. Its place comes out far too distant or behind the camera.
   float inFront=dot(cameraPosition-world,vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
   if(inFront<0. || inFront>5.e4) gl_FragColor=vec4(farLight(inFront<0. ? v : -v)*sceneTint[0],1.);
