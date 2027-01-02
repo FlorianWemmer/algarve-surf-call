@@ -1,0 +1,49 @@
+{
+ "note": "The same: Beliche 110",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 600,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t21"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t21",
+   "keep": true
+  },
+  {
+   "name": "beliche-t0",
+   "route": "beliche?film=1&log=1&ride=1&trial=0",
+   "clock": "2026-12-31T11:00",
+   "film": {
+    "frames": 111,
+    "step": 100
+   },
+   "out": "beliche/t0.png"
+  },
+  {
+   "name": "beliche-t140",
+   "route": "beliche?film=1&log=1&ride=1&trial=140",
+   "clock": "2026-12-31T11:00",
+   "film": {
+    "frames": 111,
+    "step": 100
+   },
+   "out": "beliche/t140.png"
+  },
+  {
+   "name": "beliche-t141",
+   "route": "beliche?film=1&log=1&ride=1&trial=141",
+   "clock": "2026-12-31T11:00",
+   "film": {
+    "frames": 111,
+    "step": 100
+   },
+   "out": "beliche/t141.png"
+  }
+ ]
+}
