@@ -1,19 +1,17 @@
 # Render farm
 
-Written 2027-01-02 13:39 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:40 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:39 | 212 GB | 34 %, 31 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:40 | 210 GB | 48 %, 33 % | working |
 
-## Running (5)
+## Running (3)
 
-- **c2-check** 1 of 1, checks, since 13:37, mac-metal-ae13
-- **0102-smooth-base** 35 of 41, pictures, since 13:37, mac-metal-ae13
-- **000-0102-strip-film2** 4 of 4, shaders, since 13:38, mac-metal-ae13
-- **0102-striplip-4** 0 of 8, pictures, since 13:39, mac-metal-ae13
-- **0102-wedge-one-now-fp** 0 of 17, claim, since 13:39, mac-metal-ae13
+- **000-0102-strip-film2** 4 of 4, commit, since 13:38, mac-metal-ae13
+- **0102-striplip-4** 8 of 8, pictures, since 13:39, mac-metal-ae13
+- **0102-wedge-one-now-fp** 1 of 17, pictures, since 13:39, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -71,11 +69,15 @@ Nothing.
 - 0102-sealight-water-judge: 0 of 3 parts
 - 0102-veil-film3: 0 of 15 parts
 - 0102-shade-e3: 0 of 8 parts
+- 0102-smooth-base: 0 of 4 parts
+- c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-smooth-base | 01-02 13:39 | 2 min | 41/41 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | not yet |
+| c2-check | 01-02 13:39 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout2 ok | not yet |
 | 0102-shade-e3 | 01-02 13:39 | 96 s | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s | not yet |
 | 0102-veil-film3 | 01-02 13:38 | 78 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | not yet |
 | 0102-sealight-water-judge | 01-02 13:37 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 19.1 s; check: gpu/0102-sealight-water ok | not yet |
@@ -84,5 +86,3 @@ Nothing.
 | 000-0102-strip-film1 | 01-02 13:37 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 14.2 s | yes |
 | 0102-shade-e2 | 01-02 13:37 | 7 s | run.js rc=2, no results.json: run.js: unknown build: mine: | not yet |
 | 0102-striplip-3 | 01-02 13:37 | 84 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s | not yet |
-| 0102-crater-close | 01-02 13:37 | 4 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 14.0 s | not yet |
-| 0102-wedge-sand2 | 01-02 13:36 | 25 s | 1/1 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s | not yet |
