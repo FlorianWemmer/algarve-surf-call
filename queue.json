@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T00:21:10Z",
+ "updated": "2027-01-02T00:21:44Z",
  "disk_free_gb": 129,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:21:10Z",
+   "beat": "2027-01-02T00:21:44Z",
    "free_gb": 129,
-   "gpu_now": 64,
+   "gpu_now": 59,
    "gpu_10min": 74,
    "hold": null
   }
@@ -115,6 +115,17 @@
    "total": 61,
    "pictures": 60,
    "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0026-aerial-ship",
+   "kind": "pictures",
+   "total": 87,
+   "pictures": 84,
+   "large": true,
    "exclusive": false,
    "needs": [
     "metal"

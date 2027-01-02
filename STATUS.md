@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:21 | 129 GB | 64 %, 74 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:21 | 129 GB | 59 %, 74 % | working |
 
 ## Running (6)
 
@@ -16,21 +16,22 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-1-0018-early-g** 78 of 78 LARGE, pictures, since 00:17, mac-metal-ae13
 - **000-0-1-0020-lip-hang-early** 0 of 14, pictures, since 00:20, mac-metal-ae13
 
-## Waiting (13), in order
+## Waiting (14), in order
 
 1. 000-0-1-0022-foamlook-t37diag: 5 pictures
 2. 000-0-1-0025-field-rhythm: 78 pictures LARGE
 3. 000-0-1-0025-lip-state: 3 pictures
 4. 000-0010-rise-main-gate: 60 pictures
-5. 000-2237-cinema-film-m2235: 21 pictures
-6. 000-2310-barrel-ref-fine: other
-7. 000-2325-aerial-v2-film: 12 pictures
-8. 000-2327-lcol-shoulder: 54 pictures
-9. 000-2331-aerial-refs: 16 pictures
-10. 000-2335-peel-sections-gate: 64 pictures LARGE
-11. 000-2338-aerial-v2-gate: 90 pictures LARGE
-12. 000-2345-rise-f2: 18 pictures
-13. 007dn-holes-proof: 42 pictures
+5. 000-0026-aerial-ship: 84 pictures LARGE
+6. 000-2237-cinema-film-m2235: 21 pictures
+7. 000-2310-barrel-ref-fine: other
+8. 000-2325-aerial-v2-film: 12 pictures
+9. 000-2327-lcol-shoulder: 54 pictures
+10. 000-2331-aerial-refs: 16 pictures
+11. 000-2335-peel-sections-gate: 64 pictures LARGE
+12. 000-2338-aerial-v2-gate: 90 pictures LARGE
+13. 000-2345-rise-f2: 18 pictures
+14. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
