@@ -1,0 +1,79 @@
+{
+ "note": "White at the foot inside the tube, against the same without it",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "50cfc79d7788840bca6e37eae43b4522a019845d",
+   "keep": true,
+   "name": "translate-inner"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "rim-zavial-side",
+   "build": "f312ac75b2a5bd3f175153a0a690fbb77f86fd13",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.5,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 60,
+    "keep": true
+   },
+   "out": "rim/zavial-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "inner-zavial-side",
+   "build": "50cfc79d7788840bca6e37eae43b4522a019845d",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.5,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 60,
+    "keep": true
+   },
+   "out": "inner/zavial-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "rim-tonel-side",
+   "build": "f312ac75b2a5bd3f175153a0a690fbb77f86fd13",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "out": "rim/tonel-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "inner-tonel-side",
+   "build": "50cfc79d7788840bca6e37eae43b4522a019845d",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "out": "inner/tonel-side.png"
+  }
+ ]
+}

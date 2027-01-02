@@ -1,0 +1,197 @@
+{
+ "note": "Strip: inner contact without jumps, tube views",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "to",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-one-strip-meets-meas",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.72,
+   "film": {
+    "frames": 7,
+    "step": 60,
+    "keep": true
+   },
+   "name": "z-old",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/z-old.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.72,
+   "film": {
+    "frames": 7,
+    "step": 60,
+    "keep": true
+   },
+   "name": "z-new",
+   "build": "origin/gpu/0102-one-strip-meets-meas",
+   "out": "film/z-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "film": {
+    "frames": 8,
+    "step": 120,
+    "keep": true
+   },
+   "name": "z2-old",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/z2-old.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "film": {
+    "frames": 8,
+    "step": 120,
+    "keep": true
+   },
+   "name": "z2-new",
+   "build": "origin/gpu/0102-one-strip-meets-meas",
+   "out": "film/z2-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "tonel?h=16&life=1&eye=tube",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "film": {
+    "frames": 8,
+    "step": 120,
+    "keep": true
+   },
+   "name": "t-old",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/t-old.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "tonel?h=16&life=1&eye=tube",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "film": {
+    "frames": 8,
+    "step": 120,
+    "keep": true
+   },
+   "name": "t-new",
+   "build": "origin/gpu/0102-one-strip-meets-meas",
+   "out": "film/t-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "arrifana?h=11&life=1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "film": {
+    "frames": 8,
+    "step": 120,
+    "keep": true
+   },
+   "name": "ar-old",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/ar-old.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "arrifana?h=11&life=1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "film": {
+    "frames": 8,
+    "step": 120,
+    "keep": true
+   },
+   "name": "ar-new",
+   "build": "origin/gpu/0102-one-strip-meets-meas",
+   "out": "film/ar-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "amado?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "name": "am-old",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/am-old.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "amado?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "film": {
+    "frames": 8,
+    "step": 100,
+    "keep": true
+   },
+   "name": "am-new",
+   "build": "origin/gpu/0102-one-strip-meets-meas",
+   "out": "film/am-new.png"
+  }
+ ]
+}
