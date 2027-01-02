@@ -1,0 +1,128 @@
+{
+ "note": "Strip: what switches at the lens on Tonel's crest, second half",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "ts",
+   "build": "origin/gpu/0102-one-strip-show",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=0",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s0",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s0.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=2",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s2",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=3",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s3",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s3.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=4",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s4",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s4.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=9",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s9",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s9.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=10",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s10",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s10.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=11",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s11",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s11.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=12",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s12",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s12.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=13",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s13",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s13.png"
+  }
+ ]
+}
