@@ -1,24 +1,24 @@
 # Render farm
 
-Written 2027-01-02 22:10 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 22:11 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:10 | 153 GB | 16 %, 55 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:11 | 154 GB | 74 %, 55 % | working |
 
-## Running (4)
+## Running (5)
 
-- **0102-veil-limit3** 37 of 40, pictures, since 22:00, mac-metal-ae13
-- **0102-camera-film2** 25 of 25, pictures, since 22:07, mac-metal-ae13
-- **0102-strip-144** 6 of 10, pictures, since 22:09, mac-metal-ae13
-- **0102-smooth-fold10** 0 of 6, pictures, since 22:10, mac-metal-ae13
+- **0102-veil-limit3** 40 of 40, pictures, since 22:00, mac-metal-ae13
+- **0102-camera-film2** 25 of 25, shaders, since 22:07, mac-metal-ae13
+- **0102-strip-144** 10 of 10, pictures, since 22:09, mac-metal-ae13
+- **0102-smooth-fold10** 5 of 6, pictures, since 22:10, mac-metal-ae13
+- **0102-body-cut3** 0 of 18, prepare, since 22:11, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (2), in order
 
-1. 0102-body-cut3: 18 pictures
-2. 0102-body-falls2: 42 pictures
-3. 0102-camera-clash2: 56 pictures
+1. 0102-body-falls2: 42 pictures
+2. 0102-camera-clash2: 56 pictures
 
 ## Pictures going up
 
