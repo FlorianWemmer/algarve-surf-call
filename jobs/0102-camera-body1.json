@@ -1,0 +1,68 @@
+{
+ "note": "The commit itself on next6: board as one body, and its translation",
+ "jobs": [
+  {
+   "name": "e-castelejo-11-4334-d",
+   "build": "origin/gpu/0102-camera-body-b",
+   "route": "castelejo?h=11&life=1&eye=front&fix=364,2,1,4332.5,1.85",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 50,
+    "keep": true
+   },
+   "out": "d/e-castelejo-11-4334.png"
+  },
+  {
+   "name": "e-zavial-point-15-1514-d",
+   "build": "origin/gpu/0102-camera-body-b",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=100,-2,1,1513.5,1.13",
+   "clock": "2026-12-31T15:00",
+   "at": 0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 40,
+    "step": 50,
+    "keep": true
+   },
+   "out": "d/e-zavial-point-15-1514.png"
+  },
+  {
+   "name": "film-roll-d",
+   "build": "origin/gpu/0102-camera-body-b",
+   "route": "arrifana?h=11&life=1&eye=side&age=1",
+   "clock": "2026-12-31T11:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "out": "d/film-roll.png",
+   "film": {
+    "frames": 40,
+    "step": 33,
+    "keep": true
+   }
+  },
+  {
+   "name": "page",
+   "build": "origin/gpu/0102-camera-body",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "out": "d/page.png"
+  }
+ ]
+}
