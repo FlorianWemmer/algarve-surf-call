@@ -1,0 +1,9 @@
+{
+ "type": "gate",
+ "note": "Page check fails twice on d5a801db (the start page: not within 30 s). Control: main 4372fcab, and e25751f6, which passed at 15:40.",
+ "build": [
+  "4372fcabbfd3280313ebb3ec8b561e32b02a788d",
+  "e25751f68eccf99c3c3ab200361dea6be5d3db38",
+  "d5a801db591e2abd80e6b021105bbea2fa475491"
+ ]
+}
