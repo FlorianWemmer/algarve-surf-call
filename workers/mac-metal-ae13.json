@@ -2,44 +2,26 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T13:04:28Z",
- "free_gb": 168,
- "gpu_now": 0,
- "gpu_10min": 39,
+ "beat": "2027-01-02T13:05:01Z",
+ "free_gb": 173,
+ "gpu_now": 24,
+ "gpu_10min": 37,
  "hold": null,
  "running": [
   {
-   "id": "0102-foam-through-check",
-   "since": "2027-01-02T13:00:38Z",
-   "stage": "checks",
+   "id": "0102-foam-through-trace",
+   "since": "2027-01-02T13:04:49Z",
+   "stage": "pictures",
    "done": 1,
-   "total": 1,
+   "total": 25,
    "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-foam-through-film",
-   "since": "2027-01-02T13:01:45Z",
-   "stage": "commit",
-   "done": 9,
-   "total": 9,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-foam-through-gate",
-   "since": "2027-01-02T13:02:04Z",
-   "stage": "commit",
-   "done": 73,
-   "total": 73,
-   "large": true,
-   "exclusive": false
+   "exclusive": true
   }
  ],
  "uploading": [
   {
    "id": "0102-camera-wave3",
-   "up": 17,
+   "up": 25,
    "parts": 29
   },
   {
@@ -166,6 +148,21 @@
    "id": "0102-foam-lumps1",
    "up": 0,
    "parts": 10
+  },
+  {
+   "id": "0102-foam-through-film",
+   "up": 0,
+   "parts": 67
+  },
+  {
+   "id": "0102-foam-through-gate",
+   "up": 0,
+   "parts": 7
+  },
+  {
+   "id": "0102-foam-through-check",
+   "up": 0,
+   "parts": 1
   }
  ],
  "upload_trouble": null
