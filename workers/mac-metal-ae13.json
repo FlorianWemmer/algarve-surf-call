@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T12:52:21Z",
- "free_gb": 174,
- "gpu_now": 0,
+ "beat": "2027-01-02T12:52:57Z",
+ "free_gb": 173,
+ "gpu_now": 50,
  "gpu_10min": 41,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "0102-farm-crater5",
    "since": "2027-01-02T12:50:00Z",
    "stage": "pictures",
-   "done": 19,
+   "done": 20,
    "total": 20,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-foam-through2",
    "since": "2027-01-02T12:50:00Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 26,
    "total": 31,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-lip-slabclose",
    "since": "2027-01-02T12:50:00Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-closeout-above5",
-   "up": 8,
+   "up": 16,
    "parts": 39
   },
   {
