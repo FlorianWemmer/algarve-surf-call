@@ -1,0 +1,103 @@
+{
+ "note": "Crater: who stands where at Arrifana from the side, before and with the new throw times",
+ "jobs": [
+  {
+   "build": "d81339f2147efe66830dbcc2c0f2ee3fdca548ba",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "light-6",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 0.6,
+   "out": "people/light-6.png"
+  },
+  {
+   "build": "d81339f2147efe66830dbcc2c0f2ee3fdca548ba",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "light-10",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 1.0,
+   "out": "people/light-10.png"
+  },
+  {
+   "build": "d81339f2147efe66830dbcc2c0f2ee3fdca548ba",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "light-14",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 1.4,
+   "out": "people/light-14.png"
+  },
+  {
+   "build": "d81339f2147efe66830dbcc2c0f2ee3fdca548ba",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "light-10bare",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 1.0,
+   "out": "people/light-10bare.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "wait-6",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 0.6,
+   "out": "people/wait-6.png"
+  },
+  {
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "wait-10",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 1.0,
+   "out": "people/wait-10.png"
+  },
+  {
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "wait-14",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 1.4,
+   "out": "people/wait-14.png"
+  },
+  {
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "wait-10bare",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 1.0,
+   "out": "people/wait-10bare.png",
+   "hide": "riders,people"
+  }
+ ]
+}
