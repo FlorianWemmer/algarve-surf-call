@@ -1,0 +1,6451 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T21:39:53.159Z",
+ "finished": "2027-01-02T21:45:33.354Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "4c194f68e8301cf9fa8c49e871c71de679d3f06f": {
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "names": [
+    "origin/gpu/0102-one-strip-gapb"
+   ],
+   "dir": "research/lab/render/cache/wt/4c194f68e830",
+   "base": "http://127.0.0.1:52249",
+   "build_s": null,
+   "warm": "warm"
+  },
+  "6996884b7ff4614e9892bdb4e22cd0c8641313ab": {
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "names": [
+    "origin/gpu/0102-one-strip-gapa"
+   ],
+   "dir": "research/lab/render/cache/wt/6996884b7ff4",
+   "base": "http://127.0.0.1:52250",
+   "build_s": null,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "tb",
+   "type": "translate",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "out": "tb.json",
+   "ok": true,
+   "seconds": 63.7,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "tb.json"
+   ],
+   "sha256": "ed66522803b24e6bc52fcf1ed368ab351825a4d126688c703da0ebd4aaee8b8c",
+   "committed_sha256": "1929221ffaa8bd0858448e494d79e81b73adb7e395edaeb3a744c874a63df38a",
+   "same_as_commit": false,
+   "source": "4f0ecf9ad8facf2f",
+   "committed_source": "4b56f93ffa8d0c80",
+   "programs": 61,
+   "added": 41,
+   "removed": 39,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 66",
+    "61 programs, 1120 parts, 1002 KB"
+   ],
+   "wall_s": 64.1,
+   "waited_s": 0.8
+  },
+  {
+   "i": 1,
+   "name": "ta",
+   "type": "translate",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "out": "ta.json",
+   "ok": true,
+   "seconds": 32.8,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "ta.json"
+   ],
+   "sha256": "3fb6114d71b3b4bed7e641d13794bea041c6e2918479a1e83bd3944446e22f7d",
+   "committed_sha256": "1929221ffaa8bd0858448e494d79e81b73adb7e395edaeb3a744c874a63df38a",
+   "same_as_commit": false,
+   "source": "1b70d859bcbca455",
+   "committed_source": "4b56f93ffa8d0c80",
+   "programs": 61,
+   "added": 41,
+   "removed": 39,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 66",
+    "61 programs, 1121 parts, 1002 KB"
+   ],
+   "wall_s": 33.2,
+   "waited_s": 0.8
+  },
+  {
+   "i": 2,
+   "name": "arrifana-phone-b",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "route": "arrifana?h=11&life=1",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arrifana-phone-b.png",
+   "ok": true,
+   "seconds": 15.8,
+   "exit": 0,
+   "files": [
+    "film/arrifana-phone-b.raw.webp",
+    "film/arrifana-phone-b.film/000.webp",
+    "film/arrifana-phone-b.film/001.webp",
+    "film/arrifana-phone-b.film/002.webp",
+    "film/arrifana-phone-b.film/003.webp",
+    "film/arrifana-phone-b.film/004.webp",
+    "film/arrifana-phone-b.film/005.webp",
+    "film/arrifana-phone-b.film/006.webp",
+    "film/arrifana-phone-b.film/007.webp",
+    "film/arrifana-phone-b.film/008.webp",
+    "film/arrifana-phone-b.film/009.webp",
+    "film/arrifana-phone-b.film/010.webp",
+    "film/arrifana-phone-b.film/011.webp",
+    "film/arrifana-phone-b.film/012.webp",
+    "film/arrifana-phone-b.film/013.webp",
+    "film/arrifana-phone-b.film/014.webp",
+    "film/arrifana-phone-b.film/015.webp",
+    "film/arrifana-phone-b.film/016.webp",
+    "film/arrifana-phone-b.film/017.webp",
+    "film/arrifana-phone-b.film/018.webp",
+    "film/arrifana-phone-b.film/019.webp",
+    "film/arrifana-phone-b.film/020.webp",
+    "film/arrifana-phone-b.film/021.webp",
+    "film/arrifana-phone-b.film/022.webp",
+    "film/arrifana-phone-b.film/023.webp",
+    "film/arrifana-phone-b.film/024.webp",
+    "film/arrifana-phone-b.film/025.webp",
+    "film/arrifana-phone-b.film/026.webp",
+    "film/arrifana-phone-b.film/027.webp",
+    "film/arrifana-phone-b.film/028.webp",
+    "film/arrifana-phone-b.film/029.webp",
+    "film/arrifana-phone-b.film/030.webp",
+    "film/arrifana-phone-b.film/031.webp",
+    "film/arrifana-phone-b.film/032.webp",
+    "film/arrifana-phone-b.film/033.webp",
+    "film/arrifana-phone-b.film/034.webp",
+    "film/arrifana-phone-b.film/035.webp",
+    "film/arrifana-phone-b.film/036.webp",
+    "film/arrifana-phone-b.film/037.webp",
+    "film/arrifana-phone-b.film/038.webp",
+    "film/arrifana-phone-b.film/039.webp",
+    "film/arrifana-phone-b.film/040.webp",
+    "film/arrifana-phone-b.film/041.webp",
+    "film/arrifana-phone-b.film/042.webp",
+    "film/arrifana-phone-b.film/043.webp",
+    "film/arrifana-phone-b.film/044.webp",
+    "film/arrifana-phone-b.film/045.webp",
+    "film/arrifana-phone-b.film/046.webp",
+    "film/arrifana-phone-b.film/047.webp",
+    "film/arrifana-phone-b.film/048.webp",
+    "film/arrifana-phone-b.film/049.webp",
+    "film/arrifana-phone-b.film/050.webp",
+    "film/arrifana-phone-b.film/051.webp",
+    "film/arrifana-phone-b.film/052.webp",
+    "film/arrifana-phone-b.film/053.webp",
+    "film/arrifana-phone-b.film/054.webp",
+    "film/arrifana-phone-b.film/055.webp",
+    "film/arrifana-phone-b.film/056.webp",
+    "film/arrifana-phone-b.film/057.webp",
+    "film/arrifana-phone-b.film/058.webp",
+    "film/arrifana-phone-b.film/059.webp",
+    "film/arrifana-phone-b.film/060.webp",
+    "film/arrifana-phone-b.film/061.webp",
+    "film/arrifana-phone-b.film/062.webp",
+    "film/arrifana-phone-b.film/063.webp",
+    "film/arrifana-phone-b.film/064.webp",
+    "film/arrifana-phone-b.film/065.webp",
+    "film/arrifana-phone-b.film/066.webp",
+    "film/arrifana-phone-b.film/067.webp",
+    "film/arrifana-phone-b.film/068.webp",
+    "film/arrifana-phone-b.film/069.webp",
+    "film/arrifana-phone-b.film/070.webp",
+    "film/arrifana-phone-b.film/071.webp",
+    "film/arrifana-phone-b.film/072.webp",
+    "film/arrifana-phone-b.film/073.webp",
+    "film/arrifana-phone-b.film/074.webp",
+    "film/arrifana-phone-b.film/075.webp",
+    "film/arrifana-phone-b.film/076.webp",
+    "film/arrifana-phone-b.film/077.webp",
+    "film/arrifana-phone-b.film/078.webp",
+    "film/arrifana-phone-b.film/079.webp",
+    "film/arrifana-phone-b.film/080.webp",
+    "film/arrifana-phone-b.film/081.webp",
+    "film/arrifana-phone-b.film/082.webp",
+    "film/arrifana-phone-b.film/083.webp",
+    "film/arrifana-phone-b.film/084.webp",
+    "film/arrifana-phone-b.film/085.webp",
+    "film/arrifana-phone-b.film/086.webp",
+    "film/arrifana-phone-b.film/087.webp",
+    "film/arrifana-phone-b.film/088.webp",
+    "film/arrifana-phone-b.film/089.webp",
+    "film/arrifana-phone-b.film/090.webp",
+    "film/arrifana-phone-b.film/091.webp",
+    "film/arrifana-phone-b.film/092.webp",
+    "film/arrifana-phone-b.film/093.webp",
+    "film/arrifana-phone-b.film/094.webp",
+    "film/arrifana-phone-b.film/095.webp",
+    "film/arrifana-phone-b.film/096.webp",
+    "film/arrifana-phone-b.film/097.webp",
+    "film/arrifana-phone-b.film/098.webp",
+    "film/arrifana-phone-b.film/099.webp",
+    "film/arrifana-phone-b.film/100.webp",
+    "film/arrifana-phone-b.film/no-surf.webp",
+    "film/arrifana-phone-b.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 2,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/arrifana-phone-b.png",
+    "route": "arrifana?h=11&life=1",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 12.8,
+    "frame_ms": 56.51,
+    "total_s": 12.8,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 4.659179580740889,
+     "n": 93,
+     "top": 1.2180966138839722,
+     "x0": 0,
+     "way": 1,
+     "throwing": true,
+     "t0": 1133.2999999999902,
+     "H": 1.659179580740889,
+     "P": 0.721703447850571,
+     "at": -3.3000000000097316,
+     "late": [
+      8.599999999992178,
+      7.499999999993179
+     ],
+     "first": [
+      [
+       -32,
+       6.9
+      ],
+      [
+       -30,
+       6.5
+      ],
+      [
+       -28,
+       6
+      ],
+      [
+       -26,
+       5.5
+      ],
+      [
+       -24,
+       5
+      ],
+      [
+       -22,
+       4.5
+      ],
+      [
+       -20,
+       4.1
+      ],
+      [
+       -18,
+       3.6
+      ],
+      [
+       -16,
+       3.1
+      ],
+      [
+       -14,
+       2.7
+      ],
+      [
+       -12,
+       2.3
+      ],
+      [
+       -10,
+       1.9
+      ],
+      [
+       -8,
+       1.5
+      ],
+      [
+       -6,
+       1
+      ],
+      [
+       -4,
+       0.6
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.3
+      ],
+      [
+       4,
+       0.7
+      ],
+      [
+       6,
+       1.2
+      ],
+      [
+       8,
+       1.7
+      ],
+      [
+       10,
+       2.1
+      ],
+      [
+       12,
+       2.6
+      ],
+      [
+       14,
+       3.1
+      ],
+      [
+       16,
+       3.6
+      ],
+      [
+       18,
+       4.2
+      ],
+      [
+       20,
+       4.7
+      ],
+      [
+       22,
+       5.2
+      ],
+      [
+       24,
+       5.7
+      ],
+      [
+       26,
+       6.3
+      ],
+      [
+       28,
+       6.9
+      ]
+     ],
+     "z0": -42.11249364658513,
+     "face": 1.32,
+     "period": 12.2,
+     "sun": [
+      -0.8975345888860303,
+      0.42735786338719245,
+      0.10861361956181377
+     ],
+     "wind": 0.5428571428571428
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@2s: GRID sea 232 wave 232",
+     "warning@2s: NEAR 0.16 r 64.31035504121986 eye 0.00 0.00 0.00",
+     "warning@2s: COLS [-1,[[50,1.398,-43.986,0,-5.978,1.469,0.649,-0.071,1.005,-5.978,1.573,0],[52,1.376,-44.157,0,-6,1.447,0.622,-0.071,1.009,-6,1.543,0.022],[54,1.353,-44.389,0,-6,1.425,0.533,-0.072,1.016,-6,1.515,0",
+     "warning@3s: COLS [-0.8,[[46,1.45,-43.023,0,-5.043,1.539,0.679,-0.088,1,-5.043,1.624,0.024],[48,1.44,-43.073,0,-5.415,1.533,0.663,-0.094,1.001,-5.415,1.602,0.127],[50,1.421,-43.179,0,-5.743,1.515,0.648,-0.094,1.00",
+     "warning@3s: COLS [-0.6,[[42,1.463,-42.205,0,-4.091,1.555,0.707,-0.092,1,-4.091,1.637,0.019],[44,1.475,-42.201,0,-4.421,1.579,0.695,-0.104,1,-4.421,1.637,0.163],[46,1.473,-42.214,0,-4.811,1.585,0.679,-0.112,1,-4.8"
+    ],
+    "shared": 1
+   },
+   "wall_s": 15.9,
+   "waited_s": 132.3
+  },
+  {
+   "i": 3,
+   "name": "arrifana-desk-b",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "route": "arrifana?h=11&life=1",
+   "size": "1440x900",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arrifana-desk-b.png",
+   "ok": true,
+   "seconds": 17.3,
+   "exit": 0,
+   "files": [
+    "film/arrifana-desk-b.raw.webp",
+    "film/arrifana-desk-b.film/000.webp",
+    "film/arrifana-desk-b.film/001.webp",
+    "film/arrifana-desk-b.film/002.webp",
+    "film/arrifana-desk-b.film/003.webp",
+    "film/arrifana-desk-b.film/004.webp",
+    "film/arrifana-desk-b.film/005.webp",
+    "film/arrifana-desk-b.film/006.webp",
+    "film/arrifana-desk-b.film/007.webp",
+    "film/arrifana-desk-b.film/008.webp",
+    "film/arrifana-desk-b.film/009.webp",
+    "film/arrifana-desk-b.film/010.webp",
+    "film/arrifana-desk-b.film/011.webp",
+    "film/arrifana-desk-b.film/012.webp",
+    "film/arrifana-desk-b.film/013.webp",
+    "film/arrifana-desk-b.film/014.webp",
+    "film/arrifana-desk-b.film/015.webp",
+    "film/arrifana-desk-b.film/016.webp",
+    "film/arrifana-desk-b.film/017.webp",
+    "film/arrifana-desk-b.film/018.webp",
+    "film/arrifana-desk-b.film/019.webp",
+    "film/arrifana-desk-b.film/020.webp",
+    "film/arrifana-desk-b.film/021.webp",
+    "film/arrifana-desk-b.film/022.webp",
+    "film/arrifana-desk-b.film/023.webp",
+    "film/arrifana-desk-b.film/024.webp",
+    "film/arrifana-desk-b.film/025.webp",
+    "film/arrifana-desk-b.film/026.webp",
+    "film/arrifana-desk-b.film/027.webp",
+    "film/arrifana-desk-b.film/028.webp",
+    "film/arrifana-desk-b.film/029.webp",
+    "film/arrifana-desk-b.film/030.webp",
+    "film/arrifana-desk-b.film/031.webp",
+    "film/arrifana-desk-b.film/032.webp",
+    "film/arrifana-desk-b.film/033.webp",
+    "film/arrifana-desk-b.film/034.webp",
+    "film/arrifana-desk-b.film/035.webp",
+    "film/arrifana-desk-b.film/036.webp",
+    "film/arrifana-desk-b.film/037.webp",
+    "film/arrifana-desk-b.film/038.webp",
+    "film/arrifana-desk-b.film/039.webp",
+    "film/arrifana-desk-b.film/040.webp",
+    "film/arrifana-desk-b.film/041.webp",
+    "film/arrifana-desk-b.film/042.webp",
+    "film/arrifana-desk-b.film/043.webp",
+    "film/arrifana-desk-b.film/044.webp",
+    "film/arrifana-desk-b.film/045.webp",
+    "film/arrifana-desk-b.film/046.webp",
+    "film/arrifana-desk-b.film/047.webp",
+    "film/arrifana-desk-b.film/048.webp",
+    "film/arrifana-desk-b.film/049.webp",
+    "film/arrifana-desk-b.film/050.webp",
+    "film/arrifana-desk-b.film/051.webp",
+    "film/arrifana-desk-b.film/052.webp",
+    "film/arrifana-desk-b.film/053.webp",
+    "film/arrifana-desk-b.film/054.webp",
+    "film/arrifana-desk-b.film/055.webp",
+    "film/arrifana-desk-b.film/056.webp",
+    "film/arrifana-desk-b.film/057.webp",
+    "film/arrifana-desk-b.film/058.webp",
+    "film/arrifana-desk-b.film/059.webp",
+    "film/arrifana-desk-b.film/060.webp",
+    "film/arrifana-desk-b.film/061.webp",
+    "film/arrifana-desk-b.film/062.webp",
+    "film/arrifana-desk-b.film/063.webp",
+    "film/arrifana-desk-b.film/064.webp",
+    "film/arrifana-desk-b.film/065.webp",
+    "film/arrifana-desk-b.film/066.webp",
+    "film/arrifana-desk-b.film/067.webp",
+    "film/arrifana-desk-b.film/068.webp",
+    "film/arrifana-desk-b.film/069.webp",
+    "film/arrifana-desk-b.film/070.webp",
+    "film/arrifana-desk-b.film/071.webp",
+    "film/arrifana-desk-b.film/072.webp",
+    "film/arrifana-desk-b.film/073.webp",
+    "film/arrifana-desk-b.film/074.webp",
+    "film/arrifana-desk-b.film/075.webp",
+    "film/arrifana-desk-b.film/076.webp",
+    "film/arrifana-desk-b.film/077.webp",
+    "film/arrifana-desk-b.film/078.webp",
+    "film/arrifana-desk-b.film/079.webp",
+    "film/arrifana-desk-b.film/080.webp",
+    "film/arrifana-desk-b.film/081.webp",
+    "film/arrifana-desk-b.film/082.webp",
+    "film/arrifana-desk-b.film/083.webp",
+    "film/arrifana-desk-b.film/084.webp",
+    "film/arrifana-desk-b.film/085.webp",
+    "film/arrifana-desk-b.film/086.webp",
+    "film/arrifana-desk-b.film/087.webp",
+    "film/arrifana-desk-b.film/088.webp",
+    "film/arrifana-desk-b.film/089.webp",
+    "film/arrifana-desk-b.film/090.webp",
+    "film/arrifana-desk-b.film/091.webp",
+    "film/arrifana-desk-b.film/092.webp",
+    "film/arrifana-desk-b.film/093.webp",
+    "film/arrifana-desk-b.film/094.webp",
+    "film/arrifana-desk-b.film/095.webp",
+    "film/arrifana-desk-b.film/096.webp",
+    "film/arrifana-desk-b.film/097.webp",
+    "film/arrifana-desk-b.film/098.webp",
+    "film/arrifana-desk-b.film/099.webp",
+    "film/arrifana-desk-b.film/100.webp",
+    "film/arrifana-desk-b.film/no-surf.webp",
+    "film/arrifana-desk-b.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 3,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/arrifana-desk-b.png",
+    "route": "arrifana?h=11&life=1",
+    "size": "1440x900",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 14.4,
+    "frame_ms": 34.88,
+    "total_s": 14.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 4.659179580740889,
+     "n": 93,
+     "top": 1.2180966138839722,
+     "x0": 0,
+     "way": 1,
+     "throwing": true,
+     "t0": 1133.2999999999902,
+     "H": 1.659179580740889,
+     "P": 0.721703447850571,
+     "at": -3.3000000000097316,
+     "late": [
+      8.599999999992178,
+      7.499999999993179
+     ],
+     "first": [
+      [
+       -32,
+       6.9
+      ],
+      [
+       -30,
+       6.5
+      ],
+      [
+       -28,
+       6
+      ],
+      [
+       -26,
+       5.5
+      ],
+      [
+       -24,
+       5
+      ],
+      [
+       -22,
+       4.5
+      ],
+      [
+       -20,
+       4.1
+      ],
+      [
+       -18,
+       3.6
+      ],
+      [
+       -16,
+       3.1
+      ],
+      [
+       -14,
+       2.7
+      ],
+      [
+       -12,
+       2.3
+      ],
+      [
+       -10,
+       1.9
+      ],
+      [
+       -8,
+       1.5
+      ],
+      [
+       -6,
+       1
+      ],
+      [
+       -4,
+       0.6
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.3
+      ],
+      [
+       4,
+       0.7
+      ],
+      [
+       6,
+       1.2
+      ],
+      [
+       8,
+       1.7
+      ],
+      [
+       10,
+       2.1
+      ],
+      [
+       12,
+       2.6
+      ],
+      [
+       14,
+       3.1
+      ],
+      [
+       16,
+       3.6
+      ],
+      [
+       18,
+       4.2
+      ],
+      [
+       20,
+       4.7
+      ],
+      [
+       22,
+       5.2
+      ],
+      [
+       24,
+       5.7
+      ],
+      [
+       26,
+       6.3
+      ],
+      [
+       28,
+       6.9
+      ]
+     ],
+     "z0": -42.11249364658513,
+     "face": 1.32,
+     "period": 12.2,
+     "sun": [
+      -0.8975345888860303,
+      0.42735786338719245,
+      0.10861361956181377
+     ],
+     "wind": 0.5428571428571428
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@2s: GRID sea 480 wave 480",
+     "warning@2s: NEAR 0.16 r 51.292297451128945 eye 0.00 0.00 0.00",
+     "warning@3s: COLS [-1,[[106,1.389,-44.047,0,-6.004,1.461,0.642,-0.071,1.007,-6.004,1.56,0.006],[108,1.378,-44.134,0,-6.004,1.45,0.627,-0.072,1.009,-6.004,1.546,0.018],[110,1.367,-44.234,0,-6.005,1.439,0.6,-0.072,1",
+     "warning@3s: COLS [-0.8,[[94,1.453,-43.011,0,-4.85,1.538,0.687,-0.085,1,-4.85,1.632,0],[96,1.451,-43.022,0,-5.044,1.539,0.679,-0.089,1,-5.044,1.624,0.024],[98,1.446,-43.039,0,-5.233,1.538,0.671,-0.092,1.001,-5.233",
+     "warning@4s: COLS [-0.6,[[86,1.454,-42.205,0,-3.971,1.541,0.71,-0.087,1,-3.971,1.633,0],[88,1.464,-42.204,0,-4.098,1.558,0.706,-0.094,1,-4.098,1.638,0.034],[90,1.471,-42.202,0,-4.246,1.571,0.7,-0.1,1,-4.246,1.639,"
+    ],
+    "shared": 1
+   },
+   "wall_s": 17.3,
+   "waited_s": 128.4
+  },
+  {
+   "i": 4,
+   "name": "arrifana-phone-a",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "route": "arrifana?h=11&life=1",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arrifana-phone-a.png",
+   "ok": true,
+   "seconds": 26.2,
+   "exit": 0,
+   "files": [
+    "film/arrifana-phone-a.raw.webp",
+    "film/arrifana-phone-a.film/000.webp",
+    "film/arrifana-phone-a.film/001.webp",
+    "film/arrifana-phone-a.film/002.webp",
+    "film/arrifana-phone-a.film/003.webp",
+    "film/arrifana-phone-a.film/004.webp",
+    "film/arrifana-phone-a.film/005.webp",
+    "film/arrifana-phone-a.film/006.webp",
+    "film/arrifana-phone-a.film/007.webp",
+    "film/arrifana-phone-a.film/008.webp",
+    "film/arrifana-phone-a.film/009.webp",
+    "film/arrifana-phone-a.film/010.webp",
+    "film/arrifana-phone-a.film/011.webp",
+    "film/arrifana-phone-a.film/012.webp",
+    "film/arrifana-phone-a.film/013.webp",
+    "film/arrifana-phone-a.film/014.webp",
+    "film/arrifana-phone-a.film/015.webp",
+    "film/arrifana-phone-a.film/016.webp",
+    "film/arrifana-phone-a.film/017.webp",
+    "film/arrifana-phone-a.film/018.webp",
+    "film/arrifana-phone-a.film/019.webp",
+    "film/arrifana-phone-a.film/020.webp",
+    "film/arrifana-phone-a.film/021.webp",
+    "film/arrifana-phone-a.film/022.webp",
+    "film/arrifana-phone-a.film/023.webp",
+    "film/arrifana-phone-a.film/024.webp",
+    "film/arrifana-phone-a.film/025.webp",
+    "film/arrifana-phone-a.film/026.webp",
+    "film/arrifana-phone-a.film/027.webp",
+    "film/arrifana-phone-a.film/028.webp",
+    "film/arrifana-phone-a.film/029.webp",
+    "film/arrifana-phone-a.film/030.webp",
+    "film/arrifana-phone-a.film/031.webp",
+    "film/arrifana-phone-a.film/032.webp",
+    "film/arrifana-phone-a.film/033.webp",
+    "film/arrifana-phone-a.film/034.webp",
+    "film/arrifana-phone-a.film/035.webp",
+    "film/arrifana-phone-a.film/036.webp",
+    "film/arrifana-phone-a.film/037.webp",
+    "film/arrifana-phone-a.film/038.webp",
+    "film/arrifana-phone-a.film/039.webp",
+    "film/arrifana-phone-a.film/040.webp",
+    "film/arrifana-phone-a.film/041.webp",
+    "film/arrifana-phone-a.film/042.webp",
+    "film/arrifana-phone-a.film/043.webp",
+    "film/arrifana-phone-a.film/044.webp",
+    "film/arrifana-phone-a.film/045.webp",
+    "film/arrifana-phone-a.film/046.webp",
+    "film/arrifana-phone-a.film/047.webp",
+    "film/arrifana-phone-a.film/048.webp",
+    "film/arrifana-phone-a.film/049.webp",
+    "film/arrifana-phone-a.film/050.webp",
+    "film/arrifana-phone-a.film/051.webp",
+    "film/arrifana-phone-a.film/052.webp",
+    "film/arrifana-phone-a.film/053.webp",
+    "film/arrifana-phone-a.film/054.webp",
+    "film/arrifana-phone-a.film/055.webp",
+    "film/arrifana-phone-a.film/056.webp",
+    "film/arrifana-phone-a.film/057.webp",
+    "film/arrifana-phone-a.film/058.webp",
+    "film/arrifana-phone-a.film/059.webp",
+    "film/arrifana-phone-a.film/060.webp",
+    "film/arrifana-phone-a.film/061.webp",
+    "film/arrifana-phone-a.film/062.webp",
+    "film/arrifana-phone-a.film/063.webp",
+    "film/arrifana-phone-a.film/064.webp",
+    "film/arrifana-phone-a.film/065.webp",
+    "film/arrifana-phone-a.film/066.webp",
+    "film/arrifana-phone-a.film/067.webp",
+    "film/arrifana-phone-a.film/068.webp",
+    "film/arrifana-phone-a.film/069.webp",
+    "film/arrifana-phone-a.film/070.webp",
+    "film/arrifana-phone-a.film/071.webp",
+    "film/arrifana-phone-a.film/072.webp",
+    "film/arrifana-phone-a.film/073.webp",
+    "film/arrifana-phone-a.film/074.webp",
+    "film/arrifana-phone-a.film/075.webp",
+    "film/arrifana-phone-a.film/076.webp",
+    "film/arrifana-phone-a.film/077.webp",
+    "film/arrifana-phone-a.film/078.webp",
+    "film/arrifana-phone-a.film/079.webp",
+    "film/arrifana-phone-a.film/080.webp",
+    "film/arrifana-phone-a.film/081.webp",
+    "film/arrifana-phone-a.film/082.webp",
+    "film/arrifana-phone-a.film/083.webp",
+    "film/arrifana-phone-a.film/084.webp",
+    "film/arrifana-phone-a.film/085.webp",
+    "film/arrifana-phone-a.film/086.webp",
+    "film/arrifana-phone-a.film/087.webp",
+    "film/arrifana-phone-a.film/088.webp",
+    "film/arrifana-phone-a.film/089.webp",
+    "film/arrifana-phone-a.film/090.webp",
+    "film/arrifana-phone-a.film/091.webp",
+    "film/arrifana-phone-a.film/092.webp",
+    "film/arrifana-phone-a.film/093.webp",
+    "film/arrifana-phone-a.film/094.webp",
+    "film/arrifana-phone-a.film/095.webp",
+    "film/arrifana-phone-a.film/096.webp",
+    "film/arrifana-phone-a.film/097.webp",
+    "film/arrifana-phone-a.film/098.webp",
+    "film/arrifana-phone-a.film/099.webp",
+    "film/arrifana-phone-a.film/100.webp",
+    "film/arrifana-phone-a.film/no-surf.webp",
+    "film/arrifana-phone-a.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 4,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/arrifana-phone-a.png",
+    "route": "arrifana?h=11&life=1",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 16.6,
+    "frame_ms": 13.1,
+    "total_s": 16.7,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 4.659179580740889,
+     "n": 93,
+     "top": 1.2180966138839722,
+     "x0": 0,
+     "way": 1,
+     "throwing": true,
+     "t0": 1133.2999999999902,
+     "H": 1.659179580740889,
+     "P": 0.721703447850571,
+     "at": -3.3000000000097316,
+     "late": [
+      8.599999999992178,
+      7.499999999993179
+     ],
+     "first": [
+      [
+       -32,
+       6.9
+      ],
+      [
+       -30,
+       6.5
+      ],
+      [
+       -28,
+       6
+      ],
+      [
+       -26,
+       5.5
+      ],
+      [
+       -24,
+       5
+      ],
+      [
+       -22,
+       4.5
+      ],
+      [
+       -20,
+       4.1
+      ],
+      [
+       -18,
+       3.6
+      ],
+      [
+       -16,
+       3.1
+      ],
+      [
+       -14,
+       2.7
+      ],
+      [
+       -12,
+       2.3
+      ],
+      [
+       -10,
+       1.9
+      ],
+      [
+       -8,
+       1.5
+      ],
+      [
+       -6,
+       1
+      ],
+      [
+       -4,
+       0.6
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.3
+      ],
+      [
+       4,
+       0.7
+      ],
+      [
+       6,
+       1.2
+      ],
+      [
+       8,
+       1.7
+      ],
+      [
+       10,
+       2.1
+      ],
+      [
+       12,
+       2.6
+      ],
+      [
+       14,
+       3.1
+      ],
+      [
+       16,
+       3.6
+      ],
+      [
+       18,
+       4.2
+      ],
+      [
+       20,
+       4.7
+      ],
+      [
+       22,
+       5.2
+      ],
+      [
+       24,
+       5.7
+      ],
+      [
+       26,
+       6.3
+      ],
+      [
+       28,
+       6.9
+      ]
+     ],
+     "z0": -42.11249364658513,
+     "face": 1.32,
+     "period": 12.2,
+     "sun": [
+      -0.8975345888860303,
+      0.42735786338719245,
+      0.10861361956181377
+     ],
+     "wind": 0.5428571428571428
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@4s: GRID sea 232 wave 232",
+     "warning@4s: NEAR 0.16 r 64.31035504121986 eye 0.00 0.00 0.00",
+     "warning@5s: COLS [-1,[[50,1.398,-43.986,0,-5.978,1.469,0.649,-0.071,1.005,-5.978,1.573,0],[52,1.376,-44.157,0,-6,1.447,0.622,-0.071,1.009,-6,1.543,0.022],[54,1.353,-44.389,0,-6,1.425,0.533,-0.072,1.016,-6,1.515,0",
+     "warning@6s: COLS [-0.8,[[46,1.45,-43.023,0,-5.043,1.539,0.679,-0.088,1,-5.043,1.624,0.024],[48,1.44,-43.073,0,-5.415,1.533,0.663,-0.094,1.001,-5.415,1.602,0.127],[50,1.421,-43.179,0,-5.743,1.515,0.648,-0.094,1.00",
+     "warning@6s: COLS [-0.6,[[42,1.463,-42.205,0,-4.091,1.555,0.707,-0.092,1,-4.091,1.637,0.019],[44,1.475,-42.201,0,-4.421,1.579,0.695,-0.104,1,-4.421,1.637,0.163],[46,1.473,-42.214,0,-4.811,1.585,0.679,-0.112,1,-4.8"
+    ],
+    "shared": 1
+   },
+   "wall_s": 26.2,
+   "waited_s": 60.6
+  },
+  {
+   "i": 5,
+   "name": "arrifana-desk-a",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "route": "arrifana?h=11&life=1",
+   "size": "1440x900",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arrifana-desk-a.png",
+   "ok": true,
+   "seconds": 20.5,
+   "exit": 0,
+   "files": [
+    "film/arrifana-desk-a.raw.webp",
+    "film/arrifana-desk-a.film/000.webp",
+    "film/arrifana-desk-a.film/001.webp",
+    "film/arrifana-desk-a.film/002.webp",
+    "film/arrifana-desk-a.film/003.webp",
+    "film/arrifana-desk-a.film/004.webp",
+    "film/arrifana-desk-a.film/005.webp",
+    "film/arrifana-desk-a.film/006.webp",
+    "film/arrifana-desk-a.film/007.webp",
+    "film/arrifana-desk-a.film/008.webp",
+    "film/arrifana-desk-a.film/009.webp",
+    "film/arrifana-desk-a.film/010.webp",
+    "film/arrifana-desk-a.film/011.webp",
+    "film/arrifana-desk-a.film/012.webp",
+    "film/arrifana-desk-a.film/013.webp",
+    "film/arrifana-desk-a.film/014.webp",
+    "film/arrifana-desk-a.film/015.webp",
+    "film/arrifana-desk-a.film/016.webp",
+    "film/arrifana-desk-a.film/017.webp",
+    "film/arrifana-desk-a.film/018.webp",
+    "film/arrifana-desk-a.film/019.webp",
+    "film/arrifana-desk-a.film/020.webp",
+    "film/arrifana-desk-a.film/021.webp",
+    "film/arrifana-desk-a.film/022.webp",
+    "film/arrifana-desk-a.film/023.webp",
+    "film/arrifana-desk-a.film/024.webp",
+    "film/arrifana-desk-a.film/025.webp",
+    "film/arrifana-desk-a.film/026.webp",
+    "film/arrifana-desk-a.film/027.webp",
+    "film/arrifana-desk-a.film/028.webp",
+    "film/arrifana-desk-a.film/029.webp",
+    "film/arrifana-desk-a.film/030.webp",
+    "film/arrifana-desk-a.film/031.webp",
+    "film/arrifana-desk-a.film/032.webp",
+    "film/arrifana-desk-a.film/033.webp",
+    "film/arrifana-desk-a.film/034.webp",
+    "film/arrifana-desk-a.film/035.webp",
+    "film/arrifana-desk-a.film/036.webp",
+    "film/arrifana-desk-a.film/037.webp",
+    "film/arrifana-desk-a.film/038.webp",
+    "film/arrifana-desk-a.film/039.webp",
+    "film/arrifana-desk-a.film/040.webp",
+    "film/arrifana-desk-a.film/041.webp",
+    "film/arrifana-desk-a.film/042.webp",
+    "film/arrifana-desk-a.film/043.webp",
+    "film/arrifana-desk-a.film/044.webp",
+    "film/arrifana-desk-a.film/045.webp",
+    "film/arrifana-desk-a.film/046.webp",
+    "film/arrifana-desk-a.film/047.webp",
+    "film/arrifana-desk-a.film/048.webp",
+    "film/arrifana-desk-a.film/049.webp",
+    "film/arrifana-desk-a.film/050.webp",
+    "film/arrifana-desk-a.film/051.webp",
+    "film/arrifana-desk-a.film/052.webp",
+    "film/arrifana-desk-a.film/053.webp",
+    "film/arrifana-desk-a.film/054.webp",
+    "film/arrifana-desk-a.film/055.webp",
+    "film/arrifana-desk-a.film/056.webp",
+    "film/arrifana-desk-a.film/057.webp",
+    "film/arrifana-desk-a.film/058.webp",
+    "film/arrifana-desk-a.film/059.webp",
+    "film/arrifana-desk-a.film/060.webp",
+    "film/arrifana-desk-a.film/061.webp",
+    "film/arrifana-desk-a.film/062.webp",
+    "film/arrifana-desk-a.film/063.webp",
+    "film/arrifana-desk-a.film/064.webp",
+    "film/arrifana-desk-a.film/065.webp",
+    "film/arrifana-desk-a.film/066.webp",
+    "film/arrifana-desk-a.film/067.webp",
+    "film/arrifana-desk-a.film/068.webp",
+    "film/arrifana-desk-a.film/069.webp",
+    "film/arrifana-desk-a.film/070.webp",
+    "film/arrifana-desk-a.film/071.webp",
+    "film/arrifana-desk-a.film/072.webp",
+    "film/arrifana-desk-a.film/073.webp",
+    "film/arrifana-desk-a.film/074.webp",
+    "film/arrifana-desk-a.film/075.webp",
+    "film/arrifana-desk-a.film/076.webp",
+    "film/arrifana-desk-a.film/077.webp",
+    "film/arrifana-desk-a.film/078.webp",
+    "film/arrifana-desk-a.film/079.webp",
+    "film/arrifana-desk-a.film/080.webp",
+    "film/arrifana-desk-a.film/081.webp",
+    "film/arrifana-desk-a.film/082.webp",
+    "film/arrifana-desk-a.film/083.webp",
+    "film/arrifana-desk-a.film/084.webp",
+    "film/arrifana-desk-a.film/085.webp",
+    "film/arrifana-desk-a.film/086.webp",
+    "film/arrifana-desk-a.film/087.webp",
+    "film/arrifana-desk-a.film/088.webp",
+    "film/arrifana-desk-a.film/089.webp",
+    "film/arrifana-desk-a.film/090.webp",
+    "film/arrifana-desk-a.film/091.webp",
+    "film/arrifana-desk-a.film/092.webp",
+    "film/arrifana-desk-a.film/093.webp",
+    "film/arrifana-desk-a.film/094.webp",
+    "film/arrifana-desk-a.film/095.webp",
+    "film/arrifana-desk-a.film/096.webp",
+    "film/arrifana-desk-a.film/097.webp",
+    "film/arrifana-desk-a.film/098.webp",
+    "film/arrifana-desk-a.film/099.webp",
+    "film/arrifana-desk-a.film/100.webp",
+    "film/arrifana-desk-a.film/no-surf.webp",
+    "film/arrifana-desk-a.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 5,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/arrifana-desk-a.png",
+    "route": "arrifana?h=11&life=1",
+    "size": "1440x900",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 14.6,
+    "frame_ms": 20.57,
+    "total_s": 14.7,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 4.659179580740889,
+     "n": 93,
+     "top": 1.2180966138839722,
+     "x0": 0,
+     "way": 1,
+     "throwing": true,
+     "t0": 1133.2999999999902,
+     "H": 1.659179580740889,
+     "P": 0.721703447850571,
+     "at": -3.3000000000097316,
+     "late": [
+      8.599999999992178,
+      7.499999999993179
+     ],
+     "first": [
+      [
+       -32,
+       6.9
+      ],
+      [
+       -30,
+       6.5
+      ],
+      [
+       -28,
+       6
+      ],
+      [
+       -26,
+       5.5
+      ],
+      [
+       -24,
+       5
+      ],
+      [
+       -22,
+       4.5
+      ],
+      [
+       -20,
+       4.1
+      ],
+      [
+       -18,
+       3.6
+      ],
+      [
+       -16,
+       3.1
+      ],
+      [
+       -14,
+       2.7
+      ],
+      [
+       -12,
+       2.3
+      ],
+      [
+       -10,
+       1.9
+      ],
+      [
+       -8,
+       1.5
+      ],
+      [
+       -6,
+       1
+      ],
+      [
+       -4,
+       0.6
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.3
+      ],
+      [
+       4,
+       0.7
+      ],
+      [
+       6,
+       1.2
+      ],
+      [
+       8,
+       1.7
+      ],
+      [
+       10,
+       2.1
+      ],
+      [
+       12,
+       2.6
+      ],
+      [
+       14,
+       3.1
+      ],
+      [
+       16,
+       3.6
+      ],
+      [
+       18,
+       4.2
+      ],
+      [
+       20,
+       4.7
+      ],
+      [
+       22,
+       5.2
+      ],
+      [
+       24,
+       5.7
+      ],
+      [
+       26,
+       6.3
+      ],
+      [
+       28,
+       6.9
+      ]
+     ],
+     "z0": -42.11249364658513,
+     "face": 1.32,
+     "period": 12.2,
+     "sun": [
+      -0.8975345888860303,
+      0.42735786338719245,
+      0.10861361956181377
+     ],
+     "wind": 0.5428571428571428
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@3s: GRID sea 480 wave 480",
+     "warning@3s: NEAR 0.16 r 51.292297451128945 eye 0.00 0.00 0.00",
+     "warning@3s: COLS [-1,[[106,1.389,-44.047,0,-6.004,1.461,0.642,-0.071,1.007,-6.004,1.56,0.006],[108,1.378,-44.134,0,-6.004,1.45,0.627,-0.072,1.009,-6.004,1.546,0.018],[110,1.367,-44.234,0,-6.005,1.439,0.6,-0.072,1",
+     "warning@4s: COLS [-0.8,[[94,1.453,-43.011,0,-4.85,1.538,0.687,-0.085,1,-4.85,1.632,0],[96,1.451,-43.022,0,-5.044,1.539,0.679,-0.089,1,-5.044,1.624,0.024],[98,1.446,-43.039,0,-5.233,1.538,0.671,-0.092,1.001,-5.233",
+     "warning@4s: COLS [-0.6,[[86,1.454,-42.205,0,-3.971,1.541,0.71,-0.087,1,-3.971,1.633,0],[88,1.464,-42.204,0,-4.098,1.558,0.706,-0.094,1,-4.098,1.638,0.034],[90,1.471,-42.202,0,-4.246,1.571,0.7,-0.1,1,-4.246,1.639,"
+    ],
+    "shared": 1
+   },
+   "wall_s": 20.5,
+   "waited_s": 82.3
+  },
+  {
+   "i": 6,
+   "name": "carrapateira-phone-b",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "route": "carrapateira-left?h=9&life=1",
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carrapateira-phone-b.png",
+   "ok": true,
+   "seconds": 17.3,
+   "exit": 0,
+   "files": [
+    "film/carrapateira-phone-b.raw.webp",
+    "film/carrapateira-phone-b.film/000.webp",
+    "film/carrapateira-phone-b.film/001.webp",
+    "film/carrapateira-phone-b.film/002.webp",
+    "film/carrapateira-phone-b.film/003.webp",
+    "film/carrapateira-phone-b.film/004.webp",
+    "film/carrapateira-phone-b.film/005.webp",
+    "film/carrapateira-phone-b.film/006.webp",
+    "film/carrapateira-phone-b.film/007.webp",
+    "film/carrapateira-phone-b.film/008.webp",
+    "film/carrapateira-phone-b.film/009.webp",
+    "film/carrapateira-phone-b.film/010.webp",
+    "film/carrapateira-phone-b.film/011.webp",
+    "film/carrapateira-phone-b.film/012.webp",
+    "film/carrapateira-phone-b.film/013.webp",
+    "film/carrapateira-phone-b.film/014.webp",
+    "film/carrapateira-phone-b.film/015.webp",
+    "film/carrapateira-phone-b.film/016.webp",
+    "film/carrapateira-phone-b.film/017.webp",
+    "film/carrapateira-phone-b.film/018.webp",
+    "film/carrapateira-phone-b.film/019.webp",
+    "film/carrapateira-phone-b.film/020.webp",
+    "film/carrapateira-phone-b.film/021.webp",
+    "film/carrapateira-phone-b.film/022.webp",
+    "film/carrapateira-phone-b.film/023.webp",
+    "film/carrapateira-phone-b.film/024.webp",
+    "film/carrapateira-phone-b.film/025.webp",
+    "film/carrapateira-phone-b.film/026.webp",
+    "film/carrapateira-phone-b.film/027.webp",
+    "film/carrapateira-phone-b.film/028.webp",
+    "film/carrapateira-phone-b.film/029.webp",
+    "film/carrapateira-phone-b.film/030.webp",
+    "film/carrapateira-phone-b.film/031.webp",
+    "film/carrapateira-phone-b.film/032.webp",
+    "film/carrapateira-phone-b.film/033.webp",
+    "film/carrapateira-phone-b.film/034.webp",
+    "film/carrapateira-phone-b.film/035.webp",
+    "film/carrapateira-phone-b.film/036.webp",
+    "film/carrapateira-phone-b.film/037.webp",
+    "film/carrapateira-phone-b.film/038.webp",
+    "film/carrapateira-phone-b.film/039.webp",
+    "film/carrapateira-phone-b.film/040.webp",
+    "film/carrapateira-phone-b.film/041.webp",
+    "film/carrapateira-phone-b.film/042.webp",
+    "film/carrapateira-phone-b.film/043.webp",
+    "film/carrapateira-phone-b.film/044.webp",
+    "film/carrapateira-phone-b.film/045.webp",
+    "film/carrapateira-phone-b.film/046.webp",
+    "film/carrapateira-phone-b.film/047.webp",
+    "film/carrapateira-phone-b.film/048.webp",
+    "film/carrapateira-phone-b.film/049.webp",
+    "film/carrapateira-phone-b.film/050.webp",
+    "film/carrapateira-phone-b.film/051.webp",
+    "film/carrapateira-phone-b.film/052.webp",
+    "film/carrapateira-phone-b.film/053.webp",
+    "film/carrapateira-phone-b.film/054.webp",
+    "film/carrapateira-phone-b.film/055.webp",
+    "film/carrapateira-phone-b.film/056.webp",
+    "film/carrapateira-phone-b.film/057.webp",
+    "film/carrapateira-phone-b.film/058.webp",
+    "film/carrapateira-phone-b.film/059.webp",
+    "film/carrapateira-phone-b.film/060.webp",
+    "film/carrapateira-phone-b.film/061.webp",
+    "film/carrapateira-phone-b.film/062.webp",
+    "film/carrapateira-phone-b.film/063.webp",
+    "film/carrapateira-phone-b.film/064.webp",
+    "film/carrapateira-phone-b.film/065.webp",
+    "film/carrapateira-phone-b.film/066.webp",
+    "film/carrapateira-phone-b.film/067.webp",
+    "film/carrapateira-phone-b.film/068.webp",
+    "film/carrapateira-phone-b.film/069.webp",
+    "film/carrapateira-phone-b.film/070.webp",
+    "film/carrapateira-phone-b.film/071.webp",
+    "film/carrapateira-phone-b.film/072.webp",
+    "film/carrapateira-phone-b.film/073.webp",
+    "film/carrapateira-phone-b.film/074.webp",
+    "film/carrapateira-phone-b.film/075.webp",
+    "film/carrapateira-phone-b.film/076.webp",
+    "film/carrapateira-phone-b.film/077.webp",
+    "film/carrapateira-phone-b.film/078.webp",
+    "film/carrapateira-phone-b.film/079.webp",
+    "film/carrapateira-phone-b.film/080.webp",
+    "film/carrapateira-phone-b.film/081.webp",
+    "film/carrapateira-phone-b.film/082.webp",
+    "film/carrapateira-phone-b.film/083.webp",
+    "film/carrapateira-phone-b.film/084.webp",
+    "film/carrapateira-phone-b.film/085.webp",
+    "film/carrapateira-phone-b.film/086.webp",
+    "film/carrapateira-phone-b.film/087.webp",
+    "film/carrapateira-phone-b.film/088.webp",
+    "film/carrapateira-phone-b.film/089.webp",
+    "film/carrapateira-phone-b.film/090.webp",
+    "film/carrapateira-phone-b.film/091.webp",
+    "film/carrapateira-phone-b.film/092.webp",
+    "film/carrapateira-phone-b.film/093.webp",
+    "film/carrapateira-phone-b.film/094.webp",
+    "film/carrapateira-phone-b.film/095.webp",
+    "film/carrapateira-phone-b.film/096.webp",
+    "film/carrapateira-phone-b.film/097.webp",
+    "film/carrapateira-phone-b.film/098.webp",
+    "film/carrapateira-phone-b.film/099.webp",
+    "film/carrapateira-phone-b.film/100.webp",
+    "film/carrapateira-phone-b.film/no-surf.webp",
+    "film/carrapateira-phone-b.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 6,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/carrapateira-phone-b.png",
+    "route": "carrapateira-left?h=9&life=1",
+    "size": "390x844",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 12.5,
+    "frame_ms": 8.57,
+    "total_s": 12.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 7.2811235269360415,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 4,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.90000000000214,
+     "H": 4.2811235269360415,
+     "P": 0.5079830192647344,
+     "at": -4.49999999999784,
+     "late": [
+      7.800000000000864,
+      12.500000000000114
+     ],
+     "first": [
+      [
+       0,
+       0.5
+      ],
+      [
+       2,
+       0.1
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       8,
+       0.2
+      ],
+      [
+       10,
+       0.7
+      ],
+      [
+       12,
+       1.2
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2.4
+      ]
+     ],
+     "z0": -57.64604004747132,
+     "face": 3.2,
+     "period": 14.7,
+     "sun": [
+      0.7502671010850136,
+      0.1873813145857246,
+      0.6340248575360558
+     ],
+     "wind": 0.3142857142857143
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@2s: GRID sea 232 wave 232",
+     "warning@2s: NEAR 0.16 r 51.7090685207727 eye 0.00 0.00 0.00",
+     "warning@2s: COLS [-1,[[174,2.272,-62.519,0,-2.481,2.628,0.384,-0.356,1.01,-2.481,2.725,0],[176,2.35,-62.601,0,-2.28,2.749,0.393,-0.4,1.01,-2.28,2.808,0.011],[178,2.436,-62.685,0.003,-2.074,2.883,0.399,-0.446,1.01",
+     "warning@2s: COLS [-0.8,[[60,4.122,-55.513,0,-3.16,4.905,0.449,-0.782,1.032,-3.16,4.582,0.016],[62,4.186,-55.865,0,-2.991,4.997,0.458,-0.81,1.03,-2.991,4.657,0.044],[64,4.234,-56.196,0,-2.891,5.064,0.465,-0.83,1.0",
+     "warning@3s: COLS [-0.6,[[58,4.053,-53.873,0,-3.207,4.809,0.427,-0.756,1.034,-3.207,4.461,0.074],[60,4.152,-54.241,0,-3.05,4.946,0.445,-0.794,1.033,-3.05,4.565,0.236],[62,4.228,-54.595,0,-2.867,5.049,0.457,-0.821,"
+    ],
+    "shared": 1
+   },
+   "wall_s": 17.3,
+   "waited_s": 135
+  },
+  {
+   "i": 7,
+   "name": "carrapateira-desk-b",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "route": "carrapateira-left?h=9&life=1",
+   "size": "1440x900",
+   "clock": "2027-01-01T09:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carrapateira-desk-b.png",
+   "ok": true,
+   "seconds": 19.3,
+   "exit": 0,
+   "files": [
+    "film/carrapateira-desk-b.raw.webp",
+    "film/carrapateira-desk-b.film/000.webp",
+    "film/carrapateira-desk-b.film/001.webp",
+    "film/carrapateira-desk-b.film/002.webp",
+    "film/carrapateira-desk-b.film/003.webp",
+    "film/carrapateira-desk-b.film/004.webp",
+    "film/carrapateira-desk-b.film/005.webp",
+    "film/carrapateira-desk-b.film/006.webp",
+    "film/carrapateira-desk-b.film/007.webp",
+    "film/carrapateira-desk-b.film/008.webp",
+    "film/carrapateira-desk-b.film/009.webp",
+    "film/carrapateira-desk-b.film/010.webp",
+    "film/carrapateira-desk-b.film/011.webp",
+    "film/carrapateira-desk-b.film/012.webp",
+    "film/carrapateira-desk-b.film/013.webp",
+    "film/carrapateira-desk-b.film/014.webp",
+    "film/carrapateira-desk-b.film/015.webp",
+    "film/carrapateira-desk-b.film/016.webp",
+    "film/carrapateira-desk-b.film/017.webp",
+    "film/carrapateira-desk-b.film/018.webp",
+    "film/carrapateira-desk-b.film/019.webp",
+    "film/carrapateira-desk-b.film/020.webp",
+    "film/carrapateira-desk-b.film/021.webp",
+    "film/carrapateira-desk-b.film/022.webp",
+    "film/carrapateira-desk-b.film/023.webp",
+    "film/carrapateira-desk-b.film/024.webp",
+    "film/carrapateira-desk-b.film/025.webp",
+    "film/carrapateira-desk-b.film/026.webp",
+    "film/carrapateira-desk-b.film/027.webp",
+    "film/carrapateira-desk-b.film/028.webp",
+    "film/carrapateira-desk-b.film/029.webp",
+    "film/carrapateira-desk-b.film/030.webp",
+    "film/carrapateira-desk-b.film/031.webp",
+    "film/carrapateira-desk-b.film/032.webp",
+    "film/carrapateira-desk-b.film/033.webp",
+    "film/carrapateira-desk-b.film/034.webp",
+    "film/carrapateira-desk-b.film/035.webp",
+    "film/carrapateira-desk-b.film/036.webp",
+    "film/carrapateira-desk-b.film/037.webp",
+    "film/carrapateira-desk-b.film/038.webp",
+    "film/carrapateira-desk-b.film/039.webp",
+    "film/carrapateira-desk-b.film/040.webp",
+    "film/carrapateira-desk-b.film/041.webp",
+    "film/carrapateira-desk-b.film/042.webp",
+    "film/carrapateira-desk-b.film/043.webp",
+    "film/carrapateira-desk-b.film/044.webp",
+    "film/carrapateira-desk-b.film/045.webp",
+    "film/carrapateira-desk-b.film/046.webp",
+    "film/carrapateira-desk-b.film/047.webp",
+    "film/carrapateira-desk-b.film/048.webp",
+    "film/carrapateira-desk-b.film/049.webp",
+    "film/carrapateira-desk-b.film/050.webp",
+    "film/carrapateira-desk-b.film/051.webp",
+    "film/carrapateira-desk-b.film/052.webp",
+    "film/carrapateira-desk-b.film/053.webp",
+    "film/carrapateira-desk-b.film/054.webp",
+    "film/carrapateira-desk-b.film/055.webp",
+    "film/carrapateira-desk-b.film/056.webp",
+    "film/carrapateira-desk-b.film/057.webp",
+    "film/carrapateira-desk-b.film/058.webp",
+    "film/carrapateira-desk-b.film/059.webp",
+    "film/carrapateira-desk-b.film/060.webp",
+    "film/carrapateira-desk-b.film/061.webp",
+    "film/carrapateira-desk-b.film/062.webp",
+    "film/carrapateira-desk-b.film/063.webp",
+    "film/carrapateira-desk-b.film/064.webp",
+    "film/carrapateira-desk-b.film/065.webp",
+    "film/carrapateira-desk-b.film/066.webp",
+    "film/carrapateira-desk-b.film/067.webp",
+    "film/carrapateira-desk-b.film/068.webp",
+    "film/carrapateira-desk-b.film/069.webp",
+    "film/carrapateira-desk-b.film/070.webp",
+    "film/carrapateira-desk-b.film/071.webp",
+    "film/carrapateira-desk-b.film/072.webp",
+    "film/carrapateira-desk-b.film/073.webp",
+    "film/carrapateira-desk-b.film/074.webp",
+    "film/carrapateira-desk-b.film/075.webp",
+    "film/carrapateira-desk-b.film/076.webp",
+    "film/carrapateira-desk-b.film/077.webp",
+    "film/carrapateira-desk-b.film/078.webp",
+    "film/carrapateira-desk-b.film/079.webp",
+    "film/carrapateira-desk-b.film/080.webp",
+    "film/carrapateira-desk-b.film/081.webp",
+    "film/carrapateira-desk-b.film/082.webp",
+    "film/carrapateira-desk-b.film/083.webp",
+    "film/carrapateira-desk-b.film/084.webp",
+    "film/carrapateira-desk-b.film/085.webp",
+    "film/carrapateira-desk-b.film/086.webp",
+    "film/carrapateira-desk-b.film/087.webp",
+    "film/carrapateira-desk-b.film/088.webp",
+    "film/carrapateira-desk-b.film/089.webp",
+    "film/carrapateira-desk-b.film/090.webp",
+    "film/carrapateira-desk-b.film/091.webp",
+    "film/carrapateira-desk-b.film/092.webp",
+    "film/carrapateira-desk-b.film/093.webp",
+    "film/carrapateira-desk-b.film/094.webp",
+    "film/carrapateira-desk-b.film/095.webp",
+    "film/carrapateira-desk-b.film/096.webp",
+    "film/carrapateira-desk-b.film/097.webp",
+    "film/carrapateira-desk-b.film/098.webp",
+    "film/carrapateira-desk-b.film/099.webp",
+    "film/carrapateira-desk-b.film/100.webp",
+    "film/carrapateira-desk-b.film/no-surf.webp",
+    "film/carrapateira-desk-b.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 7,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/carrapateira-desk-b.png",
+    "route": "carrapateira-left?h=9&life=1",
+    "size": "1440x900",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 15.2,
+    "frame_ms": 18.73,
+    "total_s": 15.2,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 7.2811235269360415,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 4,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.90000000000214,
+     "H": 4.2811235269360415,
+     "P": 0.5079830192647344,
+     "at": -4.49999999999784,
+     "late": [
+      7.800000000000864,
+      12.500000000000114
+     ],
+     "first": [
+      [
+       0,
+       0.5
+      ],
+      [
+       2,
+       0.1
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       8,
+       0.2
+      ],
+      [
+       10,
+       0.7
+      ],
+      [
+       12,
+       1.2
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2.4
+      ]
+     ],
+     "z0": -57.64604004747132,
+     "face": 3.2,
+     "period": 14.7,
+     "sun": [
+      0.7502671010850136,
+      0.1873813145857246,
+      0.6340248575360558
+     ],
+     "wind": 0.3142857142857143
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@2s: GRID sea 480 wave 480",
+     "warning@2s: NEAR 0.16 r 65.0999668493524 eye 0.00 0.00 0.00",
+     "warning@3s: COLS [-1,[[362,2.254,-62.499,0,-2.527,2.599,0.384,-0.345,1.01,-2.527,2.705,0],[364,2.289,-62.539,0,-2.432,2.655,0.389,-0.366,1.01,-2.432,2.743,0],[366,2.326,-62.578,0,-2.336,2.713,0.392,-0.386,1.01,-2",
+     "warning@3s: COLS [-0.8,[[124,4.097,-55.409,0,-3.213,4.868,0.447,-0.771,1.033,-3.213,4.556,0.004],[126,4.133,-55.583,0,-3.13,4.921,0.451,-0.787,1.032,-3.13,4.597,0.022],[128,4.165,-55.752,0,-3.044,4.967,0.455,-0.8",
+     "warning@4s: COLS [-0.6,[[118,3.967,-53.606,0,-3.314,4.687,0.409,-0.719,1.034,-3.314,4.375,0],[120,4.024,-53.785,0,-3.234,4.768,0.421,-0.744,1.034,-3.234,4.432,0.04],[122,4.077,-53.962,0,-3.18,4.843,0.432,-0.766,1 (2 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 19.3,
+   "waited_s": 168.9
+  },
+  {
+   "i": 8,
+   "name": "carrapateira-phone-a",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "route": "carrapateira-left?h=9&life=1",
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carrapateira-phone-a.png",
+   "ok": true,
+   "seconds": 15.2,
+   "exit": 0,
+   "files": [
+    "film/carrapateira-phone-a.raw.webp",
+    "film/carrapateira-phone-a.film/000.webp",
+    "film/carrapateira-phone-a.film/001.webp",
+    "film/carrapateira-phone-a.film/002.webp",
+    "film/carrapateira-phone-a.film/003.webp",
+    "film/carrapateira-phone-a.film/004.webp",
+    "film/carrapateira-phone-a.film/005.webp",
+    "film/carrapateira-phone-a.film/006.webp",
+    "film/carrapateira-phone-a.film/007.webp",
+    "film/carrapateira-phone-a.film/008.webp",
+    "film/carrapateira-phone-a.film/009.webp",
+    "film/carrapateira-phone-a.film/010.webp",
+    "film/carrapateira-phone-a.film/011.webp",
+    "film/carrapateira-phone-a.film/012.webp",
+    "film/carrapateira-phone-a.film/013.webp",
+    "film/carrapateira-phone-a.film/014.webp",
+    "film/carrapateira-phone-a.film/015.webp",
+    "film/carrapateira-phone-a.film/016.webp",
+    "film/carrapateira-phone-a.film/017.webp",
+    "film/carrapateira-phone-a.film/018.webp",
+    "film/carrapateira-phone-a.film/019.webp",
+    "film/carrapateira-phone-a.film/020.webp",
+    "film/carrapateira-phone-a.film/021.webp",
+    "film/carrapateira-phone-a.film/022.webp",
+    "film/carrapateira-phone-a.film/023.webp",
+    "film/carrapateira-phone-a.film/024.webp",
+    "film/carrapateira-phone-a.film/025.webp",
+    "film/carrapateira-phone-a.film/026.webp",
+    "film/carrapateira-phone-a.film/027.webp",
+    "film/carrapateira-phone-a.film/028.webp",
+    "film/carrapateira-phone-a.film/029.webp",
+    "film/carrapateira-phone-a.film/030.webp",
+    "film/carrapateira-phone-a.film/031.webp",
+    "film/carrapateira-phone-a.film/032.webp",
+    "film/carrapateira-phone-a.film/033.webp",
+    "film/carrapateira-phone-a.film/034.webp",
+    "film/carrapateira-phone-a.film/035.webp",
+    "film/carrapateira-phone-a.film/036.webp",
+    "film/carrapateira-phone-a.film/037.webp",
+    "film/carrapateira-phone-a.film/038.webp",
+    "film/carrapateira-phone-a.film/039.webp",
+    "film/carrapateira-phone-a.film/040.webp",
+    "film/carrapateira-phone-a.film/041.webp",
+    "film/carrapateira-phone-a.film/042.webp",
+    "film/carrapateira-phone-a.film/043.webp",
+    "film/carrapateira-phone-a.film/044.webp",
+    "film/carrapateira-phone-a.film/045.webp",
+    "film/carrapateira-phone-a.film/046.webp",
+    "film/carrapateira-phone-a.film/047.webp",
+    "film/carrapateira-phone-a.film/048.webp",
+    "film/carrapateira-phone-a.film/049.webp",
+    "film/carrapateira-phone-a.film/050.webp",
+    "film/carrapateira-phone-a.film/051.webp",
+    "film/carrapateira-phone-a.film/052.webp",
+    "film/carrapateira-phone-a.film/053.webp",
+    "film/carrapateira-phone-a.film/054.webp",
+    "film/carrapateira-phone-a.film/055.webp",
+    "film/carrapateira-phone-a.film/056.webp",
+    "film/carrapateira-phone-a.film/057.webp",
+    "film/carrapateira-phone-a.film/058.webp",
+    "film/carrapateira-phone-a.film/059.webp",
+    "film/carrapateira-phone-a.film/060.webp",
+    "film/carrapateira-phone-a.film/061.webp",
+    "film/carrapateira-phone-a.film/062.webp",
+    "film/carrapateira-phone-a.film/063.webp",
+    "film/carrapateira-phone-a.film/064.webp",
+    "film/carrapateira-phone-a.film/065.webp",
+    "film/carrapateira-phone-a.film/066.webp",
+    "film/carrapateira-phone-a.film/067.webp",
+    "film/carrapateira-phone-a.film/068.webp",
+    "film/carrapateira-phone-a.film/069.webp",
+    "film/carrapateira-phone-a.film/070.webp",
+    "film/carrapateira-phone-a.film/071.webp",
+    "film/carrapateira-phone-a.film/072.webp",
+    "film/carrapateira-phone-a.film/073.webp",
+    "film/carrapateira-phone-a.film/074.webp",
+    "film/carrapateira-phone-a.film/075.webp",
+    "film/carrapateira-phone-a.film/076.webp",
+    "film/carrapateira-phone-a.film/077.webp",
+    "film/carrapateira-phone-a.film/078.webp",
+    "film/carrapateira-phone-a.film/079.webp",
+    "film/carrapateira-phone-a.film/080.webp",
+    "film/carrapateira-phone-a.film/081.webp",
+    "film/carrapateira-phone-a.film/082.webp",
+    "film/carrapateira-phone-a.film/083.webp",
+    "film/carrapateira-phone-a.film/084.webp",
+    "film/carrapateira-phone-a.film/085.webp",
+    "film/carrapateira-phone-a.film/086.webp",
+    "film/carrapateira-phone-a.film/087.webp",
+    "film/carrapateira-phone-a.film/088.webp",
+    "film/carrapateira-phone-a.film/089.webp",
+    "film/carrapateira-phone-a.film/090.webp",
+    "film/carrapateira-phone-a.film/091.webp",
+    "film/carrapateira-phone-a.film/092.webp",
+    "film/carrapateira-phone-a.film/093.webp",
+    "film/carrapateira-phone-a.film/094.webp",
+    "film/carrapateira-phone-a.film/095.webp",
+    "film/carrapateira-phone-a.film/096.webp",
+    "film/carrapateira-phone-a.film/097.webp",
+    "film/carrapateira-phone-a.film/098.webp",
+    "film/carrapateira-phone-a.film/099.webp",
+    "film/carrapateira-phone-a.film/100.webp",
+    "film/carrapateira-phone-a.film/no-surf.webp",
+    "film/carrapateira-phone-a.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 8,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/carrapateira-phone-a.png",
+    "route": "carrapateira-left?h=9&life=1",
+    "size": "390x844",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 12.6,
+    "frame_ms": 17.17,
+    "total_s": 12.6,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 7.2811235269360415,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 4,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.90000000000214,
+     "H": 4.2811235269360415,
+     "P": 0.5079830192647344,
+     "at": -4.49999999999784,
+     "late": [
+      7.800000000000864,
+      12.500000000000114
+     ],
+     "first": [
+      [
+       0,
+       0.5
+      ],
+      [
+       2,
+       0.1
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       8,
+       0.2
+      ],
+      [
+       10,
+       0.7
+      ],
+      [
+       12,
+       1.2
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2.4
+      ]
+     ],
+     "z0": -57.64604004747132,
+     "face": 3.2,
+     "period": 14.7,
+     "sun": [
+      0.7502671010850136,
+      0.1873813145857246,
+      0.6340248575360558
+     ],
+     "wind": 0.3142857142857143
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@1s: GRID sea 232 wave 232",
+     "warning@1s: NEAR 0.16 r 51.7090685207727 eye 0.00 0.00 0.00",
+     "warning@2s: COLS [-1,[[174,2.272,-62.519,0,-2.481,2.628,0.384,-0.356,1.01,-2.481,2.725,0],[176,2.35,-62.601,0,-2.28,2.749,0.393,-0.4,1.01,-2.28,2.808,0.011],[178,2.436,-62.685,0.003,-2.074,2.883,0.399,-0.446,1.01",
+     "warning@2s: COLS [-0.8,[[60,4.122,-55.513,0,-3.16,4.905,0.449,-0.782,1.032,-3.16,4.582,0.016],[62,4.186,-55.865,0,-2.991,4.997,0.458,-0.81,1.03,-2.991,4.657,0.044],[64,4.234,-56.196,0,-2.891,5.064,0.465,-0.83,1.0",
+     "warning@3s: COLS [-0.6,[[58,4.053,-53.873,0,-3.207,4.809,0.427,-0.756,1.034,-3.207,4.461,0.074],[60,4.152,-54.241,0,-3.05,4.946,0.445,-0.794,1.033,-3.05,4.565,0.236],[62,4.228,-54.595,0,-2.867,5.049,0.457,-0.821,"
+    ],
+    "shared": 1
+   },
+   "wall_s": 15.2,
+   "waited_s": 130.8
+  },
+  {
+   "i": 9,
+   "name": "carrapateira-desk-a",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "route": "carrapateira-left?h=9&life=1",
+   "size": "1440x900",
+   "clock": "2027-01-01T09:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carrapateira-desk-a.png",
+   "ok": true,
+   "seconds": 17.3,
+   "exit": 0,
+   "files": [
+    "film/carrapateira-desk-a.raw.webp",
+    "film/carrapateira-desk-a.film/000.webp",
+    "film/carrapateira-desk-a.film/001.webp",
+    "film/carrapateira-desk-a.film/002.webp",
+    "film/carrapateira-desk-a.film/003.webp",
+    "film/carrapateira-desk-a.film/004.webp",
+    "film/carrapateira-desk-a.film/005.webp",
+    "film/carrapateira-desk-a.film/006.webp",
+    "film/carrapateira-desk-a.film/007.webp",
+    "film/carrapateira-desk-a.film/008.webp",
+    "film/carrapateira-desk-a.film/009.webp",
+    "film/carrapateira-desk-a.film/010.webp",
+    "film/carrapateira-desk-a.film/011.webp",
+    "film/carrapateira-desk-a.film/012.webp",
+    "film/carrapateira-desk-a.film/013.webp",
+    "film/carrapateira-desk-a.film/014.webp",
+    "film/carrapateira-desk-a.film/015.webp",
+    "film/carrapateira-desk-a.film/016.webp",
+    "film/carrapateira-desk-a.film/017.webp",
+    "film/carrapateira-desk-a.film/018.webp",
+    "film/carrapateira-desk-a.film/019.webp",
+    "film/carrapateira-desk-a.film/020.webp",
+    "film/carrapateira-desk-a.film/021.webp",
+    "film/carrapateira-desk-a.film/022.webp",
+    "film/carrapateira-desk-a.film/023.webp",
+    "film/carrapateira-desk-a.film/024.webp",
+    "film/carrapateira-desk-a.film/025.webp",
+    "film/carrapateira-desk-a.film/026.webp",
+    "film/carrapateira-desk-a.film/027.webp",
+    "film/carrapateira-desk-a.film/028.webp",
+    "film/carrapateira-desk-a.film/029.webp",
+    "film/carrapateira-desk-a.film/030.webp",
+    "film/carrapateira-desk-a.film/031.webp",
+    "film/carrapateira-desk-a.film/032.webp",
+    "film/carrapateira-desk-a.film/033.webp",
+    "film/carrapateira-desk-a.film/034.webp",
+    "film/carrapateira-desk-a.film/035.webp",
+    "film/carrapateira-desk-a.film/036.webp",
+    "film/carrapateira-desk-a.film/037.webp",
+    "film/carrapateira-desk-a.film/038.webp",
+    "film/carrapateira-desk-a.film/039.webp",
+    "film/carrapateira-desk-a.film/040.webp",
+    "film/carrapateira-desk-a.film/041.webp",
+    "film/carrapateira-desk-a.film/042.webp",
+    "film/carrapateira-desk-a.film/043.webp",
+    "film/carrapateira-desk-a.film/044.webp",
+    "film/carrapateira-desk-a.film/045.webp",
+    "film/carrapateira-desk-a.film/046.webp",
+    "film/carrapateira-desk-a.film/047.webp",
+    "film/carrapateira-desk-a.film/048.webp",
+    "film/carrapateira-desk-a.film/049.webp",
+    "film/carrapateira-desk-a.film/050.webp",
+    "film/carrapateira-desk-a.film/051.webp",
+    "film/carrapateira-desk-a.film/052.webp",
+    "film/carrapateira-desk-a.film/053.webp",
+    "film/carrapateira-desk-a.film/054.webp",
+    "film/carrapateira-desk-a.film/055.webp",
+    "film/carrapateira-desk-a.film/056.webp",
+    "film/carrapateira-desk-a.film/057.webp",
+    "film/carrapateira-desk-a.film/058.webp",
+    "film/carrapateira-desk-a.film/059.webp",
+    "film/carrapateira-desk-a.film/060.webp",
+    "film/carrapateira-desk-a.film/061.webp",
+    "film/carrapateira-desk-a.film/062.webp",
+    "film/carrapateira-desk-a.film/063.webp",
+    "film/carrapateira-desk-a.film/064.webp",
+    "film/carrapateira-desk-a.film/065.webp",
+    "film/carrapateira-desk-a.film/066.webp",
+    "film/carrapateira-desk-a.film/067.webp",
+    "film/carrapateira-desk-a.film/068.webp",
+    "film/carrapateira-desk-a.film/069.webp",
+    "film/carrapateira-desk-a.film/070.webp",
+    "film/carrapateira-desk-a.film/071.webp",
+    "film/carrapateira-desk-a.film/072.webp",
+    "film/carrapateira-desk-a.film/073.webp",
+    "film/carrapateira-desk-a.film/074.webp",
+    "film/carrapateira-desk-a.film/075.webp",
+    "film/carrapateira-desk-a.film/076.webp",
+    "film/carrapateira-desk-a.film/077.webp",
+    "film/carrapateira-desk-a.film/078.webp",
+    "film/carrapateira-desk-a.film/079.webp",
+    "film/carrapateira-desk-a.film/080.webp",
+    "film/carrapateira-desk-a.film/081.webp",
+    "film/carrapateira-desk-a.film/082.webp",
+    "film/carrapateira-desk-a.film/083.webp",
+    "film/carrapateira-desk-a.film/084.webp",
+    "film/carrapateira-desk-a.film/085.webp",
+    "film/carrapateira-desk-a.film/086.webp",
+    "film/carrapateira-desk-a.film/087.webp",
+    "film/carrapateira-desk-a.film/088.webp",
+    "film/carrapateira-desk-a.film/089.webp",
+    "film/carrapateira-desk-a.film/090.webp",
+    "film/carrapateira-desk-a.film/091.webp",
+    "film/carrapateira-desk-a.film/092.webp",
+    "film/carrapateira-desk-a.film/093.webp",
+    "film/carrapateira-desk-a.film/094.webp",
+    "film/carrapateira-desk-a.film/095.webp",
+    "film/carrapateira-desk-a.film/096.webp",
+    "film/carrapateira-desk-a.film/097.webp",
+    "film/carrapateira-desk-a.film/098.webp",
+    "film/carrapateira-desk-a.film/099.webp",
+    "film/carrapateira-desk-a.film/100.webp",
+    "film/carrapateira-desk-a.film/no-surf.webp",
+    "film/carrapateira-desk-a.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 9,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/carrapateira-desk-a.png",
+    "route": "carrapateira-left?h=9&life=1",
+    "size": "1440x900",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 13.8,
+    "frame_ms": 8.93,
+    "total_s": 13.8,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 7.2811235269360415,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 4,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.90000000000214,
+     "H": 4.2811235269360415,
+     "P": 0.5079830192647344,
+     "at": -4.49999999999784,
+     "late": [
+      7.800000000000864,
+      12.500000000000114
+     ],
+     "first": [
+      [
+       0,
+       0.5
+      ],
+      [
+       2,
+       0.1
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       8,
+       0.2
+      ],
+      [
+       10,
+       0.7
+      ],
+      [
+       12,
+       1.2
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2.4
+      ]
+     ],
+     "z0": -57.64604004747132,
+     "face": 3.2,
+     "period": 14.7,
+     "sun": [
+      0.7502671010850136,
+      0.1873813145857246,
+      0.6340248575360558
+     ],
+     "wind": 0.3142857142857143
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@2s: GRID sea 480 wave 480",
+     "warning@2s: NEAR 0.16 r 65.0999668493524 eye 0.00 0.00 0.00",
+     "warning@3s: COLS [-1,[[362,2.254,-62.499,0,-2.527,2.599,0.384,-0.345,1.01,-2.527,2.705,0],[364,2.289,-62.539,0,-2.432,2.655,0.389,-0.366,1.01,-2.432,2.743,0],[366,2.326,-62.578,0,-2.336,2.713,0.392,-0.386,1.01,-2",
+     "warning@3s: COLS [-0.8,[[124,4.097,-55.409,0,-3.213,4.868,0.447,-0.771,1.033,-3.213,4.556,0.004],[126,4.133,-55.583,0,-3.13,4.921,0.451,-0.787,1.032,-3.13,4.597,0.022],[128,4.165,-55.752,0,-3.044,4.967,0.455,-0.8",
+     "warning@4s: COLS [-0.6,[[118,3.967,-53.606,0,-3.314,4.687,0.409,-0.719,1.034,-3.314,4.375,0],[120,4.024,-53.785,0,-3.234,4.768,0.421,-0.744,1.034,-3.234,4.432,0.04],[122,4.077,-53.962,0,-3.18,4.843,0.432,-0.766,1 (2 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 17.3,
+   "waited_s": 133.8
+  },
+  {
+   "i": 10,
+   "name": "amado-phone-b",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "route": "amado?h=16&life=1",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/amado-phone-b.png",
+   "ok": true,
+   "seconds": 18.6,
+   "exit": 0,
+   "files": [
+    "film/amado-phone-b.raw.webp",
+    "film/amado-phone-b.film/000.webp",
+    "film/amado-phone-b.film/001.webp",
+    "film/amado-phone-b.film/002.webp",
+    "film/amado-phone-b.film/003.webp",
+    "film/amado-phone-b.film/004.webp",
+    "film/amado-phone-b.film/005.webp",
+    "film/amado-phone-b.film/006.webp",
+    "film/amado-phone-b.film/007.webp",
+    "film/amado-phone-b.film/008.webp",
+    "film/amado-phone-b.film/009.webp",
+    "film/amado-phone-b.film/010.webp",
+    "film/amado-phone-b.film/011.webp",
+    "film/amado-phone-b.film/012.webp",
+    "film/amado-phone-b.film/013.webp",
+    "film/amado-phone-b.film/014.webp",
+    "film/amado-phone-b.film/015.webp",
+    "film/amado-phone-b.film/016.webp",
+    "film/amado-phone-b.film/017.webp",
+    "film/amado-phone-b.film/018.webp",
+    "film/amado-phone-b.film/019.webp",
+    "film/amado-phone-b.film/020.webp",
+    "film/amado-phone-b.film/021.webp",
+    "film/amado-phone-b.film/022.webp",
+    "film/amado-phone-b.film/023.webp",
+    "film/amado-phone-b.film/024.webp",
+    "film/amado-phone-b.film/025.webp",
+    "film/amado-phone-b.film/026.webp",
+    "film/amado-phone-b.film/027.webp",
+    "film/amado-phone-b.film/028.webp",
+    "film/amado-phone-b.film/029.webp",
+    "film/amado-phone-b.film/030.webp",
+    "film/amado-phone-b.film/031.webp",
+    "film/amado-phone-b.film/032.webp",
+    "film/amado-phone-b.film/033.webp",
+    "film/amado-phone-b.film/034.webp",
+    "film/amado-phone-b.film/035.webp",
+    "film/amado-phone-b.film/036.webp",
+    "film/amado-phone-b.film/037.webp",
+    "film/amado-phone-b.film/038.webp",
+    "film/amado-phone-b.film/039.webp",
+    "film/amado-phone-b.film/040.webp",
+    "film/amado-phone-b.film/041.webp",
+    "film/amado-phone-b.film/042.webp",
+    "film/amado-phone-b.film/043.webp",
+    "film/amado-phone-b.film/044.webp",
+    "film/amado-phone-b.film/045.webp",
+    "film/amado-phone-b.film/046.webp",
+    "film/amado-phone-b.film/047.webp",
+    "film/amado-phone-b.film/048.webp",
+    "film/amado-phone-b.film/049.webp",
+    "film/amado-phone-b.film/050.webp",
+    "film/amado-phone-b.film/051.webp",
+    "film/amado-phone-b.film/052.webp",
+    "film/amado-phone-b.film/053.webp",
+    "film/amado-phone-b.film/054.webp",
+    "film/amado-phone-b.film/055.webp",
+    "film/amado-phone-b.film/056.webp",
+    "film/amado-phone-b.film/057.webp",
+    "film/amado-phone-b.film/058.webp",
+    "film/amado-phone-b.film/059.webp",
+    "film/amado-phone-b.film/060.webp",
+    "film/amado-phone-b.film/061.webp",
+    "film/amado-phone-b.film/062.webp",
+    "film/amado-phone-b.film/063.webp",
+    "film/amado-phone-b.film/064.webp",
+    "film/amado-phone-b.film/065.webp",
+    "film/amado-phone-b.film/066.webp",
+    "film/amado-phone-b.film/067.webp",
+    "film/amado-phone-b.film/068.webp",
+    "film/amado-phone-b.film/069.webp",
+    "film/amado-phone-b.film/070.webp",
+    "film/amado-phone-b.film/071.webp",
+    "film/amado-phone-b.film/072.webp",
+    "film/amado-phone-b.film/073.webp",
+    "film/amado-phone-b.film/074.webp",
+    "film/amado-phone-b.film/075.webp",
+    "film/amado-phone-b.film/076.webp",
+    "film/amado-phone-b.film/077.webp",
+    "film/amado-phone-b.film/078.webp",
+    "film/amado-phone-b.film/079.webp",
+    "film/amado-phone-b.film/080.webp",
+    "film/amado-phone-b.film/081.webp",
+    "film/amado-phone-b.film/082.webp",
+    "film/amado-phone-b.film/083.webp",
+    "film/amado-phone-b.film/084.webp",
+    "film/amado-phone-b.film/085.webp",
+    "film/amado-phone-b.film/086.webp",
+    "film/amado-phone-b.film/087.webp",
+    "film/amado-phone-b.film/088.webp",
+    "film/amado-phone-b.film/089.webp",
+    "film/amado-phone-b.film/090.webp",
+    "film/amado-phone-b.film/091.webp",
+    "film/amado-phone-b.film/092.webp",
+    "film/amado-phone-b.film/093.webp",
+    "film/amado-phone-b.film/094.webp",
+    "film/amado-phone-b.film/095.webp",
+    "film/amado-phone-b.film/096.webp",
+    "film/amado-phone-b.film/097.webp",
+    "film/amado-phone-b.film/098.webp",
+    "film/amado-phone-b.film/099.webp",
+    "film/amado-phone-b.film/100.webp",
+    "film/amado-phone-b.film/no-surf.webp",
+    "film/amado-phone-b.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 10,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/amado-phone-b.png",
+    "route": "amado?h=16&life=1",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 14.4,
+    "frame_ms": 10.18,
+    "total_s": 14.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.745557341731491,
+     "n": 75,
+     "top": 1.2236272096633911,
+     "x0": 0,
+     "way": 1,
+     "throwing": true,
+     "t0": 1100.1999999999912,
+     "H": 2.7455573417314914,
+     "P": 0.6133718404880121,
+     "at": -4.300000000008822,
+     "late": [
+      5.29999999999518,
+      4.9999999999954525
+     ],
+     "first": [
+      [
+       -36,
+       4.8
+      ],
+      [
+       -34,
+       4.6
+      ],
+      [
+       -32,
+       4.3
+      ],
+      [
+       -30,
+       4
+      ],
+      [
+       -28,
+       3.7
+      ],
+      [
+       -26,
+       3.3
+      ],
+      [
+       -24,
+       3
+      ],
+      [
+       -22,
+       2.8
+      ],
+      [
+       -20,
+       2.5
+      ],
+      [
+       -18,
+       2.3
+      ],
+      [
+       -16,
+       2.1
+      ],
+      [
+       -14,
+       1.8
+      ],
+      [
+       -12,
+       1.5
+      ],
+      [
+       -10,
+       1.2
+      ],
+      [
+       -8,
+       1
+      ],
+      [
+       -6,
+       0.7
+      ],
+      [
+       -4,
+       0.4
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0.5
+      ],
+      [
+       6,
+       0.9
+      ],
+      [
+       8,
+       1.2
+      ],
+      [
+       10,
+       1.4
+      ],
+      [
+       12,
+       1.6
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       18,
+       2.3
+      ],
+      [
+       20,
+       2.6
+      ],
+      [
+       22,
+       2.9
+      ],
+      [
+       24,
+       3.1
+      ],
+      [
+       26,
+       3.2
+      ],
+      [
+       28,
+       3
+      ],
+      [
+       30,
+       2.7
+      ],
+      [
+       32,
+       2.4
+      ],
+      [
+       34,
+       2.1
+      ],
+      [
+       36,
+       1.9
+      ]
+     ],
+     "z0": -52.306415215230835,
+     "face": 2.23,
+     "period": 14.7,
+     "sun": [
+      -0.7893101731143132,
+      0.23004973718810443,
+      -0.5692684507663649
+     ],
+     "wind": 0.7714285714285715
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@2s: GRID sea 232 wave 232",
+     "warning@2s: NEAR 0.16 r 48.64905796734485 eye 0.00 0.00 0.00",
+     "warning@2s: COLS [-1,[[24,2.901,-86.379,0,-3.579,3.348,0.772,-0.447,1.082,-3.579,3.338,0.052],[26,2.911,-85.647,0,-3.332,3.37,0.78,-0.46,1.062,-3.332,3.331,0.175],[28,2.891,-85.043,0,-3.112,3.352,0.786,-0.461,1.0",
+     "warning@2s: COLS [-0.8,[[20,2.831,-87.202,0,-4.001,3.25,0.748,-0.419,1.13,-4.001,3.257,0.009],[22,2.905,-86.2,0,-3.692,3.36,0.761,-0.455,1.116,-3.692,3.31,0.205],[24,2.95,-85.311,0,-3.421,3.43,0.772,-0.48,1.089,-",
+     "warning@3s: COLS [-0.6,[[2,1.556,-92.123,0,-6,1.649,0.399,-0.093,1.039,-6,1.865,0],[4,1.631,-91.533,0,-6,1.736,0.401,-0.106,1.026,-6,1.946,0.001],[18,2.764,-87.191,0,-4.24,3.168,0.727,-0.404,1.134,-4.24,3.161,0.1"
+    ],
+    "shared": 1
+   },
+   "wall_s": 18.6,
+   "waited_s": 169.5
+  },
+  {
+   "i": 11,
+   "name": "amado-phone-a",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "route": "amado?h=16&life=1",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/amado-phone-a.png",
+   "ok": true,
+   "seconds": 18.7,
+   "exit": 0,
+   "files": [
+    "film/amado-phone-a.raw.webp",
+    "film/amado-phone-a.film/000.webp",
+    "film/amado-phone-a.film/001.webp",
+    "film/amado-phone-a.film/002.webp",
+    "film/amado-phone-a.film/003.webp",
+    "film/amado-phone-a.film/004.webp",
+    "film/amado-phone-a.film/005.webp",
+    "film/amado-phone-a.film/006.webp",
+    "film/amado-phone-a.film/007.webp",
+    "film/amado-phone-a.film/008.webp",
+    "film/amado-phone-a.film/009.webp",
+    "film/amado-phone-a.film/010.webp",
+    "film/amado-phone-a.film/011.webp",
+    "film/amado-phone-a.film/012.webp",
+    "film/amado-phone-a.film/013.webp",
+    "film/amado-phone-a.film/014.webp",
+    "film/amado-phone-a.film/015.webp",
+    "film/amado-phone-a.film/016.webp",
+    "film/amado-phone-a.film/017.webp",
+    "film/amado-phone-a.film/018.webp",
+    "film/amado-phone-a.film/019.webp",
+    "film/amado-phone-a.film/020.webp",
+    "film/amado-phone-a.film/021.webp",
+    "film/amado-phone-a.film/022.webp",
+    "film/amado-phone-a.film/023.webp",
+    "film/amado-phone-a.film/024.webp",
+    "film/amado-phone-a.film/025.webp",
+    "film/amado-phone-a.film/026.webp",
+    "film/amado-phone-a.film/027.webp",
+    "film/amado-phone-a.film/028.webp",
+    "film/amado-phone-a.film/029.webp",
+    "film/amado-phone-a.film/030.webp",
+    "film/amado-phone-a.film/031.webp",
+    "film/amado-phone-a.film/032.webp",
+    "film/amado-phone-a.film/033.webp",
+    "film/amado-phone-a.film/034.webp",
+    "film/amado-phone-a.film/035.webp",
+    "film/amado-phone-a.film/036.webp",
+    "film/amado-phone-a.film/037.webp",
+    "film/amado-phone-a.film/038.webp",
+    "film/amado-phone-a.film/039.webp",
+    "film/amado-phone-a.film/040.webp",
+    "film/amado-phone-a.film/041.webp",
+    "film/amado-phone-a.film/042.webp",
+    "film/amado-phone-a.film/043.webp",
+    "film/amado-phone-a.film/044.webp",
+    "film/amado-phone-a.film/045.webp",
+    "film/amado-phone-a.film/046.webp",
+    "film/amado-phone-a.film/047.webp",
+    "film/amado-phone-a.film/048.webp",
+    "film/amado-phone-a.film/049.webp",
+    "film/amado-phone-a.film/050.webp",
+    "film/amado-phone-a.film/051.webp",
+    "film/amado-phone-a.film/052.webp",
+    "film/amado-phone-a.film/053.webp",
+    "film/amado-phone-a.film/054.webp",
+    "film/amado-phone-a.film/055.webp",
+    "film/amado-phone-a.film/056.webp",
+    "film/amado-phone-a.film/057.webp",
+    "film/amado-phone-a.film/058.webp",
+    "film/amado-phone-a.film/059.webp",
+    "film/amado-phone-a.film/060.webp",
+    "film/amado-phone-a.film/061.webp",
+    "film/amado-phone-a.film/062.webp",
+    "film/amado-phone-a.film/063.webp",
+    "film/amado-phone-a.film/064.webp",
+    "film/amado-phone-a.film/065.webp",
+    "film/amado-phone-a.film/066.webp",
+    "film/amado-phone-a.film/067.webp",
+    "film/amado-phone-a.film/068.webp",
+    "film/amado-phone-a.film/069.webp",
+    "film/amado-phone-a.film/070.webp",
+    "film/amado-phone-a.film/071.webp",
+    "film/amado-phone-a.film/072.webp",
+    "film/amado-phone-a.film/073.webp",
+    "film/amado-phone-a.film/074.webp",
+    "film/amado-phone-a.film/075.webp",
+    "film/amado-phone-a.film/076.webp",
+    "film/amado-phone-a.film/077.webp",
+    "film/amado-phone-a.film/078.webp",
+    "film/amado-phone-a.film/079.webp",
+    "film/amado-phone-a.film/080.webp",
+    "film/amado-phone-a.film/081.webp",
+    "film/amado-phone-a.film/082.webp",
+    "film/amado-phone-a.film/083.webp",
+    "film/amado-phone-a.film/084.webp",
+    "film/amado-phone-a.film/085.webp",
+    "film/amado-phone-a.film/086.webp",
+    "film/amado-phone-a.film/087.webp",
+    "film/amado-phone-a.film/088.webp",
+    "film/amado-phone-a.film/089.webp",
+    "film/amado-phone-a.film/090.webp",
+    "film/amado-phone-a.film/091.webp",
+    "film/amado-phone-a.film/092.webp",
+    "film/amado-phone-a.film/093.webp",
+    "film/amado-phone-a.film/094.webp",
+    "film/amado-phone-a.film/095.webp",
+    "film/amado-phone-a.film/096.webp",
+    "film/amado-phone-a.film/097.webp",
+    "film/amado-phone-a.film/098.webp",
+    "film/amado-phone-a.film/099.webp",
+    "film/amado-phone-a.film/100.webp",
+    "film/amado-phone-a.film/no-surf.webp",
+    "film/amado-phone-a.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 11,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/amado-phone-a.png",
+    "route": "amado?h=16&life=1",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 13.8,
+    "frame_ms": 33.42,
+    "total_s": 13.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.745557341731491,
+     "n": 75,
+     "top": 1.2236272096633911,
+     "x0": 0,
+     "way": 1,
+     "throwing": true,
+     "t0": 1100.1999999999912,
+     "H": 2.7455573417314914,
+     "P": 0.6133718404880121,
+     "at": -4.300000000008822,
+     "late": [
+      5.29999999999518,
+      4.9999999999954525
+     ],
+     "first": [
+      [
+       -36,
+       4.8
+      ],
+      [
+       -34,
+       4.6
+      ],
+      [
+       -32,
+       4.3
+      ],
+      [
+       -30,
+       4
+      ],
+      [
+       -28,
+       3.7
+      ],
+      [
+       -26,
+       3.3
+      ],
+      [
+       -24,
+       3
+      ],
+      [
+       -22,
+       2.8
+      ],
+      [
+       -20,
+       2.5
+      ],
+      [
+       -18,
+       2.3
+      ],
+      [
+       -16,
+       2.1
+      ],
+      [
+       -14,
+       1.8
+      ],
+      [
+       -12,
+       1.5
+      ],
+      [
+       -10,
+       1.2
+      ],
+      [
+       -8,
+       1
+      ],
+      [
+       -6,
+       0.7
+      ],
+      [
+       -4,
+       0.4
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0.5
+      ],
+      [
+       6,
+       0.9
+      ],
+      [
+       8,
+       1.2
+      ],
+      [
+       10,
+       1.4
+      ],
+      [
+       12,
+       1.6
+      ],
+      [
+       14,
+       1.8
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       18,
+       2.3
+      ],
+      [
+       20,
+       2.6
+      ],
+      [
+       22,
+       2.9
+      ],
+      [
+       24,
+       3.1
+      ],
+      [
+       26,
+       3.2
+      ],
+      [
+       28,
+       3
+      ],
+      [
+       30,
+       2.7
+      ],
+      [
+       32,
+       2.4
+      ],
+      [
+       34,
+       2.1
+      ],
+      [
+       36,
+       1.9
+      ]
+     ],
+     "z0": -52.306415215230835,
+     "face": 2.23,
+     "period": 14.7,
+     "sun": [
+      -0.7893101731143132,
+      0.23004973718810443,
+      -0.5692684507663649
+     ],
+     "wind": 0.7714285714285715
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@2s: GRID sea 232 wave 232",
+     "warning@2s: NEAR 0.16 r 48.64905796734485 eye 0.00 0.00 0.00",
+     "warning@3s: COLS [-1,[[24,2.901,-86.379,0,-3.579,3.348,0.772,-0.447,1.082,-3.579,3.338,0.052],[26,2.911,-85.647,0,-3.332,3.37,0.78,-0.46,1.062,-3.332,3.331,0.175],[28,2.891,-85.043,0,-3.112,3.352,0.786,-0.461,1.0",
+     "warning@3s: COLS [-0.8,[[20,2.831,-87.202,0,-4.001,3.25,0.748,-0.419,1.13,-4.001,3.257,0.009],[22,2.905,-86.2,0,-3.692,3.36,0.761,-0.455,1.116,-3.692,3.31,0.205],[24,2.95,-85.311,0,-3.421,3.43,0.772,-0.48,1.089,-",
+     "warning@4s: COLS [-0.6,[[2,1.556,-92.123,0,-6,1.649,0.399,-0.093,1.039,-6,1.865,0],[4,1.631,-91.533,0,-6,1.736,0.401,-0.106,1.026,-6,1.946,0.001],[18,2.764,-87.191,0,-4.24,3.168,0.727,-0.404,1.134,-4.24,3.161,0.1"
+    ],
+    "shared": 1
+   },
+   "wall_s": 18.7,
+   "waited_s": 87.2
+  },
+  {
+   "i": 12,
+   "name": "tonel-phone-b",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "route": "tonel?h=16&life=1",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/tonel-phone-b.png",
+   "ok": true,
+   "seconds": 21.2,
+   "exit": 0,
+   "files": [
+    "film/tonel-phone-b.raw.webp",
+    "film/tonel-phone-b.film/000.webp",
+    "film/tonel-phone-b.film/001.webp",
+    "film/tonel-phone-b.film/002.webp",
+    "film/tonel-phone-b.film/003.webp",
+    "film/tonel-phone-b.film/004.webp",
+    "film/tonel-phone-b.film/005.webp",
+    "film/tonel-phone-b.film/006.webp",
+    "film/tonel-phone-b.film/007.webp",
+    "film/tonel-phone-b.film/008.webp",
+    "film/tonel-phone-b.film/009.webp",
+    "film/tonel-phone-b.film/010.webp",
+    "film/tonel-phone-b.film/011.webp",
+    "film/tonel-phone-b.film/012.webp",
+    "film/tonel-phone-b.film/013.webp",
+    "film/tonel-phone-b.film/014.webp",
+    "film/tonel-phone-b.film/015.webp",
+    "film/tonel-phone-b.film/016.webp",
+    "film/tonel-phone-b.film/017.webp",
+    "film/tonel-phone-b.film/018.webp",
+    "film/tonel-phone-b.film/019.webp",
+    "film/tonel-phone-b.film/020.webp",
+    "film/tonel-phone-b.film/021.webp",
+    "film/tonel-phone-b.film/022.webp",
+    "film/tonel-phone-b.film/023.webp",
+    "film/tonel-phone-b.film/024.webp",
+    "film/tonel-phone-b.film/025.webp",
+    "film/tonel-phone-b.film/026.webp",
+    "film/tonel-phone-b.film/027.webp",
+    "film/tonel-phone-b.film/028.webp",
+    "film/tonel-phone-b.film/029.webp",
+    "film/tonel-phone-b.film/030.webp",
+    "film/tonel-phone-b.film/031.webp",
+    "film/tonel-phone-b.film/032.webp",
+    "film/tonel-phone-b.film/033.webp",
+    "film/tonel-phone-b.film/034.webp",
+    "film/tonel-phone-b.film/035.webp",
+    "film/tonel-phone-b.film/036.webp",
+    "film/tonel-phone-b.film/037.webp",
+    "film/tonel-phone-b.film/038.webp",
+    "film/tonel-phone-b.film/039.webp",
+    "film/tonel-phone-b.film/040.webp",
+    "film/tonel-phone-b.film/041.webp",
+    "film/tonel-phone-b.film/042.webp",
+    "film/tonel-phone-b.film/043.webp",
+    "film/tonel-phone-b.film/044.webp",
+    "film/tonel-phone-b.film/045.webp",
+    "film/tonel-phone-b.film/046.webp",
+    "film/tonel-phone-b.film/047.webp",
+    "film/tonel-phone-b.film/048.webp",
+    "film/tonel-phone-b.film/049.webp",
+    "film/tonel-phone-b.film/050.webp",
+    "film/tonel-phone-b.film/051.webp",
+    "film/tonel-phone-b.film/052.webp",
+    "film/tonel-phone-b.film/053.webp",
+    "film/tonel-phone-b.film/054.webp",
+    "film/tonel-phone-b.film/055.webp",
+    "film/tonel-phone-b.film/056.webp",
+    "film/tonel-phone-b.film/057.webp",
+    "film/tonel-phone-b.film/058.webp",
+    "film/tonel-phone-b.film/059.webp",
+    "film/tonel-phone-b.film/060.webp",
+    "film/tonel-phone-b.film/061.webp",
+    "film/tonel-phone-b.film/062.webp",
+    "film/tonel-phone-b.film/063.webp",
+    "film/tonel-phone-b.film/064.webp",
+    "film/tonel-phone-b.film/065.webp",
+    "film/tonel-phone-b.film/066.webp",
+    "film/tonel-phone-b.film/067.webp",
+    "film/tonel-phone-b.film/068.webp",
+    "film/tonel-phone-b.film/069.webp",
+    "film/tonel-phone-b.film/070.webp",
+    "film/tonel-phone-b.film/071.webp",
+    "film/tonel-phone-b.film/072.webp",
+    "film/tonel-phone-b.film/073.webp",
+    "film/tonel-phone-b.film/074.webp",
+    "film/tonel-phone-b.film/075.webp",
+    "film/tonel-phone-b.film/076.webp",
+    "film/tonel-phone-b.film/077.webp",
+    "film/tonel-phone-b.film/078.webp",
+    "film/tonel-phone-b.film/079.webp",
+    "film/tonel-phone-b.film/080.webp",
+    "film/tonel-phone-b.film/081.webp",
+    "film/tonel-phone-b.film/082.webp",
+    "film/tonel-phone-b.film/083.webp",
+    "film/tonel-phone-b.film/084.webp",
+    "film/tonel-phone-b.film/085.webp",
+    "film/tonel-phone-b.film/086.webp",
+    "film/tonel-phone-b.film/087.webp",
+    "film/tonel-phone-b.film/088.webp",
+    "film/tonel-phone-b.film/089.webp",
+    "film/tonel-phone-b.film/090.webp",
+    "film/tonel-phone-b.film/091.webp",
+    "film/tonel-phone-b.film/092.webp",
+    "film/tonel-phone-b.film/093.webp",
+    "film/tonel-phone-b.film/094.webp",
+    "film/tonel-phone-b.film/095.webp",
+    "film/tonel-phone-b.film/096.webp",
+    "film/tonel-phone-b.film/097.webp",
+    "film/tonel-phone-b.film/098.webp",
+    "film/tonel-phone-b.film/099.webp",
+    "film/tonel-phone-b.film/100.webp",
+    "film/tonel-phone-b.film/no-surf.webp",
+    "film/tonel-phone-b.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 12,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/tonel-phone-b.png",
+    "route": "tonel?h=16&life=1",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 15.7,
+    "frame_ms": 16.27,
+    "total_s": 15.8,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.51767600184197,
+     "n": 74,
+     "top": 1.2209203243255615,
+     "x0": 0,
+     "way": 1,
+     "throwing": true,
+     "t0": 1026.1,
+     "H": 2.5176760018419704,
+     "P": 0.7378576005931707,
+     "at": -4.500000000000227,
+     "late": [
+      6.799999999993815,
+      6.199999999994361
+     ],
+     "first": [
+      [
+       -36,
+       3.6
+      ],
+      [
+       -34,
+       4.1
+      ],
+      [
+       -32,
+       4.5
+      ],
+      [
+       -30,
+       4.7
+      ],
+      [
+       -28,
+       4.8
+      ],
+      [
+       -26,
+       4.7
+      ],
+      [
+       -24,
+       4.4
+      ],
+      [
+       -22,
+       4
+      ],
+      [
+       -20,
+       3.6
+      ],
+      [
+       -18,
+       3.1
+      ],
+      [
+       -16,
+       2.7
+      ],
+      [
+       -14,
+       2.3
+      ],
+      [
+       -12,
+       1.9
+      ],
+      [
+       -10,
+       1.5
+      ],
+      [
+       -8,
+       1.1
+      ],
+      [
+       -6,
+       0.8
+      ],
+      [
+       -4,
+       0.5
+      ],
+      [
+       -2,
+       0.1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0.6
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1.7
+      ],
+      [
+       12,
+       2
+      ],
+      [
+       14,
+       2.4
+      ],
+      [
+       16,
+       2.9
+      ],
+      [
+       18,
+       3.4
+      ],
+      [
+       20,
+       3.8
+      ],
+      [
+       22,
+       4.2
+      ],
+      [
+       24,
+       4.6
+      ],
+      [
+       26,
+       4.9
+      ],
+      [
+       28,
+       5.2
+      ],
+      [
+       30,
+       5.4
+      ],
+      [
+       32,
+       5.5
+      ],
+      [
+       34,
+       5.5
+      ],
+      [
+       36,
+       5.5
+      ]
+     ],
+     "z0": -51.290538564606905,
+     "face": 1.99,
+     "period": 13.9,
+     "sun": [
+      -0.45968598529401644,
+      0.23174790349415733,
+      -0.8573107395514955
+     ],
+     "wind": 0.7714285714285715
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@4s: GRID sea 232 wave 232",
+     "warning@4s: NEAR 0.16 r 53.55786313292924 eye 0.00 0.00 0.00",
+     "warning@4s: COLS [-1,[[0,2.208,-74.048,0,-0.72,2.731,0.399,-0.523,1.03,-0.72,2.507,0],[2,2.311,-73.508,0.319,-0.743,2.856,0.401,-0.545,1.024,-0.743,2.619,0.045],[4,2.425,-73.076,0.994,-1.014,2.971,0.439,-0.546,1.",
+     "warning@4s: COLS [-0.8,[[0,2.161,-73.04,0,-0.521,2.686,0.399,-0.524,1.03,-0.521,2.507,0],[2,2.263,-72.5,0.319,-0.548,2.811,0.401,-0.548,1.024,-0.548,2.619,0.045],[4,2.375,-72.069,1,-0.823,2.931,0.439,-0.556,1.014 (3 like this)",
+     "warning@6s: COLS [-0.2,[[0,2.065,-70.02,0,0.076,2.577,0.399,-0.513,1.03,0.076,2.507,0],[2,2.16,-69.48,0.319,0.037,2.695,0.401,-0.535,1.023,0.037,2.619,0.045],[4,2.24,-69.049,1,-0.249,2.799,0.439,-0.558,1.014,-0.2"
+    ],
+    "shared": 1
+   },
+   "wall_s": 21.2,
+   "waited_s": 175.2
+  },
+  {
+   "i": 13,
+   "name": "tonel-phone-a",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "route": "tonel?h=16&life=1",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/tonel-phone-a.png",
+   "ok": true,
+   "seconds": 21.8,
+   "exit": 0,
+   "files": [
+    "film/tonel-phone-a.raw.webp",
+    "film/tonel-phone-a.film/000.webp",
+    "film/tonel-phone-a.film/001.webp",
+    "film/tonel-phone-a.film/002.webp",
+    "film/tonel-phone-a.film/003.webp",
+    "film/tonel-phone-a.film/004.webp",
+    "film/tonel-phone-a.film/005.webp",
+    "film/tonel-phone-a.film/006.webp",
+    "film/tonel-phone-a.film/007.webp",
+    "film/tonel-phone-a.film/008.webp",
+    "film/tonel-phone-a.film/009.webp",
+    "film/tonel-phone-a.film/010.webp",
+    "film/tonel-phone-a.film/011.webp",
+    "film/tonel-phone-a.film/012.webp",
+    "film/tonel-phone-a.film/013.webp",
+    "film/tonel-phone-a.film/014.webp",
+    "film/tonel-phone-a.film/015.webp",
+    "film/tonel-phone-a.film/016.webp",
+    "film/tonel-phone-a.film/017.webp",
+    "film/tonel-phone-a.film/018.webp",
+    "film/tonel-phone-a.film/019.webp",
+    "film/tonel-phone-a.film/020.webp",
+    "film/tonel-phone-a.film/021.webp",
+    "film/tonel-phone-a.film/022.webp",
+    "film/tonel-phone-a.film/023.webp",
+    "film/tonel-phone-a.film/024.webp",
+    "film/tonel-phone-a.film/025.webp",
+    "film/tonel-phone-a.film/026.webp",
+    "film/tonel-phone-a.film/027.webp",
+    "film/tonel-phone-a.film/028.webp",
+    "film/tonel-phone-a.film/029.webp",
+    "film/tonel-phone-a.film/030.webp",
+    "film/tonel-phone-a.film/031.webp",
+    "film/tonel-phone-a.film/032.webp",
+    "film/tonel-phone-a.film/033.webp",
+    "film/tonel-phone-a.film/034.webp",
+    "film/tonel-phone-a.film/035.webp",
+    "film/tonel-phone-a.film/036.webp",
+    "film/tonel-phone-a.film/037.webp",
+    "film/tonel-phone-a.film/038.webp",
+    "film/tonel-phone-a.film/039.webp",
+    "film/tonel-phone-a.film/040.webp",
+    "film/tonel-phone-a.film/041.webp",
+    "film/tonel-phone-a.film/042.webp",
+    "film/tonel-phone-a.film/043.webp",
+    "film/tonel-phone-a.film/044.webp",
+    "film/tonel-phone-a.film/045.webp",
+    "film/tonel-phone-a.film/046.webp",
+    "film/tonel-phone-a.film/047.webp",
+    "film/tonel-phone-a.film/048.webp",
+    "film/tonel-phone-a.film/049.webp",
+    "film/tonel-phone-a.film/050.webp",
+    "film/tonel-phone-a.film/051.webp",
+    "film/tonel-phone-a.film/052.webp",
+    "film/tonel-phone-a.film/053.webp",
+    "film/tonel-phone-a.film/054.webp",
+    "film/tonel-phone-a.film/055.webp",
+    "film/tonel-phone-a.film/056.webp",
+    "film/tonel-phone-a.film/057.webp",
+    "film/tonel-phone-a.film/058.webp",
+    "film/tonel-phone-a.film/059.webp",
+    "film/tonel-phone-a.film/060.webp",
+    "film/tonel-phone-a.film/061.webp",
+    "film/tonel-phone-a.film/062.webp",
+    "film/tonel-phone-a.film/063.webp",
+    "film/tonel-phone-a.film/064.webp",
+    "film/tonel-phone-a.film/065.webp",
+    "film/tonel-phone-a.film/066.webp",
+    "film/tonel-phone-a.film/067.webp",
+    "film/tonel-phone-a.film/068.webp",
+    "film/tonel-phone-a.film/069.webp",
+    "film/tonel-phone-a.film/070.webp",
+    "film/tonel-phone-a.film/071.webp",
+    "film/tonel-phone-a.film/072.webp",
+    "film/tonel-phone-a.film/073.webp",
+    "film/tonel-phone-a.film/074.webp",
+    "film/tonel-phone-a.film/075.webp",
+    "film/tonel-phone-a.film/076.webp",
+    "film/tonel-phone-a.film/077.webp",
+    "film/tonel-phone-a.film/078.webp",
+    "film/tonel-phone-a.film/079.webp",
+    "film/tonel-phone-a.film/080.webp",
+    "film/tonel-phone-a.film/081.webp",
+    "film/tonel-phone-a.film/082.webp",
+    "film/tonel-phone-a.film/083.webp",
+    "film/tonel-phone-a.film/084.webp",
+    "film/tonel-phone-a.film/085.webp",
+    "film/tonel-phone-a.film/086.webp",
+    "film/tonel-phone-a.film/087.webp",
+    "film/tonel-phone-a.film/088.webp",
+    "film/tonel-phone-a.film/089.webp",
+    "film/tonel-phone-a.film/090.webp",
+    "film/tonel-phone-a.film/091.webp",
+    "film/tonel-phone-a.film/092.webp",
+    "film/tonel-phone-a.film/093.webp",
+    "film/tonel-phone-a.film/094.webp",
+    "film/tonel-phone-a.film/095.webp",
+    "film/tonel-phone-a.film/096.webp",
+    "film/tonel-phone-a.film/097.webp",
+    "film/tonel-phone-a.film/098.webp",
+    "film/tonel-phone-a.film/099.webp",
+    "film/tonel-phone-a.film/100.webp",
+    "film/tonel-phone-a.film/no-surf.webp",
+    "film/tonel-phone-a.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 13,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/tonel-phone-a.png",
+    "route": "tonel?h=16&life=1",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 13.1,
+    "frame_ms": 18.86,
+    "total_s": 13.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.51767600184197,
+     "n": 74,
+     "top": 1.2209203243255615,
+     "x0": 0,
+     "way": 1,
+     "throwing": true,
+     "t0": 1026.1,
+     "H": 2.5176760018419704,
+     "P": 0.7378576005931707,
+     "at": -4.500000000000227,
+     "late": [
+      6.799999999993815,
+      6.199999999994361
+     ],
+     "first": [
+      [
+       -36,
+       3.6
+      ],
+      [
+       -34,
+       4.1
+      ],
+      [
+       -32,
+       4.5
+      ],
+      [
+       -30,
+       4.7
+      ],
+      [
+       -28,
+       4.8
+      ],
+      [
+       -26,
+       4.7
+      ],
+      [
+       -24,
+       4.4
+      ],
+      [
+       -22,
+       4
+      ],
+      [
+       -20,
+       3.6
+      ],
+      [
+       -18,
+       3.1
+      ],
+      [
+       -16,
+       2.7
+      ],
+      [
+       -14,
+       2.3
+      ],
+      [
+       -12,
+       1.9
+      ],
+      [
+       -10,
+       1.5
+      ],
+      [
+       -8,
+       1.1
+      ],
+      [
+       -6,
+       0.8
+      ],
+      [
+       -4,
+       0.5
+      ],
+      [
+       -2,
+       0.1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.2
+      ],
+      [
+       4,
+       0.6
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       8,
+       1.3
+      ],
+      [
+       10,
+       1.7
+      ],
+      [
+       12,
+       2
+      ],
+      [
+       14,
+       2.4
+      ],
+      [
+       16,
+       2.9
+      ],
+      [
+       18,
+       3.4
+      ],
+      [
+       20,
+       3.8
+      ],
+      [
+       22,
+       4.2
+      ],
+      [
+       24,
+       4.6
+      ],
+      [
+       26,
+       4.9
+      ],
+      [
+       28,
+       5.2
+      ],
+      [
+       30,
+       5.4
+      ],
+      [
+       32,
+       5.5
+      ],
+      [
+       34,
+       5.5
+      ],
+      [
+       36,
+       5.5
+      ]
+     ],
+     "z0": -51.290538564606905,
+     "face": 1.99,
+     "period": 13.9,
+     "sun": [
+      -0.45968598529401644,
+      0.23174790349415733,
+      -0.8573107395514955
+     ],
+     "wind": 0.7714285714285715
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@2s: GRID sea 232 wave 232",
+     "warning@2s: NEAR 0.16 r 53.55786313292924 eye 0.00 0.00 0.00",
+     "warning@2s: COLS [-1,[[0,2.208,-74.048,0,-0.72,2.731,0.399,-0.523,1.03,-0.72,2.507,0],[2,2.311,-73.508,0.319,-0.743,2.856,0.401,-0.545,1.024,-0.743,2.619,0.045],[4,2.425,-73.076,0.994,-1.014,2.971,0.439,-0.546,1.",
+     "warning@3s: COLS [-0.8,[[0,2.161,-73.04,0,-0.521,2.686,0.399,-0.524,1.03,-0.521,2.507,0],[2,2.263,-72.5,0.319,-0.548,2.811,0.401,-0.548,1.024,-0.548,2.619,0.045],[4,2.375,-72.069,1,-0.823,2.931,0.439,-0.556,1.014 (3 like this)",
+     "warning@4s: COLS [-0.2,[[0,2.065,-70.02,0,0.076,2.577,0.399,-0.513,1.03,0.076,2.507,0],[2,2.16,-69.48,0.319,0.037,2.695,0.401,-0.535,1.023,0.037,2.619,0.045],[4,2.24,-69.049,1,-0.249,2.799,0.439,-0.558,1.014,-0.2"
+    ],
+    "shared": 1
+   },
+   "wall_s": 21.8,
+   "waited_s": 190.2
+  },
+  {
+   "i": 14,
+   "name": "zavial-phone-b",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "route": "zavial-point?h=15&life=1",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/zavial-phone-b.png",
+   "ok": true,
+   "seconds": 24,
+   "exit": 0,
+   "files": [
+    "film/zavial-phone-b.raw.webp",
+    "film/zavial-phone-b.film/000.webp",
+    "film/zavial-phone-b.film/001.webp",
+    "film/zavial-phone-b.film/002.webp",
+    "film/zavial-phone-b.film/003.webp",
+    "film/zavial-phone-b.film/004.webp",
+    "film/zavial-phone-b.film/005.webp",
+    "film/zavial-phone-b.film/006.webp",
+    "film/zavial-phone-b.film/007.webp",
+    "film/zavial-phone-b.film/008.webp",
+    "film/zavial-phone-b.film/009.webp",
+    "film/zavial-phone-b.film/010.webp",
+    "film/zavial-phone-b.film/011.webp",
+    "film/zavial-phone-b.film/012.webp",
+    "film/zavial-phone-b.film/013.webp",
+    "film/zavial-phone-b.film/014.webp",
+    "film/zavial-phone-b.film/015.webp",
+    "film/zavial-phone-b.film/016.webp",
+    "film/zavial-phone-b.film/017.webp",
+    "film/zavial-phone-b.film/018.webp",
+    "film/zavial-phone-b.film/019.webp",
+    "film/zavial-phone-b.film/020.webp",
+    "film/zavial-phone-b.film/021.webp",
+    "film/zavial-phone-b.film/022.webp",
+    "film/zavial-phone-b.film/023.webp",
+    "film/zavial-phone-b.film/024.webp",
+    "film/zavial-phone-b.film/025.webp",
+    "film/zavial-phone-b.film/026.webp",
+    "film/zavial-phone-b.film/027.webp",
+    "film/zavial-phone-b.film/028.webp",
+    "film/zavial-phone-b.film/029.webp",
+    "film/zavial-phone-b.film/030.webp",
+    "film/zavial-phone-b.film/031.webp",
+    "film/zavial-phone-b.film/032.webp",
+    "film/zavial-phone-b.film/033.webp",
+    "film/zavial-phone-b.film/034.webp",
+    "film/zavial-phone-b.film/035.webp",
+    "film/zavial-phone-b.film/036.webp",
+    "film/zavial-phone-b.film/037.webp",
+    "film/zavial-phone-b.film/038.webp",
+    "film/zavial-phone-b.film/039.webp",
+    "film/zavial-phone-b.film/040.webp",
+    "film/zavial-phone-b.film/041.webp",
+    "film/zavial-phone-b.film/042.webp",
+    "film/zavial-phone-b.film/043.webp",
+    "film/zavial-phone-b.film/044.webp",
+    "film/zavial-phone-b.film/045.webp",
+    "film/zavial-phone-b.film/046.webp",
+    "film/zavial-phone-b.film/047.webp",
+    "film/zavial-phone-b.film/048.webp",
+    "film/zavial-phone-b.film/049.webp",
+    "film/zavial-phone-b.film/050.webp",
+    "film/zavial-phone-b.film/051.webp",
+    "film/zavial-phone-b.film/052.webp",
+    "film/zavial-phone-b.film/053.webp",
+    "film/zavial-phone-b.film/054.webp",
+    "film/zavial-phone-b.film/055.webp",
+    "film/zavial-phone-b.film/056.webp",
+    "film/zavial-phone-b.film/057.webp",
+    "film/zavial-phone-b.film/058.webp",
+    "film/zavial-phone-b.film/059.webp",
+    "film/zavial-phone-b.film/060.webp",
+    "film/zavial-phone-b.film/061.webp",
+    "film/zavial-phone-b.film/062.webp",
+    "film/zavial-phone-b.film/063.webp",
+    "film/zavial-phone-b.film/064.webp",
+    "film/zavial-phone-b.film/065.webp",
+    "film/zavial-phone-b.film/066.webp",
+    "film/zavial-phone-b.film/067.webp",
+    "film/zavial-phone-b.film/068.webp",
+    "film/zavial-phone-b.film/069.webp",
+    "film/zavial-phone-b.film/070.webp",
+    "film/zavial-phone-b.film/071.webp",
+    "film/zavial-phone-b.film/072.webp",
+    "film/zavial-phone-b.film/073.webp",
+    "film/zavial-phone-b.film/074.webp",
+    "film/zavial-phone-b.film/075.webp",
+    "film/zavial-phone-b.film/076.webp",
+    "film/zavial-phone-b.film/077.webp",
+    "film/zavial-phone-b.film/078.webp",
+    "film/zavial-phone-b.film/079.webp",
+    "film/zavial-phone-b.film/080.webp",
+    "film/zavial-phone-b.film/081.webp",
+    "film/zavial-phone-b.film/082.webp",
+    "film/zavial-phone-b.film/083.webp",
+    "film/zavial-phone-b.film/084.webp",
+    "film/zavial-phone-b.film/085.webp",
+    "film/zavial-phone-b.film/086.webp",
+    "film/zavial-phone-b.film/087.webp",
+    "film/zavial-phone-b.film/088.webp",
+    "film/zavial-phone-b.film/089.webp",
+    "film/zavial-phone-b.film/090.webp",
+    "film/zavial-phone-b.film/091.webp",
+    "film/zavial-phone-b.film/092.webp",
+    "film/zavial-phone-b.film/093.webp",
+    "film/zavial-phone-b.film/094.webp",
+    "film/zavial-phone-b.film/095.webp",
+    "film/zavial-phone-b.film/096.webp",
+    "film/zavial-phone-b.film/097.webp",
+    "film/zavial-phone-b.film/098.webp",
+    "film/zavial-phone-b.film/099.webp",
+    "film/zavial-phone-b.film/100.webp",
+    "film/zavial-phone-b.film/no-surf.webp",
+    "film/zavial-phone-b.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 14,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/zavial-phone-b.png",
+    "route": "zavial-point?h=15&life=1",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 17.1,
+    "frame_ms": 56.77,
+    "total_s": 17.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.72873224244482,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 12,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.10000000000196,
+     "H": 2.7287322424448197,
+     "P": 0.6758810067153317,
+     "at": -5.299999999998022,
+     "late": [
+      10.800000000000637,
+      11.600000000000819
+     ],
+     "first": [
+      [
+       -24,
+       9.6
+      ],
+      [
+       -22,
+       9
+      ],
+      [
+       -20,
+       8.5
+      ],
+      [
+       -18,
+       8.2
+      ],
+      [
+       -16,
+       8.1
+      ],
+      [
+       -14,
+       7.9
+      ],
+      [
+       -12,
+       7.6
+      ],
+      [
+       -10,
+       7.3
+      ],
+      [
+       -8,
+       6.8
+      ],
+      [
+       -6,
+       6.1
+      ],
+      [
+       -4,
+       5.4
+      ],
+      [
+       -2,
+       4.7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3.2
+      ],
+      [
+       4,
+       2.5
+      ],
+      [
+       6,
+       1.8
+      ],
+      [
+       8,
+       1.1
+      ],
+      [
+       10,
+       0.4
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0.7
+      ],
+      [
+       18,
+       1.4
+      ],
+      [
+       20,
+       2.1
+      ]
+     ],
+     "z0": -53.687724450509684,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@4s: GRID sea 232 wave 232",
+     "warning@4s: NEAR 0.16 r 98.99191264985511 eye 0.00 0.00 0.00",
+     "warning@5s: COLS [-1,[[128,1.321,9.808,0,1.402,1.674,0.399,-0.353,1.083,1.402,1.56,0],[130,1.343,10.121,0,1.712,1.691,0.399,-0.348,1.079,1.712,1.575,0],[132,1.366,10.417,0.007,1.991,1.706,0.399,-0.34,1.072,1.991,",
+     "warning@5s: COLS [-0.8,[[128,1.328,10.826,0,1.655,1.681,0.399,-0.354,1.083,1.655,1.56,0],[130,1.338,11.139,0,1.963,1.685,0.399,-0.347,1.079,1.963,1.575,0],[132,1.351,11.436,0.007,2.241,1.688,0.399,-0.337,1.072,2.",
+     "warning@6s: COLS [-0.6,[[128,1.336,11.845,0,1.907,1.69,0.399,-0.353,1.083,1.907,1.56,0],[130,1.33,12.158,0,2.214,1.674,0.399,-0.345,1.079,2.214,1.575,0],[132,1.322,12.454,0.006,2.491,1.657,0.399,-0.335,1.072,2.49"
+    ],
+    "shared": 1
+   },
+   "wall_s": 24,
+   "waited_s": 212
+  },
+  {
+   "i": 15,
+   "name": "zavial-desk-b",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "route": "zavial-point?h=15&life=1",
+   "size": "1440x900",
+   "clock": "2027-01-01T15:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/zavial-desk-b.png",
+   "ok": true,
+   "seconds": 23.6,
+   "exit": 0,
+   "files": [
+    "film/zavial-desk-b.raw.webp",
+    "film/zavial-desk-b.film/000.webp",
+    "film/zavial-desk-b.film/001.webp",
+    "film/zavial-desk-b.film/002.webp",
+    "film/zavial-desk-b.film/003.webp",
+    "film/zavial-desk-b.film/004.webp",
+    "film/zavial-desk-b.film/005.webp",
+    "film/zavial-desk-b.film/006.webp",
+    "film/zavial-desk-b.film/007.webp",
+    "film/zavial-desk-b.film/008.webp",
+    "film/zavial-desk-b.film/009.webp",
+    "film/zavial-desk-b.film/010.webp",
+    "film/zavial-desk-b.film/011.webp",
+    "film/zavial-desk-b.film/012.webp",
+    "film/zavial-desk-b.film/013.webp",
+    "film/zavial-desk-b.film/014.webp",
+    "film/zavial-desk-b.film/015.webp",
+    "film/zavial-desk-b.film/016.webp",
+    "film/zavial-desk-b.film/017.webp",
+    "film/zavial-desk-b.film/018.webp",
+    "film/zavial-desk-b.film/019.webp",
+    "film/zavial-desk-b.film/020.webp",
+    "film/zavial-desk-b.film/021.webp",
+    "film/zavial-desk-b.film/022.webp",
+    "film/zavial-desk-b.film/023.webp",
+    "film/zavial-desk-b.film/024.webp",
+    "film/zavial-desk-b.film/025.webp",
+    "film/zavial-desk-b.film/026.webp",
+    "film/zavial-desk-b.film/027.webp",
+    "film/zavial-desk-b.film/028.webp",
+    "film/zavial-desk-b.film/029.webp",
+    "film/zavial-desk-b.film/030.webp",
+    "film/zavial-desk-b.film/031.webp",
+    "film/zavial-desk-b.film/032.webp",
+    "film/zavial-desk-b.film/033.webp",
+    "film/zavial-desk-b.film/034.webp",
+    "film/zavial-desk-b.film/035.webp",
+    "film/zavial-desk-b.film/036.webp",
+    "film/zavial-desk-b.film/037.webp",
+    "film/zavial-desk-b.film/038.webp",
+    "film/zavial-desk-b.film/039.webp",
+    "film/zavial-desk-b.film/040.webp",
+    "film/zavial-desk-b.film/041.webp",
+    "film/zavial-desk-b.film/042.webp",
+    "film/zavial-desk-b.film/043.webp",
+    "film/zavial-desk-b.film/044.webp",
+    "film/zavial-desk-b.film/045.webp",
+    "film/zavial-desk-b.film/046.webp",
+    "film/zavial-desk-b.film/047.webp",
+    "film/zavial-desk-b.film/048.webp",
+    "film/zavial-desk-b.film/049.webp",
+    "film/zavial-desk-b.film/050.webp",
+    "film/zavial-desk-b.film/051.webp",
+    "film/zavial-desk-b.film/052.webp",
+    "film/zavial-desk-b.film/053.webp",
+    "film/zavial-desk-b.film/054.webp",
+    "film/zavial-desk-b.film/055.webp",
+    "film/zavial-desk-b.film/056.webp",
+    "film/zavial-desk-b.film/057.webp",
+    "film/zavial-desk-b.film/058.webp",
+    "film/zavial-desk-b.film/059.webp",
+    "film/zavial-desk-b.film/060.webp",
+    "film/zavial-desk-b.film/061.webp",
+    "film/zavial-desk-b.film/062.webp",
+    "film/zavial-desk-b.film/063.webp",
+    "film/zavial-desk-b.film/064.webp",
+    "film/zavial-desk-b.film/065.webp",
+    "film/zavial-desk-b.film/066.webp",
+    "film/zavial-desk-b.film/067.webp",
+    "film/zavial-desk-b.film/068.webp",
+    "film/zavial-desk-b.film/069.webp",
+    "film/zavial-desk-b.film/070.webp",
+    "film/zavial-desk-b.film/071.webp",
+    "film/zavial-desk-b.film/072.webp",
+    "film/zavial-desk-b.film/073.webp",
+    "film/zavial-desk-b.film/074.webp",
+    "film/zavial-desk-b.film/075.webp",
+    "film/zavial-desk-b.film/076.webp",
+    "film/zavial-desk-b.film/077.webp",
+    "film/zavial-desk-b.film/078.webp",
+    "film/zavial-desk-b.film/079.webp",
+    "film/zavial-desk-b.film/080.webp",
+    "film/zavial-desk-b.film/081.webp",
+    "film/zavial-desk-b.film/082.webp",
+    "film/zavial-desk-b.film/083.webp",
+    "film/zavial-desk-b.film/084.webp",
+    "film/zavial-desk-b.film/085.webp",
+    "film/zavial-desk-b.film/086.webp",
+    "film/zavial-desk-b.film/087.webp",
+    "film/zavial-desk-b.film/088.webp",
+    "film/zavial-desk-b.film/089.webp",
+    "film/zavial-desk-b.film/090.webp",
+    "film/zavial-desk-b.film/091.webp",
+    "film/zavial-desk-b.film/092.webp",
+    "film/zavial-desk-b.film/093.webp",
+    "film/zavial-desk-b.film/094.webp",
+    "film/zavial-desk-b.film/095.webp",
+    "film/zavial-desk-b.film/096.webp",
+    "film/zavial-desk-b.film/097.webp",
+    "film/zavial-desk-b.film/098.webp",
+    "film/zavial-desk-b.film/099.webp",
+    "film/zavial-desk-b.film/100.webp",
+    "film/zavial-desk-b.film/no-surf.webp",
+    "film/zavial-desk-b.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 15,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/zavial-desk-b.png",
+    "route": "zavial-point?h=15&life=1",
+    "size": "1440x900",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 14.5,
+    "frame_ms": 15.74,
+    "total_s": 14.6,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.72873224244482,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 12,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.10000000000196,
+     "H": 2.7287322424448197,
+     "P": 0.6758810067153317,
+     "at": -5.299999999998022,
+     "late": [
+      10.800000000000637,
+      11.600000000000819
+     ],
+     "first": [
+      [
+       -24,
+       9.6
+      ],
+      [
+       -22,
+       9
+      ],
+      [
+       -20,
+       8.5
+      ],
+      [
+       -18,
+       8.2
+      ],
+      [
+       -16,
+       8.1
+      ],
+      [
+       -14,
+       7.9
+      ],
+      [
+       -12,
+       7.6
+      ],
+      [
+       -10,
+       7.3
+      ],
+      [
+       -8,
+       6.8
+      ],
+      [
+       -6,
+       6.1
+      ],
+      [
+       -4,
+       5.4
+      ],
+      [
+       -2,
+       4.7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3.2
+      ],
+      [
+       4,
+       2.5
+      ],
+      [
+       6,
+       1.8
+      ],
+      [
+       8,
+       1.1
+      ],
+      [
+       10,
+       0.4
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0.7
+      ],
+      [
+       18,
+       1.4
+      ],
+      [
+       20,
+       2.1
+      ]
+     ],
+     "z0": -53.687724450509684,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@3s: GRID sea 480 wave 480",
+     "warning@3s: NEAR 0.16 r 65.34127041305337 eye 0.00 0.00 0.00",
+     "warning@3s: COLS [-1,[[266,1.317,9.728,0,1.3,1.67,0.399,-0.353,1.083,1.3,1.556,0],[268,1.326,9.881,0,1.469,1.678,0.399,-0.352,1.082,1.469,1.563,0],[270,1.337,10.032,0,1.637,1.686,0.399,-0.35,1.081,1.637,1.57,0],[",
+     "warning@4s: COLS [-0.8,[[266,1.325,10.747,0,1.553,1.679,0.399,-0.354,1.083,1.553,1.556,0],[268,1.33,10.9,0,1.721,1.682,0.399,-0.352,1.082,1.721,1.563,0],[270,1.335,11.05,0,1.889,1.684,0.399,-0.349,1.081,1.889,1.5",
+     "warning@4s: COLS [-0.6,[[266,1.335,11.765,0,1.806,1.689,0.399,-0.354,1.083,1.806,1.556,0],[268,1.335,11.918,0,1.973,1.686,0.399,-0.351,1.082,1.973,1.563,0],[270,1.332,12.069,0,2.14,1.679,0.399,-0.347,1.081,2.14,1"
+    ],
+    "shared": 1
+   },
+   "wall_s": 23.6,
+   "waited_s": 189.5
+  },
+  {
+   "i": 16,
+   "name": "zavial-phone-a",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "route": "zavial-point?h=15&life=1",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/zavial-phone-a.png",
+   "ok": true,
+   "seconds": 27.2,
+   "exit": 0,
+   "files": [
+    "film/zavial-phone-a.raw.webp",
+    "film/zavial-phone-a.film/000.webp",
+    "film/zavial-phone-a.film/001.webp",
+    "film/zavial-phone-a.film/002.webp",
+    "film/zavial-phone-a.film/003.webp",
+    "film/zavial-phone-a.film/004.webp",
+    "film/zavial-phone-a.film/005.webp",
+    "film/zavial-phone-a.film/006.webp",
+    "film/zavial-phone-a.film/007.webp",
+    "film/zavial-phone-a.film/008.webp",
+    "film/zavial-phone-a.film/009.webp",
+    "film/zavial-phone-a.film/010.webp",
+    "film/zavial-phone-a.film/011.webp",
+    "film/zavial-phone-a.film/012.webp",
+    "film/zavial-phone-a.film/013.webp",
+    "film/zavial-phone-a.film/014.webp",
+    "film/zavial-phone-a.film/015.webp",
+    "film/zavial-phone-a.film/016.webp",
+    "film/zavial-phone-a.film/017.webp",
+    "film/zavial-phone-a.film/018.webp",
+    "film/zavial-phone-a.film/019.webp",
+    "film/zavial-phone-a.film/020.webp",
+    "film/zavial-phone-a.film/021.webp",
+    "film/zavial-phone-a.film/022.webp",
+    "film/zavial-phone-a.film/023.webp",
+    "film/zavial-phone-a.film/024.webp",
+    "film/zavial-phone-a.film/025.webp",
+    "film/zavial-phone-a.film/026.webp",
+    "film/zavial-phone-a.film/027.webp",
+    "film/zavial-phone-a.film/028.webp",
+    "film/zavial-phone-a.film/029.webp",
+    "film/zavial-phone-a.film/030.webp",
+    "film/zavial-phone-a.film/031.webp",
+    "film/zavial-phone-a.film/032.webp",
+    "film/zavial-phone-a.film/033.webp",
+    "film/zavial-phone-a.film/034.webp",
+    "film/zavial-phone-a.film/035.webp",
+    "film/zavial-phone-a.film/036.webp",
+    "film/zavial-phone-a.film/037.webp",
+    "film/zavial-phone-a.film/038.webp",
+    "film/zavial-phone-a.film/039.webp",
+    "film/zavial-phone-a.film/040.webp",
+    "film/zavial-phone-a.film/041.webp",
+    "film/zavial-phone-a.film/042.webp",
+    "film/zavial-phone-a.film/043.webp",
+    "film/zavial-phone-a.film/044.webp",
+    "film/zavial-phone-a.film/045.webp",
+    "film/zavial-phone-a.film/046.webp",
+    "film/zavial-phone-a.film/047.webp",
+    "film/zavial-phone-a.film/048.webp",
+    "film/zavial-phone-a.film/049.webp",
+    "film/zavial-phone-a.film/050.webp",
+    "film/zavial-phone-a.film/051.webp",
+    "film/zavial-phone-a.film/052.webp",
+    "film/zavial-phone-a.film/053.webp",
+    "film/zavial-phone-a.film/054.webp",
+    "film/zavial-phone-a.film/055.webp",
+    "film/zavial-phone-a.film/056.webp",
+    "film/zavial-phone-a.film/057.webp",
+    "film/zavial-phone-a.film/058.webp",
+    "film/zavial-phone-a.film/059.webp",
+    "film/zavial-phone-a.film/060.webp",
+    "film/zavial-phone-a.film/061.webp",
+    "film/zavial-phone-a.film/062.webp",
+    "film/zavial-phone-a.film/063.webp",
+    "film/zavial-phone-a.film/064.webp",
+    "film/zavial-phone-a.film/065.webp",
+    "film/zavial-phone-a.film/066.webp",
+    "film/zavial-phone-a.film/067.webp",
+    "film/zavial-phone-a.film/068.webp",
+    "film/zavial-phone-a.film/069.webp",
+    "film/zavial-phone-a.film/070.webp",
+    "film/zavial-phone-a.film/071.webp",
+    "film/zavial-phone-a.film/072.webp",
+    "film/zavial-phone-a.film/073.webp",
+    "film/zavial-phone-a.film/074.webp",
+    "film/zavial-phone-a.film/075.webp",
+    "film/zavial-phone-a.film/076.webp",
+    "film/zavial-phone-a.film/077.webp",
+    "film/zavial-phone-a.film/078.webp",
+    "film/zavial-phone-a.film/079.webp",
+    "film/zavial-phone-a.film/080.webp",
+    "film/zavial-phone-a.film/081.webp",
+    "film/zavial-phone-a.film/082.webp",
+    "film/zavial-phone-a.film/083.webp",
+    "film/zavial-phone-a.film/084.webp",
+    "film/zavial-phone-a.film/085.webp",
+    "film/zavial-phone-a.film/086.webp",
+    "film/zavial-phone-a.film/087.webp",
+    "film/zavial-phone-a.film/088.webp",
+    "film/zavial-phone-a.film/089.webp",
+    "film/zavial-phone-a.film/090.webp",
+    "film/zavial-phone-a.film/091.webp",
+    "film/zavial-phone-a.film/092.webp",
+    "film/zavial-phone-a.film/093.webp",
+    "film/zavial-phone-a.film/094.webp",
+    "film/zavial-phone-a.film/095.webp",
+    "film/zavial-phone-a.film/096.webp",
+    "film/zavial-phone-a.film/097.webp",
+    "film/zavial-phone-a.film/098.webp",
+    "film/zavial-phone-a.film/099.webp",
+    "film/zavial-phone-a.film/100.webp",
+    "film/zavial-phone-a.film/no-surf.webp",
+    "film/zavial-phone-a.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 16,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/zavial-phone-a.png",
+    "route": "zavial-point?h=15&life=1",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 17.3,
+    "frame_ms": 9.43,
+    "total_s": 17.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.72873224244482,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 12,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.10000000000196,
+     "H": 2.7287322424448197,
+     "P": 0.6758810067153317,
+     "at": -5.299999999998022,
+     "late": [
+      10.800000000000637,
+      11.600000000000819
+     ],
+     "first": [
+      [
+       -24,
+       9.6
+      ],
+      [
+       -22,
+       9
+      ],
+      [
+       -20,
+       8.5
+      ],
+      [
+       -18,
+       8.2
+      ],
+      [
+       -16,
+       8.1
+      ],
+      [
+       -14,
+       7.9
+      ],
+      [
+       -12,
+       7.6
+      ],
+      [
+       -10,
+       7.3
+      ],
+      [
+       -8,
+       6.8
+      ],
+      [
+       -6,
+       6.1
+      ],
+      [
+       -4,
+       5.4
+      ],
+      [
+       -2,
+       4.7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3.2
+      ],
+      [
+       4,
+       2.5
+      ],
+      [
+       6,
+       1.8
+      ],
+      [
+       8,
+       1.1
+      ],
+      [
+       10,
+       0.4
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0.7
+      ],
+      [
+       18,
+       1.4
+      ],
+      [
+       20,
+       2.1
+      ]
+     ],
+     "z0": -53.687724450509684,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@4s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@6s: GRID sea 232 wave 232",
+     "warning@6s: NEAR 0.16 r 98.99191264985511 eye 0.00 0.00 0.00",
+     "warning@7s: COLS [-1,[[128,1.321,9.808,0,1.402,1.674,0.399,-0.353,1.083,1.402,1.56,0],[130,1.343,10.121,0,1.712,1.691,0.399,-0.348,1.079,1.712,1.575,0],[132,1.366,10.417,0.007,1.991,1.706,0.399,-0.34,1.072,1.991,",
+     "warning@7s: COLS [-0.8,[[128,1.328,10.826,0,1.655,1.681,0.399,-0.354,1.083,1.655,1.56,0],[130,1.338,11.139,0,1.963,1.685,0.399,-0.347,1.079,1.963,1.575,0],[132,1.351,11.436,0.007,2.241,1.688,0.399,-0.337,1.072,2.",
+     "warning@8s: COLS [-0.6,[[128,1.336,11.845,0,1.907,1.69,0.399,-0.353,1.083,1.907,1.56,0],[130,1.33,12.158,0,2.214,1.674,0.399,-0.345,1.079,2.214,1.575,0],[132,1.322,12.454,0.006,2.491,1.657,0.399,-0.335,1.072,2.49"
+    ],
+    "shared": 1
+   },
+   "wall_s": 27.2,
+   "waited_s": 219.6
+  },
+  {
+   "i": 17,
+   "name": "zavial-desk-a",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "route": "zavial-point?h=15&life=1",
+   "size": "1440x900",
+   "clock": "2027-01-01T15:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/zavial-desk-a.png",
+   "ok": true,
+   "seconds": 27.4,
+   "exit": 0,
+   "files": [
+    "film/zavial-desk-a.raw.webp",
+    "film/zavial-desk-a.film/000.webp",
+    "film/zavial-desk-a.film/001.webp",
+    "film/zavial-desk-a.film/002.webp",
+    "film/zavial-desk-a.film/003.webp",
+    "film/zavial-desk-a.film/004.webp",
+    "film/zavial-desk-a.film/005.webp",
+    "film/zavial-desk-a.film/006.webp",
+    "film/zavial-desk-a.film/007.webp",
+    "film/zavial-desk-a.film/008.webp",
+    "film/zavial-desk-a.film/009.webp",
+    "film/zavial-desk-a.film/010.webp",
+    "film/zavial-desk-a.film/011.webp",
+    "film/zavial-desk-a.film/012.webp",
+    "film/zavial-desk-a.film/013.webp",
+    "film/zavial-desk-a.film/014.webp",
+    "film/zavial-desk-a.film/015.webp",
+    "film/zavial-desk-a.film/016.webp",
+    "film/zavial-desk-a.film/017.webp",
+    "film/zavial-desk-a.film/018.webp",
+    "film/zavial-desk-a.film/019.webp",
+    "film/zavial-desk-a.film/020.webp",
+    "film/zavial-desk-a.film/021.webp",
+    "film/zavial-desk-a.film/022.webp",
+    "film/zavial-desk-a.film/023.webp",
+    "film/zavial-desk-a.film/024.webp",
+    "film/zavial-desk-a.film/025.webp",
+    "film/zavial-desk-a.film/026.webp",
+    "film/zavial-desk-a.film/027.webp",
+    "film/zavial-desk-a.film/028.webp",
+    "film/zavial-desk-a.film/029.webp",
+    "film/zavial-desk-a.film/030.webp",
+    "film/zavial-desk-a.film/031.webp",
+    "film/zavial-desk-a.film/032.webp",
+    "film/zavial-desk-a.film/033.webp",
+    "film/zavial-desk-a.film/034.webp",
+    "film/zavial-desk-a.film/035.webp",
+    "film/zavial-desk-a.film/036.webp",
+    "film/zavial-desk-a.film/037.webp",
+    "film/zavial-desk-a.film/038.webp",
+    "film/zavial-desk-a.film/039.webp",
+    "film/zavial-desk-a.film/040.webp",
+    "film/zavial-desk-a.film/041.webp",
+    "film/zavial-desk-a.film/042.webp",
+    "film/zavial-desk-a.film/043.webp",
+    "film/zavial-desk-a.film/044.webp",
+    "film/zavial-desk-a.film/045.webp",
+    "film/zavial-desk-a.film/046.webp",
+    "film/zavial-desk-a.film/047.webp",
+    "film/zavial-desk-a.film/048.webp",
+    "film/zavial-desk-a.film/049.webp",
+    "film/zavial-desk-a.film/050.webp",
+    "film/zavial-desk-a.film/051.webp",
+    "film/zavial-desk-a.film/052.webp",
+    "film/zavial-desk-a.film/053.webp",
+    "film/zavial-desk-a.film/054.webp",
+    "film/zavial-desk-a.film/055.webp",
+    "film/zavial-desk-a.film/056.webp",
+    "film/zavial-desk-a.film/057.webp",
+    "film/zavial-desk-a.film/058.webp",
+    "film/zavial-desk-a.film/059.webp",
+    "film/zavial-desk-a.film/060.webp",
+    "film/zavial-desk-a.film/061.webp",
+    "film/zavial-desk-a.film/062.webp",
+    "film/zavial-desk-a.film/063.webp",
+    "film/zavial-desk-a.film/064.webp",
+    "film/zavial-desk-a.film/065.webp",
+    "film/zavial-desk-a.film/066.webp",
+    "film/zavial-desk-a.film/067.webp",
+    "film/zavial-desk-a.film/068.webp",
+    "film/zavial-desk-a.film/069.webp",
+    "film/zavial-desk-a.film/070.webp",
+    "film/zavial-desk-a.film/071.webp",
+    "film/zavial-desk-a.film/072.webp",
+    "film/zavial-desk-a.film/073.webp",
+    "film/zavial-desk-a.film/074.webp",
+    "film/zavial-desk-a.film/075.webp",
+    "film/zavial-desk-a.film/076.webp",
+    "film/zavial-desk-a.film/077.webp",
+    "film/zavial-desk-a.film/078.webp",
+    "film/zavial-desk-a.film/079.webp",
+    "film/zavial-desk-a.film/080.webp",
+    "film/zavial-desk-a.film/081.webp",
+    "film/zavial-desk-a.film/082.webp",
+    "film/zavial-desk-a.film/083.webp",
+    "film/zavial-desk-a.film/084.webp",
+    "film/zavial-desk-a.film/085.webp",
+    "film/zavial-desk-a.film/086.webp",
+    "film/zavial-desk-a.film/087.webp",
+    "film/zavial-desk-a.film/088.webp",
+    "film/zavial-desk-a.film/089.webp",
+    "film/zavial-desk-a.film/090.webp",
+    "film/zavial-desk-a.film/091.webp",
+    "film/zavial-desk-a.film/092.webp",
+    "film/zavial-desk-a.film/093.webp",
+    "film/zavial-desk-a.film/094.webp",
+    "film/zavial-desk-a.film/095.webp",
+    "film/zavial-desk-a.film/096.webp",
+    "film/zavial-desk-a.film/097.webp",
+    "film/zavial-desk-a.film/098.webp",
+    "film/zavial-desk-a.film/099.webp",
+    "film/zavial-desk-a.film/100.webp",
+    "film/zavial-desk-a.film/no-surf.webp",
+    "film/zavial-desk-a.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 17,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/zavial-desk-a.png",
+    "route": "zavial-point?h=15&life=1",
+    "size": "1440x900",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 18.4,
+    "frame_ms": 39.27,
+    "total_s": 18.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.72873224244482,
+     "n": 22,
+     "top": 1.1432663202285767,
+     "x0": 12,
+     "way": -1,
+     "throwing": true,
+     "t0": 320.10000000000196,
+     "H": 2.7287322424448197,
+     "P": 0.6758810067153317,
+     "at": -5.299999999998022,
+     "late": [
+      10.800000000000637,
+      11.600000000000819
+     ],
+     "first": [
+      [
+       -24,
+       9.6
+      ],
+      [
+       -22,
+       9
+      ],
+      [
+       -20,
+       8.5
+      ],
+      [
+       -18,
+       8.2
+      ],
+      [
+       -16,
+       8.1
+      ],
+      [
+       -14,
+       7.9
+      ],
+      [
+       -12,
+       7.6
+      ],
+      [
+       -10,
+       7.3
+      ],
+      [
+       -8,
+       6.8
+      ],
+      [
+       -6,
+       6.1
+      ],
+      [
+       -4,
+       5.4
+      ],
+      [
+       -2,
+       4.7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3.2
+      ],
+      [
+       4,
+       2.5
+      ],
+      [
+       6,
+       1.8
+      ],
+      [
+       8,
+       1.1
+      ],
+      [
+       10,
+       0.4
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0.7
+      ],
+      [
+       18,
+       1.4
+      ],
+      [
+       20,
+       2.1
+      ]
+     ],
+     "z0": -53.687724450509684,
+     "face": 2.05,
+     "period": 14.7,
+     "sun": [
+      0.4644366541875917,
+      0.36325123047297836,
+      -0.8076800962057331
+     ],
+     "wind": 0.45714285714285713
+    },
+    "errors": [
+     "warning@3s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@7s: GRID sea 480 wave 480",
+     "warning@7s: NEAR 0.16 r 65.34127041305337 eye 0.00 0.00 0.00",
+     "warning@7s: COLS [-1,[[266,1.317,9.728,0,1.3,1.67,0.399,-0.353,1.083,1.3,1.556,0],[268,1.326,9.881,0,1.469,1.678,0.399,-0.352,1.082,1.469,1.563,0],[270,1.337,10.032,0,1.637,1.686,0.399,-0.35,1.081,1.637,1.57,0],[",
+     "warning@8s: COLS [-0.8,[[266,1.325,10.747,0,1.553,1.679,0.399,-0.354,1.083,1.553,1.556,0],[268,1.33,10.9,0,1.721,1.682,0.399,-0.352,1.082,1.721,1.563,0],[270,1.335,11.05,0,1.889,1.684,0.399,-0.349,1.081,1.889,1.5",
+     "warning@8s: COLS [-0.6,[[266,1.335,11.765,0,1.806,1.689,0.399,-0.354,1.083,1.806,1.556,0],[268,1.335,11.918,0,1.973,1.686,0.399,-0.351,1.082,1.973,1.563,0],[270,1.332,12.069,0,2.14,1.679,0.399,-0.347,1.081,2.14,1"
+    ],
+    "shared": 1
+   },
+   "wall_s": 27.4,
+   "waited_s": 219.4
+  },
+  {
+   "i": 18,
+   "name": "castelejo-phone-b",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "route": "castelejo?h=12&life=1",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/castelejo-phone-b.png",
+   "ok": true,
+   "seconds": 14.1,
+   "exit": 0,
+   "files": [
+    "film/castelejo-phone-b.raw.webp",
+    "film/castelejo-phone-b.film/000.webp",
+    "film/castelejo-phone-b.film/001.webp",
+    "film/castelejo-phone-b.film/002.webp",
+    "film/castelejo-phone-b.film/003.webp",
+    "film/castelejo-phone-b.film/004.webp",
+    "film/castelejo-phone-b.film/005.webp",
+    "film/castelejo-phone-b.film/006.webp",
+    "film/castelejo-phone-b.film/007.webp",
+    "film/castelejo-phone-b.film/008.webp",
+    "film/castelejo-phone-b.film/009.webp",
+    "film/castelejo-phone-b.film/010.webp",
+    "film/castelejo-phone-b.film/011.webp",
+    "film/castelejo-phone-b.film/012.webp",
+    "film/castelejo-phone-b.film/013.webp",
+    "film/castelejo-phone-b.film/014.webp",
+    "film/castelejo-phone-b.film/015.webp",
+    "film/castelejo-phone-b.film/016.webp",
+    "film/castelejo-phone-b.film/017.webp",
+    "film/castelejo-phone-b.film/018.webp",
+    "film/castelejo-phone-b.film/019.webp",
+    "film/castelejo-phone-b.film/020.webp",
+    "film/castelejo-phone-b.film/021.webp",
+    "film/castelejo-phone-b.film/022.webp",
+    "film/castelejo-phone-b.film/023.webp",
+    "film/castelejo-phone-b.film/024.webp",
+    "film/castelejo-phone-b.film/025.webp",
+    "film/castelejo-phone-b.film/026.webp",
+    "film/castelejo-phone-b.film/027.webp",
+    "film/castelejo-phone-b.film/028.webp",
+    "film/castelejo-phone-b.film/029.webp",
+    "film/castelejo-phone-b.film/030.webp",
+    "film/castelejo-phone-b.film/031.webp",
+    "film/castelejo-phone-b.film/032.webp",
+    "film/castelejo-phone-b.film/033.webp",
+    "film/castelejo-phone-b.film/034.webp",
+    "film/castelejo-phone-b.film/035.webp",
+    "film/castelejo-phone-b.film/036.webp",
+    "film/castelejo-phone-b.film/037.webp",
+    "film/castelejo-phone-b.film/038.webp",
+    "film/castelejo-phone-b.film/039.webp",
+    "film/castelejo-phone-b.film/040.webp",
+    "film/castelejo-phone-b.film/041.webp",
+    "film/castelejo-phone-b.film/042.webp",
+    "film/castelejo-phone-b.film/043.webp",
+    "film/castelejo-phone-b.film/044.webp",
+    "film/castelejo-phone-b.film/045.webp",
+    "film/castelejo-phone-b.film/046.webp",
+    "film/castelejo-phone-b.film/047.webp",
+    "film/castelejo-phone-b.film/048.webp",
+    "film/castelejo-phone-b.film/049.webp",
+    "film/castelejo-phone-b.film/050.webp",
+    "film/castelejo-phone-b.film/051.webp",
+    "film/castelejo-phone-b.film/052.webp",
+    "film/castelejo-phone-b.film/053.webp",
+    "film/castelejo-phone-b.film/054.webp",
+    "film/castelejo-phone-b.film/055.webp",
+    "film/castelejo-phone-b.film/056.webp",
+    "film/castelejo-phone-b.film/057.webp",
+    "film/castelejo-phone-b.film/058.webp",
+    "film/castelejo-phone-b.film/059.webp",
+    "film/castelejo-phone-b.film/060.webp",
+    "film/castelejo-phone-b.film/061.webp",
+    "film/castelejo-phone-b.film/062.webp",
+    "film/castelejo-phone-b.film/063.webp",
+    "film/castelejo-phone-b.film/064.webp",
+    "film/castelejo-phone-b.film/065.webp",
+    "film/castelejo-phone-b.film/066.webp",
+    "film/castelejo-phone-b.film/067.webp",
+    "film/castelejo-phone-b.film/068.webp",
+    "film/castelejo-phone-b.film/069.webp",
+    "film/castelejo-phone-b.film/070.webp",
+    "film/castelejo-phone-b.film/071.webp",
+    "film/castelejo-phone-b.film/072.webp",
+    "film/castelejo-phone-b.film/073.webp",
+    "film/castelejo-phone-b.film/074.webp",
+    "film/castelejo-phone-b.film/075.webp",
+    "film/castelejo-phone-b.film/076.webp",
+    "film/castelejo-phone-b.film/077.webp",
+    "film/castelejo-phone-b.film/078.webp",
+    "film/castelejo-phone-b.film/079.webp",
+    "film/castelejo-phone-b.film/080.webp",
+    "film/castelejo-phone-b.film/081.webp",
+    "film/castelejo-phone-b.film/082.webp",
+    "film/castelejo-phone-b.film/083.webp",
+    "film/castelejo-phone-b.film/084.webp",
+    "film/castelejo-phone-b.film/085.webp",
+    "film/castelejo-phone-b.film/086.webp",
+    "film/castelejo-phone-b.film/087.webp",
+    "film/castelejo-phone-b.film/088.webp",
+    "film/castelejo-phone-b.film/089.webp",
+    "film/castelejo-phone-b.film/090.webp",
+    "film/castelejo-phone-b.film/091.webp",
+    "film/castelejo-phone-b.film/092.webp",
+    "film/castelejo-phone-b.film/093.webp",
+    "film/castelejo-phone-b.film/094.webp",
+    "film/castelejo-phone-b.film/095.webp",
+    "film/castelejo-phone-b.film/096.webp",
+    "film/castelejo-phone-b.film/097.webp",
+    "film/castelejo-phone-b.film/098.webp",
+    "film/castelejo-phone-b.film/099.webp",
+    "film/castelejo-phone-b.film/100.webp",
+    "film/castelejo-phone-b.film/no-surf.webp",
+    "film/castelejo-phone-b.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 18,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/castelejo-phone-b.png",
+    "route": "castelejo?h=12&life=1",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 13.9,
+    "frame_ms": 57.74,
+    "total_s": 13.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.130600069825976,
+     "n": 183,
+     "top": 1.0913183689117432,
+     "x0": 0,
+     "way": -1,
+     "throwing": true,
+     "t0": 2194.99999999999,
+     "H": 2.1306000698259764,
+     "P": 0.6782007837914464,
+     "at": -3.0000000000100044,
+     "late": [
+      3.999999999996362,
+      6.29999999999427
+     ],
+     "first": [
+      [
+       -36,
+       4.8
+      ],
+      [
+       -34,
+       5.1
+      ],
+      [
+       -32,
+       5.5
+      ],
+      [
+       -30,
+       5.9
+      ],
+      [
+       -28,
+       6
+      ],
+      [
+       -26,
+       5.7
+      ],
+      [
+       -24,
+       5.1
+      ],
+      [
+       -22,
+       4.5
+      ],
+      [
+       -20,
+       4
+      ],
+      [
+       -18,
+       3.4
+      ],
+      [
+       -16,
+       2.9
+      ],
+      [
+       -14,
+       2.4
+      ],
+      [
+       -12,
+       1.9
+      ],
+      [
+       -10,
+       1.5
+      ],
+      [
+       -8,
+       1.1
+      ],
+      [
+       -6,
+       0.7
+      ],
+      [
+       -4,
+       0.4
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.1
+      ],
+      [
+       4,
+       0.3
+      ],
+      [
+       6,
+       0.5
+      ],
+      [
+       8,
+       0.6
+      ],
+      [
+       10,
+       0.8
+      ],
+      [
+       12,
+       1
+      ],
+      [
+       14,
+       1.4
+      ],
+      [
+       16,
+       2.1
+      ],
+      [
+       18,
+       2.8
+      ]
+     ],
+     "z0": -42.67450187426978,
+     "face": 1.93,
+     "period": 12,
+     "sun": [
+      -0.6167709714894467,
+      0.4863353804234905,
+      0.6189276746731421
+     ],
+     "wind": 0.6857142857142857
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@1s: GRID sea 232 wave 232",
+     "warning@1s: NEAR 0.16 r 48.546497715269865 eye 0.00 0.00 0.00",
+     "warning@2s: COLS [-1,[[0,2.453,-50.48,0,-1.131,3.027,0.399,-0.574,1.011,-1.131,2.741,0],[2,2.484,-50.19,0.366,-1.187,3.058,0.401,-0.574,1.004,-1.187,2.758,0.052],[4,2.51,-50.075,0.668,-1.431,3.062,0.439,-0.552,1,",
+     "warning@2s: COLS [-0.8,[[0,2.415,-49.516,0,-0.941,2.994,0.399,-0.579,1.011,-0.941,2.741,0],[2,2.447,-49.226,0.394,-0.997,3.027,0.401,-0.58,1.004,-0.997,2.758,0.052],[4,2.481,-49.111,0.883,-1.242,3.043,0.439,-0.56 (2 like this)",
+     "warning@3s: COLS [-0.4,[[0,2.328,-47.585,0,-0.56,2.904,0.399,-0.576,1.011,-0.56,2.741,0],[2,2.358,-47.295,0.395,-0.617,2.938,0.401,-0.58,1.004,-0.617,2.758,0.052],[4,2.396,-47.18,1,-0.863,2.969,0.439,-0.573,1,-0."
+    ],
+    "shared": 2
+   },
+   "wall_s": 14.1,
+   "waited_s": 212.1
+  },
+  {
+   "i": 19,
+   "name": "castelejo-phone-a",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "route": "castelejo?h=12&life=1",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/castelejo-phone-a.png",
+   "ok": true,
+   "seconds": 22,
+   "exit": 0,
+   "files": [
+    "film/castelejo-phone-a.raw.webp",
+    "film/castelejo-phone-a.film/000.webp",
+    "film/castelejo-phone-a.film/001.webp",
+    "film/castelejo-phone-a.film/002.webp",
+    "film/castelejo-phone-a.film/003.webp",
+    "film/castelejo-phone-a.film/004.webp",
+    "film/castelejo-phone-a.film/005.webp",
+    "film/castelejo-phone-a.film/006.webp",
+    "film/castelejo-phone-a.film/007.webp",
+    "film/castelejo-phone-a.film/008.webp",
+    "film/castelejo-phone-a.film/009.webp",
+    "film/castelejo-phone-a.film/010.webp",
+    "film/castelejo-phone-a.film/011.webp",
+    "film/castelejo-phone-a.film/012.webp",
+    "film/castelejo-phone-a.film/013.webp",
+    "film/castelejo-phone-a.film/014.webp",
+    "film/castelejo-phone-a.film/015.webp",
+    "film/castelejo-phone-a.film/016.webp",
+    "film/castelejo-phone-a.film/017.webp",
+    "film/castelejo-phone-a.film/018.webp",
+    "film/castelejo-phone-a.film/019.webp",
+    "film/castelejo-phone-a.film/020.webp",
+    "film/castelejo-phone-a.film/021.webp",
+    "film/castelejo-phone-a.film/022.webp",
+    "film/castelejo-phone-a.film/023.webp",
+    "film/castelejo-phone-a.film/024.webp",
+    "film/castelejo-phone-a.film/025.webp",
+    "film/castelejo-phone-a.film/026.webp",
+    "film/castelejo-phone-a.film/027.webp",
+    "film/castelejo-phone-a.film/028.webp",
+    "film/castelejo-phone-a.film/029.webp",
+    "film/castelejo-phone-a.film/030.webp",
+    "film/castelejo-phone-a.film/031.webp",
+    "film/castelejo-phone-a.film/032.webp",
+    "film/castelejo-phone-a.film/033.webp",
+    "film/castelejo-phone-a.film/034.webp",
+    "film/castelejo-phone-a.film/035.webp",
+    "film/castelejo-phone-a.film/036.webp",
+    "film/castelejo-phone-a.film/037.webp",
+    "film/castelejo-phone-a.film/038.webp",
+    "film/castelejo-phone-a.film/039.webp",
+    "film/castelejo-phone-a.film/040.webp",
+    "film/castelejo-phone-a.film/041.webp",
+    "film/castelejo-phone-a.film/042.webp",
+    "film/castelejo-phone-a.film/043.webp",
+    "film/castelejo-phone-a.film/044.webp",
+    "film/castelejo-phone-a.film/045.webp",
+    "film/castelejo-phone-a.film/046.webp",
+    "film/castelejo-phone-a.film/047.webp",
+    "film/castelejo-phone-a.film/048.webp",
+    "film/castelejo-phone-a.film/049.webp",
+    "film/castelejo-phone-a.film/050.webp",
+    "film/castelejo-phone-a.film/051.webp",
+    "film/castelejo-phone-a.film/052.webp",
+    "film/castelejo-phone-a.film/053.webp",
+    "film/castelejo-phone-a.film/054.webp",
+    "film/castelejo-phone-a.film/055.webp",
+    "film/castelejo-phone-a.film/056.webp",
+    "film/castelejo-phone-a.film/057.webp",
+    "film/castelejo-phone-a.film/058.webp",
+    "film/castelejo-phone-a.film/059.webp",
+    "film/castelejo-phone-a.film/060.webp",
+    "film/castelejo-phone-a.film/061.webp",
+    "film/castelejo-phone-a.film/062.webp",
+    "film/castelejo-phone-a.film/063.webp",
+    "film/castelejo-phone-a.film/064.webp",
+    "film/castelejo-phone-a.film/065.webp",
+    "film/castelejo-phone-a.film/066.webp",
+    "film/castelejo-phone-a.film/067.webp",
+    "film/castelejo-phone-a.film/068.webp",
+    "film/castelejo-phone-a.film/069.webp",
+    "film/castelejo-phone-a.film/070.webp",
+    "film/castelejo-phone-a.film/071.webp",
+    "film/castelejo-phone-a.film/072.webp",
+    "film/castelejo-phone-a.film/073.webp",
+    "film/castelejo-phone-a.film/074.webp",
+    "film/castelejo-phone-a.film/075.webp",
+    "film/castelejo-phone-a.film/076.webp",
+    "film/castelejo-phone-a.film/077.webp",
+    "film/castelejo-phone-a.film/078.webp",
+    "film/castelejo-phone-a.film/079.webp",
+    "film/castelejo-phone-a.film/080.webp",
+    "film/castelejo-phone-a.film/081.webp",
+    "film/castelejo-phone-a.film/082.webp",
+    "film/castelejo-phone-a.film/083.webp",
+    "film/castelejo-phone-a.film/084.webp",
+    "film/castelejo-phone-a.film/085.webp",
+    "film/castelejo-phone-a.film/086.webp",
+    "film/castelejo-phone-a.film/087.webp",
+    "film/castelejo-phone-a.film/088.webp",
+    "film/castelejo-phone-a.film/089.webp",
+    "film/castelejo-phone-a.film/090.webp",
+    "film/castelejo-phone-a.film/091.webp",
+    "film/castelejo-phone-a.film/092.webp",
+    "film/castelejo-phone-a.film/093.webp",
+    "film/castelejo-phone-a.film/094.webp",
+    "film/castelejo-phone-a.film/095.webp",
+    "film/castelejo-phone-a.film/096.webp",
+    "film/castelejo-phone-a.film/097.webp",
+    "film/castelejo-phone-a.film/098.webp",
+    "film/castelejo-phone-a.film/099.webp",
+    "film/castelejo-phone-a.film/100.webp",
+    "film/castelejo-phone-a.film/no-surf.webp",
+    "film/castelejo-phone-a.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 19,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/castelejo-phone-a.png",
+    "route": "castelejo?h=12&life=1",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 16.4,
+    "frame_ms": 23.43,
+    "total_s": 16.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.130600069825976,
+     "n": 183,
+     "top": 1.0913183689117432,
+     "x0": 0,
+     "way": -1,
+     "throwing": true,
+     "t0": 2194.99999999999,
+     "H": 2.1306000698259764,
+     "P": 0.6782007837914464,
+     "at": -3.0000000000100044,
+     "late": [
+      3.999999999996362,
+      6.29999999999427
+     ],
+     "first": [
+      [
+       -36,
+       4.8
+      ],
+      [
+       -34,
+       5.1
+      ],
+      [
+       -32,
+       5.5
+      ],
+      [
+       -30,
+       5.9
+      ],
+      [
+       -28,
+       6
+      ],
+      [
+       -26,
+       5.7
+      ],
+      [
+       -24,
+       5.1
+      ],
+      [
+       -22,
+       4.5
+      ],
+      [
+       -20,
+       4
+      ],
+      [
+       -18,
+       3.4
+      ],
+      [
+       -16,
+       2.9
+      ],
+      [
+       -14,
+       2.4
+      ],
+      [
+       -12,
+       1.9
+      ],
+      [
+       -10,
+       1.5
+      ],
+      [
+       -8,
+       1.1
+      ],
+      [
+       -6,
+       0.7
+      ],
+      [
+       -4,
+       0.4
+      ],
+      [
+       -2,
+       0.2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0.1
+      ],
+      [
+       4,
+       0.3
+      ],
+      [
+       6,
+       0.5
+      ],
+      [
+       8,
+       0.6
+      ],
+      [
+       10,
+       0.8
+      ],
+      [
+       12,
+       1
+      ],
+      [
+       14,
+       1.4
+      ],
+      [
+       16,
+       2.1
+      ],
+      [
+       18,
+       2.8
+      ]
+     ],
+     "z0": -42.67450187426978,
+     "face": 1.93,
+     "period": 12,
+     "sun": [
+      -0.6167709714894467,
+      0.4863353804234905,
+      0.6189276746731421
+     ],
+     "wind": 0.6857142857142857
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@4s: GRID sea 232 wave 232",
+     "warning@4s: NEAR 0.16 r 48.546497715269865 eye 0.00 0.00 0.00",
+     "warning@4s: COLS [-1,[[0,2.453,-50.48,0,-1.131,3.027,0.399,-0.574,1.011,-1.131,2.741,0],[2,2.484,-50.19,0.366,-1.187,3.058,0.401,-0.574,1.004,-1.187,2.758,0.052],[4,2.51,-50.075,0.668,-1.431,3.062,0.439,-0.552,1,",
+     "warning@4s: COLS [-0.8,[[0,2.415,-49.516,0,-0.941,2.994,0.399,-0.579,1.011,-0.941,2.741,0],[2,2.447,-49.226,0.394,-0.997,3.027,0.401,-0.58,1.004,-0.997,2.758,0.052],[4,2.481,-49.111,0.883,-1.242,3.043,0.439,-0.56 (2 like this)",
+     "warning@5s: COLS [-0.4,[[0,2.328,-47.585,0,-0.56,2.904,0.399,-0.576,1.011,-0.56,2.741,0],[2,2.358,-47.295,0.395,-0.617,2.938,0.401,-0.58,1.004,-0.617,2.758,0.052],[4,2.396,-47.18,1,-0.863,2.969,0.439,-0.573,1,-0."
+    ],
+    "shared": 1
+   },
+   "wall_s": 22,
+   "waited_s": 213.1
+  },
+  {
+   "i": 20,
+   "name": "cordoama-phone-b",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "sha": "4c194f68e8301cf9fa8c49e871c71de679d3f06f",
+   "route": "cordoama?h=11&life=1",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/cordoama-phone-b.png",
+   "ok": true,
+   "seconds": 14.2,
+   "exit": 0,
+   "files": [
+    "film/cordoama-phone-b.raw.webp",
+    "film/cordoama-phone-b.film/000.webp",
+    "film/cordoama-phone-b.film/001.webp",
+    "film/cordoama-phone-b.film/002.webp",
+    "film/cordoama-phone-b.film/003.webp",
+    "film/cordoama-phone-b.film/004.webp",
+    "film/cordoama-phone-b.film/005.webp",
+    "film/cordoama-phone-b.film/006.webp",
+    "film/cordoama-phone-b.film/007.webp",
+    "film/cordoama-phone-b.film/008.webp",
+    "film/cordoama-phone-b.film/009.webp",
+    "film/cordoama-phone-b.film/010.webp",
+    "film/cordoama-phone-b.film/011.webp",
+    "film/cordoama-phone-b.film/012.webp",
+    "film/cordoama-phone-b.film/013.webp",
+    "film/cordoama-phone-b.film/014.webp",
+    "film/cordoama-phone-b.film/015.webp",
+    "film/cordoama-phone-b.film/016.webp",
+    "film/cordoama-phone-b.film/017.webp",
+    "film/cordoama-phone-b.film/018.webp",
+    "film/cordoama-phone-b.film/019.webp",
+    "film/cordoama-phone-b.film/020.webp",
+    "film/cordoama-phone-b.film/021.webp",
+    "film/cordoama-phone-b.film/022.webp",
+    "film/cordoama-phone-b.film/023.webp",
+    "film/cordoama-phone-b.film/024.webp",
+    "film/cordoama-phone-b.film/025.webp",
+    "film/cordoama-phone-b.film/026.webp",
+    "film/cordoama-phone-b.film/027.webp",
+    "film/cordoama-phone-b.film/028.webp",
+    "film/cordoama-phone-b.film/029.webp",
+    "film/cordoama-phone-b.film/030.webp",
+    "film/cordoama-phone-b.film/031.webp",
+    "film/cordoama-phone-b.film/032.webp",
+    "film/cordoama-phone-b.film/033.webp",
+    "film/cordoama-phone-b.film/034.webp",
+    "film/cordoama-phone-b.film/035.webp",
+    "film/cordoama-phone-b.film/036.webp",
+    "film/cordoama-phone-b.film/037.webp",
+    "film/cordoama-phone-b.film/038.webp",
+    "film/cordoama-phone-b.film/039.webp",
+    "film/cordoama-phone-b.film/040.webp",
+    "film/cordoama-phone-b.film/041.webp",
+    "film/cordoama-phone-b.film/042.webp",
+    "film/cordoama-phone-b.film/043.webp",
+    "film/cordoama-phone-b.film/044.webp",
+    "film/cordoama-phone-b.film/045.webp",
+    "film/cordoama-phone-b.film/046.webp",
+    "film/cordoama-phone-b.film/047.webp",
+    "film/cordoama-phone-b.film/048.webp",
+    "film/cordoama-phone-b.film/049.webp",
+    "film/cordoama-phone-b.film/050.webp",
+    "film/cordoama-phone-b.film/051.webp",
+    "film/cordoama-phone-b.film/052.webp",
+    "film/cordoama-phone-b.film/053.webp",
+    "film/cordoama-phone-b.film/054.webp",
+    "film/cordoama-phone-b.film/055.webp",
+    "film/cordoama-phone-b.film/056.webp",
+    "film/cordoama-phone-b.film/057.webp",
+    "film/cordoama-phone-b.film/058.webp",
+    "film/cordoama-phone-b.film/059.webp",
+    "film/cordoama-phone-b.film/060.webp",
+    "film/cordoama-phone-b.film/061.webp",
+    "film/cordoama-phone-b.film/062.webp",
+    "film/cordoama-phone-b.film/063.webp",
+    "film/cordoama-phone-b.film/064.webp",
+    "film/cordoama-phone-b.film/065.webp",
+    "film/cordoama-phone-b.film/066.webp",
+    "film/cordoama-phone-b.film/067.webp",
+    "film/cordoama-phone-b.film/068.webp",
+    "film/cordoama-phone-b.film/069.webp",
+    "film/cordoama-phone-b.film/070.webp",
+    "film/cordoama-phone-b.film/071.webp",
+    "film/cordoama-phone-b.film/072.webp",
+    "film/cordoama-phone-b.film/073.webp",
+    "film/cordoama-phone-b.film/074.webp",
+    "film/cordoama-phone-b.film/075.webp",
+    "film/cordoama-phone-b.film/076.webp",
+    "film/cordoama-phone-b.film/077.webp",
+    "film/cordoama-phone-b.film/078.webp",
+    "film/cordoama-phone-b.film/079.webp",
+    "film/cordoama-phone-b.film/080.webp",
+    "film/cordoama-phone-b.film/081.webp",
+    "film/cordoama-phone-b.film/082.webp",
+    "film/cordoama-phone-b.film/083.webp",
+    "film/cordoama-phone-b.film/084.webp",
+    "film/cordoama-phone-b.film/085.webp",
+    "film/cordoama-phone-b.film/086.webp",
+    "film/cordoama-phone-b.film/087.webp",
+    "film/cordoama-phone-b.film/088.webp",
+    "film/cordoama-phone-b.film/089.webp",
+    "film/cordoama-phone-b.film/090.webp",
+    "film/cordoama-phone-b.film/091.webp",
+    "film/cordoama-phone-b.film/092.webp",
+    "film/cordoama-phone-b.film/093.webp",
+    "film/cordoama-phone-b.film/094.webp",
+    "film/cordoama-phone-b.film/095.webp",
+    "film/cordoama-phone-b.film/096.webp",
+    "film/cordoama-phone-b.film/097.webp",
+    "film/cordoama-phone-b.film/098.webp",
+    "film/cordoama-phone-b.film/099.webp",
+    "film/cordoama-phone-b.film/100.webp",
+    "film/cordoama-phone-b.film/no-surf.webp",
+    "film/cordoama-phone-b.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 20,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/cordoama-phone-b.png",
+    "route": "cordoama?h=11&life=1",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 14.2,
+    "frame_ms": 51.99,
+    "total_s": 14.2,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 2.6193215778336283,
+     "n": 90,
+     "top": 1.2180966138839722,
+     "x0": 36,
+     "way": 1,
+     "throwing": false,
+     "t0": 1077.1999999999916,
+     "H": 2.6193215778336283,
+     "at": -4.800000000008367,
+     "late": [
+      16,
+      5.799999999994725
+     ],
+     "first": [
+      [
+       -36,
+       6.4
+      ],
+      [
+       -34,
+       6.1
+      ],
+      [
+       -32,
+       5.7
+      ],
+      [
+       -30,
+       5.3
+      ],
+      [
+       -28,
+       5
+      ],
+      [
+       -26,
+       4.7
+      ],
+      [
+       -24,
+       4.3
+      ],
+      [
+       -22,
+       3.9
+      ],
+      [
+       -20,
+       3.5
+      ],
+      [
+       -18,
+       3.3
+      ],
+      [
+       -16,
+       3
+      ],
+      [
+       -14,
+       2.8
+      ],
+      [
+       -12,
+       2.6
+      ],
+      [
+       -10,
+       2.5
+      ],
+      [
+       -8,
+       2.4
+      ],
+      [
+       -6,
+       2.3
+      ],
+      [
+       -4,
+       2.3
+      ],
+      [
+       -2,
+       2.2
+      ],
+      [
+       0,
+       2.1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       6,
+       1.9
+      ],
+      [
+       8,
+       1.9
+      ],
+      [
+       10,
+       2
+      ],
+      [
+       12,
+       2.1
+      ],
+      [
+       14,
+       2.2
+      ],
+      [
+       16,
+       2.4
+      ],
+      [
+       18,
+       2.6
+      ],
+      [
+       20,
+       2.4
+      ],
+      [
+       22,
+       2.1
+      ],
+      [
+       24,
+       1.8
+      ],
+      [
+       26,
+       1.4
+      ],
+      [
+       28,
+       1.1
+      ],
+      [
+       30,
+       0.8
+      ],
+      [
+       32,
+       0.5
+      ],
+      [
+       34,
+       0.2
+      ],
+      [
+       36,
+       0
+      ]
+     ],
+     "z0": -59.88460062936198,
+     "face": 2.2,
+     "period": 12,
+     "sun": [
+      -0.4782973297903966,
+      0.4305110968082951,
+      0.7654357320117054
+     ],
+     "wind": 0.6
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@2s: GRID sea 232 wave 232",
+     "warning@2s: NEAR 0.16 r 49.30878133441599 eye 0.00 0.00 0.00",
+     "warning@2s: COLS [-1,[[352,2.387,-65.472,0,-0.219,2.94,0.354,-0.553,1.001,-0.219,2.952,0.001],[354,2.34,-65.513,0.177,0.087,2.871,0.386,-0.531,1,0.087,3.037,0.032],[356,2.331,-65.472,1,0.359,2.841,0.406,-0.51,1.0",
+     "warning@3s: COLS [-0.8,[[352,2.316,-64.422,0,-0.034,2.847,0.354,-0.531,1.001,-0.034,2.952,0.001],[354,2.27,-64.464,0.177,0.268,2.776,0.386,-0.507,1,0.268,3.037,0.032],[356,2.375,-64.422,1,0.538,2.861,0.406,-0.486",
+     "warning@3s: COLS [-0.6,[[352,2.239,-63.374,0,0.152,2.746,0.354,-0.507,1.001,0.152,2.952,0.001],[354,2.274,-63.416,0.177,0.45,2.756,0.386,-0.482,1,0.45,3.037,0.032],[356,2.499,-63.374,1,0.717,2.964,0.406,-0.465,1."
+    ],
+    "shared": 3
+   },
+   "wall_s": 14.2,
+   "waited_s": 226.2
+  },
+  {
+   "i": 21,
+   "name": "cordoama-phone-a",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "sha": "6996884b7ff4614e9892bdb4e22cd0c8641313ab",
+   "route": "cordoama?h=11&life=1",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "raw": "only",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/cordoama-phone-a.png",
+   "ok": true,
+   "seconds": 12.7,
+   "exit": 0,
+   "files": [
+    "film/cordoama-phone-a.raw.webp",
+    "film/cordoama-phone-a.film/000.webp",
+    "film/cordoama-phone-a.film/001.webp",
+    "film/cordoama-phone-a.film/002.webp",
+    "film/cordoama-phone-a.film/003.webp",
+    "film/cordoama-phone-a.film/004.webp",
+    "film/cordoama-phone-a.film/005.webp",
+    "film/cordoama-phone-a.film/006.webp",
+    "film/cordoama-phone-a.film/007.webp",
+    "film/cordoama-phone-a.film/008.webp",
+    "film/cordoama-phone-a.film/009.webp",
+    "film/cordoama-phone-a.film/010.webp",
+    "film/cordoama-phone-a.film/011.webp",
+    "film/cordoama-phone-a.film/012.webp",
+    "film/cordoama-phone-a.film/013.webp",
+    "film/cordoama-phone-a.film/014.webp",
+    "film/cordoama-phone-a.film/015.webp",
+    "film/cordoama-phone-a.film/016.webp",
+    "film/cordoama-phone-a.film/017.webp",
+    "film/cordoama-phone-a.film/018.webp",
+    "film/cordoama-phone-a.film/019.webp",
+    "film/cordoama-phone-a.film/020.webp",
+    "film/cordoama-phone-a.film/021.webp",
+    "film/cordoama-phone-a.film/022.webp",
+    "film/cordoama-phone-a.film/023.webp",
+    "film/cordoama-phone-a.film/024.webp",
+    "film/cordoama-phone-a.film/025.webp",
+    "film/cordoama-phone-a.film/026.webp",
+    "film/cordoama-phone-a.film/027.webp",
+    "film/cordoama-phone-a.film/028.webp",
+    "film/cordoama-phone-a.film/029.webp",
+    "film/cordoama-phone-a.film/030.webp",
+    "film/cordoama-phone-a.film/031.webp",
+    "film/cordoama-phone-a.film/032.webp",
+    "film/cordoama-phone-a.film/033.webp",
+    "film/cordoama-phone-a.film/034.webp",
+    "film/cordoama-phone-a.film/035.webp",
+    "film/cordoama-phone-a.film/036.webp",
+    "film/cordoama-phone-a.film/037.webp",
+    "film/cordoama-phone-a.film/038.webp",
+    "film/cordoama-phone-a.film/039.webp",
+    "film/cordoama-phone-a.film/040.webp",
+    "film/cordoama-phone-a.film/041.webp",
+    "film/cordoama-phone-a.film/042.webp",
+    "film/cordoama-phone-a.film/043.webp",
+    "film/cordoama-phone-a.film/044.webp",
+    "film/cordoama-phone-a.film/045.webp",
+    "film/cordoama-phone-a.film/046.webp",
+    "film/cordoama-phone-a.film/047.webp",
+    "film/cordoama-phone-a.film/048.webp",
+    "film/cordoama-phone-a.film/049.webp",
+    "film/cordoama-phone-a.film/050.webp",
+    "film/cordoama-phone-a.film/051.webp",
+    "film/cordoama-phone-a.film/052.webp",
+    "film/cordoama-phone-a.film/053.webp",
+    "film/cordoama-phone-a.film/054.webp",
+    "film/cordoama-phone-a.film/055.webp",
+    "film/cordoama-phone-a.film/056.webp",
+    "film/cordoama-phone-a.film/057.webp",
+    "film/cordoama-phone-a.film/058.webp",
+    "film/cordoama-phone-a.film/059.webp",
+    "film/cordoama-phone-a.film/060.webp",
+    "film/cordoama-phone-a.film/061.webp",
+    "film/cordoama-phone-a.film/062.webp",
+    "film/cordoama-phone-a.film/063.webp",
+    "film/cordoama-phone-a.film/064.webp",
+    "film/cordoama-phone-a.film/065.webp",
+    "film/cordoama-phone-a.film/066.webp",
+    "film/cordoama-phone-a.film/067.webp",
+    "film/cordoama-phone-a.film/068.webp",
+    "film/cordoama-phone-a.film/069.webp",
+    "film/cordoama-phone-a.film/070.webp",
+    "film/cordoama-phone-a.film/071.webp",
+    "film/cordoama-phone-a.film/072.webp",
+    "film/cordoama-phone-a.film/073.webp",
+    "film/cordoama-phone-a.film/074.webp",
+    "film/cordoama-phone-a.film/075.webp",
+    "film/cordoama-phone-a.film/076.webp",
+    "film/cordoama-phone-a.film/077.webp",
+    "film/cordoama-phone-a.film/078.webp",
+    "film/cordoama-phone-a.film/079.webp",
+    "film/cordoama-phone-a.film/080.webp",
+    "film/cordoama-phone-a.film/081.webp",
+    "film/cordoama-phone-a.film/082.webp",
+    "film/cordoama-phone-a.film/083.webp",
+    "film/cordoama-phone-a.film/084.webp",
+    "film/cordoama-phone-a.film/085.webp",
+    "film/cordoama-phone-a.film/086.webp",
+    "film/cordoama-phone-a.film/087.webp",
+    "film/cordoama-phone-a.film/088.webp",
+    "film/cordoama-phone-a.film/089.webp",
+    "film/cordoama-phone-a.film/090.webp",
+    "film/cordoama-phone-a.film/091.webp",
+    "film/cordoama-phone-a.film/092.webp",
+    "film/cordoama-phone-a.film/093.webp",
+    "film/cordoama-phone-a.film/094.webp",
+    "film/cordoama-phone-a.film/095.webp",
+    "film/cordoama-phone-a.film/096.webp",
+    "film/cordoama-phone-a.film/097.webp",
+    "film/cordoama-phone-a.film/098.webp",
+    "film/cordoama-phone-a.film/099.webp",
+    "film/cordoama-phone-a.film/100.webp",
+    "film/cordoama-phone-a.film/no-surf.webp",
+    "film/cordoama-phone-a.film/no-water.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 21,
+    "out": "/Users/flo/surf-gpu-work/out/0102-strip-140/film/cordoama-phone-a.png",
+    "route": "cordoama?h=11&life=1",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 12.7,
+    "frame_ms": 14.53,
+    "total_s": 12.7,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": -1,
+    "zoom": null,
+    "hide": "sky,land,heap,spray,riders,people",
+    "film": {
+     "frames": 101,
+     "step": 50,
+     "keep": true,
+     "masks": true,
+     "step_min": 50,
+     "step_max": 50,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 2.6193215778336283,
+     "n": 90,
+     "top": 1.2180966138839722,
+     "x0": 36,
+     "way": 1,
+     "throwing": false,
+     "t0": 1077.1999999999916,
+     "H": 2.6193215778336283,
+     "at": -4.800000000008367,
+     "late": [
+      16,
+      5.799999999994725
+     ],
+     "first": [
+      [
+       -36,
+       6.4
+      ],
+      [
+       -34,
+       6.1
+      ],
+      [
+       -32,
+       5.7
+      ],
+      [
+       -30,
+       5.3
+      ],
+      [
+       -28,
+       5
+      ],
+      [
+       -26,
+       4.7
+      ],
+      [
+       -24,
+       4.3
+      ],
+      [
+       -22,
+       3.9
+      ],
+      [
+       -20,
+       3.5
+      ],
+      [
+       -18,
+       3.3
+      ],
+      [
+       -16,
+       3
+      ],
+      [
+       -14,
+       2.8
+      ],
+      [
+       -12,
+       2.6
+      ],
+      [
+       -10,
+       2.5
+      ],
+      [
+       -8,
+       2.4
+      ],
+      [
+       -6,
+       2.3
+      ],
+      [
+       -4,
+       2.3
+      ],
+      [
+       -2,
+       2.2
+      ],
+      [
+       0,
+       2.1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       6,
+       1.9
+      ],
+      [
+       8,
+       1.9
+      ],
+      [
+       10,
+       2
+      ],
+      [
+       12,
+       2.1
+      ],
+      [
+       14,
+       2.2
+      ],
+      [
+       16,
+       2.4
+      ],
+      [
+       18,
+       2.6
+      ],
+      [
+       20,
+       2.4
+      ],
+      [
+       22,
+       2.1
+      ],
+      [
+       24,
+       1.8
+      ],
+      [
+       26,
+       1.4
+      ],
+      [
+       28,
+       1.1
+      ],
+      [
+       30,
+       0.8
+      ],
+      [
+       32,
+       0.5
+      ],
+      [
+       34,
+       0.2
+      ],
+      [
+       36,
+       0
+      ]
+     ],
+     "z0": -59.88460062936198,
+     "face": 2.2,
+     "period": 12,
+     "sun": [
+      -0.4782973297903966,
+      0.4305110968082951,
+      0.7654357320117054
+     ],
+     "wind": 0.6
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@2s: GRID sea 232 wave 232",
+     "warning@2s: NEAR 0.16 r 49.30878133441599 eye 0.00 0.00 0.00",
+     "warning@2s: COLS [-1,[[352,2.387,-65.472,0,-0.219,2.94,0.354,-0.553,1.001,-0.219,2.952,0.001],[354,2.34,-65.513,0.177,0.087,2.871,0.386,-0.531,1,0.087,3.037,0.032],[356,2.331,-65.472,1,0.359,2.841,0.406,-0.51,1.0",
+     "warning@3s: COLS [-0.8,[[352,2.316,-64.422,0,-0.034,2.847,0.354,-0.531,1.001,-0.034,2.952,0.001],[354,2.27,-64.464,0.177,0.268,2.776,0.386,-0.507,1,0.268,3.037,0.032],[356,2.375,-64.422,1,0.538,2.861,0.406,-0.486",
+     "warning@3s: COLS [-0.6,[[352,2.239,-63.374,0,0.152,2.746,0.354,-0.507,1.001,0.152,2.952,0.001],[354,2.274,-63.416,0.177,0.45,2.756,0.386,-0.482,1,0.45,3.037,0.032],[356,2.499,-63.374,1,0.717,2.964,0.406,-0.465,1."
+    ],
+    "shared": 2
+   },
+   "wall_s": 12.7,
+   "waited_s": 235.2
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 40.5
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 49.5
+  }
+ }
+}

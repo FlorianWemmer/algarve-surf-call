@@ -1,0 +1,285 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "film/arrifana-phone-b.film/no-surf.png": {
+   "file": "film/arrifana-phone-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "0135ac13728e62ea",
+   "bytes": 211232,
+   "png": 916709
+  },
+  "film/arrifana-phone-b.film/no-water.png": {
+   "file": "film/arrifana-phone-b.film/no-water.webp",
+   "base": null,
+   "pixels": "f8dec64e484d941e",
+   "bytes": 102766,
+   "png": 820676
+  },
+  "film/arrifana-desk-b.film/no-surf.png": {
+   "file": "film/arrifana-desk-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "e05e65b1d1658c9c",
+   "bytes": 207226,
+   "png": 956443
+  },
+  "film/arrifana-desk-b.film/no-water.png": {
+   "file": "film/arrifana-desk-b.film/no-water.webp",
+   "base": null,
+   "pixels": "100db252f930d715",
+   "bytes": 75558,
+   "png": 998757
+  },
+  "film/arrifana-phone-a.film/no-surf.png": {
+   "file": "film/arrifana-phone-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "a1677b31e410cda0",
+   "bytes": 211192,
+   "png": 916223
+  },
+  "film/arrifana-phone-a.film/no-water.png": {
+   "file": "film/arrifana-phone-a.film/no-water.webp",
+   "base": null,
+   "pixels": "96dc79f848ab63ef",
+   "bytes": 102068,
+   "png": 819443
+  },
+  "film/arrifana-desk-a.film/no-surf.png": {
+   "file": "film/arrifana-desk-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "8c3eb8c25502ab53",
+   "bytes": 206974,
+   "png": 955512
+  },
+  "film/arrifana-desk-a.film/no-water.png": {
+   "file": "film/arrifana-desk-a.film/no-water.webp",
+   "base": null,
+   "pixels": "41b8b0b84538a031",
+   "bytes": 75738,
+   "png": 999774
+  },
+  "film/carrapateira-phone-b.film/no-surf.png": {
+   "file": "film/carrapateira-phone-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "1c3bd76694cf964a",
+   "bytes": 221220,
+   "png": 1027649
+  },
+  "film/carrapateira-phone-b.film/no-water.png": {
+   "file": "film/carrapateira-phone-b.film/no-water.webp",
+   "base": null,
+   "pixels": "708cc8eba1717e92",
+   "bytes": 123288,
+   "png": 1025663
+  },
+  "film/carrapateira-desk-b.film/no-surf.png": {
+   "file": "film/carrapateira-desk-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "7fdea64662366f7c",
+   "bytes": 218586,
+   "png": 1057216
+  },
+  "film/carrapateira-desk-b.film/no-water.png": {
+   "file": "film/carrapateira-desk-b.film/no-water.webp",
+   "base": null,
+   "pixels": "d70814c316432043",
+   "bytes": 83294,
+   "png": 1028441
+  },
+  "film/carrapateira-phone-a.film/no-surf.png": {
+   "file": "film/carrapateira-phone-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "7b606ebbb72daf9f",
+   "bytes": 222746,
+   "png": 1029745
+  },
+  "film/carrapateira-phone-a.film/no-water.png": {
+   "file": "film/carrapateira-phone-a.film/no-water.webp",
+   "base": null,
+   "pixels": "b9a19e65e5461879",
+   "bytes": 115428,
+   "png": 1019543
+  },
+  "film/carrapateira-desk-a.film/no-surf.png": {
+   "file": "film/carrapateira-desk-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "4e338b8f0cf957da",
+   "bytes": 218634,
+   "png": 1055587
+  },
+  "film/carrapateira-desk-a.film/no-water.png": {
+   "file": "film/carrapateira-desk-a.film/no-water.webp",
+   "base": null,
+   "pixels": "28a6be3512ac20d7",
+   "bytes": 83482,
+   "png": 1028436
+  },
+  "film/amado-phone-b.film/no-surf.png": {
+   "file": "film/amado-phone-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "3d863f048a8facdf",
+   "bytes": 188072,
+   "png": 1036775
+  },
+  "film/amado-phone-b.film/no-water.png": {
+   "file": "film/amado-phone-b.film/no-water.webp",
+   "base": null,
+   "pixels": "7fd93d0393e03516",
+   "bytes": 119650,
+   "png": 1002242
+  },
+  "film/amado-phone-a.film/no-surf.png": {
+   "file": "film/amado-phone-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "2c0805ca2a26a475",
+   "bytes": 188032,
+   "png": 1036894
+  },
+  "film/amado-phone-a.film/no-water.png": {
+   "file": "film/amado-phone-a.film/no-water.webp",
+   "base": null,
+   "pixels": "a849913ea5da2d2c",
+   "bytes": 119448,
+   "png": 1001928
+  },
+  "film/tonel-phone-b.film/no-surf.png": {
+   "file": "film/tonel-phone-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "d56d7840ec80d1a1",
+   "bytes": 202104,
+   "png": 966481
+  },
+  "film/tonel-phone-b.film/no-water.png": {
+   "file": "film/tonel-phone-b.film/no-water.webp",
+   "base": null,
+   "pixels": "cbbc746a54f9e57c",
+   "bytes": 115656,
+   "png": 997088
+  },
+  "film/tonel-phone-a.film/no-surf.png": {
+   "file": "film/tonel-phone-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "91506aee89055837",
+   "bytes": 202560,
+   "png": 966335
+  },
+  "film/tonel-phone-a.film/no-water.png": {
+   "file": "film/tonel-phone-a.film/no-water.webp",
+   "base": null,
+   "pixels": "b664fbd995884dca",
+   "bytes": 118016,
+   "png": 999499
+  },
+  "film/zavial-phone-b.film/no-surf.png": {
+   "file": "film/zavial-phone-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "ff74b8cd89f4a428",
+   "bytes": 156456,
+   "png": 1014031
+  },
+  "film/zavial-phone-b.film/no-water.png": {
+   "file": "film/zavial-phone-b.film/no-water.webp",
+   "base": null,
+   "pixels": "a722ab8c2cb86340",
+   "bytes": 116568,
+   "png": 1012208
+  },
+  "film/zavial-desk-b.film/no-surf.png": {
+   "file": "film/zavial-desk-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "e004b21b0010bffb",
+   "bytes": 166832,
+   "png": 1037249
+  },
+  "film/zavial-desk-b.film/no-water.png": {
+   "file": "film/zavial-desk-b.film/no-water.webp",
+   "base": null,
+   "pixels": "ae4cdb2b836aaca7",
+   "bytes": 91904,
+   "png": 1027850
+  },
+  "film/zavial-phone-a.film/no-surf.png": {
+   "file": "film/zavial-phone-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "3e3bd135d57629f8",
+   "bytes": 156372,
+   "png": 1013897
+  },
+  "film/zavial-phone-a.film/no-water.png": {
+   "file": "film/zavial-phone-a.film/no-water.webp",
+   "base": null,
+   "pixels": "d1063125d4c948b7",
+   "bytes": 116264,
+   "png": 1011991
+  },
+  "film/zavial-desk-a.film/no-surf.png": {
+   "file": "film/zavial-desk-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "365d261318d1a2e9",
+   "bytes": 166766,
+   "png": 1037148
+  },
+  "film/zavial-desk-a.film/no-water.png": {
+   "file": "film/zavial-desk-a.film/no-water.webp",
+   "base": null,
+   "pixels": "d6eadfa6554d3676",
+   "bytes": 91890,
+   "png": 1027745
+  },
+  "film/castelejo-phone-b.film/no-surf.png": {
+   "file": "film/castelejo-phone-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "29ad06fdc3755cec",
+   "bytes": 212506,
+   "png": 903557
+  },
+  "film/castelejo-phone-b.film/no-water.png": {
+   "file": "film/castelejo-phone-b.film/no-water.webp",
+   "base": null,
+   "pixels": "913031797f128eb8",
+   "bytes": 76430,
+   "png": 936964
+  },
+  "film/castelejo-phone-a.film/no-surf.png": {
+   "file": "film/castelejo-phone-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "742c4a6181d5c822",
+   "bytes": 211650,
+   "png": 924875
+  },
+  "film/castelejo-phone-a.film/no-water.png": {
+   "file": "film/castelejo-phone-a.film/no-water.webp",
+   "base": null,
+   "pixels": "2f3b5504d85cd9d1",
+   "bytes": 76762,
+   "png": 966437
+  },
+  "film/cordoama-phone-b.film/no-surf.png": {
+   "file": "film/cordoama-phone-b.film/no-surf.webp",
+   "base": null,
+   "pixels": "d9e94dc5f6f7c574",
+   "bytes": 106672,
+   "png": 910486
+  },
+  "film/cordoama-phone-b.film/no-water.png": {
+   "file": "film/cordoama-phone-b.film/no-water.webp",
+   "base": null,
+   "pixels": "5d7cce244823bf02",
+   "bytes": 105574,
+   "png": 928768
+  },
+  "film/cordoama-phone-a.film/no-surf.png": {
+   "file": "film/cordoama-phone-a.film/no-surf.webp",
+   "base": null,
+   "pixels": "d9e94dc5f6f7c574",
+   "bytes": 106672,
+   "png": 910486
+  },
+  "film/cordoama-phone-a.film/no-water.png": {
+   "file": "film/cordoama-phone-a.film/no-water.webp",
+   "base": null,
+   "pixels": "5d7cce244823bf02",
+   "bytes": 105574,
+   "png": 928768
+  }
+ }
+}

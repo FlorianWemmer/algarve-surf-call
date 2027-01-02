@@ -1,0 +1,54 @@
+[21:39:53] 22 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-140
+[21:39:53] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:39:53] start tb (translate 4c194f68e830)
+[21:39:53] start ta (translate 6996884b7ff4)
+[21:39:56] ta: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:39:56] tb: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:40:11] ta: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:40:27] done ta 32.8s (1/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:40:40] tb: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:40:53] start arrifana-phone-a (render 6996884b7ff4)
+[21:40:58] done tb 63.7s (2/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:41:15] start arrifana-desk-a (render 6996884b7ff4)
+[21:41:19] done arrifana-phone-a 26.2s (3/22)
+[21:41:20] start amado-phone-a (render 6996884b7ff4)
+[21:41:35] done arrifana-desk-a 20.5s (4/22)
+[21:41:38] done amado-phone-a 18.7s (5/22)
+[21:42:01] start arrifana-desk-b (render 4c194f68e830)
+[21:42:03] start carrapateira-phone-a (render 6996884b7ff4)
+[21:42:05] start arrifana-phone-b (render 4c194f68e830)
+[21:42:06] start carrapateira-desk-a (render 6996884b7ff4)
+[21:42:08] start carrapateira-phone-b (render 4c194f68e830)
+[21:42:18] done arrifana-desk-b 17.3s (6/22)
+[21:42:19] done carrapateira-phone-a 15.2s (7/22)
+[21:42:21] done arrifana-phone-b 15.8s (8/22)
+[21:42:24] done carrapateira-desk-a 17.3s (9/22)
+[21:42:25] done carrapateira-phone-b 17.3s (10/22)
+[21:42:42] start carrapateira-desk-b (render 4c194f68e830)
+[21:42:42] start amado-phone-b (render 4c194f68e830)
+[21:42:48] start tonel-phone-b (render 4c194f68e830)
+[21:43:01] done amado-phone-b 18.6s (11/22)
+[21:43:01] done carrapateira-desk-b 19.3s (12/22)
+[21:43:02] start zavial-desk-b (render 4c194f68e830)
+[21:43:03] start tonel-phone-a (render 6996884b7ff4)
+[21:43:09] done tonel-phone-b 21.2s (13/22)
+[21:43:25] start zavial-phone-b (render 4c194f68e830)
+[21:43:25] done tonel-phone-a 21.8s (14/22)
+[21:43:25] start castelejo-phone-b (render 4c194f68e830)
+[21:43:26] done zavial-desk-b 23.6s (15/22)
+[21:43:26] start castelejo-phone-a (render 6996884b7ff4)
+[21:43:32] start zavial-desk-a (render 6996884b7ff4)
+[21:43:32] start zavial-phone-a (render 6996884b7ff4)
+[21:43:39] done castelejo-phone-b 14.1s (16/22)
+[21:43:39] start cordoama-phone-b (render 4c194f68e830)
+[21:43:48] done castelejo-phone-a 22s (17/22)
+[21:43:48] start cordoama-phone-a (render 6996884b7ff4)
+[21:43:49] done zavial-phone-b 24s (18/22)
+[21:43:53] done cordoama-phone-b 14.2s (19/22)
+[21:43:59] done zavial-desk-a 27.4s (20/22)
+[21:44:00] done zavial-phone-a 27.2s (21/22)
+[21:44:01] done cordoama-phone-a 12.7s (22/22)
+[21:44:43] metrics.js: 20 pictures in 39.43 s: /Users/flo/surf-gpu-work/out/0102-strip-140/metrics.json
+[21:45:33] sheet.js: sheets in 45.6 s
+[21:45:35] lossless.js: 40 pictures (0 as differences) 39.3 -> 5.8 MB (14.8 %), pixels checked, in 2.3 s
+[21:45:35] 22 of 22 ok in 343 s: /Users/flo/surf-gpu-work/out/0102-strip-140/results.json
