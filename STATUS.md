@@ -5,42 +5,42 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:00 | 149 GB | 44 %, 59 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:00 | 149 GB | 23 %, 58 % | working |
 
 ## Running (6)
 
 - **000-0-1-2346-reform-zavial** 37 of 37, shaders, since 23:51, mac-metal-ae13
 - **000-0-1-2350-sand3** 20 of 20, shaders, since 23:52, mac-metal-ae13
-- **000-0-1-0000-tube-under** 36 of 37, pictures, since 23:53, mac-metal-ae13
+- **000-0-1-0000-tube-under** 37 of 37, pictures, since 23:53, mac-metal-ae13
 - **000-0-1-2350-shoulder-rise** 42 of 42, shaders, since 23:53, mac-metal-ae13
 - **000-0-0-235600-xl-lip-colour-m** 1 of 1, shaders, since 23:56, mac-metal-ae13
-- **000-0-1-2355-early-approach** 12 of 90 LARGE, pictures, since 23:58, mac-metal-ae13
+- **000-0-1-2355-early-approach** 47 of 90 LARGE, pictures, since 23:58, mac-metal-ae13
 
-## Waiting (18), in order
+## Waiting (19), in order
 
 1. 000-0-1-2357-cinema-eyes5: 10 pictures
 2. 000-0-1-2358-early-gather: other
 3. 000-0-2300-shoulder-cuts2: other
-4. 000-2221-lcol-g: 90 pictures LARGE
-5. 000-2226-grey-meas: 30 pictures
-6. 000-2227-foamlook-8: 132 pictures LARGE
-7. 000-2236-cinema-barrels-m2235: 12 pictures
-8. 000-2237-cinema-film-m2235: 21 pictures
-9. 000-2310-barrel-ref-fine: other
-10. 000-2325-aerial-v2-film: 12 pictures
-11. 000-2327-lcol-shoulder: 54 pictures
-12. 000-2331-aerial-refs: 16 pictures
-13. 000-2335-peel-sections-gate: 64 pictures LARGE
-14. 000-2338-aerial-v2-gate: 90 pictures LARGE
-15. 000-2338-shoulder-rx-film: 1 pictures
-16. 000-2345-rise-f2: 18 pictures
-17. 007dn-holes-proof: 42 pictures
-18. 009-2217-shoulder-ids: 83 pictures LARGE
+4. 000-0005-barrel-ref-main00: 6 pictures
+5. 000-2221-lcol-g: 90 pictures LARGE
+6. 000-2226-grey-meas: 30 pictures
+7. 000-2227-foamlook-8: 132 pictures LARGE
+8. 000-2236-cinema-barrels-m2235: 12 pictures
+9. 000-2237-cinema-film-m2235: 21 pictures
+10. 000-2310-barrel-ref-fine: other
+11. 000-2325-aerial-v2-film: 12 pictures
+12. 000-2327-lcol-shoulder: 54 pictures
+13. 000-2331-aerial-refs: 16 pictures
+14. 000-2335-peel-sections-gate: 64 pictures LARGE
+15. 000-2338-aerial-v2-gate: 90 pictures LARGE
+16. 000-2338-shoulder-rx-film: 1 pictures
+17. 000-2345-rise-f2: 18 pictures
+18. 007dn-holes-proof: 42 pictures
+19. 009-2217-shoulder-ids: 83 pictures LARGE
 
 ## Pictures going up
 
-- 000-0-1-2250-cinema-frame2: 51 of 62 parts
-- 000-0-1-2335-tube-open: 0 of 26 parts
+- 000-0-1-2335-tube-open: 4 of 26 parts
 - 000-0-0-233720-xl-ride-grade-m: 0 of 1 parts
 - 000-0-1-2339-translate-film-ride4: 0 of 1 parts
 - 000-0-1-2340-ride-films-before: 0 of 6 parts
