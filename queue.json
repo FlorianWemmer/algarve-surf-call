@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:29:49Z",
+ "updated": "2027-01-02T12:30:26Z",
  "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:29:49Z",
+   "beat": "2027-01-02T12:30:26Z",
    "free_gb": 190,
    "gpu_now": 52,
-   "gpu_10min": 61,
+   "gpu_10min": 60,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-foam-edge-gate3",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 38,
+   "done": 71,
    "total": 78,
    "large": true,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-lip-day-film",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 5,
    "total": 68,
    "large": true,
    "exclusive": false,
@@ -169,14 +169,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-foam-edge-mask2",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-critic-front",
-   "up": 0,
+   "up": 8,
    "parts": 53,
    "worker": "mac-metal-ae13"
   },
@@ -270,7 +264,8 @@
    "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "7b3a01b41aeafbbf6414dbdde05db1f656d7e0db",
    "id": "0102-foam-edge-mask2"
   },
   {
