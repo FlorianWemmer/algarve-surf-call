@@ -1,25 +1,26 @@
 # Render farm
 
-Written 2027-01-02 13:41 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:42 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:41 | 211 GB | 0 %, 32 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:42 | 210 GB | 49 %, 32 % | working |
 
-## Running (1)
+## Running (4)
 
-- **0102-wedge-one-now-r** 1 of 3, pictures, since 13:41, mac-metal-ae13
+- **0102-shade-check1** 0 of 1, pictures, since 13:41, mac-metal-ae13
+- **0102-shade-film1** 3 of 7, pictures, since 13:41, mac-metal-ae13
+- **000-0102-strip-9** 4 of 4, shaders, since 13:41, mac-metal-ae13
+- **0102-veil-check** 0 of 1, pictures, since 13:42, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 0102-veil-gate: 60 pictures
 
 ## Pictures going up
 
-- 000-0102-strip-film2: 6 of 23 parts
-- 000-0102-strip-8: 0 of 1 parts
-- 0102-wedge-one-main-fp: 74 of 96 parts
+- 0102-wedge-one-main-fp: 80 of 96 parts
 - 0102-foam-through-check2: 0 of 1 parts
 - 0102-foam-through-gate2: 0 of 8 parts
 - 0102-wedge-one-today-fp: 0 of 95 parts
@@ -75,19 +76,20 @@ Nothing.
 - 0102-wedge-one-now-fp: 0 of 93 parts
 - 0102-one-white1: 0 of 13 parts
 - 0102-shade-e4: 0 of 3 parts
+- 0102-wedge-one-now-r: 0 of 11 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-wedge-one-now-r | 01-02 13:42 | 39 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 11.1 s | not yet |
 | 0102-one-white1 | 01-02 13:41 | 63 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s | not yet |
 | 0102-shade-e4 | 01-02 13:41 | 45 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
-| 000-0102-strip-8 | 01-02 13:41 | 53 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | not yet |
+| 000-0102-strip-8 | 01-02 13:41 | 53 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | yes |
 | 0102-wedge-one-now-fp | 01-02 13:41 | 119 s | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 12.4 s | not yet |
 | 0102-shade-dbg1 | 01-02 13:40 | 19 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.4 s | not yet |
 | 0102-striplip-4 | 01-02 13:40 | 76 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | not yet |
-| 000-0102-strip-film2 | 01-02 13:40 | 111 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 19.7 s | not yet |
+| 000-0102-strip-film2 | 01-02 13:40 | 111 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 19.7 s | yes |
 | 0102-smooth-base | 01-02 13:39 | 2 min | 41/41 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | not yet |
 | c2-check | 01-02 13:39 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout2 ok | not yet |
-| 0102-shade-e3 | 01-02 13:39 | 96 s | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s | not yet |
