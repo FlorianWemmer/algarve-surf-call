@@ -1,0 +1,49 @@
+{
+ "note": "Strip: the ends measured without the shift in depth, ages to 3",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "name": "tonel-2",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:00",
+   "out": "lab/tonel-2",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.1",
+    "SIDE": "2016x864",
+    "FRAME": "-3,4,-1.3",
+    "TN": "-1.5,-0.75,-0.35,0,0.3,0.6,1,1.25,1.5,1.8,2.1,2.4,2.7,3",
+    "XCUT": "0",
+    "XR": "20"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "name": "arrifana-2",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana-2",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TILES": "1",
+    "SLAB": "0.1",
+    "SIDE": "2016x864",
+    "FRAME": "-3,4,-1.3",
+    "TN": "-1.5,-0.75,-0.35,0,0.3,0.6,1,1.25,1.5,1.8,2.1,2.4,2.7,3",
+    "XCUT": "0",
+    "XR": "20"
+   }
+  }
+ ]
+}
