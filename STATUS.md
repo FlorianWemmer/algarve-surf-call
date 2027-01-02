@@ -1,25 +1,27 @@
 # Render farm
 
-Written 2027-01-02 13:37 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:38 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:37 | 213 GB | 0 %, 28 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:38 | 212 GB | 0 %, 29 % | working |
 
-## Running (2)
+## Running (4)
 
-- **c2-check** 0 of 1, pictures, since 13:37, mac-metal-ae13
-- **0102-veil-film3** 0 of 5, pictures, since 13:37, mac-metal-ae13
+- **c2-check** 1 of 1, checks, since 13:37, mac-metal-ae13
+- **0102-veil-film3** 5 of 5, commit, since 13:37, mac-metal-ae13
+- **0102-shade-e3** 0 of 11, pictures, since 13:37, mac-metal-ae13
+- **0102-smooth-base** 2 of 41, pictures, since 13:37, mac-metal-ae13
 
 ## Waiting (1), in order
 
-1. 0102-shade-e3: 10 pictures
+1. 0102-striplip-4: 6 pictures
 
 ## Pictures going up
 
-- 000-0102-strip-film1: 0 of 30 parts
-- 0102-wedge-one-main-fp: 65 of 96 parts
+- 000-0102-strip-film1: 4 of 30 parts
+- 0102-wedge-one-main-fp: 73 of 96 parts
 - 0102-foam-through-check2: 0 of 1 parts
 - 0102-foam-through-gate2: 0 of 8 parts
 - 0102-wedge-one-today-fp: 0 of 95 parts
