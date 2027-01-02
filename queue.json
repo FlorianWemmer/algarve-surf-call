@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:02:29Z",
+ "updated": "2027-01-02T22:03:08Z",
  "disk_free_gb": 155,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:02:29Z",
+   "beat": "2027-01-02T22:03:08Z",
    "free_gb": 155,
-   "gpu_now": 6,
-   "gpu_10min": 30,
+   "gpu_now": 98,
+   "gpu_10min": 31,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-veil-limit3",
    "since": "2027-01-02T22:00:04Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 8,
    "total": 40,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-body-falls1",
    "since": "2027-01-02T22:00:06Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 24,
    "total": 60,
    "large": false,
    "exclusive": false,
@@ -48,14 +48,35 @@
    "id": "0102-camera-trial5",
    "since": "2027-01-02T22:00:13Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 5,
    "total": 25,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-smooth-fold9",
+   "since": "2027-01-02T22:02:59Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
+  {
+   "id": "0102-strip-143",
+   "kind": "pictures",
+   "total": 7,
+   "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-body-reel1",
    "kind": "pictures",
