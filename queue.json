@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T18:28:54Z",
- "disk_free_gb": 156,
+ "updated": "2027-01-02T18:29:30Z",
+ "disk_free_gb": 155,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T18:28:54Z",
-   "free_gb": 156,
-   "gpu_now": 28,
-   "gpu_10min": 57,
+   "beat": "2027-01-02T18:29:30Z",
+   "free_gb": 155,
+   "gpu_now": 60,
+   "gpu_10min": 59,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-0102-strip-95",
-   "since": "2027-01-02T18:27:29Z",
-   "stage": "commit",
-   "done": 6,
-   "total": 6,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0102-strip-96",
    "since": "2027-01-02T18:27:29Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-white-flick6",
    "since": "2027-01-02T18:27:29Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 7,
    "total": 7,
    "large": false,
    "exclusive": false,
@@ -48,7 +38,7 @@
    "id": "0102-camera-under11",
    "since": "2027-01-02T18:27:29Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 10,
    "total": 47,
    "large": false,
    "exclusive": false,
@@ -110,6 +100,17 @@
    ]
   },
   {
+   "id": "0102-strip-99",
+   "kind": "pictures",
+   "total": 7,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-camera-under12",
    "kind": "pictures",
    "total": 46,
@@ -159,6 +160,12 @@
    "id": "000-0102-white-time6",
    "up": 0,
    "parts": 10,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-95",
+   "up": 0,
+   "parts": 6,
    "worker": "mac-metal-ae13"
   },
   {
@@ -752,6 +759,18 @@
  ],
  "done": [
   {
+   "at": "2027-01-02T18:28:58Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 89,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 14.4 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "000-0102-strip-95"
+  },
+  {
    "at": "2027-01-02T18:27:25Z",
    "worker": "mac-metal-ae13",
    "seconds": 829,
@@ -1225,18 +1244,6 @@
    "uploaded": true,
    "commit": "a29a03d5d2d17557c7cdda177721b02dae08c75f",
    "id": "000-0102-strip-85"
-  },
-  {
-   "at": "2027-01-02T17:56:05Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 486,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 18.9 s; check: gpu/0102-one-body-next6 NOT ok",
-   "failed": null,
-   "parts": 26,
-   "uploaded": false,
-   "id": "0102-crater-next6"
   }
  ]
 }
