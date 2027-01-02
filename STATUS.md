@@ -1,36 +1,32 @@
 # Render farm
 
-Written 2027-01-02 14:29 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 14:30 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:29 | 198 GB | None %, None % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:30 | 198 GB | 42 %, 28 % | working |
 
 ## Running (4)
 
-- **000-0102-strip-15** 0 of 5, prepare, since 14:29, mac-metal-ae13
-- **0102-one-white8** 0 of 4, prepare, since 14:29, mac-metal-ae13
-- **0102-power-body2** 0 of 13, prepare, since 14:29, mac-metal-ae13
-- **0102-sealight-dark1** 0 of 10, prepare, since 14:29, mac-metal-ae13
+- **000-0102-strip-15** 0 of 5, pictures, since 14:29, mac-metal-ae13
+- **0102-one-white8** 0 of 4, pictures, since 14:29, mac-metal-ae13
+- **0102-power-body2** 0 of 13, pictures, since 14:29, mac-metal-ae13
+- **0102-sealight-dark1** 7 of 10, pictures, since 14:29, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (7), in order
 
-1. 0102-shade-still3: 45 pictures
-2. 0102-smooth-body2: 36 pictures
-3. 0102-strip-15b: 5 pictures
-4. 0102-striplip-10: 15 pictures
-5. 0102-wedge-one-base-b: 3 pictures
-6. 0102-smooth-move1: 8 pictures
+1. 000-gate-fc66d7659c: gate, exclusive
+2. 0102-shade-still3: 45 pictures
+3. 0102-smooth-body2: 36 pictures
+4. 0102-strip-15b: 5 pictures
+5. 0102-striplip-10: 15 pictures
+6. 0102-wedge-one-base-b: 3 pictures
+7. 0102-smooth-move1: 8 pictures
 
 ## Pictures going up
 
-- 0102-shade-s1: 11 of 16 parts
-- 0102-veil-pack: 0 of 1 parts
-- 0102-smooth-lanes: 0 of 1 parts
-- 0102-sheet-band3: 0 of 1 parts
-- 0102-sealight-water-dusk: 0 of 1 parts
-- 0102-one-white5: 0 of 13 parts
+- 0102-one-white5: 6 of 13 parts
 - 0102-closeout-peel2-check: 0 of 1 parts
 - 0102-crater-body3: 0 of 32 parts
 - 0102-shade-s2: 0 of 9 parts

@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T14:29:41Z",
+ "beat": "2027-01-02T14:30:14Z",
  "free_gb": 198,
- "gpu_now": null,
- "gpu_10min": null,
+ "gpu_now": 42,
+ "gpu_10min": 28,
  "hold": null,
  "running": [
   {
    "id": "000-0102-strip-15",
    "since": "2027-01-02T14:29:41Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 5,
    "large": false,
@@ -20,7 +20,7 @@
   {
    "id": "0102-one-white8",
    "since": "2027-01-02T14:29:41Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 4,
    "large": false,
@@ -29,7 +29,7 @@
   {
    "id": "0102-power-body2",
    "since": "2027-01-02T14:29:41Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 13,
    "large": false,
@@ -38,8 +38,8 @@
   {
    "id": "0102-sealight-dark1",
    "since": "2027-01-02T14:29:41Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 7,
    "total": 10,
    "large": false,
    "exclusive": false
@@ -47,33 +47,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-shade-s1",
-   "up": 11,
-   "parts": 16
-  },
-  {
-   "id": "0102-veil-pack",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-smooth-lanes",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sheet-band3",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-water-dusk",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-one-white5",
-   "up": 0,
+   "up": 6,
    "parts": 13
   },
   {
