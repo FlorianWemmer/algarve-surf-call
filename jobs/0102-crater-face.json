@@ -1,0 +1,105 @@
+{
+ "note": "Crater: one surface from the crest into the trough; camera's three shots, Zavial's foot strip, turn 37, check",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-face",
+   "build": "origin/gpu/0102-crater-face",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-camface",
+   "build": "origin/gpu/0102-crater-camface",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-z37face",
+   "build": "origin/gpu/0102-crater-z37face",
+   "keep": true
+  },
+  {
+   "name": "face-beliche",
+   "build": "origin/gpu/0102-crater-camface",
+   "route": "beliche?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "face/beliche.png"
+  },
+  {
+   "name": "face-vale-figueira",
+   "build": "origin/gpu/0102-crater-camface",
+   "route": "vale-figueira?film=1&log=1&ride=1",
+   "film": {
+    "frames": 61,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "face/vale-figueira.png"
+  },
+  {
+   "name": "face-arrifana-point",
+   "build": "origin/gpu/0102-crater-camface",
+   "route": "arrifana-point?film=1&log=1&ride=1",
+   "film": {
+    "frames": 121,
+    "step": 100
+   },
+   "size": "390x844",
+   "dpr": 2,
+   "clock": "2026-12-31T11:00",
+   "timeout": 600,
+   "out": "face/arrifana-point.png"
+  },
+  {
+   "name": "face-strip",
+   "build": "origin/gpu/0102-crater-face",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "film": {
+    "frames": 22,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "out": "strip/face.png"
+  },
+  {
+   "name": "face-z37",
+   "build": "origin/gpu/0102-crater-z37face",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 91,
+    "step": 35
+   },
+   "out": "z37/face.png"
+  },
+  {
+   "type": "check",
+   "name": "check-face",
+   "build": "origin/gpu/0102-crater-face"
+  }
+ ]
+}
