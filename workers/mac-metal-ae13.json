@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:33:52Z",
- "free_gb": 127,
- "gpu_now": 68,
+ "beat": "2027-01-02T00:34:28Z",
+ "free_gb": 125,
+ "gpu_now": 85,
  "gpu_10min": 65,
  "hold": null,
  "running": [
@@ -30,7 +30,7 @@
    "id": "000-2237-cinema-film-m2235",
    "since": "2027-01-02T00:30:43Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 18,
    "total": 21,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "000-0-1-0037-early-pre",
    "since": "2027-01-02T00:32:07Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 46,
    "total": 46,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "000-0-1-0040-lip-flight",
    "since": "2027-01-02T00:32:26Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -63,27 +63,6 @@
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-0-1-0005-tube-slabdbg4",
-   "up": 0,
-   "parts": 3
-  },
-  {
-   "id": "000-0-1-0022-foamlook-t37diag",
-   "up": 14,
-   "parts": 16
-  },
-  {
-   "id": "000-0-0-002620-xl-reform-zm",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "000-2310-barrel-ref-fine",
-   "up": 0,
-   "parts": 1
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }

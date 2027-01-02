@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T00:33:52Z",
- "disk_free_gb": 127,
+ "updated": "2027-01-02T00:34:28Z",
+ "disk_free_gb": 125,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:33:52Z",
-   "free_gb": 127,
-   "gpu_now": 68,
+   "beat": "2027-01-02T00:34:28Z",
+   "free_gb": 125,
+   "gpu_now": 85,
    "gpu_10min": 65,
    "hold": null
   }
@@ -38,7 +38,7 @@
    "id": "000-2237-cinema-film-m2235",
    "since": "2027-01-02T00:30:43Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 18,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-0-1-0037-early-pre",
    "since": "2027-01-02T00:32:07Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 46,
    "total": 46,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-1-0040-lip-flight",
    "since": "2027-01-02T00:32:26Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -143,32 +143,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-0-1-0005-tube-slabdbg4",
-   "up": 0,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-0022-foamlook-t37diag",
-   "up": 14,
-   "parts": 16,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-0-002620-xl-reform-zm",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-2310-barrel-ref-fine",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T00:33:16Z",
@@ -179,7 +154,8 @@
    "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 33.9 s",
    "failed": null,
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "6720576a610c1435ea2568e5a5d988008abc56dd",
    "id": "000-0-1-0005-tube-slabdbg4"
   },
   {
@@ -191,7 +167,8 @@
    "result": "11/11 ok, JOBS 6, adapter apple/metal-3",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b921789925815aed8ae39d000cab887022fee518",
    "id": "000-2310-barrel-ref-fine"
   },
   {
@@ -229,7 +206,8 @@
    "result": "1/1 ok, JOBS 6, adapter ?/?",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "1043e308e6dcd902494d20e3593f6c52eea05abf",
    "id": "000-0-0-002620-xl-reform-zm"
   },
   {
@@ -254,7 +232,8 @@
    "result": "9/9 ok, JOBS 6, adapter apple/metal-3, render mean 45.7 s",
    "failed": null,
    "parts": 16,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "46294b23a20e24ed4f0e9c1416381e3e2b0a6e64",
    "id": "000-0-1-0022-foamlook-t37diag"
   },
   {
