@@ -1,0 +1,47 @@
+{
+ "defaults": {
+  "build": "origin/gpu/0102-meas",
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "film-arrifana",
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "film": {
+    "frames": 300,
+    "step": 100,
+    "keep": true
+   },
+   "timeout": 600,
+   "out": "film/arrifana.png"
+  },
+  {
+   "name": "ride-turn1",
+   "route": "zavial-beach?film=1&ride=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "film": {
+    "frames": 120,
+    "step": 35,
+    "keep": true
+   },
+   "timeout": 600,
+   "out": "film/zavial-turn1.png"
+  },
+  {
+   "name": "ride-turn37",
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "film": {
+    "frames": 120,
+    "step": 35,
+    "keep": true
+   },
+   "timeout": 600,
+   "out": "film/zavial-turn37.png"
+  }
+ ],
+ "note": "Films again with the resolution held"
+}
