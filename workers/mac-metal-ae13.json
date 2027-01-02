@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:53:16Z",
+ "beat": "2027-01-02T21:54:14Z",
  "free_gb": 155,
- "gpu_now": 38,
+ "gpu_now": 37,
  "gpu_10min": 33,
  "hold": null,
  "running": [
@@ -23,6 +23,15 @@
    "stage": "pictures",
    "done": 9,
    "total": 13,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-strip-141",
+   "since": "2027-01-02T21:53:51Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false
   }
