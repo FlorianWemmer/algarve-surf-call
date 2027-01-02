@@ -1,0 +1,63 @@
+{
+ "note": "power: tube, pitch and crumble of one hour at Zavial point, and a lip's end along the crest at Arrifana",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-power-strip-meas",
+   "keep": true
+  },
+  {
+   "name": "zavial-tube",
+   "build": "origin/gpu/0102-power-strip-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.7,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=front&kind=tube",
+   "clock": "2026-12-31T12:00",
+   "out": "zavial-tube.png"
+  },
+  {
+   "name": "zavial-pitch",
+   "build": "origin/gpu/0102-power-strip-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.7,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=front&kind=pitch",
+   "clock": "2026-12-31T12:00",
+   "out": "zavial-pitch.png"
+  },
+  {
+   "name": "zavial-crumble",
+   "build": "origin/gpu/0102-power-strip-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.9,
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=front&kind=crumble",
+   "clock": "2026-12-31T12:00",
+   "out": "zavial-crumble.png"
+  },
+  {
+   "name": "arrifana-edge",
+   "build": "origin/gpu/0102-power-strip-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "riders,people",
+   "at": 0.5,
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=front&edge=1",
+   "clock": "2026-12-31T12:00",
+   "out": "arrifana-edge.png"
+  }
+ ]
+}
