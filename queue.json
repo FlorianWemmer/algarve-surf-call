@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T16:38:58Z",
+ "updated": "2027-01-02T16:39:35Z",
  "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:38:58Z",
+   "beat": "2027-01-02T16:39:35Z",
    "free_gb": 160,
-   "gpu_now": 25,
+   "gpu_now": 19,
    "gpu_10min": 36,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-next4",
-   "since": "2027-01-02T16:33:27Z",
-   "stage": "commit",
-   "done": 14,
-   "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-mp4",
    "since": "2027-01-02T16:37:00Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 13,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -47,7 +37,7 @@
   {
    "id": "0102-crater-trystrip",
    "since": "2027-01-02T16:37:26Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 5,
    "total": 5,
    "large": false,
@@ -58,7 +48,7 @@
    "id": "0102-white-flicker2",
    "since": "2027-01-02T16:37:52Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -67,8 +57,8 @@
   {
    "id": "000-0102-strip-58",
    "since": "2027-01-02T16:37:56Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -78,25 +68,24 @@
    "id": "0102-wedge-rows4",
    "since": "2027-01-02T16:38:02Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-dive1",
+   "since": "2027-01-02T16:39:28Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 31,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-camera-dive1",
-   "kind": "pictures",
-   "total": 30,
-   "pictures": 30,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-veil-gate9",
    "kind": "pictures",
@@ -110,12 +99,6 @@
   }
  ],
  "uploading": [
-  {
-   "id": "0102-crater-crumble1",
-   "up": 28,
-   "parts": 38,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-striplip-16",
    "up": 0,
@@ -753,6 +736,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-crater-next4",
+   "up": 0,
+   "parts": 49,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "0102-crater-bars1",
    "up": 0,
    "parts": 1,
@@ -778,6 +767,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T16:39:29Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 362,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 13.3 s; check: gpu/0102-one-body-next4 ok",
+   "failed": null,
+   "parts": 49,
+   "uploaded": false,
+   "id": "0102-crater-next4"
+  },
   {
    "at": "2027-01-02T16:38:03Z",
    "worker": "mac-metal-ae13",
@@ -1252,18 +1253,6 @@
    "parts": 19,
    "uploaded": false,
    "id": "0102-crater-holes3"
-  },
-  {
-   "at": "2027-01-02T16:14:59Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 86,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s",
-   "failed": null,
-   "parts": 17,
-   "uploaded": false,
-   "id": "0102-strip-50"
   }
  ]
 }
