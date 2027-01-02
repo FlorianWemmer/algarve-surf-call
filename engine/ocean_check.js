@@ -695,6 +695,19 @@ for(const fine of [false,true]) {
     for(const entry of [0,1]) dress(true,house,entry);
   }
 }
+// Every view uses the surveyed street generator. Local parking habits
+// follow a shared road survey even when the beach markers face different ways.
+{
+  const read=file=>JSON.parse(fs.readFileSync(path.join(__dirname,'..',file),'utf8'));
+  const villages=read('data/geo/coast-osm.json'), access=read('data/geo/access.json');
+  const descent=[];
+  for(const spot of read('engine/spots.json')) {
+    const area=page.townRoads(spot,{villages,access});
+    assert.ok(area?.ways.length,spot.id);
+    if(area.parkOnDescent) descent.push(spot.id);
+  }
+  assert.deepEqual(descent.sort(),['arrifana','arrifana-point']);
+}
 // Parallel parking on the Arrifana descent leaves a passing lane and
 // avoids junctions, switchbacks and gaps in the road mesh.
 {

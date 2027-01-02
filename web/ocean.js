@@ -4791,8 +4791,8 @@ const villageMap=`
     return vec4(photoTone(col),weight);
   }`;
 
-function townRoads(spot) {
-  const area=Object.values(survey.villages).find(v=>v.offsets[spot.id]);
+function townRoads(spot,{villages,access}=survey) {
+  const area=Object.values(villages).find(v=>v.offsets[spot.id]);
   if (!area) return null;
   const [ox,oy]=area.offsets[spot.id], a=spot.facing*Math.PI/180, c=Math.cos(a), s=Math.sin(a), ways=[];
   for (const [size,...v] of area.ways) {
@@ -4801,10 +4801,12 @@ function townRoads(spot) {
     for (let j=0;j<v.length;j+=2) { const e=(v[j]-ox)*.1, n=(v[j+1]-oy)*.1; points.push({x:c*e-s*n,z:-29-s*e-c*n}); }
     if (points.some(p=>Math.hypot(p.x,p.z)<750)) ways.push({points,width:-size});
   }
-  for (const lane of survey.access?.[spot.id]?.lanes ?? []) ways.push({points:lane.map(([x,q])=>({x,z:-29-q})),width:4.4});
-  const {walk=[],drive=[],stalls=[],lot=0}=survey.access?.[spot.id] ?? {}, open=stalls.slice(0,lot).map(([x,q])=>({x,z:-29-q,room:9}));
+  for (const lane of access?.[spot.id]?.lanes ?? []) ways.push({points:lane.map(([x,q])=>({x,z:-29-q})),width:4.4});
+  const {walk=[],drive=[],stalls=[],lot=0}=access?.[spot.id] ?? {}, open=stalls.slice(0,lot).map(([x,q])=>({x,z:-29-q,room:9}));
   for (const way of [walk,drive].filter(w=>w.length>1).map(w=>trackWay(w.map(([x,q])=>({x,z:-29-q})),3))) for (let m=0;m<=way.length;m+=1.5) open.push({...way.point(m),room:2.4});
-  return {ways,open,town:area.ways.filter(w=>w[0]>0).length>80};
+  // Roadside parking was observed on the Arrifana descent. Both views
+  // share that survey, while equally steep roads elsewhere may be empty.
+  return {ways,open,parkOnDescent:area===villages.arrifana,town:area.ways.filter(w=>w[0]>0).length>80};
 }
 // Dress one outward-facing yard per nearby building. Use the existing house
 // batch so these small silhouettes also enter its depth and shadow passes.
@@ -5928,7 +5930,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   let streets=null;
   if (mapped) {
     const bare=yield* indexHeights({attributes:{position:{array:vertices}},index:{array:indices}},step);
-    streets={roads:yield* roadRows(mapped.ways,bare,mapped.town),town:mapped.town,open:mapped.open,size:fine ? 1.7 : 2.6};
+    const roads=yield* roadRows(mapped.ways,bare,mapped.town);
+    streets={roads,town:mapped.town,open:mapped.open,size:fine ? 1.7 : 2.6,
+             descent:mapped.parkOnDescent ? roads : undefined};
     yield* gradeRoads(vertices,indices,streets.roads,streets.size);
   }
   const slate={arrifana:1,'arrifana-point':1,'vale-figueira':1,cordoama:1,castelejo:1,'ponta-ruiva':.7}[spot.id] ?? 0;
@@ -11481,7 +11485,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       if (lineup.bases.length) lineup.bases[0].chase=0;
     } else planTrips(lineup,{access:survey.access?.[spot.id],offset,lateral,level:lineup.level,bend:x=>bendAt(arc,width,x),laneDepth});
     life.settle(survey.access?.[spot.id],{offset,lateral,level:lineup.level,crowd:crowd?.[0],crew:lineup.crew,
-      descent:spot.id==='arrifana' ? coast.geometry.userData.streets?.roads : undefined,paved:(x,z)=>!!coast.geometry.userData.paved?.(x+lateral,z-offset)});
+      descent:coast.geometry.userData.streets?.descent,paved:(x,z)=>!!coast.geometry.userData.paved?.(x+lateral,z-offset)});
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? day().breaker?.[spot.id]?.[S.hour]?.[1] ?? 0;
     const profiles=traceProfiles(section,offset,width,arc,uniforms.tide.value,h[0],uniforms.closing.value,profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data,k);
