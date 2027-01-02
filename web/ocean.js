@@ -2717,9 +2717,31 @@ function whitewater(T,uniforms,{rows,clumps}) {
         float wide=max(.05,lane.y*${(2/(rows>30 ? seaGrids.fine : seaGrids.phone)[0][0]).toFixed(7)}), sheet=position.z, way=0., nearer=.35, least=.05, found=0.;
         if(face<=1. || lipAny<=0. || acrossAt(lane.x)<0.) return;
         vec3 dx=vec3(0.), dq=vec3(0.);
+        // Where the strength runs out the lip stops, and one would look into the dark open end of the tube. There white water closes it like a
+        // funnel: at the lip's end it lies along the tube's inside, a height further in it hangs from the lip's edge to the floor, thin and torn.
+        float ending=0.;
+        if(sheet>3.5){
+          vec4 f=crestAcross(1,weightAcross), e=crestAcross(2,weightAcross);
+          float D=max(.1,f.y), inwards=max(0.,f.z-${lipEdge[0].toFixed(3)})/max(1.e-3,abs(crestAcross(1,slopeAcross).z))/D, tip=outlineTip();
+          ending=(1.-smoothstep(.15,1.,inwards))*smoothstep(.15,.5,f.x)*(1.-smoothstep(1.9,2.3,f.x));
+          if(ending>.02){
+            float x=lane.x, q=position.y, wave=6.2831853*floor(f.w+.5), low=tip+.05, high=.96;
+            vec2 edge=onSwept(tip,0).xy;
+            // The floor under the lip's edge: along it the place grows from the tube's back to the sea ahead.
+            low=.72;
+            for(int k=0;k<7;k++){ float halfway=.5*(low+high); if(onSwept(halfway,0).y<edge.y) low=halfway; else high=halfway; }
+            vec2 wall=onSwept(mix(low,tip+.03,q),0).xy, hung=mix(onSwept(low,0).xy,edge,q);
+            float torn=uneven1(x,.5*face,71.*f.w,wide);
+            vec2 at=mix(hung,wall,clamp(1.-1.3*inwards+.25*torn,0.,1.)*.9);
+            place=vec3(x,at.x+e.y,at.y);
+            way=.16*D*ending; body=(.35+.65*ending)*ending*(.85+.3*torn); tall=min(1.7,D); fore=.4; middle=.6*ending; foot=.5*(1.-q);
+            heapPlace=vec3(heapAt(x,wave,3.*q*D+23.),heapShift(x,wave+4.));
+            dx=vec3(2.*wide,0.,0.); dq=vec3(0.,.35,-.94);
+          }
+        }
         // This place, its neighbour columns and a step onwards, for the normal. A column that has not touched yet lies flat on the line,
         // or the triangles to its neighbour would stretch across the picture.
-        for(int i=0;i<4;i++){
+        if(ending<=.02) for(int i=0;i<4;i++){
           float q=position.y+(i==3 ? .02 : 0.), x=lane.x+(i==1 ? -wide : i==2 ? wide : 0.);
           if(acrossAt(x)<0.){ x=lane.x; acrossAt(x); }
           // The white hangs on the lip's corner, not on a time: the corner runs faster along the crest than any white would spread. Columns
@@ -2764,7 +2786,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
             }
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
             // Once the tube is shut, its floor lies close under the lip and would show through it. Later there is no tube any more.
-            if(inside) white*=smoothstep(.04,.18,met.z/D)*(1.-smoothstep(1.,1.5,t));
+            if(inside) white*=smoothstep(.04,.18,met.z/D)*(1.-step(1.e-3,ending))*(1.-smoothstep(1.,1.5,t));
             vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
             // Up the lip it thins out to threads and wet sheen. It lies close to the water at the line, or its lift would show as a ledge.
             thick=(.08+.08*smoothstep(0.,.8,t))*(lip || inside ? .6*edge*edge : edge);
