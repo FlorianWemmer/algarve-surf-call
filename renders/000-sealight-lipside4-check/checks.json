@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-sealight-lipside4",
+   "commit": "b3be75d97463097a2f4e75fcc3b92fd4c4310f76",
+   "translated": true,
+   "shaders_commit": "3c4a633fb21fe38128e83e6199699e311fe5c911",
+   "programs": 60,
+   "compile_check": {
+    "ok": true,
+    "seconds": 8.1,
+    "log": "logs/compile_check-0102-sealight-lipside4.log",
+    "said": "All 5 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 116.3,
+    "log": "logs/ocean_check-0102-sealight-lipside4.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}
