@@ -9469,7 +9469,7 @@ function makeRider(T,scene,sea,camera,volume) {
   scene.add(model);
   // Footings: the GPU finds the water under each board once, one column per place and heading.
   // Rows: bow, tail, middle (w: bend of the bay), then x, z and yaw. w elsewhere: how far the face overturns.
-  const mostFootings=512, footingRows=4, footings=new T.BufferGeometry(), under=new Float32Array(3*footingRows*mostFootings);
+  const mostFootings=512, footingRows=6, footings=new T.BufferGeometry(), under=new Float32Array(3*footingRows*mostFootings);
   let footed=0, footedAt=[];
   footings.setAttribute('position',new T.BufferAttribute(under,3));
   footings.setAttribute('slot',new T.BufferAttribute(Float32Array.from({length:2*footingRows*mostFootings},(_,i)=>{ const n=i>>1; return i%2 ? n%footingRows : Math.floor(n/footingRows); }),2));
@@ -9478,6 +9478,25 @@ function makeRider(T,scene,sea,camera,volume) {
     vertexShader:waves+bedShader+`
       attribute vec2 slot;
       varying vec4 found;
+      vec4 lipThere(float x,float z){
+        Swept w=sweptColumn(x);
+        vec4 r=vec4(0.,99.,99.,99.);
+        if(w.on<=0.) return r;
+        int R=textureSize(sweptPlaces,0).y/2, c=int(w.column+.5);
+        float n=0.;
+        vec2 a=texelFetch(sweptPlaces,ivec2(c,0),0).xy;
+        for(int i=1;i<R;i++){
+          vec2 b=texelFetch(sweptPlaces,ivec2(c,i),0).xy;
+          if((a.y<=z)!=(b.y<=z)){
+            float y=mix(a.x,b.x,(z-a.y)/(b.y-a.y)); n+=1.;
+            if(y<r.w) r=vec4(0.,r.w,r.y,y); else if(y<r.y) r=vec4(0.,y,r.y,r.w); else if(y<r.z) r.z=y;
+          }
+          a=b;
+        }
+        r.x=step(2.5,n);
+        return r;
+      }
+      vec4 lipAbout(float x,float z){ Swept w=sweptColumn(x); return vec4(w.age,(z-w.C.z)/max(.01,w.D*w.lean),w.D,w.on); }
       void main(){
         vec4 unused;
         vec3 dir=vec3(sin(position.z),0.,cos(position.z));
@@ -9488,7 +9507,9 @@ function makeRider(T,scene,sea,camera,volume) {
         if(slot.y<1.5) found.xyz=mix(found.xyz,middle+aside,abs(passed-mine));
         found.y=overBed(found.xyz);
         found.w=slot.y>1.5 && slot.y<2.5 ? (halfWidth>0. ? contour(position.x) : 0.) : turned;
-        if(slot.y>2.5) found.xyz=position;
+        if(slot.y>2.5 && slot.y<3.5) found.xyz=position;
+        if(slot.y>3.5 && slot.y<4.5) found=lipThere(position.x,found.z);
+        if(slot.y>4.5) found=lipAbout(position.x,found.z);
         gl_PointSize=1.;
         gl_Position=vec4(2.*(slot+.5)/vec2(${mostFootings.toFixed(1)},${footingRows.toFixed(1)})-1.,0.,1.);
       }`,
@@ -9517,6 +9538,7 @@ function makeRider(T,scene,sea,camera,volume) {
     });
   }
   // Places the cinema camera asks about take the first columns. Their water is read back later, into felt.
+  let labels=[], now={};
   let probes=[], felt=[];
   const probe=list=>{ if (!list.length) felt=[]; probes=list; };
   const face=material.clone();
@@ -9789,6 +9811,7 @@ function makeRider(T,scene,sea,camera,volume) {
     if (goofy) for (const i of [1,2,4,8,12]) bone.matrix.elements[i]*=-1;
     const {foot,duck}=mesh.geometry.attributes;
     foot.setXY(mesh.count,footingOf(anchor.x,anchor.z,angles.x)+.45*calm,angles.y);
+    if (hull) Object.assign(now,{col:footed-1,calm,duck:dive.x,x:anchor.x,z:anchor.z});
     duck.setXYZW(mesh.count,dive.x,dive.y,shine ?? (hull ? 1 : bare(color) ? (person?.female ? .08 : .14)+.02*color.hair : woven.has(color) ? .3 : .62),grounded);
     bone.matrix.elements[13]+=anchor.y;
     mesh.setMatrixAt(mesh.count,bone.matrix);
@@ -9800,6 +9823,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const set=()=>{ if (turned) bone.quaternion.copy(turned); };
     set();
     part(p,wide,1,long,paint,hulls[hull]);
+    if (!grounded) { const q=turned ?? {x:0,y:0,z:0,w:1}, cy=Math.cos(angles.x), sy=Math.sin(angles.x); Object.assign(now,{at:[p.x,p.y,p.z],q:[q.x,q.y,q.z,q.w],long,yaw:angles.x,roll:angles.y,pitch:dive.y,who:person.kind}); now.col2=footingOf(anchor.x+cy*p.x+sy*p.z,anchor.z-sy*p.x+cy*p.z,angles.x); }
     if (top) { set(); part(p,wide,1,long,top,decks[hull],.3); }
   }
   const axis=new T.Vector3(), forwards=new T.Vector3(), sideways=new T.Vector3();
@@ -10442,8 +10466,10 @@ function makeRider(T,scene,sea,camera,volume) {
   // before its plan, or it is left out. The throw of a wave takes milliseconds to work out, so a ride asks for it only when it is near. The answer
   // depends on the plan alone: any jump in time finds the same scene.
   const broken=.2, sooner=6;
+  S.rideFix={};
   let asPlanned=false;
-  function shown(route,plan,turn) {
+  function shown(route,plan,turn) { if (turn.shown!==undefined || S.asking) return shownAll(route,plan,turn); S.asking=true; const a=realTime(); try { return shownAll(route,plan,turn); } finally { S.asking=false; S.asked=(S.asked??0)+realTime()-a; } }
+  function shownAll(route,plan,turn) {
     if (turn.shown!==undefined) return turn.shown;
     const {wave,base,line,beside,begin,spot}=turn, {centre}=route, zero=crestTime(wave), turns=plan.turns.get(base), before=turns[turns.indexOf(turn)-1];
     const fits=t=>t && t.from>=Math.max(begin,turn.from-sooner,before?.to ?? begin) && t.to<=turn.to && stays(base,t.from,t.to) && !plan.all.some(o=>o!==turn && o.wave<=wave && o.beside?.turn!==turn && meet(t,o));
@@ -10574,6 +10600,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const turned=new T.Euler(), hub=new T.Matrix4();
   // Body and board apart with the leash between. from: last pose on the board, back: first one on it again.
   function drawApart(plan,e,clock,from,back,deck,bend=0) {
+    now.apart=plan.cause; now.e=e;
     const {seed}=person, {side,length,tail,cause}=plan, q=apartAt(e,plan), {on}=q;
     let p=q.caught ? between2(cause==='held' ? diving(from,{grip:smooth(e,-.35,-.05),press:0,kick:0,duck:.6*smooth(e,-.35,-.05),knee:0},boardKinds[person.kind]) : from,swimPose(e,seed),q.swim) : between2(from,lies() ? slidePose(e,seed) : spills[cause].flip ? tumblePose(e,seed) : leapPose(cause,e,seed),smooth(e,0,.30));
     p=between2(p,fetchPose(e,clock,seed,q,side,q.caught ? 0 : 1.3*side),q.afloat);
@@ -10913,13 +10940,14 @@ function makeRider(T,scene,sea,camera,volume) {
     if (turn) {
       const t=clock-turn.pops;
       if (turn.line && t>-2.5 && t<turn.line.time) (base.route ?? route).riders.push({x:0,z:0,t,ride:turn.line.time,wipe:turn.line.end==='fall' && turn.line.time<3,height:turn.line.height,right:turn.line.way>0,wave:turn.wave,...(t>0 ? onWave(turn,t) : {x:turn.x0,z:-turn.d0})});
-      if (t>=0 && clock<turn.back) return drawTurn(turn,clock);
+      if (t>=0 && clock<turn.back) { now.kind=t>turn.line.time ? 'after a ride' : 'rides'; now.t=t; now.wave=turn.wave; now.end=turn.line.end; now.left=turn.line.time-t; now.way=turn.line.way; now.line=turn.line; now.pops=turn.pops; now.tall=person.kind==='body' ? .4 : 1.15*size; return drawTurn(turn,clock); }
     }
     const m=turn ? visitMotion(base,i,clock,{person:paddling(turn,clock)},turn,c=>paddling(turn,c)) : trip && trip.person.sit!==1 ? visitMotion(base,i,clock,trip,base.trip,c=>roundAt(base,c).person) : waitingMotion(base,i,clock);
     const {yaw,travelYaw,distance,track,height,breaking,diveTime,stand=0,floor=0,carry=1,dress=1,rise=0,dip=1}=m;
     anchor.set((m.x??base.x)-distance*Math.sin(travelYaw),0,(m.z??base.z)-distance*Math.cos(travelYaw));
     correctDrift(track,height,breaking);
     figure(anchor.x,anchor.z,m.sprint ? 48 : 20,!!stand);
+    now.kind=stand ? 'walks' : turn ? 'paddles for a ride' : 'waits';
     if (!stand && !turn && unseen(anchor.x,anchor.z)) return;
     angles.set(yaw,0);
     const heavy=kind.hull==='round', flat=lies(), held=divePose(flat ? 1.25*diveTime : diveTime,m,heavy ? 1 : person.skill,flat ? .55 : kind.long);
@@ -10973,7 +11001,9 @@ function makeRider(T,scene,sea,camera,volume) {
   let wakesOf=[], ground=()=>0, eyes=null;
   // Poses everybody for the current clock and refills the instances. Also fills route.people and route.riders.
   // `planned`: with the rides as planned, to look through many waves at once. They may still change or drop out.
-  function paddle(route,planned=false) {
+  const realTime=()=>new Event('x').timeStamp;
+  function paddle(route,planned=false) { const a=realTime(); try { return paddleAll(route,planned); } finally { S.paddled=(S.paddled??0)+realTime()-a; } }
+  function paddleAll(route,planned=false) {
     asPlanned=planned;
     noteSea();
     ground=route.level ?? ground;
@@ -10987,7 +11017,8 @@ function makeRider(T,scene,sea,camera,volume) {
     footed=0;
     for (const place of probes) footingOf(...place);
     for (const mesh of model.children) mesh.count=0;
-    for (const [i,base] of route.bases.entries()) surfer(route,base,i);
+    labels=[];
+    for (const [i,base] of route.bases.entries()) { now={i,kind:'other'}; labels.push(now); surfer(route,base,i); }
     asPlanned=false;
     // The next wave, a little in every picture, so that no picture has to wait for it.
     if (route.limit>0) for (const peak of [route,...route.others]) planAt(peak,sea.clock.value+tau/sea.omega.value,.3);
@@ -11009,7 +11040,7 @@ function makeRider(T,scene,sea,camera,volume) {
       mesh.instanceColor.needsUpdate=true;
     }
   }
-  return {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt:()=>felt,through(who) { eyes=who; },throwAt,parts:[[footingPoints,footingView]]};
+  return {labelled:()=>labels,footingView,paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt:()=>felt,through(who) { eyes=who; },throwAt,parts:[[footingPoints,footingView]]};
 }
 
 // WMO weather codes with a closed sky: overcast (3), fog and all kinds of rain (45 and up).
@@ -12270,7 +12301,88 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const riders=new T.Group();
   riders.name='surfers';
   reflected.add(riders);
-  const {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through,throwAt,parts:riderParts} = makeRider(T,riders,uniforms,camera,volume);
+  const {labelled,footingView,paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through,throwAt,parts:riderParts} = makeRider(T,riders,uniforms,camera,volume);
+  const begins=+(new URLSearchParams(location.hash.split('?')[1]).get('from') ?? 600), W={from:begins,at:begins,step:.1,spans:[],busy:false,T:{},lines:new Map(),all:new Set(),cuts:[],leaps:[],B:{},boards:[],done:false};
+  const judge=(at,l)=>{
+    const [bow,tail,mid,,lip,about]=[0,1,2,3,4,5].map(at), e=[0,1,2].map(j=>bow[j]-tail[j]), len=Math.hypot(...e)||1, f=e.map(v=>v/len), up=[-f[0]*f[1],1-f[1]*f[1],-f[2]*f[1]], ul=Math.hypot(...up)||1, lift=Math.max(0,[0,1,2].reduce((a,j)=>a+(.5*(bow[j]+tail[j])-mid[j])*up[j]/ul,0));
+    const y=mid[1]+lift*up[1]/ul, ends=Math.max(y+.9*f[1],y-.9*f[1]), [age,,,on]=about, [there,low,high]=lip;
+    if (!(there>.5)) return null;
+    return {y,mid,low,high,age,on,when:age<1 ? 'flying' : 'landed',what:!(there>.5) ? null : y>=low && y<=high ? 'inside' : y<low && ends>high ? 'through' : y<low && low<y+l.tall && high>y+.2 ? 'body' : y<low ? 'under' : 'above'};
+  };
+  // The board as the vertex shader draws it: middle and axis in the scene, and how the lip at its place cuts it.
+  const boardOf=(at,l)=>{
+    const [bow,tail,mid]=[0,1,2].map(k=>at(k,l)), lip=at(4,{col:l.col2}), about=at(5,{col:l.col2}), mix=(a,b,t)=>a+(b-a)*t, unit=v=>{ const n=Math.hypot(...v)||1; return v.map(x=>x/n); }, cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+    const lie=unit([0,1,2].map(j=>bow[j]-tail[j])), most=mix(.85,.27,l.calm ?? 0), dx=Math.min(1,l.duck); lie[1]=Math.max(-most,Math.min(most,lie[1]));
+    const fore=unit(unit(lie).map((v,j)=>mix(v,[Math.sin(l.yaw),0,Math.cos(l.yaw)][j],dx)+(j===1 ? l.pitch : 0))), right=unit(cross([0,1,0],fore)), up=cross(fore,right);
+    const lift=Math.max(0,[0,1,2].reduce((a,j)=>a+(.5*(bow[j]+tail[j])-mid[j])*up[j],0))*(1-dx), centre=[mid[0],mix(mid[1],-.55,l.duck),mid[2]].map((v,j)=>v+up[j]*lift), c=Math.cos(l.roll), sn=Math.sin(l.roll);
+    const bx=right.map((v,j)=>v*c+up[j]*sn), by=up.map((v,j)=>v*c-right[j]*sn), to=v=>[0,1,2].map(j=>bx[j]*v[0]+by[j]*v[1]+fore[j]*v[2]), [x,y,z,w]=l.q, axis=to([2*(x*z+w*y),2*(y*z-w*x),1-2*(x*x+y*y)]), p=to(l.at).map((v,j)=>v+centre[j]);
+    const ends=[p[1]+axis[1]*.95*l.long,p[1]-axis[1]*.95*l.long].sort((a,b)=>a-b), [there,low,high,wall]=lip;
+    return {p,axis,low,high,wall,age:about[0],on:about[3],what:!(there>.5) ? '' : p[1]>=low-.03 && p[1]<=high ? 'inside' : ends[0]<low && ends[1]>high ? 'through' : ''};
+  };
+  const everybody=()=>labelled().filter(l=>l.at && l.col!==undefined && l.col<128 && l.col2<128 && l.kind!=='walks');
+  const named=l=>l.kind==='rides' ? 'rides' : l.apart ? 'apart after a ride, '+l.apart : l.kind+(Math.abs(l.roll)>1.6 ? ', rolled over' : l.duck>.2 ? ', dives' : '');
+  const shown1={frames:[]};
+  function whoIsThere() {
+    if (!/[?&]who=1/.test(location.hash)) return;
+    const device=renderer.device, columns=128, size=16*columns*6, r=v=>+v.toFixed(2), e=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse.copy(camera.matrixWorld).invert()).elements.slice(), who=everybody(), entry=[r(uniforms.clock.value),[]]; shown1.frames.push(entry);
+    const buffer=device.createBuffer({size,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ}); renderer.grab(footingView,columns,buffer,0); renderer.flush();
+    buffer.mapAsync(GPUMapMode.READ).then(()=>{ const all=new Float32Array(buffer.getMappedRange().slice(0)); buffer.destroy();
+      for (const l of who) { const b=boardOf((k,m)=>{ const o=4*columns*k+4*m.col; return [all[o],all[o+1],all[o+2],all[o+3]]; },l), [x,y,z]=b.p, w=e[3]*x+e[7]*y+e[11]*z+e[15]; if (!(w>0)) continue; const u=(e[0]*x+e[4]*y+e[8]*z+e[12])/w, v=(e[1]*x+e[5]*y+e[9]*z+e[13])/w; if (Math.abs(u)>1.1 || Math.abs(v)>1.1) continue;
+        entry[1].push([l.i,named(l),l.who,r(.5+.5*u),r(.5-.5*v),r(w),b.what,r(b.p[1]),r(b.low),r(b.high),r(b.age),r(l.e ?? l.t ?? 0),r(l.duck),r(l.roll),r(l.x),r(l.z)]); } });
+    if (shown1.frames.length%5===0) console.warn('LIPAT '+JSON.stringify({who:shown1.frames}));
+  }
+  // Metres back along the crest to where it is broken: white, or its lip has left.
+  const gapOf=l=>{ for (let d=0;d<30;d++) { const x=l.x-l.way*d, o=throwAt(x,l.wave,uniforms.clock.value); if (o && o.w>.4 && o.t>.26 || crestAt(x,uniforms.clock.value,l.wave).white>=.5) return d; } return 30; };
+  function sweepSome() {
+    W.people??=+(new URLSearchParams(location.hash.split('?')[1]).get('people') ?? 0);
+    W.length??=+(new URLSearchParams(location.hash.split('?')[1]).get('sweep') ?? 0);
+    if (!W.length || W.busy || W.done) return;
+    const was=uniforms.clock.value, clock=uniforms.clock, end=W.from+W.length, r=v=>+v.toFixed(3), id=beach.spot.id, rows=6, columns=128, size=16*columns*rows, batch=200;
+    try {
+      if (W.at<end) { // when does anybody ride?
+        for (let k=0;k<1500 && W.at<end;k++,W.at+=W.step) { clock.value=W.at; paddle(lineup); if (labelled().some(l=>l.kind==='rides')) { const s=W.spans.at(-1); if (s && W.at-s[1]<6) s[1]=W.at; else W.spans.push([W.at,W.at]); } }
+        if (W.people>1 && W.at>=end) W.spans=[[W.from+3.5,end]]; else if (W.people && W.at>=end) for (const s of W.spans) s[1]+=2.5;
+        W.total=W.spans.reduce((a,s)=>a+s[1]-s[0],0);
+      } else {
+        const device=renderer.device, lists=[];
+        W.buffer??=device.createBuffer({size:size*batch,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
+        while (lists.length<batch) {
+          const s=W.spans[0]; if (!s) break;
+          W.c??=s[0]-3.5;
+          if (W.c>s[1]+.05) { W.spans.shift(); W.c=undefined; continue; }
+          clock.value=W.c-.5*W.step; surf.update(id);
+          clock.value=W.c; paddle(lineup); surf.update(id);
+          const spot=new Map(labelled().filter(l=>l.x!==undefined).map(l=>[l.i,l])); if (W.was && W.c-W.wasAt<W.step*1.5) for (const [i,l] of spot) { const o=W.was.get(i), go=o && Math.hypot(l.x-o.x,l.z-o.z); if (go>1.5) W.leaps.push([i,r(W.c),r(go),o.kind,l.kind]); } W.was=spot; W.wasAt=W.c;
+          const who=labelled().filter(l=>l.kind==='rides' && l.col!==undefined && l.col<columns);
+          for (const l of who) { const key=l.i+'/'+l.wave; let q=W.lines.get(key); if (!q) W.lines.set(key,q=[key,l.way,...[l.pops,l.line.time,l.line.pop,l.line.height].map(r),l.line.end,l.line.exit ?? '',l.tall<.5 ? 'body' : 'board',[]]); if (Math.round(W.c/W.step)%5===0) q.at(-1).push(gapOf(l)); }
+          const boards=W.people ? everybody().filter(l=>l.kind!=='rides') : []; if (who.length || boards.length) { stand(renderer); renderer.grab(footingView,columns,W.buffer,lists.length*size); lists.push([W.c,who,boards]); }
+          renderer.flush();
+          W.c+=W.step;
+        }
+        if (!lists.length) W.done=true;
+        else {
+          W.busy=true;
+          W.buffer.mapAsync(GPUMapMode.READ).then(()=>{
+            const all=new Float32Array(W.buffer.getMappedRange().slice(0)); W.buffer.unmap();
+            lists.forEach(([c,who,boards],n)=>{ const at=(k,l)=>{ const o=n*size/4+4*columns*k+4*l.col; return [all[o],all[o+1],all[o+2],all[o+3]]; };
+              for (const l of who) {
+                const q=W.T, key=l.i+'/'+l.wave, add=k=>{ q[k]=(q[k]??0)+1; }; add('rides'); W.all.add(key);
+                const g=judge(k=>at(k,l),l); if (!g) continue; add('near'); if (!g.what) continue; add('lip there');
+                const {what,when,y,mid,low,high,age,on}=g; add(what+', '+when);
+                if (what==='under' || what==='above') continue;
+                W.cuts.push([key,what,when,c,l.x,y,mid[2],l.way,low,high,age,l.t,l.left,on].map(v=>typeof v==='number' ? r(v) : v));
+              }
+              for (const l of boards) { const name=named(l), q=W.B[name]??=[0,0], b=boardOf(at,l); q[0]++; if (b.what) { q[1]++; W.boards.push([l.i,name,l.who,b.what,c,...b.p,b.low,b.high,b.age,l.e ?? l.t ?? 0,l.duck,l.roll].map(v=>typeof v==='number' ? r(v) : v)); } } });
+            W.busy=false;
+            say();
+          });
+        }
+      }
+    } catch (e) { W.done=true; console.warn('LIPAT '+JSON.stringify({failed:String(e.stack).slice(0,500)})); }
+    clock.value=was; paddle(lineup); surf.update(id); stand(renderer);
+    function say() { console.warn('LIPAT '+JSON.stringify({left:W.spans.length,total:r(W.total),face:r(uniforms.face.value),omega:r(uniforms.omega.value),tide:r(uniforms.tide.value),people:lineup.bases.length,T:W.T,rides:W.all.size,fixed:S.rideFix,leaps:W.leaps,B:W.B,boards:W.spans.length ? undefined : W.boards,lines:W.spans.length ? undefined : [...W.lines.values()],cuts:W.spans.length ? undefined : W.cuts})); }
+    if (W.done) say();
+  }
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   camera.layers.enable(1);
   const targetView = new T.WebGLRenderTarget(1,1,{
@@ -12963,7 +13075,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       renderer.scope('camera');
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       animate(dt);
-      const take=cinema.on ? cinema.step(dt) : null;
+      const take=cinema.on ? cinema.step(dt) : S.shoot ? {eye:S.shoot.slice(1,4),look:S.shoot.slice(4,7),lens:S.shoot[7],roll:0,pan:0,tilt:0,close:true,blind:null,shot:null} : null;
+      if (S.shoot) uniforms.clock.value=S.shoot[0];
       if (take) view=seenBy(take);
       tuneResolution(ms-previous,take?.shot);
       previous = ms;
@@ -13055,12 +13168,17 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         renderer.scope('people');
         ashore(coast,photo===beach ? texture : null,camera,Math.abs(Math.round(beach.x)),S.mode==='still' && S.stage ? behindCard : null);
         life.move(lineup,uniforms.clock.value,camera.position,camera.getWorldDirection(ahead));
+        const word=k=>new URLSearchParams(location.hash.split('?')[1]).get(k), L=S.longest??={took:[],jumps:(word('jumps') ?? '').split(',').filter(Boolean),n:0}, on=word('longest')==='1' && lineup.bases.length;
+        if (on && ++L.n>12 && L.n%12===1 && L.jumps.length) { const to=L.jumps.shift(); L.jumped=to; if (to[0]==='h') { location.hash=location.hash.replace(/h=\d+/,'h='+to.slice(1)); } else uniforms.clock.value=+to; }
         paddle(lineup);
+        if (on) { L.took.push([+S.paddled.toFixed(1),+uniforms.clock.value.toFixed(1),L.jumped ?? '',+(S.asked ?? 0).toFixed(1),S.rideFix?.waves ?? 0]); L.jumped=undefined; if (L.took.length%12===0) console.warn('LIPAT '+JSON.stringify({longest:L.took,fixed:S.rideFix})); }
+        S.paddled=S.asked=0;
         simplified(true);
         renderer.scope('waves');
         surf.update(beach.spot.id);
         windSea.update();
         stand(renderer);
+        if (lineup.bases.length && uniforms.face.value>0) { sweepSome(); whoIsThere(); const jump=new URLSearchParams(location.hash.split('?')[1]).get('jump'); if (jump && (S.jumped=(S.jumped??0)+1)===4) uniforms.clock.value=+jump; }
         renderer.scope('shadows');
         followGround(focus,floor);
         castShadows();
