@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-02 00:00 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:01 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:00 | 149 GB | 23 %, 58 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:01 | 150 GB | 42 %, 57 % | working |
 
 ## Running (6)
 
@@ -14,7 +14,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-1-0000-tube-under** 37 of 37, pictures, since 23:53, mac-metal-ae13
 - **000-0-1-2350-shoulder-rise** 42 of 42, shaders, since 23:53, mac-metal-ae13
 - **000-0-0-235600-xl-lip-colour-m** 1 of 1, shaders, since 23:56, mac-metal-ae13
-- **000-0-1-2355-early-approach** 47 of 90 LARGE, pictures, since 23:58, mac-metal-ae13
+- **000-0-1-2355-early-approach** 86 of 90 LARGE, pictures, since 23:58, mac-metal-ae13
 
 ## Waiting (19), in order
 
@@ -40,7 +40,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2335-tube-open: 4 of 26 parts
+- 000-0-1-2335-tube-open: 10 of 26 parts
 - 000-0-0-233720-xl-ride-grade-m: 0 of 1 parts
 - 000-0-1-2339-translate-film-ride4: 0 of 1 parts
 - 000-0-1-2340-ride-films-before: 0 of 6 parts
