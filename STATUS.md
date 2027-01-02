@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 01:21 | 126 GB | 0 %, 9 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 01:21 | 126 GB | 0 %, 9 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **000-0-1-0001-rise-early2** 21 of 21, shaders, since 01:18, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -23,6 +23,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0-1-0001-rise-early2 | 01-02 01:21 | 3 min | 21/21 ok, JOBS 6, adapter apple/metal-3 | yes |
 | 000-0119-rise-early2 | 01-02 01:20 | 2 min | 21/21 ok, JOBS 6, adapter apple/metal-3 | yes |
 | 000-0-0-011722-xl-sand-ship | 01-02 01:20 | 2 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-1-0041-rise-early | 01-02 01:15 | 19 min | run.js rc=1 (results.json written; see logs/) | yes |
@@ -32,4 +33,3 @@ All up.
 | 000-0-0-010616-xl-foamlook-r2 | 01-02 01:07 | 58 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0053-aerial-foot | 01-02 01:05 | 9 min | 120/120 ok, JOBS 6, adapter apple/metal-3, render mean 3.1 s | yes |
 | 000-0-1-0050-field-rhythm2 | 01-02 01:02 | 14 min | 87/87 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s | yes |
-| 000-0-1-0056-lip-clock | 01-02 01:01 | 5 min | 40/40 ok, JOBS 6, adapter apple/metal-3, render mean 2.8 s | yes |
