@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:41:37Z",
- "disk_free_gb": 132,
+ "updated": "2027-01-02T00:42:20Z",
+ "disk_free_gb": 131,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:41:37Z",
-   "free_gb": 132,
-   "gpu_now": 54,
-   "gpu_10min": 68,
+   "beat": "2027-01-02T00:42:20Z",
+   "free_gb": 131,
+   "gpu_now": 86,
+   "gpu_10min": 65,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-0-1-0048-foamlook-k",
    "since": "2027-01-02T00:38:14Z",
    "stage": "pictures",
-   "done": 59,
+   "done": 74,
    "total": 130,
    "large": true,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-2345-rise-f2",
    "since": "2027-01-02T00:38:43Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 10,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -58,28 +58,37 @@
    "id": "007dn-holes-proof",
    "since": "2027-01-02T00:40:06Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 43,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0045-aerial-split",
+   "since": "2027-01-02T00:41:55Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 49,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [
+ "waiting": [
   {
-   "id": "000-2325-aerial-v2-film",
-   "up": 20,
-   "parts": 23,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-2338-aerial-v2-gate",
-   "up": 0,
-   "parts": 9,
-   "worker": "mac-metal-ae13"
+   "id": "000-0042-early-gd",
+   "kind": "pictures",
+   "total": 92,
+   "pictures": 84,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T00:41:01Z",
@@ -90,7 +99,8 @@
    "result": "90/90 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s",
    "failed": null,
    "parts": 9,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c4a8f58d25cffb8e17699a01bde8124a7727e91d",
    "id": "000-2338-aerial-v2-gate"
   },
   {
@@ -141,7 +151,8 @@
    "result": "12/12 ok, JOBS 6, adapter apple/metal-3, render mean 22.9 s",
    "failed": null,
    "parts": 23,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "dc82c0428e5b9effce416771b07b0a1fa47e23d0",
    "id": "000-2325-aerial-v2-film"
   },
   {
