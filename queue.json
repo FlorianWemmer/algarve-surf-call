@@ -1,94 +1,98 @@
 {
- "updated": "2027-01-02T10:43:59Z",
- "disk_free_gb": 110,
+ "updated": "2027-01-02T10:44:33Z",
+ "disk_free_gb": 109,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:43:59Z",
-   "free_gb": 110,
-   "gpu_now": 57,
+   "beat": "2027-01-02T10:44:33Z",
+   "free_gb": 109,
+   "gpu_now": 27,
    "gpu_10min": 45,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-wedge-films",
-   "since": "2027-01-02T10:24:01Z",
-   "stage": "commit",
-   "done": 43,
-   "total": 43,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-wavecheck-base",
-   "since": "2027-01-02T10:40:11Z",
-   "stage": "wavecheck",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-film",
    "since": "2027-01-02T10:41:27Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-lip-zoom",
-   "since": "2027-01-02T10:43:19Z",
-   "stage": "commit",
-   "done": 18,
-   "total": 18,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
-  {
    "id": "0102-sealight-diag2",
-   "kind": "pictures",
+   "since": "2027-01-02T10:44:02Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 79,
-   "pictures": 78,
    "large": true,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [
   {
-   "id": "0102-tools-films",
-   "up": 41,
-   "parts": 60,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-base2",
+   "id": "0102-wedge-films",
    "up": 0,
-   "parts": 1,
+   "parts": 88,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-lip-base-ats",
+   "id": "0102-lip-zoom",
    "up": 0,
    "parts": 3,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-wavecheck-base",
+   "up": 0,
+   "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T10:44:28Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 1227,
+   "ok": 43,
+   "total": 43,
+   "result": "43/43 ok, JOBS 6, adapter apple/metal-3, render mean 18.5 s",
+   "failed": null,
+   "parts": 88,
+   "uploaded": false,
+   "id": "0102-wedge-films"
+  },
+  {
+   "at": "2027-01-02T10:44:14Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 243,
+   "ok": 0,
+   "total": 0,
+   "result": "wavecheck, 7 cases",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-closeout-wavecheck-base"
+  },
+  {
+   "at": "2027-01-02T10:44:00Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 41,
+   "ok": 18,
+   "total": 18,
+   "result": "18/18 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "0102-lip-zoom"
+  },
   {
    "at": "2027-01-02T10:43:15Z",
    "worker": "mac-metal-ae13",
@@ -98,7 +102,8 @@
    "result": "3/3 ok, JOBS 6, adapter apple/metal-3",
    "failed": null,
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "1a4d421d0326ad890247217232d1ca7f6fdcabda",
    "id": "0102-lip-base-ats"
   },
   {
@@ -110,7 +115,8 @@
    "result": "15/15 ok, JOBS 6, adapter apple/metal-3, render mean 5.9 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "76dfb3dcb20e5181c7ade48ab259db7f8509a82c",
    "id": "0102-crater-base2"
   },
   {
@@ -135,7 +141,8 @@
    "result": "3/3 ok, JOBS 6, adapter apple/metal-3, render mean 67.2 s",
    "failed": null,
    "parts": 60,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "80e105b9a8696b3ae626903ab110fbeaf36f16e3",
    "id": "0102-tools-films"
   },
   {
@@ -566,45 +573,6 @@
    "uploaded": true,
    "commit": "b3fa628f7dc35a7497e27a91d0255e0e2ab3894d",
    "id": "000-0-1-0048-foamlook-k"
-  },
-  {
-   "at": "2027-01-02T00:55:19Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 469,
-   "ok": 92,
-   "total": 92,
-   "result": "92/92 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "33e1c754998151ec71c1f7494781ed4ad00c6dd2",
-   "id": "000-0-1-0042-early-gd"
-  },
-  {
-   "at": "2027-01-02T00:51:43Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 246,
-   "ok": 43,
-   "total": 43,
-   "result": "43/43 ok, JOBS 6, adapter apple/metal-3, render mean 6.7 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "25f48e6ebe9a35698c9697fd330c85bfee30557b",
-   "id": "000-0-1-0042-lip-young-end"
-  },
-  {
-   "at": "2027-01-02T00:50:00Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 842,
-   "ok": 66,
-   "total": 66,
-   "result": "66/66 ok, JOBS 6, adapter apple/metal-3, render mean 7.3 s",
-   "failed": null,
-   "parts": 60,
-   "uploaded": true,
-   "commit": "20c16c179d3ba12ac8db1a5c9d7f6c33fd8667b8",
-   "id": "000-2335-peel-sections-gate"
   }
  ]
 }
