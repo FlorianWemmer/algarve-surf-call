@@ -1,0 +1,58 @@
+[22:50:10] 13 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-wedge-page-n8
+[22:50:10] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:50:10] start tr-n8 (translate 2d32f52ebbc5)
+[22:50:30] build 2d32f52ebbc5 (2d32f52ebbc56d16f8eedea54d497ffcf9834c66): page
+[22:50:32] tr-n8: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:50:32] start n8-phone-arrifana (render 2d32f52ebbc5)
+[22:50:32] start n8-phone-carrapateira (render 2d32f52ebbc5)
+[22:50:32] start n8-phone-zavialbeach (render 2d32f52ebbc5)
+[22:50:32] start n8-phone-tonel (render 2d32f52ebbc5)
+[22:50:32] start n8-phone-castelejo (render 2d32f52ebbc5)
+[22:50:46] tr-n8: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:50:46] not yet: n8-phone-tonel lacks a shader of the guess, taken again
+[22:50:46] start n8-phone-tonel (render 2d32f52ebbc5)
+[22:50:46] not yet: n8-phone-carrapateira lacks a shader of the guess, taken again
+[22:50:46] start n8-phone-carrapateira (render 2d32f52ebbc5)
+[22:50:46] not yet: n8-phone-arrifana lacks a shader of the guess, taken again
+[22:50:46] start n8-phone-arrifana (render 2d32f52ebbc5)
+[22:50:47] not yet: n8-phone-castelejo lacks a shader of the guess, taken again
+[22:50:47] start n8-phone-castelejo (render 2d32f52ebbc5)
+[22:50:47] not yet: n8-phone-zavialbeach lacks a shader of the guess, taken again
+[22:50:47] start n8-phone-zavialbeach (render 2d32f52ebbc5)
+[22:51:03] taken n8-phone-tonel 17.4s, counts when the translation has its 50 programs
+[22:51:03] start n8-phone-bordeira (render 2d32f52ebbc5)
+[22:51:04] taken n8-phone-carrapateira 17.8s, counts when the translation has its 49 programs
+[22:51:04] start n8-phone-meia (render 2d32f52ebbc5)
+[22:51:06] done tr-n8 36.1s (1/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:51:06] done n8-phone-tonel 17.4s (2/13)
+[22:51:06] done n8-phone-carrapateira 17.8s (3/13)
+[22:51:06] 2d32f52ebbc5: 2 pictures of the guess count
+[22:51:07] taken n8-phone-arrifana 20.5s, counts when the translation has its 50 programs
+[22:51:07] done n8-phone-arrifana 20.5s (4/13)
+[22:51:07] 2d32f52ebbc5: 1 pictures of the guess count
+[22:51:07] start n8-phone-luz (render 2d32f52ebbc5)
+[22:51:07] taken n8-phone-castelejo 20.3s, counts when the translation has its 50 programs
+[22:51:07] done n8-phone-castelejo 20.3s (5/13)
+[22:51:07] 2d32f52ebbc5: 1 pictures of the guess count
+[22:51:07] start n8-desk-arrifana (render 2d32f52ebbc5)
+[22:51:07] taken n8-phone-zavialbeach 20s, counts when the translation has its 50 programs
+[22:51:07] done n8-phone-zavialbeach 20s (6/13)
+[22:51:07] 2d32f52ebbc5: 1 pictures of the guess count
+[22:51:07] start n8-desk-amado (render 2d32f52ebbc5)
+[22:51:09] taken n8-phone-bordeira 5.5s, counts when the translation has its 49 programs
+[22:51:09] done n8-phone-bordeira 5.5s (7/13)
+[22:51:09] 2d32f52ebbc5: 1 pictures of the guess count
+[22:51:09] start n8-desk-cordoama (render 2d32f52ebbc5)
+[22:51:10] taken n8-phone-meia 5.9s, counts when the translation has its 50 programs
+[22:51:10] done n8-phone-meia 5.9s (8/13)
+[22:51:10] 2d32f52ebbc5: 1 pictures of the guess count
+[22:51:10] start n8-desk-rocha (render 2d32f52ebbc5)
+[22:51:12] done n8-phone-luz 5.5s (9/13)
+[22:51:21] done n8-desk-arrifana 14.3s (10/13)
+[22:51:22] done n8-desk-amado 14.6s (11/13)
+[22:51:23] done n8-desk-cordoama 14s (12/13)
+[22:51:25] done n8-desk-rocha 15.1s (13/13)
+[22:51:28] metrics.js: 12 pictures in 2.66 s: /Users/flo/surf-gpu-work/out/0102-wedge-page-n8/metrics.json
+[22:51:30] sheet.js: sheets in 1.8 s
+[22:51:32] lossless.js: 24 pictures (0 as differences) 37.5 -> 14.7 MB (39.2 %), pixels checked, in 1.7 s
+[22:51:32] 13 of 13 ok in 84 s: /Users/flo/surf-gpu-work/out/0102-wedge-page-n8/results.json

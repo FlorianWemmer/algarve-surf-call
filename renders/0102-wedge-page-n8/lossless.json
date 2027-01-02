@@ -1,0 +1,173 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "n8/phone-arrifana.film/no-surf.png": {
+   "file": "n8/phone-arrifana.film/no-surf.webp",
+   "base": null,
+   "pixels": "71c77e5e974925ef",
+   "bytes": 868270,
+   "png": 1981610
+  },
+  "n8/phone-arrifana.film/no-water.png": {
+   "file": "n8/phone-arrifana.film/no-water.webp",
+   "base": null,
+   "pixels": "d98b70eb95a1e332",
+   "bytes": 456550,
+   "png": 1231482
+  },
+  "n8/phone-carrapateira.film/no-surf.png": {
+   "file": "n8/phone-carrapateira.film/no-surf.webp",
+   "base": null,
+   "pixels": "4376221b02dde873",
+   "bytes": 752838,
+   "png": 1845280
+  },
+  "n8/phone-carrapateira.film/no-water.png": {
+   "file": "n8/phone-carrapateira.film/no-water.webp",
+   "base": null,
+   "pixels": "46712eaad11212d6",
+   "bytes": 207102,
+   "png": 796626
+  },
+  "n8/phone-zavialbeach.film/no-surf.png": {
+   "file": "n8/phone-zavialbeach.film/no-surf.webp",
+   "base": null,
+   "pixels": "80471445fa3c44e0",
+   "bytes": 836592,
+   "png": 2000156
+  },
+  "n8/phone-zavialbeach.film/no-water.png": {
+   "file": "n8/phone-zavialbeach.film/no-water.webp",
+   "base": null,
+   "pixels": "2570f34c7c5f2e9b",
+   "bytes": 227020,
+   "png": 825017
+  },
+  "n8/phone-tonel.film/no-surf.png": {
+   "file": "n8/phone-tonel.film/no-surf.webp",
+   "base": null,
+   "pixels": "cee7115a5176faca",
+   "bytes": 697262,
+   "png": 1731098
+  },
+  "n8/phone-tonel.film/no-water.png": {
+   "file": "n8/phone-tonel.film/no-water.webp",
+   "base": null,
+   "pixels": "6bcf777651ae9bc0",
+   "bytes": 229662,
+   "png": 823057
+  },
+  "n8/phone-castelejo.film/no-surf.png": {
+   "file": "n8/phone-castelejo.film/no-surf.webp",
+   "base": null,
+   "pixels": "338df1bb1b8ef5a4",
+   "bytes": 810924,
+   "png": 1999011
+  },
+  "n8/phone-castelejo.film/no-water.png": {
+   "file": "n8/phone-castelejo.film/no-water.webp",
+   "base": null,
+   "pixels": "043a42e601da2426",
+   "bytes": 257278,
+   "png": 899794
+  },
+  "n8/phone-bordeira.film/no-surf.png": {
+   "file": "n8/phone-bordeira.film/no-surf.webp",
+   "base": null,
+   "pixels": "de03586fa122091f",
+   "bytes": 781436,
+   "png": 1907058
+  },
+  "n8/phone-bordeira.film/no-water.png": {
+   "file": "n8/phone-bordeira.film/no-water.webp",
+   "base": null,
+   "pixels": "a265dd8d69658b35",
+   "bytes": 209936,
+   "png": 818490
+  },
+  "n8/phone-meia.film/no-surf.png": {
+   "file": "n8/phone-meia.film/no-surf.webp",
+   "base": null,
+   "pixels": "f235d68e79f2450c",
+   "bytes": 687760,
+   "png": 1825332
+  },
+  "n8/phone-meia.film/no-water.png": {
+   "file": "n8/phone-meia.film/no-water.webp",
+   "base": null,
+   "pixels": "fba8bc18a9c73c0e",
+   "bytes": 721346,
+   "png": 1677508
+  },
+  "n8/phone-luz.film/no-surf.png": {
+   "file": "n8/phone-luz.film/no-surf.webp",
+   "base": null,
+   "pixels": "42cdb2a7ca2b7411",
+   "bytes": 766904,
+   "png": 1909515
+  },
+  "n8/phone-luz.film/no-water.png": {
+   "file": "n8/phone-luz.film/no-water.webp",
+   "base": null,
+   "pixels": "c153ecb28f200b45",
+   "bytes": 695982,
+   "png": 1641458
+  },
+  "n8/desk-arrifana.film/no-surf.png": {
+   "file": "n8/desk-arrifana.film/no-surf.webp",
+   "base": null,
+   "pixels": "0a3b9cd313bd30b4",
+   "bytes": 868212,
+   "png": 2074676
+  },
+  "n8/desk-arrifana.film/no-water.png": {
+   "file": "n8/desk-arrifana.film/no-water.webp",
+   "base": null,
+   "pixels": "9f4907d08f380eff",
+   "bytes": 723950,
+   "png": 1678127
+  },
+  "n8/desk-amado.film/no-surf.png": {
+   "file": "n8/desk-amado.film/no-surf.webp",
+   "base": null,
+   "pixels": "9ac934c7147cef57",
+   "bytes": 858100,
+   "png": 2043444
+  },
+  "n8/desk-amado.film/no-water.png": {
+   "file": "n8/desk-amado.film/no-water.webp",
+   "base": null,
+   "pixels": "9e4a55e7bca7b2ce",
+   "bytes": 475096,
+   "png": 1316938
+  },
+  "n8/desk-cordoama.film/no-surf.png": {
+   "file": "n8/desk-cordoama.film/no-surf.webp",
+   "base": null,
+   "pixels": "4730333f868a805d",
+   "bytes": 785228,
+   "png": 1928181
+  },
+  "n8/desk-cordoama.film/no-water.png": {
+   "file": "n8/desk-cordoama.film/no-water.webp",
+   "base": null,
+   "pixels": "c2e5b2ee524f0af9",
+   "bytes": 381634,
+   "png": 1183211
+  },
+  "n8/desk-rocha.film/no-surf.png": {
+   "file": "n8/desk-rocha.film/no-surf.webp",
+   "base": null,
+   "pixels": "78eb2c3fa4a730c5",
+   "bytes": 724944,
+   "png": 1800183
+  },
+  "n8/desk-rocha.film/no-water.png": {
+   "file": "n8/desk-rocha.film/no-water.webp",
+   "base": null,
+   "pixels": "9214113f2abae1a8",
+   "bytes": 680722,
+   "png": 1593821
+  }
+ }
+}
