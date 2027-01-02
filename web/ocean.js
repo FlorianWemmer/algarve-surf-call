@@ -5545,8 +5545,10 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float hueFromPhoto=landPhoto*(1.-sand)*(1.-stone)*max(smoothstep(.55,.75,up),slate*cliff)*smoothstep(120.,500.,eyeRange)*mix(1.-cliff,1.,schist);
         if(hueFromPhoto>0.){
           vec3 chroma=clamp((around-.12)*vec3(1.13,1.12,1.06),.02,1.);
-          chroma.b=mix(chroma.b,min(chroma.b,chroma.g),slate*cliff);
           chroma*=mix(vec3(1.),vec3(1.10,.965,1.),smoothstep(-.03,.01,chroma.g-chroma.r));
+          // Shade is blue in the photo: show it grey. Green plants stay green.
+          chroma.b=min(chroma.b,chroma.g);
+          chroma.r=max(chroma.r,chroma.b);
           chroma/=dot(chroma,vec3(.30,.59,.11));
           colour=mix(colour,dot(colour,vec3(.30,.59,.11))*clamp(chroma,vec3(.7),vec3(1.4)),.75*hueFromPhoto);
         }
