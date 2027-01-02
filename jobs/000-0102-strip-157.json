@@ -1,0 +1,129 @@
+{
+ "note": "Strip: shares held to 0 to 1 in the normal, Bordeira's opening, Arrifana, Castelejo, Carrapateira",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-strip-seam",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tb",
+   "build": "origin/gpu/0102-one-body-meas7",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "ta",
+   "build": "origin/gpu/0102-one-strip-seam7",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "name": "bordeira-a",
+   "build": "origin/gpu/0102-strip-seam",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 10,
+    "step": 16,
+    "keep": true
+   },
+   "out": "film/bordeira-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-body-meas7",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "arr-b",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.2,
+   "film": {
+    "frames": 24,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-b.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-body-meas7",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "caste-b",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste-b.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-seam7",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "arr-a",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.2,
+   "film": {
+    "frames": 24,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-seam7",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "caste-a",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-seam7",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "carra-a",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carra-a.png"
+  }
+ ]
+}
