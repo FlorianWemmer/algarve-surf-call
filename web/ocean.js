@@ -1242,6 +1242,13 @@ vec4 throwRun(float x,float m){
   return textureLod(throws,vec2(.5+x*${(.5*(throwCells-1)/throwCells/throwHalf).toFixed(8)},(mod(floor(m/6.2831853+.5),3.)+.5)/3.),0.);
 }
 float plungeOf(float x,float m){ return throwRun(x,m).a; }
+// How near wave m throws a lip along its crest: 1 up to 12 m beside it, 0 from about 32 m. In steps of 4 m, or the fade shows its stairs.
+// A small share of a lip is a lip too.
+float lipBeside(float x,float m){
+  float most=smoothstep(.01,.2,throwRun(x,m).y);
+  for(int i=1;i<8;i++) most=max(most,min(1.,1.6-.2*float(i))*smoothstep(.01,.2,max(throwRun(x-4.*float(i),m).y,throwRun(x+4.*float(i),m).y)));
+  return most;
+}
 // Crest phase of the wave to follow here. It changes 2 radians before the next crest arrives.
 float carrier(float phase){ return 6.2831853*floor((phase+2.)/6.2831853); }
 float permute289(float x){ return mod((34.*x+1.)*x,289.); }
@@ -1467,7 +1474,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       float spilling=crumbles*smoothstep(.02,.25,activeRoller)*smoothstep(.3,.45,seam)*(1.-smoothstep(3.5,6.,along));
       // On top of it the crest turns dense as long as the wave rolls, and before a section breaks in places. It comes down in seconds, in
       // tongues of which none is as wide as the next. On a small wave it stays in the upper half. From 1 m it fades, and from 1.5 m there is
-      // none: a tall wave has its own torn front.
+      // none: a tall wave has its own torn front. So has the stretch beside a lip, also after that has landed.
       float soft=min(1.,2.-2.*smoothstep(1.,1.5,face));
       float lobes=sin(1.9*x+2.3*sin(.43*x+phase-slope))+.7*sin(3.7*x+1.7*sin(.9*x)+1.);
       float rolling=soft*smoothstep(.6,1.,crumbles)*smoothstep(.02,.12,activeRoller)*mix(.55*smoothstep(-.4,.8,lobes),1.,smoothstep(.3,.45,seam));
@@ -1482,7 +1489,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
         rollerFoam=roll.x*gated;
         vec3 white=spillWhite(I,late,mix(comes,9.,inner));
         float toe=min(1.,white.y*(1.05+.12*lobes+.5*smoothstep(.5,1.6,lobes)*(.55+.45*sin(.83*x+1.1))));
-        crestFoam=gated*max(rolling,soft*fresh)*smoothstep(white.x-.04,white.x,depth)*clamp((1.12*toe-depth)/max(.02,min(.38,.9*toe)),0.,1.);
+        crestFoam=max(soft*rollerFoam,gated*max(rolling,soft*fresh)*smoothstep(white.x-.04,white.x,depth)*clamp((1.12*toe-depth)/max(.02,min(.38,.9*toe)),0.,1.));
+        if(crestFoam>0. && lipAny>0.) crestFoam*=1.-lipBeside(x,near);
       }
     }
   }
@@ -2285,7 +2293,7 @@ varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam,frontAge,section;
-varying vec3 spilled;
+varying vec4 spilled;
 // In the breaking wave: share of the sky it hides, share of the mirror it fills, metres of water under this place, metres along
 // the curve to the lip's edge (below 0: on the underside).
 varying vec4 tube;
@@ -2367,7 +2375,7 @@ void main() {
   float keen=own ? smoothstep(.05,.6,crestHere.w*sweptShare(u)) : 1., behindBy=.7*(1.-keen)*grid.y, aheadBy=max(.05,behindBy);
   vec3 dx, dz, open;
   vec4 j=wave.j;
-  float height, rolled=0.;
+  float height, rolled=0., crested=0.;
   for(int i=0;i<4;i++){
     float aside=i==1 ? -stride : i==2 ? stride : 0., share=0.;
     float onward=i==0 ? 0. : i==3 ? aheadBy : -behindBy;
@@ -2386,7 +2394,7 @@ void main() {
       p=unfolded(from,clock,grid,bent,tall,age);
       p.y-=lifted;
       if(i==0){
-        section=crestSeam; open=vec3(spill,lifted); rolled=max(rollerFoam,crestFoam); on=share;
+        section=crestSeam; open=vec3(spill,lifted); rolled=max(rollerFoam,crestFoam); crested=crestFoam; on=share;
         p=receiverAt(p,wave.C,j,bent,landed);
         crest=bent; height=tall; frontAge=age; impactFoam=landed;
       }
@@ -2417,7 +2425,7 @@ void main() {
     vec2 label=placeHere.zw-placeAcross(end,weightAcross).zw;
     follows=vec3(-4.-max(-2.5,wave.age),on,rest.z-base.z-crestHere.z+placeAcross(end+here,weightAcross).z+wave.lean*(behind ? label.x : label.y));
     float green=on*wave.nose*(1.-smoothstep(1.2,2.2,wave.age));
-    crest.yz*=1.-green; frontAge*=1.-green; rolled*=1.-green;
+    crest.yz*=1.-green; frontAge*=1.-green; rolled*=1.-green; crested*=1.-green;
     // Over the lip, its tube and where it lands, 1.2 to 1.3 heights ahead, the chop is that of the crest: the lip meets the water at the
     // height that metPlaces has.
     float over=on*ease5(-.3,.1,u)*(1.-ease5(1.35,2.3,u));
@@ -2462,7 +2470,7 @@ void main() {
   swellNormal=normalize(mix(vec3(0.,1.,0.),swellNormal,abs(free)<.01 ? 1. : clamp(world.y/free,.15,1.)));
   float beach=halfWidth>0. ? 1.-smoothstep(400.,465.,abs(base.x)) : 1.;
   float db=(-base.z-bankAt(base.x))/max(1.,.21*excursion);
-  spilled=vec3(open.xy,.4*smoothstep(1.4,3.2,face)*beach*(1.-smoothstep(-16.,0.,db)));
+  spilled=vec4(open.xy,.4*smoothstep(1.4,3.2,face)*beach*(1.-smoothstep(-16.,0.,db)),crested);
   // Below 0: white of the spilling roller. Above 0: lip share, as the sheet of gpu/lip.js sends it.
   crest.y=incidence.y>.38 ? -rolled : crest.y*(.18+.82*compression(dz.z));
   sourceFoam=max(smoothstep(.04,.55,max(abs(crest.y),crest.z)),spilled.z);
@@ -3940,7 +3948,7 @@ const float impactFoam=0.;
 #else
 varying float impactFoam;
 #endif
-varying vec3 spilled;
+varying vec4 spilled;
 uniform vec3 reef;
 uniform sampler2D rockBed, bathymetry, shoreView, riderView;
 uniform highp sampler2DShadow riderDepth;
@@ -4696,10 +4704,10 @@ void main(){
     filmX*=1.5; filmY*=1.5;
     pixel=max(pixel,max(sqrt(length(filmX)*length(filmY)),.125*max(length(filmX),length(filmY))));
 #endif
-    // The crest of a wave without a lip lies on top of that, see below. follows.y is the share of a lip here.
+    // The crest of a wave without a lip lies on top of that, see below.
     float tumbles=0.;
 #ifndef JET
-    tumbles=simulated*clamp(-crest.y,0.,1.)*(1.-smoothstep(1.,1.5,face))*(1.-smoothstep(0.,.4,follows.y));
+    tumbles=simulated*clamp(spilled.w,0.,1.)*(1.-smoothstep(1.,1.5,face));
 #endif
     float amount=max(foamSpread(lies),.004*step(1.e-3,tumbles)), steep=max(coarse,fwidth(amount)*(1.-smoothstep(.8,.99,simulated)));
     // All pixels of a 2 x 2 block must enter the branch below, or its derivatives mean nothing.
