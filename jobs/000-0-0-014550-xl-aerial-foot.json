@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/aerial-foot): 4bca1696",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-aerial-foot", "keep": true}
+ ]
+}
