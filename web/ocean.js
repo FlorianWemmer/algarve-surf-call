@@ -2402,7 +2402,7 @@ void main() {
 
 // Metres per heapTile, and the largest slope in its ba channels. r: billows, g: small lobes.
 const heapRepeat=22, heapSteep=2;
-const lobeLift=.30, heapRelief=1.5;
+const heapRelief=1.5;
 const lumpShader=`
 uniform sampler2D heapTile;
 vec4 heapFroth(vec2 q){ return texture2D(heapTile,q*${(1/heapRepeat).toFixed(6)}); }
@@ -2434,41 +2434,21 @@ float pocket(vec2 p){
   for(int i=0;i<2;i++) open*=1.-wakes[i].w*(1.-smoothstep(.75,2.1,length((p-wakes[i].xy)*vec2(.8,1.))));
   return open;
 }
-uniform float fray;
-float risen=1.;
-bool sameColumn=false;
-vec3 columnC=vec3(0.);
-vec4 columnJet=vec4(0.);
-// Point down metres ahead of the crest. Sets risen. sameColumn reuses the throw of the last call.
+// Point down metres ahead of the crest.
 vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
-  vec4 c;
-  float impact=0., landed=1., d=-1.e4, rolled=0.;
+  vec4 c, j=vec4(0.);
+  vec3 C=vec3(x,0.,-29.);
+  float impact=0., d=-1.e4, rolled=0.;
   bool lip=line.z<4.28 && abs(x)<${lipHalf.toFixed(1)} && lipAny>0. && face>1.;
-  if(lip && !sameColumn){ columnJet=jetSection(x,line.x,clock,d); columnC=vec3(x,0.,-29.); }
-  // Where the breaking wave is a surface of its own, its landing makes the white.
-  // It grows over some metres beside that surface, at another place at every height, or it would end there like a wall.
-  float apartOf=0.;
-  if(lip){
-    float columns=float(textureSize(crestColumns,0).x);
-    for(int k=-2;k<3;k++) apartOf+=.2*texelFetch(crestColumns,ivec2(int(clamp(columnOf(x+1.8*float(k),columns)+.5,0.,columns-1.)),0),0).w;
-    apartOf=smoothstep(.05,.55,apartOf+.9*(textureLod(foamTile,vec2(x*.19+line.x,down*.35+.31),1.).b-.5)*smoothstep(0.,.3,apartOf));
-  }
+  if(lip) j=jetSection(x,line.x,clock,d);
   vec3 p;
   for(int i=0;i<2;i++){
     if(i==1 && d<-1.e3) break;
     vec4 seen; float tall;
     vec3 q=unfolded(vec3(x,0.,i==0 ? -line.y+down : -d),clock,vec2(0.),seen,tall);
-    if(i==0){ p=q; c=seen; H=tall; rolled=rollerFoam; } else columnC=q;
+    if(i==0){ p=q; c=seen; H=tall; rolled=rollerFoam; } else C=q;
   }
-  if(lip){
-    vec4 j=columnJet;
-    p=receiverAt(p,columnC,j,c,impact);
-    float tube=1.-smoothstep(.7,.95,(p.z-columnC.z)/max(.01,j.x*max(abs(j.w),.35)));
-    float seed=6.2831853*waveRow(line.x,1).b;
-    float since=j.z-1.+.09*sin(1.9*x+2.1*down+seed)+.05*sin(4.3*x-1.7*down+2.*seed);
-    landed=mix(1.,smoothstep(.15,1.05,since)*mix(1.,smoothstep(${(lipThrow.shut-.15).toFixed(2)},${(lipThrow.shut+.85).toFixed(2)},since),tube),max(smoothstep(.02,.07,abs(j.w)),step(.001,abs(j.z))));
-  }
-  risen=mix(1.,smoothstep(.20,1.25,c.z),fray)*landed*(1.-apartOf);
+  if(lip) p=receiverAt(p,C,j,c,impact);
   strength=max(max(smoothstep(.10,.55,c.z),.9*impact),.8*rolled)*pocket(vec2(x,-line.y+down));
   return p;
 }
@@ -2563,7 +2543,7 @@ void main(){
   vec3 c=vec3(.70,.77,.82)*sceneTint[6]+directSun*sceneTint[5]*vec3(.33,.29,.24);
   gl_FragColor=vec4(air(c,place,1.),min(1.,opacity*streak));
 }`;
-// The tumbling heap in front of broken crests, the drops it throws, and the spray off the boards.
+// The white that the lip throws up where it lands, the drops over rolling fronts, and the spray off the boards.
 function whitewater(T,uniforms,{columns,rows,clumps}) {
   const group=new T.Group();
   // apart: metres between columns. Tiles are read blurred to twice that, or single columns show as streaks.
@@ -2581,17 +2561,6 @@ vec4 alongCrest(vec2 at,float rate){
     for (let k=0;k<6;k++) u-=(u*(46+66*u*u)-a)/(46+198*u*u);
     return (46+198*u*u)*2/columns;
   };
-  const strips=[], aparts=[], indices=[];
-  for (let order=0;order<2;order++) for (let j=0;j<=rows;j++) for (let i=0;i<=columns;i++) {
-    const at=strips.length/3, u=2*i/columns-1;
-    strips.push(u*(46+66*u*u),j/rows,order);
-    aparts.push((46+198*u*u)*2/columns);
-    if (i<columns && j<rows) indices.push(at,at+columns+1,at+1,at+1,at+columns+1,at+columns+2);
-  }
-  const shell=new T.BufferGeometry();
-  shell.setAttribute('position',new T.Float32BufferAttribute(strips,3));
-  shell.setAttribute('apart',new T.Float32BufferAttribute(aparts,1));
-  shell.setIndex(indices);
   const white=vertexShader=>new T.ShaderMaterial({
     // Blended, its colour times what it hides. The rows run from the sea to the beach, so those behind are drawn first.
     // It writes no depth: finish() would draw the shade of a solid along its foot, a dark seam across the white.
@@ -2668,106 +2637,6 @@ vec4 alongCrest(vec2 at,float rate){
         gl_FragColor=vec4(alpha*air(c,place,1.),alpha);
       }`
   });
-  group.add(new T.Mesh(shell,white(waves+rollerShader+liftLod+`
-      varying vec3 place, normalAt, heapPlace, heapBase;
-      varying float body, tall, fore, heapRunning, foot, pixelAt, above, middle, facing;
-      uniform float pixelHeight;
-      void main(){
-        gl_Position=vec4(2.,2.,2.,1.);
-        body=0.;
-        foot=0.;
-        above=0.;
-        middle=0.;
-        facing=1.;
-        if(incidence.y<.38 || face<=.35) return;
-        float x=position.x, reach=rollerLength(), down=mix(-.55,1.08,position.y)*reach;
-        vec3 line, p, q, left=vec3(-1.,0.,0.), right=vec3(1.,0.,0.);
-        float strength=0., H=0., heap=1., taper=0., ends=1.;
-        for(int i=0;i<4;i++){
-          if(i>1 && heap*strength<=0.) break;
-          float aside=i==2 ? -taper : i==3 ? taper : 0., here, tallness;
-          sameColumn=i==1;
-          vec3 mark=crestLine(x+aside,position.z);
-          vec3 found=onRoller(x+aside,mark,down+(i==1 ? .12 : 0.),here,tallness);
-          if(i==0){
-            line=mark; p=found; strength=here; H=tallness; heap=risen;
-            taper=(.7+5.2*position.y)*mix(.30,1.7,texture2D(foamTile,vec2(down*.16+line.x,x*.013+.05*clock)).b);
-          } else if(i==1) q=found;
-          else { ends*=smoothstep(.0,.6,here); if(i==2) left=found; else right=found; }
-        }
-        strength*=ends;
-        float sections=.5+.26*sin(6.2832*x/22.+.37*clock)+.16*sin(6.2832*x/9.3-.61*clock+1.7)+.08*sin(6.2832*x/37.+.23*clock+4.1);
-        strength*=.35+.65*smoothstep(.30,.70,sections);
-        vec3 along=normalize(vec3(0.,q.y-p.y,max(.02,q.z-p.z)));
-        normalAt=vec3(0.,along.z,-along.y);
-        float metres=down*length(q-p)/.12;
-        vec3 crest=p;
-        if(heap*strength>0.){
-          vec4 crested;
-          float crestH;
-          crest=unfolded(vec3(x,0.,-line.y),clock,vec2(0.),crested,crestH);
-          metres=sign(down)*length(p-crest);
-        }
-        heapPlace=vec3(heapAt(x,line.x,metres),heapShift(x,line.x));
-        heapRunning=heapRun();
-        float phase;
-        vec4 flows=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,phase);
-        float wander=.55*alongCrest(vec2(x*.021+line.x,.045*clock),.021).b+.30*alongCrest(vec2(x*.063+line.x,.13*clock),.063).b
-          +.15*alongCrest(vec2(x*.23+line.x,.31*clock),.23).b;
-        float toe=clamp(.68+1.9*(wander-.5),.34,.87);
-        float front=(down/reach+.55)/1.63;
-        float surge=alongCrest(vec2(x*.11+line.x,.21*clock),.11).b;
-        strength*=mix(1.,mix(smoothstep(.40,.62,surge),1.,smoothstep(.25,.80,strength)),max(1.-fray,smoothstep(1.2,2.6,line.z)));
-        strength*=smoothstep(-2.,-1.7,line.z)*(1.-smoothstep(10.,10.4,line.z));
-        float fall=clamp((toe+.10-front)/.18,0.,1.);
-        float profile=smoothstep(0.,toe,front)*fall*(2.-fall), beyond=heap*strength*(1.-smoothstep(84.,109.,abs(x)));
-        float seen=smoothstep(0.,.30,heap)*strength*(1.-smoothstep(84.,109.,abs(x)));
-        body=seen*profile;
-        tall=min(1.7,H)*smoothstep(.18,.5,H);
-        fore=front;
-        float bulk=tall*beyond*(swollen(flows,phase,x,line.x,liftLod())+.03
-          +.14*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)))*mix(.45,1.,smoothstep(${(.5*lipEdge[0]).toFixed(2)},${(lipEdge[1]+.25).toFixed(2)},plungeOf(x,line.x)));
-        heapBase=p;
-        float clump=smoothstep(.725,.915,alongCrest(vec2(x*.17+line.x,down*.21+.4+.05*clock),.21).b);
-        float lumpy=.6*alongCrest(vec2(x*.061+line.x,.025*clock+.71),.061).b+.4*alongCrest(vec2(x*.19+.37*line.x,.06*clock+.29),.19).b;
-        float ceilY=(.72+.24*lumpy+.20*clump)*H, run=max(.02,q.z-p.z)/.12, width=mix(.35,.60,lumpy)*H;
-        float behind=max(0.,(toe+.10-front)*1.63*reach*run)/width, ahead=1.-min(behind,1.);
-        float floorY=clamp(p.y-(p.y-q.y)/(.12*run)*behind*width,crest.y-1.1*H,p.y);
-        float rounded=floorY+(ceilY-floorY)*sin(1.5708*(1.-ahead))-.20*H*smoothstep(1.,2.2,behind);
-        // It thins out and tears towards its lower end, so that it ends on the white of the water and not in a line.
-        body=seen*smoothstep(0.,toe,front)*smoothstep(0.,.60,behind);
-        // 1 in the middle of a front that still rolls, less towards its ends and where the white has yet to grow or grows old.
-        middle=smoothstep(.05,.40,seen)*smoothstep(0.,.8*toe,front)*smoothstep(.05,.90,behind);
-        vec3 rising=normalize(.20*normalAt+vec3(0.,1.,0.));
-        float lift=min(bulk*smoothstep(0.,toe,front),max(0.,rounded-p.y)/rising.y);
-        vec3 heaped=p+lift*rising;
-        float topAt=(.72+.24*lumpy+.20*clump)*H-p.y, raised=heaped.y-p.y, rounding=max(.01,.12*H);
-        float overKnee=max(0.,raised-topAt+rounding);
-        heaped.y=p.y+max(0.,min(raised,topAt-rounding)+overKnee/(1.+overKnee/rounding));
-        heaped=p+(heaped-p)*smoothstep(0.,1.,beyond);
-        p=heaped;
-        foot=(1.-smoothstep(.12,.30,(p.y-floorY)/max(.05*H,ceilY-floorY)))*step(behind,1.)*smoothstep(.10,.60,bulk/max(.1,H));
-        heapPlace.y+=smoothstep(.10,.60,bulk/max(.1,H))*max(0.,ceilY-max(rounded,heapBase.y));
-        vec3 span=right-left, row=vec3(1.,clamp(span.y/max(.1,span.x),-1.,1.),clamp(span.z/max(.1,span.x),-1.,1.));
-        float shaping=smoothstep(-.03,.03,(bulk*smoothstep(0.,toe,front)*rising.y-(rounded-heapBase.y))/max(.1,H))
-          *smoothstep(0.,.05*H,rounded-heapBase.y);
-        float dropping=-(ceilY-floorY)*1.5708*cos(1.5708*(1.-ahead))*step(behind,1.)/width*max(.02,q.z-heapBase.z);
-        along=normalize(vec3(0.,mix(q.y-heapBase.y,dropping,shaping),max(.02,q.z-heapBase.z)));
-        normalAt=normalize(cross(along,row));
-        float turnOf;
-        vec4 laid=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,turnOf);
-        float lobe=(twoPhase(heapFrothAt(laid.xy,liftLod()),heapFrothAt(laid.zw,liftLod()),turnOf,heapMean).r-heapMean.r)/.055;
-        float finer=(twoPhase(heapFrothAt(laid.xy*1.7+vec2(5.3,2.9),liftLod()+.77),heapFrothAt(laid.zw*1.7+vec2(5.3,2.9),liftLod()+.77),turnOf,heapMean).r-heapMean.r)/.055;
-        lobe=clamp(lobe,-2.,2.);
-        lobe=lobe*(1.-.15*abs(lobe))+.45*clamp(finer,-2.,2.);
-        p+=normalAt*lobe*${lobeLift.toFixed(2)}*tall*smoothstep(.10,.60,bulk/max(.1,H))*smoothstep(.05,.30,body);
-        vec3 toward=cameraPosition-p;
-        p+=toward*min(.02,.30/max(1.,length(toward)));
-        above=(p.y-crest.y)/max(.1,H);
-        place=p;
-        pixelAt=2.*length(toward)/(max(1.,pixelHeight)*projectionMatrix[1][1]);
-        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
-      }`)));
   // White water that the lip throws up where it lands, in five thin pieces on the breaking wave's columns: a layer on the water across
   // the landing line, a little up the lip's front (row 0) and ahead to wherever its front is (last row), three sheets that stand
   // on the line, free and torn at the top, and the floor of the tube, white from the line inwards. Each is 0 thick at its edges. Size over time follows a computed landing, in D and sqrt(D/g).
@@ -3052,8 +2921,8 @@ vec4 alongCrest(vec2 at,float rate){
       emit(p,sqrt(9.81*D)*vec3(aside,up-age,ahead),D*(.008+.05*size*size*size*size),.85*smoothstep(0.,.05,age)*min(1.,2.*(crest.w-.1)));
     }`);
   for (const part of group.children) {
-    // Heap and landing come after sea and lip (.45), whose depth hides what lies behind them, and before the drops. None writes depth.
-    part.renderOrder=part.geometry===shell || part.geometry===landed ? 3.4 : 4;
+    // The landing comes after sea and lip (.45), whose depth hides what lies behind them, and before the drops. None writes depth.
+    part.renderOrder=part.geometry===landed ? 3.4 : 4;
     part.frustumCulled=false;
   }
   return group;
@@ -9997,7 +9866,6 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   uniforms.gather={value:10};
   uniforms.rowPitch={value:.4};
   uniforms.rowGrowth={value:new T.Vector2()};
-  uniforms.fray={value:volume ? 0 : 1};
   uniforms.cloudSteps={value:5};
   uniforms.cloudBias={value:0};
   uniforms.windVelocity={value:new T.Vector2()};
