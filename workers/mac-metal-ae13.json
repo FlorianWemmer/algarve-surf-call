@@ -2,11 +2,11 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:32:27Z",
- "beat": "2027-01-02T13:48:37Z",
+ "beat": "2027-01-02T13:49:13Z",
  "free_gb": 207,
- "gpu_now": 17,
+ "gpu_now": 0,
  "gpu_10min": 37,
- "hold": null,
+ "hold": "PAUSE: update of farm.py, about two minutes",
  "running": [
   {
    "id": "0102-smooth-lanes",
@@ -20,7 +20,7 @@
   {
    "id": "0102-crater-body2",
    "since": "2027-01-02T13:46:58Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 9,
    "total": 9,
    "large": false,
@@ -30,63 +30,34 @@
    "id": "0102-shade-s1",
    "since": "2027-01-02T13:47:15Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 21,
    "total": 21,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sheet-band2",
-   "since": "2027-01-02T13:47:29Z",
-   "stage": "pictures",
-   "done": 2,
-   "total": 2,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-veil-pack",
    "since": "2027-01-02T13:47:38Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-sealight-water-cloud",
-   "since": "2027-01-02T13:47:48Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 5,
+   "id": "0102-one-white4",
+   "since": "2027-01-02T13:48:43Z",
+   "stage": "commit",
+   "done": 4,
+   "total": 4,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-sealight-w2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-foam-lumps3",
-   "up": 0,
-   "parts": 8
-  },
-  {
-   "id": "0102-one-sheet-eye4",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-foam-through-check3",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-foam-through-film3",
-   "up": 0,
+   "up": 12,
    "parts": 67
   },
   {
@@ -368,6 +339,16 @@
    "id": "0102-power-one1",
    "up": 0,
    "parts": 2
+  },
+  {
+   "id": "0102-sheet-band2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-sealight-water-cloud",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
