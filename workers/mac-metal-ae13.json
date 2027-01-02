@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:45:17Z",
- "free_gb": 132,
- "gpu_now": 77,
- "gpu_10min": 58,
+ "beat": "2027-01-02T00:45:57Z",
+ "free_gb": 131,
+ "gpu_now": 75,
+ "gpu_10min": 59,
  "hold": null,
  "running": [
-  {
-   "id": "000-2237-cinema-film-m2235",
-   "since": "2027-01-02T00:30:43Z",
-   "stage": "commit",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "000-2335-peel-sections-gate",
    "since": "2027-01-02T00:35:58Z",
@@ -30,7 +21,7 @@
    "id": "000-0-1-0048-foamlook-k",
    "since": "2027-01-02T00:38:14Z",
    "stage": "pictures",
-   "done": 126,
+   "done": 129,
    "total": 130,
    "large": true,
    "exclusive": false
@@ -48,7 +39,7 @@
    "id": "007dn-holes-proof",
    "since": "2027-01-02T00:40:06Z",
    "stage": "pictures",
-   "done": 21,
+   "done": 43,
    "total": 43,
    "large": false,
    "exclusive": false
@@ -61,8 +52,23 @@
    "total": 49,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-0-004308-xl-sea-face-chop4",
+   "since": "2027-01-02T00:45:40Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-2237-cinema-film-m2235",
+   "up": 0,
+   "parts": 78
+  }
+ ],
  "upload_trouble": null
 }
