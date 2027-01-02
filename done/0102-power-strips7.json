@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T17:39:47Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 233,
+ "ok": 0,
+ "total": 0,
+ "result": "check: gpu/0102-power-strips ok",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}
