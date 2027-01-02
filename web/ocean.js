@@ -9720,6 +9720,17 @@ function makeRider(T,scene,sea,camera,volume) {
     const lip=throwAt(x,wave,time);
     return !!lip && lip.w>.4 && lip.t>.26 && lip.t<3;
   }
+  // When the lip of a wave reaches an age, along the crest, worked out every 2.5 m where somebody asks. Infinity: none comes down there.
+  function lipAlong(wave,age) {
+    const at=crestTime(wave), kept=new Map(), timeAt=i=>{
+      if (!kept.has(i)) {
+        const x=2.5*i, lip=throwAt(x,wave,at), unit=lip ? lipTime(lip.P)*Math.sqrt(Math.max(.1,lip.H)/9.81) : 0;
+        kept.set(i,lip && throwAt(x,wave,at+(.5-lip.t)*unit)?.w>.4 ? at+(age-lip.t)*unit : Infinity);
+      }
+      return kept.get(i);
+    };
+    return x=>{ const i=Math.floor(x/2.5), u=x/2.5-i, a=timeAt(i), b=timeAt(i+1); return Number.isFinite(a+b) ? lerp(a,b,u) : u<.5 ? a : b; };
+  }
   // Duck dive, dt seconds from the crest. Also sets dive and pushes anchor and angles when the lip hits.
   function divePose(dt,section,skill,length) {
     let hit=0, stop=0;
@@ -9918,6 +9929,7 @@ function makeRider(T,scene,sea,camera,volume) {
         const turn=turnOn(route,wave,zero,front,spot,base,speed);
         if (!turn || before && before.to>turn.from || turn.from<begin || turn.to>end || !stays(base,turn.from,turn.to) || plan.all.some(other=>meet(turn,other))) continue;
         if (!plan.turns.has(base)) plan.turns.set(base,[]);
+        Object.assign(turn,{spot,front,begin});
         plan.turns.get(base).push(turn);
         plan.all.push(turn);
         let k=0;
@@ -9926,6 +9938,7 @@ function makeRider(T,scene,sea,camera,volume) {
           const try2=tryOn(route,turn,rival.base,k), last=plan.turns.get(rival.base)?.at(-1);
           if (!try2 || last && last.to>try2.from || try2.from<begin || try2.to>end || !stays(rival.base,try2.from,try2.to) || plan.all.some(other=>meet(try2,other))) continue;
           if (!plan.turns.has(rival.base)) plan.turns.set(rival.base,[]);
+          Object.assign(try2,{base:rival.base,begin,beside:{turn,k}});
           plan.turns.get(rival.base).push(try2);
           plan.all.push(try2);
           k++;
@@ -10042,7 +10055,7 @@ function makeRider(T,scene,sea,camera,volume) {
   // work stops there and goes on with the next call.
   function planAt(route,clock,limit=Infinity) {
     const period=tau/sea.omega.value, block=Math.floor(((clock+blockLead)/period)/blockWaves), plan=plansOf(route,block), end=(block+1)*blockWaves*period-blockLead;
-    const last=Math.min((block+1)*blockWaves-1,Math.floor((clock+34)/period)), stop=performance.now()+limit;
+    const last=Math.min((block+1)*blockWaves-1,Math.floor((clock+34+sooner)/period)), stop=performance.now()+limit;
     while (plan.job || plan.next<=last) {
       plan.job??=planWave(route,plan,plan.next++,end-blockWaves*period,end);
       if (plan.job.next().done) plan.job=null;
@@ -10050,10 +10063,38 @@ function makeRider(T,scene,sea,camera,volume) {
     }
     return plan;
   }
+  // A turn as it is shown. Rides are planned by the white of the crest, but a lip comes down before its crest is white: for a rider a place is broken
+  // from this age of its lip on, when the crest begins to hang over. A ride the lip would hit starts where it still has room, up to `sooner` seconds
+  // before its plan, or it is left out. The throw of a wave takes milliseconds to work out, so a ride asks for it only when it is near. The answer
+  // depends on the plan alone: any jump in time finds the same scene.
+  const broken=.2, sooner=6;
+  let asPlanned=false;
+  function shown(route,plan,turn) {
+    if (turn.shown!==undefined) return turn.shown;
+    const {wave,base,line,beside,begin,spot}=turn, {centre}=route, zero=crestTime(wave), turns=plan.turns.get(base), before=turns[turns.indexOf(turn)-1];
+    const fits=t=>t && t.from>=Math.max(begin,turn.from-sooner,before?.to ?? begin) && t.to<=turn.to && stays(base,t.from,t.to) && !plan.all.some(o=>o!==turn && o.wave<=wave && o.beside?.turn!==turn && meet(t,o));
+    const keep=t=>{ if (t) t.shown=t; return turn.shown=t; };
+    if (beside) {
+      const led=shown(route,plan,beside.turn), t=led===beside.turn ? turn : led && tryOn(route,led,base,beside.k);
+      return keep(t===turn || fits(t) ? t : null);
+    }
+    const falls=lipAlong(wave,broken), last=line.points.length-1;
+    if (!line.points.some((p,i)=>i%2===0 && falls(centre+p.x)<turn.pops+line.time*i/last)) return keep(turn);
+    const front={time:x=>Math.min(turn.front.time(x),falls(centre+x)-zero)};
+    for (const further of [0,5,10]) {
+      const x=spot.x+further*spot.way, time=front.time(x), t=Number.isFinite(time) ? turnOn(route,wave,zero,front,{...spot,x,time},base,sea.omega.value/sea.k.value) : null;
+      if (fits(t)) return keep(t);
+    }
+    return keep(null);
+  }
   function turnAt(route,base,clock) {
     const plan=planAt(route,clock);
-    const turn=plan.turns.get(base)?.find(t=>clock>=t.from && clock<t.to);
-    return S.mode==='still' && turn?.line?.height<.75 ? null : turn;
+    for (const planned of plan.turns.get(base) ?? []) {
+      if (clock<planned.from-sooner || clock>=planned.to) continue;
+      const turn=asPlanned ? planned : shown(route,plan,planned);
+      if (turn && clock>=turn.from && clock<turn.to) return S.mode==='still' && turn.line?.height<.75 ? null : turn;
+    }
+    return null;
   }
   const strokes=clock=>(.60+.06*Math.sin(person.seed)+.05*person.skill)*clock+person.seed;
   const sprinted=t=>eased(-sprintTime,-sprintTime+1.2,Math.min(0,t))/(sprintTime-.6);
@@ -10555,7 +10596,9 @@ function makeRider(T,scene,sea,camera,volume) {
   }
   let wakesOf=[], ground=()=>0, eyes=null;
   // Poses everybody for the current clock and refills the instances. Also fills route.people and route.riders.
-  function paddle(route) {
+  // `planned`: with the rides as planned, to look through many waves at once. They may still change or drop out.
+  function paddle(route,planned=false) {
+    asPlanned=planned;
     noteSea();
     ground=route.level ?? ground;
     route.riders=[];
@@ -10569,6 +10612,7 @@ function makeRider(T,scene,sea,camera,volume) {
     for (const place of probes) footingOf(...place);
     for (const mesh of model.children) mesh.count=0;
     for (const [i,base] of route.bases.entries()) surfer(route,base,i);
+    asPlanned=false;
     // The next wave, a little in every picture, so that no picture has to wait for it.
     if (route.limit>0) for (const peak of [route,...route.others]) planAt(peak,sea.clock.value+tau/sea.omega.value,.3);
     const far=([x,z])=>Math.hypot(camera.position.x-x,camera.position.z-riderZ(sea,x,z));
@@ -13122,7 +13166,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       const wave=(plan[20] ? plan[2*set] : 0)+i, time=wave*period+2;
       const height=groupHeight(wave*period,omega.value,interval.value,plan,setHeights.value,1,1);
       clock.value=time+1;
-      paddle(lineup);
+      paddle(lineup,true);
       const riders=lineup.riders.filter(r=>r.t>-1 && r.t<r.ride).map(r=>({...r,zero:clock.value-r.t}));
       offer(3*height-(far ? 0 : .6*i)-20-(riders.length ? 5 : 0)+(throwsAt(uniforms,wave) ? 6*height+(far ? 0 : .6*i) : 0),time+(moving ? rises : peelTime),wave);
       for (const r of riders) {
@@ -13130,7 +13174,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         let score=3*height-(far ? 0 : .8*i)-(riders.some(o=>o.wipe) ? 1.5 : 0), from=0, last=0, green=0;
         for (const at of rideTimes) if (at<r.ride-.2) {
           clock.value=r.zero+at;
-          paddle(lineup);
+          paddle(lineup,true);
           const now=riding(r);
           if (!now) break;
           const {ahead,behind,gone}=shoulderOf(now);
@@ -13154,6 +13198,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         offer(score,r.zero+(moving ? .3 : Math.min(1.4,.45*r.ride)),wave,r);
       }
     }
+    const stillRides=r=>{ clock.value=r.zero+.5*r.ride; paddle(lineup); return !!riding(r); };
     let best={score:-Infinity,time:0};
     offers.sort((a,b)=>b.score-a.score);
     let ridden=0, alone=0;
@@ -13168,7 +13213,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
         if (loose && loose.seen>seen) ({time,seen}=loose);
         score+=40*seen;
       }
-      if (score>best.score+1e-6) best={...o,score,time};
+      if (score>best.score+1e-6 && (!o.rider || stillRides(o.rider))) best={...o,score,time};
     }
     if (best.wave!=null) best.time=breakingMoment(best);
     clock.value=kept;
