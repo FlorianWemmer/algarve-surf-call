@@ -2,43 +2,43 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T19:41:00Z",
- "free_gb": 169,
- "gpu_now": 52,
- "gpu_10min": 23,
+ "beat": "2027-01-02T19:41:39Z",
+ "free_gb": 168,
+ "gpu_now": 24,
+ "gpu_10min": 24,
  "hold": null,
  "running": [
-  {
-   "id": "0102-veil-crest1",
-   "since": "2027-01-02T19:38:13Z",
-   "stage": "pictures",
-   "done": 25,
-   "total": 27,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-white-weld16",
    "since": "2027-01-02T19:38:13Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 8,
    "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-dropside",
-   "since": "2027-01-02T19:40:04Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 6,
    "large": false,
    "exclusive": false
   },
   {
    "id": "0102-lip-edge11",
    "since": "2027-01-02T19:40:52Z",
-   "stage": "prepare",
+   "stage": "pictures",
+   "done": 0,
+   "total": 15,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-blink1",
+   "since": "2027-01-02T19:41:25Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 17,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-strip-125",
+   "since": "2027-01-02T19:41:25Z",
+   "stage": "pictures",
    "done": 0,
    "total": 12,
    "large": false,
@@ -47,7 +47,7 @@
  ],
  "uploading": [
   {
-   "id": "0102-closeout-heapsoft2",
+   "id": "0102-crater-dropside",
    "up": 0,
    "parts": 1
   }
