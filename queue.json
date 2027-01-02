@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T16:21:37Z",
+ "updated": "2027-01-02T16:22:15Z",
  "disk_free_gb": 158,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:21:37Z",
+   "beat": "2027-01-02T16:22:15Z",
    "free_gb": 158,
-   "gpu_now": 17,
-   "gpu_10min": 24,
+   "gpu_now": 25,
+   "gpu_10min": 22,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-0102-strip-54",
-   "since": "2027-01-02T16:21:27Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 3,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-sealight-n3-law",
    "since": "2027-01-02T16:21:27Z",
@@ -58,7 +48,7 @@
    "id": "0102-crater-sky1",
    "since": "2027-01-02T16:21:27Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false,
@@ -67,8 +57,8 @@
   {
    "id": "0102-veil-mp2",
    "since": "2027-01-02T16:21:27Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 6,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -76,6 +66,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0102-lead-pagecheck1",
+   "kind": "gate",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": true,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-white-flicker1",
    "kind": "pictures",
@@ -124,6 +125,12 @@
  "uploading": [
   {
    "id": "000-gate-d5a801db59-2",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-54",
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
@@ -725,6 +732,18 @@
  ],
  "done": [
   {
+   "at": "2027-01-02T16:22:05Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 38,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0102-strip-54"
+  },
+  {
    "at": "2027-01-02T16:21:24Z",
    "worker": "mac-metal-ae13",
    "seconds": 71,
@@ -1205,19 +1224,6 @@
    "parts": 7,
    "uploaded": false,
    "id": "0102-sealight-face-gate2"
-  },
-  {
-   "at": "2027-01-02T15:53:46Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 51,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "baaf3fb9a0ba9f4469eaa9b6dae7611ce25d2361",
-   "id": "000-0102-strip-43"
   }
  ]
 }
