@@ -1,0 +1,29 @@
+{
+ "note": "Strip: where the mesh's columns stand, Arrifana phone",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tl",
+   "build": "origin/gpu/0102-one-strip-lanes",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-lanes",
+   "hide": "sky,land,heap,spray,riders,people",
+   "name": "lanes",
+   "route": "arrifana?h=11&life=1&say=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.45,
+   "film": {
+    "frames": 10,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/lanes.png"
+  }
+ ]
+}
