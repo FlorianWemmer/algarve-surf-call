@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:08:42Z",
+ "updated": "2027-01-02T00:09:29Z",
  "disk_free_gb": 146,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:08:42Z",
+   "beat": "2027-01-02T00:09:29Z",
    "free_gb": 146,
-   "gpu_now": 38,
-   "gpu_10min": 51,
+   "gpu_now": 33,
+   "gpu_10min": 50,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "000-2221-lcol-g",
    "since": "2027-01-02T00:05:09Z",
    "stage": "pictures",
-   "done": 29,
+   "done": 31,
    "total": 94,
    "large": true,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-0-1-0001-tube-underdbg",
    "since": "2027-01-02T00:07:30Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 5,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-2227-foamlook-8",
    "since": "2027-01-02T00:08:24Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 135,
    "large": true,
    "exclusive": false,
@@ -201,7 +201,7 @@
  "uploading": [
   {
    "id": "000-0-1-2355-early-approach",
-   "up": 14,
+   "up": 22,
    "parts": 48,
    "worker": "mac-metal-ae13"
   }

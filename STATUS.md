@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 00:08 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:09 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:08 | 146 GB | 38 %, 51 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:09 | 146 GB | 33 %, 50 % | working |
 
 ## Running (6)
 
 - **000-0-2300-shoulder-cuts2** 10 of 31, pictures, since 00:03, mac-metal-ae13
-- **000-2221-lcol-g** 29 of 94 LARGE, pictures, since 00:05, mac-metal-ae13
+- **000-2221-lcol-g** 31 of 94 LARGE, pictures, since 00:05, mac-metal-ae13
 - **000-2226-grey-meas** 0 of 30, pictures, since 00:05, mac-metal-ae13
-- **000-0-1-0001-tube-underdbg** 3 of 6, pictures, since 00:07, mac-metal-ae13
-- **000-2227-foamlook-8** 0 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
+- **000-0-1-0001-tube-underdbg** 5 of 6, pictures, since 00:07, mac-metal-ae13
+- **000-2227-foamlook-8** 3 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
 - **000-2236-cinema-barrels-m2235** 0 of 12, pictures, since 00:08, mac-metal-ae13
 
 ## Waiting (11), in order
@@ -32,7 +32,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2355-early-approach: 14 of 48 parts
+- 000-0-1-2355-early-approach: 22 of 48 parts
 
 ## Last 10 finished
 
