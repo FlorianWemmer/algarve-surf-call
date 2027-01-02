@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:17:18Z",
+ "beat": "2027-01-02T12:17:52Z",
  "free_gb": 194,
- "gpu_now": 46,
+ "gpu_now": 32,
  "gpu_10min": 41,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "0102-foam-edge-gate2",
    "since": "2027-01-02T12:16:11Z",
    "stage": "pictures",
-   "done": 36,
+   "done": 69,
    "total": 78,
    "large": true,
    "exclusive": false
