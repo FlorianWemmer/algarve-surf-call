@@ -12247,15 +12247,26 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const row=Math.floor(i/(columns+1)), above=row ? i-columns-1 : i, below=row<rows ? i+columns+1 : i;
     spacing[i*2]=2/columns;
     spacing[i*2+1]=Math.max(pos.getZ(i)-pos.getZ(above),pos.getZ(below)-pos.getZ(i));
-    even.set([lines.pitch,lines.growth,wide*lines.pitch],i*3);
   }
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
-  grid.setAttribute('evenRows',new T.BufferAttribute(even,3));
-  complete(meshInCells(T,grid,80,40,-1));
+  complete(meshInCells(T,grid,40,26,-1));
   grid.nearFirst=true;
   for (const cell of grid.cells) cell.rest=cell.box.clone();
   Object.assign(grid,{columns,pitch:lines.pitch,growth:lines.growth,breaker:breaker(T,columns,outline,volume)});
   return grid;
+  }
+  // Moves a box of the grid at rest to hold all that the shader makes of it: columns, rows, bay, orbit, height and the mirror in onCrest().
+  // Cells that follow each other share their columns, and so where these lie and how far the bay bends them: strip.
+  let rowShift=rowReach;
+  const strip={};
+  function aroundWaves({min,max}) {
+    const {bay,halfWidth,excursion,face,incidence}=uniforms, rows=max.z>-235-rowReach && min.z<rowReach+face.value ? rowShift : 0, wide=excursion.value+.8*face.value+1.5+rows;
+    if (min.x!==strip.from || max.x!==strip.to) {
+      const way=incidence.value.x>0 ? -1 : 1, a=laneOf(way*min.x), b=laneOf(way*max.x), bends=[0,1,2,3,4].map(i=>bendAt(bay.value,halfWidth.value,a+(b-a)*i/4));
+      Object.assign(strip,{from:min.x,to:max.x,left:Math.min(a,b)-.1,right:Math.max(a,b)+.1,near:Math.min(...bends),far:Math.max(...bends)});
+    }
+    min.set(strip.left,-.7*face.value-1.5,min.z-strip.far-wide);
+    max.set(strip.right,1.2*face.value+1.5,max.z-strip.near+wide);
   }
   const grids=(volume ? seaGrids.fine : seaGrids.phone).map(size=>seaMesh(...size));
   const sea = new T.Mesh(grids[1],new T.ShaderMaterial({
@@ -12298,8 +12309,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     return top;
   }
   function plumb() {
-    const {bedFrame:{value:{x:c,y:s,z:out,w:scale}},lateral,tide,face,excursion,incidence,halfWidth,bay}=uniforms;
-    const now=[sea.geometry.id,bottom.version,c,s,out,scale,lateral.value,tide.value,face.value,excursion.value,Math.sign(incidence.value.x),halfWidth.value];
+    const {bedFrame:{value:{x:c,y:s,z:out,w:scale}},lateral,tide,face,excursion,incidence,halfWidth,bay}=uniforms, {cells}=sea.geometry;
+    const now=[sea.geometry.id,bottom.version,c,s,out,scale,lateral.value,tide.value,face.value,excursion.value,Math.sign(incidence.value.x),halfWidth.value,laidOut];
     if (now.every((v,i)=>v===plumbed[i]) && bay.value.every((v,i)=>v===plumbed[now.length+i])) return;
     plumbed.length=0;
     plumbed.push(...now,...bay.value);
