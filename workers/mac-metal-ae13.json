@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:28:04Z",
- "beat": "2027-01-02T11:35:35Z",
- "free_gb": 201,
- "gpu_now": 67,
- "gpu_10min": 52,
+ "beat": "2027-01-02T11:36:10Z",
+ "free_gb": 200,
+ "gpu_now": 62,
+ "gpu_10min": 51,
  "hold": "PAUSE: update of the kit and farm.py",
  "running": [
   {
    "id": "0102-foam-edge-check",
    "since": "2027-01-02T11:34:07Z",
-   "stage": "checks",
+   "stage": "commit",
    "done": 1,
    "total": 1,
    "large": false,
@@ -21,7 +21,7 @@
    "id": "0102-foam-edge-gate",
    "since": "2027-01-02T11:34:07Z",
    "stage": "pictures",
-   "done": 36,
+   "done": 57,
    "total": 73,
    "large": true,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-lip-slab4",
    "since": "2027-01-02T11:34:08Z",
    "stage": "pictures",
-   "done": 19,
+   "done": 32,
    "total": 40,
    "large": false,
    "exclusive": false
@@ -47,13 +47,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-crater-switch",
-   "up": 2,
-   "parts": 15
-  },
-  {
    "id": "0102-sealight-through-gate",
-   "up": 0,
+   "up": 2,
    "parts": 6
   },
   {
