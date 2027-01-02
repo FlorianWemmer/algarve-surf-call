@@ -1,64 +1,71 @@
 {
- "updated": "2027-01-02T12:49:47Z",
+ "updated": "2027-01-02T12:50:28Z",
  "disk_free_gb": 176,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T12:49:47Z",
+   "beat": "2027-01-02T12:50:28Z",
    "free_gb": 176,
-   "gpu_now": 58,
-   "gpu_10min": 49,
+   "gpu_now": 18,
+   "gpu_10min": 40,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-codemap-passes",
-   "since": "2027-01-02T12:49:15Z",
+   "id": "0102-closeout-check6",
+   "since": "2027-01-02T12:50:00Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-farm-crater5",
+   "since": "2027-01-02T12:50:00Z",
+   "stage": "pictures",
+   "done": 5,
+   "total": 20,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-through2",
+   "since": "2027-01-02T12:50:00Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 31,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-slabclose",
+   "since": "2027-01-02T12:50:00Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-eye-q1",
+   "since": "2027-01-02T12:50:00Z",
+   "stage": "pictures",
+   "done": 4,
    "total": 4,
    "large": false,
-   "exclusive": true,
+   "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-closeout-check6",
-   "kind": "check",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
-  {
-   "id": "0102-foam-through2",
-   "kind": "pictures",
-   "total": 31,
-   "pictures": 30,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-lip-slabclose",
-   "kind": "pictures",
-   "total": 8,
-   "pictures": 8,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-one-sheet-cut1",
    "kind": "other",
@@ -93,17 +100,6 @@
    ]
   },
   {
-   "id": "0102-wedge-eye-q1",
-   "kind": "pictures",
-   "total": 4,
-   "pictures": 4,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "0102-wedge-eye-try",
    "kind": "pictures",
    "total": 9,
@@ -117,14 +113,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-critic-side",
-   "up": 42,
-   "parts": 58,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-camera-wave2",
-   "up": 0,
+   "up": 6,
    "parts": 14,
    "worker": "mac-metal-ae13"
   },
@@ -241,9 +231,27 @@
    "up": 0,
    "parts": 2,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-codemap-passes",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T12:49:57Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 42,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 9.6 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-codemap-passes"
+  },
   {
    "at": "2027-01-02T12:48:53Z",
    "worker": "mac-metal-ae13",
@@ -493,7 +501,8 @@
    "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 17.5 s",
    "failed": null,
    "parts": 58,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "302868fb5691d1cd67e25b2a32b585cc59c9d234",
    "id": "0102-critic-side"
   },
   {
@@ -729,19 +738,6 @@
    "uploaded": true,
    "commit": "4673a7619d7fbdd322c216b9b26593122bff5633",
    "id": "0102-foam-edge-check3"
-  },
-  {
-   "at": "2027-01-02T12:18:32Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 162,
-   "ok": 23,
-   "total": 23,
-   "result": "23/23 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s",
-   "failed": null,
-   "parts": 20,
-   "uploaded": true,
-   "commit": "f5f882234e08f5ba47d8399dc07c205c082883d0",
-   "id": "0102-sealight-t10"
   }
  ]
 }

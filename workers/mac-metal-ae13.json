@@ -2,31 +2,62 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T12:49:47Z",
+ "beat": "2027-01-02T12:50:28Z",
  "free_gb": 176,
- "gpu_now": 58,
- "gpu_10min": 49,
+ "gpu_now": 18,
+ "gpu_10min": 40,
  "hold": null,
  "running": [
   {
-   "id": "0102-codemap-passes",
-   "since": "2027-01-02T12:49:15Z",
+   "id": "0102-closeout-check6",
+   "since": "2027-01-02T12:50:00Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-farm-crater5",
+   "since": "2027-01-02T12:50:00Z",
+   "stage": "pictures",
+   "done": 5,
+   "total": 20,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-foam-through2",
+   "since": "2027-01-02T12:50:00Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 31,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-slabclose",
+   "since": "2027-01-02T12:50:00Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-eye-q1",
+   "since": "2027-01-02T12:50:00Z",
+   "stage": "pictures",
+   "done": 4,
    "total": 4,
    "large": false,
-   "exclusive": true
+   "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-critic-side",
-   "up": 42,
-   "parts": 58
-  },
-  {
    "id": "0102-camera-wave2",
-   "up": 0,
+   "up": 6,
    "parts": 14
   },
   {
@@ -123,6 +154,11 @@
    "id": "0102-foam-now-stills",
    "up": 0,
    "parts": 2
+  },
+  {
+   "id": "0102-codemap-passes",
+   "up": 0,
+   "parts": 1
   }
  ],
  "upload_trouble": null
