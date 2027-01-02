@@ -1,0 +1,53 @@
+{
+ "note": "power: a column waits for its late neighbours: the film with all its white",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tnow",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "twait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "keep": true
+  },
+  {
+   "name": "zfilm-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 0.6,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "zfilm-now.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 36,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "zfilm-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 0.6,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "zfilm-wait.png",
+   "hide": "riders,people",
+   "film": {
+    "frames": 36,
+    "step": 80,
+    "keep": true
+   }
+  }
+ ]
+}
