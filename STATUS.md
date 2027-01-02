@@ -5,24 +5,27 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:17 | 159 GB | 0 %, 29 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:17 | 159 GB | 0 %, 27 % | working |
 
-## Running (1)
+## Running (4)
 
-- **000-gate-d5a801db59** gate, since 16:16, mac-metal-ae13, exclusive
+- **000-0102-strip-52** 0 of 6, pictures, since 16:17, mac-metal-ae13
+- **0102-one-white-check4** prepare, since 16:17, mac-metal-ae13
+- **0102-crater-who1** 0 of 11, prepare, since 16:17, mac-metal-ae13
+- **0102-strip-holes10** 0 of 21, prepare, since 16:17, mac-metal-ae13
 
-## Waiting (7), in order
+## Waiting (6), in order
 
-1. 000-0102-strip-52: 4 pictures
-2. 0102-one-white-check4: check
-3. 0102-crater-who1: 11 pictures
-4. 0102-strip-holes10: 20 pictures
-5. 0102-veil-mp1: 18 pictures
-6. 0102-sealight-n3-law: 9 pictures
-7. 0102-sealight-n3-old: 9 pictures
+1. 0102-veil-mp1: 18 pictures
+2. 0102-sealight-n3-law: 9 pictures
+3. 0102-wedge-pairs-next3: 36 pictures
+4. 0102-sealight-n3-old: 9 pictures
+5. 0102-wedge-one-next3: 13 pictures
+6. 0102-one-white19: 6 pictures
 
 ## Pictures going up
 
+- 000-gate-d5a801db59: 0 of 1 parts
 - 0102-veil-big2: 37 of 42 parts
 - 0102-crater-body8: 0 of 70 parts
 - 0102-power-fin3: 0 of 3 parts
@@ -124,6 +127,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-gate-d5a801db59 | 01-02 16:17 | 71 s | gate of d5a801db59, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL expert at 12:45: the start pa | not yet |
 | 0102-crater-crumble3 | 01-02 16:16 | 6 min | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 18.6 s; check: gpu/0102-one-body-next3 NOT ok | not yet |
 | 0102-strip-51 | 01-02 16:16 | 48 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 11.5 s | not yet |
 | 0102-crater-crumble4 | 01-02 16:16 | 69 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
@@ -133,4 +137,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-strip-50 | 01-02 16:14 | 86 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
 | 0102-smooth-next2 | 01-02 16:13 | 3 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 8.9 s | not yet |
 | 0102-veil-t10 | 01-02 16:13 | 3 min | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | not yet |
-| 0102-wedge-one-white3-fr | 01-02 16:13 | 5 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 17.6 s | not yet |
