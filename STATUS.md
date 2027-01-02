@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-02 17:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:17 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:16 | 157 GB | 12 %, 42 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:17 | 157 GB | 65 %, 43 % | working |
 
 ## Running (6)
 
 - **0102-power-strips3** 3 of 3, shaders, since 17:10, mac-metal-ae13
-- **0102-closeout-white2** 14 of 16, pictures, since 17:13, mac-metal-ae13
-- **0102-sealight-seam2** 18 of 41, pictures, since 17:14, mac-metal-ae13
-- **0102-veil-front1** 11 of 18, pictures, since 17:14, mac-metal-ae13
-- **0102-closeout-white3** 1 of 4, pictures, since 17:14, mac-metal-ae13
-- **000-0102-strip-66** 2 of 4, pictures, since 17:15, mac-metal-ae13
+- **0102-closeout-white2** 16 of 16, pictures, since 17:13, mac-metal-ae13
+- **0102-sealight-seam2** 37 of 41, pictures, since 17:14, mac-metal-ae13
+- **0102-veil-front1** 15 of 18, pictures, since 17:14, mac-metal-ae13
+- **0102-closeout-white3** 4 of 4, shaders, since 17:14, mac-metal-ae13
+- **000-0102-strip-66** 4 of 4, shaders, since 17:15, mac-metal-ae13
 
 ## Waiting (8), in order
 
@@ -29,8 +29,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0102-white-thin1: 25 of 31 parts
-- 000-0102-white-edge1: 0 of 26 parts
+- 000-0102-white-edge1: 6 of 26 parts
 - 000-sealight-edge: 0 of 1 parts
 - 0102-crater-meet3: 16 of 17 parts
 - 0102-smooth-facet1: 0 of 4 parts
@@ -149,7 +148,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 |---|---|---|---|---|
 | 0102-camera-dive5 | 01-02 17:16 | 2 min | 38/38 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | not yet |
 | 000-0102-white-edge1 | 01-02 17:15 | 5 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 12.8 s | not yet |
-| 000-0102-white-thin1 | 01-02 17:15 | 4 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 13.6 s | not yet |
+| 000-0102-white-thin1 | 01-02 17:15 | 4 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 13.6 s | yes |
 | 000-sealight-edge | 01-02 17:14 | 76 s | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | not yet |
 | 0102-camera-dive4 | 01-02 17:14 | 3 min | 30/30 ok, JOBS 5, adapter apple/metal-3, render mean 11.8 s | not yet |
 | 000-0102-white-thin3 | 01-02 17:13 | 3 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s | yes |
