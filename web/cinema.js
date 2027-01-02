@@ -71,15 +71,14 @@ const reelViews={
   },
   // Down on the lines of foam, steep but not straight, which would show the grain of the water in rings round the eye.
   above:({middle:{x,z}},side)=>u=>({eye:[x+side*reelMix(-22,20,u),reelMix(62,48,u),z+reelMix(46,36,u)],look:[x+side*reelMix(-26,24,u),0,z+2],lens:40,roll:side*.16*(u-.5),air:.6}),
-  // From inside on the line-up with the sun behind it. From the sand a wave is a strip under the sky, and at a swimmer's
-  // height white water rolls over the camera: so it hovers, backs off as fast as white water runs and looks at the face.
+  // From inside on the line-up with the sun behind it, high enough to see those who wait over the swell before them.
   shore:({pack:{x,z},sand},side)=>{
     const beach=sand(side*34);
     if (!beach) return null;
     const far=Math.hypot(beach.x-x,beach.z-z) || 1, toward=[(beach.x-x)/far,(beach.z-z)/far];
     return u=>{
-      const out=Math.min(far-20,reelMix(34,74,u)), aside=side*reelMix(6,2,u);
-      return {eye:[x+out*toward[0]+aside,2.8,z+out*toward[1]],look:[x+side*reelMix(3,-3,u),1,z-3],lens:5.2,hand:.3};
+      const out=Math.min(far-20,reelMix(42,60,u)), aside=side*reelMix(6,2,u);
+      return {eye:[x+out*toward[0]+aside,reelMix(7,9,u),z+out*toward[1]],look:[x+side*reelMix(3,-3,u),1,z-3],lens:15,hand:.3};
     };
   }
 };

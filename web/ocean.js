@@ -3054,7 +3054,8 @@ vec4 sunkAt(vec2 place,float surface,float stretch,float lower,float toCrest,ino
     if(found.a==0.) continue;
     float weight=(i%2==1 ? part.x : 1.-part.x)*(i>1 ? part.y : 1.-part.y), way=stretch*(1./found.a-surface);
     if(found.a<0. || way<0.) { sum.a+=weight; continue; }
-    vec3 through=weight*exp(-vec3(.55,.44,.40)*.5*way*(1.+lower));
+    // The loss of the bed, squared: here light is added, there its root.
+    vec3 through=weight*exp(-vec3(.82,.37,.46)*way*(1.+lower));
     through*=1.-smoothstep(.8,1.2,way/max(.01,toCrest));
     sum.rgb+=through;
     light+=through*found.rgb*found.rgb;
