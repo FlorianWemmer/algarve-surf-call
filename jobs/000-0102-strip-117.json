@@ -1,0 +1,47 @@
+{
+ "note": "Strip: both rows at the lip's edge in one place",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-one-strip-joint18-meas",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 8,
+    "step": 40,
+    "keep": true
+   },
+   "name": "t-new",
+   "build": "origin/gpu/0102-one-strip-joint18-meas",
+   "out": "film/t-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "film": {
+    "frames": 8,
+    "step": 60,
+    "keep": true
+   },
+   "name": "a-new",
+   "build": "origin/gpu/0102-one-strip-joint18-meas",
+   "out": "film/a-new.png"
+  }
+ ]
+}
