@@ -2,25 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T23:20:27Z",
+ "beat": "2027-01-02T23:21:04Z",
  "free_gb": 159,
- "gpu_now": 98,
- "gpu_10min": 82,
+ "gpu_now": 64,
+ "gpu_10min": 81,
  "hold": null,
  "running": [
   {
    "id": "0102-body-one5",
    "since": "2027-01-02T23:16:58Z",
-   "stage": "pictures",
-   "done": 14,
-   "total": 14,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-smooth-fold15",
-   "since": "2027-01-02T23:16:58Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 14,
    "total": 14,
    "large": false,
@@ -39,7 +30,7 @@
    "id": "0102-white-fan1",
    "since": "2027-01-02T23:18:46Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false
@@ -48,12 +39,36 @@
    "id": "000-0102-strip-161",
    "since": "2027-01-02T23:20:08Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 9,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-power-company3",
+   "since": "2027-01-02T23:20:41Z",
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-paint3",
+   "since": "2027-01-02T23:20:48Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 21,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-smooth-fold15",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
