@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/sand-ship): 564359a5",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-sand-ship", "keep": true}
+ ]
+}
