@@ -1,33 +1,32 @@
 # Render farm
 
-Written 2027-01-02 14:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 14:17 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:16 | 203 GB | 46 %, 49 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:17 | 203 GB | 67 %, 47 % | working |
 
 ## Running (5)
 
-- **0102-white-gate2** 73 of 73 LARGE, commit, since 14:11, mac-metal-ae13
 - **0102-smooth-lip1** 3 of 6, pictures, since 14:13, mac-metal-ae13
-- **0102-wedge-one-white** 0 of 18, pictures, since 14:15, mac-metal-ae13
-- **0102-crater-tally2** 2 of 13, pictures, since 14:16, mac-metal-ae13
+- **0102-wedge-one-white** 15 of 18, pictures, since 14:15, mac-metal-ae13
+- **0102-crater-tally2** 13 of 13, shaders, since 14:16, mac-metal-ae13
 - **0102-power-body1** 0 of 9, pictures, since 14:16, mac-metal-ae13
+- **0102-closeout-peel3** 0 of 16, claim, since 14:17, mac-metal-ae13
 
-## Waiting (7), in order
+## Waiting (6), in order
 
-1. 0102-closeout-peel3: 14 pictures
-2. 0102-veil-t7: 24 pictures
-3. 0102-shade-still1: 54 pictures
+1. 0102-veil-t7: 24 pictures
+2. 0102-shade-still1: 54 pictures
+3. 0102-white-four1: 8 pictures
 4. 0102-strip-14b: 7 pictures
 5. 0102-smooth-body1: 36 pictures
 6. 0102-crater-body4: 6 pictures
-7. 0102-white-four1: 8 pictures
 
 ## Pictures going up
 
-- 0102-wedge-one-now-fp: 34 of 93 parts
+- 0102-wedge-one-now-fp: 50 of 93 parts
 - 0102-one-white1: 0 of 13 parts
 - 0102-shade-e4: 0 of 3 parts
 - 0102-wedge-one-now-r: 0 of 11 parts
@@ -74,12 +73,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-one-white6: 0 of 13 parts
 - 0102-shade-s3: 0 of 21 parts
 - 0102-veil-worm: 0 of 17 parts
+- 0102-white-gate2: 0 of 8 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-white-gate2 | 01-02 14:16 | 5 min | 73/73 ok, JOBS 5, adapter apple/metal-3, render mean 5.5 s | not yet |
 | 0102-shade-s3 | 01-02 14:16 | 4 min | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 9.6 s | not yet |
 | 0102-veil-worm | 01-02 14:16 | 2 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 16.0 s | not yet |
 | 000-0102-strip-14 | 01-02 14:16 | 88 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.6 s | yes |
@@ -89,4 +90,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-wedge-one-shade-f | 01-02 14:13 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 21.1 s | not yet |
 | 000-0102-strip-13 | 01-02 14:13 | 2 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 0102-sealight-w6 | 01-02 14:13 | 2 min | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-sealight-w5 | 01-02 14:12 | 95 s | run.js rc=1 (results.json written; see logs/) | not yet |
