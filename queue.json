@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T20:00:37Z",
+ "updated": "2027-01-02T20:01:12Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:00:37Z",
+   "beat": "2027-01-02T20:01:12Z",
    "free_gb": 167,
-   "gpu_now": 28,
-   "gpu_10min": 28,
+   "gpu_now": 43,
+   "gpu_10min": 30,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-check-eb55219c",
-   "since": "2027-01-02T19:55:45Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-lip-edge12",
    "since": "2027-01-02T19:58:45Z",
    "stage": "pictures",
-   "done": 26,
+   "done": 27,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-lip-read12",
    "since": "2027-01-02T19:59:31Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 6,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -48,28 +38,39 @@
    "id": "000-sealight-side6",
    "since": "2027-01-02T20:00:12Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 18,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-sealight-amah",
+   "since": "2027-01-02T20:00:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
-  {
-   "id": "000-sealight-amah",
-   "kind": "pictures",
-   "total": 8,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  }
- ],
+ "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:00:44Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 299,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-eb55219c ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "b3d326ddfb0521c426b8716739d2a794a2d62849",
+   "id": "0102-crater-check-eb55219c"
+  },
   {
    "at": "2027-01-02T19:59:52Z",
    "worker": "mac-metal-ae13",
@@ -613,20 +614,6 @@
    "here": true,
    "commit": "abc9e7842ec4718608a0c60b5d1e552fe723d6ff",
    "id": "0102-closeout-pair-veil-stay"
-  },
-  {
-   "at": "2027-01-02T19:40:12Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 119,
-   "ok": 12,
-   "total": 12,
-   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 12.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "20d457cbab99e6463b6f7a04436ec71b242d03ed",
-   "id": "0102-crater-noheap"
   }
  ]
 }
