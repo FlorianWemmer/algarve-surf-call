@@ -1,0 +1,14 @@
+{
+ "note": "Foam's shade: translation and check",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-foamshade",
+   "keep": true
+  },
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-sealight-foamshade"
+  }
+ ]
+}
