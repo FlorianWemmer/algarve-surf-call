@@ -5,26 +5,28 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:42 | 159 GB | 51 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:42 | 159 GB | 46 %, 34 % | working |
 
 ## Running (4)
 
 - **0102-white-flicker2** 24 of 31, pictures, since 16:37, mac-metal-ae13
-- **0102-camera-dive1** 22 of 31, pictures, since 16:39, mac-metal-ae13
-- **0102-veil-gate9** 31 of 66 LARGE, pictures, since 16:39, mac-metal-ae13
-- **000-0102-strip-59** 0 of 6, pictures, since 16:41, mac-metal-ae13
+- **0102-camera-dive1** 31 of 31, pictures, since 16:39, mac-metal-ae13
+- **0102-veil-gate9** 35 of 66 LARGE, pictures, since 16:39, mac-metal-ae13
+- **000-0102-strip-59** 5 of 6, pictures, since 16:41, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (7), in order
 
 1. 0102-page-check-gate: gate, exclusive
 2. 0102-wedge-net1: 2 pictures
-3. 0102-veil-check10: check
-4. 0102-veil-gate10: 66 pictures LARGE
+3. 0102-closeout-next4-above: 3 pictures
+4. 0102-sealight-mirror: 6 pictures
+5. 0102-veil-check10: check
+6. 0102-closeout-next4-meet: 3 pictures
+7. 0102-veil-gate10: 66 pictures LARGE
 
 ## Pictures going up
 
-- 0102-smooth-band2: 1 of 4 parts
-- 0102-wedge-one-white2: 0 of 83 parts
+- 0102-wedge-one-white2: 10 of 83 parts
 - 0102-striplip-17: 0 of 17 parts
 - 0102-crater-eyes1: 0 of 1 parts
 - 0102-power-bed: 0 of 2 parts

@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T16:42:09Z",
+ "updated": "2027-01-02T16:42:43Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:42:09Z",
+   "beat": "2027-01-02T16:42:43Z",
    "free_gb": 159,
-   "gpu_now": 51,
+   "gpu_now": 46,
    "gpu_10min": 34,
    "hold": null
   }
@@ -28,7 +28,7 @@
    "id": "0102-camera-dive1",
    "since": "2027-01-02T16:39:28Z",
    "stage": "pictures",
-   "done": 22,
+   "done": 31,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-veil-gate9",
    "since": "2027-01-02T16:39:51Z",
    "stage": "pictures",
-   "done": 31,
+   "done": 35,
    "total": 66,
    "large": true,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-0102-strip-59",
    "since": "2027-01-02T16:41:47Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -79,6 +79,28 @@
    ]
   },
   {
+   "id": "0102-closeout-next4-above",
+   "kind": "pictures",
+   "total": 3,
+   "pictures": 3,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-mirror",
+   "kind": "pictures",
+   "total": 7,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-veil-check10",
    "kind": "check",
    "total": 0,
@@ -87,6 +109,17 @@
    "exclusive": false,
    "needs": [
     "cpu"
+   ]
+  },
+  {
+   "id": "0102-closeout-next4-meet",
+   "kind": "pictures",
+   "total": 3,
+   "pictures": 3,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
    ]
   },
   {
@@ -103,14 +136,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-smooth-band2",
-   "up": 1,
-   "parts": 4,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-one-white2",
-   "up": 0,
+   "up": 10,
    "parts": 83,
    "worker": "mac-metal-ae13"
   },
