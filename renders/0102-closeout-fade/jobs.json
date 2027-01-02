@@ -1,0 +1,125 @@
+{
+ "note": "Closeout: where the white crest fades out along a wave, 12 to 32 m from a lip",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "keep": true,
+   "name": "auto-translate-536a15e8f762"
+  },
+  {
+   "type": "translate",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "keep": true,
+   "name": "auto-translate-569f830789c1"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "clock": "2027-01-01T12:00",
+   "route": "barranco?h=12&life=1&hold=22,1&cam=72,4,18,72,0.6,-6,56",
+   "at": -0.5,
+   "name": "bar22-before",
+   "out": "before/bar22.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "clock": "2027-01-01T12:00",
+   "route": "barranco?h=12&life=1&hold=22,1&cam=72,4,18,72,0.6,-6,56",
+   "at": -0.5,
+   "name": "bar22-crest",
+   "out": "crest/bar22.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "clock": "2027-01-02T14:00",
+   "route": "barranco?h=14&life=1&hold=27,1&cam=72,4,18,72,0.6,-6,56",
+   "at": -0.5,
+   "name": "bar27-before",
+   "out": "before/bar27.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "clock": "2027-01-02T14:00",
+   "route": "barranco?h=14&life=1&hold=27,1&cam=72,4,18,72,0.6,-6,56",
+   "at": -0.5,
+   "name": "bar27-crest",
+   "out": "crest/bar27.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "536a15e8f7621627739078a025ae3ebf197f74b6",
+   "clock": "2026-12-27T16:00",
+   "route": "cabanas-velhas?h=16&life=1&hold=38,1&cam=72,4,18,72,0.6,-6,56",
+   "at": -0.5,
+   "name": "cab38-before",
+   "out": "before/cab38.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "569f830789c1986c027f7b93d35b01307223560f",
+   "clock": "2026-12-27T16:00",
+   "route": "cabanas-velhas?h=16&life=1&hold=38,1&cam=72,4,18,72,0.6,-6,56",
+   "at": -0.5,
+   "name": "cab38-crest",
+   "out": "crest/cab38.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  }
+ ]
+}

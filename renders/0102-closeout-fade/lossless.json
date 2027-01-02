@@ -1,0 +1,89 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "before/bar22.film/no-surf.png": {
+   "file": "before/bar22.film/no-surf.webp",
+   "base": null,
+   "pixels": "3f56ae8f7e845dd0",
+   "bytes": 756188,
+   "png": 1813304
+  },
+  "before/bar22.film/no-water.png": {
+   "file": "before/bar22.film/no-water.webp",
+   "base": null,
+   "pixels": "880383d633c7ef67",
+   "bytes": 738520,
+   "png": 1793328
+  },
+  "crest/bar22.film/no-surf.png": {
+   "file": "crest/bar22.film/no-surf.webp",
+   "base": null,
+   "pixels": "b54a01d62d3f3d6d",
+   "bytes": 755886,
+   "png": 1812784
+  },
+  "crest/bar22.film/no-water.png": {
+   "file": "crest/bar22.film/no-water.webp",
+   "base": null,
+   "pixels": "9739fac71d2e2323",
+   "bytes": 738608,
+   "png": 1793311
+  },
+  "before/bar27.film/no-surf.png": {
+   "file": "before/bar27.film/no-surf.webp",
+   "base": null,
+   "pixels": "999c229e1c4145d3",
+   "bytes": 825930,
+   "png": 1921559
+  },
+  "before/bar27.film/no-water.png": {
+   "file": "before/bar27.film/no-water.webp",
+   "base": null,
+   "pixels": "e124ac0ef023b817",
+   "bytes": 812360,
+   "png": 1911159
+  },
+  "crest/bar27.film/no-surf.png": {
+   "file": "crest/bar27.film/no-surf.webp",
+   "base": null,
+   "pixels": "bcbcaf2f232c9c3c",
+   "bytes": 825504,
+   "png": 1921693
+  },
+  "crest/bar27.film/no-water.png": {
+   "file": "crest/bar27.film/no-water.webp",
+   "base": null,
+   "pixels": "f8b9058256ee7f5a",
+   "bytes": 812378,
+   "png": 1911115
+  },
+  "before/cab38.film/no-surf.png": {
+   "file": "before/cab38.film/no-surf.webp",
+   "base": null,
+   "pixels": "82d03f8d6baf5e1e",
+   "bytes": 798050,
+   "png": 1956428
+  },
+  "before/cab38.film/no-water.png": {
+   "file": "before/cab38.film/no-water.webp",
+   "base": null,
+   "pixels": "46ebc02a29c55640",
+   "bytes": 784924,
+   "png": 1959430
+  },
+  "crest/cab38.film/no-surf.png": {
+   "file": "crest/cab38.film/no-surf.webp",
+   "base": null,
+   "pixels": "82d03f8d6baf5e1e",
+   "bytes": 798050,
+   "png": 1956428
+  },
+  "crest/cab38.film/no-water.png": {
+   "file": "crest/cab38.film/no-water.webp",
+   "base": null,
+   "pixels": "46ebc02a29c55640",
+   "bytes": 784924,
+   "png": 1959430
+  }
+ }
+}

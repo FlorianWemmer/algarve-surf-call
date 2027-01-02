@@ -1,0 +1,46 @@
+[22:45:12] 8 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-closeout-fade
+[22:45:12] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:45:12] start auto-translate-536a15e8f762 (translate 536a15e8f762)
+[22:45:12] start auto-translate-569f830789c1 (translate 569f830789c1)
+[22:45:21] auto-translate-536a15e8f762: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:45:22] start bar22-before (render 536a15e8f762)
+[22:45:22] auto-translate-569f830789c1: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:45:29] start cab38-before (render 536a15e8f762)
+[22:45:38] not yet: bar22-before lacks a shader of the guess, taken again
+[22:45:38] start bar22-crest (render 569f830789c1)
+[22:45:42] start cab38-crest (render 569f830789c1)
+[22:45:42] not yet: cab38-before lacks a shader of the guess, taken again
+[22:45:49] not yet: bar22-crest lacks a shader of the guess, taken again
+[22:45:49] start bar27-crest (render 569f830789c1)
+[22:45:51] auto-translate-569f830789c1: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:45:59] start bar22-crest (render 569f830789c1)
+[22:46:01] taken cab38-crest 19.5s, counts when the translation has its 50 programs
+[22:46:02] start bar27-before (render 536a15e8f762)
+[22:46:07] done auto-translate-569f830789c1 55.3s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:46:08] done cab38-crest 19.5s (2/8)
+[22:46:08] 569f830789c1: 1 pictures of the guess count
+[22:46:14] not yet: bar27-before lacks a shader of the guess, taken again
+[22:46:14] taken bar27-crest 24.7s, counts when the translation has its 50 programs
+[22:46:14] done bar27-crest 24.7s (3/8)
+[22:46:14] 569f830789c1: 1 pictures of the guess count
+[22:46:19] taken bar22-crest 19.4s, counts when the translation has its 50 programs
+[22:46:19] done bar22-crest 19.4s (4/8)
+[22:46:19] 569f830789c1: 1 pictures of the guess count
+[22:46:34] auto-translate-536a15e8f762: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:46:38] start bar27-before (render 536a15e8f762)
+[22:46:39] start cab38-before (render 536a15e8f762)
+[22:46:43] start bar22-before (render 536a15e8f762)
+[22:46:47] done auto-translate-536a15e8f762 95.3s (5/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:46:53] taken bar27-before 15.2s, counts when the translation has its 50 programs
+[22:46:53] done bar27-before 15.2s (6/8)
+[22:46:53] 536a15e8f762: 1 pictures of the guess count
+[22:46:57] taken cab38-before 17.6s, counts when the translation has its 50 programs
+[22:46:57] done cab38-before 17.6s (7/8)
+[22:46:57] 536a15e8f762: 1 pictures of the guess count
+[22:47:01] taken bar22-before 17.6s, counts when the translation has its 50 programs
+[22:47:01] done bar22-before 17.6s (8/8)
+[22:47:01] 536a15e8f762: 1 pictures of the guess count
+[22:47:02] metrics.js: 6 pictures in 1.11 s: /Users/flo/surf-gpu-work/out/0102-closeout-fade/metrics.json
+[22:47:04] sheet.js: sheets in 1.2 s
+[22:47:06] lossless.js: 12 pictures (0 as differences) 22.7 -> 9.4 MB (41.5 %), pixels checked, in 1.9 s
+[22:47:06] 8 of 8 ok in 114 s: /Users/flo/surf-gpu-work/out/0102-closeout-fade/results.json
