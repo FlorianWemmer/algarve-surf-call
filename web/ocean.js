@@ -7116,7 +7116,7 @@ function makeRider(T,scene,sea,camera,volume) {
     if (middle.height<.70 || !route.bases.length) return;
     if (middle.height<.75*sea.face.value && luck(.1)<.3) return;
     const front=foamFront((x,t)=>crestAt(centre+x,zero+t,wave).white), sides=[ways.plus && 1,ways.minus && -1].filter(Boolean);
-    const spots=takeoffs(front,{reach:Math.min(45,16+route.spread),ways:sides,fast:lineSpeed(middle.height,.85)}), given=[];
+    const spots=takeoffs(front,{reach:Math.min(45,16+route.spread),ways:sides,fast:lineSpeed(middle.height,.6)}), given=[];
     if (!spots.length && middle.height<1.7 && luck(.7)<.4) spots.push(...[closeout(front,{ways:sides})].filter(Boolean));
     for (const spot of spots.slice(0,14)) {
       if (given.length>1 || given.some(g=>g.way===spot.way || g.peak!==spot.peak ? Math.abs(g.x-spot.x)<40 : (spot.x-g.x)*spot.way<3.5)) continue;

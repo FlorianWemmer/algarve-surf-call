@@ -79,136 +79,155 @@ function closeout(front,{ways=[1,-1]}) {
   }
   return best;
 }
-// Metres per second along a face of this height. Recreational surfers peak at 6.1, the best of a competition at 9.3
-// (GPS, Barlow 2013).
-const lineSpeed=(height,skill)=>(.70+.95*skill)*Math.sqrt(9.81*Math.max(.3,height));
+// The speed along the wave, in metres per second, that the push of a face of this height keeps up at its foot. Higher up
+// gravity has taken its share. With the speed of the wave it makes 6 to 9 over the ground (GPS, Barlow 2013).
+const lineSpeed=(height,skill)=>(1.05+.70*skill)*Math.sqrt(9.81*Math.max(.3,height));
 // The smallest face that carries somebody along, in metres. On a big day, `face`, nobody paddles for the small ones.
 const leastWave=({kind},face)=>Math.max({short:1.05,mid:.90,body:.85}[kind] ?? .80,.65*face);
 const turnSpeed=(height,hard)=>Math.max(3.5+1.2*hard,(1.16+.26*hard)*Math.sqrt(9.81*height));
-// The share of his speed below which a board no longer planes and sinks.
-const stalls=.58;
-const rideStep=.05, popTime=skill=>1.9-1.15*softly(skill,.05,.85), slideTime=.7;
+// Metres per second through the water below which a board no longer planes and sinks.
+const planes={short:3,mid:2.75,long:2.5,soft:2.5,body:1.5};
+// Speed squared that the whole face gives on the way down and takes on the way up.
+const fallOf=height=>2*9.81*.85*height;
+const rideStep=.05, popTime=skill=>1.8-1.15*softly(skill,.05,.6), slideTime=.7;
 // The water on the face climbs: fast at the foot, hardly under the lip. The nose points the way the board moves over this
 // water, not over the ground.
 const climbing=(lift,speed)=>speed*(.54-.44*Math.min(1,Math.max(0,lift)));
-// A ride is a chain of legs, [name, seconds, lift and speed along the beach at its end, how much slower in between].
-const legAt=(from,[,,lift,v,dip=0],u)=>{ const e=u*u*(3-2*u); return {lift:from.lift+(lift-from.lift)*e,v:from.v+(v-from.v)*e-dip*Math.sin(Math.PI*u)**2}; };
+// A ride is a chain of legs, [name, least seconds, lift at its end, share of his speed that goes along the beach there,
+// how much less of it in between].
 const inSteps=seconds=>rideStep*Math.max(4,Math.round(seconds/rideStep));
 // One ride in steps of rideStep. Time 0 is the start of the pop-up, `start` the same moment on the clock of the wave.
-// `x` runs along the beach, `lead` is how far the board is ahead of the crest, `lift` where that is on the face: 0 at the
+// `x` runs along the beach, `lead` is how far the board is ahead of the crest, `lift` how high it is on the face: 0 at the
 // foot, 1 at the lip. `crest(x,t)` gives the height.
+// Seen from the wave the face stands still and gravity does all the work: `power`, his speed squared at the foot, pays for
+// every metre he climbs. The push of the wave restores it, turns use it up.
 function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,steep=1}) {
-  const {skill}=who, lies=who.kind==='body', pop=lies ? slideTime : popTime(skill), high=lies ? .94 : .86, out=[];
+  const {skill}=who, lies=who.kind==='body', pop=lies ? slideTime : popTime(skill), high=lies ? .94 : .88, out=[], least=planes[who.kind];
   // On the feet, or nearly, when the foam reaches the place of the takeoff.
-  const start=time-(lies ? .15+.25*skill : .35+.45*skill)*Math.min(1,.4+open/3), at0=crest(peak,start), most=Math.min(4.8,Math.max(1.5,1.75*at0.height))*steep;
+  const start=time-(lies ? .15+.25*skill : .35+.45*skill)*Math.min(1,.4+open/3), at0=crest(peak,start), most=3.6*Math.sqrt(Math.max(.7,at0.height))*steep;
+  const leadAt=lift=>most*(1-.86*lift), size=Math.hypot(most,at0.height)/most;
   const luck=j=>hashed(3.7*who.n+1.31*Math.round(peak)+.17*Math.round(10*time)+j);
   const risk=(.44*(1-skill)**1.2+.09)*(.8+.4*softly(at0.height,.8,2.2))*(lies ? .7 : 1);
   const slip=luck(.3)<risk ? (luck(.5)<.55 ? pop*(.62+.75*luck(.6)) : pop+1+4*luck(.7)) : Infinity;
   const flair=softly(skill,.16,.76)*({long:.70,mid:.85,body:.60}[who.kind] ?? 1), slow=Math.min(1.5,Math.max(.9,(at0.height/1.3)**.4))*(1+.55*(1-flair));
-  const foot=.07+.33*(1-flair), lip=.97-.33*(1-flair), deep=.35*most*flair;
+  const foot=.19+.05*(1-flair), lip=.94-.42*(1-flair);
   const topSpeed=()=>lineSpeed(face,skill)*(lies ? .88 : 1);
-  let x=peak, v=.5+.9*skill, lift=high, t=0, end, exit, lost=0, face=at0.height, top=topSpeed();
-  // The share of his top speed that he has now.
-  let drive=.86+.10*skill;
+  let t=0, end, exit, lost=0, sinking=0, face=at0.height, top=topSpeed(), now={x:peak,lift:high,share:1,v:0,down:0,turned:0,power:fallOf(face)*high+(.5+.9*skill)**2};
+  const freeAt=({power},lift)=>Math.sqrt(Math.max(.04,power-fallOf(face)*lift));
+  // No higher than his speed carries him, and no faster than gravity pulls him down. On the way up the wave must not leave
+  // him behind: over the ground he stays as fast as the wave.
+  const begun=(from,[name,seconds,lift,share,...rest])=>{
+    if (name==='sink' || name==='wait') return [name,seconds,lift,share,...rest];
+    const to=Math.min(lift,Math.max(.15,(from.power-(name==='up' ? .8 : 1)*(least/Math.max(.5,share))**2)/fallOf(face))), far=size*(leadAt(to)-leadAt(from.lift)), free=freeAt(from,.5*(from.lift+to));
+    return [name,Math.max(seconds,1.5*Math.abs(far)/(far>0 ? .8*free : Math.max(.5,share*free*free/(2*speed)))),to,share,...rest];
+  };
+  const moved=(s,from,[,,lift,share,dip=0],u,dt)=>{
+    const e=u*u*(3-2*u), to=from.lift+(lift-from.lift)*e, free=freeAt(s,to), down=size*(leadAt(to)-leadAt(s.lift))/dt;
+    const part=from.share+(share-from.share)*e-dip*Math.sin(Math.PI*u)**2, v=part*Math.sqrt(Math.max(.1*free*free,free*free-down*down)), turned=Math.atan2(down,v);
+    const power=s.power+dt*(top*top-s.power)/1.8-.05*s.power*Math.abs(Math.atan2(Math.sin(turned-s.turned),Math.cos(turned-s.turned)));
+    return {x:s.x+way*.5*(s.v+v)*dt,lift:to,share:part,v,down,turned,power};
+  };
+  const through=s=>Math.hypot(s.v,climbing(s.lift,speed)+s.down);
   // Seconds until the foam is at a place, metres back to it, and how long he could stay ahead of it from there.
   const foamIn=(x,t)=>front.time(x)-start-t;
   const behind=(x,t)=>{ let d=0; while (d<14 && foamIn(x-way*d,t)>0) d++; return d; };
-  const left=(x,t)=>Math.max(...[-.25,.15,.5,.9].map(u=>{ let s=0; while (s<3 && foamIn(x+way*u*top*s,t+s)>.12) s+=.25; return s; }));
+  const left=(x,t)=>Math.max(...[-.25,.15,.5,.9].map(u=>{ let s=0; while (s<3 && foamIn(x+way*u*.85*top*s,t+s)>.12) s+=.25; return s; }));
   let last='', turns=0, was=.6, stake=0;
   // The move worth the most of all that are possible from here: ahead of the foam, with somewhere to go, and not the same
   // one again.
   const plan=()=>{
-    const fast=top*drive, far=behind(x,t), u=j=>luck(2.3+1.7*turns+j), all=[], low=lift<.5*(foot+lip);
-    const spare=hard=>top*(drive+(low ? 0 : .05))-turnSpeed(face,hard);
+    const {x,lift,power}=now, far=behind(x,t), u=j=>luck(2.3+1.7*turns+j), all=[], low=lift<.5*(foot+lip), fast=freeAt(now,.5);
+    const spare=hard=>Math.sqrt(power)-turnSpeed(face,hard);
     // `hard` goes from a wide round carve to a snap.
-    const depth=foot+.05*u(.2), up=(go,hard)=>['up',(.92-.26*hard)*slow,lip-(.04+.12*(1-hard))*flair*u(.1),Math.max(2.1,(.92-.08*hard)*fast*go),(.14+.20*hard)*flair*fast];
-    const down=(go,hard)=>[['down',(.92-.26*hard)*slow,depth+.08*(1-hard),.92*fast*go,(.06+.12*hard)*flair*fast],['low',(.22+.16*hard+.26*u(.6))*slow,depth+.05*(1-hard),fast*go]];
+    const depth=foot+.05*u(.2), up=(go,hard)=>['up',(.92-.26*hard)*slow,lip-(.04+.12*(1-hard))*flair*u(.1),go*(1-.22*hard),.05*flair];
+    const down=(go,hard)=>[['down',(.92-.26*hard)*slow,depth+.08*(1-hard),.95*go,(.10+.28*hard)*flair],['low',(.22+.16*hard+.26*u(.6))*slow,depth+.05*(1-hard),go]];
     const add=(kind,worth,...legs)=>{ const c={kind,worth:worth+.6*u(all.length+.37),legs}; all.push(c); return c; };
     const again=(kind,cost)=>last===kind ? cost : 0;
-    for (const [go,bite] of [[.82,1],[1,1],[1.1,.5],[.95,.1]]) {
+    for (const [go,bite] of [[.8,1],[.9,1],[1,.5],[1,.1]]) {
       const hard=bite*softly(flair,.3,.9);
       if (spare(hard)<0) continue;
       add('turn',(.66+.25*hard)*flair-(last==='turn' ? .5 : .15)*flair*(1-Math.abs(hard-was)),...(low ? [] : down(go,hard)),up(go,hard)).hard=hard;
     }
-    if (low) add('race',.5-.35*flair,['up',.75*slow,.58+.14*flair,1.02*fast]);
+    if (low) add('race',.5-.35*flair,['up',.75*slow,.45+.12*flair,1]);
     else {
-      if (flair>.7 && spare(.6)>0) add('pocket',.35*flair-again('pocket',.8),['down',.66*slow,.36,.85*fast,.10*fast],up(.9,.6));
-      const back=Math.min(.50*fast,Math.max(.25*fast,(far-1.5)/(1.05*slow))), to=.62-.14*flair;
-      if (skill>.7 && spare(0)>0) add('cutback',flair*(1.7*softly(far,2.5,7)-.3)-again('cutback',1.3),['cut',1.2*slow,to-.12,-back],['back',.6*slow,to-.06,-back],['off',.95*slow,foot+.06,.85*fast],['low',.25*slow,foot+.03,.95*fast]);
-      const pulse=v=>[['press',.44*slow,.53,v*.97*fast],['rise',.44*slow,.66,v*fast]];
-      if (flair>.25) for (const more of [[],pulse(1.12)]) add('pump',(.85+.5*(spare(.5)<0))*flair-again('pump',.4),...(lift>.72 ? [['down',.70*slow,.50,.95*fast,.06*fast],['rise',.5*slow,.64,fast]] : pulse(1.02)),...pulse(1.06),...more);
-      if (flair>.7 && !lies && spare(.3)>0) add('floater',.2,['mount',.45*slow,.985,.95*fast],['float',.55*slow,.97,.9*fast],['down',.75*slow,foot+.05,.85*fast]);
-      add('trim',.7-.45*flair-again('trim',.2),['hold',(.9+.7*u(.4))*slow,.50+.12*u(.5)-.06*(1-flair),(.78+.2*u(.6))*fast]);
+      if (flair>.7 && spare(.6)>0) add('pocket',.35*flair-again('pocket',.8),['down',.66*slow,.34,.9,.1],up(.9,.6));
+      const back=Math.min(.5,Math.max(.25,(far-1.5)/(1.05*slow*fast)));
+      if (skill>.7 && spare(0)>0) add('cutback',flair*(1.7*softly(far,2.5,7)-.3)-again('cutback',1.3),['cut',1.2*slow,.26,-back],['back',.4*slow,.15,-back],['off',1.2*slow,.18,1]);
+      const pulse=[['press',.44*slow,.36,1],['rise',.44*slow,.50,1]];
+      if (flair>.25) for (const more of [[],pulse]) add('pump',(.85+.5*(spare(.5)<0))*flair-again('pump',.4),...pulse,...pulse,...more);
+      if (flair>.7 && !lies && spare(.3)>0) add('floater',.2,['mount',.45*slow,.985,.95],['float',.55*slow,.97,.9],['down',.75*slow,foot+.05,.9]);
     }
+    add('trim',.7-.45*flair-again('trim',.2),['hold',(.9+.7*u(.4))*slow,.36+.12*u(.5)-.08*(1-flair),.8+.2*u(.6)]);
     for (const c of all) {
-      let from={lift,v}, at=x, when=t, near=9;
-      for (const leg of c.legs) {
-        const [name,seconds]=leg, n=Math.ceil(seconds/.1), over=name==='float' || name==='mount' ? .7 : 0;
+      let s=now, when=t, near=9, weak=9;
+      for (const wanted of c.legs) {
+        const from=s, leg=begun(from,wanted), [name,seconds]=leg, n=Math.ceil(seconds/.1), over=name==='float' || name==='mount' ? .7 : 0;
         for (let i=1;i<=n;i++) {
-          at+=way*legAt(from,leg,(i-.5)/n).v*seconds/n;
-          near=Math.min(near,foamIn(at,when+i*seconds/n)+over);
+          s=moved(s,from,leg,i/n,seconds/n);
+          near=Math.min(near,foamIn(s.x,when+i*seconds/n)+over);
+          weak=Math.min(weak,through(s));
         }
-        from={lift:leg[2],v:leg[3]};
         when+=seconds;
       }
       c.near=near;
-      c.worth+=.9*Math.min(2,left(at,when))-5*Math.max(0,.3-Math.max(near,-.5))-.05*Math.max(0,behind(at,when)-6);
+      c.worth+=.9*Math.min(2,left(s.x,when))-5*Math.max(0,.3-Math.max(near,-.5))-.05*Math.max(0,behind(s.x,when)-6);
       if (c.kind==='floater' && near>.9) c.worth-=2;
-      // What it does to his speed. Nobody good spends the last of it on a turn.
-      c.won=({pump:.03+.08*skill,trim:.03,race:.04,pocket:-.12,cutback:-.14,floater:-.12}[c.kind] ?? -.12-.16*c.hard)-(c.kind==='cutback' ? 0 : .018*Math.max(0,far-5));
-      c.worth-=6*skill*Math.max(0,stalls+.10-drive-c.won);
+      // Nobody good spends the last of his speed on a turn. A cutback has to slow down.
+      if (c.kind!=='cutback') c.worth-=4*skill*Math.max(0,least+.2-weak);
     }
     const best=all.reduce((a,b)=>b.worth>a.worth ? b : a);
     // A hard turn close to the speed it needs goes wrong most often.
-    stake=best.kind==='turn' ? .05+.13*best.hard+.25*Math.max(0,1-spare(best.hard)/.8)*(1-.5*skill) : 0;
-    drive=Math.min(1.06,drive+best.won-(u(.9)<.30*(1-skill) ? .14 : 0));
+    stake=best.kind==='turn' ? .02+.08*best.hard+.14*Math.max(0,1-spare(best.hard)/.8)*(1-.5*skill) : 0;
     was=best.hard ?? .6; last=best.kind; turns++;
     return best;
   };
-  const legs=[], queue=[['wait',.25*pop,high,1.15*v],['down',.75*pop+.75,high-(high-foot-.03)*(1-.25*(1-skill)),(.72+.14*skill)*top],['low',(.18+.32*luck(.75))*flair,foot+.03,.9*top]];
-  let from={lift,v}, leg=null, leaves=false, shut=false, sunk=false;
+  const legs=[], queue=[['wait',.25*pop,high,1],['down',.75*pop+.5,foot+.04+.08*(1-skill),1],['low',(.18+.32*luck(.75))*flair,foot+.03,1]];
+  let from=now, leg=null, leaves=false, shut=false, sunk=false;
+  const enter=wanted=>{
+    from=now;
+    leg=begun(from,wanted);
+    leg[1]=inSteps(leg[1]);
+    legs.push({name:leg[0],from:t,to:t+leg[1]});
+  };
+  // Too slow to plane: the board sinks under him and the wave rolls through.
+  const sink=()=>{ sunk=true; queue.length=0; queue.push(['sink',1.1,Math.min(.9,now.lift+.3),.4]); };
   const next=()=>{
     if (!queue.length) {
       if (shut || sunk) return false;
-      const rising=leg[0]==='up', slows=drive<stalls, best=leaves || slows ? null : plan();
+      const rising=leg[0]==='up', best=leaves ? null : plan();
       if (best && best.near>=.4*flair-.6) queue.push(...best.legs);
       else {
         // Over the back of the wave at the next lip. Somebody good may still hit the lip and go straight in from there.
-        // Without speed the board sinks under him.
-        const sinks=!lies && (slows || !rising && luck(.95)<.22);
-        if (rising && !sinks && !(flair>.5 && foamIn(x,t)<1 && luck(.85)<.35)) return false;
+        if (rising && !(flair>.5 && foamIn(now.x,t)<1 && luck(.85)<.35)) return false;
         leaves=true;
-        if (sinks) { sunk=true; queue.push(['sink',1.1*slow,Math.max(lift,.80),.30*top]); }
-        else if (rising) { shut=true; queue.push(['down',.72*slow,foot,.55*top]); }
-        else queue.push(...best?.legs ?? [['up',.8*slow,lip,.6*top]]);
+        if (!lies && !rising && luck(.95)<.22) sink();
+        else if (rising) { shut=true; queue.push(['down',.72*slow,foot,.7]); }
+        else queue.push(...best?.legs ?? [['up',.8*slow,lip,.9]]);
       }
     }
-    const [name,seconds,...rest]=queue.shift();
-    from={lift,v};
-    leg=[name,inSteps(seconds),...rest];
-    legs.push({name,from:t,to:t+leg[1]});
+    enter(queue.shift());
     return true;
   };
   next();
-  out.push({x,lift});
+  out.push(now);
   while (t<26) {
-    const begun=legs.at(-1), u=Math.min(1,(t+rideStep-begun.from)/leg[1]), q=legAt(from,leg,u);
-    x+=way*.5*(v+q.v)*rideStep;
-    ({lift,v}=q);
+    const part=legs.at(-1), u=Math.min(1,(t+rideStep-part.from)/leg[1]);
+    now=moved(now,from,leg,u,rideStep);
     t+=rideStep;
-    out.push({x,lift});
-    const now=start+t, foam=front.time(x), atLip=begun.name==='up' && u>=1;
-    face=crest(x,now).height;
+    out.push(now);
+    const {x,lift}=now, clock=start+t, foam=front.time(x), atLip=part.name==='up' && u>=1;
+    face=crest(x,clock).height;
     top=topSpeed();
-    lost=foam<now-.12 && begun.name!=='float' ? lost+rideStep : 0;
-    if (lost) drive-=.3*rideStep;
+    lost=foam<clock-.12 && part.name!=='float' ? lost+rideStep : 0;
+    sinking=t>pop+.4 && !sunk && through(now)<least ? sinking+rideStep : 0;
     // Whoever is good falls where he tries the most, in the turn at the lip.
     if (t>=slip && (flair<.5 || t<pop+.9 || atLip || t>slip+2) || atLip && stake && luck(.45+1.3*turns)<stake) { end='fall'; break; }
     if (lost>.25+.5*skill && t>.5*pop) { end=luck(.2)<.70-.50*skill ? 'fall' : 'caught'; break; }
     // On his feet he gets along on less than he needs to catch a wave.
-    if (face<.55*leastWave(who,0) || !room(x,now)) { end='off'; break; }
+    if (face<.55*leastWave(who,0) || !room(x,clock)) { end='off'; break; }
     if (face<.7*leastWave(who,0) || t>7+9*skill+4*luck(.8)) leaves=true;
-    if (u>=1-1e-6 ? !next() : leaves && !shut && !sunk && lift>.8 && begun.name!=='up') { end=shut ? 'caught' : 'over'; break; }
+    if (sinking>.5) { part.to=t; sink(); next(); continue; }
+    if (u>=1-1e-6 ? !next() : leaves && !shut && !sunk && lift>.8 && part.name!=='up') { end=shut ? 'caught' : 'over'; break; }
   }
   // Nearly every ride ends in the water. A kick out over the back of the wave is rare, a few let the foam carry them in,
   // the rest get off. On a bodyboard all of it goes lying down.
@@ -216,14 +235,14 @@ function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,st
     const early=t<pop+.3;
     if (lies) end=end==='caught' || early ? 'straight' : 'kick';
     else if (early && (t<pop || luck(.4)<.3)) end=luck(.45)<.35 ? 'straight' : 'fall';
-    else if (end==='over' && !sunk && skill>.6 && drive>.75 && luck(.4)<.12) end='kick';
+    else if (end==='over' && !sunk && skill>.6 && luck(.4)<.12) end='kick';
     else if (end==='caught' && luck(.4)<.2) end='straight';
     else { exit=sunk ? 'sit' : end==='over' && skill>.35 ? 'dive' : 'hop'; end='off'; }
   }
   // Where the nose points, yaw, and the speed over the water, pace, as means over a few tenths of a second.
-  const n=out.length-1, size=Math.hypot(most,at0.height)/most;
+  const n=out.length-1;
   const mean=(list,i,reach)=>{ let sum=0, all=0; for (let j=-Math.ceil(reach);j<=reach+1;j++) { const w=1+Math.cos(Math.PI*j/(reach+1)); sum+=w*list[Math.max(0,Math.min(n,i+j))]; all+=w; } return sum/all; };
-  for (const p of out) p.lead=most*(1-p.lift)+.25+deep*Math.max(0,1-p.lift/.45)**2;
+  for (const p of out) p.lead=leadAt(p.lift);
   const rate=(k,i)=>{ const a=Math.max(0,i-1), b=Math.min(n,i+1); return (out[b][k]-out[a][k])/(rideStep*(b-a)); };
   const along=out.map((_,i)=>way*rate('x',i)), ashore=out.map((p,i)=>{
     const c=climbing(p.lift,speed), fresh=softly(i*rideStep,.2*pop,pop+.4);

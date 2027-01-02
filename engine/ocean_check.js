@@ -211,7 +211,7 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
       if (who.kind==='body') { assert.ok(!line.exit); continue; }
       assert.equal(line.end==='off',!!line.exit);
       ends[line.exit ?? line.end]=(ends[line.exit ?? line.end] ?? 0)+1;
-      count[level]++; tops[level]+=line.moves.filter(m=>m.kind==='top' && m.swing<-1).length/Math.max(1,line.time/10);
+      count[level]++; tops[level]+=line.moves.filter(m=>m.kind==='top' && m.swing<-.4).length/Math.max(1,line.time/10);
     }
     const all=count[0]+count[1]+count[2], own=(ends.sit ?? 0)+(ends.hop ?? 0)+(ends.dive ?? 0), each=tops.map((v,i)=>v/count[i]);
     assert.ok(own/all>.45 && ends.fall/all>.15 && ends.fall<own && ends.kick>0 && ends.kick/all<.05 && ends.sit && ends.hop && ends.dive,JSON.stringify(ends));
@@ -238,7 +238,7 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
       }
       return widest;
     });
-    assert.ok(turning[0]<.7 && turning[0]<turning[1] && turning[1]<turning[2] && turning[2]>1.4,`turns at the lip ${turning}`);
+    assert.ok(turning[0]<.7 && turning[0]<turning[1] && turning[1]<turning[2] && turning[2]>.9,`turns at the lip ${turning}`);
   }
   // On a bodyboard the same surfer goes later, from higher up, and is soon in place
   {
