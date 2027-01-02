@@ -2571,7 +2571,7 @@ vec4 alongCrest(vec2 at,float rate){
         body=0.;
         foot=0.;
         vec3 lane=laneAt(position.x);
-        float wide=max(.05,lane.y*${(2/(rows>30 ? seaGrids.fine : seaGrids.phone)[0][0]).toFixed(7)}), sheet=position.z, way=0., nearer=.05, found=waterMeets;
+        float wide=max(.05,lane.y*${(2/(rows>30 ? seaGrids.fine : seaGrids.phone)[0][0]).toFixed(7)}), sheet=position.z, way=0., nearer=.35, found=waterMeets;
         if(face<=1. || lipAny<=0. || acrossAt(lane.x)<0.) return;
         vec3 dx=vec3(0.), dq=vec3(0.);
         // This place, its neighbour columns and a step onwards, for the normal. A column that has not touched yet lies flat on the line,
@@ -2608,7 +2608,7 @@ vec4 alongCrest(vec2 at,float rate){
             thick=(.04+.12*smoothstep(0.,.8,t))*(lip || inside ? .8*edge*edge : edge*(.8+.2*smoothstep(0.,.3,1.-edge)));
             edge*=.75;
             to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D*smoothstep(0.,.35,1.-edge/.75))*vec3(0.,up);
-            nearer=inside ? .05 : lip ? mix(.05,.2,q/.3) : mix(.2,.35,smoothstep(.3,.5,q));
+            nearer=inside ? .05 : lip ? .35*q/.3 : .35;
           } else {
             at=onSwept(s,0);
             // It leaves flat and fast and stands up within .3 of its time. The three stand apart and differ in height.
@@ -2643,9 +2643,11 @@ vec4 alongCrest(vec2 at,float rate){
         normalAt=normalize((dot(n,n)>1.e-14 ? normalize(n) : vec3(0.,1.,0.))+vec3(0.,.35,0.));
         heapRunning=heapRun();
         heapBase=place-vec3(0.,way,0.);
-        // Nearer along the line of sight, so that the water's own chop does not cut it. It stays where it is in the picture.
+        // Nearer along the line of sight, so that the water's own chop does not cut it. It stays where it is in the picture. Not from
+        // behind or out of the tube, or it would shine through the lip.
         vec3 toward=cameraPosition-place;
-        place+=toward*min(.1,nearer/max(1.,length(toward)));
+        float away=max(1.,length(toward));
+        place+=toward*min(.1,mix(.05,nearer,smoothstep(0.,.35,toward.z/away))/away);
         pixelAt=2.*length(toward)/(max(1.,pixelHeight)*projectionMatrix[1][1]);
         gl_Position=projectionMatrix*viewMatrix*vec4(place,1.);
       }`)));
