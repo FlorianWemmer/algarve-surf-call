@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:22:59Z",
+ "beat": "2027-01-02T21:23:36Z",
  "free_gb": 159,
- "gpu_now": 0,
- "gpu_10min": 50,
+ "gpu_now": 39,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
    "id": "0102-crater-soft7",
    "since": "2027-01-02T21:22:30Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 7,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-closeout-crest",
    "since": "2027-01-02T21:22:33Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 14,
    "large": false,
    "exclusive": false
