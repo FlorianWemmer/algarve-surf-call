@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:42:52Z",
- "disk_free_gb": 112,
+ "updated": "2027-01-02T10:43:25Z",
+ "disk_free_gb": 111,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:42:52Z",
-   "free_gb": 112,
-   "gpu_now": 51,
-   "gpu_10min": 42,
+   "beat": "2027-01-02T10:43:25Z",
+   "free_gb": 111,
+   "gpu_now": 58,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -38,35 +38,24 @@
    "id": "0102-crater-film",
    "since": "2027-01-02T10:41:27Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-lip-base-ats",
-   "since": "2027-01-02T10:41:53Z",
+   "id": "0102-lip-zoom",
+   "since": "2027-01-02T10:43:19Z",
    "stage": "pictures",
    "done": 0,
-   "total": 3,
+   "total": 18,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-lip-zoom",
-   "kind": "pictures",
-   "total": 18,
-   "pictures": 18,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-sealight-diag2",
    "kind": "pictures",
@@ -81,14 +70,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-wedge-labs2",
-   "up": 25,
-   "parts": 33,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-tools-films",
-   "up": 7,
+   "up": 19,
    "parts": 60,
    "worker": "mac-metal-ae13"
   },
@@ -97,9 +80,27 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-base-ats",
+   "up": 0,
+   "parts": 3,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T10:43:15Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 82,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 6, adapter apple/metal-3",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "0102-lip-base-ats"
+  },
   {
    "at": "2027-01-02T10:41:52Z",
    "worker": "mac-metal-ae13",
@@ -121,7 +122,8 @@
    "result": "37/51 ok, JOBS 6, adapter apple/metal-3",
    "failed": "run.js rc=1 (results.json written; see logs/)",
    "parts": 33,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "8d476db366ba1130411bbcdf07124360f6113783",
    "id": "0102-wedge-labs2"
   },
   {
@@ -603,19 +605,6 @@
    "uploaded": true,
    "commit": "20c16c179d3ba12ac8db1a5c9d7f6c33fd8667b8",
    "id": "000-2335-peel-sections-gate"
-  },
-  {
-   "at": "2027-01-02T00:48:32Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 397,
-   "ok": 49,
-   "total": 49,
-   "result": "49/49 ok, JOBS 6, adapter apple/metal-3, render mean 7.5 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "7e59dd66091f5e7297e7f2e2001494b6eabb43eb",
-   "id": "000-0045-aerial-split"
   }
  ]
 }
