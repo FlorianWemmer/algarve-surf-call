@@ -1,0 +1,4 @@
+[22:48:11] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-check27
+[22:48:11] start auto-translate-0102-veil-crestedge (translate a4aac4fab7da)
+[22:48:30] done auto-translate-0102-veil-crestedge 17.3s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[22:48:30] 1 of 1 ok in 18 s: /Users/flo/surf-gpu-work/out/0102-veil-check27/results.json
