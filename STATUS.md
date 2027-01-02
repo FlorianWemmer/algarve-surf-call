@@ -5,27 +5,22 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:44 | 210 GB | 35 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:44 | 209 GB | 52 %, 36 % | working |
 
-## Running (7)
+## Running (4)
 
-- **0102-shade-check1** 1 of 1, checks, since 13:41, mac-metal-ae13
-- **0102-shade-film1** 7 of 7, commit, since 13:41, mac-metal-ae13
-- **0102-veil-check** 1 of 1, checks, since 13:42, mac-metal-ae13
-- **0102-veil-gate** 61 of 61, shaders, since 13:42, mac-metal-ae13
-- **0102-power-first** 0 of 5, pictures, since 13:42, mac-metal-ae13
-- **0102-one-white2** 4 of 4, pictures, since 13:43, mac-metal-ae13
 - **0102-sheet-band** 1 of 3, pictures, since 13:43, mac-metal-ae13
+- **0102-sealight-water-gate** 28 of 61, pictures, since 13:44, mac-metal-ae13
+- **0102-power-check** 0 of 1, pictures, since 13:44, mac-metal-ae13
+- **0102-crater-body1** 0 of 7, pictures, since 13:44, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (1), in order
 
-1. 0102-sealight-water-gate: 60 pictures
-2. 0102-crater-body1: 6 pictures
-3. 0102-power-check: check
+1. 0102-striplip-5: 12 pictures
 
 ## Pictures going up
 
-- 0102-wedge-one-today-fp: 7 of 95 parts
+- 0102-wedge-one-today-fp: 21 of 95 parts
 - 0102-veil-mA: 0 of 1 parts
 - 0102-shade-a2: 0 of 11 parts
 - 0102-veil-t3A: 0 of 1 parts
@@ -79,19 +74,25 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-one-white1: 0 of 13 parts
 - 0102-shade-e4: 0 of 3 parts
 - 0102-wedge-one-now-r: 0 of 11 parts
+- 0102-shade-film1: 0 of 44 parts
+- 0102-one-white2: 0 of 13 parts
+- 0102-power-first: 0 of 1 parts
+- 0102-shade-check1: 0 of 1 parts
+- 0102-veil-check: 0 of 1 parts
+- 0102-veil-gate: 0 of 7 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-gate | 01-02 13:44 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | not yet |
+| 0102-shade-film1 | 01-02 13:44 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 15.0 s | not yet |
+| 0102-veil-check | 01-02 13:44 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-ship ok | not yet |
+| 0102-one-white2 | 01-02 13:44 | 69 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 17.0 s | not yet |
+| 0102-shade-check1 | 01-02 13:44 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-shade ok | not yet |
+| 0102-power-first | 01-02 13:44 | 108 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 12.9 s | not yet |
 | 000-0102-strip-9 | 01-02 13:42 | 24 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 4.9 s | yes |
 | 0102-wedge-one-now-r | 01-02 13:42 | 39 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 11.1 s | not yet |
 | 0102-one-white1 | 01-02 13:41 | 63 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s | not yet |
 | 0102-shade-e4 | 01-02 13:41 | 45 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
-| 000-0102-strip-8 | 01-02 13:41 | 53 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | yes |
-| 0102-wedge-one-now-fp | 01-02 13:41 | 119 s | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 12.4 s | not yet |
-| 0102-shade-dbg1 | 01-02 13:40 | 19 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.4 s | not yet |
-| 0102-striplip-4 | 01-02 13:40 | 76 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | not yet |
-| 000-0102-strip-film2 | 01-02 13:40 | 111 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 19.7 s | yes |
-| 0102-smooth-base | 01-02 13:39 | 2 min | 41/41 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | not yet |
