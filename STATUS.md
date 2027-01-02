@@ -5,15 +5,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:58 | 157 GB | 0 %, 51 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:58 | 157 GB | 51 %, 52 % | working |
 
-## Running (5)
+## Running (6)
 
-- **0102-smooth-cells1** 26 of 29, pictures, since 17:56, mac-metal-ae13
+- **0102-smooth-cells1** 29 of 29, pictures, since 17:56, mac-metal-ae13
 - **0102-crater-next6b** 1 of 1, checks, since 17:56, mac-metal-ae13
-- **0102-veil-gate14** 14 of 67 LARGE, pictures, since 17:56, mac-metal-ae13
-- **0102-lip-outer2** 2 of 4, pictures, since 17:57, mac-metal-ae13
-- **000-0102-strip-86** 0 of 6, pictures, since 17:58, mac-metal-ae13
+- **0102-veil-gate14** 25 of 67 LARGE, pictures, since 17:56, mac-metal-ae13
+- **0102-lip-outer2** 4 of 4, commit, since 17:57, mac-metal-ae13
+- **000-0102-strip-86** 3 of 6, pictures, since 17:58, mac-metal-ae13
+- **0102-crater-tip** 0 of 4, pictures, since 17:58, mac-metal-ae13
 
 ## Waiting (6), in order
 
@@ -26,11 +27,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-crater-next4: 45 of 49 parts
-- 0102-crater-bars1: 0 of 1 parts
-- 0102-strip-56: 0 of 3 parts
-- 0102-crater-bars2: 0 of 1 parts
-- 0102-crater-trystrip: 0 of 15 parts
+- 0102-crater-trystrip: 8 of 15 parts
 - 0102-veil-mp4: 0 of 5 parts
 - 0102-wedge-rows4: 0 of 5 parts
 - 0102-sealight-t41: 0 of 2 parts

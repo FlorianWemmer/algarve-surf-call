@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T17:58:17Z",
+ "updated": "2027-01-02T17:58:55Z",
  "disk_free_gb": 157,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T17:58:17Z",
+   "beat": "2027-01-02T17:58:55Z",
    "free_gb": 157,
-   "gpu_now": 0,
-   "gpu_10min": 51,
+   "gpu_now": 51,
+   "gpu_10min": 52,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-smooth-cells1",
    "since": "2027-01-02T17:56:31Z",
    "stage": "pictures",
-   "done": 26,
+   "done": 29,
    "total": 29,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-veil-gate14",
    "since": "2027-01-02T17:56:43Z",
    "stage": "pictures",
-   "done": 14,
+   "done": 25,
    "total": 67,
    "large": true,
    "exclusive": false,
@@ -47,8 +47,8 @@
   {
    "id": "0102-lip-outer2",
    "since": "2027-01-02T17:57:02Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "commit",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -58,8 +58,18 @@
    "id": "000-0102-strip-86",
    "since": "2027-01-02T17:58:00Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-tip",
+   "since": "2027-01-02T17:58:46Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -135,32 +145,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-crater-next4",
-   "up": 45,
-   "parts": 49,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-bars1",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-strip-56",
-   "up": 0,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-bars2",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-trystrip",
-   "up": 0,
+   "up": 8,
    "parts": 15,
    "worker": "mac-metal-ae13"
   },
