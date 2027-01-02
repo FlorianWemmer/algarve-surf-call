@@ -5,28 +5,27 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:35 | 197 GB | 62 %, 25 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:35 | 196 GB | 0 %, 25 % | working |
 
 ## Running (4)
 
-- **0102-shade-still3** 29 of 48, pictures, since 14:32, mac-metal-ae13
-- **0102-smooth-body2** 12 of 38, pictures, since 14:32, mac-metal-ae13
-- **0102-strip-15b** 3 of 7, pictures, since 14:32, mac-metal-ae13
-- **0102-crater-tally5** 5 of 5, pictures, since 14:34, mac-metal-ae13
+- **0102-shade-still3** 48 of 48, pictures, since 14:32, mac-metal-ae13
+- **0102-smooth-body2** 28 of 38, pictures, since 14:32, mac-metal-ae13
+- **0102-strip-15b** 4 of 7, pictures, since 14:32, mac-metal-ae13
+- **0102-wedge-one-base-b** 0 of 5, pictures, since 14:35, mac-metal-ae13
 
-## Waiting (7), in order
+## Waiting (6), in order
 
-1. 0102-wedge-one-base-b: 3 pictures
-2. 0102-power-body3: 12 pictures
-3. 0102-sealight-dark2: 8 pictures
-4. 0102-veil-calm1: 5 pictures
-5. 0102-striplip-11: 15 pictures
-6. 0102-smooth-move1: 8 pictures
-7. 0102-shade-wide1: 30 pictures
+1. 0102-power-body3: 12 pictures
+2. 0102-sealight-dark2: 8 pictures
+3. 0102-veil-calm1: 5 pictures
+4. 0102-striplip-11: 15 pictures
+5. 0102-smooth-move1: 8 pictures
+6. 0102-shade-wide1: 30 pictures
 
 ## Pictures going up
 
-- 0102-closeout-peel2: 5 of 122 parts
+- 0102-closeout-peel2: 19 of 122 parts
 - 0102-white-film2: 0 of 52 parts
 - 0102-sealight-water-gate2: 0 of 7 parts
 - 0102-crater-tally: 0 of 1 parts
@@ -67,12 +66,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-crater-gap1: 0 of 3 parts
 - 0102-crater-tally4: 0 of 1 parts
 - 0102-sealight-net2: 0 of 1 parts
+- 0102-crater-tally5: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-crater-tally5 | 01-02 14:35 | 69 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | not yet |
 | 0102-sealight-net2 | 01-02 14:34 | 51 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | not yet |
 | 0102-crater-tally4 | 01-02 14:34 | 64 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 11.1 s | not yet |
 | 0102-striplip-10 | 01-02 14:34 | 0 s | withdrawn before it started | not yet |
@@ -82,4 +83,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 000-gate-fc66d7659c | 01-02 14:32 | 75 s | gate: fc66d7659ccf ok | yes |
 | 0102-one-white8 | 01-02 14:31 | 97 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s | not yet |
 | 0102-power-body2 | 01-02 14:31 | 97 s | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-sealight-dark1 | 01-02 14:30 | 74 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 8.3 s | not yet |
