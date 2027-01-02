@@ -5,20 +5,19 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:43 | 169 GB | 66 %, 26 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:43 | 168 GB | 40 %, 26 % | working |
 
 ## Running (4)
 
-- **0102-veil-blink1** 8 of 17, pictures, since 19:41, mac-metal-ae13
-- **0102-strip-125** 12 of 12, pictures, since 19:41, mac-metal-ae13
+- **0102-veil-blink1** 14 of 17, pictures, since 19:41, mac-metal-ae13
 - **0102-crater-check-cf4efb83** 0 of 1, pictures, since 19:42, mac-metal-ae13
 - **0102-lip-read11** 0 of 8, pictures, since 19:43, mac-metal-ae13
+- **0102-smooth-bar1** 0 of 9, pictures, since 19:43, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (2), in order
 
-1. 0102-smooth-bar1: 8 pictures
+1. 0102-strip-126: 6 pictures
 2. 0102-lip-sky11: 12 pictures
-3. 0102-strip-126: 6 pictures
 
 ## Pictures going up
 
@@ -28,6 +27,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-strip-125 | 01-02 19:43 | 2 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.0 s | numbers, pictures here |
 | 0102-lip-edge11 | 01-02 19:42 | 2 min | 15/15 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s | numbers, pictures here |
 | 0102-white-weld16 | 01-02 19:42 | 3 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.7 s | numbers, pictures here |
 | 0102-crater-dropside | 01-02 19:41 | 87 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | numbers, pictures here |
@@ -37,4 +37,3 @@ All up.
 | 0102-crater-noheap | 01-02 19:40 | 119 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 12.8 s | numbers, pictures here |
 | 0102-camera-time4 | 01-02 19:38 | 67 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 29.0 s | numbers, pictures here |
 | 0102-camera-facecheck | 01-02 19:37 | 107 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-camera-face ok | yes |
-| 0102-white-weld15 | 01-02 19:36 | 94 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 13.2 s | numbers, pictures here |
