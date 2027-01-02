@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-white-corner",
+   "commit": "805af3ac38a4b5f3e45e5b5854aeea81d447e881",
+   "translated": true,
+   "shaders_commit": "7eca9eafbbd226ed6b886e8a0359b9fd1c5de207",
+   "programs": 60,
+   "compile_check": {
+    "ok": true,
+    "seconds": 10.5,
+    "log": "logs/compile_check-0102-white-corner.log",
+    "said": "All 5 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 122.9,
+    "log": "logs/ocean_check-0102-white-corner.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}

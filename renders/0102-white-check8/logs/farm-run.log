@@ -1,0 +1,4 @@
+[19:50:05] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-check8
+[19:50:05] start auto-translate-0102-white-corner (translate 805af3ac38a4)
+[19:50:42] done auto-translate-0102-white-corner 34.5s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[19:50:42] 1 of 1 ok in 37 s: /Users/flo/surf-gpu-work/out/0102-white-check8/results.json
