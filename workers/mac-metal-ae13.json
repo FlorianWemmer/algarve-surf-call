@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:38:16Z",
+ "beat": "2027-01-02T21:38:54Z",
  "free_gb": 157,
- "gpu_now": 11,
- "gpu_10min": 48,
+ "gpu_now": 92,
+ "gpu_10min": 47,
  "hold": null,
  "running": [
   {
@@ -30,7 +30,7 @@
    "id": "0102-camera-film1",
    "since": "2027-01-02T21:36:34Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 25,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "0102-camera-longest2",
    "since": "2027-01-02T21:37:47Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 13,
    "large": false,
    "exclusive": false
