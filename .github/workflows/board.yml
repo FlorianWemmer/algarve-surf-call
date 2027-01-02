@@ -1,0 +1,35 @@
+# Keeps agents/ small: a post goes after 24 hours or when it is closed, and there are never more than ten (engine/board.py).
+name: Board
+on:
+  push:
+    branches: [main]
+    paths: ['agents/**']
+  schedule:
+    - cron: "20 3,15 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: board
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            agents
+            engine
+      - run: |
+          git config user.name "forecast"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3 4 5; do
+            python3 engine/board.py
+            git add -A agents
+            git diff --cached --quiet && exit 0
+            git commit -qm "Board: old posts cleared"
+            git push -q origin HEAD:main && exit 0
+            sleep $try; git fetch -q --depth=1 origin main && git reset -q --hard origin/main      # somebody was faster: again on theirs
+          done
+          exit 1

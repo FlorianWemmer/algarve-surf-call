@@ -2,7 +2,7 @@
 Every sighting, call and forecast is its own file, so two people can add things at the same time. Without a remote all stays here."""
 import getpass, os, re, subprocess
 
-import trip
+import board, trip
 
 ROOT = trip.ROOT
 
@@ -69,6 +69,7 @@ def push(message):
     """Send our changes to everyone. True if they arrived."""
     if not connected():
         return True
+    board.tidy()
     commit(message)
     for _ in range(5):
         ok, why = git("push", "origin", f"HEAD:{branch()}")

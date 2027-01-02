@@ -5,6 +5,8 @@ From the builders' hand-over notes, the realism critic (live build of 1 Jan 17:4
 The last column names the reference folder in `wave-pictures/` (on main) and the checklist point of its README that
 the render still misses. Fixed items are at the end.
 
+**Limits.** The lip's JET fragment stays under 81,920 B of WGSL (nothing checks it), no vertex loop over 63,000 B, heavy programs compile within 400 MB (`research/lab/gpu/compile_check.js`). The render kit's hooks match exact lines of `web/ocean.js`. Judge a change only against main's own frames at the same forecast. The farm needs the branches `claude/gpu-jobs`, `claude/farm-state`, `claude/mac-renders` and `claude/loving-allen-ogemzt`.
+
 **Views and boxes.** Boxes are x0,y0,x1,y1 in the named frame's own pixels.
 - Gate views (jobs/0007-ship-r7o-trial-e3a.json on `claude/gpu-jobs`): `phone3` 390x844 at dpr 3 (raw 819x1352),
   `desk` 1440x900, `close` 1280x720. Close Zavial at 15:00 needs zoom `300,320,2,2` on `zavial-point?h=15`.

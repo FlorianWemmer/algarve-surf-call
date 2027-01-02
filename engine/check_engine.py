@@ -3,11 +3,11 @@
 Each guards against a fault that sent, or could have sent, people to the wrong beach. After every change to engine/."""
 import contextlib, copy, gzip, io, itertools, json, math, re, subprocess, sys, tempfile, traceback
 from concurrent.futures import ProcessPoolExecutor
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-import backtest, beachmap, build, currents, fetch, gate, gonow, journal, learn, model, paddle, recommend, session, sets, terrain, tide, trip, two_sizes
+import backtest, beachmap, board, build, currents, fetch, gate, gonow, journal, learn, model, paddle, recommend, session, sets, terrain, tide, trip, two_sizes
 
 sys.path.append(str(model.ROOT))
 import surf
@@ -477,7 +477,26 @@ def logs():
         check("the last evening of a trip still prints a call", said.getvalue())
 
 
-PARTS = {f.__name__: f for f in (one_cell, unchanged, physics, energy, feeds, clocks, facts, ground, water, windows, warnings, gates, diary, close_outs, forecasts, logs)}
+def messages():
+    """The board clears itself: what stays is young, open, rightly named and at most ten"""
+    now = datetime(2027, 1, 2, 12, tzinfo=timezone.utc)
+    name = lambda hours, topic: f"{now - timedelta(hours=hours):%Y%m%dT%H%M%SZ}-{topic}.md"
+    with tempfile.TemporaryDirectory() as folder:
+        put = lambda n, text="- State | question\n": (Path(folder) / n).write_text(text)
+        stays = ["README.md", name(1, "young"), name(23.9, "last-hour")]
+        goes = [name(24, "a-day-old"), name(900, "ancient"), name(-50, "from-the-future"), name(2, "closed"), "no-time.md", "20279999T000000Z-no-date.md"]
+        for n in stays + goes:
+            put(n, "- State | closed\n" if "closed" in n else "- State | question, not closed\n")
+        gone = board.tidy(Path(folder), now)
+        same("the board drops old, closed and misnamed posts", (sorted(gone), sorted(goes)), (sorted(p.name for p in Path(folder).iterdir()), sorted(stays)))
+        for i in range(300):
+            put(name(20 - i / 20, f"flood-{i}"))
+        board.tidy(Path(folder), now)
+        left = sorted(p.name for p in Path(folder).iterdir())
+        same("the board never holds more than ten posts, the newest", (len(left), board.POSTS + 1), (sum("flood-29" in n for n in left), board.POSTS - 1))
+
+
+PARTS = {f.__name__: f for f in (one_cell, unchanged, physics, energy, feeds, clocks, facts, ground, water, windows, warnings, gates, diary, close_outs, forecasts, logs, messages)}
 
 
 def run(name):
