@@ -1,0 +1,42 @@
+[21:13:32] 10 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-bedlow7
+[21:13:38] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:13:38] start auto-translate-08b64d04c371 (translate 08b64d04c371)
+[21:13:38] start auto-translate-c13f51b40d8e (translate c13f51b40d8e)
+[21:13:42] auto-translate-c13f51b40d8e: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:13:43] auto-translate-08b64d04c371: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:13:43] start arr15-1before (render c13f51b40d8e)
+[21:13:45] start zavbeach15-2after (render 08b64d04c371)
+[21:13:48] start luz15-1before (render c13f51b40d8e)
+[21:13:57] auto-translate-c13f51b40d8e: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:13:58] not yet: arr15-1before lacks a shader of the guess, taken again
+[21:13:58] start arr15-1before (render c13f51b40d8e)
+[21:14:00] not yet: zavbeach15-2after lacks a shader of the guess, taken again
+[21:14:01] auto-translate-08b64d04c371: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:14:04] taken luz15-1before 16.5s, counts when the translation has its 45 programs
+[21:14:04] start meia15-2after (render 08b64d04c371)
+[21:14:07] taken meia15-2after 3.2s, counts when the translation has its 49 programs
+[21:14:07] start luz15-2after (render 08b64d04c371)
+[21:14:09] taken arr15-1before 10.9s, counts when the translation has its 45 programs
+[21:14:09] start arr15-2after (render 08b64d04c371)
+[21:14:09] taken luz15-2after 2s, counts when the translation has its 49 programs
+[21:14:10] start zavbeach15-1before (render c13f51b40d8e)
+[21:14:11] taken arr15-2after 2.6s, counts when the translation has its 49 programs
+[21:14:13] done auto-translate-c13f51b40d8e 34.4s (1/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:14:13] done luz15-1before 16.5s (2/10)
+[21:14:13] done arr15-1before 10.9s (3/10)
+[21:14:13] c13f51b40d8e: 2 pictures of the guess count
+[21:14:13] done auto-translate-08b64d04c371 34.8s (4/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:14:13] done meia15-2after 3.2s (5/10)
+[21:14:13] done luz15-2after 2s (6/10)
+[21:14:13] done arr15-2after 2.6s (7/10)
+[21:14:13] 08b64d04c371: 3 pictures of the guess count
+[21:14:13] start meia15-1before (render c13f51b40d8e)
+[21:14:24] taken zavbeach15-1before 13.2s, counts when the translation has its 45 programs
+[21:14:24] done zavbeach15-1before 13.2s (8/10)
+[21:14:24] c13f51b40d8e: 1 pictures of the guess count
+[21:14:28] done meia15-1before 15s (9/10)
+[21:14:38] start zavbeach15-2after (render 08b64d04c371)
+[21:14:49] done zavbeach15-2after 11.1s (10/10)
+[21:14:52] metrics.js: 8 pictures in 1.27 s: /Users/flo/surf-gpu-work/out/0102-crater-bedlow7/metrics.json
+[21:14:57] sheet.js: sheets in 4.2 s
+[21:14:57] 10 of 10 ok in 85 s: /Users/flo/surf-gpu-work/out/0102-crater-bedlow7/results.json
