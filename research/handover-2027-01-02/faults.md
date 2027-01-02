@@ -10,7 +10,7 @@ the render still misses. Fixed items are at the end.
 **Views and boxes.** Boxes are x0,y0,x1,y1 in the named frame's own pixels.
 - Gate views (jobs/0007-ship-r7o-trial-e3a.json on `claude/gpu-jobs`): `phone3` 390x844 at dpr 3 (raw 819x1352),
   `desk` 1440x900, `close` 1280x720. Close Zavial at 15:00 needs zoom `300,320,2,2` on `zavial-point?h=15`.
-- Films (on `claude/mac-renders` under `renders/<job>/`, clock 2026-12-31T11:00): `F` = 000-2206 (whole film, phone
+- Films (deleted from GitHub on 2 January 2027; render them again with the jobs named here; clock 2026-12-31T11:00): `F` = 000-2206 (whole film, phone
   dpr 2, 573x1241); `B` = 000-2210 (rides only, phone 760x1644, desk 1440x900). The barrel with the crater is the
   Zavial ride in `arrifana?film=1`, frames 276-294 (crater) and 300-330 (slabs) up to main 69a43d31; from 77674909 on
   the film finds a ride at Arrifana first, so the crater is at frames 460-470 and the slabs at 480-510 (the critic's

@@ -75,14 +75,15 @@ Close-outs, lip, score
 - Sandbanks are those of 26 December 2026. The survey of 2011 misses today's sand by about 0.5 m in the south, 0.7 to 1.0 m in the west [shallows].
 - Close-out limits at Telheiro, Martinhal, Salema and Vau are guesses. Arrifana's tide shape fits neither 31 December nor 1 January.
 - Is a high score a good session? One diary: 59% of pairs [47, 71]. Only the group's stars can tell, bad days included [score_check].
+- Meia Praia stayed the beginner Go on 31 December to 2 January while the camera saw a 0.3 to 0.4 m dump: the beginner curve gives 0.4 m 0.75 of ideal and `dumps` never enters the score. But cameras call 30 of 33 readings under 0.5 m at the south beaches a dump, Mareta too when the group surfed 0.6 m there with 4 stars. Needs a beginner rating at 0.3 to 0.45 m or a reading from the sand at Meia. A seen beach taking the coast factor of the other two was better on 2 of 5 days only, in sample: not in.
 - Judgement only: the intermediate level, lefts and rights, boards, the penalty for hollow beaches. Summer and southerly swell are little tested.
 
 **Trials with rules fixed in advance. Do not change a rule after looking.**
-- Second size model (`engine/two_sizes.py`): wins if no worse on 25 beach-days and no worse at Zavial, Cabanas and Beliche. On 1 January 40% off against 48%, but 55% against 37% at those bays: ours stays.
-- High-tide shore break (`SURF_SHOREBREAK`, commit 34f6123 on Florian's Mac, not on main): 6 blind readings at Luz and Rocha within 1.5 h of high tide, on 3 days. Needs a lower median miss there and at most 0.02 worse elsewhere. 3 readings so far [small_bays].
-- Coast factor without shore-break readings (`dumps`): better on 3 of 5 new mornings and in total [morning_check].
+- Second size model (`engine/two_sizes.py`): wins if no worse on 25 beach-days and no worse at Zavial, Cabanas and Beliche. On 2 January, 29 beach-days: 39% off against 47%, but 55% against 37% at those bays: ours stays.
+- High-tide shore break (`SURF_SHOREBREAK`, commit 34f6123 on Florian's Mac, not on main): 6 blind readings at Luz and Rocha within 1.5 h of high tide, on 3 days. Needs a lower median miss there and at most 0.02 worse elsewhere. 3 readings so far, none new on 2 January (no look near high tide) [small_bays].
+- Coast factor without shore-break readings (`dumps`): better on 3 of 5 new mornings and in total [morning_check]. No new morning on 2 January; that day's cut came at 16:46 (Rocha, Meia Praia and Luz).
 - `DAY_SD` 0.35 instead of 0.15 after a close-out seen today: 8 later live looks on 3 days, better in total and on 2 of 3 days [close_outs_live].
-- Arrifana's close-out limit: 15 live looks on 5 days, low, mid and high tide each on 3; fit on the first two thirds, win on the last [close_outs_live].
+- Arrifana's close-out limit: 15 live looks on 5 days, low, mid and high tide each on 3; fit on the first two thirds, win on the last [close_outs_live]. On 2 January 18 looks on 5 days: low on 5, high on 4, mid only on 29 and 30 December.
 
 ## 4. 3D view: physical targets
 
@@ -112,7 +113,9 @@ H = height crest to trough, h = depth, c = crest speed [realism_targets, sea_pre
 ## 5. Licences and data sources
 
 **Credit due, and missing or incomplete in the top-level `README.md` and `data/geo/LICENSE.md`**
-- `web/land/`: [Ortofotos 2025](https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d). Fonte: Direção-Geral do Território (DGT), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped, resampled, masked, compressed and shaded.
+- `web/land/gravel-diff.jpg` and `gravel-nor_gl.jpg` use the 1K diffuse and OpenGL normal maps of [Sandy Gravel](https://polyhaven.com/a/sandy_gravel) from Poly Haven (CC0). [Luz street photographs](https://marealgarve.com/en/blog/praia-da-luz-guide/) informed paving scale, wall finishes and trim. Individual paving types and building details are inferred.
+- `web/land/cliff-side.jpg` and `cliff-normal.jpg` use the 1K diffuse and OpenGL normal maps of [Cliff Side](https://polyhaven.com/a/cliff_side) by Dario Barresi, James Ray Cock and Jenelle van Heerden, Poly Haven (CC0). The scan provides surface detail, with geological colours and orientation selected per beach.
+- `web/land/*.webp`: [Ortofotos 2025](https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d). Fonte: Direção-Geral do Território (DGT), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped, resampled, masked, compressed and shaded.
 - `web/terrain.png`: [Mapzen terrain tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), produced using Copernicus data and information funded by the European Union (EU-DEM layers); land also from the 2011 LiDAR credited in `LICENSE.md`.
 - `web/algarve.jpg`: contains modified Copernicus Sentinel data 2025. Foam and sand studies: 2017-2026, via [Earth Search](https://earth-search.aws.element84.com/v1).
 - Set tests: [USACE Field Research Facility, Duck](https://chldata.erdc.dren.mil/thredds/catalog/frf/catalog.html), free with acknowledgement.
@@ -147,4 +150,4 @@ Florian's, unless another name stands there.
 - 3D: photoreal, clear, in the light of the hour; all water of a wave looks like one water.
 - 3D (Lorenz): no turquoise sea. Waves, break and crowd as forecast, but always one surfer. No spray or foam before water has landed, no smoke-like sprites. Smooth on an iPhone 14.
 - Full screen (Lorenz): tap or pull the panel for the forecast, no pause button. A swipe never changes the beach.
-- Keep the branch `claude/mac-renders` as it is.
+- `claude/mac-renders` holds numbers and logs, few pictures: on 2 January 2027 Florian had the 96 GB of old pictures deleted (GitHub's size quota).

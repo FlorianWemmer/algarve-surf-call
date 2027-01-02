@@ -428,12 +428,26 @@ def ground(by_id):
     villages, roofs = read("data/geo/coast-osm.json"), read("data/geo/tile-roofs.json")
     for key, village in villages.items():
         village["roofs"] = roofs.get(key, {})
+    amenities, access = read("data/geo/amenities.json"), read("data/geo/access.json")
+    for key, places in amenities.items():
+        # The lamp mesh accepts 80 positions. Reserve the closest mapped
+        # lights first, undoing the scene's z shift for the access coordinate.
+        mapped = [[x, round(-29 - z, 1)] for kind, x, z in places if kind == "street_lamp"]
+        amenities[key] = [p for p in places if p[0] != "street_lamp"]
+        if mapped:
+            lamps = []
+            for point in mapped + access[key]["lamps"]:
+                if all(math.dist(other, point) >= 6 for other in lamps):
+                    lamps.append(point)
+                    if len(lamps) == 80:
+                        break
+            access[key]["lamps"] = lamps
     return {
         "n": survey["n"], "cell_m": survey["cell_m"], "beaches": survey["beaches"], "rocks": rocks, "unrocked": survey["unrocked"],
         "harbour": {key: [{"ring": b["line"][:-1], "crest": b["crest_m"]} for b in beach["breakwaters"] if b["closed"] and b["crest_m"] is not None]
                     for key, beach in terrain.BEACH.items() if beach["breakwaters"]},
         "cliffs": read("data/geo/cliff_edges.json.gz"), "foreshore": {key: beach["beach"]["slope_high_tide"] for key, beach in terrain.BEACH.items()},
-        "lineups": beachmap.lineups(), "access": read("data/geo/access.json"), "villages": villages}
+        "lineups": beachmap.lineups(), "access": access, "villages": villages, "amenities": amenities}
 
 
 def scene(f, day, cells):
