@@ -1,0 +1,68 @@
+{
+ "note": "Crater: the dark band ahead of the wave at Zavial, with things hidden one at a time",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 0.68,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "name": "all",
+   "out": "band/all.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 0.68,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "name": "nopeople",
+   "out": "band/nopeople.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 0.68,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "name": "noshadow",
+   "out": "band/noshadow.png",
+   "hide": "shadow"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 0.68,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "name": "nofoam",
+   "out": "band/nofoam.png",
+   "hide": "heap,spray"
+  },
+  {
+   "build": "origin/gpu/0102-crater-close-base-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": -0.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "name": "main",
+   "out": "band/main.png"
+  }
+ ]
+}

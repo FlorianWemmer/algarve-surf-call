@@ -1,0 +1,101 @@
+{
+ "note": "Crater: paddlers under the lip on curve's version 3, without and with a dive for whoever sits where a lip comes down",
+ "jobs": [
+  {
+   "name": "arrifana-body",
+   "build": "origin/gpu/0102-crater-tally-body",
+   "route": "arrifana?h=11&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "body/arrifana.png"
+  },
+  {
+   "name": "arrifana-dive",
+   "build": "origin/gpu/0102-crater-tally-dive",
+   "route": "arrifana?h=11&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "dive/arrifana.png"
+  },
+  {
+   "name": "zavial-body",
+   "build": "origin/gpu/0102-crater-tally-body",
+   "route": "zavial-point?h=15&life=1&eye=side&tally=3600",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "body/zavial.png"
+  },
+  {
+   "name": "zavial-dive",
+   "build": "origin/gpu/0102-crater-tally-dive",
+   "route": "zavial-point?h=15&life=1&eye=side&tally=3600",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "dive/zavial.png"
+  },
+  {
+   "name": "tonel-body",
+   "build": "origin/gpu/0102-crater-tally-body",
+   "route": "tonel?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "body/tonel.png"
+  },
+  {
+   "name": "tonel-dive",
+   "build": "origin/gpu/0102-crater-tally-dive",
+   "route": "tonel?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "dive/tonel.png"
+  },
+  {
+   "name": "amado-body",
+   "build": "origin/gpu/0102-crater-tally-body",
+   "route": "amado?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "body/amado.png"
+  },
+  {
+   "name": "amado-dive",
+   "build": "origin/gpu/0102-crater-tally-dive",
+   "route": "amado?h=16&life=1&eye=side&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "dive/amado.png"
+  }
+ ]
+}
